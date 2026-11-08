@@ -19,7 +19,7 @@ Run these from the repo root.
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev:llc` | Starts the LLC site on http://localhost:5173. Calls to `/api` go to port 8788. |
+| `npm run dev:llc` | Starts the LLC site on <http://localhost:5173>. Calls to `/api` go to port 8788. |
 | `npm run dev:api -w @aps/llc` | Builds the LLC site and serves its Cloudflare functions on port 8788. |
 | `npm run build:llc` | Builds the LLC site into `apps/llc/dist`. |
 | `npm run lint` | Type-checks every workspace. |
