@@ -5,6 +5,7 @@ This repo holds two websites that deploy to the same Cloudflare account as two C
 | Folder | What it is | Pages project |
 | --- | --- | --- |
 | `apps/llc` | Applied Policy Systems LLC site (React, Vite, Tailwind, Pages Functions) | `apsllccode` |
+| `apps/mailer` | Worker that emails the site owner. It has no public URL. | Worker `aps-mailer` |
 | `packages/shared` | Code used by more than one site. It holds no site branding. | none |
 
 A second app for the personal portfolio will be added under `apps/` in a later change.
@@ -34,7 +35,7 @@ The functions in `apps/llc/functions` run on Cloudflare Pages. Each file path is
 | Endpoint | Purpose | Needs |
 | --- | --- | --- |
 | `GET /api/health` | Uptime check | none |
-| `POST /api/contact` | Emails a contact form submission to the site owner | `CF_ACCOUNT_ID`, `CF_EMAIL_API_TOKEN` |
+| `POST /api/contact` | Emails a contact form submission to the site owner | `MAILER` service binding |
 | `POST /api/ai/evaluate` | Scores an uploaded document against a rule | `GEMINI_API_KEY` |
 | `POST /api/ai/route` | Matches a question to a rule node | `GEMINI_API_KEY` |
 | `POST /api/ai/extract-logic` | Turns statute text into SMT-LIB2 and JSON | `GEMINI_API_KEY` |
@@ -53,15 +54,18 @@ An endpoint returns HTTP 503 when its key is missing. The simulator audit log do
 | Environment variable | `SKIP_DEPENDENCY_INSTALL=1` (the build command installs from the root lockfile) |
 | Environment variable | `NODE_VERSION=22` |
 | Build watch paths, include | `apps/llc/*`, `packages/*`, `package-lock.json` |
-| Secrets | `GEMINI_API_KEY`, `CF_EMAIL_API_TOKEN` |
-| Plain variables | `CF_ACCOUNT_ID`, optional `CONTACT_RECEIVER_EMAIL`, `CONTACT_SENDER_EMAIL`, `GEMINI_MODEL` |
+| Secret | `GEMINI_API_KEY` |
+| Optional variable | `GEMINI_MODEL` |
+| Service binding | `MAILER` to the `aps-mailer` Worker, set in `apps/llc/wrangler.toml` |
 
 ## Contact form email
 
-The contact form sends through Cloudflare Email Sending. Sends to a verified destination address are free on every Cloudflare plan.
+`/api/contact` calls the `aps-mailer` Worker through a service binding. The Worker sends with a Cloudflare `send_email` binding that is locked to one sender, `noreply@appliedpolicysystems.com`, and one receiver, `graham@appliedpolicysystems.com`. Sends to a verified destination address are free on every Cloudflare plan, and no email API key is stored anywhere.
 
-1. In Cloudflare, open Email Service > Email Routing > Destination Addresses. Add `graham@appliedpolicysystems.com` and click the link in the verification email.
-2. Open Email Service > Email Sending > Onboard Domain and pick `appliedpolicysystems.com`. Cloudflare adds records on `cf-bounce.appliedpolicysystems.com` only, so the Google Workspace MX records stay as they are.
-3. Create an API token with the Email Sending: Edit permission. Save it as the `CF_EMAIL_API_TOKEN` secret on the Pages project.
+Deploy the Worker after changing `apps/mailer`:
 
-Do not enable inbound Email Routing on `appliedpolicysystems.com` itself. That replaces the Google MX records and stops mail to the Google inboxes.
+```sh
+npm run deploy -w @aps/mailer
+```
+
+Do not enable inbound Email Routing on `appliedpolicysystems.com`. That replaces the Google Workspace MX records and stops mail to the Google inboxes.
