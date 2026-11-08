@@ -310,8 +310,50 @@
   ],
   "localConfigTools": [],
   "codacyYaml": null,
-  "importResults": null,
-  "cloudVerification": null,
+  "importResults": {
+    "status": "completed_with_errors",
+    "toolsConfigured": 10,
+    "toolsEnabled": [
+      "Spectral",
+      "ESLint9",
+      "Checkov",
+      "PMD7"
+    ],
+    "toolsDisabled": [],
+    "errors": [
+      {
+        "toolId": "Agentlinter",
+        "error": "Conflict (409)",
+        "detail": "Cannot disable a tool that is enabled by a standard"
+      },
+      {
+        "toolId": "PMD",
+        "error": "Conflict (409)",
+        "detail": "Cannot disable a tool that is enabled by a standard"
+      },
+      {
+        "toolId": "ESLint",
+        "error": "Conflict (409)",
+        "detail": "Cannot disable a tool that is enabled by a standard"
+      }
+    ],
+    "warnings": [
+      "Agentlinter, PMD and ESLint (8) stay enabled on Cloud through Coding Standard 'Standard 1'"
+    ],
+    "codingStandards": [
+      "Standard 1"
+    ],
+    "forceUsed": false
+  },
+  "cloudVerification": {
+    "reanalysisCompleted": true,
+    "issuesBefore": 343,
+    "issuesAfter": 159,
+    "patternsDisabled": [],
+    "warnings": [
+      "ESLint8 rules enforced by Standard 1 still report on Cloud (e.g. no-confusing-void-expression +26, no-unused-vars +20); edit Standard 1 to remove them"
+    ]
+  },
   "warnings": [
     "Semgrep/Opengrep reports status 'partial' with 1 error and 0 issues on 72 files",
     "Stylelint CssSyntaxError on apps/llc/src/styles/uswds-theme.scss:1 (SCSS parsed as CSS)",
