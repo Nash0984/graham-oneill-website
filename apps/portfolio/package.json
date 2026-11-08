@@ -1,0 +1,14 @@
+{
+  "name": "@aps/portfolio",
+  "private": true,
+  "type": "module",
+  "description": "Personal portfolio site. Static HTML built with build.mjs, no runtime dependencies.",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && npx wrangler pages dev dist --port 8789",
+    "test": "node build.mjs && node --test \"tests/**/*.test.mjs\""
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0"
+  }
+}

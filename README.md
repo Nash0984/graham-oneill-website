@@ -1,14 +1,15 @@
 # Sites
 
-This repo holds two websites that deploy to the same Cloudflare account as two Cloudflare Pages projects.
+This repo holds two websites that deploy to the same Cloudflare account as two Cloudflare Pages projects, plus a mail Worker.
 
 | Folder | What it is | Pages project |
 | --- | --- | --- |
 | `apps/llc` | Applied Policy Systems LLC site (React, Vite, Tailwind, Pages Functions) | `apsllccode` |
+| `apps/portfolio` | Graham O’Neill’s personal portfolio (static HTML, built by `build.mjs`) | `grahamoneill` |
 | `apps/mailer` | Worker that emails the site owner. It has no public URL. | Worker `aps-mailer` |
 | `packages/shared` | Code used by more than one site. It holds no site branding. | none |
 
-A second app for the personal portfolio will be added under `apps/` in a later change.
+The portfolio does not link to or brand the LLC site. Its tests check that.
 
 ## Requirements
 
@@ -23,6 +24,7 @@ Run these from the repo root.
 | `npm run dev:llc` | Starts the LLC site on <http://localhost:5173>. Calls to `/api` go to port 8788. |
 | `npm run dev:api -w @aps/llc` | Builds the LLC site and serves its Cloudflare functions on port 8788. |
 | `npm run build:llc` | Builds the LLC site into `apps/llc/dist`. |
+| `npm run build -w @aps/portfolio` | Builds the portfolio into `apps/portfolio/dist`. |
 | `npm run lint` | Type-checks every workspace. |
 | `npm test` | Runs every workspace's tests with the Node test runner. |
 
@@ -69,3 +71,15 @@ npm run deploy -w @aps/mailer
 ```
 
 Do not enable inbound Email Routing on `appliedpolicysystems.com`. That replaces the Google Workspace MX records and stops mail to the Google inboxes.
+
+## Cloudflare Pages settings for `grahamoneill`
+
+| Setting | Value |
+| --- | --- |
+| Root directory | `apps/portfolio` |
+| Build command | `node build.mjs` |
+| Build output directory | `dist` |
+| Env vars | `SKIP_DEPENDENCY_INSTALL=1`, `NODE_VERSION=22` |
+| Build watch paths, include | `apps/portfolio/*` |
+
+The portfolio has no functions and no secrets. Its contact page uses email and LinkedIn links.
