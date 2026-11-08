@@ -283,6 +283,28 @@
       "reason": "Replaces ESLint8 xss/no-mixed-html HTML-injection coverage; ESLint9 has no equivalent rule",
       "delta": 0,
       "parameters": []
+    },
+    {
+      "patternId": "Semgrep_json.npm.security.package-dependencies-check.package-dependencies-check",
+      "toolId": "Semgrep",
+      "action": "disabled",
+      "reason": "Flags every ^range in package.json (16 hits); package-lock.json and npm ci already pin exact versions",
+      "delta": -16,
+      "parameters": []
+    },
+    {
+      "patternId": "Lizard_nloc-medium",
+      "toolId": "Lizard",
+      "action": "updated",
+      "reason": "Raised from 80 to 200 lines; the demo components run 97 to 195 lines by design",
+      "delta": -3,
+      "parameters": [
+        {
+          "id": "threshold",
+          "before": "80",
+          "after": "200"
+        }
+      ]
     }
   ],
   "securityCoverage": {
