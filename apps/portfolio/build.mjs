@@ -17,6 +17,15 @@ export const NAV = [
   { href: "/contact/", label: "Contact", key: "contact" },
 ];
 
+/** Escapes text for use inside HTML text or a double-quoted attribute. */
+export function esc(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 /** Splits a page file into its JSON header and HTML body. */
 export function parsePage(source, file) {
   const match = source.match(/^<!--(\{[\s\S]*?\})-->\s*/);
@@ -29,20 +38,21 @@ export function parsePage(source, file) {
 }
 
 export function layout({ title, description, nav }, body) {
-  const fullTitle = nav === "home" ? SITE_NAME : `${title} | ${SITE_NAME}`;
-  const links = NAV.map(
-    (item) =>
-      `<li><a href="${item.href}"${item.key === nav ? ' aria-current="page"' : ""}>${item.label}</a></li>`,
-  ).join("\n          ");
+  const fullTitle = esc(nav === "home" ? SITE_NAME : `${title} | ${SITE_NAME}`);
+  const desc = esc(description);
+  const links = NAV.map((item) => {
+    const current = item.key === nav ? ' aria-current="page"' : "";
+    return "<li><a href=\"" + esc(item.href) + "\"" + current + ">" + esc(item.label) + "</a></li>";
+  }).join("\n          ");
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${fullTitle}</title>
-  <meta name="description" content="${description}">
+  <meta name="description" content="${desc}">
   <meta property="og:title" content="${fullTitle}">
-  <meta property="og:description" content="${description}">
+  <meta property="og:description" content="${desc}">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

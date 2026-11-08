@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { NAV, layout, parsePage } from "../build.mjs";
 
@@ -56,4 +56,9 @@ test("parsePage rejects a page without a header", () => {
 test("layout marks the home page title without a suffix", () => {
   const html = layout({ title: "Home", description: "d", nav: "home" }, "<h1>x</h1>");
   assert.match(html, /<title>Graham O’Neill<\/title>/);
+});
+
+test("layout escapes quotes and angle brackets in the description", () => {
+  const html = layout({ title: "T", description: 'Say "hi" <b>', nav: "work" }, "<h1>x</h1>");
+  assert.match(html, /content="Say &quot;hi&quot; &lt;b&gt;"/);
 });
