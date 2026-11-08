@@ -121,7 +121,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .site-nav a:hover { border-bottom-color: var(--rule); }
 
-.site-nav a[aria-current="page"] {
+.site-nav [aria-current="page"] {
   border-bottom-color: var(--accent);
   font-weight: 600;
 }
@@ -369,9 +369,3 @@ p, li { max-width: var(--measure); }
   a { text-decoration: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    scroll-behavior: auto !important;
-    transition: none !important;
-  }
-}
