@@ -567,7 +567,7 @@ li {
   padding-left: 1.25rem;
 }
 
-.case li + li {
+.case li:not(:first-child) {
   margin-top: 0.25rem;
 }
 
@@ -605,8 +605,8 @@ li {
   padding-left: 1.25rem;
 }
 
-.more-list li + li,
-.help-list li + li {
+.more-list li:not(:first-child),
+.help-list li:not(:first-child) {
   margin-top: 0.75rem;
 }
 
