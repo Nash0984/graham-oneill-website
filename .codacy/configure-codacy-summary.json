@@ -1,0 +1,320 @@
+{
+  "summary": {
+    "enabledPatterns": {
+      "before": 1805,
+      "after": 1260
+    },
+    "enabledTools": {
+      "before": 9,
+      "after": 10
+    },
+    "issues": {
+      "before": 330,
+      "after": 107
+    },
+    "analysisRuntime": {
+      "before": 10669,
+      "after": 20313
+    }
+  },
+  "toolChanges": [
+    {
+      "toolId": "ESLint8",
+      "action": "disabled",
+      "reason": "Replaced by ESLint9 (flat-config generation); ESLint8 is end-of-life",
+      "patternsAffected": 150
+    },
+    {
+      "toolId": "ESLint9",
+      "action": "enabled",
+      "reason": "Current ESLint with React, jsx-a11y, security and sonarjs rules for the TS/React stack",
+      "patternsAffected": 482
+    },
+    {
+      "toolId": "Agentlinter",
+      "action": "disabled",
+      "reason": "No agent configuration files in the repository; analysed 0 files",
+      "patternsAffected": 102
+    },
+    {
+      "toolId": "PMD",
+      "action": "disabled",
+      "reason": "Replaced by PMD7",
+      "patternsAffected": 93
+    },
+    {
+      "toolId": "PMD7",
+      "action": "enabled",
+      "reason": "Current PMD for the XML/HTML files discovered",
+      "patternsAffected": 13
+    },
+    {
+      "toolId": "spectral",
+      "action": "enabled",
+      "reason": "JSON/YAML API-spec linting for discovered JSON",
+      "patternsAffected": 59
+    },
+    {
+      "toolId": "Checkov",
+      "action": "enabled",
+      "reason": "IaC security checks (wrangler/CI config)",
+      "patternsAffected": 67
+    }
+  ],
+  "patternChanges": [
+    {
+      "patternId": "ESLint9_react_jsx-indent",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Convention mismatch: rule config (e.g. 4-space JSX indent) contradicts the 2-space Prettier-style layout used in every file; react/ and @stylistic/ copies both disabled",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_@stylistic_jsx-indent",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Convention mismatch: rule config (e.g. 4-space JSX indent) contradicts the 2-space Prettier-style layout used in every file; react/ and @stylistic/ copies both disabled",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_react_react-in-jsx-scope",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Wrong for React 19 with tsconfig jsx=react-jsx; the automatic runtime needs no React import (291 false positives)",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_react_jsx-sort-props",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Convention mismatch: rule config (e.g. 4-space JSX indent) contradicts the 2-space Prettier-style layout used in every file; react/ and @stylistic/ copies both disabled",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_@stylistic_jsx-sort-props",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Convention mismatch: rule config (e.g. 4-space JSX indent) contradicts the 2-space Prettier-style layout used in every file; react/ and @stylistic/ copies both disabled",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_react_jsx-newline",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Convention mismatch: rule config (e.g. 4-space JSX indent) contradicts the 2-space Prettier-style layout used in every file; react/ and @stylistic/ copies both disabled",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_@stylistic_jsx-newline",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Convention mismatch: rule config (e.g. 4-space JSX indent) contradicts the 2-space Prettier-style layout used in every file; react/ and @stylistic/ copies both disabled",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_react_jsx-max-depth",
+      "toolId": "ESLint9",
+      "action": "updated",
+      "reason": "Raised max depth from 2 to 8; layout-heavy pages nest 4-6 levels by design",
+      "delta": 0,
+      "parameters": [
+        {
+          "id": "max",
+          "before": "2",
+          "after": "8"
+        }
+      ]
+    },
+    {
+      "patternId": "ESLint9_react_jsx-indent-props",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Convention mismatch: rule config (e.g. 4-space JSX indent) contradicts the 2-space Prettier-style layout used in every file; react/ and @stylistic/ copies both disabled",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_@stylistic_jsx-indent-props",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Convention mismatch: rule config (e.g. 4-space JSX indent) contradicts the 2-space Prettier-style layout used in every file; react/ and @stylistic/ copies both disabled",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_react_jsx-no-literals",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Convention mismatch: inline JSX text appears in 137 places across the site",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_react_jsx-max-props-per-line",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Convention mismatch: rule config (e.g. 4-space JSX indent) contradicts the 2-space Prettier-style layout used in every file; react/ and @stylistic/ copies both disabled",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_@stylistic_jsx-max-props-per-line",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Convention mismatch: rule config (e.g. 4-space JSX indent) contradicts the 2-space Prettier-style layout used in every file; react/ and @stylistic/ copies both disabled",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_react_jsx-one-expression-per-line",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Convention mismatch: rule config (e.g. 4-space JSX indent) contradicts the 2-space Prettier-style layout used in every file; react/ and @stylistic/ copies both disabled",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_@stylistic_jsx-one-expression-per-line",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Convention mismatch: rule config (e.g. 4-space JSX indent) contradicts the 2-space Prettier-style layout used in every file; react/ and @stylistic/ copies both disabled",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "Stylelint_color-no-hex",
+      "toolId": "Stylelint",
+      "action": "disabled",
+      "reason": "Design tokens are defined as hex values in the theme files",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_react_forbid-component-props",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Convention mismatch: the codebase passes className to components throughout",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_react_jsx-no-bind",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Duplicate of react-perf inline-function rule; inline handlers are the project convention",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_react-perf_jsx-no-new-function-as-prop",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Convention mismatch: inline handlers used throughout; no measured render cost",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_react-perf_jsx-no-new-object-as-prop",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Convention mismatch: inline style/option objects used throughout",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_react_jsx-filename-extension",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Rule rejects .tsx files, which is where this TypeScript project keeps all JSX",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_react_prefer-read-only-props",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Style preference; props are not mutated anywhere in the codebase",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "Stylelint_scss_comment-no-loud",
+      "toolId": "Stylelint",
+      "action": "disabled",
+      "reason": "Block comments are the project's SCSS comment convention",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_react-perf_jsx-no-jsx-as-prop",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Convention mismatch: JSX passed as props by design (icons, slots)",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_react_require-default-props",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "TypeScript function components use parameter defaults; rule targets PropTypes",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_react_function-component-definition",
+      "toolId": "ESLint9",
+      "action": "disabled",
+      "reason": "Convention mismatch on component declaration style",
+      "delta": 0,
+      "parameters": []
+    },
+    {
+      "patternId": "ESLint9_security-node_detect-html-injection",
+      "toolId": "ESLint9",
+      "action": "enabled",
+      "reason": "Replaces ESLint8 xss/no-mixed-html HTML-injection coverage; ESLint9 has no equivalent rule",
+      "delta": 0,
+      "parameters": []
+    }
+  ],
+  "securityCoverage": {
+    "deduplication": [
+      "ESLint8 security rules replaced by identical ESLint9_security rules (detect-object-injection, detect-non-literal-fs-filename)",
+      "ESLint8_xss_no-mixed-html (30 hits, all on the escaping html`` tag in contact.ts) replaced by ESLint9_security-node_detect-html-injection plus 11 Semgrep XSS rules"
+    ],
+    "newCoverage": [
+      "ESLint9_security-node_detect-crlf (High, 2)",
+      "ESLint9_security-node_detect-insecure-randomness (High, 1)",
+      "ESLint9_sonarjs_pseudo-random (High, 1)",
+      "Checkov IaC security (67 patterns, 0 issues)"
+    ],
+    "noisyButKept": [
+      "ESLint9_security_detect-object-injection (13) kept per security guardrail",
+      "ESLint9_security_detect-non-literal-fs-filename (9, in portfolio build script) kept per guardrail"
+    ]
+  },
+  "keyImprovements": [
+    "Broad ESLint9 rule set cut from 4,138 to 107 findings by disabling 25 convention-mismatch and wrong-runtime rules",
+    "291 react-in-jsx-scope false positives removed: React 19 automatic JSX runtime makes the rule obsolete",
+    "ESLint8 and PMD upgraded to ESLint9 and PMD7; Agentlinter removed (0 files)",
+    "New High-severity security checks: CRLF injection, insecure randomness, HTML injection",
+    "Stylelint unit-allowed-list noise (270 hits on Cloud config) gone with the tailored Stylelint set"
+  ],
+  "localConfigTools": [],
+  "codacyYaml": null,
+  "importResults": null,
+  "cloudVerification": null,
+  "warnings": [
+    "Semgrep/Opengrep reports status 'partial' with 1 error and 0 issues on 72 files",
+    "Stylelint CssSyntaxError on apps/llc/src/styles/uswds-theme.scss:1 (SCSS parsed as CSS)",
+    "ESLint9 no-undef fires 3 times on Node .mjs files missing node globals"
+  ]
+}
