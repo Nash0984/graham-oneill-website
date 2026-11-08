@@ -233,6 +233,51 @@ li {
   margin-bottom: 0;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.75rem 0;
+}
+
+/* Lists of writing and roles */
+.plain-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.plain-list > li {
+  max-width: none;
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.plain-list > li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.plain-list p {
+  margin: 0.25rem 0 0;
+}
+
+.role-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.role-head h3 {
+  margin: 0;
+}
+
+.role ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
 /* Home hero */
 .hero {
   display: grid;
@@ -527,6 +572,7 @@ li {
 }
 
 .case-figure {
+  max-width: none;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -546,6 +592,7 @@ li {
 }
 
 .case-source {
+  max-width: none;
   margin-top: 1.25rem;
   padding-top: 0.9rem;
   border-top: 1px solid var(--rule);
@@ -561,44 +608,6 @@ li {
 .more-list li + li,
 .help-list li + li {
   margin-top: 0.75rem;
-}
-
-/* Lists of writing and roles */
-.plain-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.plain-list > li {
-  max-width: none;
-  padding: 1rem 0;
-  border-top: 1px solid var(--rule);
-}
-
-.plain-list > li:last-child {
-  border-bottom: 1px solid var(--rule);
-}
-
-.plain-list p {
-  margin: 0.25rem 0 0;
-}
-
-.role-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0 1rem;
-}
-
-.role-head h3 {
-  margin: 0;
-}
-
-.role ul {
-  margin: 0.5rem 0 0;
-  padding-left: 1.25rem;
 }
 
 /* Résumé */
@@ -622,13 +631,6 @@ li {
 }
 
 /* Buttons */
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 1.75rem 0;
-}
-
 .button {
   display: inline-block;
   background: var(--accent);
