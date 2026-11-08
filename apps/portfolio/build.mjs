@@ -56,7 +56,7 @@ export function layout({ title, description, nav }, body) {
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,600&display=swap">
   <link rel="stylesheet" href="/styles.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
@@ -79,7 +79,8 @@ ${body.trimEnd()}
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <p>Graham O’Neill · Philadelphia · <a href="mailto:graham.oneill@gmail.com">graham.oneill@gmail.com</a> · <a href="https://www.linkedin.com/in/grahamoneill1">LinkedIn</a></p>
+      <p class="footer-line">Graham O’Neill connects tax filing with safety-net eligibility.</p>
+      <p><a href="mailto:graham.oneill@gmail.com">graham.oneill@gmail.com</a> · <a href="https://www.linkedin.com/in/grahamoneill1">LinkedIn</a></p>
     </div>
   </footer>
 </body>
