@@ -311,7 +311,7 @@
   "localConfigTools": [],
   "codacyYaml": null,
   "importResults": {
-    "status": "completed_with_errors",
+    "status": "success",
     "toolsConfigured": 10,
     "toolsEnabled": [
       "Spectral",
@@ -319,40 +319,34 @@
       "Checkov",
       "PMD7"
     ],
-    "toolsDisabled": [],
-    "errors": [
-      {
-        "toolId": "Agentlinter",
-        "error": "Conflict (409)",
-        "detail": "Cannot disable a tool that is enabled by a standard"
-      },
-      {
-        "toolId": "PMD",
-        "error": "Conflict (409)",
-        "detail": "Cannot disable a tool that is enabled by a standard"
-      },
-      {
-        "toolId": "ESLint",
-        "error": "Conflict (409)",
-        "detail": "Cannot disable a tool that is enabled by a standard"
-      }
+    "toolsDisabled": [
+      "Agentlinter",
+      "PMD",
+      "ESLint",
+      "Biome",
+      "Oxlint",
+      "remark-lint"
     ],
+    "errors": [],
     "warnings": [
-      "Agentlinter, PMD and ESLint (8) stay enabled on Cloud through Coding Standard 'Standard 1'"
+      "Standard 1 unlinked from apsllccode only; qc_platform and jawnarch still follow it"
     ],
     "codingStandards": [
       "Standard 1"
     ],
-    "forceUsed": false
+    "forceUsed": true
   },
   "cloudVerification": {
     "reanalysisCompleted": true,
     "issuesBefore": 343,
     "issuesAfter": 159,
     "patternsDisabled": [],
-    "warnings": [
-      "ESLint8 rules enforced by Standard 1 still report on Cloud (e.g. no-confusing-void-expression +26, no-unused-vars +20); edit Standard 1 to remove them"
-    ]
+    "warnings": [],
+    "followUp": {
+      "issuesBefore": 92,
+      "issuesAfter": 22,
+      "note": "After unlinking Standard 1 and disabling the 6 tools outside this config, all ESLint 8 findings are gone; remaining Cloud issues come from Lizard and Opengrep only"
+    }
   },
   "warnings": [
     "Semgrep/Opengrep reports status 'partial' with 1 error and 0 issues on 72 files",
