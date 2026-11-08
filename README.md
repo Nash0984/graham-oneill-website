@@ -4,7 +4,7 @@ This repo holds two websites that deploy to the same Cloudflare account as two C
 
 | Folder | What it is | Pages project |
 | --- | --- | --- |
-| `apps/llc` | Applied Policy Systems LLC site (React, Vite, Tailwind, Pages Functions) | `applied-policy-systems` |
+| `apps/llc` | Applied Policy Systems LLC site (React, Vite, Tailwind, Pages Functions) | `apsllccode` |
 | `packages/shared` | Code used by more than one site. It holds no site branding. | none |
 
 A second app for the personal portfolio will be added under `apps/` in a later change.
@@ -44,7 +44,7 @@ The functions in `apps/llc/functions` run on Cloudflare Pages. Each file path is
 
 An endpoint returns HTTP 503 when its key is missing.
 
-## Cloudflare Pages settings for `applied-policy-systems`
+## Cloudflare Pages settings for `apsllccode`
 
 | Setting | Value |
 | --- | --- |
