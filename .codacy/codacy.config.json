@@ -1575,7 +1575,10 @@
           "patternId": "Stylelint_hue-degree-notation"
         },
         {
-          "patternId": "Stylelint_import-notation"
+          "patternId": "Stylelint_import-notation",
+          "parameters": {
+            "import-notation": "string"
+          }
         },
         {
           "patternId": "Stylelint_keyframe-selector-notation"
@@ -1689,7 +1692,10 @@
           "patternId": "Stylelint_scss_at-rule-conditional-no-parentheses"
         },
         {
-          "patternId": "Stylelint_scss_at-rule-no-unknown"
+          "patternId": "Stylelint_scss_at-rule-no-unknown",
+          "parameters": {
+            "at-rule-no-unknown": "[true,{\"ignoreAtRules\":[\"theme\",\"custom-variant\",\"custom-utility\",\"utility\",\"variant\",\"source\",\"plugin\",\"config\",\"apply\",\"reference\",\"tailwind\"]}]"
+          }
         },
         {
           "patternId": "Stylelint_scss_at-use-no-redundant-alias"
@@ -1842,7 +1848,10 @@
           "patternId": "Stylelint_selector-attribute-quotes"
         },
         {
-          "patternId": "Stylelint_selector-class-pattern"
+          "patternId": "Stylelint_selector-class-pattern",
+          "parameters": {
+            "selector-class-pattern": "[\"^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$\",{\"message\":\"Expected class selector to be kebab-case BEM (block__element--modifier)\"}]"
+          }
         },
         {
           "patternId": "Stylelint_selector-combinator-allowed-list"
