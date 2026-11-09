@@ -1,6 +1,8 @@
 // Builds the portfolio into dist/ with no dependencies.
 // Each file in pages/ starts with a JSON header between <!--{ and }--> that sets
-// title, description and nav (the menu item to mark as current). The rest is the page body.
+// title, description and nav (the menu item to mark as current, or "none"). An optional
+// "noindex": true adds a robots noindex meta. The rest is the page body.
+// pages/404.html builds to dist/404.html, which Cloudflare Pages serves for missing paths.
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -37,7 +39,7 @@ export function parsePage(source, file) {
   return { meta, body: source.slice(match[0].length) };
 }
 
-export function layout({ title, description, nav }, body) {
+export function layout({ title, description, nav, noindex }, body) {
   const fullTitle = esc(nav === "home" ? SITE_NAME : `${title} | ${SITE_NAME}`);
   const desc = esc(description);
   const links = NAV.map((item) => {
@@ -50,7 +52,7 @@ export function layout({ title, description, nav }, body) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${fullTitle}</title>
-  <meta name="description" content="${desc}">
+  <meta name="description" content="${desc}">${noindex ? '\n  <meta name="robots" content="noindex">' : ""}
   <meta property="og:title" content="${fullTitle}">
   <meta property="og:description" content="${desc}">
   <meta property="og:type" content="website">
@@ -80,7 +82,10 @@ ${body.trimEnd()}
   <footer class="site-footer">
     <div class="wrap">
       <p class="footer-line">Graham O’Neill connects tax filing with safety-net eligibility.</p>
-      <p><a href="mailto:graham.oneill@gmail.com">graham.oneill@gmail.com</a> · <a href="https://www.linkedin.com/in/grahamoneill1">LinkedIn</a></p>
+      <ul class="footer-links">
+        <li><a href="mailto:graham.oneill@gmail.com">graham.oneill@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/grahamoneill1">LinkedIn</a></li>
+      </ul>
     </div>
   </footer>
 </body>
@@ -97,7 +102,8 @@ function build() {
   for (const file of readdirSync(pagesDir).filter((f) => f.endsWith(".html"))) {
     const { meta, body } = parsePage(readFileSync(join(pagesDir, file), "utf8"), file);
     const name = file.replace(/\.html$/, "");
-    const target = name === "index" ? join(out, "index.html") : join(out, name, "index.html");
+    const target =
+      name === "index" ? join(out, "index.html") : name === "404" ? join(out, "404.html") : join(out, name, "index.html");
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, layout(meta, body));
   }

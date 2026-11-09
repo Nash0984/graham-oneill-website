@@ -6,6 +6,8 @@ import { NAV, layout, parsePage } from "../build.mjs";
 
 const dist = new URL("../dist/", import.meta.url).pathname;
 const pages = NAV.map((n) => (n.href === "/" ? "index.html" : join(n.href.slice(1), "index.html")));
+const allPages = [...pages, "404.html"];
+const read = (file) => readFileSync(join(dist, file), "utf8");
 
 test("every menu item has a built page", () => {
   for (const file of pages) assert.ok(existsSync(join(dist, file)), `${file} missing`);
@@ -30,7 +32,7 @@ test("exactly one menu item is marked current on each page", () => {
 });
 
 test("internal links point at pages that exist", () => {
-  for (const file of pages) {
+  for (const file of allPages) {
     const html = readFileSync(join(dist, file), "utf8");
     for (const [, href] of html.matchAll(/href="(\/[^"#]*)"/g)) {
       const target = href.endsWith("/") ? join(dist, href, "index.html") : join(dist, href);
@@ -40,13 +42,33 @@ test("internal links point at pages that exist", () => {
 });
 
 test("pages carry no phone number and no Applied Policy Systems branding outside the résumé line", () => {
-  for (const file of pages) {
+  for (const file of allPages) {
     const html = readFileSync(join(dist, file), "utf8");
     assert.doesNotMatch(html, /\(\d{3}\)\s*\d{3}-\d{4}|\d{3}-\d{3}-\d{4}/, `${file} shows a phone number`);
     const aps = (html.match(/Applied Policy Systems/g) || []).length;
     assert.ok(file.startsWith("resume") ? aps <= 1 : aps === 0, `${file} mentions Applied Policy Systems ${aps} times`);
     assert.doesNotMatch(html, /appliedpolicysystems\.com/, `${file} links to the LLC domain`);
   }
+});
+
+test("the 404 page shares the layout: same header, menu, footer, fonts and skip link", () => {
+  const home = read("index.html");
+  const page = read("404.html");
+  const part = (html, re) => (html.match(re) || [""])[0].replace(/ aria-current="page"/g, "");
+  const header = /<header class="site-header">[\s\S]*?<\/header>/;
+  const footer = /<footer class="site-footer">[\s\S]*?<\/footer>/;
+  const head = /<link rel="stylesheet"[\s\S]*?<link rel="icon"[^>]*>/;
+  assert.ok(part(home, header), "home has a site header");
+  assert.strictEqual(part(page, header), part(home, header), "404 header differs from home");
+  assert.strictEqual(part(page, footer), part(home, footer), "404 footer differs from home");
+  assert.strictEqual(part(page, head), part(home, head), "404 loads different styles or fonts");
+  assert.match(page, /href="#main"/);
+  assert.match(page, /<main id="main">\s*<div class="wrap">/);
+  assert.match(page, /<meta name="robots" content="noindex">/);
+  assert.match(page, /<h1>Page not found<\/h1>/);
+  assert.match(page, /<a class="button" href="\/">/);
+  assert.strictEqual((page.match(/aria-current="page"/g) || []).length, 0, "404 marks no menu item current");
+  assert.doesNotMatch(home, /name="robots"/, "only the 404 page is noindex");
 });
 
 test("parsePage rejects a page without a header", () => {
