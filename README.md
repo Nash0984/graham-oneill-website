@@ -4,7 +4,7 @@ This repo holds two websites that deploy to the same Cloudflare account as two C
 
 | Folder | What it is | Pages project |
 | --- | --- | --- |
-| `apps/llc` | Applied Policy Systems LLC site (React, Vite, Tailwind, Pages Functions) | `apsllccode` |
+| `apps/llc` | Applied Policy Systems LLC site (React, Vite, USWDS, Pages Functions) | `apsllccode` |
 | `apps/portfolio` | Graham O’Neill’s personal portfolio (static HTML, built by `build.mjs`) | `grahamoneill` |
 | `apps/mailer` | Worker that emails the site owner. It has no public URL. | Worker `aps-mailer` |
 | `packages/shared` | Code used by more than one site. It holds no site branding. | none |
