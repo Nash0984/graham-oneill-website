@@ -71,6 +71,19 @@ test("the 404 page shares the layout: same header, menu, footer, fonts and skip 
   assert.doesNotMatch(home, /name="robots"/, "only the 404 page is noindex");
 });
 
+test("the contact action has one name and mailto links show the address", () => {
+  for (const file of allPages) {
+    const html = read(file);
+    assert.doesNotMatch(html, />\s*(Email me|Let’s talk|Let's talk)\s*</, `${file} uses another name for Get in touch`);
+    for (const [, addr, text] of html.matchAll(/href="mailto:([^"]+)"[^>]*>([^<]*)</g)) {
+      assert.strictEqual(text.trim(), addr, `${file}: mailto link text should be the address`);
+    }
+    for (const [, text] of html.matchAll(/href="\/contact\/"[^>]*>([^<]*)</g)) {
+      assert.ok(["Get in touch", "Contact"].includes(text.trim()), `${file}: /contact/ link reads "${text.trim()}"`);
+    }
+  }
+});
+
 test("parsePage rejects a page without a header", () => {
   assert.throws(() => parsePage("<h1>x</h1>", "bad.html"), /missing/);
 });

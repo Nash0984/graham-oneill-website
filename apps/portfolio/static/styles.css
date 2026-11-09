@@ -603,6 +603,15 @@ li {
   font-size: 1.15rem;
 }
 
+.focus-label {
+  margin: 1.5rem 0 0.25rem;
+}
+
+.focus {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
 /* Buttons */
 .button {
   background: var(--accent);
