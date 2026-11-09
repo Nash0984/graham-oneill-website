@@ -15,6 +15,25 @@ npm run lint
 | `apps/mailer` | The mail Worker's validation and send path |
 | `apps/portfolio` | The built HTML, including that it never links to or brands the LLC site |
 
+## Test coverage
+
+```sh
+npm run coverage
+```
+
+`npm run coverage` runs the tests of all 3 workspaces with Node's built-in coverage and writes `coverage/lcov.info`. File paths in the report start at the repository root, which Codacy needs. `coverage/` is git-ignored.
+
+On 9 November 2026, 81 tests passed with 84.6% line coverage (940 of 1,111 lines). The report covers only the files the tests load. React pages that no test imports are not in it.
+
+The "Tests and coverage" workflow (`.github/workflows/coverage.yml`) runs `npm run lint` and `npm run coverage` on every push and pull request. It then uploads the report to Codacy when the repository secret `CODACY_PROJECT_TOKEN` is set.
+
+{% hint style="warning" %}
+Coverage reaches Codacy only when both of these hold:
+
+* GitHub Actions can start jobs for this private repository. A billing problem or a spending limit of 0 makes every job end within seconds, before any step runs.
+* `CODACY_PROJECT_TOKEN` holds the repository API token from Codacy (Repository settings, then Coverage). An account API token does not work for coverage uploads.
+{% endhint %}
+
 ## Codacy
 
 Codacy analyses every pull request and posts a quality gate result on it. The gate allows 0 new issues of minor severity or above.
