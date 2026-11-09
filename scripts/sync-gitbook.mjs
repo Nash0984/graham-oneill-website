@@ -109,11 +109,28 @@ async function getRevision(revisionId) {
   return parse(res, 'get revision');
 }
 
+// GitBook expects the description as a rich-text document, not a string.
+function richText(text) {
+  return {
+    object: 'document',
+    data: { schemaVersion: 9, schemaType: 'basic' },
+    nodes: [
+      {
+        object: 'block',
+        type: 'paragraph',
+        isVoid: false,
+        data: {},
+        nodes: [{ object: 'text', leaves: [{ object: 'leaf', text, marks: [] }] }],
+      },
+    ],
+  };
+}
+
 async function createChangeRequest(subject, description) {
   const res = await fetch(`${API}/spaces/${SPACE_ID}/change-requests`, {
     method: 'POST',
     headers: authHeaders(true),
-    body: JSON.stringify({ subject, description }),
+    body: JSON.stringify({ subject, description: richText(description) }),
   });
   return parse(res, 'create change request');
 }
