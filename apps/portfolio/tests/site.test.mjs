@@ -84,6 +84,21 @@ test("the contact action has one name and mailto links show the address", () => 
   }
 });
 
+test("no page, stylesheet or header rule requests Google Fonts; font files are on the site", () => {
+  const google = /fonts\.(googleapis|gstatic)\.com/;
+  for (const file of [...allPages, "styles.css", "_headers"]) {
+    assert.doesNotMatch(read(file), google, `${file} requests Google Fonts`);
+  }
+  const css = read("styles.css");
+  const fonts = [...css.matchAll(/url\("(\/fonts\/[^"]+\.woff2)"\)/g)].map((m) => m[1]);
+  assert.ok(fonts.length > 0, "styles.css declares @font-face files");
+  assert.match(css, /font-display: swap/);
+  for (const href of fonts) assert.ok(existsSync(join(dist, href)), `${href} missing`);
+  for (const [, href] of read("index.html").matchAll(/<link rel="preload" href="([^"]+)" as="font"/g)) {
+    assert.ok(fonts.includes(href), `preload ${href} is not a declared font`);
+  }
+});
+
 test("parsePage rejects a page without a header", () => {
   assert.throws(() => parsePage("<h1>x</h1>", "bad.html"), /missing/);
 });

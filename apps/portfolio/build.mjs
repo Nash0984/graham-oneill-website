@@ -56,9 +56,8 @@ export function layout({ title, description, nav, noindex }, body) {
   <meta property="og:title" content="${fullTitle}">
   <meta property="og:description" content="${desc}">
   <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,600&display=swap">
+  <link rel="preload" href="/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
@@ -86,6 +85,7 @@ ${body.trimEnd()}
         <li><a href="mailto:graham.oneill@gmail.com">graham.oneill@gmail.com</a></li>
         <li><a href="https://www.linkedin.com/in/grahamoneill1">LinkedIn</a></li>
       </ul>
+      <p>No tracking, no cookies.</p>
     </div>
   </footer>
 </body>

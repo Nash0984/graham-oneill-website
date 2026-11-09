@@ -1,6 +1,37 @@
 /* Graham O'Neill portfolio. One stylesheet, no build step.
    Warm paper palette with rust, green, ochre and plum accents.
    Text colors meet WCAG 2.1 AA contrast in both themes. */
+
+/* Fonts are hosted on this site; no request goes to Google.
+   Files are the latin subsets Google Fonts served on 2026-11-09 for
+   Source Sans 3 (v20, variable weight 400 to 700) and Source Serif 4
+   (v15, weight 600, roman and italic). Both are by Adobe under the SIL
+   Open Font License 1.1: see /fonts/OFL-source-sans-3.txt and
+   /fonts/OFL-source-serif-4.txt. */
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/source-sans-3-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-italic-latin.woff2") format("woff2");
+}
+
 :root {
   --bg: #f6f1e8;
   --surface: #fffdf8;
