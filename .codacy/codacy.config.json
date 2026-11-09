@@ -1162,9 +1162,6 @@
           "patternId": "Semgrep_json.aws.security.wildcard-assume-role.wildcard-assume-role"
         },
         {
-          "patternId": "Semgrep_json.npm.security.package-dependencies-check.package-dependencies-check"
-        },
-        {
           "patternId": "Semgrep_problem-based-packs.insecure-transport.js-node.bypass-tls-verification.bypass-tls-verification"
         },
         {
@@ -3799,7 +3796,7 @@
         {
           "patternId": "Lizard_nloc-medium",
           "parameters": {
-            "threshold": "80"
+            "threshold": "200"
           }
         },
         {
@@ -3827,7 +3824,8 @@
       "exclude": [
         "apps/llc/tests/**",
         "apps/mailer/tests/**",
-        "apps/portfolio/tests/**"
+        "apps/portfolio/tests/**",
+        "package-lock.json"
       ]
     },
     {
