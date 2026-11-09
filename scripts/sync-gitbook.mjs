@@ -18,7 +18,7 @@
  *                  Never commit it. Never print it.
  */
 
-import { createHash } from 'node:crypto';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,6 +34,8 @@ const PUBLIC_BASE = 'https://aps-llc.gitbook.io/aps-docs-1';
 const CHECK_PATHS = ['', 'getting-started', 'deployment', 'api-reference', 'demo-tools', 'code-quality'];
 
 // Repo file name to GitBook page id. Page ids are stable; do not change them.
+// These are public GitBook page identifiers, not credentials.
+// nosemgrep: Semgrep_generic.secrets.gitleaks.generic-api-key.generic-api-key
 const PAGE_MAP = {
   'README.md': '6XcQE3PlC4FlVnNzzmoH',
   'getting-started.md': 'GaPbdYzMHb0pC3mWTy8p',
@@ -65,6 +67,12 @@ function hashDocs(docs) {
   return h.digest('hex');
 }
 
+// Constant-time comparison. The hashes cover public docs, so this is hygiene, not a secret check.
+function sameHash(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  return timingSafeEqual(Buffer.from(a), Buffer.from(b));
+}
+
 // Converts a repo page for GitBook: drops the leading "# " title (GitBook sets
 // the title from the page), rewrites links to other docs as /pages/<id>.
 function toGitBookMarkdown(text) {
@@ -85,6 +93,8 @@ function changesFrom(docs) {
 
 async function gitbook(method, path, body) {
   const token = process.env.GITBOOK_TOKEN;
+  // Only constant paths reach this function. The host is fixed to API.
+  // nosemgrep: Semgrep_rules_lgpl_javascript_ssrf_rule-node-ssrf
   const res = await fetch(`${API}${path}`, {
     method,
     headers: {
@@ -102,6 +112,8 @@ async function checkPublished() {
   const failures = [];
   for (const p of CHECK_PATHS) {
     const url = `${PUBLIC_BASE}/${p}`;
+    // CHECK_PATHS is a fixed list in this file. The host is fixed to PUBLIC_BASE.
+    // nosemgrep: Semgrep_rules_lgpl_javascript_ssrf_rule-node-ssrf
     const res = await fetch(url, { redirect: 'follow' });
     if (res.status !== 200) failures.push(`${url} returned HTTP ${res.status}`);
   }
@@ -119,7 +131,7 @@ async function main() {
     // No lock file yet. Treat as never synced.
   }
 
-  if (hash === lastHash) {
+  if (sameHash(hash, lastHash)) {
     console.log('GitBook is up to date with docs/. Nothing to do.');
     return;
   }
