@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Syncs the six pages in docs/ to the GitBook space "APS sites (apsllccode)".
+ * Syncs the pages in docs/ to the GitBook space "APS sites (apsllccode)".
  *
  * The space has no Git Sync, so this script is the sync. It reads docs/*.md,
- * opens a GitBook change request, updates the pages, merges it, and checks
- * that the published site answers HTTP 200.
+ * looks up each page id from the live space, opens a GitBook change request,
+ * updates the pages, merges it, and checks that the published site answers HTTP 200.
  *
  * Usage:
  *   GITBOOK_TOKEN=... node scripts/sync-gitbook.mjs            # dry run (default)
@@ -28,34 +28,42 @@ const DOCS_DIR = join(ROOT, 'docs');
 const LOCK_FILE = join(ROOT, 'scripts', 'gitbook-sync.lock.json');
 
 const API = 'https://api.gitbook.com/v1';
-const ORG_ID = '6wG4rGI7LRv6k701O4y5';
 const SPACE_ID = 'bsAW6Zw1RLMHEQ5f9NYm';
-const PUBLIC_BASE = 'https://aps-llc.gitbook.io/aps-docs-1';
-const CHECK_PATHS = ['', 'getting-started', 'deployment', 'api-reference', 'demo-tools', 'code-quality'];
 
-// Repo file name to GitBook page id. Page ids are stable; do not change them.
-// These are public GitBook page identifiers, not credentials.
-const PAGE_MAP = {
-  'README.md': '6XcQE3PlC4FlVnNzzmoH',
-  'getting-started.md': 'GaPbdYzMHb0pC3mWTy8p',
-  'deployment.md': 'c4vpUPWdzM9ZaFWfwN38',
-  'api.md': 'WJA33ZQgrhUTFl0Wja63',
-  'demos.md': 'NOOTrDrncxrEkNrn2nuO',
-  'code-quality.md': 'nZKMUMEP1hDkD3hpFWxc',
+// Repo file name to the page path in GitBook. Page ids are looked up at run time.
+const PAGE_PATHS = {
+  'README.md': 'applied-policy-systems-sites',
+  'getting-started.md': 'getting-started',
+  'deployment.md': 'deployment',
+  'api.md': 'api-reference',
+  'demos.md': 'demo-tools',
+  'code-quality.md': 'code-quality',
 };
+
+// Published URLs that must return HTTP 200 after a merge.
+const PUBLIC_CHECK_URLS = [
+  'https://aps-llc.gitbook.io/aps-docs-1/',
+  'https://aps-llc.gitbook.io/aps-docs-1/getting-started',
+  'https://aps-llc.gitbook.io/aps-docs-1/deployment',
+  'https://aps-llc.gitbook.io/aps-docs-1/api-reference',
+  'https://aps-llc.gitbook.io/aps-docs-1/demo-tools',
+  'https://aps-llc.gitbook.io/aps-docs-1/code-quality',
+];
 
 const apply = process.argv.includes('--apply');
 
 async function readDocs() {
   // SUMMARY.md is the Git navigation file. GitBook builds its own navigation, so it is not a page.
   const files = (await readdir(DOCS_DIR)).filter((f) => f.endsWith('.md') && f !== 'SUMMARY.md').sort();
+  for (const file of files) {
+    if (!PAGE_PATHS[file]) throw new Error(`docs/${file} has no GitBook page path in PAGE_PATHS`);
+  }
+  for (const file of Object.keys(PAGE_PATHS)) {
+    if (!files.includes(file)) throw new Error(`PAGE_PATHS lists ${file}, which is missing from docs/`);
+  }
   const docs = [];
   for (const file of files) {
-    if (!PAGE_MAP[file]) throw new Error(`docs/${file} has no page id in PAGE_MAP`);
     docs.push({ file, text: await readFile(join(DOCS_DIR, file), 'utf8') });
-  }
-  for (const file of Object.keys(PAGE_MAP)) {
-    if (!files.includes(file)) throw new Error(`PAGE_MAP lists ${file}, which is missing from docs/`);
   }
   return docs;
 }
@@ -72,50 +80,91 @@ function sameHash(a, b) {
   return timingSafeEqual(Buffer.from(a), Buffer.from(b));
 }
 
+function authHeaders(withBody) {
+  const headers = { Authorization: `Bearer ${process.env.GITBOOK_TOKEN}` };
+  if (withBody) headers['Content-Type'] = 'application/json';
+  return headers;
+}
+
+async function parse(res, label) {
+  const text = await res.text();
+  if (!res.ok) throw new Error(`${label} failed: HTTP ${res.status} ${text.slice(0, 300)}`);
+  return text ? JSON.parse(text) : {};
+}
+
+async function getSpace() {
+  const res = await fetch(`${API}/spaces/${SPACE_ID}`, { headers: authHeaders(false) });
+  return parse(res, 'get space');
+}
+
+async function getRevision(revisionId) {
+  const res = await fetch(`${API}/spaces/${SPACE_ID}/revisions/${revisionId}`, { headers: authHeaders(false) });
+  return parse(res, 'get revision');
+}
+
+async function createChangeRequest(subject, description) {
+  const res = await fetch(`${API}/spaces/${SPACE_ID}/change-requests`, {
+    method: 'POST',
+    headers: authHeaders(true),
+    body: JSON.stringify({ subject, description }),
+  });
+  return parse(res, 'create change request');
+}
+
+async function updateContent(changeRequestId, changes) {
+  const res = await fetch(`${API}/spaces/${SPACE_ID}/change-requests/${changeRequestId}/content?compat=false`, {
+    method: 'POST',
+    headers: authHeaders(true),
+    body: JSON.stringify({ changes }),
+  });
+  return parse(res, 'update change request content');
+}
+
+async function mergeChangeRequest(changeRequestId) {
+  const res = await fetch(`${API}/spaces/${SPACE_ID}/change-requests/${changeRequestId}/merge`, {
+    method: 'POST',
+    headers: authHeaders(true),
+    body: JSON.stringify({}),
+  });
+  return parse(res, 'merge change request');
+}
+
+function flattenPages(pages) {
+  return pages.flatMap((p) => [p, ...flattenPages(p.pages ?? [])]);
+}
+
+// Reads the live space revision and returns { 'README.md': '<page id>', ... }.
+async function resolvePageIds() {
+  const space = await getSpace();
+  const revision = await getRevision(space.revision);
+  const idByPath = new Map(flattenPages(revision.pages ?? []).map((p) => [p.path, p.id]));
+  const ids = {};
+  for (const [file, path] of Object.entries(PAGE_PATHS)) {
+    const id = idByPath.get(path);
+    if (!id) throw new Error(`GitBook has no page at path "${path}" for docs/${file}`);
+    ids[file] = id;
+  }
+  return ids;
+}
+
 // Converts a repo page for GitBook: drops the leading "# " title (GitBook sets
 // the title from the page), rewrites links to other docs as /pages/<id>.
-function toGitBookMarkdown(text) {
+function toGitBookMarkdown(text, ids) {
   const body = text.replace(/^# [^\n]*\n+/, '');
-  return body.replace(/\]\(([^)\s]+\.md)\)/g, (match, target) => {
-    const id = PAGE_MAP[target];
-    return id ? `](/pages/${id})` : match;
-  });
+  return body.replace(/\]\(([^)\s]+\.md)\)/g, (match, target) => (ids[target] ? `](/pages/${ids[target]})` : match));
 }
 
-function changesFrom(docs) {
+function changesFrom(docs, ids) {
   return docs.map(({ file, text }) => ({
     operation: 'update_page',
-    page: PAGE_MAP[file],
-    document: { markdown: toGitBookMarkdown(text) },
+    page: ids[file],
+    document: { markdown: toGitBookMarkdown(text, ids) },
   }));
-}
-
-// Only the space and change-request endpoints this script uses are allowed.
-const ALLOWED_PATH = /^\/spaces\/[A-Za-z0-9]+\/change-requests(\/[A-Za-z0-9]+(\/(content|merge))?)?(\?compat=false)?$/;
-
-async function gitbook(method, path, body) {
-  const token = process.env.GITBOOK_TOKEN;
-  if (!ALLOWED_PATH.test(path)) throw new Error(`Refusing unexpected API path: ${path}`);
-  const url = new URL(`${API}${path}`);
-  if (url.origin !== new URL(API).origin) throw new Error('Refusing request outside the GitBook API host.');
-  const res = await fetch(url, {
-    method,
-    headers: {
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json',
-    },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  const text = await res.text();
-  if (!res.ok) throw new Error(`${method} ${path} failed: HTTP ${res.status} ${text.slice(0, 300)}`);
-  return text ? JSON.parse(text) : {};
 }
 
 async function checkPublished() {
   const failures = [];
-  for (const p of CHECK_PATHS) {
-    const url = `${PUBLIC_BASE}/${p}`;
-    // CHECK_PATHS is a fixed list in this file. The host is fixed to PUBLIC_BASE.
+  for (const url of PUBLIC_CHECK_URLS) {
     const res = await fetch(url, { redirect: 'follow' });
     if (res.status !== 200) failures.push(`${url} returned HTTP ${res.status}`);
   }
@@ -139,7 +188,7 @@ async function main() {
   }
 
   console.log(`docs/ changed since last sync (${docs.length} pages).`);
-  for (const { file } of docs) console.log(`  update ${file} -> page ${PAGE_MAP[file]}`);
+  for (const { file } of docs) console.log(`  update ${file} -> ${PAGE_PATHS[file]}`);
 
   if (!apply) {
     console.log('Dry run. Re-run with --apply to write to GitBook.');
@@ -147,23 +196,21 @@ async function main() {
   }
   if (!process.env.GITBOOK_TOKEN) throw new Error('GITBOOK_TOKEN is not set.');
 
-  const cr = await gitbook('POST', `/spaces/${SPACE_ID}/change-requests`, {
-    subject: `Sync docs from apsllccode main (${hash.slice(0, 7)})`,
-    description: 'Automated sync of the docs/ folder. Source: scripts/sync-gitbook.mjs.',
-  });
-  const crId = cr.id;
-  console.log(`Opened change request ${cr.number ?? ''} (${crId}).`);
+  const ids = await resolvePageIds();
+  const cr = await createChangeRequest(
+    `Sync docs from apsllccode main (${hash.slice(0, 7)})`,
+    'Automated sync of the docs/ folder. Source: scripts/sync-gitbook.mjs.',
+  );
+  console.log(`Opened change request ${cr.number ?? ''} (${cr.id}).`);
 
   try {
-    await gitbook('POST', `/spaces/${SPACE_ID}/change-requests/${crId}/content?compat=false`, {
-      changes: changesFrom(docs),
-    });
+    await updateContent(cr.id, changesFrom(docs, ids));
     console.log('Updated pages in the change request.');
 
-    await gitbook('POST', `/spaces/${SPACE_ID}/change-requests/${crId}/merge`, {});
+    await mergeChangeRequest(cr.id);
     console.log('Merged the change request into the live space.');
   } catch (err) {
-    console.error(`Sync failed. Change request ${crId} is left open for review.`);
+    console.error(`Sync failed. Change request ${cr.id} is left open for review.`);
     throw err;
   }
 
@@ -175,8 +222,8 @@ async function main() {
   }
 
   await writeFile(LOCK_FILE, JSON.stringify({ sha256: hash, pages: docs.length }, null, 2) + '\n');
-  console.log(`Published site checked: ${CHECK_PATHS.length} paths return HTTP 200.`);
-  console.log(`Lock file updated. Commit scripts/gitbook-sync.lock.json.`);
+  console.log(`Published site checked: ${PUBLIC_CHECK_URLS.length} URLs return HTTP 200.`);
+  console.log('Lock file updated. Commit scripts/gitbook-sync.lock.json.');
 }
 
 main().catch((err) => {
