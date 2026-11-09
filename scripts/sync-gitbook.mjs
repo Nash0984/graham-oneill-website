@@ -80,6 +80,13 @@ function sameHash(a, b) {
   return timingSafeEqual(Buffer.from(a), Buffer.from(b));
 }
 
+// GitBook ids are alphanumeric. Reject anything else, then URL-encode it.
+function pathId(value) {
+  const id = String(value);
+  if (!/^[A-Za-z0-9_-]+$/.test(id)) throw new Error('Unexpected GitBook id format.');
+  return encodeURIComponent(id);
+}
+
 function authHeaders(withBody) {
   const headers = { Authorization: `Bearer ${process.env.GITBOOK_TOKEN}` };
   if (withBody) headers['Content-Type'] = 'application/json';
@@ -98,7 +105,7 @@ async function getSpace() {
 }
 
 async function getRevision(revisionId) {
-  const res = await fetch(`${API}/spaces/${SPACE_ID}/revisions/${revisionId}`, { headers: authHeaders(false) });
+  const res = await fetch(`${API}/spaces/${SPACE_ID}/revisions/${pathId(revisionId)}`, { headers: authHeaders(false) });
   return parse(res, 'get revision');
 }
 
@@ -112,7 +119,7 @@ async function createChangeRequest(subject, description) {
 }
 
 async function updateContent(changeRequestId, changes) {
-  const res = await fetch(`${API}/spaces/${SPACE_ID}/change-requests/${changeRequestId}/content?compat=false`, {
+  const res = await fetch(`${API}/spaces/${SPACE_ID}/change-requests/${pathId(changeRequestId)}/content?compat=false`, {
     method: 'POST',
     headers: authHeaders(true),
     body: JSON.stringify({ changes }),
@@ -121,7 +128,7 @@ async function updateContent(changeRequestId, changes) {
 }
 
 async function mergeChangeRequest(changeRequestId) {
-  const res = await fetch(`${API}/spaces/${SPACE_ID}/change-requests/${changeRequestId}/merge`, {
+  const res = await fetch(`${API}/spaces/${SPACE_ID}/change-requests/${pathId(changeRequestId)}/merge`, {
     method: 'POST',
     headers: authHeaders(true),
     body: JSON.stringify({}),
