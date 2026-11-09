@@ -15,6 +15,18 @@ npm run lint
 | `apps/mailer` | The mail Worker's validation and send path |
 | `apps/portfolio` | The built HTML, including that it never links to or brands the LLC site |
 
+## Test coverage
+
+```sh
+npm run coverage
+```
+
+`npm run coverage` runs the tests of all 3 workspaces with Node's built-in coverage and writes `coverage/lcov.info`. File paths in the report start at the repository root, which Codacy needs. `coverage/` is git-ignored.
+
+On 9 November 2026, 81 tests passed with 84.6% line coverage (940 of 1,111 lines). The report covers only the files the tests load. React pages that no test imports are not in it.
+
+Coverage is measured locally. The repository runs no CI pipeline, because GitHub Actions is not available for it, so no coverage report is uploaded to Codacy. Codacy's "Coverage" metric stays "not set up".
+
 ## Codacy
 
 Codacy analyses every pull request and posts a quality gate result on it. The gate allows 0 new issues of minor severity or above.
