@@ -135,3 +135,19 @@ test("build writes every page and the static files into the target folder", () =
     rmSync(target, { recursive: true, force: true });
   }
 });
+
+/** Visible text of a built page: tags and entities removed. */
+const visibleText = (html) =>
+  html
+    .replace(/<(script|style)[\s\S]*?<\/\1>/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&[a-z#0-9]+;/gi, " ");
+
+test("page copy has no exclamation marks, dashes, semicolons, parentheses or contractions", () => {
+  const banned = ["!", "—", "–", ";", "(", "n’t", "n't", "’re", "’ll", "’ve"];
+  for (const file of allPages) {
+    const text = visibleText(read(file));
+    const found = banned.filter((mark) => text.includes(mark));
+    assert.deepStrictEqual(found, [], `${file} uses ${found.join(" ")}`);
+  }
+});
