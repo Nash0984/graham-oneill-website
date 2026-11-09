@@ -3824,7 +3824,8 @@
       "exclude": [
         "apps/llc/tests/**",
         "apps/mailer/tests/**",
-        "apps/portfolio/tests/**"
+        "apps/portfolio/tests/**",
+        "package-lock.json"
       ]
     },
     {

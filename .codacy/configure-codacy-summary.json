@@ -331,7 +331,7 @@
     "Stylelint unit-allowed-list noise (270 hits on Cloud config) gone with the tailored Stylelint set"
   ],
   "localConfigTools": [],
-  "codacyYaml": null,
+  "codacyYaml": "---\nengines:\n  lizard:\n    exclude_paths:\n      - \"package-lock.json\"\n",
   "importResults": {
     "status": "success",
     "toolsConfigured": 10,
@@ -374,5 +374,13 @@
     "Semgrep/Opengrep reports status 'partial' with 1 error and 0 issues on 72 files",
     "Stylelint CssSyntaxError on apps/llc/src/styles/uswds-theme.scss:1 (SCSS parsed as CSS)",
     "ESLint9 no-undef fires 3 times on Node .mjs files missing node globals"
-  ]
+  ],
+  "fileExclusions": {
+    "global": [],
+    "perTool": {
+      "Lizard": [
+        "package-lock.json"
+      ]
+    }
+  }
 }
