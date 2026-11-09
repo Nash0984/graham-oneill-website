@@ -94,21 +94,24 @@ ${body.trimEnd()}
 `;
 }
 
-function build() {
-  rmSync(out, { recursive: true, force: true });
-  mkdirSync(out, { recursive: true });
-  cpSync(join(root, "static"), out, { recursive: true });
+/** Builds every page in pages/ into `outDir` and returns the number of pages built. */
+export function build(outDir = out) {
+  rmSync(outDir, { recursive: true, force: true });
+  mkdirSync(outDir, { recursive: true });
+  cpSync(join(root, "static"), outDir, { recursive: true });
 
   const pagesDir = join(root, "pages");
   const files = readdirSync(pagesDir).filter((f) => f.endsWith(".html"));
   for (const file of files) {
     const { meta, body } = parsePage(readFileSync(join(pagesDir, file), "utf8"), file);
     const name = file.replace(/\.html$/, "");
-    const target = join(out, ({ index: "index.html", 404: "404.html" })[name] ?? join(name, "index.html"));
+    const target = join(outDir, ({ index: "index.html", 404: "404.html" })[name] ?? join(name, "index.html"));
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, layout(meta, body));
   }
-  console.log(`Built ${files.length} pages into dist/`);
+  return files.length;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) build();
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  console.log(`Built ${build()} pages into dist/`);
+}

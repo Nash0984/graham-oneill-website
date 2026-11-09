@@ -1,8 +1,9 @@
 import test from "node:test";
 import assert from "node:assert";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { NAV, layout, parsePage } from "../build.mjs";
+import { NAV, build, layout, parsePage } from "../build.mjs";
 
 const dist = new URL("../dist/", import.meta.url).pathname;
 const pages = NAV.map((n) => (n.href === "/" ? "index.html" : join(n.href.slice(1), "index.html")));
@@ -117,4 +118,20 @@ test("layout marks the home page title without a suffix", () => {
 test("layout escapes quotes and angle brackets in the description", () => {
   const html = layout({ title: "T", description: 'Say "hi" <b>', nav: "work" }, "<h1>x</h1>");
   assert.match(html, /content="Say &quot;hi&quot; &lt;b&gt;"/);
+});
+
+test("parsePage rejects a header without a required key", () => {
+  assert.throws(() => parsePage('<!--{"title":"T","nav":"work"}--><h1>x</h1>', "bad.html"), /needs "description"/);
+});
+
+test("build writes every page and the static files into the target folder", () => {
+  const target = mkdtempSync(join(tmpdir(), "portfolio-"));
+  try {
+    const sources = readdirSync(new URL("../pages/", import.meta.url)).filter((f) => f.endsWith(".html"));
+    assert.strictEqual(build(target), sources.length);
+    for (const file of allPages) assert.ok(existsSync(join(target, file)), `${file} missing`);
+    assert.ok(existsSync(join(target, "styles.css")));
+  } finally {
+    rmSync(target, { recursive: true, force: true });
+  }
 });
