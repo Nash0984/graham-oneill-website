@@ -14,7 +14,7 @@ test("every menu item has a built page", () => {
 });
 
 test("each page has one h1, a title, a description, lang and a skip link", () => {
-  for (const file of pages) {
+  for (const file of allPages) {
     const html = readFileSync(join(dist, file), "utf8");
     assert.strictEqual((html.match(/<h1[\s>]/g) || []).length, 1, `${file}: needs exactly one h1`);
     assert.match(html, /<html lang="en">/);
@@ -57,11 +57,15 @@ test("the 404 page shares the layout: same header, menu, footer, fonts and skip 
   const part = (html, re) => (html.match(re) || [""])[0].replace(/ aria-current="page"/g, "");
   const header = /<header class="site-header">[\s\S]*?<\/header>/;
   const footer = /<footer class="site-footer">[\s\S]*?<\/footer>/;
-  const head = /<link rel="stylesheet"[\s\S]*?<link rel="icon"[^>]*>/;
+  // From the first font preload through the icon link. Home adds one extra
+  // preload (the serif italic its h1 uses), so it is removed before comparing.
+  const head = /<link rel="preload"[\s\S]*?<link rel="icon"[^>]*>/;
+  const homeHead = (html) => part(html, head).replace(/\n\s*<link rel="preload" href="[^"]*italic[^"]*"[^>]*>/, "");
   assert.ok(part(home, header), "home has a site header");
   assert.strictEqual(part(page, header), part(home, header), "404 header differs from home");
   assert.strictEqual(part(page, footer), part(home, footer), "404 footer differs from home");
-  assert.strictEqual(part(page, head), part(home, head), "404 loads different styles or fonts");
+  assert.ok(part(page, head).includes('rel="preload"'), "404 preloads fonts");
+  assert.strictEqual(part(page, head), homeHead(home), "404 loads different styles or fonts");
   assert.match(page, /href="#main"/);
   assert.match(page, /<main id="main">\s*<div class="wrap">/);
   assert.match(page, /<meta name="robots" content="noindex">/);
@@ -78,8 +82,10 @@ test("the contact action has one name and mailto links show the address", () => 
     for (const [, addr, text] of html.matchAll(/href="mailto:([^"]+)"[^>]*>([^<]*)</g)) {
       assert.strictEqual(text.trim(), addr, `${file}: mailto link text should be the address`);
     }
-    for (const [, text] of html.matchAll(/href="\/contact\/"[^>]*>([^<]*)</g)) {
-      assert.ok(["Get in touch", "Contact"].includes(text.trim()), `${file}: /contact/ link reads "${text.trim()}"`);
+    // The menu item is named for the page ("Contact"); every other /contact/ link is "Get in touch".
+    const body = html.replace(/<nav class="site-nav"[\s\S]*?<\/nav>/, "");
+    for (const [, text] of body.matchAll(/href="\/contact\/"[^>]*>([^<]*)</g)) {
+      assert.strictEqual(text.trim(), "Get in touch", `${file}: /contact/ link reads "${text.trim()}"`);
     }
   }
 });

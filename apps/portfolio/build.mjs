@@ -42,6 +42,7 @@ export function parsePage(source, file) {
 export function layout({ title, description, nav, noindex }, body) {
   const fullTitle = esc(nav === "home" ? SITE_NAME : `${title} | ${SITE_NAME}`);
   const desc = esc(description);
+  const isHome = nav === "home";
   const links = NAV.map((item) => {
     const current = item.key === nav ? ' aria-current="page"' : "";
     return "<li><a href=\"" + esc(item.href) + "\"" + current + ">" + esc(item.label) + "</a></li>";
@@ -56,9 +57,9 @@ export function layout({ title, description, nav, noindex }, body) {
   <meta property="og:title" content="${fullTitle}">
   <meta property="og:description" content="${desc}">
   <meta property="og:type" content="website">
-  <link rel="preload" href="/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="preload" href="/fonts/source-sans-3-v20-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/source-serif-4-v15-latin.woff2" as="font" type="font/woff2" crossorigin>
+${isHome ? '  <link rel="preload" href="/fonts/source-serif-4-v15-italic-latin.woff2" as="font" type="font/woff2" crossorigin>\n' : ""}  <link rel="stylesheet" href="/styles.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -99,15 +100,15 @@ function build() {
   cpSync(join(root, "static"), out, { recursive: true });
 
   const pagesDir = join(root, "pages");
-  for (const file of readdirSync(pagesDir).filter((f) => f.endsWith(".html"))) {
+  const files = readdirSync(pagesDir).filter((f) => f.endsWith(".html"));
+  for (const file of files) {
     const { meta, body } = parsePage(readFileSync(join(pagesDir, file), "utf8"), file);
     const name = file.replace(/\.html$/, "");
-    const target =
-      name === "index" ? join(out, "index.html") : name === "404" ? join(out, "404.html") : join(out, name, "index.html");
+    const target = join(out, ({ index: "index.html", 404: "404.html" })[name] ?? join(name, "index.html"));
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, layout(meta, body));
   }
-  console.log(`Built ${readdirSync(pagesDir).length} pages into dist/`);
+  console.log(`Built ${files.length} pages into dist/`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) build();

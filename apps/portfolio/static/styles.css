@@ -5,7 +5,9 @@
 /* Fonts are hosted on this site; no request goes to Google.
    Files are the latin subsets Google Fonts served on 2026-11-09 for
    Source Sans 3 (v20, variable weight 400 to 700) and Source Serif 4
-   (v15, weight 600, roman and italic). Both are by Adobe under the SIL
+   (v15, weight 600, roman and italic). Only 600 is loaded, so every
+   serif rule sets font-weight: 600. File names carry the font version,
+   so a new version gets a new URL and the 1-year immutable cache is safe. Both are by Adobe under the SIL
    Open Font License 1.1: see /fonts/OFL-source-sans-3.txt and
    /fonts/OFL-source-serif-4.txt. */
 @font-face {
@@ -13,7 +15,7 @@
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("/fonts/source-sans-3-latin.woff2") format("woff2");
+  src: url("/fonts/source-sans-3-v20-latin.woff2") format("woff2");
 }
 
 @font-face {
@@ -21,7 +23,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("/fonts/source-serif-4-latin.woff2") format("woff2");
+  src: url("/fonts/source-serif-4-v15-latin.woff2") format("woff2");
 }
 
 @font-face {
@@ -29,7 +31,7 @@
   font-style: italic;
   font-weight: 600;
   font-display: swap;
-  src: url("/fonts/source-serif-4-italic-latin.woff2") format("woff2");
+  src: url("/fonts/source-serif-4-v15-italic-latin.woff2") format("woff2");
 }
 
 :root {
@@ -437,6 +439,7 @@ li {
   border-left: 3px solid var(--green);
   font-family: var(--serif);
   font-size: 1.15rem;
+  font-weight: 600;
 }
 
 /* Per-card accents */
@@ -628,6 +631,7 @@ li {
   font-family: var(--serif);
   font-size: 1.25rem;
   color: var(--accent);
+  font-weight: 600;
 }
 
 .summary {
@@ -707,6 +711,7 @@ li {
 .footer-line {
   font-family: var(--serif);
   color: var(--text);
+  font-weight: 600;
 }
 
 /* Print: the résumé page prints as a clean PDF */
