@@ -188,7 +188,9 @@ a:hover {
 .site-nav a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 2.75rem;
+  min-width: 2.75rem;
   color: var(--text);
   text-decoration: none;
   padding: 0.5rem 0;
@@ -427,7 +429,11 @@ li {
   line-height: 1.45;
 }
 
+/* 44px tall: the source link sits alone on its line, so it needs a full touch target. */
 .stat-source {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   margin-top: auto;
   padding-top: 0.5rem;
   font-size: 1rem;
