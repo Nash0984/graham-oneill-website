@@ -10,7 +10,8 @@
     "dev:llc": "npm run dev -w @aps/llc",
     "build:llc": "npm run build -w @aps/llc",
     "lint": "npm run lint --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present"
+    "test": "npm run test --workspaces --if-present",
+    "coverage": "npm run build -w @aps/portfolio && mkdir -p coverage && node --test --experimental-strip-types --experimental-test-coverage --test-coverage-exclude=\"**/tests/**\" --test-coverage-exclude=\"**/node_modules/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"apps/llc/tests/**/*.test.ts\" \"apps/mailer/tests/**/*.test.ts\" \"apps/portfolio/tests/**/*.test.mjs\""
   },
   "engines": {
     "node": ">=22"
