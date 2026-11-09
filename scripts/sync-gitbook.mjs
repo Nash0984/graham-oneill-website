@@ -35,7 +35,6 @@ const CHECK_PATHS = ['', 'getting-started', 'deployment', 'api-reference', 'demo
 
 // Repo file name to GitBook page id. Page ids are stable; do not change them.
 // These are public GitBook page identifiers, not credentials.
-// nosemgrep: Semgrep_generic.secrets.gitleaks.generic-api-key.generic-api-key
 const PAGE_MAP = {
   'README.md': '6XcQE3PlC4FlVnNzzmoH',
   'getting-started.md': 'GaPbdYzMHb0pC3mWTy8p',
@@ -91,11 +90,15 @@ function changesFrom(docs) {
   }));
 }
 
+// Only the space and change-request endpoints this script uses are allowed.
+const ALLOWED_PATH = /^\/spaces\/[A-Za-z0-9]+\/change-requests(\/[A-Za-z0-9]+(\/(content|merge))?)?(\?compat=false)?$/;
+
 async function gitbook(method, path, body) {
   const token = process.env.GITBOOK_TOKEN;
-  // Only constant paths reach this function. The host is fixed to API.
-  // nosemgrep: Semgrep_rules_lgpl_javascript_ssrf_rule-node-ssrf
-  const res = await fetch(`${API}${path}`, {
+  if (!ALLOWED_PATH.test(path)) throw new Error(`Refusing unexpected API path: ${path}`);
+  const url = new URL(`${API}${path}`);
+  if (url.origin !== new URL(API).origin) throw new Error('Refusing request outside the GitBook API host.');
+  const res = await fetch(url, {
     method,
     headers: {
       Authorization: `Bearer ${token}`,
@@ -113,7 +116,6 @@ async function checkPublished() {
   for (const p of CHECK_PATHS) {
     const url = `${PUBLIC_BASE}/${p}`;
     // CHECK_PATHS is a fixed list in this file. The host is fixed to PUBLIC_BASE.
-    // nosemgrep: Semgrep_rules_lgpl_javascript_ssrf_rule-node-ssrf
     const res = await fetch(url, { redirect: 'follow' });
     if (res.status !== 200) failures.push(`${url} returned HTTP ${res.status}`);
   }
