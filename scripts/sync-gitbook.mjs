@@ -20,7 +20,7 @@
 
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -155,10 +155,13 @@ async function resolvePageIds() {
 }
 
 // Converts a repo page for GitBook: drops the leading "# " title (GitBook sets
-// the title from the page), rewrites links to other docs as /pages/<id>.
+// the title from the page), and rewrites links to other docs as /pages/<id>.
+// Accepts "x.md", "./x.md" and "x.md#anchor". The anchor is kept.
 function toGitBookMarkdown(text, ids) {
   const body = text.replace(/^# [^\n]*\n+/, '');
-  return body.replace(/\]\(([^)\s]+\.md)\)/g, (match, target) => (ids[target] ? `](/pages/${ids[target]})` : match));
+  return body.replace(/\]\((\.\/)?([^)\s#/]+\.md)(#[^)\s]*)?\)/g, (match, _dot, file, anchor = '') =>
+    ids[file] ? `](/pages/${ids[file]}${anchor})` : match,
+  );
 }
 
 function changesFrom(docs, ids) {
@@ -169,27 +172,58 @@ function changesFrom(docs, ids) {
   }));
 }
 
-async function checkPublished() {
+// Retries each URL with a growing delay, because a fresh merge can take a few seconds to propagate.
+async function checkPublished(delays = [0, 10000, 30000]) {
   const failures = [];
   for (const url of PUBLIC_CHECK_URLS) {
-    const res = await fetch(url, { redirect: 'follow' });
-    if (res.status !== 200) failures.push(`${url} returned HTTP ${res.status}`);
+    let status = null;
+    for (const delay of delays) {
+      if (delay) await new Promise((r) => setTimeout(r, delay));
+      status = (await fetch(url, { redirect: 'follow' })).status;
+      if (status === 200) break;
+    }
+    if (status !== 200) failures.push(`${url} returned HTTP ${status} after ${delays.length} attempts`);
   }
   return failures;
+}
+
+async function readLock() {
+  try {
+    return JSON.parse(await readFile(LOCK_FILE, 'utf8'));
+  } catch {
+    return null; // No lock file yet. Treat as never synced.
+  }
+}
+
+async function writeLock(state) {
+  await writeFile(LOCK_FILE, JSON.stringify(state, null, 2) + '\n');
 }
 
 async function main() {
   const docs = await readDocs();
   const hash = hashDocs(docs);
+  const lock = await readLock();
 
-  let lastHash = null;
-  try {
-    lastHash = JSON.parse(await readFile(LOCK_FILE, 'utf8')).sha256;
-  } catch {
-    // No lock file yet. Treat as never synced.
+  // status "merged": the change is live but the publication check has not passed yet.
+  // Re-run the check only. Do not open another change request for the same docs.
+  if (sameHash(hash, lock?.sha256) && lock.status === 'merged') {
+    console.log('docs/ was merged earlier. Re-checking the published site.');
+    if (!apply) {
+      console.log('Dry run. Re-run with --apply to re-check.');
+      return;
+    }
+    const failures = await checkPublished();
+    if (failures.length) {
+      console.error('Published site check failed:\n  ' + failures.join('\n  '));
+      process.exitCode = 1;
+      return;
+    }
+    await writeLock({ sha256: hash, pages: docs.length, status: 'verified' });
+    console.log('Published site checked. Lock file set to verified.');
+    return;
   }
 
-  if (sameHash(hash, lastHash)) {
+  if (sameHash(hash, lock?.sha256)) {
     console.log('GitBook is up to date with docs/. Nothing to do.');
     return;
   }
@@ -221,19 +255,28 @@ async function main() {
     throw err;
   }
 
+  // Record the merge before the publication check, so a failed check does not cause a second merge.
+  await writeLock({ sha256: hash, pages: docs.length, status: 'merged' });
+
   const failures = await checkPublished();
   if (failures.length) {
     console.error('Published site check failed:\n  ' + failures.join('\n  '));
+    console.error('Lock stays at "merged". Re-run with --apply to re-check without re-merging.');
     process.exitCode = 1;
     return;
   }
 
-  await writeFile(LOCK_FILE, JSON.stringify({ sha256: hash, pages: docs.length }, null, 2) + '\n');
+  await writeLock({ sha256: hash, pages: docs.length, status: 'verified' });
   console.log(`Published site checked: ${PUBLIC_CHECK_URLS.length} URLs return HTTP 200.`);
-  console.log('Lock file updated. Commit scripts/gitbook-sync.lock.json.');
+  console.log('Lock file set to verified. Commit scripts/gitbook-sync.lock.json.');
 }
 
-main().catch((err) => {
-  console.error(err.message);
-  process.exitCode = 1;
-});
+// Run main only when this file is the entry point, so tests can import the helpers.
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  main().catch((err) => {
+    console.error(err.message);
+    process.exitCode = 1;
+  });
+}
+
+export { PAGE_PATHS, changesFrom, flattenPages, hashDocs, pathId, resolvePageIds, sameHash, toGitBookMarkdown };
