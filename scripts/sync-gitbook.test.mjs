@@ -86,8 +86,11 @@ describe('flattenPages', () => {
 
 describe('resolvePageIds with a mocked GitBook', () => {
   const realFetch = globalThis.fetch;
+  const realToken = process.env.GITBOOK_TOKEN;
   afterEach(() => {
     globalThis.fetch = realFetch;
+    if (realToken === undefined) delete process.env.GITBOOK_TOKEN;
+    else process.env.GITBOOK_TOKEN = realToken;
   });
 
   test('maps each repo file to the id of its page path', async () => {
@@ -121,8 +124,11 @@ describe('richText', () => {
 
 describe('createChangeRequest payload', () => {
   const realFetch = globalThis.fetch;
+  const realToken = process.env.GITBOOK_TOKEN;
   afterEach(() => {
     globalThis.fetch = realFetch;
+    if (realToken === undefined) delete process.env.GITBOOK_TOKEN;
+    else process.env.GITBOOK_TOKEN = realToken;
   });
 
   test('sends the description as a rich-text document in the JSON body', async () => {
