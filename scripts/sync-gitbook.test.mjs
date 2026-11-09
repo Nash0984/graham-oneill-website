@@ -5,10 +5,12 @@ import assert from 'node:assert/strict';
 import {
   PAGE_PATHS,
   changesFrom,
+  createChangeRequest,
   flattenPages,
   hashDocs,
   pathId,
   resolvePageIds,
+  richText,
   sameHash,
   toGitBookMarkdown,
 } from './sync-gitbook.mjs';
@@ -105,5 +107,35 @@ describe('resolvePageIds with a mocked GitBook', () => {
     process.env.GITBOOK_TOKEN = 'test-token';
     globalThis.fetch = async () => new Response('nope', { status: 403 });
     await assert.rejects(resolvePageIds(), /get space failed: HTTP 403/);
+  });
+});
+
+describe('richText', () => {
+  test('wraps plain text in the rich-text document shape', () => {
+    const doc = richText('Hello');
+    assert.equal(doc.object, 'document');
+    assert.equal(doc.nodes[0].type, 'paragraph');
+    assert.equal(doc.nodes[0].nodes[0].leaves[0].text, 'Hello');
+  });
+});
+
+describe('createChangeRequest payload', () => {
+  const realFetch = globalThis.fetch;
+  afterEach(() => {
+    globalThis.fetch = realFetch;
+  });
+
+  test('sends the description as a rich-text document in the JSON body', async () => {
+    process.env.GITBOOK_TOKEN = 'test-token';
+    let sent;
+    globalThis.fetch = async (url, opts) => {
+      sent = JSON.parse(opts.body);
+      return new Response(JSON.stringify({ id: 'CR1', number: 9 }), { status: 200 });
+    };
+    const cr = await createChangeRequest('Subject', 'Body text');
+    assert.equal(cr.id, 'CR1');
+    assert.equal(sent.subject, 'Subject');
+    assert.equal(sent.description.object, 'document');
+    assert.equal(sent.description.nodes[0].nodes[0].leaves[0].text, 'Body text');
   });
 });
