@@ -296,4 +296,4 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   });
 }
 
-export { PAGE_PATHS, changesFrom, flattenPages, hashDocs, pathId, resolvePageIds, sameHash, toGitBookMarkdown };
+export { PAGE_PATHS, changesFrom, createChangeRequest, flattenPages, hashDocs, pathId, resolvePageIds, richText, sameHash, toGitBookMarkdown };
