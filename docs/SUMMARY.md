@@ -1,3 +1,7 @@
+# Workspace migration
+
+- [Workspace migration notes](workspace-migration.md)
+
 # Table of contents
 
 * [Applied Policy Systems sites](README.md)

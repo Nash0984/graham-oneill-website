@@ -1,3 +1,11 @@
+# Multi-app workspace migration
+
+The sites and Cloudflare integrations below are preserved. The workspace now uses
+pnpm, and the LLC frontend lives in `artifacts/applied-policy-systems`.
+`apps/llc` is a compatibility symlink. See [workspace migration notes](docs/workspace-migration.md)
+for current commands, preview behavior, and the Cloudflare build-command caveat.
+The original project documentation below is retained for reference.
+
 # Sites
 
 This repo holds two websites that deploy to the same Cloudflare account as two Cloudflare Pages projects, plus a mail Worker.

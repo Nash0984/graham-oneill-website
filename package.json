@@ -1,19 +1,27 @@
 {
-  "name": "aps-sites",
-  "private": true,
-  "type": "module",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
+  "name": "workspace",
+  "version": "0.0.0",
+  "license": "MIT",
   "scripts": {
-    "dev:llc": "npm run dev -w @aps/llc",
-    "build:llc": "npm run build -w @aps/llc",
-    "lint": "npm run lint --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present && node --experimental-strip-types --test scripts/*.test.mjs",
-    "coverage": "npm run build -w @aps/portfolio && mkdir -p coverage && node --test --experimental-strip-types --experimental-test-coverage --test-coverage-exclude=\"**/tests/**\" --test-coverage-exclude=\"**/node_modules/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"apps/llc/tests/**/*.test.ts\" \"apps/mailer/tests/**/*.test.ts\" \"apps/portfolio/tests/**/*.test.mjs\""
+    "dev:llc": "pnpm --filter @workspace/applied-policy-systems run dev",
+    "dev:portfolio": "pnpm --filter @aps/portfolio run dev",
+    "build:llc": "pnpm --filter @workspace/applied-policy-systems run build",
+    "build:portfolio": "pnpm --filter @aps/portfolio run build",
+    "lint": "pnpm --filter @workspace/applied-policy-systems run lint && pnpm --filter @aps/mailer run lint",
+    "test": "pnpm --filter @workspace/applied-policy-systems test && pnpm --filter @aps/mailer test && pnpm --filter @aps/portfolio test && node --test scripts/*.test.mjs",
+    "docs:sync": "node scripts/sync-gitbook.mjs",
+    "coverage": "pnpm --filter @aps/portfolio run build && mkdir -p coverage && pnpm --filter @workspace/applied-policy-systems exec node --test --experimental-strip-types --experimental-test-coverage --test-coverage-exclude=\"**/tests/**\" --test-coverage-exclude=\"**/node_modules/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=../../coverage/lcov.info \"tests/**/*.test.ts\" \"../../apps/mailer/tests/**/*.test.ts\" \"../../apps/portfolio/tests/**/*.test.mjs\"",
+    "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
+    "build": "pnpm run typecheck && pnpm -r --if-present run build",
+    "typecheck:libs": "tsc --build",
+    "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck"
   },
-  "engines": {
-    "node": ">=22"
+  "private": true,
+  "dependencies": {
+    "@replit/connectors-sdk": "^0.4.3"
+  },
+  "devDependencies": {
+    "prettier": "^3.9.10",
+    "typescript": "~5.9.3"
   }
 }

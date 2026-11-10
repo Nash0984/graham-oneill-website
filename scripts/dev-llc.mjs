@@ -20,7 +20,8 @@ console.info(JSON.stringify({ event: "development_services", email: emailEnabled
   ai: process.env.GEMINI_API_KEY ? "configured" : "unconfigured" }));
 
 const pages = spawn(process.execPath, [
-  "../../node_modules/wrangler/bin/wrangler.js", "pages", "dev", "dist",
+  fileURLToPath(new URL("../artifacts/applied-policy-systems/node_modules/wrangler/bin/wrangler.js", import.meta.url)),
+  "pages", "dev", "../../artifacts/api-server/pages-assets",
   "--ip", "127.0.0.1", "--port", "5001", "--inspector-port", "9230",
 ], {
   cwd: fileURLToPath(new URL("../apps/llc/", import.meta.url)),
@@ -65,7 +66,9 @@ const server = http.createServer(async (req, res) => {
     res.end(JSON.stringify({ success: false, message: "Service unavailable. Please try again later." }));
   }
 });
-server.listen(5000, "0.0.0.0");
+const port = Number(process.env.PORT || 5000);
+if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("Invalid development gateway PORT");
+server.listen(port, "0.0.0.0");
 const stop = () => { server.close(); pages.kill("SIGTERM"); };
 process.on("SIGINT", stop);
 process.on("SIGTERM", stop);
