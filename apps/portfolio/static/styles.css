@@ -550,6 +550,73 @@ li {
   padding: 1.5rem;
 }
 
+.case-browser-title {
+  margin: 2rem 0 0.75rem;
+}
+
+.case-filters {
+  min-width: 0;
+  margin: 0 0 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.case-filters legend {
+  padding: 0 0.35rem;
+  font-weight: 700;
+}
+
+.case-filter-hint {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.case-filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.case-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.case-filter:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.case-filter input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--accent-text);
+}
+
+.case-filter:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.case-browser:has(#filter-benefits:checked) .case:not([data-case-topics~="benefits"]),
+.case-browser:has(#filter-tax:checked) .case:not([data-case-topics~="tax"]),
+.case-browser:has(#filter-digital:checked) .case:not([data-case-topics~="digital"]) {
+  display: none;
+}
+
 .case-kicker {
   margin: 0 0 0.5rem;
   font-size: 1rem;

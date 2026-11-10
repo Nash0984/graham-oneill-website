@@ -14,6 +14,19 @@ test("every menu item has a built page", () => {
   for (const file of pages) assert.ok(existsSync(join(dist, file)), `${file} missing`);
 });
 
+test("work page has accessible topic filters and a no-script filter for each topic", () => {
+  const html = read("work/index.html");
+  const css = read("styles.css");
+  assert.match(html, /<fieldset class="case-filters" aria-describedby="case-filter-hint">/);
+  assert.match(html, /name="case-filter" value="all" checked/);
+  for (const topic of ["benefits", "tax", "digital"]) {
+    assert.match(html, new RegExp(`id="filter-${topic}"`));
+    assert.match(html, new RegExp(`data-case-topics="[^"]*\\b${topic}\\b`), `${topic} topic has no matching case`);
+    assert.ok(css.includes(`#filter-${topic}:checked`), `${topic} filter is missing its CSS rule`);
+  }
+  assert.doesNotMatch(html, /case-filters\.js/, "filters must not weaken the site's script-free policy");
+});
+
 test("each page has one h1, a title, a description, lang and a skip link", () => {
   for (const file of allPages) {
     const html = readFileSync(join(dist, file), "utf8");

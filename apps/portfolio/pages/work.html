@@ -5,8 +5,33 @@
         <p class="lede">Five projects where tax filing and benefits came together. Each one sets out the problem, what I did, the result and the public source for it.</p>
       </header>
 
+      <section class="case-browser" aria-labelledby="case-browser-title">
+        <h2 id="case-browser-title" class="case-browser-title">Browse projects by topic</h2>
+        <fieldset class="case-filters" aria-describedby="case-filter-hint">
+          <legend>Show projects about</legend>
+          <p class="case-filter-hint" id="case-filter-hint">Select a topic to show related case studies. Choose all projects to reset.</p>
+          <div class="case-filter-buttons">
+            <label class="case-filter">
+              <input type="radio" name="case-filter" value="all" checked>
+              <span>All projects</span>
+            </label>
+            <label class="case-filter">
+              <input type="radio" name="case-filter" value="benefits" id="filter-benefits">
+              <span>SNAP and benefits</span>
+            </label>
+            <label class="case-filter">
+              <input type="radio" name="case-filter" value="tax" id="filter-tax">
+              <span>Tax filing</span>
+            </label>
+            <label class="case-filter">
+              <input type="radio" name="case-filter" value="digital" id="filter-digital">
+              <span>Online delivery</span>
+            </label>
+          </div>
+        </fieldset>
+
       <ol class="cases">
-        <li class="case accent-rust">
+        <li class="case accent-rust" data-case-topics="benefits">
           <article aria-labelledby="case-sunbucks">
             <p class="case-kicker">Maryland Department of Human Services · 2025</p>
             <h2 id="case-sunbucks">SUN Bucks families to SNAP by text</h2>
@@ -24,7 +49,7 @@
           </article>
         </li>
 
-        <li class="case accent-green">
+        <li class="case accent-green" data-case-topics="benefits tax">
           <article aria-labelledby="case-navigators">
             <p class="case-kicker">Maryland Department of Human Services · 2025</p>
             <h2 id="case-navigators">Benefit navigators at free tax sites</h2>
@@ -43,7 +68,7 @@
           </article>
         </li>
 
-        <li class="case accent-ochre">
+        <li class="case accent-ochre" data-case-topics="tax">
           <article aria-labelledby="case-yei">
             <p class="case-kicker">City of Philadelphia, Department of Revenue · Tax year 2017</p>
             <h2 id="case-yei">You Earned It Philly</h2>
@@ -62,7 +87,7 @@
           </article>
         </li>
 
-        <li class="case accent-plum">
+        <li class="case accent-plum" data-case-topics="tax digital">
           <article aria-labelledby="case-virtual">
             <p class="case-kicker">Campaign for Working Families, Philadelphia · 2020</p>
             <h2 id="case-virtual">Free tax filing online in two weeks</h2>
@@ -80,7 +105,7 @@
           </article>
         </li>
 
-        <li class="case accent-rust">
+        <li class="case accent-rust" data-case-topics="tax">
           <article aria-labelledby="case-chop">
             <p class="case-kicker">Campaign for Working Families with Children’s Hospital of Philadelphia · Published 2021</p>
             <h2 id="case-chop">Tax credits through a children’s hospital</h2>
@@ -98,6 +123,7 @@
           </article>
         </li>
       </ol>
+      </section>
 
       <section aria-labelledby="more-title">
         <h2 id="more-title">More work</h2>
