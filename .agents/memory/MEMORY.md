@@ -1,0 +1,1 @@
+- [Workspace package tooling](workspace-package-tooling.md) — the package helper targets the root and rejects workspace flags.
