@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/personal-portfolio/"
+title = "Graham O’Neill — Portfolio"
+description = "Personal portfolio with policy, benefits, and tax-service case studies, writing, résumé, and contact information."
+version = "1.0.0"
+id = "artifacts/personal-portfolio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/personal-portfolio/" ]
+localPort = 20176
+
+[services.development]
+run = "pnpm --filter @workspace/personal-portfolio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/personal-portfolio", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/personal-portfolio/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20176"
+BASE_PATH = "/personal-portfolio/"
