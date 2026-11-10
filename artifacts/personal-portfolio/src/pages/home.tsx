@@ -63,6 +63,7 @@ export default function Home() {
         <Reveal as="p" className="credential">{CREDENTIAL}</Reveal>
       </section>
 
+      {BUILDS.length > 0 && (
       <section className="builds" aria-labelledby="builds-title">
         <Reveal as="div" className="builds-heading">
           <p className="eyebrow">Software and prototypes</p>
@@ -92,6 +93,7 @@ export default function Home() {
           ))}
         </ul>
       </section>
+      )}
 
       <section aria-labelledby="bring-title" className="bring">
         <Reveal as="h2" id="bring-title">What I bring</Reveal>

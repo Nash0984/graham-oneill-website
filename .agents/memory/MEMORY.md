@@ -1,0 +1,1 @@
+- [Personal software showcase](portfolio-showcase.md) — use real standalone apps across accessible projects; exclude the portfolio itself, APS-version links and hosting-platform labels.
