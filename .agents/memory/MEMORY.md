@@ -1,2 +1,3 @@
 - [Workspace package tooling](workspace-package-tooling.md) — the package helper targets the root and rejects workspace flags.
 - [Post-merge installs](post-merge-installs.md) — avoid clean installs while live Wrangler previews are using `node_modules`.
+- [Connector SDK licensing](connector-sdk-licensing.md) — verify the current SDK license before adoption; missing metadata previously blocked adding it.

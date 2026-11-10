@@ -1,0 +1,72 @@
+import { spawn } from "node:child_process";
+import http from "node:http";
+import { fileURLToPath } from "node:url";
+import { createGmailMailer, gmailProxy, MAILBOX, pagesEnvironment } from "./replit-services.mjs";
+import { createDevelopmentContactHandler } from "./development-contact.mjs";
+
+const emailEnabled = process.argv.includes("--email=gmail");
+if (process.argv.slice(2).some((arg) => arg !== "--email=gmail")) {
+  throw new Error("Usage: node --experimental-strip-types scripts/dev-llc.mjs [--email=gmail]");
+}
+if (emailEnabled) {
+  const response = await gmailProxy("/gmail/v1/users/me/profile", { method: "GET" });
+  if (!response.ok || (await response.json()).emailAddress !== MAILBOX) {
+    throw new Error("Development Gmail must be connected to the configured site mailbox");
+  }
+}
+const mailer = emailEnabled ? createGmailMailer() : undefined;
+const handleContact = createDevelopmentContactHandler(mailer);
+console.info(JSON.stringify({ event: "development_services", email: emailEnabled ? "gmail_real_delivery" : "disabled",
+  ai: process.env.GEMINI_API_KEY ? "configured" : "unconfigured" }));
+
+const pages = spawn(process.execPath, [
+  "../../node_modules/wrangler/bin/wrangler.js", "pages", "dev", "dist",
+  "--ip", "127.0.0.1", "--port", "5001", "--inspector-port", "9230",
+], {
+  cwd: fileURLToPath(new URL("../apps/llc/", import.meta.url)),
+  env: pagesEnvironment(process.env),
+  stdio: ["ignore", "inherit", "inherit"],
+});
+let ready = false;
+for (let attempt = 0; attempt < 120 && pages.exitCode === null; attempt++) {
+  try {
+    const response = await fetch("http://127.0.0.1:5001/api/health");
+    if (response.ok) { ready = true; break; }
+  } catch { /* Wait for Pages to start. */ }
+  await new Promise((resolve) => setTimeout(resolve, 500));
+}
+if (!ready) {
+  pages.kill();
+  throw new Error("Local Pages runtime did not start");
+}
+const server = http.createServer(async (req, res) => {
+  try {
+    const pathname = new URL(req.url, "http://development.invalid").pathname;
+    if (pathname === "/api/contact" && req.method === "POST") {
+      await handleContact(req, res);
+      return;
+    }
+    // Fixed upstream, preserving paths, headers, redirects and streaming.
+    const upstream = http.request({
+      hostname: "127.0.0.1", port: 5001, path: req.url, method: req.method, headers: req.headers,
+    }, (response) => {
+      res.writeHead(response.statusCode, response.headers);
+      response.pipe(res);
+    });
+    upstream.on("error", () => {
+      if (!res.headersSent) res.writeHead(502, { "content-type": "application/json" });
+      res.end(JSON.stringify({ error: "Local Pages runtime unavailable" }));
+    });
+    req.pipe(upstream);
+  } catch {
+    // Never log exceptions containing provider responses, credentials or form data.
+    console.error(JSON.stringify({ event: "development_request_failed" }));
+    if (!res.headersSent) res.writeHead(502, { "content-type": "application/json" });
+    res.end(JSON.stringify({ success: false, message: "Service unavailable. Please try again later." }));
+  }
+});
+server.listen(5000, "0.0.0.0");
+const stop = () => { server.close(); pages.kill("SIGTERM"); };
+process.on("SIGINT", stop);
+process.on("SIGTERM", stop);
+pages.on("exit", (code) => { server.close(); process.exit(code ?? 1); });
