@@ -59,6 +59,7 @@ export function Layout({ children }: { children: ReactNode }) {
             ref={toggleRef}
             type="button"
             className="menu-toggle"
+            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={open}
             aria-controls="site-nav"
             onClick={() => setOpen((v) => !v)}

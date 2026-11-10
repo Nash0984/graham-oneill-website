@@ -4,14 +4,9 @@ import { Search, X } from 'lucide-react';
 import { usePageMeta } from '@/hooks/use-page-meta';
 import { META } from '@/data/site';
 import { CASES, MORE_WORK, TOPICS, type CaseStudy, type Topic } from '@/data/cases';
+import { filterCases } from '@/data/filter-cases';
 import { CaseCard } from '@/components/case-card';
 import { Reveal } from '@/components/motion';
-
-function haystack(c: CaseStudy) {
-  return [c.kicker, c.title, c.figure.num, c.figure.label, c.context, ...c.did, c.outcome, c.source.label]
-    .join(' ')
-    .toLowerCase();
-}
 
 export default function Work() {
   usePageMeta(META.work);
@@ -19,11 +14,7 @@ export default function Work() {
   const [query, setQuery] = useState('');
   const q = query.trim().toLowerCase();
 
-  const results = useMemo(
-    () =>
-      CASES.filter((c) => (topic === 'all' || c.topics.includes(topic)) && (!q || haystack(c).includes(q))),
-    [topic, q],
-  );
+  const results = useMemo(() => filterCases(CASES, topic, q), [topic, q]);
   const counts = useMemo(() => {
     const m: Record<string, number> = { all: CASES.length };
     for (const c of CASES) for (const t of c.topics) m[t] = (m[t] ?? 0) + 1;

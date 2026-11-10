@@ -9,7 +9,7 @@
     "build:portfolio": "pnpm --filter @aps/portfolio run build",
     "build:portfolio:app": "pnpm --filter @workspace/personal-portfolio run build",
     "lint": "pnpm --filter @workspace/applied-policy-systems run lint && pnpm --filter @aps/mailer run lint && pnpm --filter @workspace/personal-portfolio run typecheck",
-    "test": "pnpm --filter @workspace/applied-policy-systems test && pnpm --filter @aps/mailer test && pnpm --filter @aps/portfolio test && node --test scripts/*.test.mjs",
+    "test": "pnpm --filter @workspace/applied-policy-systems test && pnpm --filter @aps/mailer test && pnpm --filter @aps/portfolio test && pnpm --filter @workspace/personal-portfolio test && node --test scripts/*.test.mjs",
     "docs:sync": "node scripts/sync-gitbook.mjs",
     "coverage": "pnpm --filter @aps/portfolio run build && mkdir -p coverage && pnpm --filter @workspace/applied-policy-systems exec node --test --experimental-strip-types --experimental-test-coverage --test-coverage-exclude=\"**/tests/**\" --test-coverage-exclude=\"**/node_modules/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=../../coverage/lcov.info \"tests/**/*.test.ts\" \"../../apps/mailer/tests/**/*.test.ts\" \"../../apps/portfolio/tests/**/*.test.mjs\"",
     "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
