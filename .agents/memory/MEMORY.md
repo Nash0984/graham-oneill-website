@@ -1,1 +1,2 @@
 - [Personal software showcase](portfolio-showcase.md) — use real standalone apps across accessible projects; exclude the portfolio itself, APS-version links and hosting-platform labels.
+- [Integration access limitations](integration-access.md) — authorized GitHub attachment has not exposed runtime access; do not mistake that for a disconnected account or keep reconnecting.
