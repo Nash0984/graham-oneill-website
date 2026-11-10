@@ -16,8 +16,11 @@ if (emailEnabled) {
 }
 const mailer = emailEnabled ? createGmailMailer() : undefined;
 const handleContact = createDevelopmentContactHandler(mailer);
-console.info(JSON.stringify({ event: "development_services", email: emailEnabled ? "gmail_real_delivery" : "disabled",
-  ai: process.env.GEMINI_API_KEY ? "configured" : "unconfigured" }));
+console.info(JSON.stringify({
+  event: "development_services",
+  mailerMode: emailEnabled ? "enabled" : "disabled",
+  aiConfigured: Boolean(process.env.GEMINI_API_KEY),
+}));
 
 const pages = spawn(process.execPath, [
   fileURLToPath(new URL("../artifacts/applied-policy-systems/node_modules/wrangler/bin/wrangler.js", import.meta.url)),
