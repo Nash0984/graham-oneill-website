@@ -1,1 +1,2 @@
 - [Workspace package tooling](workspace-package-tooling.md) — the package helper targets the root and rejects workspace flags.
+- [Post-merge installs](post-merge-installs.md) — avoid clean installs while live Wrangler previews are using `node_modules`.
