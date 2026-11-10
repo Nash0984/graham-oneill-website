@@ -16,7 +16,7 @@ export const META = {
   home: {
     title: 'Home',
     description:
-      'Graham O’Neill connects tax filing with safety-net eligibility for state agencies, nonprofits, funders and the tech teams that serve them: free tax preparation, the EITC, SNAP and Medicaid.',
+      'Graham O’Neill connects tax filing with public-benefit policy and builds software prototypes for state agencies, nonprofits, funders and technology teams.',
   },
   work: {
     title: 'Work',

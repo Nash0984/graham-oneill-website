@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { usePageMeta } from '@/hooks/use-page-meta';
 import { META } from '@/data/site';
 import { AUDIENCES, CREDENTIAL, STATS, STRENGTHS } from '@/data/home';
+import { BUILDS } from '@/data/builds';
 import { CountUp, Reveal } from '@/components/motion';
 
 const portrait = `${import.meta.env.BASE_URL}graham-oneill.jpg`;
@@ -60,6 +61,36 @@ export default function Home() {
           ))}
         </ul>
         <Reveal as="p" className="credential">{CREDENTIAL}</Reveal>
+      </section>
+
+      <section className="builds" aria-labelledby="builds-title">
+        <Reveal as="div" className="builds-heading">
+          <p className="eyebrow">Software and prototypes</p>
+          <h2 id="builds-title">I build the tools, too.</h2>
+          <p className="lede">
+            Alongside public-benefit and tax-program work, I build usable software for turning policy into working systems.
+          </p>
+        </Reveal>
+        <ul className="build-grid">
+          {BUILDS.map((build, i) => (
+            <Reveal as="li" key={build.id} delay={i * 80} className="build-card">
+              <article aria-labelledby={`build-${build.id}`}>
+                <p className="build-kind">{build.kind}</p>
+                <h3 id={`build-${build.id}`}>{build.title}</h3>
+                <p className="build-summary">{build.summary}</p>
+                <ul className="build-stack" aria-label={`${build.title} technologies`}>
+                  {build.stack.map((technology) => <li key={technology}>{technology}</li>)}
+                </ul>
+                {build.href && build.linkLabel && (
+                  <a className="build-link" href={build.href}>
+                    {build.linkLabel}
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                )}
+              </article>
+            </Reveal>
+          ))}
+        </ul>
       </section>
 
       <section aria-labelledby="bring-title" className="bring">
