@@ -1,0 +1,171 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { createServer } from 'node:net';
+import { spawn } from 'node:child_process';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import test from 'node:test';
+import { chromium } from 'playwright';
+
+const packageRoot = fileURLToPath(new URL('..', import.meta.url));
+const chromiumPath =
+  process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
+  process.env.CHROMIUM_PATH ||
+  (existsSync('/repl/tools/bin/chromium') ? '/repl/tools/bin/chromium' : undefined);
+
+let serverProcess;
+let browser;
+let baseURL;
+
+async function availablePort() {
+  const server = createServer();
+  await new Promise((resolveListen, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolveListen);
+  });
+  const { port } = server.address();
+  await new Promise((resolveClose, reject) => {
+    server.close((error) => (error ? reject(error) : resolveClose()));
+  });
+  return port;
+}
+
+async function waitForServer(url) {
+  const deadline = Date.now() + 30_000;
+  while (Date.now() < deadline) {
+    if (serverProcess.exitCode !== null) {
+      throw new Error(`Portfolio test server exited with code ${serverProcess.exitCode}`);
+    }
+    try {
+      const response = await fetch(url);
+      if (response.ok) return;
+    } catch {
+      // Vite is still starting.
+    }
+    await new Promise((resolveDelay) => setTimeout(resolveDelay, 250));
+  }
+  throw new Error(`Portfolio test server did not start at ${url}`);
+}
+
+test.before(async () => {
+  const port = await availablePort();
+  baseURL = `http://127.0.0.1:${port}`;
+  serverProcess = spawn(
+    process.execPath,
+    [resolve(packageRoot, 'node_modules/vite/bin/vite.js'), '--host', '127.0.0.1', '--port', String(port), '--strictPort'],
+    {
+      cwd: packageRoot,
+      env: { ...process.env, PORT: String(port), BASE_PATH: '/' },
+      stdio: 'ignore',
+    },
+  );
+  await waitForServer(baseURL);
+  browser = await chromium.launch({
+    ...(chromiumPath ? { executablePath: chromiumPath } : {}),
+    headless: true,
+    args: ['--no-sandbox'],
+  });
+});
+
+test.after(async () => {
+  await browser?.close();
+  if (serverProcess && serverProcess.exitCode === null) {
+    serverProcess.kill('SIGTERM');
+    await new Promise((resolveExit) => {
+      const timer = setTimeout(resolveExit, 2_000);
+      serverProcess.once('exit', () => {
+        clearTimeout(timer);
+        resolveExit();
+      });
+    });
+  }
+});
+
+test('mobile navigation opens, closes with Escape, and remains keyboard accessible', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await page.goto(`${baseURL}/work`);
+    const menu = page.getByTestId('button-menu');
+    const nav = page.getByRole('navigation', { name: 'Main' });
+
+    assert.equal(await menu.isVisible(), true);
+    assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+    assert.equal(await nav.isVisible(), false);
+
+    await menu.focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await menu.getAttribute('aria-expanded'), 'true');
+    assert.equal(await nav.isVisible(), true);
+
+    await page.keyboard.press('Escape');
+    assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+    assert.equal(await menu.evaluate((element) => element === document.activeElement), true);
+
+    await menu.press('Enter');
+    await page.getByTestId('link-nav-writing').click();
+    await page.getByRole('heading', { name: 'Writing' }).waitFor();
+    assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+    assert.equal(await page.locator('main').evaluate((element) => element === document.activeElement), true);
+  } finally {
+    await page.close();
+  }
+});
+
+test('skip link and topic filters work with the keyboard on desktop', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  try {
+    await page.goto(`${baseURL}/work`);
+    assert.equal(await page.getByTestId('button-menu').isVisible(), false);
+    assert.equal(await page.getByRole('navigation', { name: 'Main' }).isVisible(), true);
+
+    await page.keyboard.press('Tab');
+    assert.equal(
+      await page.getByTestId('link-skip').evaluate((element) => element === document.activeElement),
+      true,
+    );
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator('main').evaluate((element) => element === document.activeElement), true);
+
+    const allProjects = page.getByTestId('radio-filter-all');
+    await allProjects.focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.getByTestId('radio-filter-benefits').isChecked(), true);
+    assert.equal((await page.getByTestId('text-result-count').innerText()).trim(), 'Showing 2 of 5 projects');
+  } finally {
+    await page.close();
+  }
+});
+
+for (const viewport of [
+  { label: 'phone', width: 390, height: 844 },
+  { label: 'desktop', width: 1280, height: 900 },
+]) {
+  test(`case filters, search, empty state, and details work at ${viewport.label} width`, async () => {
+    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+    try {
+      await page.goto(`${baseURL}/work`);
+      await page.getByTestId('radio-filter-tax').check();
+      assert.equal((await page.getByTestId('text-result-count').innerText()).trim(), 'Showing 4 of 5 projects');
+
+      await page.getByTestId('input-search').fill('Philadelphia');
+      assert.equal((await page.getByTestId('text-result-count').innerText()).trim(), 'Showing 3 of 5 projects');
+      assert.equal(await page.getByTestId('card-case-yei').isVisible(), true);
+
+      await page.getByTestId('input-search').fill('no-such-case-study');
+      assert.equal(await page.getByTestId('state-empty').isVisible(), true);
+      await page.getByTestId('button-reset-filters').click();
+      assert.equal((await page.getByTestId('text-result-count').innerText()).trim(), 'Showing 5 of 5 projects');
+
+      const firstCaseToggle = page.getByTestId('button-toggle-case-sunbucks');
+      assert.equal(await firstCaseToggle.getAttribute('aria-expanded'), 'true');
+      await firstCaseToggle.click();
+      assert.equal(await firstCaseToggle.getAttribute('aria-expanded'), 'false');
+      await firstCaseToggle.focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await firstCaseToggle.getAttribute('aria-expanded'), 'true');
+      assert.equal(await page.getByText('Families getting SUN Bucks, the Summer EBT grocery benefit for children, were often eligible for SNAP but not enrolled.').isVisible(), true);
+    } finally {
+      await page.close();
+    }
+  });
+}
