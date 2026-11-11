@@ -1,5 +1,5 @@
 export const SUMMARY =
-  'I connect tax filing with safety-net eligibility. Fifteen years in public benefits, free tax preparation and government operations, from the outreach desk to directing a state benefits access office. Member of the IRS Electronic Tax Administration Advisory Committee since September 2024.';
+  'I make complex public programs easier to use and run. Fifteen years in public benefits, free tax preparation and government operations, from outreach work to directing a state benefits access office. I also write code to turn policy into practical software. Member of the IRS Electronic Tax Administration Advisory Committee since September 2024.';
 
 export const AREAS = [
   'SNAP and Medicaid',

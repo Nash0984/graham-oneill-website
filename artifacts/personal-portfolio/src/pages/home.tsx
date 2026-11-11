@@ -16,13 +16,13 @@ export default function Home() {
         <div className="hero-text">
           <p className="eyebrow stagger" style={{ ['--d' as string]: 0 }}>Public benefits and tax administration</p>
           <h1 id="hero-title" className="stagger" style={{ ['--d' as string]: 1 }}>
-            I connect <em>tax filing</em> with <em>safety-net eligibility</em>.
+            I make <em>complex public programs</em> easier to use—and easier to run.
           </h1>
           <p className="lede stagger" style={{ ['--d' as string]: 2 }}>
-            The same families file taxes, apply for SNAP and renew Medicaid, often at different offices, months apart. For 15 years I have linked them, from a free tax site to directing a state benefits office.
+            Tax filing and public benefits are part of the same family experience. Yet families often navigate separate offices and systems. For 15 years, I have worked to make those handoffs easier—from a free tax site to directing a state benefits office.
           </p>
           <p className="hero-software stagger" style={{ ['--d' as string]: 3 }}>
-            <strong>I also write code</strong> to turn tax and benefit rules into usable software.
+            <strong>I also write code</strong>, turning policy into practical tools people can use.
           </p>
           <p className="audience stagger" style={{ ['--d' as string]: 4 }}>
             <span className="audience-label">I work with</span>
@@ -99,7 +99,7 @@ export default function Home() {
       )}
 
       <section aria-labelledby="bring-title" className="bring">
-        <Reveal as="h2" id="bring-title">What I bring</Reveal>
+        <Reveal as="h2" id="bring-title">Making public services simpler to reach, use, and deliver.</Reveal>
         <ol className="strengths">
           {STRENGTHS.map((s, i) => (
             <Reveal as="li" key={s.title} delay={i * 80} className="strength">

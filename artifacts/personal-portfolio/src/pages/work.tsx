@@ -31,7 +31,7 @@ export default function Work() {
       <header className="page-head">
         <p className="eyebrow">Case studies</p>
         <h1>Work</h1>
-        <p className="lede">Five projects where tax filing and benefits came together. Each one sets out the problem, what I did, the result and the public source for it.</p>
+        <p className="lede">Public services should work in real life, not just on paper. These five case studies show how I brought tax filing and benefits together—what I did, what changed, and the public record behind each.</p>
       </header>
 
       <section className="case-browser" aria-labelledby="case-browser-title">

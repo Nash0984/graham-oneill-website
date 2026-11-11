@@ -45,7 +45,7 @@ export default function Writing() {
       <header className="page-head">
         <p className="eyebrow">Publications, committees and media</p>
         <h1>Writing and service</h1>
-        <p className="lede">I write for the people who run programs: practitioners, agency staff and funders. I also serve on the committees that advise the IRS on electronic filing.</p>
+        <p className="lede">I write about the practical side of public policy for practitioners, agency staff and funders. I also serve on the committees that advise the IRS on electronic filing.</p>
       </header>
       <nav className="jump" aria-label="On this page">
         {SECTIONS.map((s) => (
