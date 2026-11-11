@@ -11,6 +11,12 @@ For the personal portfolio, show real, standalone applications and make the codi
 
 For AI features in policy-facing products, keep eligibility and tax calculations deterministic, testable and tied to dated sources. Use language models for bounded support such as explaining a verified result or helping navigate sourced material; show uncertainty and sources, route exceptional cases to accountable people, minimize sensitive inputs, and keep private information out of routine logs.
 
+The user approved organizing the LLC service story into three areas: connecting policy to program operations, turning policy into build-ready requirements, and prototyping traceable rules and tools. Preserve the already approved homepage headline when extending this service structure.
+
+**Why:** The user agreed with the recommendation to turn the GitHub research into practical product and service decisions, rather than leave it as a technology shortlist.
+
+**How to apply:** Make the services distinct but connected, keep public-benefit and tax examples inside the wider public-service story, and distinguish prototypes from production systems or authoritative eligibility decisions.
+
 Potential external ecosystems to learn from or approach for technical exchange are not confirmed collaborators, endorsements or existing relationships:
 
 - [PolicyEngine US](https://github.com/PolicyEngine/policyengine-us) models US federal and state tax-and-benefit rules and household calculations. At review on 2026-11-10 it was actively updated, had about 171 stars and 26,000 commits, and used AGPL-3.0. It is a substantial Python model, not a drop-in for the workspace's TypeScript/Cloudflare applications. Treat it as a research or peer-learning lead; do not embed or copy its code without licensing review.
