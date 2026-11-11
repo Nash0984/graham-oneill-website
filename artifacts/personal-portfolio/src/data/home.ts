@@ -46,7 +46,7 @@ export const STATS: Stat[] = [
     count: { value: 2, suffix: ' weeks' },
     label: 'to move free tax filing online, with about 6,000 virtual returns over two seasons',
     source: {
-      label: 'GetYourRefund archived partner list (partnership only; count confirmed by Graham)',
+      label: 'GetYourRefund partner list (partnership only; timing and count are author-reported)',
       href: 'https://web.archive.org/web/20201202182908/https://www.getyourrefund.org/about-us',
     },
     accent: 'plum',

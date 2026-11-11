@@ -96,9 +96,9 @@ export const CASES: CaseStudy[] = [
       'Built the virtual filing workflow with the site managers and had it running in two weeks.',
     ],
     outcome:
-      'Moved the program online within two weeks of COVID-19 site closures through GetYourRefund. The return count is confirmed by Graham; the archived partner list separately confirms CWF’s participation.',
+      'The workflow was live within two weeks of site closures and handled about 6,000 virtual returns over two filing seasons.',
     source: {
-      label: 'GetYourRefund archived partner list, December 2020 (partnership only; count author-confirmed)',
+      label: 'GetYourRefund archived partner list (partnership only; timing and count are author-reported)',
       href: 'https://web.archive.org/web/20201202182908/https://www.getyourrefund.org/about-us',
     },
   },
