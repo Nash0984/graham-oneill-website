@@ -137,6 +137,31 @@ test('skip link and topic filters work with the keyboard on desktop', async () =
 });
 
 for (const viewport of [
+  { label: 'phone', width: 390, height: 844, key: 'Space' },
+  { label: 'desktop', width: 1280, height: 900, key: 'Enter' },
+]) {
+  test(`contact email copies and announces success by keyboard at ${viewport.label} width`, async () => {
+    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+    try {
+      await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+      await page.goto(`${baseURL}/contact`);
+
+      const email = (await page.getByTestId('link-email').getAttribute('href')).replace('mailto:', '');
+      const copyButton = page.getByTestId('button-copy-email');
+      await copyButton.focus();
+      assert.equal(await copyButton.evaluate((element) => element === document.activeElement), true);
+      await page.keyboard.press(viewport.key);
+
+      await page.getByRole('status').getByText('Email address copied').waitFor();
+      assert.equal(await page.getByRole('status').innerText(), 'Email address copied');
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), email);
+    } finally {
+      await page.close();
+    }
+  });
+}
+
+for (const viewport of [
   { label: 'phone', width: 390, height: 844 },
   { label: 'desktop', width: 1280, height: 900 },
 ]) {
