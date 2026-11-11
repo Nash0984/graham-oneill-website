@@ -11,11 +11,11 @@ For the personal portfolio, show real, standalone applications and make the codi
 
 For AI features in policy-facing products, keep eligibility and tax calculations deterministic, testable and tied to dated sources. Use language models for bounded support such as explaining a verified result or helping navigate sourced material; show uncertainty and sources, route exceptional cases to accountable people, minimize sensitive inputs, and keep private information out of routine logs.
 
-The user approved organizing the LLC service story into three areas: connecting policy to program operations, turning policy into build-ready requirements, and prototyping traceable rules and tools. Preserve the already approved homepage headline when extending this service structure.
+The user approved the current service themes: connecting policy to program operations, turning policy into build-ready requirements, and prototyping traceable rules and tools. Do not present these as a fixed number of services because the offer may evolve. Preserve the already approved homepage headline when extending this service structure.
 
-**Why:** The user agreed with the recommendation to turn the GitHub research into practical product and service decisions, rather than leave it as a technology shortlist.
+**Why:** The user agreed to apply the research to the service page, then clarified that a fixed count of service areas may not remain accurate.
 
-**How to apply:** Make the services distinct but connected, keep public-benefit and tax examples inside the wider public-service story, and distinguish prototypes from production systems or authoritative eligibility decisions.
+**How to apply:** Use flexible headlines such as “How we help” instead of numeric labels. Make the service themes distinct but connected, keep public-benefit and tax examples inside the wider public-service story, and distinguish prototypes from production systems or authoritative eligibility decisions.
 
 Potential external ecosystems to learn from or approach for technical exchange are not confirmed collaborators, endorsements or existing relationships:
 
