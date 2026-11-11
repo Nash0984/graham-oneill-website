@@ -31,7 +31,7 @@ export const META = {
   resume: {
     title: 'Résumé',
     description:
-      'Résumé of Graham O’Neill: public benefits and tax administration in Maryland, Philadelphia and national nonprofits.',
+      'Executive résumé of Graham O’Neill across public-program leadership, policy, technology and administration in tax and benefits.',
   },
   contact: {
     title: 'Contact',

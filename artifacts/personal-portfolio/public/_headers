@@ -7,3 +7,11 @@
 
 /fonts/*.woff2
   Cache-Control: public, max-age=31536000, immutable
+
+/downloads/graham-oneill-resume.pdf
+  Content-Type: application/pdf
+  Content-Disposition: attachment; filename="graham-oneill-resume.pdf"
+
+/downloads/graham-oneill-resume.docx
+  Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+  Content-Disposition: attachment; filename="graham-oneill-resume.docx"

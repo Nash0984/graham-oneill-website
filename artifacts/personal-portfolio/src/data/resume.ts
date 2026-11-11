@@ -45,7 +45,7 @@ export const ROLES: Role[] = [
     dates: 'Oct 2018 to Dec 2021',
     title: 'Director of Partnerships',
     points: [
-      'Moved free tax filing online within two weeks of COVID-19 site closures through Code for America’s GetYourRefund, with about 6,000 virtual returns over two seasons.',
+      'Moved free tax filing online within two weeks of COVID-19 site closures through Code for America’s GetYourRefund.',
       'Ran the Medical Financial Partnership with Children’s Hospital of Philadelphia: 337 returns, almost $700,000 in refunds.',
       'Wrote the proposals and ran the programs for $2.2 million+ in grants.',
       'Started Prison Prep with the Philadelphia Department of Prisons to prepare returns for incarcerated people.',

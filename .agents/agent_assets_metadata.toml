@@ -1,0 +1,30 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "O3eQaZF9dXeVptfFRIIE6"
+uri = "file://artifacts/personal-portfolio/public/downloads/graham-oneill-resume.pdf"
+type = "pdf"
+title = "Graham O’Neill — résumé PDF"
+description = "One-page public-program, policy, technology and administration executive résumé."
+logical_id = "1bf738dd-dd04-4215-8cfa-589652b0cc8f"
+content_hash = "sha256:5f29b646562a28d43a0f41a17190129560d45b6b244858c80567349bcf2465db"
+size = 12111
+mtime_ms = 1794410982276
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/1bf738dd-dd04-4215-8cfa-589652b0cc8f/3be364f9-3a52-4368-b1e6-172d75643750"
+storage_version_token = "1794411207136834"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "DTiHzp9EpoTZSfO-YpoSl"
+uri = "file://artifacts/personal-portfolio/public/downloads/graham-oneill-resume.docx"
+type = "word_document"
+title = "Graham O’Neill — résumé Word file"
+description = "Editable one-page résumé in Word format."
+logical_id = "4be3486d-a06b-4c7d-a2e2-23d424051de3"
+content_hash = "sha256:0c2bec64fd5a3dbedfa111843f1de70112bd0de37af27f6df5049f55843d11bc"
+size = 11618
+mtime_ms = 1794410982359
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/4be3486d-a06b-4c7d-a2e2-23d424051de3/a5d45023-527a-477f-a0e2-1294329cd4fa"
+storage_version_token = "1794411208527844"
+content_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"

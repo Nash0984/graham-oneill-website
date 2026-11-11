@@ -13,6 +13,8 @@ Drive source snapshots show a consent component for using tax information in ben
 
 Two source-level cautions need explicit validation before showcasing predictive or tax outputs: one predictive-service export converts failed/missing prediction branches to a score of zero, which maps to a low-risk band; one tax-rule export queries brackets with the incoming filing-status string while another calculation normalizes legacy status values. The inventory lists predictive safety tests, but their current contents and execution results are unavailable.
 
+The user confirms that about 6,000 virtual returns over two seasons is accurate. The archived GetYourRefund page verifies CWF's partnership, not the count; keep those evidence sources distinct in public copy. The two-week online launch claim is also separate from what the partner-list link verifies.
+
 **Why:** The user wants their actual software work represented across their projects. They have confirmed authorship; project examples should reflect the connected tax, VITA, benefits, Direct File, and predictive-analytics work while prioritizing functional correctness over deployment status.
 
 **How to apply:** Treat authorship of the discussed projects as confirmed. Verify each showcased flow against current code, tests, or a live preview; label project status honestly. Do not make unverified production or tax-accuracy claims, mention Replit, or use the LLC website as a personal coding example.
