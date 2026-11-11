@@ -13,6 +13,8 @@ For AI features in policy-facing products, keep eligibility and tax calculations
 
 The user approved the current service themes: connecting policy to program operations, turning policy into build-ready requirements, and prototyping traceable rules and tools. Do not present these as a fixed number of services because the offer may evolve. Preserve the already approved homepage headline when extending this service structure.
 
+Drive's JAWN product portfolio notes identify volunteer-assisted tax preparation (`jawn_vita`) and SNAP quality-control software (`jawn_qc`) as standalone product candidates, not verified production systems. They may guide future service examples or personal-portfolio research, but do not claim they are established APS offerings or completed deployments without checking current code, operational evidence, and the user's role.
+
 **Why:** The user agreed to apply the research to the service page, then clarified that a fixed count of service areas may not remain accurate.
 
 **How to apply:** Use flexible headlines such as “How we help” instead of numeric labels. Make the service themes distinct but connected, keep public-benefit and tax examples inside the wider public-service story, and distinguish prototypes from production systems or authoritative eligibility decisions.
