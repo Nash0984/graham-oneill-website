@@ -112,7 +112,8 @@ export default function Home() {
       </section>
 
       <Reveal as="section" className="cta" aria-labelledby="cta-title">
-        <h2 id="cta-title">Working on benefits at tax time?</h2>
+        <h2 id="cta-title">Let’s talk about what you’re working on.</h2>
+        <p>Whether you’re shaping a public program or building software, I’d like to hear about it.</p>
         <div className="actions">
           <Link className="button" href="/contact" data-testid="link-cta-contact">
             Get in touch <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />

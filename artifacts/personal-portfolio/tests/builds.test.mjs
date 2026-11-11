@@ -23,4 +23,6 @@ test('homepage describes hands-on coding without inventing software examples', (
   const home = readFileSync(new URL('../src/pages/home.tsx', import.meta.url), 'utf8');
   assert.match(home, /I also write code/);
   assert.match(home, /tax and benefit rules into usable software/);
+  assert.match(home, /Let’s talk about what you’re working on/);
+  assert.doesNotMatch(home, /Working on benefits at tax time/);
 });
