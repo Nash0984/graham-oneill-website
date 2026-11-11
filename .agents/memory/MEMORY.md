@@ -1,4 +1,4 @@
-- [Personal software showcase](portfolio-showcase.md) — use real standalone apps across accessible projects; exclude the portfolio itself, APS-version links and hosting-platform labels.
+- [Personal software showcase](portfolio-showcase.md) — choose real projects for working features and demonstrated coding ability, not production status; exclude the portfolio and APS versions.
 - [APS logo source](aps-logo-source.md) — Drive's custom mark is a transparent cube/network with a two-line LLC wordmark; use a static, compact version in USWDS.
 - [JAWN portfolio evidence](jawn-portfolio-evidence.md) — user confirms authorship; Drive shows repo roles and readiness limits, so verify current behavior before public claims.
 - [Policy-to-software opportunities](policy-systems-opportunities.md) — connect research findings to service ideas, product messaging, portfolio evidence and potential ecosystem collaborators.

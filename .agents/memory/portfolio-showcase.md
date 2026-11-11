@@ -3,12 +3,12 @@ name: Personal software showcase
 description: User-defined scope for coding examples on the personal portfolio.
 ---
 
-Feature real standalone applications selected across the user's accessible projects and repositories, not just this workspace. Do not use the portfolio itself as a coding example, link to APS versions, or mention Replit in public project-card copy.
+Feature real applications selected across the user's accessible projects and repositories, not just this workspace. Do not use the portfolio itself as a coding example, link to APS versions, or mention Replit in public project-card copy.
 
 Use the user's approved public-program positioning across the personal portfolio and LLC site in varied, page-appropriate language. Keep the personal site first-person and the LLC company-voiced. Center making services easier to use and run, turning policy into practical tools, and how programs work in real life.
 
-Make the personal portfolio show verifiable coding contributions and technical judgment, not only policy or program-domain knowledge. Explain the user's role, implementation choices, integrations, testing, and what can be substantiated from the actual application.
+Choose projects for functional correctness and what they demonstrate about the user's software capabilities: product workflows, policy logic, integrations, architecture, AI features, testing, accessibility, security, or other implementation work. Production deployment is not a prerequisite for a portfolio example. Describe project status accurately and do not imply production readiness unless it is verified.
 
-**Why:** The user explicitly rejected portfolio self-reference, company-demo substitutions and hosting-platform labels, then approved varied public-program positioning across both sites. They also asked for their actual coding work to be visible. Each site needs to reflect its audience and voice without repeating one tagline everywhere or overstating authorship.
+**Why:** The user explicitly rejected portfolio self-reference, company-demo substitutions and hosting-platform labels, then approved varied public-program positioning across both sites. They want their actual coding work to demonstrate what they can build; functional behavior and capability evidence matter more than whether a project is production-deployed.
 
-**How to apply:** Verify the application source, destination and contribution before adding a card. Use evidence from code and shipped behavior to describe the user's implementation work; professional program case studies do not establish that the user wrote those programs' software. If account-wide sources cannot be accessed, report the limitation rather than inventing examples or presenting internal service components as complete apps.
+**How to apply:** Verify the particular features described by inspecting code, tests, or a working preview/API. Explain what those features demonstrate about the user's technical range, and label prototypes or incomplete projects honestly. A project need not be independently deployed if its functionality and role can be substantiated. If a source cannot be accessed, report the limitation rather than inventing evidence.
