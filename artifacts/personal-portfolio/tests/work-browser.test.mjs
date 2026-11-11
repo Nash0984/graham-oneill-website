@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { spawn } from 'node:child_process';
 import { resolve } from 'node:path';
@@ -155,6 +155,43 @@ for (const viewport of [
       await page.getByRole('status').getByText('Email address copied').waitFor();
       assert.equal(await page.getByRole('status').innerText(), 'Email address copied');
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), email);
+    } finally {
+      await page.close();
+    }
+  });
+}
+
+for (const viewport of [
+  { label: 'phone', width: 390, height: 844 },
+  { label: 'desktop', width: 1280, height: 900 },
+]) {
+  test(`résumé downloads return valid files with their filenames at ${viewport.label} width`, async () => {
+    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+    try {
+      await page.goto(`${baseURL}/resume`);
+
+      for (const file of [
+        { label: 'PDF', name: 'graham-oneill-resume.pdf', signature: '%PDF' },
+        { label: 'Word', name: 'graham-oneill-resume.docx', signature: 'PK' },
+      ]) {
+        const link = page.getByRole('link', { name: `Download ${file.label} résumé` });
+        assert.equal(await link.isVisible(), true);
+        assert.equal(await link.getAttribute('download'), file.name);
+
+        const downloadPromise = page.waitForEvent('download');
+        await link.click();
+        const download = await downloadPromise;
+
+        assert.equal(download.suggestedFilename(), file.name);
+        const downloadedBytes = readFileSync(await download.path());
+        const expectedBytes = readFileSync(resolve(packageRoot, 'public', 'downloads', file.name));
+        assert.deepEqual(downloadedBytes, expectedBytes);
+        assert.equal(downloadedBytes.subarray(0, file.signature.length).toString('ascii'), file.signature);
+        assert.ok(downloadedBytes.length > 5_000);
+        if (file.label === 'PDF') {
+          assert.match(downloadedBytes.toString('latin1'), /%%EOF/);
+        }
+      }
     } finally {
       await page.close();
     }
