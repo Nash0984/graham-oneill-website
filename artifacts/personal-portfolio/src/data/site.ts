@@ -16,7 +16,7 @@ export const META = {
   home: {
     title: 'Home',
     description:
-      'Graham O’Neill connects tax filing with public-benefit policy and builds software prototypes for state agencies, nonprofits, funders and technology teams.',
+      'Graham O’Neill connects tax filing with public-benefit policy and builds software for state agencies, nonprofits, funders and technology teams.',
   },
   work: {
     title: 'Work',

@@ -18,3 +18,9 @@ test('an empty application inventory does not publish an empty showcase', () => 
   const home = readFileSync(new URL('../src/pages/home.tsx', import.meta.url), 'utf8');
   assert.match(home, /BUILDS\.length > 0 &&/);
 });
+
+test('homepage describes hands-on coding without inventing software examples', () => {
+  const home = readFileSync(new URL('../src/pages/home.tsx', import.meta.url), 'utf8');
+  assert.match(home, /I also write code/);
+  assert.match(home, /tax and benefit rules into usable software/);
+});

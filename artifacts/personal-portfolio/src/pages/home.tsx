@@ -21,13 +21,16 @@ export default function Home() {
           <p className="lede stagger" style={{ ['--d' as string]: 2 }}>
             The same families file taxes, apply for SNAP and renew Medicaid, often at different offices, months apart. For 15 years I have linked them, from a free tax site to directing a state benefits office.
           </p>
-          <p className="audience stagger" style={{ ['--d' as string]: 3 }}>
+          <p className="hero-software stagger" style={{ ['--d' as string]: 3 }}>
+            <strong>I also write code</strong> to turn tax and benefit rules into usable software.
+          </p>
+          <p className="audience stagger" style={{ ['--d' as string]: 4 }}>
             <span className="audience-label">I work with</span>
             <span className="audience-chips">
               {AUDIENCES.map((a) => <span key={a} className="chip">{a}</span>)}
             </span>
           </p>
-          <div className="actions stagger" style={{ ['--d' as string]: 4 }}>
+          <div className="actions stagger" style={{ ['--d' as string]: 5 }}>
             <Link className="button" href="/work" data-testid="link-hero-work">
               See the case studies <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
             </Link>
