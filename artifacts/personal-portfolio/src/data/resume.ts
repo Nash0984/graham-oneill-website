@@ -4,7 +4,8 @@ export const SUMMARY =
 export const AREAS = [
   'SNAP and Medicaid',
   'EITC and Child Tax Credit',
-  'Free tax preparation: VITA/TCE, GetYourRefund, IRS Direct File',
+  'VITA/TCE tax preparation and GetYourRefund',
+  'IRS Direct File stakeholder experience',
   'Benefit renewal churn',
   'Plain-language notices',
 ];

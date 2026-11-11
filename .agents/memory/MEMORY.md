@@ -1,5 +1,5 @@
 - [Personal software showcase](portfolio-showcase.md) — choose real projects for working features and demonstrated coding ability, not production status; exclude the portfolio and APS versions.
 - [APS logo source](aps-logo-source.md) — Drive's custom mark is a transparent cube/network with a two-line LLC wordmark; use a static, compact version in USWDS.
-- [JAWN portfolio evidence](jawn-portfolio-evidence.md) — user confirms authorship; Drive shows repo roles and readiness limits, so verify current behavior before public claims.
+- [JAWN portfolio evidence](jawn-portfolio-evidence.md) — user confirms authorship and wants VITA, tax, cross-enrollment and predictive work represented without unsupported claims.
 - [Policy-to-software opportunities](policy-systems-opportunities.md) — connect research findings to service ideas, product messaging, portfolio evidence and potential ecosystem collaborators.
 - [Integration access limitations](integration-access.md) — authorized GitHub attachment has not exposed runtime access; do not mistake that for a disconnected account or keep reconnecting.
