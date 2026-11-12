@@ -12,3 +12,9 @@ Choose projects for functional correctness and what they demonstrate about the u
 **Why:** The user explicitly rejected portfolio self-reference, company-demo substitutions and hosting-platform labels, then approved varied public-program positioning across both sites. They want their actual coding work to demonstrate what they can build; functional behavior and capability evidence matter more than whether a project is production-deployed.
 
 **How to apply:** Verify the particular features described by inspecting code, tests, or a working preview/API. Explain what those features demonstrate about the user's technical range, and label prototypes or incomplete projects honestly. A project need not be independently deployed if its functionality and role can be substantiated. If a source cannot be accessed, report the limitation rather than inventing evidence.
+
+The purpose of repository-wide research is to understand the code built across all discoverable Replit projects and GitHub repositories in full detail: each application and its component parts, and how the complete body of work fits together—including shared capabilities, overlap, integration, lineage, and differences in scope or completeness.
+
+**Why:** The user explicitly clarified that the goal is an authoritative, detailed account of the software work across projects and repositories, not merely a shortlist of showcase projects.
+
+**How to apply:** Review accessible code in every directory and nested subdirectory, preserve each implementation and its provenance, and produce both component-level explanations and a source-backed map of the whole portfolio. Reuse verifiable prior research, but do not substitute directory listings or names for content inspection. State access and verification gaps precisely.
