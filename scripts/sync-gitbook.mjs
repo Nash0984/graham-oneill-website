@@ -19,7 +19,7 @@
  */
 
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -53,14 +53,9 @@ const PUBLIC_CHECK_URLS = [
 const apply = process.argv.includes('--apply');
 
 async function readDocs() {
-  // SUMMARY.md is the Git navigation file. GitBook builds its own navigation, so it is not a page.
-  const files = (await readdir(DOCS_DIR)).filter((f) => f.endsWith('.md') && f !== 'SUMMARY.md').sort();
-  for (const file of files) {
-    if (!PAGE_PATHS[file]) throw new Error(`docs/${file} has no GitBook page path in PAGE_PATHS`);
-  }
-  for (const file of Object.keys(PAGE_PATHS)) {
-    if (!files.includes(file)) throw new Error(`PAGE_PATHS lists ${file}, which is missing from docs/`);
-  }
+  // Only explicit public pages are sent to GitBook. Local guides and internal
+  // design/research records may live beside published docs but are not pages.
+  const files = Object.keys(PAGE_PATHS).sort();
   const docs = [];
   for (const file of files) {
     docs.push({ file, text: await readFile(join(DOCS_DIR, file), 'utf8') });
