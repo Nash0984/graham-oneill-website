@@ -3,13 +3,19 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
+    "ci": "pnpm run typecheck && pnpm run lint && pnpm test && pnpm run build:sites && pnpm --filter @workspace/api-server run build",
+    "build:sites": "pnpm run build:llc && BASE_PATH=/personal-portfolio/ pnpm run build:portfolio:app",
+    "check:dependencies": "pnpm audit --audit-level=high",
+    "check:licenses": "node scripts/check-licenses.mjs",
+    "licenses:report": "node scripts/check-licenses.mjs --report-only",
     "dev:llc": "pnpm --filter @workspace/applied-policy-systems run dev",
     "dev:portfolio": "pnpm --filter @workspace/personal-portfolio run dev",
     "build:llc": "pnpm --filter @workspace/applied-policy-systems run build",
     "build:portfolio": "pnpm --filter @aps/portfolio run build",
     "build:portfolio:app": "pnpm --filter @workspace/personal-portfolio run build",
-    "lint": "pnpm --filter @workspace/applied-policy-systems run lint && pnpm --filter @aps/mailer run lint && pnpm --filter @workspace/personal-portfolio run typecheck",
-    "test": "pnpm --filter @workspace/applied-policy-systems test && pnpm --filter @aps/mailer test && pnpm --filter @aps/portfolio test && pnpm --filter @workspace/personal-portfolio test && node --test scripts/*.test.mjs",
+    "lint": "pnpm --filter @workspace/applied-policy-systems run lint && pnpm --filter @aps/mailer run lint && pnpm --filter @workspace/personal-portfolio run typecheck && pnpm run lint:security",
+    "lint:security": "eslint artifacts/applied-policy-systems/src artifacts/applied-policy-systems/functions artifacts/applied-policy-systems/server artifacts/personal-portfolio/src artifacts/api-server/src artifacts/api-server/dev.mjs scripts/dev-llc.mjs scripts/replit-services.mjs scripts/development-contact.mjs apps/mailer/src packages/shared --max-warnings=0",
+    "test": "pnpm --filter @workspace/applied-policy-systems test && pnpm --filter @aps/mailer test && pnpm --filter @aps/portfolio test && pnpm --filter @workspace/personal-portfolio test && pnpm --filter @workspace/api-server test && node --test scripts/*.test.mjs",
     "check:agent-memory": "node scripts/check-agent-memory.mjs",
     "docs:sync": "node scripts/sync-gitbook.mjs",
     "coverage": "pnpm --filter @aps/portfolio run build && mkdir -p coverage && pnpm --filter @workspace/applied-policy-systems exec node --test --experimental-strip-types --experimental-test-coverage --test-coverage-exclude=\"**/tests/**\" --test-coverage-exclude=\"**/node_modules/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=../../coverage/lcov.info \"tests/**/*.test.ts\" \"../../apps/mailer/tests/**/*.test.ts\" \"../../apps/portfolio/tests/**/*.test.mjs\"",
@@ -19,8 +25,16 @@
     "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck"
   },
   "private": true,
+  "packageManager": "pnpm@10.26.1",
+  "engines": {
+    "node": ">=24 <25"
+  },
   "devDependencies": {
+    "@eslint/compat": "^2.1.1",
+    "eslint": "^10.14.0",
+    "eslint-plugin-security": "^3.0.1",
     "prettier": "^3.9.10",
-    "typescript": "~5.9.3"
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.72.2"
   }
 }

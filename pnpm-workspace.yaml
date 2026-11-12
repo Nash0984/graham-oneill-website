@@ -78,6 +78,9 @@ onlyBuiltDependencies:
   - unrs-resolver
 
 overrides:
+  # The latest ESLint/parser graph still selects minimatch 10, affected by
+  # GHSA-g3hv-75wg-m249. Scope to that major; verify lint and its rule tests.
+  "minimatch@^10": "^11.0.1"
   "proxy-addr@^2": "^2.0.8"
   "source-map-js@^1": "^1.2.2"
   "body-parser": "2.4.0"

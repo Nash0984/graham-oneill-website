@@ -6,3 +6,4 @@
 - [Website voice decisions](website-voice.md) — portfolio uses Graham's first person; APS uses company voice, with shared themes expressed in distinct copy.
 - [Demo fidelity](aps-demo-fidelity.md) — build useful public demos from verified end-to-end system behavior, not artificially narrow widgets; preserve each system's scope and readiness limits.
 - [Task proposal handling](task-proposals.md) — unreviewed proposals are not accepted work; do not preserve or reconcile superseded drafts because the user will remove them.
+- [Engineering review lessons](engineering-review-lessons.md) — accepted lint peer dependencies do not prove rule compatibility; verify rejection of deliberately unsafe code.

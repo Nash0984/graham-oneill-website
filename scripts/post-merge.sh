@@ -7,6 +7,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 # that remove modules used by live previews; install the frozen workspace graph
 # and let workflow reconciliation restart processes after setup.
 pnpm install --frozen-lockfile
+pnpm run typecheck
 pnpm run lint
 pnpm test
 pnpm run build:llc
