@@ -3,11 +3,17 @@ name: GitHub access paths
 description: Distinguishes the unavailable API route from working authenticated Git access.
 ---
 
-GitHub authorization and attachment can succeed while the API integration remains non-callable. This does not establish that the account is disconnected or its repositories are inaccessible.
+GitHub authorization and attachment can succeed while the API integration remains non-callable. The installed authenticated GitHub CLI can still enumerate private repositories, and the existing Git proxy can read them. An unavailable API route does not establish that the account is disconnected or its repositories are inaccessible.
 
-**Why:** The API route remained unavailable, but the existing authenticated Git proxy successfully read the user's known repositories. Public repository results cannot establish whether private repositories exist.
+**Why:** The API route remained unavailable, but the authenticated GitHub CLI successfully listed the user's private repositories and the existing Git proxy read their source. Public repository results cannot establish whether private repositories exist.
 
-**How to apply:** Confirm the current API integration status without repeatedly attaching or requesting reconnection. For known repository names, inspect the current workspace's Git remote and try the same authenticated Git proxy with ordinary read-only Git commands. Do not extract credentials. This can read named repositories but does not provide account-wide enumeration; never claim an exhaustive scan without retrieving that inventory.
+**How to apply:** Confirm the current API integration status without repeatedly attaching or requesting reconnection. Check whether the installed authenticated GitHub CLI can provide a read-only repository inventory, without inspecting its credentials. For source access, inspect the workspace's Git remote and use the same authenticated Git proxy with ordinary read-only Git commands. Named-repository Git access alone is not account-wide enumeration; always record the actual listing scope and pagination.
+
+For substantial repository review, prefer a shallow snapshot fetched as a batch over lazily checking out a blobless clone through this proxy. Keep large review snapshots in an ignored directory within the workspace rather than relying on temporary directories for persistence.
+
+**Why:** Lazy checkout incurred a separate remote round trip for individual blobs and stalled, whereas full shallow snapshots transferred efficiently. Temporary-directory review copies were unavailable in a later session.
+
+**How to apply:** Preserve downloaded evidence outside Git history and deployment outputs, record the reviewed commit, and reuse unchanged snapshots rather than repeatedly downloading them.
 
 Do not generalize the GitHub runtime limitation to all connected services. Authorized deployment, database-project and project-tracking integrations can expose other application inventories and documentation.
 

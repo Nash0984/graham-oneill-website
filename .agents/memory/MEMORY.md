@@ -2,4 +2,4 @@
 - [APS logo source](aps-logo-source.md) — Drive's custom mark is a transparent cube/network with a two-line LLC wordmark; use a static, compact version in USWDS.
 - [JAWN portfolio evidence](jawn-portfolio-evidence.md) — user confirms authorship and wants VITA, tax, cross-enrollment and predictive work represented without unsupported claims.
 - [Policy-to-software opportunities](policy-systems-opportunities.md) — connect research findings to service ideas, product messaging, portfolio evidence and potential ecosystem collaborators.
-- [GitHub access paths](integration-access.md) — the API route may be unavailable while the existing authenticated Git proxy can read known repositories; do not keep reconnecting.
+- [GitHub access paths](integration-access.md) — authenticated GitHub CLI can enumerate private repos and Git proxy can read them even when the API route is unavailable.
