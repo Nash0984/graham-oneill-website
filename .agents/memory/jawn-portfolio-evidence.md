@@ -17,6 +17,12 @@ The user explains that the IEE artifact set incorporates the functionality of th
 
 **How to apply:** Preserve all variants during discovery; map integrated, standalone, and cross-repository relationships; verify concrete differences rather than assuming parity or discarding overlaps. Separate shared lineage from unique engineering work when later writing about collective capabilities.
 
+Software-source reviews must include plans and supporting documents as evidence, not only executable code. A document title, filename, folder name, or archive listing is a navigation clue, not proof of contents, authorship, relevance, completeness, or duplication.
+
+**Why:** The user explicitly rejected determining document contents from titles and excluding plans from the review or its retained records.
+
+**How to apply:** Inspect actual contents before making a substantive classification. Keep uninspected or restricted items explicitly unresolved rather than excluding them by name, and preserve the full review plan with its amendments alongside the detailed evidence.
+
 The product-readiness map calls `jawn_vita` the strongest standalone candidate and `jawn_qc` another candidate. It notes incomplete IRS/MeF, end-to-end filing, correction, database, security, and deployment evidence. These gaps limit production claims, but do not automatically exclude either project from a technical portfolio; validate the particular features being showcased and explain what they demonstrate.
 
 The user clarified that their software work spans tax filing, VITA administration and preparation, a Direct File model, tax-to-benefits cross-enrollment, and machine learning/predictive analytics applied across tax and public benefits. Treat these as connected capabilities that appear across multiple projects, not as a claim that one app contains every feature. They want examples chosen for functional correctness and for what each demonstrates about their abilities.
