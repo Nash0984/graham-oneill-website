@@ -5,6 +5,18 @@ description: Candidate software examples and caveats from the Drive repository i
 
 The user confirmed they are the author of the JAWN projects discussed for the personal portfolio. The Drive “JAWN Repo Portfolio” snapshot dated 2026-11-01 labels `qc_platform` as the build target, `jawnarch` and `JAWNmono1` as read-only harvest sources, and `apsllccode` as the company website. Keep the company site out of the personal portfolio as the user instructed. The inventory is not proof of current repository state or product behavior.
 
+The user explicitly defines the IEE, Portal, and Mobile artifacts in `jawnarch` as one overall software package: one complete JAWN product, not three separate products.
+
+**Why:** Artifact boundaries describe implementation and delivery layers, not necessarily independent products. The user corrected this distinction during the repository-wide review.
+
+**How to apply:** Review all three artifacts independently for capability coverage, but present them together as one product with backend, browser, and mobile components. Do not suppress overlapping functionality during discovery or inflate the portfolio project count by counting channels separately.
+
+The user explains that the IEE artifact set incorporates the functionality of the standalone artifacts, while standalone artifacts and other repositories contain related implementations with differences in scope and completeness. The goal is understanding their software work both individually and in totality, at full depth, so it can eventually be represented on the websites—not prematurely selecting a few cards.
+
+**Why:** Similar names or repeated capabilities do not establish equal completeness or make a variant irrelevant. An integrated implementation may be more complete than a standalone or another repository version.
+
+**How to apply:** Preserve all variants during discovery; map integrated, standalone, and cross-repository relationships; verify concrete differences rather than assuming parity or discarding overlaps. Separate shared lineage from unique engineering work when later writing about collective capabilities.
+
 The product-readiness map calls `jawn_vita` the strongest standalone candidate and `jawn_qc` another candidate. It notes incomplete IRS/MeF, end-to-end filing, correction, database, security, and deployment evidence. These gaps limit production claims, but do not automatically exclude either project from a technical portfolio; validate the particular features being showcased and explain what they demonstrate.
 
 The user clarified that their software work spans tax filing, VITA administration and preparation, a Direct File model, tax-to-benefits cross-enrollment, and machine learning/predictive analytics applied across tax and public benefits. Treat these as connected capabilities that appear across multiple projects, not as a claim that one app contains every feature. They want examples chosen for functional correctness and for what each demonstrates about their abilities.
