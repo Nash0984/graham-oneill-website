@@ -95,7 +95,7 @@ export function Layout({ children }: { children: ReactNode }) {
       </main>
       <footer className="site-footer">
         <div className="wrap footer-grid">
-          <p className="footer-line">Graham O’Neill makes complex public programs easier to use—and easier to run.</p>
+          <p className="footer-line">I make complex public programs easier to use—and easier to run.</p>
           <ul className="footer-links">
             <li>
               <a href={`mailto:${EMAIL}`} data-testid="link-footer-email">{EMAIL}</a>

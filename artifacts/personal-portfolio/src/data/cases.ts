@@ -33,8 +33,8 @@ export const CASES: CaseStudy[] = [
     context:
       'Families getting SUN Bucks, the Summer EBT grocery benefit for children, were often eligible for SNAP but not enrolled.',
     did: [
-      'Served as contract monitor for mRelief, the text campaign vendor.',
-      'Moved the launch from May, a poor time to reach school families, to the date SUN Bucks benefits were issued.',
+      'I monitored the contract with mRelief, the text campaign vendor.',
+      'I moved the launch from May to the date SUN Bucks benefits were issued, when families were more likely to notice the message.',
     ],
     outcome:
       'The campaign ran September 9 to 17, 2025. It texted 170,700 households and enrolled 2,700+ in SNAP, about $5.5 million in benefits over six months.',
@@ -52,9 +52,9 @@ export const CASES: CaseStudy[] = [
     figure: { num: '15', label: 'navigators in 4 jurisdictions in the first cohort' },
     context: 'Free tax sites and benefits offices served the same families, but separately.',
     did: [
-      'Designed the model that places benefit navigators at Volunteer Income Tax Assistance sites, and led the build.',
-      'Wrote the application through which the state approved up to $400,000 in cash-match funding.',
-      'Wrote the navigators’ training material.',
+      'I designed the model for placing benefit navigators at Volunteer Income Tax Assistance sites and led its development.',
+      'I wrote the application through which the state approved up to $400,000 in cash-match funding.',
+      'I wrote the navigators’ training material.',
     ],
     outcome:
       '15 navigators served in Baltimore City, Baltimore County, Prince George’s County and Washington County in the 2025 cohort.',
@@ -72,9 +72,9 @@ export const CASES: CaseStudy[] = [
     figure: { num: '$36M', label: 'in federal refunds from 26,000+ returns at 20 City sites' },
     context: 'Many Philadelphians eligible for the Earned Income Tax Credit were not claiming it.',
     did: [
-      'Ran the campaign’s second and third seasons.',
-      'Ran the awareness contract from start to finish: wrote the request for proposals, vetted bidders, selected the vendor and monitored the work.',
-      'Wrote and edited the City’s EITC reports.',
+      'I ran the campaign’s second and third seasons.',
+      'I managed the awareness contract from the request for proposals through vendor selection and monitoring.',
+      'I wrote and edited the City’s EITC reports.',
     ],
     outcome:
       'In tax year 2017: 26,000+ returns, $36 million in federal refunds, including $10.6 million in EITC, and $7.2 million in preparation fees avoided. Mailings reached 27,615 residents likely to be eligible.',
@@ -92,8 +92,8 @@ export const CASES: CaseStudy[] = [
     figure: { num: 'About 6,000', label: 'virtual returns over two filing seasons' },
     context: 'COVID-19 closed the in-person free tax sites in March 2020, in the middle of filing season.',
     did: [
-      'Brought Campaign for Working Families into Code for America’s GetYourRefund pilot as an early partner.',
-      'Built the virtual filing workflow with the site managers and had it running in two weeks.',
+      'I brought Campaign for Working Families into Code for America’s GetYourRefund pilot as an early partner.',
+      'I worked with site managers to build a virtual filing workflow that was running within two weeks.',
     ],
     outcome:
       'The workflow was live within two weeks of site closures and handled about 6,000 virtual returns over two filing seasons.',
@@ -111,8 +111,8 @@ export const CASES: CaseStudy[] = [
     figure: { num: 'Almost $700,000', label: 'in refunds from 337 returns over 2 years' },
     context: 'Families at a children’s hospital were missing tax credits they qualified for.',
     did: [
-      'Ran Campaign for Working Families’ side of the Medical Financial Partnership.',
-      'Co-wrote the NEJM Catalyst article on the results, third of five authors.',
+      'I ran Campaign for Working Families’ side of the Medical Financial Partnership.',
+      'I co-wrote the NEJM Catalyst article on the results, as one of five authors.',
     ],
     outcome: '337 returns over 2 years, bringing families almost $700,000 in refunds.',
     source: { label: 'NEJM Catalyst, March 17, 2021', href: 'https://doi.org/10.1056/CAT.20.0594' },

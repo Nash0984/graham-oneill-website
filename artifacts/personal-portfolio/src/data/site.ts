@@ -16,27 +16,27 @@ export const META = {
   home: {
     title: 'Home',
     description:
-      'Graham O’Neill connects tax filing with public-benefit policy and builds software for state agencies, nonprofits, funders and technology teams.',
+      'I work across tax filing and public benefits, lead public programs and write software tools for policy work.',
   },
   work: {
     title: 'Work',
     description:
-      'Case studies from Graham O’Neill’s work connecting tax filing with SNAP, Medicaid and the EITC in Maryland and Philadelphia, each linked to the public record.',
+      'I share sourced case studies from tax and benefit programs in Maryland and Philadelphia, with my role and each result clearly identified.',
   },
   writing: {
     title: 'Writing and service',
     description:
-      'Publications, advisory committees and public service by Graham O’Neill on tax administration and public benefits.',
+      'I share reports I wrote or edited, research I co-authored, and my advisory, speaking and media work on tax and public benefits.',
   },
   resume: {
     title: 'Résumé',
     description:
-      'Executive résumé of Graham O’Neill across public-program leadership, policy, technology and administration in tax and benefits.',
+      'I bring public-program leadership, policy, technology and administration experience across tax and benefits.',
   },
   contact: {
     title: 'Contact',
     description:
-      'How to reach Graham O’Neill about tax filing, free tax preparation and safety-net eligibility work.',
+      'Contact me about tax filing, free tax preparation and public-benefit programs.',
   },
   notFound: {
     title: 'Page not found',

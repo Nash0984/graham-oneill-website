@@ -3,3 +3,6 @@
 - [JAWN portfolio evidence](jawn-portfolio-evidence.md) — user confirms authorship and wants VITA, tax, cross-enrollment and predictive work represented without unsupported claims.
 - [Policy-to-software opportunities](policy-systems-opportunities.md) — connect research findings to service ideas, product messaging, portfolio evidence and potential ecosystem collaborators.
 - [GitHub access paths](integration-access.md) — authenticated GitHub CLI can enumerate private repos and Git proxy can read them even when the API route is unavailable.
+- [Website voice decisions](website-voice.md) — portfolio uses Graham's first person; APS uses company voice, with shared themes expressed in distinct copy.
+- [Demo fidelity](aps-demo-fidelity.md) — build useful public demos from verified end-to-end system behavior, not artificially narrow widgets; preserve each system's scope and readiness limits.
+- [Task proposal handling](task-proposals.md) — unreviewed proposals are not accepted work; do not preserve or reconcile superseded drafts because the user will remove them.

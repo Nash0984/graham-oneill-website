@@ -19,10 +19,12 @@ export default function Home() {
             I make <em>complex public programs</em> easier to use—and easier to run.
           </h1>
           <p className="lede stagger" style={{ ['--d' as string]: 2 }}>
-            Tax filing and public benefits are part of the same family experience. Yet families often navigate separate offices and systems. For 15 years, I have worked to make those handoffs easier—from a free tax site to directing a state benefits office.
+            Families often deal with tax filing and public benefits through separate offices. For 15 years, I have worked
+            across that divide—from free tax sites to directing a state benefits office.
           </p>
           <p className="hero-software stagger" style={{ ['--d' as string]: 3 }}>
-            <strong>I also write code</strong>, turning policy into practical tools people can use.
+            <strong>I also write code</strong> to turn policy into practical tools. My software work includes tax
+            preparation, VITA administration, tax-benefit screening and predictive analytics.
           </p>
           <p className="audience stagger" style={{ ['--d' as string]: 4 }}>
             <span className="audience-label">I work with</span>
@@ -113,7 +115,7 @@ export default function Home() {
 
       <Reveal as="section" className="cta" aria-labelledby="cta-title">
         <h2 id="cta-title">Let’s talk about what you’re working on.</h2>
-        <p>Whether you’re shaping a public program or building software, I’d like to hear about it.</p>
+        <p>Whether you’re shaping a public program or building software for one, I’d like to hear what you’re trying to solve.</p>
         <div className="actions">
           <Link className="button" href="/contact" data-testid="link-cta-contact">
             Get in touch <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />

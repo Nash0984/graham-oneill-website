@@ -31,7 +31,10 @@ export default function Work() {
       <header className="page-head">
         <p className="eyebrow">Case studies</p>
         <h1>Work</h1>
-        <p className="lede">Public services should work in real life, not just on paper. These five case studies span tax filing and public benefits, including examples of how I connected them. Each shows what I did, what changed, and the public record behind it.</p>
+        <p className="lede">
+          These five case studies cover tax filing and public benefits in Maryland and Philadelphia. Each identifies my
+          role, reports what changed and links to a source; I note when that source verifies only part of the account.
+        </p>
       </header>
 
       <section className="case-browser" aria-labelledby="case-browser-title">
