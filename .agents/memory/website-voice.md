@@ -11,17 +11,20 @@ Confirmed direction:
 - The two sites should use varied, page-appropriate wording rather than duplicate whole sentences.
 - The portfolio headline “I make complex public programs easier to use—and easier to run” is approved.
 - APS's service areas are flexible themes, not a fixed count. Do not imply the site offers verified production products or official eligibility decisions.
+- Use contractions in public copy when they sound natural.
+- APS uses “we” for the firm's approach and services where natural; keep founder biography and founder-specific experience out of homepage top sections, reserving that context for About.
+- Page descriptions follow each site's voice: first person for the portfolio and company voice for APS, with neutral wording where appropriate (for example, a not-found page).
 
-The written guide in `docs/website-voice.md` includes these confirmed decisions and separately labels editorial inferences and open choices. Preferences such as contraction use and metadata point of view are not confirmed.
+The written guide in `docs/website-voice.md` includes these confirmed decisions and separately labels remaining editorial assumptions.
 
 For anti-AI-slop review, use the third-party Google Search Central generative-content guidance and Search Quality Rater Guidelines cited in the website voice guide. Treat those sources as quality guidance, not as a direct ranking checklist. The project-specific editing practices are an application of that guidance, not a claim that Google prescribed those exact house rules.
 
 When changing any page copy, reconsider the whole page and its components rather than inserting isolated text. Demos should lead with usable workflow starting points, not a wall of explanatory text. Keep detailed research available through progressive disclosure. Use W3C WCAG 2.2 for accessibility questions and USWDS guidance for APS component decisions; ground design changes in a named user need or criterion, not taste.
 
-**Why:** Graham explicitly approved the positioning and different voices, and clarified that copy changes must be integrated into the whole page rather than appended in isolation. Published writing samples provide evidence for editorial tendencies, but are not proof that he selected those subjective style preferences.
+**Why:** Graham confirmed the preferences for natural contractions, APS “we” where natural, metadata that follows each site's voice, and no founder details in the homepage top sections. He also approved the distinct site voices and clarified that copy changes must be integrated into the whole page rather than appended in isolation. Published writing samples do not establish the remaining editorial assumptions.
 The user explicitly rejected a text-heavy demo entry and required work on the functional browser demos before supporting design boards.
 
-**How to apply:** Preserve confirmed wording and facts. When editing, reread the full route, its metadata and repeated copy; integrate changes by rewriting or repositioning nearby material where needed. Treat inferred style defaults as reversible. Apply Google guidance to content quality, WCAG to accessibility, and USWDS to APS components; state the criterion behind design changes and keep company claims and portfolio outcomes tied to evidence.
+**How to apply:** Preserve confirmed wording and facts. Use contractions naturally; use APS “we” for firm work without forcing it into founder facts; keep founder biography and founder-specific experience out of APS homepage top sections and use About for that context; keep the personal portfolio in first person without founder positioning; have metadata follow each site's voice, using neutral wording where the page calls for it. When editing, reread the full route, its metadata and repeated copy; integrate changes by rewriting or repositioning nearby material where needed. Treat other inferred style defaults as reversible. Apply Google guidance to content quality, WCAG to accessibility, and USWDS to APS components; state the criterion behind design changes and keep company claims and portfolio outcomes tied to evidence.
 
 The user also requires custom software cards and demonstrations to fit the personal portfolio, followed by a whole-portfolio voice pass. Keep the chat's design record aligned with Miro's visual record and Drive supporting documents; describe these as dated snapshots unless continuous synchronization is actually implemented.
 

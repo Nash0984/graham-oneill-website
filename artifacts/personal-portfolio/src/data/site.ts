@@ -21,7 +21,7 @@ export const META = {
   work: {
     title: 'Work',
     description:
-      'Sourced policy case studies from Maryland and Philadelphia, and the software I built for the same problems, with links to the code.',
+      'I share policy case studies I sourced from Maryland and Philadelphia, alongside software I built for related problems, with links to the code.',
   },
   writing: {
     title: 'Writing and service',

@@ -11,6 +11,9 @@ These decisions come from Graham's prior feedback and project notes, not from ed
 - Both sites connect public policy, program operations, technology and people's real experience of public services.
 - The shared themes include making public programs easier to use and run, and turning policy into practical tools.
 - The portfolio speaks in Graham's first person. APS uses a company voice.
+- Use contractions in public copy when they sound natural.
+- APS uses “we” for the firm's approach and services where natural. Keep founder biography and founder-specific experience out of the APS homepage's top sections; use the About page for that context. The personal portfolio speaks about Graham's own work in first person, without founder positioning.
+- Page descriptions follow each site's voice: first person for the portfolio and company voice for APS. Use neutral wording when the page itself calls for it, such as a not-found page.
 - Apply the relevant site's profile to all generated website copy, including warnings, demo instructions, technical explanations and metadata.
 - Portfolio and APS copy should use varied, page-specific wording rather than repeat whole sentences.
 - The portfolio homepage headline, “I make complex public programs easier to use—and easier to run,” is approved.
@@ -23,11 +26,11 @@ These decisions come from Graham's prior feedback and project notes, not from ed
 
 Write as Graham: use “I” for his actions, judgments and experience. Keep the tone practical and grounded. State what he did, his role, what changed and where a reader can check the evidence. Distinguish his contribution from a team's shared work.
 
-Use first person in page descriptions as well as visible narrative where it reads naturally. Headings, navigation labels, dates, publication titles and compact result labels do not need to be full sentences.
+Use first person in portfolio page descriptions as well as visible narrative where it reads naturally. APS page descriptions use the firm's voice. Headings, navigation labels, dates, publication titles and compact result labels do not need to be full sentences.
 
 ### Applied Policy Systems
 
-Write as the firm: use “we” for the firm's approach and services, and “the firm” or “Graham O'Neill” for company facts and founder biography. Explain what the team can examine or produce, for whom, and with what limits.
+Write as the firm: use “we” for the firm's approach and services, and “the firm” or “Graham O'Neill” for company facts and founder biography. Keep founder biography and founder-specific experience out of the homepage hero and track-record introduction; use the About page for that context. Explain what the team can examine or produce, for whom, and with what limits.
 
 Describe prototypes as small, illustrative work using sample or fabricated data. Make clear that a model-generated draft needs review and that people make program decisions. Do not imply guaranteed outcomes, universal expertise, completed production software, or official determinations.
 
@@ -64,9 +67,9 @@ Google says the rater guidelines help evaluate its search systems; they are not 
 
 ## Evidence from published writing
 
-The NEJM Catalyst article on the Medical Financial Partnership is co-authored; its abstract gives the model, period, return count and refund outcome together. The 2023 Innovation Briefs are a collection Graham edited and published, with ideas attributed to their individual authors. The Philadelphia EITC implementation reports are City publications Graham wrote and edited. Together, these samples support a practical, collaborative, evidence-oriented style. They do not establish a preferred punctuation pattern or a complete personal voice guide.
+The NEJM Catalyst article on the Medical Financial Partnership is co-authored; its abstract gives the model, period, return count and refund outcome together. The 2023 Innovation Briefs are a collection Graham edited and published, with ideas attributed to their individual authors. The Philadelphia EITC implementation reports are City publications Graham wrote and edited. Together, these samples support a practical, collaborative, evidence-oriented style. They do not establish a complete personal voice guide.
 
-## Editorial inferences to review
+## Remaining editorial assumptions
 
 These are useful working defaults inferred from the samples and site content, not decisions Graham has explicitly confirmed:
 
@@ -75,10 +78,4 @@ These are useful working defaults inferred from the samples and site content, no
 - Let APS sound capable but measured; prefer “we can map,” “we can test,” or “we prototype” over broad promises.
 - Use “people,” “families,” “caseworkers,” “program teams” or a specific audience instead of vague references to “users” when the audience is known.
 
-## Open choices
-
-- Whether Graham prefers contractions in public copy or a more formal register.
-- Whether APS should use “we” consistently even when it is currently a founder-led firm.
-- Whether first-person page descriptions should remain the default for search and social metadata.
-
-Until Graham confirms these preferences, treat the guidance above as a reversible editorial choice, not a durable user preference.
+The three voice choices above were confirmed by Graham. Treat the remaining assumptions as reversible defaults, not durable user preferences.
