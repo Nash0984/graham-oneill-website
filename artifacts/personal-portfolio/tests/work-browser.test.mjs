@@ -165,7 +165,7 @@ for (const viewport of [
   { label: 'phone', width: 390, height: 844 },
   { label: 'desktop', width: 1280, height: 900 },
 ]) {
-  test(`résumé downloads return valid files with their filenames at ${viewport.label} width`, async () => {
+  test(`resume downloads return valid files with their filenames at ${viewport.label} width`, async () => {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
     try {
       await page.goto(`${baseURL}/resume`);
@@ -174,7 +174,7 @@ for (const viewport of [
         { label: 'PDF', name: 'graham-oneill-resume.pdf', signature: '%PDF' },
         { label: 'Word', name: 'graham-oneill-resume.docx', signature: 'PK' },
       ]) {
-        const link = page.getByRole('link', { name: `Download ${file.label} résumé` });
+        const link = page.getByRole('link', { name: `Download ${file.label} resume` });
         assert.equal(await link.isVisible(), true);
         assert.equal(await link.getAttribute('download'), file.name);
 

@@ -397,6 +397,9 @@ importers:
       '@workspace/api-client-react':
         specifier: workspace:*
         version: link:../../lib/api-client-react
+      '@workspace/website-claims':
+        specifier: workspace:*
+        version: link:../../lib/website-claims
       class-variance-authority:
         specifier: 'catalog:'
         version: 0.7.1
@@ -785,6 +788,9 @@ importers:
       '@workspace/api-client-react':
         specifier: workspace:*
         version: link:../../lib/api-client-react
+      '@workspace/website-claims':
+        specifier: workspace:*
+        version: link:../../lib/website-claims
       class-variance-authority:
         specifier: 'catalog:'
         version: 0.7.1
@@ -903,6 +909,8 @@ importers:
       drizzle-kit:
         specifier: ^0.31.11
         version: 0.31.11
+
+  lib/website-claims: {}
 
   packages/shared:
     devDependencies:

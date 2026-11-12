@@ -1,4 +1,5 @@
 import type { Accent } from './site';
+import { claimText, getClaim } from '@workspace/website-claims';
 
 export type Topic = 'benefits' | 'tax' | 'digital';
 
@@ -27,78 +28,86 @@ export const CASES: CaseStudy[] = [
     id: 'sunbucks',
     accent: 'rust',
     topics: ['benefits'],
-    kicker: 'Maryland Department of Human Services · 2025',
+    kicker: `Maryland Department of Human Services · ${claimText('results.sunbucks-campaign-period', 'year')}`,
     title: 'SUN Bucks families to SNAP by text',
-    figure: { num: '2,700+', label: 'enrolled in SNAP across all 24 Maryland jurisdictions' },
+    figure: {
+      num: claimText('results.sunbucks-enrolled'),
+      label: `enrolled in SNAP across all ${claimText('results.sunbucks-jurisdictions')} Maryland jurisdictions`,
+    },
     context:
       'Families getting SUN Bucks, the Summer EBT grocery benefit for children, were often eligible for SNAP but not enrolled.',
     did: [
       'I monitored the contract with mRelief, the text campaign vendor.',
       'I moved the launch from May to the date SUN Bucks benefits were issued, when families were more likely to notice the message.',
     ],
-    outcome:
-      'The campaign ran September 9 to 17, 2025. It texted 170,700 households and enrolled 2,700+ in SNAP, about $5.5 million in benefits over six months.',
+    outcome: `The campaign ran ${claimText('results.sunbucks-campaign-period')}. It texted ${claimText('results.sunbucks-households')} households and enrolled ${claimText('results.sunbucks-enrolled')} in SNAP, ${claimText('results.sunbucks-benefits')} in benefits over six months.`,
     source: {
-      label: 'Maryland DHS, March 19, 2026',
-      href: 'https://dhs.maryland.gov/targeted-outreach-narrows-snap-enrollment-gap-for-maryland-sun-bucks-families/',
+      label: getClaim('results.sunbucks-households').sources[0].label,
+      href: getClaim('results.sunbucks-households').sources[0].url!,
     },
   },
   {
     id: 'navigators',
     accent: 'green',
     topics: ['benefits', 'tax'],
-    kicker: 'Maryland Department of Human Services · 2025',
+    kicker: `Maryland Department of Human Services · ${claimText('results.navigator-cohort-year')}`,
     title: 'Benefit navigators at free tax sites',
-    figure: { num: '15', label: 'navigators in 4 jurisdictions in the first cohort' },
+    figure: {
+      num: claimText('results.navigator-count'),
+      label: `navigators in ${claimText('results.navigator-jurisdictions')} jurisdictions in the first cohort`,
+    },
     context: 'Free tax sites and benefits offices served the same families, but separately.',
     did: [
       'I designed the model for placing benefit navigators at Volunteer Income Tax Assistance sites and led its development.',
-      'I wrote the application through which the state approved up to $400,000 in cash-match funding.',
+      `I wrote the application through which the state approved ${claimText('results.navigator-cash-match')} in cash-match funding.`,
       'I wrote the navigators’ training material.',
     ],
-    outcome:
-      '15 navigators served in Baltimore City, Baltimore County, Prince George’s County and Washington County in the 2025 cohort.',
+    outcome: `${claimText('results.navigator-count')} navigators served in Baltimore City, Baltimore County, Prince George’s County and Washington County in the ${claimText('results.navigator-cohort-year')} cohort.`,
     source: {
-      label: 'Maryland DHS, Benefit Navigator Corps, September 11, 2026',
-      href: 'https://dhs.maryland.gov/six-new-counties-join-maryland-department-of-human-services-benefit-navigator-corps-under-maryland-service-year-program/',
+      label: getClaim('results.navigator-count').sources[0].label,
+      href: getClaim('results.navigator-count').sources[0].url!,
     },
   },
   {
     id: 'yei',
     accent: 'ochre',
     topics: ['tax'],
-    kicker: 'City of Philadelphia, Department of Revenue · Tax year 2017',
+    kicker: `City of Philadelphia, Department of Revenue · Tax year ${claimText('results.yepi-tax-year')}`,
     title: 'You Earned It Philly',
-    figure: { num: '$36M', label: 'in federal refunds from 26,000+ returns at 20 City sites' },
+    figure: {
+      num: claimText('results.yepi-refunds', 'compact'),
+      label: `in federal refunds from ${claimText('results.yepi-returns')} returns at ${claimText('results.yepi-sites')} City sites`,
+    },
     context: 'Many Philadelphians eligible for the Earned Income Tax Credit were not claiming it.',
     did: [
       'I ran the campaign’s second and third seasons.',
       'I managed the awareness contract from the request for proposals through vendor selection and monitoring.',
       'I wrote and edited the City’s EITC reports.',
     ],
-    outcome:
-      'In tax year 2017: 26,000+ returns, $36 million in federal refunds, including $10.6 million in EITC, and $7.2 million in preparation fees avoided. Mailings reached 27,615 residents likely to be eligible.',
+    outcome: `In tax year ${claimText('results.yepi-tax-year')}: ${claimText('results.yepi-returns')} returns, ${claimText('results.yepi-refunds')} in federal refunds, including ${claimText('results.yepi-eitc-refunds')} in EITC, and ${claimText('results.yepi-fees-avoided')} in preparation fees avoided. Mailings reached ${claimText('results.yepi-mailings')} residents likely to be eligible.`,
     source: {
-      label: 'City of Philadelphia, 2018 EITC implementation report, PDF',
-      href: 'https://www.phila.gov/media/20181128100255/2018-EITC-implementation-report.pdf',
+      label: getClaim('results.yepi-refunds').sources[0].label,
+      href: getClaim('results.yepi-refunds').sources[0].url!,
     },
   },
   {
     id: 'virtual',
     accent: 'plum',
     topics: ['tax', 'digital'],
-    kicker: 'Campaign for Working Families, Philadelphia · 2020',
-    title: 'Free tax filing online in two weeks',
-    figure: { num: 'About 6,000', label: 'virtual returns over two filing seasons' },
+    kicker: `Campaign for Working Families, Philadelphia · ${claimText('results.virtual-season-year')}`,
+    title: `Free tax filing online in ${claimText('results.virtual-launch-time', 'title')}`,
+    figure: {
+      num: claimText('results.virtual-return-count'),
+      label: `virtual returns over ${claimText('results.virtual-seasons', 'filing')}`,
+    },
     context: 'COVID-19 closed the in-person free tax sites in March 2020, in the middle of filing season.',
     did: [
       'I brought Campaign for Working Families into Code for America’s GetYourRefund pilot as an early partner.',
-      'I worked with site managers to build a virtual filing workflow that was running within two weeks.',
+      `I worked with site managers to build a virtual filing workflow that was running ${claimText('results.virtual-launch-time')}.`,
     ],
-    outcome:
-      'The workflow was live within two weeks of site closures and handled about 6,000 virtual returns over two filing seasons.',
+    outcome: `The workflow was live ${claimText('results.virtual-launch-time')} of site closures and handled ${claimText('results.virtual-return-count')} virtual returns over ${claimText('results.virtual-seasons', 'filing')}.`,
     source: {
-      label: 'GetYourRefund archived partner list (partnership only; timing and count are author-reported)',
+      label: 'GetYourRefund archived partner list (partnership only; timing and count are owner-reported)',
       href: 'https://web.archive.org/web/20201202182908/https://www.getyourrefund.org/about-us',
     },
   },
@@ -106,23 +115,29 @@ export const CASES: CaseStudy[] = [
     id: 'chop',
     accent: 'rust',
     topics: ['tax'],
-    kicker: 'Campaign for Working Families with Children’s Hospital of Philadelphia · Published 2021',
+    kicker: `Campaign for Working Families with Children’s Hospital of Philadelphia · Published ${claimText('results.chop-publication-year')}`,
     title: 'Tax credits through a children’s hospital',
-    figure: { num: 'Almost $700,000', label: 'in refunds from 337 returns over 2 years' },
+    figure: {
+      num: claimText('results.chop-refunds'),
+      label: `in refunds from ${claimText('results.chop-return-count')} returns over ${claimText('results.chop-years')} years`,
+    },
     context: 'Families at a children’s hospital were missing tax credits they qualified for.',
     did: [
       'I ran Campaign for Working Families’ side of the Medical Financial Partnership.',
       'I co-wrote the NEJM Catalyst article on the results, as one of five authors.',
     ],
-    outcome: '337 returns over 2 years, bringing families almost $700,000 in refunds.',
-    source: { label: 'NEJM Catalyst, March 17, 2021', href: 'https://doi.org/10.1056/CAT.20.0594' },
+    outcome: `${claimText('results.chop-return-count')} returns over ${claimText('results.chop-years')} years, bringing families ${claimText('results.chop-refunds')} in refunds.`,
+    source: {
+      label: getClaim('results.chop-return-count').sources[0].label,
+      href: getClaim('results.chop-return-count').sources[0].url!,
+    },
   },
 ];
 
 export const MORE_WORK: { lead: string; body: string; writingLink?: boolean }[] = [
   {
     lead: 'Taxpayer Opportunity Network, Prosperity Now.',
-    body: 'I ran the network, which reached 10,000+ free tax practitioners, with learning events, weekly tax-season dispatches and an annual survey.',
+    body: `I ran the network, which reached ${claimText('career.practitioner-network')} free tax practitioners, with learning events, weekly tax-season dispatches and an annual survey.`,
   },
   {
     lead: 'Innovation Briefs, August 2023.',
@@ -135,6 +150,6 @@ export const MORE_WORK: { lead: string; body: string; writingLink?: boolean }[] 
   },
   {
     lead: 'IRS Direct File, at Prosperity Now.',
-    body: 'I sat on both national stakeholder committees, subject matter experts and outreach, and brought together United Way, Code for America, ideas42 and others for the IRS Direct File briefing in June 2023.',
+    body: `I sat on ${claimText('career.direct-file-committees')} national stakeholder committees, subject matter experts and outreach, and brought together United Way, Code for America, ideas42 and others for the IRS Direct File briefing in June 2023.`,
   },
 ];

@@ -1,4 +1,6 @@
-export const SITE_NAME = 'Graham O’Neill';
+import { claimText } from '@workspace/website-claims';
+
+export const SITE_NAME = claimText('identity.founder-name');
 export const EMAIL = 'graham.oneill@gmail.com';
 export const LINKEDIN = 'https://www.linkedin.com/in/grahamoneill1';
 
@@ -6,7 +8,7 @@ export const NAV = [
   { href: '/', label: 'Home', key: 'home' },
   { href: '/work', label: 'Work', key: 'work' },
   { href: '/writing', label: 'Writing', key: 'writing' },
-  { href: '/resume', label: 'Résumé', key: 'resume' },
+  { href: '/resume', label: 'Resume', key: 'resume' },
   { href: '/contact', label: 'Contact', key: 'contact' },
 ] as const;
 
@@ -29,7 +31,7 @@ export const META = {
       'I share reports I wrote or edited, research I co-authored, and my advisory, speaking and media work on tax and public benefits.',
   },
   resume: {
-    title: 'Résumé',
+    title: 'Resume',
     description:
       'I bring public-program leadership, policy, technology and administration experience across tax and benefits.',
   },

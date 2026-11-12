@@ -1,0 +1,250 @@
+{
+  "claims": [
+    {
+      "path": "name",
+      "value": "{{claim:identity.founder-name}}",
+      "status": "user_reported",
+      "basis": "Supplied by the resume owner; no identity document is stored in this repository."
+    },
+    {
+      "path": "headline",
+      "value": "Public Program, Policy, Technology & Administration Executive",
+      "status": "user_reported",
+      "basis": "Owner-approved professional positioning."
+    },
+    {
+      "path": "contact.email",
+      "value": "graham.oneill@gmail.com",
+      "status": "user_reported",
+      "basis": "Contact information supplied by the resume owner."
+    },
+    {
+      "path": "contact.linkedin",
+      "value": "linkedin.com/in/grahamoneill1",
+      "status": "user_reported",
+      "basis": "Profile address supplied by the resume owner."
+    },
+    {
+      "path": "summary",
+      "value": "I bring {{claim:career.experience-years}} of experience across tax administration, benefits access, policy and government operations. I connect program rules and front-line work with technology to make services easier to use and run. My software work spans tax preparation, VITA administration, tax-benefit screening and predictive analytics.",
+      "status": "user_reported",
+      "basis": "Owner-reported experience and work areas; no primary employment records are stored here."
+    },
+    {
+      "path": "roles[0].company",
+      "value": "{{claim:career.aps-company}}",
+      "status": "user_reported",
+      "basis": "Company and role information supplied by the resume owner."
+    },
+    {
+      "path": "roles[0].title",
+      "value": "{{claim:career.aps-title}}",
+      "status": "user_reported",
+      "basis": "Company and role information supplied by the resume owner."
+    },
+    {
+      "path": "roles[0].dates",
+      "value": "{{claim:career.aps-range}}",
+      "status": "user_reported",
+      "basis": "Owner-reported date range; confirm the current resume date before regenerating exports."
+    },
+    {
+      "path": "roles[0].bullets[0]",
+      "value": "Leads software and advisory work connecting policy, operations and technology across tax and public-benefit programs.",
+      "status": "user_reported",
+      "basis": "Owner-reported description of current work."
+    },
+    {
+      "path": "roles[1].company",
+      "value": "{{claim:career.maryland-company}}",
+      "status": "user_reported",
+      "basis": "Employment information supplied by the resume owner."
+    },
+    {
+      "path": "roles[1].title",
+      "value": "{{claim:career.maryland-title}}",
+      "status": "user_reported",
+      "basis": "Employment information supplied by the resume owner."
+    },
+    {
+      "path": "roles[1].dates",
+      "value": "{{claim:career.maryland-range}}",
+      "status": "user_reported",
+      "basis": "Employment dates supplied by the resume owner."
+    },
+    {
+      "path": "roles[1].bullets[0]",
+      "value": "Designed a benefit-navigator model at VITA sites and wrote an application for {{claim:results.navigator-cash-match}} in state match; the first cohort placed {{claim:results.navigator-count}} navigators across {{claim:results.navigator-jurisdictions|word}} jurisdictions.",
+      "status": "user_reported",
+      "basis": "Owner-reported program result; confirm the application amount and cohort figures against a primary record."
+    },
+    {
+      "path": "roles[1].bullets[1]",
+      "value": "Replanned SUN Bucks-to-SNAP outreach with mRelief: {{claim:results.sunbucks-households}} households texted, {{claim:results.sunbucks-enrolled}} enrolled in SNAP, and {{claim:results.sunbucks-benefits}} in benefits over six months.",
+      "status": "user_reported",
+      "basis": "Owner-reported program results; confirm the reach, enrollment, and benefit estimates against a primary record."
+    },
+    {
+      "path": "roles[2].company",
+      "value": "{{claim:career.prosperity-company}}",
+      "status": "user_reported",
+      "basis": "Employment information supplied by the resume owner."
+    },
+    {
+      "path": "roles[2].title",
+      "value": "{{claim:career.prosperity-title}}",
+      "status": "user_reported",
+      "basis": "Employment information supplied by the resume owner."
+    },
+    {
+      "path": "roles[2].dates",
+      "value": "{{claim:career.prosperity-range}}",
+      "status": "user_reported",
+      "basis": "Employment dates supplied by the resume owner."
+    },
+    {
+      "path": "roles[2].bullets[0]",
+      "value": "Led a national practitioner network reaching {{claim:career.practitioner-network}} free tax preparation practitioners and served on {{claim:career.direct-file-committees}} IRS Direct File stakeholder committees.",
+      "status": "user_reported",
+      "basis": "Owner-reported network reach and committee service; confirm the reach figure and committee record."
+    },
+    {
+      "path": "roles[2].bullets[1]",
+      "value": "Co-drafted and recruited signers for a {{claim:career.vita-petition}} FY24 VITA appropriations petition.",
+      "status": "user_reported",
+      "basis": "Owner-reported contribution; no petition source is stored in this repository."
+    },
+    {
+      "path": "roles[3].company",
+      "value": "{{claim:career.cwf-company}}",
+      "status": "user_reported",
+      "basis": "Employment information supplied by the resume owner."
+    },
+    {
+      "path": "roles[3].title",
+      "value": "{{claim:career.cwf-title}}",
+      "status": "user_reported",
+      "basis": "Employment information supplied by the resume owner."
+    },
+    {
+      "path": "roles[3].dates",
+      "value": "{{claim:career.cwf-range}}",
+      "status": "user_reported",
+      "basis": "Employment dates supplied by the resume owner."
+    },
+    {
+      "path": "roles[3].bullets[0]",
+      "value": "Moved free tax filing online {{claim:results.virtual-launch-time}} of COVID-19 site closures through Code for America’s GetYourRefund, with {{claim:results.virtual-return-count}} virtual returns over {{claim:results.virtual-seasons}}.",
+      "status": "user_reported",
+      "basis": "Owner confirmed about 6,000 virtual returns; the two-week launch timing still needs its own supporting source."
+    },
+    {
+      "path": "roles[3].bullets[1]",
+      "value": "Managed {{claim:career.grant-total}} in grant-funded programs; a partnership with Children’s Hospital of Philadelphia produced {{claim:results.chop-return-count}} returns and {{claim:results.chop-refunds}} in refunds.",
+      "status": "user_reported",
+      "basis": "Owner-reported funding and partner outcomes; confirm the grant total and return/refund figures against primary records."
+    },
+    {
+      "path": "roles[4].company",
+      "value": "{{claim:career.philadelphia-revenue-company}}",
+      "status": "user_reported",
+      "basis": "Employment information supplied by the resume owner."
+    },
+    {
+      "path": "roles[4].title",
+      "value": "{{claim:career.philadelphia-revenue-title}}",
+      "status": "user_reported",
+      "basis": "Employment information supplied by the resume owner."
+    },
+    {
+      "path": "roles[4].dates",
+      "value": "{{claim:career.philadelphia-revenue-range}}",
+      "status": "user_reported",
+      "basis": "Employment dates supplied by the resume owner."
+    },
+    {
+      "path": "roles[4].bullets[0]",
+      "value": "Led the You Earned It Philly EITC campaign: {{claim:results.yepi-returns}} returns, {{claim:results.yepi-refunds}} in federal refunds and {{claim:results.yepi-fees-avoided}} in preparation fees avoided in tax year {{claim:results.yepi-tax-year}}.",
+      "status": "user_reported",
+      "basis": "Owner-reported campaign results; confirm the return, refund, and fee estimates against a primary record."
+    },
+    {
+      "path": "roles[5].company",
+      "value": "{{claim:career.bdt-company}}",
+      "status": "user_reported",
+      "basis": "Employment information supplied by the resume owner."
+    },
+    {
+      "path": "roles[5].title",
+      "value": "{{claim:career.bdt-title}}",
+      "status": "user_reported",
+      "basis": "Employment information supplied by the resume owner."
+    },
+    {
+      "path": "roles[5].dates",
+      "value": "{{claim:career.bdt-range}}",
+      "status": "user_reported",
+      "basis": "Employment dates supplied by the resume owner."
+    },
+    {
+      "path": "roles[5].bullets[0]",
+      "value": "Enrolled clients in {{claim:results.bdt-benefit-programs}} benefit programs across Pennsylvania, Maryland and New York City; supervised {{claim:results.bdt-outreach-specialists}} outreach specialists.",
+      "status": "user_reported",
+      "basis": "Owner-reported responsibilities and scale; no primary employment records are stored here."
+    },
+    {
+      "path": "skills[0].category",
+      "value": "Program leadership",
+      "status": "user_reported",
+      "basis": "Owner-approved summary of professional skills."
+    },
+    {
+      "path": "skills[0].items",
+      "value": "Tax administration, VITA/TCE, public benefits, government partnerships, cross-enrollment, renewal and churn reduction",
+      "status": "user_reported",
+      "basis": "Owner-approved summary of professional skills."
+    },
+    {
+      "path": "skills[1].category",
+      "value": "Technology and policy",
+      "status": "user_reported",
+      "basis": "Owner-approved summary of professional skills."
+    },
+    {
+      "path": "skills[1].items",
+      "value": "Public-program software, policy implementation, tax-benefit screening, predictive analytics and model governance",
+      "status": "user_reported",
+      "basis": "Owner-approved summary of professional skills."
+    },
+    {
+      "path": "education[0]",
+      "value": "{{claim:career.education}}",
+      "status": "user_reported",
+      "basis": "Education information supplied by the resume owner."
+    },
+    {
+      "path": "education[1]",
+      "value": "{{claim:career.vita-certification}}",
+      "status": "user_reported",
+      "basis": "Owner-reported credential and original certification year; confirm current status before regenerating exports."
+    },
+    {
+      "path": "service[0]",
+      "value": "{{claim:career.etac-service-label}} ({{claim:career.etac-years}})",
+      "status": "user_reported",
+      "basis": "Owner-reported committee service and term; confirm the current appointment record."
+    },
+    {
+      "path": "service[1]",
+      "value": "{{claim:career.ntuf-board}}",
+      "status": "user_reported",
+      "basis": "Owner-reported service; no appointment record is stored in this repository."
+    },
+    {
+      "path": "service[2]",
+      "value": "{{claim:career.nkcdc-board}}",
+      "status": "user_reported",
+      "basis": "Owner-reported service; no appointment record is stored in this repository."
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import { AUDIENCES, CREDENTIAL, STATS, STRENGTHS } from '@/data/home';
 import { BUILDS } from '@/data/builds';
 import { CountUp, Reveal } from '@/components/motion';
 import { SoftwareAtlas } from '@/components/software-atlas';
+import { claimText } from '@workspace/website-claims';
 
 const portrait = `${import.meta.env.BASE_URL}graham-oneill.jpg`;
 
@@ -20,7 +21,7 @@ export default function Home() {
             I make <em>complex public programs</em> easier to use—and easier to run.
           </h1>
           <p className="lede stagger" style={{ ['--d' as string]: 2 }}>
-            Families often deal with tax filing and public benefits through separate offices. For 15 years, I have worked
+            Families often deal with tax filing and public benefits through separate offices. For {claimText('career.experience-years')}, I have worked
             across that divide—from free tax sites to directing a state benefits office.
           </p>
           <p className="hero-software stagger" style={{ ['--d' as string]: 3 }}>
@@ -33,7 +34,7 @@ export default function Home() {
               {AUDIENCES.map((a) => <span key={a} className="chip">{a}</span>)}
             </span>
           </p>
-          <div className="actions stagger" style={{ ['--d' as string]: 5 }}>
+          <div className="actions">
             <Link className="button" href="/work" data-testid="link-hero-work">
               See the case studies <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
             </Link>
@@ -42,7 +43,7 @@ export default function Home() {
         </div>
         <div className="hero-portrait stagger" style={{ ['--d' as string]: 2 }}>
           <div className="portrait-frame">
-            <img src={portrait} alt="Portrait of Graham O’Neill" width={385} height={385} data-testid="img-portrait" />
+            <img src={portrait} alt={`Portrait of ${claimText('identity.founder-name')}`} width={385} height={385} data-testid="img-portrait" />
           </div>
           <div className="bridge" aria-hidden="true">
             <span>Tax filing</span>

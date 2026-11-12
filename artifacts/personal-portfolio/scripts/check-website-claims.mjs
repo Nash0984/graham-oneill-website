@@ -1,0 +1,88 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  CLAIMS,
+  validateClaimRegister,
+} from "@workspace/website-claims";
+import { validateResumeEvidence } from "./resume-evidence.mjs";
+
+const workspaceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+const resumePath = path.join(workspaceRoot, "artifacts/personal-portfolio/src/data/resume-data.json");
+const evidencePath = path.join(workspaceRoot, "artifacts/personal-portfolio/src/data/resume-evidence.json");
+const resume = JSON.parse(fs.readFileSync(resumePath, "utf8"));
+const evidence = JSON.parse(fs.readFileSync(evidencePath, "utf8"));
+
+const copyPaths = [
+  "artifacts/personal-portfolio/src/data/home.ts",
+  "artifacts/personal-portfolio/src/data/cases.ts",
+  "artifacts/personal-portfolio/src/data/resume-data.json",
+  "artifacts/personal-portfolio/src/data/resume.ts",
+  "artifacts/personal-portfolio/src/data/site.ts",
+  "artifacts/personal-portfolio/src/data/writing.ts",
+  "artifacts/personal-portfolio/src/pages/home.tsx",
+  "artifacts/applied-policy-systems/src/content/proof.ts",
+  "artifacts/applied-policy-systems/src/pages/About.tsx",
+  "artifacts/applied-policy-systems/src/pages/Home.tsx",
+  "artifacts/applied-policy-systems/src/pages/Services.tsx",
+];
+
+const errors = [
+  ...validateClaimRegister(),
+  ...validateResumeEvidence(resume, evidence),
+];
+const referencedClaims = new Set();
+const files = copyPaths.map((relativePath) => ({
+  relativePath,
+  text: fs.readFileSync(path.join(workspaceRoot, relativePath), "utf8"),
+}));
+
+for (const { relativePath, text } of files) {
+  for (const match of text.matchAll(/\{\{claim:([^}|]+)(?:\|([^}]+))?\}\}/g)) {
+    const id = match[1].trim();
+    const format = match[2]?.trim();
+    const record = CLAIMS[id];
+    referencedClaims.add(id);
+    if (!record) {
+      errors.push(`${relativePath} references unknown claim ${id}.`);
+    } else if (format && !record.formats?.[format]) {
+      errors.push(`${relativePath} requests unknown format "${format}" for ${id}.`);
+    }
+  }
+  for (const match of text.matchAll(/\b(?:claimText|getClaim)\(\s*["']([^"']+)["'](?:\s*,\s*["']([^"']+)["'])?\s*\)/g)) {
+    const id = match[1];
+    const format = match[2];
+    const record = CLAIMS[id];
+    referencedClaims.add(id);
+    if (!record) {
+      errors.push(`${relativePath} references unknown claim ${id}.`);
+    } else if (format && !record.formats?.[format]) {
+      errors.push(`${relativePath} requests unknown format "${format}" for ${id}.`);
+    }
+  }
+}
+
+for (const id of Object.keys(CLAIMS)) {
+  if (!referencedClaims.has(id)) errors.push(`Registered claim is not used by tracked website copy: ${id}.`);
+}
+
+const highSignalValues = new Set(
+  Object.values(CLAIMS)
+    .flatMap((record) => [record.display, ...Object.values(record.formats ?? {})])
+    .filter((value) => value.length >= 5 && /\d/.test(value)),
+);
+for (const { relativePath, text } of files) {
+  for (const value of highSignalValues) {
+    if (text.includes(value)) {
+      errors.push(`${relativePath} repeats the registered fact "${value}" literally; reference its claim ID instead.`);
+    }
+  }
+}
+
+if (errors.length) {
+  console.error("Website claim check failed:");
+  for (const error of errors) console.error(`- ${error}`);
+  process.exitCode = 1;
+} else {
+  console.log(`Website claim check passed across ${files.length} copy files and ${Object.keys(CLAIMS).length} registered facts.`);
+}

@@ -1,3 +1,5 @@
+import { claimText } from '@workspace/website-claims';
+
 export interface Entry {
   title: string;
   href?: string;
@@ -32,7 +34,7 @@ export const PUBLICATIONS: Entry[] = [
 export const COMMITTEES: Entry[] = [
   {
     title: 'IRS Electronic Tax Administration Advisory Committee',
-    meta: 'Member, State/Government Subgroup · September 2024 to present, term through September 2027',
+    meta: `Member, State/Government Subgroup · ${claimText('career.etac-start')} to present, term through ${claimText('career.etac-term-end')}`,
     extra: {
       prefix: ' · ',
       label: 'IRS announcement',
@@ -46,7 +48,7 @@ export const COMMITTEES: Entry[] = [
     title: 'Free Tax Preparation Roundtable',
     meta: 'Owner and administrator of a national email list for free tax preparation practitioners, active since at least 2011',
   },
-  { title: 'New Kensington Community Development Corporation', meta: 'Volunteer board member, 2015 to 2019 · Board president from July 2017' },
+  { title: 'New Kensington Community Development Corporation', meta: claimText('career.nkcdc-board') },
 ];
 
 export const TALKS: Entry[] = [

@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { Document, Packer, Paragraph, TextRun, AlignmentType } from "docx";
 import { jsPDF } from "jspdf";
+import { resolveClaimReferences } from "@workspace/website-claims";
+import { validateResumeEvidence } from "./resume-evidence.mjs";
 
 const PAGE_W = 612;
 const PAGE_H = 792;
@@ -49,11 +51,20 @@ const BASE_SPACING: ResumeSpacing = {
 const ptToHalfPt = (pt: number) => Math.round(pt * 2);
 const ptToTwip = (pt: number) => Math.round(pt * 20);
 
-function getResumeData(): Omit<ResumeData, "spacing"> {
+function getResumeSourceData(): ResumeData {
   const dataPath = path.resolve(import.meta.dirname, "../src/data/resume-data.json");
+  return JSON.parse(fs.readFileSync(dataPath, "utf8")) as ResumeData;
+}
+
+function checkResumeEvidence(): void {
+  const dataPath = path.resolve(import.meta.dirname, "../src/data/resume-data.json");
+  const evidencePath = path.resolve(import.meta.dirname, "../src/data/resume-evidence.json");
   const data = JSON.parse(fs.readFileSync(dataPath, "utf8")) as ResumeData;
-  const { spacing: _spacing, ...sourceData } = data;
-  return sourceData;
+  const evidence = JSON.parse(fs.readFileSync(evidencePath, "utf8"));
+  const errors = validateResumeEvidence(data, evidence, { blockPending: true });
+  if (errors.length) {
+    throw new Error(`Resume evidence check failed:\n- ${errors.join("\n- ")}`);
+  }
 }
 
 function sectionHeading(doc: jsPDF, title: string, y: number): number {
@@ -315,7 +326,10 @@ function makeDocx(data: Omit<ResumeData, "spacing">, spacing: ResumeSpacing) {
 }
 
 async function main() {
-  const data = getResumeData();
+  checkResumeEvidence();
+  const sourceData = getResumeSourceData();
+  const resolvedData = resolveClaimReferences(sourceData) as ResumeData;
+  const { spacing: _sourceSpacing, ...data } = resolvedData;
   let spacing = { ...BASE_SPACING };
   let pdf = new jsPDF({ unit: "pt", format: "letter" });
   let finalY = renderPdf(pdf, data, spacing);
@@ -333,7 +347,7 @@ async function main() {
     finalY = renderPdf(pdf, data, spacing);
   }
   if (finalY > TARGET_Y) {
-    throw new Error(`Résumé exceeds one US Letter page: content ends at ${Math.ceil(finalY)}pt.`);
+    throw new Error(`Resume exceeds one US Letter page: content ends at ${Math.ceil(finalY)}pt.`);
   }
 
   const slack = TARGET_Y - finalY;
@@ -348,13 +362,13 @@ async function main() {
     finalY = renderPdf(pdf, data, spacing);
   }
   if (finalY > TARGET_Y || pdf.getNumberOfPages() !== 1) {
-    throw new Error("Résumé did not fit on exactly one US Letter page.");
+    throw new Error("Resume did not fit on exactly one US Letter page.");
   }
 
   const outputDir = path.resolve(import.meta.dirname, "../public/downloads");
   const dataPath = path.resolve(import.meta.dirname, "../src/data/resume-data.json");
   fs.mkdirSync(outputDir, { recursive: true });
-  fs.writeFileSync(dataPath, JSON.stringify({ ...data, spacing } satisfies ResumeData, null, 2));
+  fs.writeFileSync(dataPath, JSON.stringify({ ...sourceData, spacing } satisfies ResumeData, null, 2));
   fs.writeFileSync(
     path.join(outputDir, "graham-oneill-resume.pdf"),
     Buffer.from(pdf.output("arraybuffer")),
@@ -365,6 +379,6 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error("Résumé generation failed:", error);
+  console.error("Resume generation failed:", error);
   process.exitCode = 1;
 });

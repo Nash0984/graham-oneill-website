@@ -15,6 +15,7 @@ test('portfolio narrative uses first person and keeps the approved positioning',
   assert.match(home, /I make <em>complex public programs<\/em> easier to use—and easier to run\./);
   assert.match(home, /I also write code/);
   assert.match(home, /tax\s+preparation, VITA administration, tax-benefit screening and predictive analytics/);
+  assert.doesNotMatch(home, /className="actions stagger"/);
   assert.match(work, /Each identifies my\s+role, reports what changed and links to a source/);
   assert.match(writing, /reports I wrote or edited, research I co-authored/);
   assert.ok(CASES.every((study) => study.did.every((action) => action.startsWith('I '))));
@@ -42,6 +43,6 @@ test('portfolio résumé and contact narrative keep Graham’s first-person voic
 test('portfolio copy keeps public evidence and contribution limits visible', () => {
   assert.ok(CASES.every((study) => study.source.href.startsWith('https://')));
   const virtualReturns = CASES.find((study) => study.id === 'virtual');
-  assert.match(virtualReturns.source.label, /partnership only; timing and count are author-reported/);
+  assert.match(virtualReturns.source.label, /partnership only; timing and count are owner-reported/);
   assert.match(guide, /a partnership source does not necessarily verify a reported count/);
 });

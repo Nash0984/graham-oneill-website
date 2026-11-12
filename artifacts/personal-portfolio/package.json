@@ -8,8 +8,10 @@
     "build": "vite build --config vite.config.ts",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "resume:generate": "node --experimental-strip-types scripts/generate-resume-files.ts"
+    "test": "node --experimental-strip-types --test tests/*.test.mjs && node --experimental-strip-types scripts/check-website-claims.mjs",
+    "resume:generate": "node --experimental-strip-types scripts/generate-resume-files.ts",
+    "resume:check-evidence": "node --experimental-strip-types scripts/check-resume-evidence.mjs",
+    "claims:check": "node --experimental-strip-types scripts/check-website-claims.mjs"
   },
   "devDependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -51,6 +53,7 @@
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "@workspace/api-client-react": "workspace:*",
+    "@workspace/website-claims": "workspace:*",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
     "cmdk": "^1.1.1",

@@ -9,7 +9,7 @@ const home = fs.readFileSync(path.join(artifactDir, "src/data/home.ts"), "utf8")
 const cases = fs.readFileSync(path.join(artifactDir, "src/data/cases.ts"), "utf8");
 
 test("GetYourRefund's partner list is distinguished from the confirmed return count", () => {
-  assert.match(`${home}\n${cases}`, /6,000/);
-  assert.match(home, /partnership only; timing and count are author-reported/);
-  assert.match(cases, /partnership only; timing and count are author-reported/);
+  assert.match(`${home}\n${cases}`, /results\.virtual-return-count/);
+  assert.match(home, /partnership only; timing and count are owner-reported/);
+  assert.match(cases, /partnership only; timing and count are owner-reported/);
 });

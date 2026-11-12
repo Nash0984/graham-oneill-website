@@ -1,35 +1,37 @@
 import { Download, ExternalLink } from "lucide-react";
 import { Link } from "wouter";
 import resume from "@/data/resume-data.json";
+import { resolveClaimReferences } from "@workspace/website-claims";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { META } from "@/data/site";
 
 const baseUrl = import.meta.env.BASE_URL;
+const resumeContent = resolveClaimReferences(resume);
 
 export default function Resume() {
   usePageMeta(META.resume);
   return (
     <>
       <header className="page-head resume-head">
-        <p className="eyebrow">Résumé</p>
-        <h1>{resume.name}</h1>
-        <p className="resume-role">{resume.headline}</p>
+        <p className="eyebrow">Resume</p>
+        <h1>{resumeContent.name}</h1>
+        <p className="resume-role">{resumeContent.headline}</p>
         <p className="meta resume-contact">
-          <a href={`mailto:${resume.contact.email}`}>{resume.contact.email}</a>
+          <a href={`mailto:${resumeContent.contact.email}`}>{resumeContent.contact.email}</a>
           <span aria-hidden="true"> · </span>
-          <a href={`https://${resume.contact.linkedin}`} target="_blank" rel="noreferrer">
+          <a href={`https://${resumeContent.contact.linkedin}`} target="_blank" rel="noreferrer">
             LinkedIn <ExternalLink size={14} aria-hidden="true" />
           </a>
         </p>
       </header>
 
-      <p className="summary">{resume.summary}</p>
+      <p className="summary">{resumeContent.summary}</p>
       <p>
         My <Link href="/work">work portfolio</Link> connects that experience to source-backed software examples
         and interactive walkthroughs. Program results and software demonstrations are identified separately.
       </p>
 
-      <nav className="resume-downloads" aria-label="Résumé downloads">
+      <nav className="resume-downloads" aria-label="Resume downloads">
         <a
           className="button"
           href={`${baseUrl}downloads/graham-oneill-resume.pdf`}
@@ -37,7 +39,7 @@ export default function Resume() {
           target="_blank"
           rel="noreferrer"
         >
-          <Download size={17} aria-hidden="true" /> Download PDF résumé
+          <Download size={17} aria-hidden="true" /> Download PDF resume
         </a>
         <a
           className="button secondary"
@@ -46,14 +48,14 @@ export default function Resume() {
           target="_blank"
           rel="noreferrer"
         >
-          <Download size={17} aria-hidden="true" /> Download Word résumé
+          <Download size={17} aria-hidden="true" /> Download Word resume
         </a>
       </nav>
 
       <section className="resume-section" aria-labelledby="experience-title">
         <h2 id="experience-title">Experience</h2>
         <ol className="resume-roles">
-          {resume.roles.map((role) => (
+          {resumeContent.roles.map((role) => (
             <li key={`${role.company}-${role.dates}`}>
               <div className="resume-role-head">
                 <h3>{role.company}</h3>
@@ -72,7 +74,7 @@ export default function Resume() {
         <section className="resume-section" aria-labelledby="focus-title">
           <h2 id="focus-title">Leadership &amp; technical focus</h2>
           <ul className="resume-skills">
-            {resume.skills.map((skill) => (
+            {resumeContent.skills.map((skill) => (
               <li key={skill.category}>
                 <strong>{skill.category}:</strong> {skill.items}
               </li>
@@ -83,7 +85,7 @@ export default function Resume() {
         <section className="resume-section" aria-labelledby="education-title">
           <h2 id="education-title">Education, certification &amp; service</h2>
           <ul>
-            {[...resume.education, ...resume.service].map((item) => <li key={item}>{item}</li>)}
+            {[...resumeContent.education, ...resumeContent.service].map((item) => <li key={item}>{item}</li>)}
           </ul>
         </section>
       </div>
