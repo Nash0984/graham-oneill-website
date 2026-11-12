@@ -22,3 +22,15 @@ When changing any page copy, reconsider the whole page and its components rather
 The user explicitly rejected a text-heavy demo entry and required work on the functional browser demos before supporting design boards.
 
 **How to apply:** Preserve confirmed wording and facts. When editing, reread the full route, its metadata and repeated copy; integrate changes by rewriting or repositioning nearby material where needed. Treat inferred style defaults as reversible. Apply Google guidance to content quality, WCAG to accessibility, and USWDS to APS components; state the criterion behind design changes and keep company claims and portfolio outcomes tied to evidence.
+
+The user also requires custom software cards and demonstrations to fit the personal portfolio, followed by a whole-portfolio voice pass. Keep the chat's design record aligned with Miro's visual record and Drive supporting documents; describe these as dated snapshots unless continuous synchronization is actually implemented.
+
+**Why:** The user explicitly rejected plug-and-play insertion and clarified that Miro is for durable design documentation, not a substitute for implementing the website.
+
+**How to apply:** Reuse the completed software evidence, integrate the cards and demos in context, review adjacent pages and downloads, and report the actual external-copy status. Standards-informed review is not independent third-party approval.
+
+Preserve USWDS alignment in the personal portfolio's visual direction as well as APS. Keep color roles deliberate and information density manageable; use disclosure for secondary exploration.
+
+**Why:** The user explicitly called USWDS alignment an important signal when reviewing the portfolio's colors and crowding.
+
+**How to apply:** Check official USWDS token and component guidance before visual changes, verify contrast and reflow, and distinguish guidance/token alignment from full framework adoption or legal accessibility compliance.

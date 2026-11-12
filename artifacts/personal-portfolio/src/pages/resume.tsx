@@ -1,4 +1,5 @@
 import { Download, ExternalLink } from "lucide-react";
+import { Link } from "wouter";
 import resume from "@/data/resume-data.json";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { META } from "@/data/site";
@@ -23,6 +24,10 @@ export default function Resume() {
       </header>
 
       <p className="summary">{resume.summary}</p>
+      <p>
+        My <Link href="/work">work portfolio</Link> connects that experience to source-backed software examples
+        and interactive walkthroughs. Program results and software demonstrations are identified separately.
+      </p>
 
       <nav className="resume-downloads" aria-label="Résumé downloads">
         <a

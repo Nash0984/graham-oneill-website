@@ -7,6 +7,7 @@ import { CASES, MORE_WORK, TOPICS, type CaseStudy, type Topic } from '@/data/cas
 import { filterCases } from '@/data/filter-cases';
 import { CaseCard } from '@/components/case-card';
 import { Reveal } from '@/components/motion';
+import { SoftwareAtlas } from '@/components/software-atlas';
 
 export default function Work() {
   usePageMeta(META.work);
@@ -34,7 +35,12 @@ export default function Work() {
         <p className="lede">
           These five case studies cover tax filing and public benefits in Maryland and Philadelphia. Each identifies my
           role, reports what changed and links to a source; I note when that source verifies only part of the account.
+          After them are four software projects I built for the same kinds of problems, each linked to its code.
         </p>
+        <nav className="jump" aria-label="On this page">
+          <a href="#case-browser-title" data-testid="link-jump-cases">Policy case studies</a>
+          <a href="#software" data-testid="link-jump-software">Software</a>
+        </nav>
       </header>
 
       <section className="case-browser" aria-labelledby="case-browser-title">
@@ -100,6 +106,17 @@ export default function Work() {
             </button>
           </div>
         )}
+      </section>
+
+      <section id="software" className="work-software" aria-labelledby="software-title">
+        <p className="eyebrow">Software</p>
+        <h2 id="software-title">From the policy work to the code</h2>
+        <div className="crosswalk">
+          <p><strong>Navigators at tax sites</strong> showed me that tax and benefits data meet at one table. JAWN and the VITA software model that meeting: consent first, then screening, then a person.</p>
+          <p><strong>Quality control</strong> depends on where reviewers look. The QC platform suggests where, and leaves the finding to them.</p>
+          <p><strong>Explaining SNAP to families and staff</strong> is why the calculator shows every step and the rule behind it.</p>
+        </div>
+        <SoftwareAtlas />
       </section>
 
       <section aria-labelledby="more-title" className="more">

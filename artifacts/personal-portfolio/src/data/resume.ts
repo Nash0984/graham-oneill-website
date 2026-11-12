@@ -91,8 +91,8 @@ export const SERVICE = [
 export const EDUCATION = ['Dickinson College, BA in History', 'IRS-certified VITA/TCE preparer, Advanced level, since 2016'];
 
 export const HELP = [
-  { who: 'State agencies:', what: 'free tax help and benefit navigators in SNAP and Medicaid outreach.' },
-  { who: 'Nonprofits:', what: 'free tax programs, virtual filing and benefits office partners.' },
-  { who: 'Funders:', what: 'using tax time to reach families missing benefits they qualify for.' },
-  { who: 'Tech teams:', what: 'how benefit rules and front-line work run in practice.' },
+  { who: 'State agencies:', what: 'I connect program policy, front-line operations and software, from benefits access to tax-service delivery.' },
+  { who: 'Nonprofits:', what: 'I help design services and partnerships that make tax filing and public benefits easier to reach and use.' },
+  { who: 'Funders:', what: 'I bring program experience and technical understanding to assessing service ideas and practical implementation needs.' },
+  { who: 'Tech teams:', what: 'I translate benefit and tax rules into software workflows, explainable calculations and tools that support human review.' },
 ];

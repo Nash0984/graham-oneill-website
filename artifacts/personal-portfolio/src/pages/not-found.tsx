@@ -14,7 +14,7 @@ export default function NotFound() {
       </header>
       <div className="actions">
         <Link className="button" href="/" data-testid="link-404-home">Go to the home page</Link>
-        <Link className="button secondary" href="/work" data-testid="link-404-work">See the case studies</Link>
+        <Link className="button secondary" href="/work" data-testid="link-404-work">Explore my work</Link>
       </div>
     </div>
   );

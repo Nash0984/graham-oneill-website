@@ -46,8 +46,9 @@ export default function Writing() {
         <p className="eyebrow">Publications, committees and media</p>
         <h1>Writing and service</h1>
         <p className="lede">
-          This page brings together reports I wrote or edited, research I co-authored, and advisory, speaking and media
-          work. Each entry states my role.
+          I write about how tax and public-benefit programs work in practice—and how they can work better.
+          Here are reports I wrote or edited, research I co-authored, and advisory, speaking and media
+          contributions. Each entry states my role.
         </p>
       </header>
       <nav className="jump" aria-label="On this page">

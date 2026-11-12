@@ -17,12 +17,23 @@ export function Layout({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setOpen(false);
+    if (window.location.hash) {
+      const frame = window.requestAnimationFrame(() => {
+        let id: string;
+        try { id = decodeURIComponent(window.location.hash.slice(1)); }
+        catch { return; }
+        document.getElementById(id)?.scrollIntoView({ block: 'start' });
+      });
+      first.current = false;
+      return () => window.cancelAnimationFrame(frame);
+    }
     if (first.current) {
       first.current = false;
-      return;
+      return undefined;
     }
     window.scrollTo({ top: 0 });
     mainRef.current?.focus({ preventScroll: true });
+    return undefined;
   }, [location]);
 
   useEffect(() => {

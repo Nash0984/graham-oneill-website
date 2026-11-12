@@ -16,12 +16,12 @@ export const META = {
   home: {
     title: 'Home',
     description:
-      'I work across tax filing and public benefits, lead public programs and write software tools for policy work.',
+      'I bring tax and public-benefit leadership together with hands-on software work: casework, VITA preparation, QC review and explainable calculations.',
   },
   work: {
     title: 'Work',
     description:
-      'I share sourced case studies from tax and benefit programs in Maryland and Philadelphia, with my role and each result clearly identified.',
+      'Sourced policy case studies from Maryland and Philadelphia, and the software I built for the same problems, with links to the code.',
   },
   writing: {
     title: 'Writing and service',
@@ -36,7 +36,7 @@ export const META = {
   contact: {
     title: 'Contact',
     description:
-      'Contact me about tax filing, free tax preparation and public-benefit programs.',
+      'Contact me about public policy, program operations, software development and partnerships across tax and public benefits.',
   },
   notFound: {
     title: 'Page not found',

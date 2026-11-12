@@ -5,6 +5,7 @@ import { META } from '@/data/site';
 import { AUDIENCES, CREDENTIAL, STATS, STRENGTHS } from '@/data/home';
 import { BUILDS } from '@/data/builds';
 import { CountUp, Reveal } from '@/components/motion';
+import { SoftwareAtlas } from '@/components/software-atlas';
 
 const portrait = `${import.meta.env.BASE_URL}graham-oneill.jpg`;
 
@@ -36,7 +37,7 @@ export default function Home() {
             <Link className="button" href="/work" data-testid="link-hero-work">
               See the case studies <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
             </Link>
-            <Link className="button secondary" href="/contact" data-testid="link-hero-contact">Get in touch</Link>
+            <a className="button secondary" href="#software" data-testid="link-hero-software">See the software</a>
           </div>
         </div>
         <div className="hero-portrait stagger" style={{ ['--d' as string]: 2 }}>
@@ -69,34 +70,20 @@ export default function Home() {
       </section>
 
       {BUILDS.length > 0 && (
-      <section className="builds" aria-labelledby="builds-title">
+      <section className="builds" id="software" aria-labelledby="builds-title">
         <Reveal as="div" className="builds-heading">
-          <p className="eyebrow">Software and prototypes</p>
-          <h2 id="builds-title">I build the tools, too.</h2>
+          <p className="eyebrow">Software I built</p>
+          <h2 id="builds-title">The same problems, worked out in code.</h2>
           <p className="lede">
-            Alongside public-benefit and tax-program work, I build usable software for turning policy into working systems.
+            The programs above taught me where families and staff get stuck. These four projects are my attempts to fix
+            that in software: one integrated product and three focused builds. Pick one to see how it works, what it
+            costs and what it is not, or try a small fictional scenario.
           </p>
         </Reveal>
-        <ul className="build-grid">
-          {BUILDS.map((build, i) => (
-            <Reveal as="li" key={build.id} delay={i * 80} className="build-card">
-              <article aria-labelledby={`build-${build.id}`}>
-                <p className="build-kind">{build.kind}</p>
-                <h3 id={`build-${build.id}`}>{build.title}</h3>
-                <p className="build-summary">{build.summary}</p>
-                <ul className="build-stack" aria-label={`${build.title} technologies`}>
-                  {build.stack.map((technology) => <li key={technology}>{technology}</li>)}
-                </ul>
-                {build.href && build.linkLabel && (
-                  <a className="build-link" href={build.href}>
-                    {build.linkLabel}
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
-                )}
-              </article>
-            </Reveal>
-          ))}
-        </ul>
+        <SoftwareAtlas />
+        <p className="builds-more">
+          <Link href="/work#software" data-testid="link-home-software-work">See how the software connects to the case studies</Link>
+        </p>
       </section>
       )}
 

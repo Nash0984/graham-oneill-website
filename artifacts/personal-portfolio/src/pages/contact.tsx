@@ -22,7 +22,11 @@ export default function Contact() {
       <header className="page-head">
         <p className="eyebrow">Contact</p>
         <h1>Get in touch</h1>
-        <p className="lede">Email is the best way to reach me.</p>
+        <p className="lede">
+          I work where public policy, program operations and software meet. If you’re improving a service,
+          building a tool or bringing partners together, I’d like to hear what you’re trying to solve.
+        </p>
+        <p>Email is the best way to reach me. Please don’t send tax returns or sensitive household information.</p>
       </header>
       <div className="contact-card">
         <div className="actions">
