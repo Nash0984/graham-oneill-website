@@ -18,3 +18,9 @@ The purpose of repository-wide research is to understand the code built across a
 **Why:** The user explicitly clarified that the goal is an authoritative, detailed account of the software work across projects and repositories, not merely a shortlist of showcase projects.
 
 **How to apply:** Review accessible code in every directory and nested subdirectory, preserve each implementation and its provenance, and produce both component-level explanations and a source-backed map of the whole portfolio. Reuse verifiable prior research, but do not substitute directory listings or names for content inspection. State access and verification gaps precisely.
+
+Pause research for the user's direction as soon as a required source, directory, file, archive, prior finding, or access result is missing, inaccessible, unsafe, ambiguous, or inconsistent. Do not skip, substitute, or continue past the gap while waiting.
+
+**Why:** The user wants to point the review to files or directories that cannot be found rather than have coverage gaps guessed around or silently left unresolved.
+
+**How to apply:** Report what was expected, where it was searched, what was found, the nature of the gap, and the exact guidance needed. Save the resume point and continue only after the user responds.
