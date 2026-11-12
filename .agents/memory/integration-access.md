@@ -1,13 +1,13 @@
 ---
-name: Integration access limitations
-description: Distinguishes account authorization from usable repository access in this workspace.
+name: GitHub access paths
+description: Distinguishes the unavailable API route from working authenticated Git access.
 ---
 
-GitHub authorization and attachment have succeeded in this workspace while the execution context has received no usable connection. Treat this as an execution-access blocker, not evidence that the user's account is disconnected or has no repositories.
+GitHub authorization and attachment can succeed while the API integration remains non-callable. This does not establish that the account is disconnected or its repositories are inaccessible.
 
-**Why:** Repeated attachment and a repository-listing attempt did not expose the authorized connection to the execution runtime. Public repository results cannot establish whether private repositories exist.
+**Why:** The API route remained unavailable, but the existing authenticated Git proxy successfully read the user's known repositories. Public repository results cannot establish whether private repositories exist.
 
-**How to apply:** Confirm current integration status and attempt access through the documented connector path once when context changes. If the correctly named connection remains unavailable, report that limitation without repeatedly attaching or requesting reconnection. Other personal projects are not automatically readable merely because the same user owns them; use explicitly available sources and never claim an account-wide scan without retrieving that inventory.
+**How to apply:** Confirm the current API integration status without repeatedly attaching or requesting reconnection. For known repository names, inspect the current workspace's Git remote and try the same authenticated Git proxy with ordinary read-only Git commands. Do not extract credentials. This can read named repositories but does not provide account-wide enumeration; never claim an exhaustive scan without retrieving that inventory.
 
 Do not generalize the GitHub runtime limitation to all connected services. Authorized deployment, database-project and project-tracking integrations can expose other application inventories and documentation.
 
