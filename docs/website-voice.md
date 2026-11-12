@@ -11,6 +11,7 @@ These decisions come from Graham's prior feedback and project notes, not from ed
 - Both sites connect public policy, program operations, technology and people's real experience of public services.
 - The shared themes include making public programs easier to use and run, and turning policy into practical tools.
 - The portfolio speaks in Graham's first person. APS uses a company voice.
+- Apply the relevant site's profile to all generated website copy, including warnings, demo instructions, technical explanations and metadata.
 - Portfolio and APS copy should use varied, page-specific wording rather than repeat whole sentences.
 - The portfolio homepage headline, “I make complex public programs easier to use—and easier to run,” is approved.
 - APS may describe its work through three flexible themes: connecting policy to program operations, writing build-ready requirements, and prototyping traceable rules and tools. Do not describe these as a permanent or exhaustive service count.

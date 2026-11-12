@@ -3,6 +3,12 @@ name: Policy-to-software opportunities
 description: Product, service, messaging and collaboration ideas informed by policy-rules and software research.
 ---
 
+Reuse the project's existing research before starting a new investigation. The user permits new research for topics or questions not already covered.
+
+**Why:** The user explicitly allowed new-topic research while asking that existing work not be unnecessarily repeated.
+
+**How to apply:** Start from the capability/evidence reports and retained research; identify the uncovered question, then do targeted new research rather than repeat the inventory.
+
 Treat policy-to-software research as a source of product strategy, not only a library-selection exercise. The user's work connects people, public programs, policy rules and the systems that administer them. Potential LLC services to validate include rules-as-code and policy translation; benefit and tax program workflow design; cross-program navigation and coordination; policy-change impact analysis; source-traceable, explainable decision support; and accessibility, testing and modernization of public-service software. These are opportunities to explore, not claims that every service is already offered or every system is production-ready.
 
 For the LLC, tax filing and credits, SNAP, Medicaid and LIHEAP should remain examples within a larger story about making public-service systems easier to use and run. Emphasize how policy, people and operations connect. Avoid implying that prototypes provide authoritative eligibility decisions: communicate the jurisdiction, policy effective date, evidence source, model limits and human decision-maker where relevant.
