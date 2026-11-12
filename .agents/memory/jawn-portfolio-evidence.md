@@ -7,6 +7,12 @@ The user confirmed they are the author of the JAWN projects discussed for the pe
 
 The user explicitly defines the IEE, Portal, and Mobile artifacts in `jawnarch` as one overall software package: one complete JAWN product, not three separate products.
 
+Reuse completed source reviews and their pinned evidence before starting new discovery. A missing cache or an incomplete handover does not undo a prior review. Keep user-confirmed prior work distinct from independently reproduced findings, and recover only the specific evidence needed for an unresolved claim.
+
+**Why:** The user corrected a repeated archive survey after explaining that the material had already been reviewed.
+
+**How to apply:** Read the durable review index and completed-work register first. Do not restart a corpus-wide search or archive review merely because its detailed results are not immediately visible.
+
 **Why:** Artifact boundaries describe implementation and delivery layers, not necessarily independent products. The user corrected this distinction during the repository-wide review.
 
 **How to apply:** Review all three artifacts independently for capability coverage, but present them together as one product with backend, browser, and mobile components. Do not suppress overlapping functionality during discovery or inflate the portfolio project count by counting channels separately.

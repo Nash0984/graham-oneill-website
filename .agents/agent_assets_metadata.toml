@@ -28,3 +28,31 @@ mtime_ms = 1794412114427
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/4be3486d-a06b-4c7d-a2e2-23d424051de3/ce8ed357-6df5-471e-8777-fa686cead620"
 storage_version_token = "1794412229728358"
 content_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+
+[[outputs]]
+id = "u7-BcHcrtt68_PJAqSNuV"
+uri = "file://docs/software-capability-review/report.html"
+type = "html"
+title = "Software review — findings for both websites"
+description = "Plain-language, bottom-line-first report under 1,500 words."
+logical_id = "13223d0e-2540-41c0-831b-fbfe9a4e1391"
+content_hash = "sha256:9cc41001bc83102d80162745db6ed6c6be5a07402ecc27f4a3a6c71018aa2c3e"
+size = 9119
+mtime_ms = 1794497664164
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/13223d0e-2540-41c0-831b-fbfe9a4e1391/fbb5b1b9-2b3b-492a-94f2-09fd313ef8e5"
+storage_version_token = "1794497666597827"
+content_type = "text/html"
+
+[[outputs]]
+id = "TBWNQ4GdhxdvTZ6hkG1Ft"
+uri = "file://generated-artifacts/software-review/evidence-handbook.html"
+type = "html"
+title = "Complete software evidence handbook"
+description = "Full plan, capability atlas, source links, prior findings and downloadable evidence records."
+logical_id = "ae0e2c90-98da-4e95-b6d8-a2b0db26b457"
+content_hash = "sha256:bd7391a2500e70c2ad64ec17fe1ea1380565419ce5242331b7ae47d9b8aabf4d"
+size = 9616879
+mtime_ms = 1794497664431
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/ae0e2c90-98da-4e95-b6d8-a2b0db26b457/506aa170-ff57-4679-b308-523253750926"
+storage_version_token = "1794497668213192"
+content_type = "text/html"
