@@ -29,6 +29,11 @@ test('portfolio metadata keeps neutral labels and page-specific descriptions', (
   assert.doesNotMatch(META.notFound.description, /\bI\b|\bme\b/);
   assert.ok(Object.values(META).every(({ title }) => typeof title === 'string' && title.length > 0));
 
+  const metaHook = readFileSync(new URL('../src/hooks/use-page-meta.ts', import.meta.url), 'utf8');
+  assert.match(metaHook, /og:description', description/);
+  assert.match(metaHook, /twitter:description', description/);
+  assert.match(META.notFound.description, /page you asked for is not on this site/i);
+
   const descriptions = Object.values(META).map(({ description }) => description);
   assert.equal(new Set(descriptions).size, descriptions.length, 'each page should have its own description');
 });
