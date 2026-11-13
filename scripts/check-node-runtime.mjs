@@ -27,6 +27,54 @@ function parseRangeBound(bound) {
   return { operator, major: Number(versionParts[0]) };
 }
 
+function parseMajorRange(range) {
+  const bounds = typeof range === "string"
+    ? range.trim().split(/\s+/u).map(parseRangeBound)
+    : [];
+  const [lower, upper] = bounds;
+  if (
+    bounds.length !== 2 ||
+    !lower ||
+    !upper ||
+    lower.operator !== ">=" ||
+    upper.operator !== "<" ||
+    upper.major !== lower.major + 1
+  ) {
+    return null;
+  }
+  return lower.major;
+}
+
+export function validateActiveNodeRuntime(rootDir, version = process.versions.node) {
+  let range;
+  try {
+    range = JSON.parse(
+      fs.readFileSync(path.join(rootDir, "package.json"), "utf8"),
+    ).engines?.node;
+  } catch (error) {
+    return [`Could not read package.json: ${error.message}`];
+  }
+
+  const supportedMajor = parseMajorRange(range);
+  if (supportedMajor === null) {
+    return [
+      `Cannot check the active Node runtime: package.json engines.node must ` +
+      `declare a full major range such as ">=24 <25"; found ${JSON.stringify(range)}.`,
+    ];
+  }
+
+  const match = /^v?(\d+)\.\d+\.\d+$/u.exec(version);
+  if (!match || Number(match[1]) !== supportedMajor) {
+    return [
+      `Unsupported Node.js runtime ${JSON.stringify(version)}. ` +
+      `This repository requires Node ${supportedMajor} (${range}). ` +
+      `Switch Node versions (for example, run "nvm install ${supportedMajor}" ` +
+      `and "nvm use ${supportedMajor}"), then rerun the command.`,
+    ];
+  }
+  return [];
+}
+
 export function validateNodeRuntime(rootDir, expectedMajor = 24) {
   const errors = [];
   const packagePath = path.join(rootDir, "package.json");
@@ -40,20 +88,7 @@ export function validateNodeRuntime(rootDir, expectedMajor = 24) {
 
   if (packageJson) {
     const range = packageJson.engines?.node;
-    const bounds = typeof range === "string"
-      ? range.trim().split(/\s+/u).map(parseRangeBound)
-      : [];
-    const [lower, upper] = bounds;
-
-    if (
-      bounds.length !== 2 ||
-      !lower ||
-      !upper ||
-      lower.operator !== ">=" ||
-      lower.major !== expectedMajor ||
-      upper.operator !== "<" ||
-      upper.major !== expectedMajor + 1
-    ) {
+    if (parseMajorRange(range) !== expectedMajor) {
       errors.push(
         `package.json engines.node must allow the full Node ${expectedMajor} major, ` +
           `for example ">=${expectedMajor} <${expectedMajor + 1}"; found ${JSON.stringify(range)}.`,
@@ -92,12 +127,16 @@ export function validateNodeRuntime(rootDir, expectedMajor = 24) {
 const scriptPath = fileURLToPath(import.meta.url);
 if (process.argv[1] && path.resolve(process.argv[1]) === scriptPath) {
   const rootDir = path.resolve(path.dirname(scriptPath), "..");
-  const errors = validateNodeRuntime(rootDir);
+  const preflight = process.argv.includes("--preflight");
+  const errors = [
+    ...validateActiveNodeRuntime(rootDir),
+    ...(preflight ? [] : validateNodeRuntime(rootDir)),
+  ];
 
   if (errors.length > 0) {
     console.error(errors.join("\n"));
     process.exitCode = 1;
-  } else {
+  } else if (!preflight) {
     console.log("Node runtime configuration is aligned on major 24.");
   }
 }
