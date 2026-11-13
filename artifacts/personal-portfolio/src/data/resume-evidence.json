@@ -189,14 +189,14 @@
     {
       "path": "roles[5].bullets[0]",
       "value": "Enrolled clients in {{claim:results.bdt-benefit-programs}} benefit programs across Pennsylvania, Maryland and New York City.",
-      "status": "placeholder",
-      "basis": "The owner requested a placeholder for this count after flagging the earlier BDT figures as mixed. Connected and public sources do not verify a personal program total."
+      "status": "user_reported",
+      "basis": "The owner confirmed the current Career Fact Base figure on Nov. 13, 2026. The Oct. 23, 2026 Career Fact Base labels it owner-reported; no primary BDT-era record is stored."
     },
     {
       "path": "roles[5].bullets[1]",
       "value": "Supervised {{claim:results.bdt-outreach-specialists}} outreach specialists and wrote immigration-verification procedures for SNAP, Medicaid and LIHEAP.",
-      "status": "placeholder",
-      "basis": "The owner requested a placeholder for the supervision count after flagging the earlier BDT figures as mixed; the procedure-writing detail was previously owner-reported. Connected and public sources do not verify a personal supervision total."
+      "status": "user_reported",
+      "basis": "The owner confirmed the current Career Fact Base figure on Nov. 13, 2026. The Oct. 23, 2026 Career Fact Base labels it owner-reported; no primary BDT-era record is stored. The procedures detail is also owner-reported."
     },
     {
       "path": "skills[0].category",

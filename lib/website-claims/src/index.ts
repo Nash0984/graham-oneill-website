@@ -61,6 +61,7 @@ function ownerClaim(
     numericValue?: number;
     formats?: Record<string, string>;
     reviewQuestion?: string;
+    reviewedAt?: string;
   } = {},
 ): ClaimRecord {
   return {
@@ -68,7 +69,7 @@ function ownerClaim(
     display,
     status: options.status ?? "user_reported",
     sources: [ownerSource],
-    reviewedAt: REVIEWED_AT,
+    reviewedAt: options.reviewedAt ?? REVIEWED_AT,
     ...(options.numericValue === undefined ? {} : { numericValue: options.numericValue }),
     ...(options.formats ? { formats: options.formats } : {}),
     ...(options.reviewQuestion ? { reviewQuestion: options.reviewQuestion } : {}),
@@ -462,16 +463,14 @@ export const CLAIMS = {
       reviewedAt: "2026-11-13",
     },
   ),
-  "results.bdt-benefit-programs": placeholderClaim(
-    "results.bdt-benefit-programs",
-    "[PROGRAM COUNT TBD]",
-    "Confirm the historically accurate number of benefit programs for the BDT résumé claim.",
-  ),
-  "results.bdt-outreach-specialists": placeholderClaim(
-    "results.bdt-outreach-specialists",
-    "[OUTREACH SPECIALIST COUNT TBD]",
-    "Confirm the accurate outreach-specialist count for the BDT résumé claim.",
-  ),
+  "results.bdt-benefit-programs": ownerClaim("results.bdt-benefit-programs", "20+", {
+    numericValue: 20,
+    reviewedAt: "2026-11-13",
+  }),
+  "results.bdt-outreach-specialists": ownerClaim("results.bdt-outreach-specialists", "10+", {
+    numericValue: 10,
+    reviewedAt: "2026-11-13",
+  }),
 } satisfies Record<string, ClaimRecord>;
 
 export type ClaimId = keyof typeof CLAIMS;

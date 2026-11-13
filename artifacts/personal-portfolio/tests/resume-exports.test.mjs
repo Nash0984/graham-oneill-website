@@ -22,20 +22,23 @@ const renderedResumeData = resolveClaimReferences(resumeData);
 
 test("all resume content has an exact, current evidence status", () => {
   assert.deepEqual(validateResumeEvidence(resumeData, resumeEvidence), []);
-  assert.ok(claimsNeedingConfirmation().length > 0);
   assert.deepEqual(validateResumeEvidence(resumeData, resumeEvidence, { blockPending: true }), []);
   assert.ok(
     claimsNeedingConfirmation().every((pending) => pending.question.length > 0),
   );
 });
 
-test("unverified BDT counts remain explicit placeholders in the resume", () => {
-  assert.equal(getClaim("results.bdt-benefit-programs").status, "placeholder");
-  assert.equal(getClaim("results.bdt-benefit-programs").numericValue, undefined);
-  assert.equal(getClaim("results.bdt-outreach-specialists").status, "placeholder");
-  assert.equal(getClaim("results.bdt-outreach-specialists").numericValue, undefined);
-  assert.match(renderedResumeData.roles[5].bullets[0], /\[PROGRAM COUNT TBD\]/);
-  assert.match(renderedResumeData.roles[5].bullets[1], /\[OUTREACH SPECIALIST COUNT TBD\]/);
+test("owner-confirmed BDT counts appear as owner-reported claims", () => {
+  assert.equal(getClaim("results.bdt-benefit-programs").status, "user_reported");
+  assert.equal(getClaim("results.bdt-benefit-programs").display, "20+");
+  assert.equal(getClaim("results.bdt-benefit-programs").numericValue, 20);
+  assert.equal(getClaim("results.bdt-benefit-programs").reviewedAt, "2026-11-13");
+  assert.equal(getClaim("results.bdt-outreach-specialists").status, "user_reported");
+  assert.equal(getClaim("results.bdt-outreach-specialists").display, "10+");
+  assert.equal(getClaim("results.bdt-outreach-specialists").numericValue, 10);
+  assert.equal(getClaim("results.bdt-outreach-specialists").reviewedAt, "2026-11-13");
+  assert.match(renderedResumeData.roles[5].bullets[0], /20\+ benefit programs/);
+  assert.match(renderedResumeData.roles[5].bullets[1], /Supervised 10\+ outreach specialists/);
 });
 
 test("remaining public outcome details are source-verified with precise scope", () => {
