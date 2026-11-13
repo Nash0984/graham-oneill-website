@@ -34,3 +34,34 @@ manual review, deliberately update `reviewedAt`; if the evidence no longer
 supports the claim, revise the claim or mark it `needs_confirmation` instead.
 Checks run only when invoked (including builds); they do not update an already
 published site or send scheduled reminders.
+
+## Explicit citation link-health check
+
+Run `pnpm run claims:check-links` from the workspace root to check every distinct
+`public_source` URL in this register, with affected claim IDs and check times.
+Owner-reported sources are excluded. This separate command is **not** run by
+builds, freshness checks, or scheduled monitoring. Importing its module does not
+make network requests.
+
+Results are grouped independently of evidence freshness:
+
+- **Reachable:** HTTP 2xx, including followed redirects. This checks availability
+  only; it does **not** verify the source content or that it supports a claim.
+- **Unreachable:** HTTP 404/410 or an invalid/missing HTTPS citation URL. Inspect
+  the source manually before replacing it or changing evidence.
+- **Inconclusive:** rate limits, server failures, denied access, network/DNS/TLS
+  failures, timeouts, or unresolved/unsafe/excessive redirects. Retry later or
+  inspect manually; these are not classified as broken evidence.
+
+Each unique URL has a 5-second total timeout across redirects and any fallback,
+with at most five redirects. Requests run sequentially, use HEAD first, and fall
+back to a range-limited GET only for HTTP 405/501. Response bodies are cancelled,
+not downloaded or interpreted. Only credential-free HTTPS URLs and redirects are
+followed. No automatic retries or edits to the register are made.
+
+Exit codes: `0` means all checked links were reachable; `1` means at least one
+unreachable citation; `2` means inconclusive results without unreachable links
+(or a command error). The report always keeps inconclusive results separate.
+Neither a successful request nor a failed request changes evidence `status`,
+`reviewedAt`, or the freshness policy. Only a deliberate manual evidence review
+can justify those changes.

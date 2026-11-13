@@ -17,6 +17,7 @@
     "lint:security": "eslint artifacts/applied-policy-systems/src artifacts/applied-policy-systems/functions artifacts/applied-policy-systems/server artifacts/personal-portfolio/src artifacts/api-server/src artifacts/api-server/dev.mjs scripts/dev-llc.mjs scripts/replit-services.mjs scripts/development-contact.mjs apps/mailer/src packages/shared --max-warnings=0",
     "test": "pnpm --filter @workspace/applied-policy-systems test && pnpm --filter @aps/mailer test && pnpm --filter @aps/portfolio test && pnpm --filter @workspace/personal-portfolio test && pnpm --filter @workspace/api-server test && node --test scripts/*.test.mjs",
     "check:agent-memory": "node scripts/check-agent-memory.mjs",
+    "claims:check-links": "node --experimental-strip-types scripts/check-citation-links.mjs",
     "docs:sync": "node scripts/sync-gitbook.mjs",
     "coverage": "pnpm --filter @aps/portfolio run build && mkdir -p coverage && pnpm --filter @workspace/applied-policy-systems exec node --test --experimental-strip-types --experimental-test-coverage --test-coverage-exclude=\"**/tests/**\" --test-coverage-exclude=\"**/node_modules/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=../../coverage/lcov.info \"tests/**/*.test.ts\" \"../../apps/mailer/tests/**/*.test.ts\" \"../../apps/portfolio/tests/**/*.test.mjs\"",
     "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
