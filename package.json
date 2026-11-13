@@ -14,6 +14,7 @@
     "build:llc": "pnpm --filter @workspace/applied-policy-systems run build",
     "build:portfolio": "pnpm --filter @aps/portfolio run build",
     "build:portfolio:app": "pnpm --filter @workspace/personal-portfolio run build",
+    "smoke:aps-domains": "node scripts/smoke-test-aps-domains.mjs",
     "lint": "pnpm --filter @workspace/applied-policy-systems run lint && pnpm --filter @aps/mailer run lint && pnpm --filter @workspace/personal-portfolio run typecheck && pnpm run lint:security",
     "lint:security": "eslint artifacts/applied-policy-systems/src artifacts/applied-policy-systems/functions artifacts/applied-policy-systems/server artifacts/personal-portfolio/src artifacts/api-server/src artifacts/api-server/dev.mjs scripts/dev-llc.mjs scripts/replit-services.mjs scripts/development-contact.mjs apps/mailer/src packages/shared --max-warnings=0",
     "test": "pnpm --filter @workspace/applied-policy-systems test && pnpm --filter @aps/mailer test && pnpm --filter @aps/portfolio test && pnpm --filter @workspace/personal-portfolio test && pnpm --filter @workspace/api-server test && node --test scripts/*.test.mjs",

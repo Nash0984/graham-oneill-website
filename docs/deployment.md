@@ -111,8 +111,10 @@ architecture or verify a subsequent hosted build.
 2. Resolve remote CI/account restrictions and verify the exact release commit.
 3. Review runtime versions, build triggers and required deployed bindings.
 4. Obtain the owner's release decision; a Git push can publish.
-5. Verify both website routes and assets after the approved release. Test
-   delivery or paid AI calls only within an explicitly approved scope.
+5. After an approved Pages release, run
+   `pnpm run smoke:aps-domains` to request both APS production domains and
+   confirm each serves the expected LLC page title and site identity. The check
+   reports failures by domain; it does not test contact delivery or paid AI.
 
 Cloudflare references:
 [build tools and version overrides](https://developers.cloudflare.com/pages/configuration/build-image/),
