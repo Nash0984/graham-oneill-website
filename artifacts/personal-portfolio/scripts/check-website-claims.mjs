@@ -3,6 +3,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   CLAIMS,
+  findUnregisteredOutcomeFigures,
+  validatePublicClaim,
   validateClaimRegister,
 } from "@workspace/website-claims";
 import { validateResumeEvidence } from "./resume-evidence.mjs";
@@ -13,19 +15,31 @@ const evidencePath = path.join(workspaceRoot, "artifacts/personal-portfolio/src/
 const resume = JSON.parse(fs.readFileSync(resumePath, "utf8"));
 const evidence = JSON.parse(fs.readFileSync(evidencePath, "utf8"));
 
+function listSourceFiles(directory) {
+  return fs.readdirSync(path.join(workspaceRoot, directory), { withFileTypes: true })
+    .flatMap((entry) => {
+      const relativePath = path.posix.join(directory, entry.name);
+      if (entry.isDirectory()) return listSourceFiles(relativePath);
+      if (!/\.(?:ts|tsx|json)$/.test(entry.name)) return [];
+      if (relativePath.endsWith("/resume-evidence.json")) return [];
+      return [relativePath];
+    });
+}
+
 const copyPaths = [
+  ...listSourceFiles("artifacts/personal-portfolio/src"),
+  ...listSourceFiles("artifacts/applied-policy-systems/src"),
+].sort();
+const outcomeCopyPaths = new Set([
   "artifacts/personal-portfolio/src/data/home.ts",
   "artifacts/personal-portfolio/src/data/cases.ts",
   "artifacts/personal-portfolio/src/data/resume-data.json",
-  "artifacts/personal-portfolio/src/data/resume.ts",
-  "artifacts/personal-portfolio/src/data/site.ts",
-  "artifacts/personal-portfolio/src/data/writing.ts",
   "artifacts/personal-portfolio/src/pages/home.tsx",
   "artifacts/applied-policy-systems/src/content/proof.ts",
   "artifacts/applied-policy-systems/src/pages/About.tsx",
   "artifacts/applied-policy-systems/src/pages/Home.tsx",
   "artifacts/applied-policy-systems/src/pages/Services.tsx",
-];
+]);
 
 const errors = [
   ...validateClaimRegister(),
@@ -38,27 +52,45 @@ const files = copyPaths.map((relativePath) => ({
 }));
 
 for (const { relativePath, text } of files) {
+  if (outcomeCopyPaths.has(relativePath)) {
+    for (const figure of findUnregisteredOutcomeFigures(text)) {
+      errors.push(
+        `${relativePath} contains the unregistered outcome figure "${figure}"; reference a shared claim instead.`,
+      );
+    }
+  }
+
+  const allowPlaceholder =
+    relativePath.endsWith("/resume-data.json") || relativePath.endsWith("/resume.ts");
+
+  function checkReference(id, format) {
+    referencedClaims.add(id);
+    const record = CLAIMS[id];
+    if (!record) {
+      errors.push(`${relativePath} references unknown claim ${id}.`);
+      return;
+    }
+    if (format && !record.formats?.[format]) {
+      errors.push(`${relativePath} requests unknown format "${format}" for ${id}.`);
+    }
+    if (id.startsWith("results.")) {
+      errors.push(
+        ...validatePublicClaim(id, { allowPlaceholder }).map(
+          (error) => `${relativePath}: ${error}`,
+        ),
+      );
+    }
+  }
+
   for (const match of text.matchAll(/\{\{claim:([^}|]+)(?:\|([^}]+))?\}\}/g)) {
     const id = match[1].trim();
     const format = match[2]?.trim();
-    const record = CLAIMS[id];
-    referencedClaims.add(id);
-    if (!record) {
-      errors.push(`${relativePath} references unknown claim ${id}.`);
-    } else if (format && !record.formats?.[format]) {
-      errors.push(`${relativePath} requests unknown format "${format}" for ${id}.`);
-    }
+    checkReference(id, format);
   }
   for (const match of text.matchAll(/\b(?:claimText|getClaim)\(\s*["']([^"']+)["'](?:\s*,\s*["']([^"']+)["'])?\s*\)/g)) {
     const id = match[1];
     const format = match[2];
-    const record = CLAIMS[id];
-    referencedClaims.add(id);
-    if (!record) {
-      errors.push(`${relativePath} references unknown claim ${id}.`);
-    } else if (format && !record.formats?.[format]) {
-      errors.push(`${relativePath} requests unknown format "${format}" for ${id}.`);
-    }
+    checkReference(id, format);
   }
 }
 

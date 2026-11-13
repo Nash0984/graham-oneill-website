@@ -538,9 +538,19 @@ export function claimText(id: ClaimId, format = "display"): string {
 }
 
 const CLAIM_TOKEN = /\{\{claim:([^}|]+)(?:\|([^}]+))?\}\}/g;
+const OUTCOME_FIGURE =
+  /(?:\$\s*)?\d[\d,]*(?:\.\d+)?(?:\s*\+)?(?:\s+(?:million|billion|thousand)(?:\s+in\s+(?:(?:federal|state)\s+)?(?:benefits?|refunds?|grants?|funding|fees|cash[- ]match))?|\s+(?:households?|returns?|refunds?|jurisdictions?|navigators?|programs?|weeks?|months?|seasons?|sites?|people|families|clients|staff|specialists|practitioners|enrollments?|awards?|dollars?|grants?|petitions?|years?|employees?|applications?|members?|taxpayers?|transactions?|in\s+(?:(?:federal|state)\s+)?(?:benefits?|refunds?|grants?|funding|fees|cash[- ]match|SNAP))|\s*%)/gi;
 
 export function claimReferences(text: string): string[] {
   return [...text.matchAll(CLAIM_TOKEN)].map((match) => match[1]);
+}
+
+export function findUnregisteredOutcomeFigures(text: string): string[] {
+  const copyWithoutReferences = text
+    .replace(CLAIM_TOKEN, "")
+    .replace(/https?:\/\/[^\s'"`]+/g, "")
+    .replace(/\bCOVID-19\b/g, "COVID");
+  return [...copyWithoutReferences.matchAll(OUTCOME_FIGURE)].map((match) => match[0].trim());
 }
 
 export function resolveClaimText(text: string, stack: string[] = []): string {
@@ -584,6 +594,18 @@ export function validateClaimRegister(): string[] {
     if (!record.display.trim()) errors.push(`Claim has no current display value: ${key}.`);
     if (!allowedStatuses.has(record.status)) errors.push(`Claim status is invalid: ${key}.`);
     if (!record.sources.length) errors.push(`Claim has no source or owner-reported basis: ${key}.`);
+    if (
+      record.status === "source_verified" &&
+      !record.sources.some((source) => source.type === "public_source")
+    ) {
+      errors.push(`Source-verified claim has no public source: ${key}.`);
+    }
+    if (
+      (record.status === "user_reported" || record.status === "placeholder") &&
+      !record.sources.some((source) => source.type === "owner_reported")
+    ) {
+      errors.push(`Owner-reported claim has no owner-reported basis: ${key}.`);
+    }
     if (!reviewedAtPattern.test(record.reviewedAt)) errors.push(`Claim has no valid review date: ${key}.`);
     if (
       (record.status === "needs_confirmation" || record.status === "placeholder") &&
@@ -603,6 +625,42 @@ export function validateClaimRegister(): string[] {
       }
     }
   }
+  return errors;
+}
+
+export function validatePublicClaim(
+  id: string,
+  options: { allowPlaceholder?: boolean } = {},
+): string[] {
+  if (!Object.hasOwn(CLAIMS, id)) return [`Unknown shared claim: ${id}.`];
+
+  const record = CLAIMS[id as ClaimId];
+  const errors: string[] = [];
+
+  if (!record.sources.length) {
+    errors.push(`Claim has no source or owner-reported basis: ${id}.`);
+  }
+  if (record.status === "needs_confirmation") {
+    errors.push(`Public copy uses a claim that needs confirmation: ${id}.`);
+  }
+  if (record.status === "placeholder" && !options.allowPlaceholder) {
+    errors.push(`Public copy uses a résumé-only placeholder: ${id}.`);
+  }
+  if (
+    record.status === "source_verified" &&
+    !record.sources.some(
+      (source) => source.type === "public_source" && source.url && /^https:\/\//.test(source.url),
+    )
+  ) {
+    errors.push(`Source-verified claim has no linked public source: ${id}.`);
+  }
+  if (
+    record.status === "user_reported" &&
+    !record.sources.some((source) => source.type === "owner_reported")
+  ) {
+    errors.push(`Owner-reported claim has no owner-reported basis: ${id}.`);
+  }
+
   return errors;
 }
 
