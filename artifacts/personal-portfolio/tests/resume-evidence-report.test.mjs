@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { CLAIMS, resolveClaimReferences } from "@workspace/website-claims";
+import { chromium } from "playwright";
 import {
   renderResumeEvidenceReport,
   writeResumeEvidenceReport,
@@ -177,5 +178,147 @@ test("CLI fails visibly on missing paths, unknown options, and unwritable destin
     assert.notEqual(result.status, 0, args.join(" "));
     assert.ok(result.stderr.length > 0);
     assert.doesNotMatch(result.stdout, /report saved/);
+  }
+});
+
+// Inspect the actual paginated PDF, not screen bounding boxes: print layout can
+// move an otherwise intact entry or clip text without changing the screen DOM.
+function pdfPages(pdfPath) {
+  const xml = execFileSync("pdftotext", ["-bbox", pdfPath, "-"], {
+    encoding: "utf8",
+    maxBuffer: 10 * 1024 * 1024,
+  });
+  return [...xml.matchAll(/<page width="([^"]+)" height="([^"]+)">([\s\S]*?)<\/page>/g)]
+    .map(([, width, height, content]) => ({
+      width: Number(width),
+      height: Number(height),
+      words: [...content.matchAll(/<word xMin="([^"]+)" yMin="([^"]+)" xMax="([^"]+)" yMax="([^"]+)">([\s\S]*?)<\/word>/g)]
+        .map(([, xMin, yMin, xMax, yMax, text]) => ({
+          xMin: Number(xMin), yMin: Number(yMin),
+          xMax: Number(xMax), yMax: Number(yMax), text,
+        })),
+    }));
+}
+
+test("A4 and Letter PDFs keep fitting entries together and paginate oversized evidence without loss", async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "resume-report-print-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
+    process.env.CHROMIUM_PATH ||
+    (fs.existsSync("/repl/tools/bin/chromium") ? "/repl/tools/bin/chromium" : undefined);
+  const browser = await chromium.launch({
+    ...(executablePath ? { executablePath } : {}),
+    headless: true,
+    args: ["--no-sandbox"],
+  });
+  t.after(() => browser.close());
+
+  const record = CLAIMS["identity.founder-name"];
+  const original = structuredClone(record);
+  let html;
+  try {
+    record.status = "needs_confirmation";
+    record.reviewQuestion = "PRINT_CONFIRMATION_END";
+    record.sources = Array.from({ length: 32 }, (_, index) => ({
+      type: "owner_reported",
+      label: `PRINT_SOURCE_${index}_START`,
+      url: `https://example.org/${"long-evidence-path/".repeat(12)}source-${index}`,
+      scope: `${"A source supports the program result, not personal attribution. ".repeat(3)}PRINT_SOURCE_${index}_END`,
+    }));
+    const copy = {};
+    const ledger = { claims: [] };
+    const add = (key, value, basis, status = "user_reported") => {
+      copy[key] = value;
+      ledger.claims.push({ path: key, value, basis, status });
+    };
+    for (let index = 0; index < 16; index++) {
+      add(`PRINT_ENTRY_${index}`, `PRINT_CLAIM_${index} ${"Readable claim text. ".repeat(8)}`,
+        `${"A recorded evidence note. ".repeat(8)}PRINT_ENTRY_END_${index}`);
+    }
+    add("PRINT_OVERSIZED", `PRINT_LONG_CLAIM_START ${"Long claim text remains readable. ".repeat(180)}PRINT_LONG_CLAIM_END`,
+      Array.from({ length: 100 }, (_, index) =>
+        `PRINT_NOTE_${index} ${"Detailed evidence must remain readable on subsequent pages. ".repeat(3)}`).join(" ") +
+      " PRINT_LONG_BASIS_END", "source_verified");
+    add("PRINT_SHARED", "{{claim:identity.founder-name}}", "PRINT_SHARED_BASIS");
+    html = render(copy, ledger);
+  } finally {
+    for (const key of Object.keys(record)) delete record[key];
+    Object.assign(record, original);
+  }
+
+  for (const format of ["A4", "Letter"]) {
+    await t.test(format, async () => {
+      const page = await browser.newPage();
+      try {
+        await page.setContent(html);
+        await page.emulateMedia({ media: "print" });
+        assert.equal(await page.locator("nav").isVisible(), false);
+        const pdfPath = path.join(dir, `${format}.pdf`);
+        await page.pdf({ path: pdfPath, format, printBackground: false, displayHeaderFooter: false });
+        const pages = pdfPages(pdfPath);
+        assert.ok(pages.length > 5, "fixture must exercise many page boundaries");
+        const pageOf = (text) => pages.findIndex(({ words }) => words.some((word) => word.text === text));
+        const expectPresent = (text) => {
+          const index = pageOf(text);
+          assert.notEqual(index, -1, `PDF lost ${text}`);
+          return index;
+        };
+        const pagesContaining = (text) => pages.flatMap(({ words }, index) =>
+          words.map((word) => word.text).join(" ").includes(text) ? [index] : []);
+        for (const [heading, firstClaim] of [
+          ["Owner-reported claims (16)", "PRINT_ENTRY_0"],
+          ["Source-verified claims (1)", "PRINT_OVERSIZED"],
+          ["Pending claims (1)", "PRINT_SHARED"],
+        ]) {
+          assert.deepEqual(pagesContaining(heading), [expectPresent(firstClaim)],
+            `${heading} must stay with its first claim`);
+        }
+        const sharedPages = pagesContaining("identity.founder-name");
+        assert.equal(sharedPages.length, 2, "both copies of the supporting fact must print");
+        for (const index of sharedPages) {
+          assert.ok(pages[index].words.some(({ text }) => text === "PRINT_SOURCE_0_START"),
+            "a shared fact heading must stay with its first source");
+        }
+        // The introduction also mentions supporting shared facts in prose.
+        assert.equal(pagesContaining("Supporting shared facts").at(-1), sharedPages[0],
+          "the supporting facts heading must stay with its fact");
+        assert.deepEqual(pagesContaining("Shared pending confirmations (1)"), [sharedPages[1]],
+          "the pending section heading must stay with its first fact");
+        for (let index = 0; index < 16; index++) {
+          assert.equal(expectPresent(`PRINT_ENTRY_${index}`), expectPresent(`PRINT_ENTRY_END_${index}`),
+            "an entry that fits on one page must not split");
+          assert.equal(pageOf(`PRINT_ENTRY_${index}`), expectPresent(`PRINT_CLAIM_${index}`));
+        }
+        assert.equal(expectPresent("PRINT_OVERSIZED"), expectPresent("PRINT_LONG_CLAIM_START"),
+          "heading and status must stay with the first claim lines");
+        assert.ok(expectPresent("PRINT_LONG_CLAIM_END") >= pageOf("PRINT_LONG_CLAIM_START"));
+        assert.ok(expectPresent("PRINT_LONG_BASIS_END") > pageOf("PRINT_OVERSIZED"),
+          "oversized evidence must flow rather than shrink or clip");
+        for (let index = 0; index < 100; index++) expectPresent(`PRINT_NOTE_${index}`);
+        for (let index = 0; index < 32; index++) {
+          const start = `PRINT_SOURCE_${index}_START`;
+          const end = `PRINT_SOURCE_${index}_END`;
+          assert.deepEqual(pagesContaining(start), pagesContaining(end), "individual sources must stay intact");
+          assert.equal(pagesContaining(end).length, 2,
+            "both supporting facts and shared pending confirmations must print their complete sources");
+        }
+        expectPresent("PRINT_CONFIRMATION_END");
+        // PDF coordinates are points. Allow rounding, but never text in the
+        // 15mm page margins, outside the paper, or scaled down to fit overflow.
+        const margin = 15 * 72 / 25.4;
+        for (const printedPage of pages) {
+          for (const word of printedPage.words) {
+            assert.ok(word.xMin >= margin - 1 && word.xMax <= printedPage.width - margin + 1,
+              `horizontal clipping: ${word.text}`);
+            assert.ok(word.yMin >= margin - 1 && word.yMax <= printedPage.height - margin + 1,
+              `vertical clipping: ${word.text}`);
+          }
+        }
+        const bodyWord = pages.flatMap(({ words }) => words).find(({ text }) => text === "PRINT_NOTE_0");
+        assert.ok(bodyWord.yMax - bodyWord.yMin >= 10, "body text must retain a readable print size");
+      } finally {
+        await page.close();
+      }
+    });
   }
 });

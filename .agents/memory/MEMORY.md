@@ -14,3 +14,4 @@
 - [Persistence testing](contact-budget-testing.md) — simulator adapters can silently discard persistence settings; prove remaining allowance survives full runtime disposal.
 - [Node runtime version policy](node-runtime-version-policy.md) — target the current suitable LTS major; keep the owner-approved Replit runtime deferral explicit.
 - [Contact alert privacy](contact-alert-privacy.md) — use aggregate outcomes, not raw platform logs, and an alert path independent of contact email.
+- [Print pagination validation](print-pagination-validation.md) — verify actual A4 and Letter PDF pages; screen geometry and keep-together CSS alone do not prove pagination.

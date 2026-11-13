@@ -30,7 +30,7 @@ function renderSources(record) {
 }
 
 function renderSharedClaim(record) {
-  return `<li><p><strong>${escapeHtml(record.id)}</strong>: ${escapeHtml(record.display)}
+  return `<li class="shared-claim"><p class="shared-heading"><strong>${escapeHtml(record.id)}</strong>: ${escapeHtml(record.display)}
     <br>Status: ${LABELS[record.status]}; last reviewed: ${escapeHtml(record.reviewedAt)}</p>
     ${renderSources(record)}
     ${record.reviewQuestion ? `<p>Confirmation needed: ${escapeHtml(record.reviewQuestion)}</p>` : ""}
@@ -69,7 +69,23 @@ h1,h2,h3{line-height:1.3}h2{border-bottom:2px solid #d4dce3;padding-bottom:.4rem
 article{border:1px solid #d4dce3;padding:1rem;margin:1rem 0;break-inside:avoid}
 article h3{margin-top:0}p,li{overflow-wrap:anywhere}a{color:#174e86}
 nav{display:flex;gap:1rem;flex-wrap:wrap}blockquote{margin:1rem 0;border-left:3px solid #758699;padding-left:1rem}
-@media print{body{max-width:none;margin:0}nav{display:none}a{color:inherit}a::after{content:" (" attr(href) ")";overflow-wrap:anywhere}}
+@page{margin:15mm}
+@media print{
+body{font:11pt/1.5 system-ui,sans-serif;max-width:none;margin:0;padding:0;color:#000;background:#fff}
+nav{display:none}
+h1,h2,h3,h4,.claim-status,.shared-heading,.pending-usage,.pending-intro{break-after:avoid;page-break-after:avoid}
+article,.shared-claim,li{break-inside:avoid;page-break-inside:avoid}
+.pending-intro{break-inside:avoid;page-break-inside:avoid}
+/* The outer wrapper is not another keep-together unit: nested avoidance on an
+   oversized fact can strand the section heading before an unnecessary break. */
+.pending-entry{break-inside:auto;page-break-inside:auto}
+/* Avoid splitting entries that fit; oversized entries must still flow across pages. */
+article{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+p,blockquote,li{orphans:3;widows:3}
+ul{padding-left:1.25rem}
+a{color:inherit;text-decoration:underline}
+a::after{content:" (" attr(href) ")";overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
@@ -89,17 +105,17 @@ ${groups.map(([id, title]) => {
     return `<section id="${id}"><h2>${title} (${claims.length})</h2>
 ${claims.length ? claims.map((claim) => `<article>
 <h3>${escapeHtml(claim.path)}</h3>
-<p>Résumé evidence status: <strong>${LABELS[claim.status]}</strong></p>
+<p class="claim-status">Résumé evidence status: <strong>${LABELS[claim.status]}</strong></p>
 <blockquote>${escapeHtml(claim.text)}</blockquote>
 <p><strong>Evidence basis:</strong> ${escapeHtml(claim.basis)}</p>
 ${claim.references.length ? `<h4>Supporting shared facts</h4><ul>${claim.references.map(renderSharedClaim).join("\n")}</ul>` : "<p>No shared claim references; the evidence basis above is the recorded support.</p>"}
 </article>`).join("\n") : "<p>None recorded.</p>"}</section>`;
   }).join("\n")}
 <section id="shared-pending"><h2>Shared pending confirmations (${pending.length})</h2>
-<p>This section includes pending facts across the shared register, including those not used in this résumé.</p>
+<p class="pending-intro">This section includes pending facts across the shared register, including those not used in this résumé.</p>
 ${pending.length ? `<ul>${pending.map(({ id }) => {
     const usedAt = rows.filter((row) => row.references.some((record) => record.id === id)).map((row) => row.path);
-    return `<li><p>${usedAt.length ? `Used in this résumé: ${escapeHtml(usedAt.join(", "))}` : "Not used in this résumé."}</p><ul>${renderSharedClaim(CLAIMS[id])}</ul></li>`;
+    return `<li class="pending-entry"><p class="pending-usage">${usedAt.length ? `Used in this résumé: ${escapeHtml(usedAt.join(", "))}` : "Not used in this résumé."}</p><ul>${renderSharedClaim(CLAIMS[id])}</ul></li>`;
   }).join("\n")}</ul>` : "<p>None recorded.</p>"}</section>
 <footer><p>Regenerate from the repository with <code>pnpm --filter @workspace/personal-portfolio resume:evidence-report</code>.
 Inputs: résumé data, résumé evidence map, and shared website claim register. This generated file is not maintained by hand.</p></footer>
