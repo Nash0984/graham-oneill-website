@@ -21,6 +21,17 @@ export function collectResumeClaims(value, prefix = "") {
   return [];
 }
 
+export function getOwnerReportedResumeClaims(resume, evidence) {
+  const resolvedResume = resolveClaimReferences(resume);
+  return (evidence.claims ?? [])
+    .filter((claim) => claim.status === "user_reported")
+    .map((claim) => ({
+      path: claim.path,
+      text: getValueAtPath(resolvedResume, claim.path),
+      basis: claim.basis,
+    }));
+}
+
 function getValueAtPath(value, path) {
   const parts = path.match(/[^.[\]]+|\[\d+\]/g) ?? [];
   return parts.reduce((current, part) => {

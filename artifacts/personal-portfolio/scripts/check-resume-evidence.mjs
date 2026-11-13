@@ -1,8 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { claimsNeedingConfirmation } from "@workspace/website-claims";
-import { validateResumeEvidence } from "./resume-evidence.mjs";
+import { CLAIMS, claimsNeedingConfirmation } from "@workspace/website-claims";
+import {
+  getOwnerReportedResumeClaims,
+  validateResumeEvidence,
+} from "./resume-evidence.mjs";
 
 const artifactDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const resume = JSON.parse(
@@ -19,11 +22,26 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   console.log(`Resume evidence check passed for ${evidence.claims.length} claims.`);
+  const ownerReported = getOwnerReportedResumeClaims(resume, evidence);
+  if (ownerReported.length) {
+    console.log(`Owner-reported résumé claims (${ownerReported.length}):`);
+    for (const claim of ownerReported) {
+      console.log(`- ${claim.path}: ${claim.text}`);
+      console.log(`  Evidence basis: ${claim.basis}`);
+    }
+  }
+
   const pending = claimsNeedingConfirmation();
   if (pending.length) {
     console.log("Shared claims needing confirmation:");
     for (const claim of pending) {
-      console.log(`- ${claim.id}: ${claim.question}`);
+      const record = CLAIMS[claim.id];
+      const basis = record.sources
+        .map((source) => [source.label, source.scope].filter(Boolean).join(" — "))
+        .join("; ");
+      console.log(`- ${claim.id}: ${record.display}`);
+      console.log(`  Evidence basis: ${basis}`);
+      console.log(`  Confirmation needed: ${claim.question}`);
     }
   }
 }

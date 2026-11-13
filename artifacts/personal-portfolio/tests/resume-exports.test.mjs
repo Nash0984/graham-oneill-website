@@ -9,7 +9,10 @@ import {
   getClaim,
   resolveClaimReferences,
 } from "@workspace/website-claims";
-import { validateResumeEvidence } from "../scripts/resume-evidence.mjs";
+import {
+  getOwnerReportedResumeClaims,
+  validateResumeEvidence,
+} from "../scripts/resume-evidence.mjs";
 
 const artifactDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const resumeData = JSON.parse(
@@ -39,6 +42,53 @@ test("owner-confirmed BDT counts appear as owner-reported claims", () => {
   assert.equal(getClaim("results.bdt-outreach-specialists").reviewedAt, "2026-11-13");
   assert.match(renderedResumeData.roles[5].bullets[0], /20\+ benefit programs/);
   assert.match(renderedResumeData.roles[5].bullets[1], /Supervised 10\+ outreach specialists/);
+});
+
+test("evidence report separates owner-reported claims with current text and basis", () => {
+  const ownerReported = getOwnerReportedResumeClaims(resumeData, resumeEvidence);
+
+  assert.ok(ownerReported.length > 0);
+  assert.ok(ownerReported.every(({ text, basis }) => text && basis));
+  assert.ok(
+    ownerReported.some(
+      ({ path, text, basis }) =>
+        path === "roles[5].bullets[0]" &&
+        text.includes("20+ benefit programs") &&
+        basis.includes("owner-reported"),
+    ),
+  );
+  assert.ok(
+    !ownerReported.some(({ path }) => path === "roles[1].bullets[1]"),
+    "source-verified claims should not appear in the owner-reported section",
+  );
+
+  const changedResume = structuredClone(resumeData);
+  const changedEvidence = structuredClone(resumeEvidence);
+  const changedPath = "roles[5].bullets[0]";
+  const changedText = "Enrolled clients in 21+ benefit programs across three states.";
+  changedResume.roles[5].bullets[0] = changedText;
+  const changedEntry = changedEvidence.claims.find((claim) => claim.path === changedPath);
+  changedEntry.value = changedText;
+  changedEntry.basis = "Updated owner confirmation; no primary record is stored.";
+
+  const changedReport = getOwnerReportedResumeClaims(changedResume, changedEvidence);
+  assert.deepEqual(
+    changedReport.find(({ path }) => path === changedPath),
+    {
+      path: changedPath,
+      text: changedText,
+      basis: changedEntry.basis,
+    },
+  );
+
+  for (const status of ["source_verified", "needs_confirmation"]) {
+    changedEntry.status = status;
+    assert.ok(
+      !getOwnerReportedResumeClaims(changedResume, changedEvidence)
+        .some(({ path }) => path === changedPath),
+      `${status} claims should not appear in the owner-reported section`,
+    );
+  }
 });
 
 test("remaining public outcome details are source-verified with precise scope", () => {
