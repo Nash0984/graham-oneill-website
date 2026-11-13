@@ -20,6 +20,15 @@ function checkHeaders(response) {
   assert.equal(response.headers.get("cache-control"), "no-store");
 }
 
+test("development public config needs no Cloudflare keys and never sends email", async (t) => {
+  let sends = 0;
+  const url = await gateway(t, { fetch: async () => { sends++; return Response.json({ ok: true }); } });
+  const response = await fetch(`${url}/api/contact`);
+  assert.deepEqual(await response.json(), { mode: "development" });
+  assert.equal(response.headers.get("cache-control"), "no-store");
+  assert.equal(sends, 0);
+});
+
 test("gateway blocks cross-origin simple text/plain POST before calling Gmail", async (t) => {
   let sends = 0;
   const url = await gateway(t, { fetch: async () => { sends++; return Response.json({ ok: true }); } });

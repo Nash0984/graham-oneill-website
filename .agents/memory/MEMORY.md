@@ -14,6 +14,7 @@
 - [Persistence testing](contact-budget-testing.md) — simulator adapters can silently discard persistence settings; prove remaining allowance survives full runtime disposal.
 - [Node runtime version policy](node-runtime-version-policy.md) — target the current suitable LTS major; keep the owner-approved Replit runtime deferral explicit.
 - [Contact alert privacy](contact-alert-privacy.md) — use aggregate outcomes, not raw platform logs, and an alert path independent of contact email.
+- [Contact verification limits](contact-verification-boundaries.md) — managed challenges reduce abuse; provider token reuse detection is not a globally atomic replay barrier.
 - [Print pagination validation](print-pagination-validation.md) — verify actual A4 and Letter PDF pages; screen geometry and keep-together CSS alone do not prove pagination.
 - [JAWN rule-body inventory](rule-body-inventory.md) — the user expects 5,000–10,000 rule bodies to find; record this as scope, not as a verified count.
 - [Current-source review](source-review-freshness.md) — the user forbids using pinned GitHub snapshots as the review baseline; inspect current branches and label earlier findings historical.

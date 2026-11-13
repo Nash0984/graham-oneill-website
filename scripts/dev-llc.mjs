@@ -46,7 +46,7 @@ if (!ready) {
 const server = http.createServer(async (req, res) => {
   try {
     const pathname = new URL(req.url, "http://development.invalid").pathname;
-    if (pathname === "/api/contact" && req.method === "POST") {
+    if (pathname === "/api/contact" && (req.method === "POST" || req.method === "GET")) {
       await handleContact(req, res);
       return;
     }

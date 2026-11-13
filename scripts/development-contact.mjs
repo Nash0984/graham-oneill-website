@@ -3,8 +3,14 @@ import { onRequest } from "../apps/llc/functions/_middleware.ts";
 
 /** Reuse the Pages middleware as well as the handler on the development-only route. */
 export function createDevelopmentContactHandler(mailer) {
-  const onRequestPost = createContactHandler();
+  // Only this development adapter omits Cloudflare verification. Never an env/header flag.
+  const onRequestPost = createContactHandler(Date.now, async () => ({ ok: true }));
   return async (req, res) => {
+    if (req.method === "GET") {
+      res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
+      res.end(JSON.stringify({ mode: "development" }));
+      return;
+    }
     const protocol = req.headers["x-forwarded-proto"]?.split(",")[0].trim() === "https" ? "https" : "http";
     const url = new URL("/api/contact", `${protocol}://${req.headers.host}`);
     const headers = new Headers();

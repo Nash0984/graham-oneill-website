@@ -17,6 +17,14 @@ Before diagnosing an integration as unavailable, requesting credentials, or aski
 
 **How to apply:** Treat authorization, session attachment, provider permissions, successful runtime access and output security screening as separate observations. A successful attachment response alone does not prove that service operations work. Do not replace an already-assigned connection to resolve a duplicate without direction. Skills are instructions selected and read for the task, not external services with an activation toggle. Never bypass a blocked tool response or treat an unexplained output-screening failure as evidence of an invalid token.
 
+## Cloudflare integration
+
+The Cloudflare connector is attached and has successfully performed account, zone, Turnstile-widget, and Pages-project API operations. A missing Replit project secret or unavailable shell credential does not mean the Cloudflare integration is broken.
+
+**Why:** The owner explicitly corrected an earlier assumption that Cloudflare was unavailable. Direct calls through the connected Cloudflare integration succeeded and confirmed the account's active APS zone and Pages project.
+
+**How to apply:** Read `.local/integration_skills/cloudflare_e1e86d27_mcp/SKILL.md` and use its registered Cloudflare callbacks for account/API operations. Check the integration before requesting credentials or treating Wrangler authentication as the only route. Never display API or Turnstile secret values.
+
 ## GitHub source access
 
 GitHub authorization and attachment can succeed while the API integration remains non-callable. Past sessions have had authenticated CLI and Git-proxy access, but those routes are not guaranteed in a new execution context. An unavailable API route does not establish that the account is disconnected or its repositories are inaccessible.
