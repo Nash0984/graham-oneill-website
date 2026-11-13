@@ -30,3 +30,9 @@ Every eligibility determination must have an accountable human in the loop. Any 
 **Why:** The user explicitly requires these boundaries to prevent drift, errors and unauditable determinations.
 
 **How to apply:** Treat model outputs as proposals. Preserve rule/parameter provenance, engine results and explicit human actions together; show actual coverage gaps and reject invented fallback rules. Do not call disconnected public experiments full-system eligibility assistance or claim neuro-symbolic terminology alone supplies audit controls.
+
+Working demonstrations should execute the user's existing application code, not replace it with interface concepts or scripted stand-ins. Explanatory illustrations can still be useful alongside working software; their presence does not establish a defect or a missing capability in the underlying application.
+
+**Why:** The user emphasized that enough real software already exists for working demos, and corrected the inference that an illustration's presence is itself a capability gap.
+
+**How to apply:** Assess separately what the underlying product implements, what a public demo actually executes, and what the page explains. Prefer isolated, resettable instances or reusable actual application logic with synthetic data. Do not infer production readiness, or lack of engineering skill, from the demo's presentation boundaries.
