@@ -44,16 +44,28 @@ Worker through `MAILER`. Its `send_email` binding is locked to one configured
 sender and receiver. The local development gateway uses its separately approved
 Gmail path. Neither path should be tested with real mail without approval.
 
-The mail Worker's `CONTACT_SEND_LIMITER` binding is declared in
-`apps/mailer/wrangler.toml`; deploying the Worker creates that binding. No manual
-namespace creation or additional required Pages limiter is needed.
+The mail Worker's `CONTACT_SEND_LIMITER` native rate-limit binding and
+`RECIPIENT_BUDGET` SQLite Durable Object are declared in
+`apps/mailer/wrangler.toml`. The native limit is approximate and per location;
+the object supplies a persistent worldwide ceiling of 20 delivery attempts per
+rolling minute when enforcement is enabled. The Pages handler also has
+per-isolate limits, and the development gateway uses those limits.
+No manual namespace creation or additional required Pages limiter is needed:
+the Worker deployment provisions its declared resources. Do not change the
+approved development Gmail path.
+
+Follow the [two-stage contact budget rollout](contact-budget-rollout.md):
+provision first in explicit `prepare` mode, verify the private no-email readiness
+probe, then enable `enforce`. This requires owner approval; it is not an
+authorization to deploy. The checked-in configuration defaults to enforcement,
+so do not skip the provisioning step on the first release.
 
 The handler's three-per-client and twenty-total limits are per isolate and reset
-on restart. The Worker's native twenty-per-minute limit is approximate and per
-Cloudflare location, not a strict global quota. Local tests and a Wrangler
-dry-run do not verify live activation. Distributed-budget and delivery-alert
-work must be reviewed and merged before being described as part of the current
-main-branch implementation.
+on restart. The worldwide budget survives restarts and fails closed when storage
+is unavailable. Its production activation has not been performed or verified.
+Local fake-email tests and a Wrangler dry-run neither activate edge limits nor
+verify a live deployment. Delivery-alert work must be reviewed and merged
+separately before being described as part of the current implementation.
 
 The Worker reference command is:
 

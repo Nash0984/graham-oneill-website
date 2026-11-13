@@ -11,3 +11,4 @@
 - [Engineering review lessons](engineering-review-lessons.md) — accepted lint peer dependencies do not prove rule compatibility; verify rejection of deliberately unsafe code.
 - [Owner-reviewed licenses](license-review-policy.md) — honor explicit owner review for exact package versions; do not extend approvals to new versions or packages.
 - [Merge and release readiness](merge-release-readiness.md) — run the shipping review before commits, pull requests, merges, pre-merge workflows, deployments, or publication; report a clear go/no-go.
+- [Persistence testing](contact-budget-testing.md) — simulator adapters can silently discard persistence settings; prove remaining allowance survives full runtime disposal.
