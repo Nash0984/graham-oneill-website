@@ -2,8 +2,11 @@
 
 ## Requirements
 
-- Node 24, matching the root `engines` constraint and CI.
+- Node 26, matching the root `engines` constraint and CI.
 - pnpm 10.26.1, pinned by the root `packageManager`.
+
+The Replit editor runtime upgrade is deferred at the owner's request. See the
+[runtime exception](workspace-migration.md#commands) before using its local Node.
 
 Install once at the repository root:
 

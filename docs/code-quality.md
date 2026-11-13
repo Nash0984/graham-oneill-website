@@ -10,7 +10,7 @@ pull request before merging.
 
 ## Run the same checks locally and in CI
 
-Use Node 24 and pnpm 10.26.1. The lockfile and root `packageManager` pin the
+Use Node 26 and pnpm 10.26.1. The `.nvmrc` and root `packageManager` select the
 package-manager version. Do not use npm or regenerate the dependency graph.
 
 ```sh

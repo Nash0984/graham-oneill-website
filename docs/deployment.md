@@ -16,18 +16,18 @@ Cloudflare deployments are enabled: pushing a watched branch can publish.
 | Build command | `cd ../.. && pnpm install --frozen-lockfile && pnpm run build:llc` |
 | Build output directory | `dist`, relative to the configured root |
 | Dependency installation | `SKIP_DEPENDENCY_INSTALL=1` when using the explicit install command |
-| Supported repository runtime | Node 24, pnpm 10.26.1 |
+| Supported repository runtime | Node 26, pnpm 10.26.1 |
+| Build environment variable | `NODE_VERSION=26` in production and preview |
 | Existing watch paths | `apps/llc/*`, `apps/mailer/*`, `packages/*`, `package.json`, `package-lock.json`, `artifacts/applied-policy-systems/**`, `pnpm-lock.yaml` |
 | Required AI secret | `GEMINI_API_KEY` |
 | Optional model override | `GEMINI_MODEL` |
 | Contact service | `MAILER` to `aps-mailer`, declared in the LLC Wrangler config |
 
-**Runtime discrepancy:** a read-only Cloudflare inspection on November 13, 2026
-reported `NODE_VERSION=26` in both build environments, while this repository
-requires Node `>=24 <25`. The supported target is Node 24. A prior successful
-build does not resolve this mismatch. Align the remote build setting as part
-of an approved configuration change; do not loosen the repository's engine
-requirement to conceal it.
+**Runtime alignment:** the repository now targets Node `>=26 <27`, and both
+Pages projects select `NODE_VERSION=26` in production and preview. Full CI
+passed on official Node 26.13.1. No subsequent hosted Pages build was triggered
+or verified. The Replit editor runtime remains Node 24; its upgrade is explicitly
+deferred by the owner, as documented in [workspace migration](workspace-migration.md#commands).
 
 The watch list above is observed configuration, not a completeness guarantee.
 Shared inputs such as `pnpm-workspace.yaml` and `lib/website-claims/**` also
@@ -89,11 +89,13 @@ the Google Workspace MX records and stops mail to the Google inboxes.
 | Build command | `node build.mjs` |
 | Build output directory | `dist` |
 | Existing watch paths | `apps/portfolio/*` |
-| Supported repository runtime | Node 24 |
+| Supported repository runtime | Node 26 |
+| Build environment variable | `NODE_VERSION=26` in production and preview |
 
 This Pages project builds the **original static portfolio**, not the interactive
 artifact under `artifacts/personal-portfolio`. Changing that target is a separate
-release decision. The same inspection reported Node 26 here as well.
+release decision. Its Node 26 setting does not change the deployed application
+architecture or verify a subsequent hosted build.
 
 ## Release checks
 
