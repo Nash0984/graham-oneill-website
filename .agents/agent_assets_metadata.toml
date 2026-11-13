@@ -33,14 +33,14 @@ content_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.d
 id = "u7-BcHcrtt68_PJAqSNuV"
 uri = "file://docs/software-capability-review/report.html"
 type = "html"
-title = "Software review — findings for both websites"
-description = "Plain-language, bottom-line-first report under 1,500 words."
+title = "Task 36 — Software research report"
+description = "The merged plain-language report for both websites. This is a preserved research handoff, not a completed exhaustive source audit."
 logical_id = "13223d0e-2540-41c0-831b-fbfe9a4e1391"
-content_hash = "sha256:9cc41001bc83102d80162745db6ed6c6be5a07402ecc27f4a3a6c71018aa2c3e"
-size = 9119
-mtime_ms = 1794497664164
-storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/13223d0e-2540-41c0-831b-fbfe9a4e1391/fbb5b1b9-2b3b-492a-94f2-09fd313ef8e5"
-storage_version_token = "1794497666597827"
+content_hash = "sha256:4699d9c9233e6757ef34f3424d1f4d776e7a78a5825912416f3bce0dcdc20e48"
+size = 11108
+mtime_ms = 1794588476554
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/13223d0e-2540-41c0-831b-fbfe9a4e1391/54031744-82f4-4321-be7c-fba5a317d9ad"
+storage_version_token = "1794588667336112"
 content_type = "text/html"
 
 [[outputs]]
