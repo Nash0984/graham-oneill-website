@@ -2,7 +2,7 @@
 - [APS logo source](aps-logo-source.md) — Drive's custom mark is a transparent cube/network with a two-line LLC wordmark; use a static, compact version in USWDS.
 - [JAWN portfolio evidence](jawn-portfolio-evidence.md) — user confirms authorship and wants VITA, tax, cross-enrollment and predictive work represented without unsupported claims.
 - [Policy-to-software opportunities](policy-systems-opportunities.md) — connect research findings to service ideas, product messaging, portfolio evidence and potential ecosystem collaborators.
-- [GitHub access paths](integration-access.md) — authenticated GitHub CLI can enumerate private repos and Git proxy can read them even when the API route is unavailable.
+- [Integration readiness](integration-access.md) — check authorization, attachment and runtime access separately; authenticated GitHub CLI remains a source-access option.
 - [Website voice decisions](website-voice.md) — portfolio uses Graham's first person; APS uses company voice, with shared themes expressed in distinct copy.
 - [Assets under artifact base paths](artifact-base-path-assets.md) — bundle fonts and icons through Vite in path-mounted previews; root-relative URLs can return HTML instead.
 - [Shared website claim register](shared-website-claims.md) — reuse factual claims across portfolio and APS, separately from the software register.

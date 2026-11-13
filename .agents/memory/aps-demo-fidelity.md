@@ -36,3 +36,9 @@ Working demonstrations should execute the user's existing application code, not 
 **Why:** The user emphasized that enough real software already exists for working demos, and corrected the inference that an illustration's presence is itself a capability gap.
 
 **How to apply:** Assess separately what the underlying product implements, what a public demo actually executes, and what the page explains. Prefer isolated, resettable instances or reusable actual application logic with synthetic data. Do not infer production readiness, or lack of engineering skill, from the demo's presentation boundaries.
+
+The LLC and personal portfolio should present the same underlying software, capabilities, evidence and limitations. Any substantive difference in their software material or executable demonstration coverage needs a specific, stated reason, not merely an assumption that the audiences differ.
+
+**Why:** The user clarified that the software material on both sites represents the same work and should match unless a good reason justifies a difference.
+
+**How to apply:** Reuse the same verified product understanding and actual application logic across the two sites. Adapt voice, visual treatment and emphasis to context without changing facts, supported behavior or readiness claims. Do not independently maintain simplified substitutes or reduce one site's functional depth just to differentiate it.

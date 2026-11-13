@@ -1,7 +1,17 @@
 ---
-name: GitHub access paths
-description: Distinguishes the unavailable API route from working authenticated Git access.
+name: Integration readiness and GitHub access
+description: Required connection checks and the distinction between authorization, session attachment, runtime access and output restrictions.
 ---
+
+## Required readiness checks
+
+Before diagnosing an integration as unavailable, requesting credentials, or asking the owner to reconnect, use the integration-management guidance to check its current authorization and attachment status. Proactively attach existing authorized connections to this project when instructed, then verify and report the resulting state. Read the relevant provider instructions before making service calls; use skill discovery to select the appropriate primary and secondary skills rather than assuming tools are unavailable.
+
+**Why:** The owner repeatedly authorized connections, but some still needed attachment to the current session. The owner explicitly required this distinction to be checked across existing connections instead of repeating authorization requests.
+
+**How to apply:** Treat authorization, session attachment, provider permissions, successful runtime access and output security screening as separate observations. A successful attachment response alone does not prove that service operations work. Do not replace an already-assigned connection to resolve a duplicate without direction. Skills are instructions selected and read for the task, not external services with an activation toggle. Never bypass a blocked tool response or treat an unexplained output-screening failure as evidence of an invalid token.
+
+## GitHub source access
 
 GitHub authorization and attachment can succeed while the API integration remains non-callable. The installed authenticated GitHub CLI can still enumerate private repositories, and the existing Git proxy can read them. An unavailable API route does not establish that the account is disconnected or its repositories are inaccessible.
 
