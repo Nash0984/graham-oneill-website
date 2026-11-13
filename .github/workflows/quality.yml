@@ -31,6 +31,8 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
+      - name: Check Node runtime versions
+        run: pnpm run check:node-runtime
       - run: pnpm install --frozen-lockfile
       - name: Install the browser matching the locked Playwright version
         run: pnpm --filter @workspace/personal-portfolio exec playwright install --with-deps chromium

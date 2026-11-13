@@ -7,6 +7,7 @@
     "build:sites": "pnpm run build:llc && BASE_PATH=/personal-portfolio/ pnpm run build:portfolio:app",
     "check:dependencies": "pnpm audit --audit-level=high",
     "check:licenses": "node scripts/check-licenses.mjs",
+    "check:node-runtime": "node scripts/check-node-runtime.mjs",
     "licenses:report": "node scripts/check-licenses.mjs --report-only",
     "dev:llc": "pnpm --filter @workspace/applied-policy-systems run dev",
     "dev:portfolio": "pnpm --filter @workspace/personal-portfolio run dev",
@@ -28,7 +29,7 @@
   "private": true,
   "packageManager": "pnpm@10.26.1",
   "engines": {
-    "node": ">=26 <27"
+    "node": ">=24 <25"
   },
   "devDependencies": {
     "@eslint/compat": "^2.1.1",
