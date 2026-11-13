@@ -3,6 +3,12 @@ name: Demo fidelity
 description: How public demos should represent the user's real tax and public-benefit systems.
 ---
 
+The completed software-capability mapping is a prerequisite for selecting or implementing the next working demonstrations on either site. Earlier partial maps and existing showcase selections do not satisfy that prerequisite.
+
+**Why:** The user explicitly corrected a proposed implementation sequence that bypassed the still-active capability reconciliation and prematurely centered the current examples.
+
+**How to apply:** Wait for the mapping's completed handover, reuse its detailed findings and evidence limits, then present a source-backed scope in chat for the owner's agreement before changing either site. Do not duplicate the active research, treat existing examples as a fixed shortlist, or mistake limited website exposure for missing application capabilities.
+
 The user expects public demos to be useful demonstrations of the actual systems, not artificially narrow widgets that imply the real systems have only the demo's limited capabilities. "Full capabilities" means the relevant supported user workflow end to end, not every backend function or a claim of production readiness.
 
 Keep distinct products separate even when they share a program area. Compare demo behavior with the current source code, tests, and supporting product documents. Map the user roles, inputs, rule coverage, outputs, review steps, records, integrations, and known limits that matter to that workflow. Label a connected system, faithful prototype, and unrelated technical experiment accurately; do not let a simplified model stand in for an operational system.
