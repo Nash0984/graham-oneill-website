@@ -4,6 +4,7 @@ import { Document, Packer, Paragraph, TextRun, AlignmentType } from "docx";
 import { jsPDF } from "jspdf";
 import { resolveClaimReferences } from "@workspace/website-claims";
 import { validateResumeEvidence } from "./resume-evidence.mjs";
+import { writeResumeEvidenceReport } from "./resume-evidence-report.mjs";
 
 const PAGE_W = 612;
 const PAGE_H = 792;
@@ -366,6 +367,9 @@ async function main() {
   }
 
   const outputDir = path.resolve(import.meta.dirname, "../public/downloads");
+  const evidencePath = path.resolve(import.meta.dirname, "../src/data/resume-evidence.json");
+  const evidence = JSON.parse(fs.readFileSync(evidencePath, "utf8"));
+  const reportPath = path.resolve(import.meta.dirname, "../../../generated-artifacts/resume-evidence.html");
   const dataPath = path.resolve(import.meta.dirname, "../src/data/resume-data.json");
   fs.mkdirSync(outputDir, { recursive: true });
   fs.writeFileSync(dataPath, JSON.stringify({ ...sourceData, spacing } satisfies ResumeData, null, 2));
@@ -375,7 +379,9 @@ async function main() {
   );
   const docxBuffer = await Packer.toBuffer(makeDocx(data, spacing));
   fs.writeFileSync(path.join(outputDir, "graham-oneill-resume.docx"), docxBuffer);
+  writeResumeEvidenceReport(sourceData, evidence, reportPath);
   console.log(`Generated one-page PDF and DOCX; PDF content ends at ${Math.ceil(finalY)}pt.`);
+  console.log(`Generated private résumé evidence report at ${reportPath}.`);
 }
 
 main().catch((error) => {

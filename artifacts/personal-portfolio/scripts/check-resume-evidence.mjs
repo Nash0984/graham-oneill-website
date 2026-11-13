@@ -1,11 +1,21 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 import { CLAIMS, claimsNeedingConfirmation } from "@workspace/website-claims";
 import {
   getOwnerReportedResumeClaims,
   validateResumeEvidence,
 } from "./resume-evidence.mjs";
+import { writeResumeEvidenceReport } from "./resume-evidence-report.mjs";
+
+const { values } = parseArgs({
+  options: { report: { type: "string" } },
+  allowPositionals: false,
+});
+if (values.report !== undefined && !values.report.trim()) {
+  throw new Error("--report requires a non-empty output path.");
+}
 
 const artifactDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const resume = JSON.parse(
@@ -43,5 +53,10 @@ if (errors.length) {
       console.log(`  Evidence basis: ${basis}`);
       console.log(`  Confirmation needed: ${claim.question}`);
     }
+  }
+
+  if (values.report !== undefined) {
+    const reportPath = writeResumeEvidenceReport(resume, evidence, values.report);
+    console.log(`Résumé evidence report saved to ${reportPath}`);
   }
 }

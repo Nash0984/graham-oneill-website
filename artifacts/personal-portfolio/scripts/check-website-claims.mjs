@@ -8,6 +8,7 @@ import {
   validateClaimRegister,
 } from "@workspace/website-claims";
 import { validateResumeEvidence } from "./resume-evidence.mjs";
+import { writeResumeEvidenceReport } from "./resume-evidence-report.mjs";
 
 const workspaceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const resumePath = path.join(workspaceRoot, "artifacts/personal-portfolio/src/data/resume-data.json");
@@ -117,4 +118,10 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   console.log(`Website claim check passed across ${files.length} copy files and ${Object.keys(CLAIMS).length} registered facts.`);
+  const reportPath = writeResumeEvidenceReport(
+    resume,
+    evidence,
+    path.join(workspaceRoot, "generated-artifacts/resume-evidence.html"),
+  );
+  console.log(`Refreshed private résumé evidence report at ${reportPath}.`);
 }
