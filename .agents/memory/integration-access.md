@@ -1,7 +1,13 @@
 ---
-name: Integration readiness and GitHub access
-description: Required connection checks and the distinction between authorization, session attachment, runtime access and output restrictions.
+name: Source access routes
+description: Native discovery, Admin API and source-control access; distinguishes authorization, attachment, callable runtime access and output restrictions.
 ---
+
+For Replit project discovery, check the native past-work skill before treating the Enterprise Admin API as the only route. A locally installed skill may document a callback that is not exposed in the current execution context.
+
+**Why:** The native project-discovery skill was present despite not appearing in skill-search results, but its documented callback failed as undefined in this project session. The Admin API's separate authentication failure did not explain that missing callback.
+
+**How to apply:** Locate the relevant skill by targeted filename search when necessary, follow its documented interface, and distinguish an unavailable runtime callback from an authentication or connection problem. Do not request another key or reconnect an account to fix an absent callback, and do not claim account-wide access from a workspace artifact list.
 
 ## Required readiness checks
 
@@ -13,11 +19,11 @@ Before diagnosing an integration as unavailable, requesting credentials, or aski
 
 ## GitHub source access
 
-GitHub authorization and attachment can succeed while the API integration remains non-callable. The installed authenticated GitHub CLI can still enumerate private repositories, and the existing Git proxy can read them. An unavailable API route does not establish that the account is disconnected or its repositories are inaccessible.
+GitHub authorization and attachment can succeed while the API integration remains non-callable. Past sessions have had authenticated CLI and Git-proxy access, but those routes are not guaranteed in a new execution context. An unavailable API route does not establish that the account is disconnected or its repositories are inaccessible.
 
 **Why:** The API route remained unavailable, but the authenticated GitHub CLI successfully listed the user's private repositories and the existing Git proxy read their source. Public repository results cannot establish whether private repositories exist.
 
-**How to apply:** Confirm the current API integration status without repeatedly attaching or requesting reconnection. Check whether the installed authenticated GitHub CLI can provide a read-only repository inventory, without inspecting its credentials. For source access, inspect the workspace's Git remote and use the same authenticated Git proxy with ordinary read-only Git commands. Named-repository Git access alone is not account-wide enumeration; always record the actual listing scope and pagination.
+**How to apply:** Confirm the current API integration status without repeatedly attaching or requesting reconnection. If an alternative route is authorized, verify current CLI authentication without inspecting credentials before relying on it. If neither route is callable, record the precise limitation rather than assuming historic access persists. For source access, inspect the workspace's Git remote and use its authenticated Git proxy with read-only Git commands. Named-repository access is not account-wide enumeration; record actual listing scope and pagination.
 
 For substantial repository review, prefer a shallow snapshot fetched as a batch over lazily checking out a blobless clone through this proxy. Keep large review snapshots in an ignored directory within the workspace rather than relying on temporary directories for persistence.
 

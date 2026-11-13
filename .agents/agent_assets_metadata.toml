@@ -70,3 +70,17 @@ mtime_ms = 1794583536052
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/b5d2085b-6db7-4e7f-8576-92cd1d718db7/48f4024c-0e27-47e7-bef5-90416c7b6c40"
 storage_version_token = "1794583594353487"
 content_type = "text/html"
+
+[[outputs]]
+id = "gtW294Zx75WcDnUeIsyAz"
+uri = "file://generated-artifacts/software-handoff/software-evidence-handoff.zip"
+type = "unspecified"
+title = "Software research — preserved evidence and handoff"
+description = "Private research packet with the 1,252-word report, retained findings, file-level ledgers, verification, and exact remaining work. Integrity checks passed; the original exhaustive audit is incomplete."
+logical_id = "0367b147-3e02-469c-a10f-7559a2e8818c"
+content_hash = "sha256:36264e7c01faf311fb3ff1e16614f1f12abb04d6870c18c728e5d5fd1a0992be"
+size = 14533679
+mtime_ms = 1794587955772
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/0367b147-3e02-469c-a10f-7559a2e8818c/a2d5a36a-a8e3-4520-b1d0-8a1c20fd2bec"
+storage_version_token = "1794587988431444"
+content_type = "application/octet-stream"

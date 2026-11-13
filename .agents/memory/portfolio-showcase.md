@@ -24,3 +24,21 @@ Pause research for the user's direction as soon as a required source, directory,
 **Why:** The user wants to point the review to files or directories that cannot be found rather than have coverage gaps guessed around or silently left unresolved.
 
 **How to apply:** Report what was expected, where it was searched, what was found, the nature of the gap, and the exact guidance needed. Save the resume point and continue only after the user responds.
+
+Include documented design and specification work even when implementation evidence cannot be recovered. Preserve the surviving requirements and conceptual structure, but label them as design intent rather than verified code or behavior.
+
+**Why:** The user explicitly confirmed that the ideas and design elements still count as part of the work, and approved retaining missing-source replay/release entries on that basis.
+
+**How to apply:** Link the retained design record and separately state any missing implementation, test or approval evidence. Missing source does not erase design work or justify inventing a working feature.
+
+Exclude `ogqc1` from further software-evidence research, retaining completed findings without treating unassessed files as reviewed. Do not circumvent the exclusion through its content-identical embedded sidecar archive; other `og2` material remains in scope.
+
+**Why:** The user explicitly directed “Ignore ogqc1” when asked about the sidecar's missing operational seed command.
+
+**How to apply:** Keep existing provenance and inspection dispositions, but continue research on the other software rather than trying to recover or complete this sidecar.
+
+During software-evidence research, identify sources by their exact GitHub repository names, preserving spelling and capitalization. Use an exact Replit project title when referring to a Replit project; do not replace either with generic product shorthand.
+
+**Why:** The user explicitly said GitHub repository names are their reference point and could not identify the intended sources from labels such as “JAWN,” “QC platform” or “income-verification app.”
+
+**How to apply:** Use the verified repository name as the primary identifier in questions, findings and progress updates. Add product descriptions only as explanation, and connect Replit titles to repositories only when that relationship is evidenced.

@@ -29,6 +29,12 @@ Software-source reviews must include plans and supporting documents as evidence,
 
 **How to apply:** Inspect actual contents before making a substantive classification. Keep uninspected or restricted items explicitly unresolved rather than excluding them by name, and preserve the full review plan with its amendments alongside the detailed evidence.
 
+The user says the software was intended to be data-driven, white-label, and easy for non-technical staff to update, with functionality stored in a database. They explained that rules from research reports may be loaded through seed or migration files.
+
+**Why:** This is the user's intended product design and a clue to where rule bodies may live; it does not establish which current modules actually persist or expose each rule.
+
+**How to apply:** Inspect TypeScript, SQL and JSON seed/migration contents and their writer/read paths before treating the data-driven or white-label design as implemented. Preserve both intended and verified behavior separately.
+
 The product-readiness map calls `jawn_vita` the strongest standalone candidate and `jawn_qc` another candidate. It notes incomplete IRS/MeF, end-to-end filing, correction, database, security, and deployment evidence. These gaps limit production claims, but do not automatically exclude either project from a technical portfolio; validate the particular features being showcased and explain what they demonstrate.
 
 The user clarified that their software work spans tax filing, VITA administration and preparation, a Direct File model, tax-to-benefits cross-enrollment, and machine learning/predictive analytics applied across tax and public benefits. Treat these as connected capabilities that appear across multiple projects, not as a claim that one app contains every feature. They want examples chosen for functional correctness and for what each demonstrates about their abilities.
@@ -38,6 +44,12 @@ Drive source snapshots show a consent component for using tax information in ben
 Do not carry archived implementation warnings forward as current findings without checking current source. In particular, older exported predictive-service behavior differed from the subsequently accessible repository. Recheck tax and predictive outputs against the particular current implementation being showcased rather than treating historical inventories as authoritative.
 
 The user confirms that about 6,000 virtual returns over two seasons is accurate. The archived GetYourRefund page verifies CWF's partnership, not the count; keep those evidence sources distinct in public copy. The two-week online launch claim is also separate from what the partner-list link verifies.
+
+The user identified a separate Replit project titled `jawnarch` and directed use of the GitHub repository `Nash0984/jawnarch` as the source. The Replit project's contents have not been accessed or compared against the verified GitHub revision.
+
+**Why:** The same name across Replit and GitHub does not establish identical content; the separate Replit project was not accessible to the source-review tools in that session.
+
+**How to apply:** Keep the two origins distinct in evidence records and do not claim a content match unless both copies can be inspected and compared.
 
 **Why:** The user wants their actual software work represented across their projects. They have confirmed authorship; project examples should reflect the connected tax, VITA, benefits, Direct File, and predictive-analytics work while prioritizing functional correctness over deployment status.
 
