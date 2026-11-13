@@ -33,14 +33,14 @@ content_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.d
 id = "u7-BcHcrtt68_PJAqSNuV"
 uri = "file://docs/software-capability-review/report.html"
 type = "html"
-title = "Task 36 — Software research report"
-description = "The merged plain-language report for both websites. This is a preserved research handoff, not a completed exhaustive source audit."
+title = "Task 36 — consolidated review"
+description = "One review document with the BLUF findings, scope and completion limits. The evidence is organized in docs/software-capability-review/; the updated delivery record lists five unavailable historical auxiliary copies. No ZIP was created or needed."
 logical_id = "13223d0e-2540-41c0-831b-fbfe9a4e1391"
-content_hash = "sha256:4699d9c9233e6757ef34f3424d1f4d776e7a78a5825912416f3bce0dcdc20e48"
-size = 11108
-mtime_ms = 1794588476554
-storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/13223d0e-2540-41c0-831b-fbfe9a4e1391/54031744-82f4-4321-be7c-fba5a317d9ad"
-storage_version_token = "1794588667336112"
+content_hash = "sha256:ca0ff161de2f72fb333ceb0142128f7f16dcabcab996c8ca4d44adf8a5044ce1"
+size = 12880
+mtime_ms = 1794590940201
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/13223d0e-2540-41c0-831b-fbfe9a4e1391/e5d006b3-cd1c-4fda-b968-db15dccd1a64"
+storage_version_token = "1794591026103620"
 content_type = "text/html"
 
 [[outputs]]
