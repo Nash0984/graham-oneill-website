@@ -84,14 +84,16 @@ function publicClaim(
     numericValue?: number;
     formats?: Record<string, string>;
     reviewQuestion?: string;
+    sourceScope?: string;
+    reviewedAt?: string;
   } = {},
 ): ClaimRecord {
   return {
     id,
     display,
     status: options.status ?? "needs_confirmation",
-    sources: [source],
-    reviewedAt: REVIEWED_AT,
+    sources: [options.sourceScope ? { ...source, scope: options.sourceScope } : source],
+    reviewedAt: options.reviewedAt ?? REVIEWED_AT,
     ...(options.numericValue === undefined ? {} : { numericValue: options.numericValue }),
     ...(options.formats ? { formats: options.formats } : {}),
     ...(options.reviewQuestion ? { reviewQuestion: options.reviewQuestion } : {}),
@@ -306,9 +308,11 @@ export const CLAIMS = {
     "2025",
     mdhsNavigatorSource,
     {
-      status: "needs_confirmation",
       numericValue: 2025,
-      reviewQuestion: "Confirm the year of the first navigator cohort.",
+      status: "source_verified",
+      sourceScope:
+        "The September 2026 release identifies the prior year's initial cohort of 15 navigators across four jurisdictions as the 2025 cohort.",
+      reviewedAt: "2026-11-13",
     },
   ),
   "results.yepi-tax-year": publicClaim("results.yepi-tax-year", "2017", cityEitcSource, {
@@ -348,9 +352,11 @@ export const CLAIMS = {
     "20",
     cityEitcSource,
     {
-      status: "needs_confirmation",
       numericValue: 20,
-      reviewQuestion: "Confirm the number of City sites included in the tax-year 2017 campaign.",
+      status: "source_verified",
+      sourceScope:
+        "The report says 20 City-sponsored sites served the overall tax-year 2017 campaign; Campaign for Working Families operated 19 and Pathways PA operated one.",
+      reviewedAt: "2026-11-13",
     },
   ),
   "results.yepi-eitc-refunds": publicClaim(
@@ -358,9 +364,11 @@ export const CLAIMS = {
     "$10.6 million",
     cityEitcSource,
     {
-      status: "needs_confirmation",
       numericValue: 10600000,
-      reviewQuestion: "Confirm the tax-year 2017 EITC refund amount.",
+      status: "source_verified",
+      sourceScope:
+        "The report gives $614,019 in Pathways PA EITC refunds and $10,028,938 for Campaign for Working Families, totaling about $10.6 million.",
+      reviewedAt: "2026-11-13",
     },
   ),
   "results.yepi-mailings": publicClaim(
@@ -368,9 +376,11 @@ export const CLAIMS = {
     "27,615",
     cityEitcSource,
     {
-      status: "needs_confirmation",
       numericValue: 27615,
-      reviewQuestion: "Confirm the number of residents reached by the tax-year 2017 mailings.",
+      status: "source_verified",
+      sourceScope:
+        "The report states that 27,615 likely EITC-eligible residents received direct mail; it separately notes over 1,000 letters based on IRS data.",
+      reviewedAt: "2026-11-13",
     },
   ),
   "results.virtual-launch-time": {
@@ -446,9 +456,10 @@ export const CLAIMS = {
     "2021",
     chopSource,
     {
-      status: "needs_confirmation",
       numericValue: 2021,
-      reviewQuestion: "Confirm the publication year for the Children's Hospital partnership results.",
+      status: "source_verified",
+      sourceScope: "NEJM Catalyst lists the article as published online and in its March 17, 2021 issue.",
+      reviewedAt: "2026-11-13",
     },
   ),
   "results.bdt-benefit-programs": placeholderClaim(

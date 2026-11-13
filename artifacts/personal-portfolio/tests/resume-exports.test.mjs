@@ -38,26 +38,63 @@ test("unverified BDT counts remain explicit placeholders in the resume", () => {
   assert.match(renderedResumeData.roles[5].bullets[1], /\[OUTREACH SPECIALIST COUNT TBD\]/);
 });
 
+test("remaining public outcome details are source-verified with precise scope", () => {
+  const verifiedClaims = [
+    "results.navigator-cohort-year",
+    "results.yepi-sites",
+    "results.yepi-eitc-refunds",
+    "results.yepi-mailings",
+    "results.chop-publication-year",
+  ];
+  const pendingIds = new Set(claimsNeedingConfirmation().map(({ id }) => id));
+
+  for (const id of verifiedClaims) {
+    const claim = getClaim(id);
+    assert.equal(claim.status, "source_verified", `${id} should be source-verified`);
+    assert.equal(claim.reviewedAt, "2026-11-13", `${id} should have the current review date`);
+    assert.ok(!pendingIds.has(id), `${id} should no longer require confirmation`);
+    assert.ok(claim.sources.some((source) => source.type === "public_source" && source.url));
+    assert.ok(claim.sources.some((source) => source.scope?.trim()));
+  }
+
+  assert.match(getClaim("results.navigator-cohort-year").sources[0].scope, /2025 cohort/);
+  assert.match(
+    getClaim("results.yepi-sites").sources[0].scope,
+    /Campaign for Working Families operated 19/,
+  );
+  assert.match(getClaim("results.yepi-mailings").sources[0].scope, /27,615/);
+  assert.match(getClaim("results.chop-publication-year").sources[0].scope, /March 17, 2021/);
+});
+
 test("export preflight still blocks claims that need confirmation", () => {
-  const pending = claimsNeedingConfirmation().find(
-    ({ id }) => getClaim(id).status === "needs_confirmation",
-  );
-  assert.ok(pending, "expected a claim that still needs confirmation");
+  const id = "results.navigator-cohort-year";
+  const claim = getClaim(id);
+  const originalStatus = claim.status;
+  const originalQuestion = claim.reviewQuestion;
 
-  const editedResume = structuredClone(resumeData);
-  const editedEvidence = structuredClone(resumeEvidence);
-  const path = "roles[5].bullets[0]";
-  const value = `{{claim:${pending.id}}}`;
-  editedResume.roles[5].bullets[0] = value;
-  const evidence = editedEvidence.claims.find((claim) => claim.path === path);
-  evidence.value = value;
-  evidence.status = "needs_confirmation";
-  evidence.basis = "Test fixture for pending export blocking.";
+  try {
+    claim.status = "needs_confirmation";
+    claim.reviewQuestion = "Test fixture for pending export blocking.";
 
-  assert.ok(
-    validateResumeEvidence(editedResume, editedEvidence, { blockPending: true })
-      .some((error) => error.includes(`Resume export blocked until this claim is confirmed: ${pending.id}`)),
-  );
+    const editedResume = structuredClone(resumeData);
+    const editedEvidence = structuredClone(resumeEvidence);
+    const path = "roles[5].bullets[0]";
+    const value = `{{claim:${id}}}`;
+    editedResume.roles[5].bullets[0] = value;
+    const evidence = editedEvidence.claims.find((entry) => entry.path === path);
+    evidence.value = value;
+    evidence.status = "needs_confirmation";
+    evidence.basis = "Test fixture for pending export blocking.";
+
+    assert.ok(
+      validateResumeEvidence(editedResume, editedEvidence, { blockPending: true })
+        .some((error) => error.includes(`Resume export blocked until this claim is confirmed: ${id}`)),
+    );
+  } finally {
+    claim.status = originalStatus;
+    if (originalQuestion === undefined) delete claim.reviewQuestion;
+    else claim.reviewQuestion = originalQuestion;
+  }
 });
 
 test("evidence check catches new, changed, stale, and unreviewed claims", () => {

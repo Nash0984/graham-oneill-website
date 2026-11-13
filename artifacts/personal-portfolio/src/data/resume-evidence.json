@@ -76,7 +76,7 @@
       "path": "roles[1].bullets[0]",
       "value": "Designed a benefit-navigator model at VITA sites and secured a {{claim:results.navigator-cash-match}} state-match award; the first cohort placed {{claim:results.navigator-count}} navigators across {{claim:results.navigator-jurisdictions|word}} jurisdictions.",
       "status": "user_reported",
-      "basis": "The owner confirmed that $400,000 was requested and awarded; Maryland DHS confirms 15 navigators across four jurisdictions."
+      "basis": "The owner confirmed that $400,000 was requested and awarded; Maryland DHS identifies the initial 15-navigator, four-jurisdiction cohort as 2025."
     },
     {
       "path": "roles[1].bullets[1]",
@@ -142,7 +142,7 @@
       "path": "roles[3].bullets[1]",
       "value": "Managed {{claim:career.grant-total}} in grant-funded programs; a partnership with Children’s Hospital of Philadelphia produced {{claim:results.chop-return-count}} returns and {{claim:results.chop-refunds}} in refunds.",
       "status": "user_reported",
-      "basis": "The owner confirmed the $2.2 million+ grant total; NEJM Catalyst confirms 337 returns and nearly $700,000 in refunds."
+      "basis": "The owner confirmed the $2.2 million+ grant total; NEJM Catalyst published the partnership results on March 17, 2021, and confirms 337 returns and nearly $700,000 in refunds."
     },
     {
       "path": "roles[4].company",
@@ -166,7 +166,7 @@
       "path": "roles[4].bullets[0]",
       "value": "Led the You Earned It Philly EITC campaign: {{claim:results.yepi-returns}} returns, {{claim:results.yepi-refunds}} in federal refunds and {{claim:results.yepi-fees-avoided}} in preparation fees avoided in tax year {{claim:results.yepi-tax-year}}.",
       "status": "source_verified",
-      "basis": "The City of Philadelphia's 2018 EITC implementation report confirms the tax-year 2017 campaign totals: 26,000+ returns, $36 million in refunds, and $7.2 million in fees saved."
+      "basis": "The City of Philadelphia's 2018 EITC implementation report confirms the tax-year 2017 totals: 26,000+ returns, $36 million in refunds, and $7.2 million in fees saved across 20 City-sponsored sites. It also records $10.6 million in EITC refunds and 27,615 mailings; CWF ran 19 sites."
     },
     {
       "path": "roles[5].company",
