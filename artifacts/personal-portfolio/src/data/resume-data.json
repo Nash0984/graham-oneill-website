@@ -20,8 +20,8 @@
       "title": "{{claim:career.maryland-title}}",
       "dates": "{{claim:career.maryland-range}}",
       "bullets": [
-        "Designed a benefit-navigator model at VITA sites and wrote an application for {{claim:results.navigator-cash-match}} in state match; the first cohort placed {{claim:results.navigator-count}} navigators across {{claim:results.navigator-jurisdictions|word}} jurisdictions.",
-        "Replanned SUN Bucks-to-SNAP outreach with mRelief: {{claim:results.sunbucks-households}} households texted, {{claim:results.sunbucks-enrolled}} enrolled in SNAP, and {{claim:results.sunbucks-benefits}} in benefits over six months."
+        "Designed a benefit-navigator model at VITA sites and secured a {{claim:results.navigator-cash-match}} state-match award; the first cohort placed {{claim:results.navigator-count}} navigators across {{claim:results.navigator-jurisdictions|word}} jurisdictions.",
+        "Replanned SUN Bucks-to-SNAP outreach with mRelief: reached {{claim:results.sunbucks-households}} households, enrolled {{claim:results.sunbucks-enrolled}} in SNAP, and unlocked {{claim:results.sunbucks-benefits}} in benefits over six months."
       ]
     },
     {
@@ -29,7 +29,7 @@
       "title": "{{claim:career.prosperity-title}}",
       "dates": "{{claim:career.prosperity-range}}",
       "bullets": [
-        "Led a national practitioner network reaching {{claim:career.practitioner-network}} free tax preparation practitioners and served on {{claim:career.direct-file-committees}} IRS Direct File stakeholder committees.",
+        "Led Prosperity Now’s Taxpayer Opportunity Network, the national online VITA practitioner community, reaching {{claim:career.practitioner-network}} free tax preparation practitioners; served on {{claim:career.direct-file-committees}} IRS Direct File stakeholder committees.",
         "Co-drafted and recruited signers for a {{claim:career.vita-petition}} FY24 VITA appropriations petition."
       ]
     },
@@ -38,7 +38,7 @@
       "title": "{{claim:career.cwf-title}}",
       "dates": "{{claim:career.cwf-range}}",
       "bullets": [
-        "Moved free tax filing online {{claim:results.virtual-launch-time}} of COVID-19 site closures through Code for America’s GetYourRefund, with {{claim:results.virtual-return-count}} virtual returns over {{claim:results.virtual-seasons}}.",
+        "Secured Code for America’s GetYourRefund partnership {{claim:results.virtual-partnership-time}} of COVID-19 site closures; opened full virtual operations through CWF’s website {{claim:results.virtual-launch-time}} of closures, supporting {{claim:results.virtual-return-count}} virtual returns over {{claim:results.virtual-seasons}}.",
         "Managed {{claim:career.grant-total}} in grant-funded programs; a partnership with Children’s Hospital of Philadelphia produced {{claim:results.chop-return-count}} returns and {{claim:results.chop-refunds}} in refunds."
       ]
     },
@@ -55,7 +55,8 @@
       "title": "{{claim:career.bdt-title}}",
       "dates": "{{claim:career.bdt-range}}",
       "bullets": [
-        "Enrolled clients in {{claim:results.bdt-benefit-programs}} benefit programs across Pennsylvania, Maryland and New York City; supervised {{claim:results.bdt-outreach-specialists}} outreach specialists."
+        "Enrolled clients in {{claim:results.bdt-benefit-programs}} benefit programs across Pennsylvania, Maryland and New York City.",
+        "Supervised {{claim:results.bdt-outreach-specialists}} outreach specialists and wrote immigration-verification procedures for SNAP, Medicaid and LIHEAP."
       ]
     }
   ],

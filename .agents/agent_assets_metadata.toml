@@ -5,28 +5,28 @@ generated = []
 id = "O3eQaZF9dXeVptfFRIIE6"
 uri = "file://artifacts/personal-portfolio/public/downloads/graham-oneill-resume.pdf"
 type = "pdf"
-title = "Executive résumé (PDF)"
-description = "One-page résumé for public program, policy, technology, and administration executive roles."
+title = "Updated résumé PDF"
+description = "Final regenerated export. The unverified BDT program and supervision counts are explicitly marked TBD."
 logical_id = "1bf738dd-dd04-4215-8cfa-589652b0cc8f"
-content_hash = "sha256:ec8e12cdf6ffd034b482353f983be9663712c9c1519a6f1e01ee5fedc92940b1"
-size = 12256
-mtime_ms = 1794412114351
-storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/1bf738dd-dd04-4215-8cfa-589652b0cc8f/7a6a0c56-4cdf-40d7-8247-0af7b6ef9da2"
-storage_version_token = "1794412228480765"
+content_hash = "sha256:474c366c579ef8742f90624d174e63665ee2f2c35129dbf72d464e26c1195260"
+size = 12677
+mtime_ms = 1794572298856
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/1bf738dd-dd04-4215-8cfa-589652b0cc8f/b54f804e-c1f9-4053-bcb4-d70174815304"
+storage_version_token = "1794572432900769"
 content_type = "application/pdf"
 
 [[outputs]]
 id = "DTiHzp9EpoTZSfO-YpoSl"
 uri = "file://artifacts/personal-portfolio/public/downloads/graham-oneill-resume.docx"
 type = "word_document"
-title = "Executive résumé (Word)"
-description = "Editable one-page résumé for public program, policy, technology, and administration executive roles."
+title = "Updated résumé Word document"
+description = "Final regenerated export. The unverified BDT program and supervision counts are explicitly marked TBD."
 logical_id = "4be3486d-a06b-4c7d-a2e2-23d424051de3"
-content_hash = "sha256:5c6d1f5d901434bab7cdffbba7ee7f4363da4007938e797b932380cc6a683050"
-size = 11641
-mtime_ms = 1794412114427
-storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/4be3486d-a06b-4c7d-a2e2-23d424051de3/ce8ed357-6df5-471e-8777-fa686cead620"
-storage_version_token = "1794412229728358"
+content_hash = "sha256:2d67acd9fe675602cbdfd4c98c02dc3a49fee7c31e4f6ffa099a36edd145242a"
+size = 11777
+mtime_ms = 1794572298888
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/4be3486d-a06b-4c7d-a2e2-23d424051de3/954a7b2d-a847-4339-b3d3-9f6e1e77eef7"
+storage_version_token = "1794572434264554"
 content_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
 [[outputs]]

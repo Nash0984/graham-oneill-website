@@ -45,7 +45,7 @@ export const STATS: Stat[] = [
   {
     num: claimText('results.virtual-launch-time'),
     count: { value: getClaim('results.virtual-launch-time').numericValue!, suffix: ' weeks' },
-    label: `to move free tax filing online, with ${claimText('results.virtual-return-count')} virtual returns over ${claimText('results.virtual-seasons')}`,
+    label: `to open full virtual operations after securing a GetYourRefund partnership within ${claimText('results.virtual-partnership-time', 'title')}, with ${claimText('results.virtual-return-count')} returns over ${claimText('results.virtual-seasons')}`,
     source: {
       label: 'GetYourRefund partner list (partnership only; timing and count are owner-reported)',
       href: 'https://web.archive.org/web/20201202182908/https://www.getyourrefund.org/about-us',

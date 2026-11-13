@@ -5,7 +5,7 @@ import {
   validateClaimRegister,
 } from "@workspace/website-claims";
 
-const STATUSES = new Set(["source_verified", "user_reported", "needs_confirmation"]);
+const STATUSES = new Set(["source_verified", "user_reported", "needs_confirmation", "placeholder"]);
 
 export function collectResumeClaims(value, prefix = "") {
   if (typeof value === "string") return [{ path: prefix, value }];

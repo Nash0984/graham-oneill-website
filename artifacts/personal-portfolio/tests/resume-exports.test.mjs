@@ -4,7 +4,11 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { claimsNeedingConfirmation, resolveClaimReferences } from "@workspace/website-claims";
+import {
+  claimsNeedingConfirmation,
+  getClaim,
+  resolveClaimReferences,
+} from "@workspace/website-claims";
 import { validateResumeEvidence } from "../scripts/resume-evidence.mjs";
 
 const artifactDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -19,12 +23,40 @@ const renderedResumeData = resolveClaimReferences(resumeData);
 test("all resume content has an exact, current evidence status", () => {
   assert.deepEqual(validateResumeEvidence(resumeData, resumeEvidence), []);
   assert.ok(claimsNeedingConfirmation().length > 0);
-  assert.ok(
-    validateResumeEvidence(resumeData, resumeEvidence, { blockPending: true })
-      .some((error) => error.includes("Resume export blocked")),
-  );
+  assert.deepEqual(validateResumeEvidence(resumeData, resumeEvidence, { blockPending: true }), []);
   assert.ok(
     claimsNeedingConfirmation().every((pending) => pending.question.length > 0),
+  );
+});
+
+test("unverified BDT counts remain explicit placeholders in the resume", () => {
+  assert.equal(getClaim("results.bdt-benefit-programs").status, "placeholder");
+  assert.equal(getClaim("results.bdt-benefit-programs").numericValue, undefined);
+  assert.equal(getClaim("results.bdt-outreach-specialists").status, "placeholder");
+  assert.equal(getClaim("results.bdt-outreach-specialists").numericValue, undefined);
+  assert.match(renderedResumeData.roles[5].bullets[0], /\[PROGRAM COUNT TBD\]/);
+  assert.match(renderedResumeData.roles[5].bullets[1], /\[OUTREACH SPECIALIST COUNT TBD\]/);
+});
+
+test("export preflight still blocks claims that need confirmation", () => {
+  const pending = claimsNeedingConfirmation().find(
+    ({ id }) => getClaim(id).status === "needs_confirmation",
+  );
+  assert.ok(pending, "expected a claim that still needs confirmation");
+
+  const editedResume = structuredClone(resumeData);
+  const editedEvidence = structuredClone(resumeEvidence);
+  const path = "roles[5].bullets[0]";
+  const value = `{{claim:${pending.id}}}`;
+  editedResume.roles[5].bullets[0] = value;
+  const evidence = editedEvidence.claims.find((claim) => claim.path === path);
+  evidence.value = value;
+  evidence.status = "needs_confirmation";
+  evidence.basis = "Test fixture for pending export blocking.";
+
+  assert.ok(
+    validateResumeEvidence(editedResume, editedEvidence, { blockPending: true })
+      .some((error) => error.includes(`Resume export blocked until this claim is confirmed: ${pending.id}`)),
   );
 });
 
@@ -37,7 +69,7 @@ test("evidence check catches new, changed, stale, and unreviewed claims", () => 
   editedResume.roles[5].bullets.push("New unreviewed claim.");
   const newClaimErrors = validateResumeEvidence(editedResume, resumeEvidence, { blockPending: false });
   assert.ok(
-    newClaimErrors.some((error) => error.includes("no evidence status") && error.includes("roles[5].bullets[1]")),
+    newClaimErrors.some((error) => error.includes("no evidence status") && error.includes("roles[5].bullets[2]")),
   );
 
   const invalidEvidence = structuredClone(resumeEvidence);

@@ -102,10 +102,10 @@ export const CASES: CaseStudy[] = [
     },
     context: 'COVID-19 closed the in-person free tax sites in March 2020, in the middle of filing season.',
     did: [
-      'I brought Campaign for Working Families into Code for America’s GetYourRefund pilot as an early partner.',
-      `I worked with site managers to build a virtual filing workflow that was running ${claimText('results.virtual-launch-time')}.`,
+      `I secured Campaign for Working Families’ GetYourRefund partnership ${claimText('results.virtual-partnership-time')} of site closures.`,
+      `I worked with site managers to build a virtual filing workflow that was running ${claimText('results.virtual-launch-time')} of closures.`,
     ],
-    outcome: `The workflow was live ${claimText('results.virtual-launch-time')} of site closures and handled ${claimText('results.virtual-return-count')} virtual returns over ${claimText('results.virtual-seasons', 'filing')}.`,
+    outcome: `Full virtual operations through CWF’s website were live ${claimText('results.virtual-launch-time')} of closures and handled ${claimText('results.virtual-return-count')} virtual returns over ${claimText('results.virtual-seasons', 'filing')}.`,
     source: {
       label: 'GetYourRefund archived partner list (partnership only; timing and count are owner-reported)',
       href: 'https://web.archive.org/web/20201202182908/https://www.getyourrefund.org/about-us',

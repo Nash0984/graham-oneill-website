@@ -36,7 +36,7 @@ export const ROLES: Role[] = [
     dates: claimText('career.prosperity-range'),
     title: claimText('career.prosperity-title'),
     points: [
-      `Ran the Taxpayer Opportunity Network, which reached ${claimText('career.practitioner-network')} free tax preparation practitioners: learning events, weekly tax-season updates and an annual survey.`,
+      `Led Prosperity Now’s Taxpayer Opportunity Network, the national online VITA practitioner community, reaching ${claimText('career.practitioner-network')} free tax preparation practitioners: learning events, weekly tax-season updates and an annual survey.`,
       'Conceived, edited and published the Innovation Briefs series with the Tax Equity Funders Network.',
       `Served on ${claimText('career.direct-file-committees')} IRS Direct File national stakeholder committees.`,
       `Co-drafted the letters and recruited signers for the ${claimText('career.vita-petition')} FY24 VITA appropriations petition.`,
@@ -47,7 +47,7 @@ export const ROLES: Role[] = [
     dates: claimText('career.cwf-range'),
     title: claimText('career.cwf-title'),
     points: [
-      `Moved free tax filing online ${claimText('results.virtual-launch-time')} of COVID-19 site closures through Code for America’s GetYourRefund.`,
+      `Secured Code for America’s GetYourRefund partnership ${claimText('results.virtual-partnership-time')} of COVID-19 site closures; opened full virtual operations through CWF’s website ${claimText('results.virtual-launch-time')} of closures, supporting ${claimText('results.virtual-return-count')} virtual returns over ${claimText('results.virtual-seasons')}.`,
       `Ran the Medical Financial Partnership with Children’s Hospital of Philadelphia: ${claimText('results.chop-return-count')} returns, ${claimText('results.chop-refunds')} in refunds.`,
       `Wrote the proposals and ran the programs for ${claimText('career.grant-total')} in grants.`,
       'Started Prison Prep with the Philadelphia Department of Prisons to prepare returns for incarcerated people.',
