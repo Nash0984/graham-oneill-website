@@ -1,18 +1,28 @@
 # Applied Policy Systems sites
 
-This repository holds the Applied Policy Systems LLC website, Graham O'Neill's portfolio and the Worker that emails contact form submissions. All three deploy to one Cloudflare account.
+This workspace preserves the LLC site, the interactive personal portfolio, the
+original static portfolio and the contact mail Worker. The websites have separate
+brands and previews; shared tooling does not make them one product.
 
-| Folder | What it is | Deploys as |
-| --- | --- | --- |
-| `apps/llc` | LLC website: React 19, Vite, U.S. Web Design System, Cloudflare Pages Functions | Pages project `apsllccode` |
-| `apps/portfolio` | Personal portfolio: static HTML built by `build.mjs` | Pages project `grahamoneill` |
-| `apps/mailer` | Worker that emails the site owner. It has no public URL. | Worker `aps-mailer` |
-| `packages/shared` | HTTP helpers and HTML escaping used by more than one app | not deployed |
+| Location | Responsibility |
+| --- | --- |
+| `artifacts/applied-policy-systems` | LLC website, USWDS interface and Cloudflare Pages Functions |
+| `artifacts/personal-portfolio` | Interactive personal portfolio |
+| `artifacts/api-server` | Local Pages gateway; separate compiled health service |
+| `apps/llc` | Compatibility symlink to the LLC artifact |
+| `apps/portfolio` | Original static portfolio generator |
+| `apps/mailer` | Contact email Worker |
+| `packages/shared`, `lib` | Reusable code and shared factual claims |
 
 ## Pages in this guide
 
-* [Getting started](getting-started.md): install, run and test the sites on your machine.
-* [Deployment](deployment.md): Cloudflare Pages settings, secrets and the mail Worker.
-* [API reference](api.md): every `/api` endpoint, its request body and its responses.
-* [Demo tools](demos.md): the 3 rules-as-code prototypes on the `/demos` page.
-* [Code quality](code-quality.md): tests, type checks and the Codacy configuration.
+- [Getting started](getting-started.md): Node/pnpm requirements and managed previews.
+- [Deployment](deployment.md): verified configuration, desired runtime and release precautions.
+- [API reference](api.md): `/api` inputs and responses.
+- [Demo tools](demos.md): simulations and focused AI experiments.
+- [Code quality](code-quality.md): repeatable checks and their limits.
+
+The repository also retains detailed engineering, design and research records.
+The current local/external reconciliation is in
+`docs/repository-verification.md` in the repository; it is not automatically
+included in the public documentation sync.

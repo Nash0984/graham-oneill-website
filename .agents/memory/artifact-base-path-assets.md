@@ -8,3 +8,15 @@ When a website artifact runs below a path prefix, root-relative public URLs such
 **Why:** The portfolio preview serves the artifact below `/personal-portfolio/`; root-relative font URLs were not served as font files, and `%BASE_URL%` in the static favicon link was prefixed twice by the preview path.
 
 **How to apply:** Bundle assets referenced from CSS or TypeScript and verify the routed URL returns the expected MIME type in both development and production builds. Do not trust a 200 status alone; SPA fallback can return HTML for missing asset paths.
+
+Preview-only plugins can inject root-relative requests independently of the
+application's own assets. Do not change working app URLs to compensate for
+an unrelated development helper.
+
+**Why:** The optional Replit development banner assumes a root-mounted server.
+Its injected request reached the other artifact in a path-mounted preview,
+producing a console 404 even though the page, images and fonts worked.
+
+**How to apply:** Trace failed requests to the actual injector. Keep essential
+tooling, but omit an optional root-only helper for non-root previews when it has
+no supported base-path configuration; preserve production behavior.

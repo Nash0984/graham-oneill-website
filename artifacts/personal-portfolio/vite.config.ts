@@ -28,9 +28,13 @@ export default defineConfig({
               root: path.resolve(import.meta.dirname, '..'),
             }),
           ),
-          await import('@replit/vite-plugin-dev-banner').then((m) =>
-            m.devBanner(),
-          ),
+          // This optional banner serves a hardcoded root URL. A path-mounted
+          // preview sends that request to the other artifact and gets a 404.
+          ...(basePath === '/'
+            ? [await import('@replit/vite-plugin-dev-banner').then((m) =>
+                m.devBanner(),
+              )]
+            : []),
         ]
       : []),
   ],
