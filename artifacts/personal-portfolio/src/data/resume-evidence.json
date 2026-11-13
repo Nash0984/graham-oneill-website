@@ -226,13 +226,13 @@
       "path": "education[1]",
       "value": "{{claim:career.vita-certification}}",
       "status": "user_reported",
-      "basis": "Owner-reported credential and original certification year; confirm current status before regenerating exports."
+      "basis": "The resume owner confirmed on 2026-11-12 that Advanced certification is current in 2026 and was first earned in 2016. IRS Publication 5325 (https://www.irs.gov/pub/irs-pdf/p5325.pdf) describes annual VITA/TCE training and certification requirements; it cannot verify an individual's status. Do not treat this as current for a later year without reconfirmation."
     },
     {
       "path": "service[0]",
       "value": "{{claim:career.etac-service-label}} ({{claim:career.etac-years}})",
       "status": "user_reported",
-      "basis": "Owner-reported committee service and term; confirm the current appointment record."
+      "basis": "The resume owner reconfirmed the State/Government Subgroup service and September 2024–September 2027 term on 2026-11-12. The IRS appointment announcement (https://www.irs.gov/newsroom/irs-electronic-tax-administration-advisory-committee-selects-10-new-members) names Graham O’Neill and says the appointments began in September 2024 for three-year terms; the IRS roster (https://www.irs.gov/tax-professionals/biographies-of-the-electronic-tax-administration-advisory-committee-etaac-members) lists him for 2026–2027."
     },
     {
       "path": "service[1]",

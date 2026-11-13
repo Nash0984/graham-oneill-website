@@ -43,9 +43,9 @@ const chopSource: ClaimSource = {
   label: "NEJM Catalyst, March 17, 2021",
   url: "https://doi.org/10.1056/CAT.20.0594",
 };
-const irsEtacSource: ClaimSource = {
+const irsEtaacAppointmentSource: ClaimSource = {
   type: "public_source",
-  label: "IRS announcement of ETAC member appointments",
+  label: "IRS ETAAC appointment announcement, IR-2024-238",
   url: "https://www.irs.gov/newsroom/irs-electronic-tax-administration-advisory-committee-selects-10-new-members",
 };
 
@@ -187,17 +187,20 @@ export const CLAIMS = {
     numericValue: 2200000,
     reviewQuestion: "Confirm the total grant amount managed at Campaign for Working Families.",
   }),
-  "career.etac-start": publicClaim("career.etac-start", "September 2024", irsEtacSource, {
-    status: "needs_confirmation",
-    reviewQuestion: "Confirm the current status of the IRS advisory committee appointment.",
-  }),
-  "career.etac-term-end": publicClaim("career.etac-term-end", "September 2027", irsEtacSource, {
-    status: "needs_confirmation",
-    reviewQuestion: "Confirm the current term end date for the IRS advisory committee appointment.",
-  }),
-  "career.etac-years": publicClaim("career.etac-years", "2024–2027", irsEtacSource, {
-    status: "needs_confirmation",
-    reviewQuestion: "Confirm the current IRS advisory committee appointment term.",
+  "career.etac-start": publicClaim(
+    "career.etac-start",
+    "September 2024",
+    irsEtaacAppointmentSource,
+    { status: "source_verified" },
+  ),
+  "career.etac-term-end": publicClaim(
+    "career.etac-term-end",
+    "September 2027",
+    irsEtaacAppointmentSource,
+    { status: "source_verified" },
+  ),
+  "career.etac-years": publicClaim("career.etac-years", "2024–2027", irsEtaacAppointmentSource, {
+    status: "source_verified",
   }),
   "career.etac-service-label": ownerClaim(
     "career.etac-service-label",
@@ -209,10 +212,6 @@ export const CLAIMS = {
   "career.vita-certification": ownerClaim(
     "career.vita-certification",
     "Current IRS VITA/TCE Advanced certification; first certified in 2016",
-    {
-      status: "needs_confirmation",
-      reviewQuestion: "Confirm the current IRS VITA/TCE Advanced credential and original certification year.",
-    },
   ),
   "career.ntuf-board": ownerClaim(
     "career.ntuf-board",
