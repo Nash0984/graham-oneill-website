@@ -579,7 +579,44 @@ export function resolveClaimReferences<T>(input: T): T {
   return input;
 }
 
-export function validateClaimRegister(): string[] {
+/** Manual source review is valid for 365 UTC calendar days, including day 365. */
+export const OUTCOME_REVIEW_WINDOW_DAYS = 365;
+const DAY_MS = 86_400_000;
+
+function reviewDateTimestamp(value: string): number {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return NaN;
+  const timestamp = Date.parse(`${value}T00:00:00.000Z`);
+  return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === value
+    ? timestamp
+    : NaN;
+}
+
+/** Checks register dates only; never fetches or continuously monitors sources. */
+export function validateOutcomeClaimFreshness(
+  asOf = new Date(),
+  claims: Readonly<Record<string, ClaimRecord>> = CLAIMS,
+): string[] {
+  if (!Number.isFinite(asOf.getTime())) throw new Error("Invalid claim freshness check date.");
+  const today = Date.parse(`${asOf.toISOString().slice(0, 10)}T00:00:00.000Z`);
+  const errors: string[] = [];
+  for (const [id, record] of Object.entries(claims)) {
+    if (!id.startsWith("results.") || record.status !== "source_verified") continue;
+    const reviewed = reviewDateTimestamp(record.reviewedAt);
+    if (!Number.isFinite(reviewed)) {
+      errors.push(`Source-verified outcome has no valid review date: ${id}.`);
+    } else if (reviewed > today) {
+      errors.push(`Source-verified outcome has a future review date: ${id} (${record.reviewedAt}).`);
+    } else if ((today - reviewed) / DAY_MS > OUTCOME_REVIEW_WINDOW_DAYS) {
+      errors.push(
+        `Source-verified outcome review is overdue: ${id} (reviewed ${record.reviewedAt}; ` +
+        `window ${OUTCOME_REVIEW_WINDOW_DAYS} days). Manually recheck the cited evidence before updating reviewedAt.`,
+      );
+    }
+  }
+  return errors;
+}
+
+export function validateClaimRegister(asOf = new Date()): string[] {
   const errors: string[] = [];
   const allowedStatuses = new Set<ClaimStatus>([
     "source_verified",
@@ -587,7 +624,6 @@ export function validateClaimRegister(): string[] {
     "needs_confirmation",
     "placeholder",
   ]);
-  const reviewedAtPattern = /^\d{4}-\d{2}-\d{2}$/;
 
   for (const [key, record] of Object.entries(CLAIMS)) {
     if (record.id !== key) errors.push(`Claim key and stable ID differ: ${key}.`);
@@ -606,7 +642,7 @@ export function validateClaimRegister(): string[] {
     ) {
       errors.push(`Owner-reported claim has no owner-reported basis: ${key}.`);
     }
-    if (!reviewedAtPattern.test(record.reviewedAt)) errors.push(`Claim has no valid review date: ${key}.`);
+    if (!Number.isFinite(reviewDateTimestamp(record.reviewedAt))) errors.push(`Claim has no valid review date: ${key}.`);
     if (
       (record.status === "needs_confirmation" || record.status === "placeholder") &&
       !record.reviewQuestion?.trim()
@@ -625,7 +661,7 @@ export function validateClaimRegister(): string[] {
       }
     }
   }
-  return errors;
+  return [...errors, ...validateOutcomeClaimFreshness(asOf)];
 }
 
 export function validatePublicClaim(

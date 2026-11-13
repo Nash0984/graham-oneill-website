@@ -4,7 +4,63 @@ import {
   findUnregisteredOutcomeFigures,
   getClaim,
   validatePublicClaim,
+  validateClaimRegister,
+  validateOutcomeClaimFreshness,
+  OUTCOME_REVIEW_WINDOW_DAYS,
 } from "@workspace/website-claims";
+import { spawnSync } from "node:child_process";
+
+test("outcome reviews use an inclusive 365-day UTC window without mutating evidence", () => {
+  assert.equal(OUTCOME_REVIEW_WINDOW_DAYS, 365);
+  const id = "results.sunbucks-enrolled";
+  const record = { ...getClaim(id), reviewedAt: "2024-02-29" };
+  const claims = { [id]: record };
+  const before = structuredClone(claims);
+  for (const day of ["2024-02-29", "2025-02-27", "2025-02-28"]) {
+    assert.deepEqual(validateOutcomeClaimFreshness(new Date(`${day}T23:59:59Z`), claims), []);
+  }
+  const errors = validateOutcomeClaimFreshness(new Date("2025-03-01T00:00:00Z"), claims);
+  assert.equal(errors.length, 1);
+  assert.match(errors[0], /overdue.*results\.sunbucks-enrolled.*2024-02-29.*365 days/);
+  assert.match(errors[0], /Manually recheck/);
+  assert.deepEqual(claims, before);
+});
+
+test("freshness rejects impossible, missing and future review dates", () => {
+  for (const reviewedAt of ["2025-02-29", "2026-13-01", "", "2026-11-14"]) {
+    assert.equal(validateOutcomeClaimFreshness(new Date("2026-11-13"), {
+      "results.test": { ...getClaim("results.sunbucks-enrolled"), reviewedAt },
+    }).length, 1, reviewedAt);
+  }
+  assert.throws(() => validateOutcomeClaimFreshness(new Date("invalid")), /Invalid/);
+});
+
+test("freshness excludes owner reports, unresolved outcomes and non-outcome claims", () => {
+  for (const status of ["user_reported", "needs_confirmation", "placeholder"]) {
+    assert.deepEqual(validateOutcomeClaimFreshness(new Date("2026-11-13"), {
+      "results.test": { ...getClaim("results.sunbucks-enrolled"), status, reviewedAt: "2000-01-01" },
+    }), []);
+  }
+  assert.deepEqual(validateOutcomeClaimFreshness(new Date("2026-11-13"), {
+    "career.test": { ...getClaim("results.sunbucks-enrolled"), reviewedAt: "2000-01-01" },
+  }), []);
+});
+
+test("register validation includes overdue outcome evidence", () => {
+  assert.ok(validateClaimRegister(new Date("2030-01-01")).some((error) =>
+    error.includes("overdue: results.sunbucks-enrolled"),
+  ));
+});
+
+test("claim-check command fails and identifies overdue outcome evidence", () => {
+  const result = spawnSync(process.execPath, ["--experimental-strip-types", "--input-type=module", "-e", `
+    import { getClaim } from "@workspace/website-claims";
+    getClaim("results.sunbucks-enrolled").reviewedAt = "2000-01-01";
+    await import("./scripts/check-website-claims.mjs");
+  `], { cwd: new URL("..", import.meta.url), encoding: "utf8" });
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /overdue: results\.sunbucks-enrolled.*2000-01-01/);
+});
 
 test("outcome figure scan catches raw metrics but ignores claim references", () => {
   assert.deepEqual(findUnregisteredOutcomeFigures("Reached 12,345 households."), [
