@@ -3,6 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { CASES } from "../src/data/cases.ts";
+import { getClaim } from "@workspace/website-claims";
 
 const artifactDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const home = fs.readFileSync(path.join(artifactDir, "src/data/home.ts"), "utf8");
@@ -12,4 +14,16 @@ test("GetYourRefund's partner list is distinguished from the confirmed return co
   assert.match(`${home}\n${cases}`, /results\.virtual-return-count/);
   assert.match(home, /partnership only; timing and count are owner-reported/);
   assert.match(cases, /partnership only; timing and count are owner-reported/);
+});
+
+test("Philadelphia case separates citywide and provider EITC results", () => {
+  const cityCase = CASES.find((study) => study.id === "yei");
+  assert.ok(cityCase);
+  assert.match(cityCase.outcome, /\$10\.6 million in citywide EITC refunds across 20 City sites/);
+  assert.match(
+    cityCase.outcome,
+    /Campaign for Working Families operated 19 sites and reported \$10,028,938/,
+  );
+  assert.match(cityCase.outcome, /Pathways PA operated 1 site and reported \$614,019/);
+  assert.equal(cityCase.source.href, getClaim("results.yepi-sites").sources[0].url);
 });

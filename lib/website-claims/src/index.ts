@@ -360,6 +360,30 @@ export const CLAIMS = {
       reviewedAt: "2026-11-13",
     },
   ),
+  "results.yepi-cwf-sites": publicClaim(
+    "results.yepi-cwf-sites",
+    "19",
+    cityEitcSource,
+    {
+      numericValue: 19,
+      status: "source_verified",
+      sourceScope:
+        "The report identifies Campaign for Working Families as the operator of 19 of the 20 City-sponsored sites in the tax-year 2017 campaign.",
+      reviewedAt: "2026-11-13",
+    },
+  ),
+  "results.yepi-pathways-sites": publicClaim(
+    "results.yepi-pathways-sites",
+    "1",
+    cityEitcSource,
+    {
+      numericValue: 1,
+      status: "source_verified",
+      sourceScope:
+        "The report identifies Pathways PA as the operator of one of the 20 City-sponsored sites in the tax-year 2017 campaign.",
+      reviewedAt: "2026-11-13",
+    },
+  ),
   "results.yepi-eitc-refunds": publicClaim(
     "results.yepi-eitc-refunds",
     "$10.6 million",
@@ -369,6 +393,30 @@ export const CLAIMS = {
       status: "source_verified",
       sourceScope:
         "The report gives $614,019 in Pathways PA EITC refunds and $10,028,938 for Campaign for Working Families, totaling about $10.6 million.",
+      reviewedAt: "2026-11-13",
+    },
+  ),
+  "results.yepi-cwf-eitc-refunds": publicClaim(
+    "results.yepi-cwf-eitc-refunds",
+    "$10,028,938",
+    cityEitcSource,
+    {
+      numericValue: 10028938,
+      status: "source_verified",
+      sourceScope:
+        "The report attributes $10,028,938 in tax-year 2017 EITC refunds to Campaign for Working Families, which operated 19 of the 20 City-sponsored sites.",
+      reviewedAt: "2026-11-13",
+    },
+  ),
+  "results.yepi-pathways-eitc-refunds": publicClaim(
+    "results.yepi-pathways-eitc-refunds",
+    "$614,019",
+    cityEitcSource,
+    {
+      numericValue: 614019,
+      status: "source_verified",
+      sourceScope:
+        "The report attributes $614,019 in tax-year 2017 EITC refunds to Pathways PA, which operated one of the 20 City-sponsored sites.",
       reviewedAt: "2026-11-13",
     },
   ),

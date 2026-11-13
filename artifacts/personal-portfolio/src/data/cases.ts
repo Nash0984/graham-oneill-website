@@ -84,7 +84,7 @@ export const CASES: CaseStudy[] = [
       'I managed the awareness contract from the request for proposals through vendor selection and monitoring.',
       'I wrote and edited the City’s EITC reports.',
     ],
-    outcome: `In tax year ${claimText('results.yepi-tax-year')}: ${claimText('results.yepi-returns')} returns, ${claimText('results.yepi-refunds')} in federal refunds, including ${claimText('results.yepi-eitc-refunds')} in EITC, and ${claimText('results.yepi-fees-avoided')} in preparation fees avoided. Mailings reached ${claimText('results.yepi-mailings')} residents likely to be eligible.`,
+    outcome: `In tax year ${claimText('results.yepi-tax-year')}: ${claimText('results.yepi-returns')} returns, ${claimText('results.yepi-refunds')} in federal refunds, including ${claimText('results.yepi-eitc-refunds')} in citywide EITC refunds across ${claimText('results.yepi-sites')} City sites. Provider results: Campaign for Working Families operated ${claimText('results.yepi-cwf-sites')} sites and reported ${claimText('results.yepi-cwf-eitc-refunds')} in EITC refunds; Pathways PA operated ${claimText('results.yepi-pathways-sites')} site and reported ${claimText('results.yepi-pathways-eitc-refunds')}. The campaign avoided ${claimText('results.yepi-fees-avoided')} in preparation fees, and mailings reached ${claimText('results.yepi-mailings')} residents likely to be eligible.`,
     source: {
       label: getClaim('results.yepi-refunds').sources[0].label,
       href: getClaim('results.yepi-refunds').sources[0].url!,
