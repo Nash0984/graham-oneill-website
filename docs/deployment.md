@@ -1,6 +1,9 @@
 # Deployment
 
-Each site is a Cloudflare Pages project that builds from the `main` branch. Every pull request gets a preview deployment, and the Cloudflare bot posts its URL on the PR.
+This project currently has no production environment or established release
+process. Cloudflare configuration below describes the intended hosting setup;
+it does not verify that a production site, Pages binding, or mail Worker is
+deployed. Do not treat the listed commands as an approved release procedure.
 
 ## LLC site: Pages project `apsllccode`
 
@@ -20,9 +23,33 @@ Without `GEMINI_API_KEY`, every `/api/ai/*` endpoint returns HTTP 503. The rest 
 
 ## Contact form email
 
-`POST /api/contact` calls the `aps-mailer` Worker through the `MAILER` service binding. The Worker sends with a Cloudflare `send_email` binding that is locked to one sender, `noreply@appliedpolicysystems.com`, and one receiver, `graham@appliedpolicysystems.com`. No email API key is stored anywhere.
+When deployed with the declared Cloudflare bindings, `POST /api/contact` calls
+the `aps-mailer` Worker through `MAILER`. The Worker is configured to send with
+a Cloudflare `send_email` binding locked to one sender,
+`noreply@appliedpolicysystems.com`, and one receiver,
+`graham@appliedpolicysystems.com`. This configuration does not establish that
+the Worker or a production site is currently deployed.
 
-Deploy the Worker after changing `apps/mailer`:
+The mail Worker's `CONTACT_SEND_LIMITER` native rate-limit binding is declared
+in `apps/mailer/wrangler.toml`; Wrangler creates the binding when that Worker is
+deployed. It does not require manual namespace creation or a new Pages binding.
+The Pages handler also has per-isolate limits, and the development gateway uses
+those limits. The Cloudflare Worker limit is not active until that Worker is
+deployed. No production activation or release process has been verified.
+Do not add a required contact limiter to the Pages environment.
+
+Before any future launch, establish and approve a deployment process, verify
+the Worker and Pages bindings, and monitor safe `429`/`503` outcomes. Do not send
+real test mail without approval.
+Cloudflare counts are approximate and per location. The handler's additional
+three-per-client and twenty-total limits are per isolate and reset on restart.
+Only local tests and a Wrangler dry-run have been verified; neither activates
+the edge limit or verifies a live deployment.
+
+For reference, Wrangler's Worker deployment command is:
+
+This command is not an approved release process. Do not run it without the
+owner's explicit decision and the deployment setup the project currently lacks.
 
 ```sh
 npm run deploy -w @aps/mailer

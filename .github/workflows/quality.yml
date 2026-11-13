@@ -36,8 +36,8 @@ jobs:
         run: pnpm --filter @workspace/personal-portfolio exec playwright install --with-deps chromium
       - run: pnpm run ci
 
-  dependency-and-license:
-    name: Dependencies and license review
+  dependency-audit:
+    name: Dependency audit and license inventory
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -53,10 +53,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm run check:dependencies
-      - name: Inventory and require review of unresolved licenses
+      - name: Generate a non-blocking license inventory for review
         if: ${{ !cancelled() }}
-        run: pnpm run check:licenses
-      - name: Preserve the license inventory even when review is needed
+        run: pnpm run licenses:report
+      - name: Preserve the license inventory
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

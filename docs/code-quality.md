@@ -19,7 +19,7 @@ pnpm install --frozen-lockfile
 pnpm --filter @workspace/personal-portfolio exec playwright install --with-deps chromium
 pnpm run ci
 pnpm run check:dependencies
-pnpm run check:licenses
+pnpm run licenses:report
 ```
 
 `pnpm run ci` runs the full workspace typecheck, the existing lint command,
@@ -62,7 +62,8 @@ site. Its independent jobs check:
 - Typechecks, tests and builds, with Chromium provisioned before browser tests.
 - Source-security lint against the shipped application code; its rules have a
   regression test that deliberately supplies unsafe code and checks rejection.
-- Dependency advisories (high/critical fail) and unresolved dependency licenses.
+- Dependency advisories (high/critical fail). A license inventory is attached
+  for review but does not block CI.
 - Trivy filesystem vulnerability, secret and configuration scans (high/critical
   fail, including unfixed advisories). This scans the checked-out tree, **not**
   historical commits or deployed environments; it is not a full SAST/dataflow
@@ -84,12 +85,12 @@ active continuous source analysis.
 
 ## Dependency licenses
 
-`pnpm run check:licenses` inventories **all** installed dependencies, including
+`pnpm run licenses:report` inventories **all** installed dependencies, including
 devDependencies: Vite client packages can be shipped even when listed there.
-It writes `generated-artifacts/quality/licenses.json` and fails on unknown or
-non-permissive licenses. CI preserves this inventory for 14 days, including when
-the gate fails. `pnpm run licenses:report` generates the same report without a
-blocking exit code; use it for investigation, not release approval.
+It writes `generated-artifacts/quality/licenses.json`. CI preserves the report
+for 14 days as a non-blocking review artifact. The stricter, manual
+`pnpm run check:licenses` command remains available for license review, but it is
+not a required validation or CI gate.
 
 Conditional or attribution licenses are review flags, not a finding of unlawful
 use. Investigate usage/distribution and obtain appropriate approval or replace

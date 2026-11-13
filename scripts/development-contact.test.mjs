@@ -75,3 +75,24 @@ test("gateway preserves explicit email-disabled and provider failure responses",
     checkHeaders(response);
   }
 });
+
+test("gateway limits direct submissions even with spoofed Cloudflare and forwarding headers", async (t) => {
+  let sends = 0;
+  const url = await gateway(t, { fetch: async () => { sends++; return Response.json({ ok: true }); } });
+  for (let i = 0; i < 5; i++) {
+    const response = await fetch(`${url}/api/contact`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "CF-Connecting-IP": `192.0.2.${i}`,
+        "X-Forwarded-For": `198.51.100.${i}`,
+      },
+      body,
+    });
+    assert.equal(response.status, i < 3 ? 200 : 429);
+    assert.equal((await response.json()).success, i < 3);
+    if (i >= 3) assert.ok(Number(response.headers.get("retry-after")) > 0);
+    checkHeaders(response);
+  }
+  assert.equal(sends, 3);
+});
