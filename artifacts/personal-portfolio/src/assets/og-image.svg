@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f0f0ec"/>
+  <path d="M0 0h1200v16H0z" fill="#914734"/>
+  <path d="M740 0h460v630H740z" fill="#e6e6e2"/>
+  <path d="M820 95h290M820 135h220M820 175h270M820 215h190" fill="none" stroke="#cac9c0" stroke-width="2"/>
+  <path d="M820 455h290M820 495h220M820 535h270" fill="none" stroke="#cac9c0" stroke-width="2"/>
+  <circle cx="982" cy="315" r="174" fill="#914734"/>
+  <circle cx="982" cy="315" r="136" fill="none" stroke="#f0f0ec" stroke-opacity=".58" stroke-width="2"/>
+  <circle cx="982" cy="315" r="105" fill="none" stroke="#f0f0ec" stroke-opacity=".28" stroke-width="2"/>
+  <path d="M810 315h344M982 143v344" fill="none" stroke="#f0f0ec" stroke-opacity=".32" stroke-width="2"/>
+  <text x="84" y="112" fill="#914734" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5">PORTFOLIO</text>
+  <text x="80" y="285" fill="#28312a" font-family="Georgia, serif" font-size="76" font-weight="600" letter-spacing="-2">Graham</text>
+  <text x="80" y="373" fill="#28312a" font-family="Georgia, serif" font-size="76" font-weight="600" letter-spacing="-2">O’Neill</text>
+  <path d="M85 422h88" stroke="#914734" stroke-width="5"/>
+  <text x="84" y="482" fill="#5d5d52" font-family="Arial, sans-serif" font-size="24" letter-spacing="1">POLICY · PUBLIC PROGRAMS · SOFTWARE</text>
+  <text x="84" y="548" fill="#5d5d52" font-family="Arial, sans-serif" font-size="18" letter-spacing="2">TAX AND PUBLIC BENEFITS</text>
+</svg>

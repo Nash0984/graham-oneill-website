@@ -48,6 +48,11 @@ test('owner approval applies only to the exact package version and license', () 
   assert.equal(reviewed.ownerReview.decision, 'owner_approved');
   assert.equal(report.find((entry) => entry.versions[0] === '2.0.0').reviewRequired, true);
   assert.equal(report.find((entry) => entry.name === 'other-tool').reviewRequired, true);
+
+  const changedLicense = licenseReport({
+    'LGPL-3.0-or-later': [{ name: 'reviewed-tool', versions: ['1.0.0'] }],
+  }, reviews);
+  assert.equal(changedLicense[0].reviewRequired, true);
 });
 
 test('owner-confirmed Replit use is distinct from reported license metadata', () => {
