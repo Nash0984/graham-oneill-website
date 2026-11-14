@@ -4,6 +4,7 @@
 - [Policy-to-software opportunities](policy-systems-opportunities.md) — connect research findings to service ideas, product messaging, portfolio evidence and potential ecosystem collaborators.
 - [Source access routes](integration-access.md) — check native Replit discovery before Admin API; distinguish missing callbacks from authentication failures and verify current Git access.
 - [Website voice decisions](website-voice.md) — portfolio uses Graham's first person; APS uses company voice, with shared themes expressed in distinct copy.
+- [Frontend quality bar](frontend-quality-bar.md) — all previously named baselines remain required; commercially viable quality is an additional acceptance requirement.
 - [Assets under artifact base paths](artifact-base-path-assets.md) — bundle fonts and icons through Vite in path-mounted previews; root-relative URLs can return HTML instead.
 - [Shared website claim register](shared-website-claims.md) — reuse factual claims across portfolio and APS, separately from the software register.
 - [Demo fidelity](aps-demo-fidelity.md) — build useful public demos from verified end-to-end system behavior, not artificially narrow widgets; preserve each system's scope and readiness limits.
