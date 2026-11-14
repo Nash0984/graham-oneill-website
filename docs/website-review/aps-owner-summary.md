@@ -1,0 +1,61 @@
+# APS LLC review — owner decision brief
+
+14 November 2026 · Task 99 · APS-01 through APS-08
+
+## Bottom line up front
+
+**Retain the LLC's custom identity and sound service structure; correct the confirmed defects before release, and develop a more representative software showcase from the actual applications.** The site is coherent enough to improve rather than replace. The present demos contain real engineering, but their small fixtures and separate AI tools do not adequately communicate the breadth or sophistication of the underlying products.
+
+The whole LLC was reviewed in visitor order: Home → Services → About → Demos → Contact → Privacy → Terms → recovery. The review includes copy, graphics, usability, engineering, safety and tax/benefits context. A controlled browser walkthrough and targeted supplement exercised the displayed journeys. This is an expert review, not participant research, legal approval, production verification or a certification of WCAG/USWDS compliance.
+
+**Decision requested:** agree the correction batch below, then separately decide the positioning and demo direction. No material rewrite or demo expansion has been applied. The portfolio and final cross-site review remain open under the same task.
+
+## What should change first
+
+1. **Restore the AI session-log export.** Mouse and keyboard activation did not open its dialog. Its download and dialog states are blocked. The two separate deterministic-system JSON downloads worked.
+2. **Correct the About biography:** “He directed the Office of Benefits Access at the Maryland Department of Human Services.” The current sentence mistakenly combines “directed” with the full “Director…” title.
+3. **Correct the Demos privacy notice:** “Your sample case ID is not sent to Gemini. The session log stays in this browser unless you download it or choose ‘Send events for an AI conflict draft’; that action sends event contents to Gemini.” The blanket existing statement conflicts with the optional log-review action and Privacy page.
+4. **Align AI instructions with actual assurance.** A model-generated explanation or score is not a deterministic audit trail, verified statutory conclusion or legal determination. Preserve bounded requests, validated output and human judgment.
+5. **Add required-field semantics** to Contact while retaining custom accessible errors. Add a bounded pending state with honest “delivery not confirmed” recovery, not automatic resend or an unjustified claim that nothing was delivered.
+6. **Resolve engineering/documentation discrepancies.** The scoped lint check failed on a test regex. Runtime instructions mention Node 26 while the configured runtime is Node 24.
+
+Include smaller, source-supported corrections in the same approved batch: the brand link's concatenated accessible name; plural/punctuation/currency mistakes; inconsistent case-ID instructions; rejected-file selection state; and keeping failed policy questions editable for retry.
+
+## Findings in reading order
+
+| Reference | Keep | Correct or decide |
+| --- | --- | --- |
+| **APS-01 Home** | Custom cube mark, navy/teal/gold identity, clear service links, broad contact action and qualified evidence. | Hero is narrower than the operations/people/software offer. Shorten repeated biography and consider grouping related Philadelphia outcomes without deleting evidence or implying totals are additive. |
+| **APS-02 Services** | Rules → operations → requirements → prototype progression; useful audiences, activities and deliverables; tax, LIHEAP and other program examples. | Separate the size of an engagement offer from the extent of authored software. “Small prototypes” must not become an accidental ceiling on capability. |
+| **APS-03 About** | Portrait, readable career chronology and distinction between employment history and LLC work. | Fix the biography sentence. Preserve attribution and evidence qualifications when tightening prose. |
+| **APS-04 Demos** | Meaningful stage gates, evidence confirmation, human review/return/reopen, deterministic calculations and downloadable synthetic records. | Repair export and disclosure. Reduce competition between instructions and action. Reassess coverage against original applications before redesign; do not restyle disconnected widgets and call that the full product. |
+| **APS-05 Contact** | Broad invitation, direct-email fallback, field preservation after failures and fail-closed verification. | Required semantics and bounded, truthful recovery. Decide whether “Work email” unnecessarily excludes community/independent partners. No real mail was sent. |
+| **APS-06 Privacy** | Clear local/external processing distinction and prohibition on real household data. | Make Demos agree with it. The 90-day-after-closure promise needs a workable operating practice; this review does not require new Gmail automation. |
+| **APS-07 Terms** | Concise information-only, non-decisional demo and signed-engagement boundaries. | Consider tax-filing reliance alongside benefits reliance. This is editorial consistency, not legal advice. |
+| **APS-08 Recovery/site** | Clear routes, aliases, footer destinations and recovery action. | Production HTTP status, deep-link social previews, full assistive-technology coverage and performance remain unverified. |
+
+## Visual and usability direction
+
+Keep the restrained palette, readable typography, custom logo and generous spacing. Do not add ornamental cards, extra badges or stock illustrations just to fill space. On Demos, make **current stage → required action → result** visible together; keep secondary rules, lineage and architecture inspectable through clear disclosures. Essential fictional-data and external-processing limits must remain visible before action.
+
+The calculation table is intentionally in a named, keyboard-focusable horizontal-scroll region. Its width alone is not a confirmed accessibility defect. Scroll discoverability deserves attention. Observed narrow layouts had no page-level overflow; the reflow proxy was not a complete browser-zoom or screen-reader test. Do not remove visible focus outlines for cosmetic reasons.
+
+## What the source software changes about the recommendation
+
+Current GitHub checks paired with the owner's Replit names support a stronger showcase:
+
+- **`Nash0984/income-verification-screens` + `income-verification-screens`:** current source includes a real Z3 worker, program-case evaluation, human decisions and governed evidence/policy workflows. Exact anchors include `src/rules/z3Worker.js`, `src/programs/programCaseService.js` and `public/program-cases.html`.
+- **`Nash0984/jawnarch` + `jawnarch`:** integrated QC routes and related services exist alongside standalone artifact variants. The owner identifies this as the most robust QC implementation. Anchor: `artifacts/jawn-iee/source/api/routes/qcReview.routes.ts`.
+- **`Nash0984/qc_platform` + `qc_platform`:** retain the distinct standalone implementation; do not substitute it for JAWN's fullest QC work.
+
+These are targeted source findings, not newly executed original-product tests or an exhaustive reassessment. Preserve the broader tax/VITA, cross-enrollment and predictive-work evidence, including overlaps and differences. No new three-project limit is imposed.
+
+**Original screens remain an open gate.** They must come from a running actual application or a verified rendering/capture of its implemented UI. Integrations, evaluation documents, external examples and LLC screenshots are not substitutes. Do not approve a visual-fidelity claim from this packet.
+
+## Verification, limits and next decision
+
+LLC tests: **205 passed**. LLC TypeScript: **passed**. Scoped lint: **failed** on the recorded regex rule. Controlled browser results include working navigation, synthetic review paths and two deterministic downloads; AI/contact responses were intercepted, not live-provider proof. No new application changes invalidated those results.
+
+**Release recommendation: no-go pending corrections and proportionate verification.** Owner acceptance, actual original-product screens, production behavior, broader accessibility/performance coverage and the portfolio/cross-site review remain separate open gates. This packet does not certify commercial success or complete task 99.
+
+The detailed page record, repository ownership map, integration/standards decisions, browser observations and captured LLC screens are preserved with this brief. Review the correction batch first; positioning, proof grouping and source-faithful demo coverage are separate decisions.

@@ -154,3 +154,17 @@ mtime_ms = 1794628944425
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/4d4112dd-ce31-4784-901d-54fac6eb498a/a329de8c-2ed9-4ccf-ba2a-82c668c7c38c"
 storage_version_token = "1794629004038842"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "_HRHlhW10JElyupVtUf2C"
+uri = "file://generated-artifacts/website-review/llc-review-packet/aps-llc-review.html"
+type = "html"
+title = "APS LLC — complete review and decision brief"
+description = "1,140-word brief plus full page-by-page findings, source qualifications, engineering results and browser observations. Companion captures and verified receipts are in the linked Drive folder."
+logical_id = "afaa8254-b80e-4109-8bc1-9bf3ec357c5a"
+content_hash = "sha256:a73aeb1667e56b64df45c1a96c38c80586c401a9a6f4de9dff6652af97854069"
+size = 129621
+mtime_ms = 1794667160953
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/afaa8254-b80e-4109-8bc1-9bf3ec357c5a/8c7e3fcf-3d83-40fe-9c2c-878134c65eec"
+storage_version_token = "1794667375080234"
+content_type = "text/html"

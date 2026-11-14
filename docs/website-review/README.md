@@ -21,7 +21,7 @@ The ordered LLC browser pass and its targeted supplement have returned. Resume f
 
 Named-source currentness and targeted source/evaluation checks support this review; they do not authorize restarting the exhaustive capability-mapping task, discarding preserved work, materially changing demo coverage or publishing. The original Replit project contents have not been directly accessed from this workspace. Current GitHub branch access through the existing Git proxy was successfully verified after native project discovery was unavailable and the attached API route returned no usable connection. Do not represent this as fresh direct Replit inspection.
 
-The consolidated working report is [aps-site-review.md](aps-site-review.md), supported by [the repository map](repository-map.md) and [tool/integration triage](tools-and-integrations.md). Some report/ledger entries still say browser reconciliation is pending: the returned results are preserved in `generated-artifacts/website-review/llc-whole-site/REPORT.md`, including its appended supplement. Do not mistake an unfinished report reconciliation for a missing browser run.
+Start with the [owner decision brief](aps-owner-summary.md), then the [ordered detailed report](aps-site-review.md), [repository map](repository-map.md) and [tool/integration triage](tools-and-integrations.md). The browser results and targeted supplement are reconciled in the detailed report; their original observations remain preserved in `generated-artifacts/website-review/llc-whole-site/REPORT.md`. Earlier observations are qualified by the supplement and reviewer dispositions, not silently rewritten.
 
 The owner explicitly replaced the earlier page-level pause cadence with one consolidated check-in after the complete LLC review. The earlier deferred copy decision remains deferred; continuing to Services did not imply acceptance of Home.
 
@@ -68,9 +68,13 @@ The rows below reflect the returned whole-LLC inspection and controlled browser 
 
 ## Documentation and external copies
 
-The repository working records and chat preserve findings, but final reconciliation is paused. Miro's existing board was read and an empty placement area checked; no new review composition was created. A Drive folder named **APS LLC website review — 2026-11-14** was created at https://drive.google.com/drive/folders/13Vm-r7GyTgPtBmhOpPWnrqPVED5VGakA, but **no files were uploaded**. It is not a delivered preservation package. Earlier external snapshots remain historical; no completed synchronization is claimed.
+The LLC review snapshot is now preserved in the existing [Drive folder](https://drive.google.com/drive/folders/13Vm-r7GyTgPtBmhOpPWnrqPVED5VGakA): a self-contained owner brief with full supporting records, three self-contained galleries containing all 35 retained LLC captures, the two actual synthetic JSON downloads and an integrity manifest. The seven content uploads matched Drive's returned MD5 checksums and byte counts.
 
-Screenshots are generated evidence under `generated-artifacts/website-review/`, excluded from Git/deployment by existing ignore rules. They are local working evidence, not a delivered durable external snapshot. Preserve needed final captures in authorized durable storage before final delivery.
+The [existing Miro board](https://miro.com/app/board/uXjVEO26WAo=/?moveToWidget=3458764690457882116) now contains ten editable review frames: a summary, APS-01 through APS-08, and source/evidence/decision boundaries. Creation returned 30 items with no failed items; readback confirmed all page references and the official-screen boundary. Existing board content was not removed or rearranged. Miro is a review index linked to the preserved packet, not a claim that original-product screens were copied or verified.
+
+See [preservation receipts](preservation-receipts.md) for exact artifacts and verification. This is a dated LLC review snapshot, not continuous synchronization, completed remediation, a complete task-36 preservation package or completion of task 99. Earlier external snapshots retain their original dates and limitations.
+
+Local captures and generated deliverables remain under `generated-artifacts/website-review/`, excluded from Git/deployment by existing rules. External copies now preserve the retained LLC evidence. Supplemental browser images that were only observation references were not local files and are not claimed included.
 
 ## Change record
 
@@ -80,6 +84,7 @@ Screenshots are generated evidence under `generated-artifacts/website-review/`, 
 - 2026-11-14: Owner requested a fresh Home review followed by the entire LLC site without intermediate approval pauses. Added explicit visual/graphic and usability criteria without removing any engineering, visitor-experience or subject-matter criteria.
 - 2026-11-14: Paused on request after receiving the LLC browser supplement and expanding the retained income-product evaluation review. Application code remains unchanged during this audit; report reconciliation, external copies, owner decisions and the portfolio review remain open.
 - 2026-11-14: Owner resumed the review and clarified that internal JAWN standalone artifacts coexist with a master service set and web/mobile layers. Confirmed that this context adds to, rather than replaces or narrows, the complete two-site review.
+- 2026-11-14: Consolidated the ordered LLC findings into a 1,140-word owner brief and full evidence packet; preserved all 35 retained captures and synthetic downloads in Drive with verified checksums, and added/read back the page-led review index on the existing Miro board. Material changes await the consolidated owner decision; portfolio and cross-site review remain open.
 
 ## Exact retained source paths at pause
 
@@ -94,10 +99,10 @@ Screenshots are generated evidence under `generated-artifacts/website-review/`, 
 - `generated-artifacts/website-review/llc-whole-site/REPORT.md` — original browser report plus targeted supplement.
 - `generated-artifacts/website-review/llc-whole-site/` — captured page images and the two synthetic system JSON downloads.
 
-### Income-verification product: inspected retained source and evaluation material
+### Income-verification product: historical retained inspection and current-source reconciliation
 
 - Owner-confirmed source pairing: **GitHub `Nash0984/income-verification-screens` + Replit project `income-verification-screens`**. The matching name identifies the original project; it does not mean its current contents were directly inspected from this workspace.
-- `generated-artifacts/repository-review/income-verification-screens-full/` — actual retained `Nash0984/income-verification-screens` clone. Local repository root, normalized origin and HEAD were checked; no fresh remote fetch was made in this pass.
+- `generated-artifacts/repository-review/income-verification-screens-full/` — actual retained `Nash0984/income-verification-screens` clone. The earlier paused pass used its historical 180-file working tree. After resumption, current `main` was fetched without overwriting that tree; current source was read from fetched Git objects. See the detailed report for the observed identity and exact current source paths. Do not read the old working-tree files as current.
 - Within that clone: `README.md`, `handoff-income-verification-screens.md`, all files under `docs/`, `.agents/memory/`, public HTML/CSS under `public/` (including `public/programs/`), and `frontend/staffAuth.jsx` informed direct or focused LLM-assisted contextual review.
 - Within that clone, selected implementation reads/searches included `src/partners/partnerService.js`, `src/iee/adapterRegistry.js`, `src/cases/caseService.js` and `public/shared.js`. These targeted checks are not a new full-file audit of all 180 source files.
 - `generated-artifacts/repository-review/evidence/income-verification-screens/` — 27 retained manifest/directory-coverage/source-index files. All 25 `.txt` bodies were included in focused LLM-assisted triage; index excerpts are not equivalent to complete source bodies.
@@ -113,7 +118,7 @@ The source register's recorded current-checkout path, `generated-artifacts/repos
 
 ### Cross-record lookup and supporting context
 
-**Owner-confirmed QC source relationships:** GitHub `Nash0984/qc_platform` corresponds to Replit project `qc_platform`. GitHub `Nash0984/jawnarch` corresponds to the separately identified Replit project `jawnarch`. The owner states that `jawnarch` contains the most robust QC code in the collection. Accordingly, a future QC demo-fidelity assessment must not treat the standalone `qc_platform` example as the upper bound of the owner's QC work. Preserve both implementations, their component relationships, differences and relevant integrations. This is recorded owner direction, not a newly executed comparison or validation of live integrations. Work remains paused.
+**Owner-confirmed QC source relationships:** GitHub `Nash0984/qc_platform` corresponds to Replit project `qc_platform`. GitHub `Nash0984/jawnarch` corresponds to the separately identified Replit project `jawnarch`. The owner states that `jawnarch` contains the most robust QC code in the collection. A QC demo-fidelity assessment must not treat the standalone `qc_platform` example as the upper bound of the owner's QC work. Preserve both implementations, their component relationships, differences and relevant integrations. Current branches were checked after resumption; the detailed report distinguishes selected implementation reads from owner direction and unexecuted comparisons. No live-integration validation is claimed.
 
 **Owner clarification of internal JAWN structure:** Within `jawnarch`, many artifacts are standalone versions of capabilities also represented in one master service set with front-end and mobile UI layers. Review the overall product and each internal variant, without counting every artifact as an independent product or assuming equal completeness. Trace actual service/UI dependencies, data flows and integration boundaries before asserting a particular runtime architecture. This clarification extends the existing integrated-versus-standalone distinction inside the repository; it does not remove any variants from review.
 
