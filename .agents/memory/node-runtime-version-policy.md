@@ -9,9 +9,11 @@ Prefer the current supported Node.js LTS major across local development, CI, and
 
 **How to apply:** Target the current LTS major consistently. Investigate actual dependency, hosting and security constraints before recommending an older version; an existing hard-coded guard is not independent evidence of incompatibility. Distinguish reproducible builds from an indefinite obsolete-version freeze, and do not rewrite newer-LTS guidance downward merely to match existing configuration. If Replit's supported runtime catalog cannot provide the intended version, do not accept a local-versus-hosted runtime split without the owner's direction.
 
-**Replit Nix note:** Replit documents Node 26 through `pkgs.nodejs-26_x` in `replit.nix` with `.replit` channel `stable-26_05`. Nix changes sync after shell reload; if they do not, restart compute. The managed package installer may not have newer packages in its rippkgs index, so a missing-index result does not mean the Nix package is invalid.
+**Replit provisioning boundary:** Consult current platform documentation, but verify that its suggested package attribute and channel actually exist before claiming a runtime upgrade is available. Check the managed module catalog, package index and Nix environment separately: a missing package-index entry alone does not establish that every provisioning route fails.
 
-**Deferred setup:** If Replit blocks the runtime package, revisit the Replit Nix change after migrating away from Replit, or have the owner's Gemini/Claude coding agent apply and validate it.
+**Why:** Documentation suggested a newer Node package, but both the managed installer and independent Nix evaluation failed; the configured newer channel path was missing. Documentation advice is not proof of an installed or usable runtime.
+
+**Runtime setup authorization:** The owner subsequently approved resolving Replit runtime setup as part of current-LTS alignment. If provisioning is blocked, explain the demonstrated constraint before selecting an older runtime or a workaround; do not silently weaken the guard or claim alignment. The earlier deferral is not a requirement to abandon an otherwise supported upgrade.
 
 Local runtime guards must work for both root and filtered package commands without relying on automatic package-manager lifecycle hooks.
 
