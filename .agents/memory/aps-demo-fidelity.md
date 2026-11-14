@@ -42,3 +42,15 @@ The LLC and personal portfolio should present the same underlying software, capa
 **Why:** The user clarified that the software material on both sites represents the same work and should match unless a good reason justifies a difference.
 
 **How to apply:** Reuse the same verified product understanding and actual application logic across the two sites. Adapt voice, visual treatment and emphasis to context without changing facts, supported behavior or readiness claims. Do not independently maintain simplified substitutes or reduce one site's functional depth just to differentiate it.
+
+Functional correctness alone is not sufficient demo acceptance. Demonstrations must form coherent, meaningful journeys, represent the actual products' interfaces and sophistication, and explain primarily through interaction and visible results rather than a wall of text.
+
+**Why:** The owner explicitly questioned whether disconnected, text-heavy examples communicate the advanced real software they built, even when individual controls function.
+
+**How to apply:** Check product/interface fidelity, useful end-to-end tasks, distinctive source-supported behavior, coherent data and handoffs, understandable results and progressive disclosure. Separate a running adaptation from the original product UI. Do not label isolated AI calls cutting-edge, or infer original-product fidelity from source citations alone.
+
+Demo assessment must consume the relevant retained product evaluations, research/design documents, generated evidence and nested supporting records—not only the small set of source files already cited by the public demo.
+
+**Why:** The owner explicitly redirected the review to the broader income-verification project's accumulated evaluation material as necessary context for understanding the real software.
+
+**How to apply:** Follow preservation indices and content references across directories, retain nonidentical findings and distinguish design proposals, source evidence and executed checks. Do not count identical mirrors as independent verification or classify a document by its title alone.

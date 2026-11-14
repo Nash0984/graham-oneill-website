@@ -26,3 +26,9 @@ Work through each site from start to finish, page by page and top to bottom with
 **Why:** The owner explicitly wants to know which page and part of the page is being worked on and to share unambiguous reference points for review.
 
 **How to apply:** Read the whole page for context, assess nested states in place, return to the saved position, and finish with a contextual reread. Explain deviations or blocked items rather than silently jumping ahead; do not turn granular tracking into repetitive tool narration.
+
+Visual and graphic appearance and usability are explicit additional review dimensions, not substitutes for engineering quality or the complete visitor experience. Apply the owner's evidenced tax, public-benefits, administration and other subject-matter experience alongside senior engineering and human-centered UX/UI review.
+
+**Why:** The owner explicitly added these perspectives to prevent a technically functional review from omitting appearance, usability or domain meaning.
+
+**How to apply:** Assess hierarchy, typography, color, spacing, density, custom logo and graphic consistency, readability and action affordances on each page and relevant screen size. Separate design judgments, verified program facts, owner-confirmed experience and issues needing legal or source validation.
