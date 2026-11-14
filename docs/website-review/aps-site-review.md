@@ -26,6 +26,14 @@ No new application copy, theme, service offering or demo coverage has been imple
 
 ## Reading order and reference system
 
+### Task-wide adequacy finding
+
+This ordered assessment provides substantial review evidence, not closure of the complete page cycle. Apart from earlier APS header/menu/focus and hero-text contrast corrections, whole-site repairs and material redesign remain proposed. The later [portfolio review](portfolio-site-review.md) and [initial cross-site comparison](cross-site-stress-test.md) are delivered, but do not substitute for final post-edit verification.
+
+Required closure remains incomplete: blocked export children; unresolved mandatory child/state-to-criterion dispositions; applicable keyboard, announcements/assistive-technology and zoom coverage; recorded performance baseline/final conditions; source-faithful real-demo/UI gates; and owner acceptance. Record these against the existing page references rather than repeating the whole review. An untested required criterion is not satisfied by disclosing the limitation alone.
+
+The [delivery index](README.md#current-task-wide-findings) records the combined correction/decision scope across both sites. Earlier broad “passed” or “integrated” summaries cannot override current defects; report preservation is not application remediation.
+
 The owner explicitly requested one consolidated check-in after the complete LLC review, replacing intermediate page-level approval pauses. Existing Home references remain stable. Shared header/footer instances are assessed in page context; detailed interaction evidence is recorded once rather than falsely treated as a different implementation on every page.
 
 Disposition terms: **retain** = reasoned no-change recommendation; **correct** = evidenced defect, still unapplied here; **propose** = owner decision required; **verify** = a test/operational/source limitation, not a presumed pass.
@@ -152,6 +160,8 @@ All “Back to all demos” links and chooser anchors belong in the interaction 
 
 #### Product-fidelity and demonstration-value gate
 
+**Updated owner direction:** the owner agrees this presentation needs redoing and welcomes a complete software/demo-experience redesign recommendation. The existing chooser, widget arrangement and coverage are not fixed constraints. The broader site identity and useful functionality remain valuable, but a coherent replacement may be preferable to incremental polish. Source-backed scope, the original-product UI evidence and the outstanding demo prerequisite still govern implementation.
+
 **Current assessment: not yet a convincing showcase of the strongest software work.** Functional correctness is necessary but does not establish that the selection, interface or experience represents the actual applications well. The two simulations are condensed browser adaptations. The four isolated AI experiments are not, on their own, evidence of a cutting-edge integrated system. This is a judgment about the public presentation, not a finding that the underlying authored products are unsophisticated.
 
 Before approving demo redesign/coverage, answer these questions for each proposed working journey:
@@ -223,10 +233,10 @@ Read the information-only/no-legal-advice statement, relationship disclaimer, pr
 | Visual inspection | Saved Home, Services, About, Demos, Contact, Privacy and Terms captures, responsive states and supplemental browser observations. | Supplemental observation-only images are not all saved files. Design judgments are expert assessment, not real-user research. |
 | Legal/domain | Bounded fixture/source and claim review, plus focused official rule excerpts. | Not exhaustive program-law validation or legal approval. |
 | Privacy/security | Relevant source paths and safe data flow inspected; external POSTs intercepted in browser. | No full penetration test or live-provider evaluation claimed. |
-| Performance/assistive technology | No complete production benchmark or screen-reader matrix performed. | Must remain explicitly limited; no blanket conformance claim. |
+| Performance/assistive technology | No adequate recorded baseline/final performance measurements or complete applicable assistive-technology/zoom/criterion matrix supplied. | Required verification remains open; no blanket conformance claim or silent exception. |
 | Remediation | No whole-site application changes applied. | Defects and proposals are for consolidated owner review. |
-| Owner acceptance | Not yet requested for this consolidated report. | Inspection does not imply acceptance of every page. |
-| Portfolio/cross-site | Not part of this LLC pass. | Overall two-site task remains open. |
+| Owner acceptance | Consolidated review delivered; no page/site acceptance recorded. | Inspection or delivery does not imply acceptance of every page. |
+| Portfolio/cross-site | Subsequent portfolio review and initial cross-site assessment delivered in their linked records. | Final post-remediation rereads, journeys and acceptance remain open. |
 
 ## Original-product source reconciliation after resumption
 

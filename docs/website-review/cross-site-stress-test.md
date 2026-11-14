@@ -104,12 +104,16 @@ The recognizable voice is concrete verbs, practical explanation, proportionate c
 
 **Review conclusion: partly aligned; remediation and acceptance open.** Every proposed retained choice above has been challenged against a visitor need, not grandfathered because it already exists.
 
+**Task-wide finding:** this is the initial comparison required to guide changes, not the final post-redesign reconciliation. Substantial page assessments and preservation are delivered; real-source demos, justified redesign, unresolved functional corrections, required accessibility/performance/export evidence and page/site acceptance remain open. The [existing delivery index](README.md#current-task-wide-findings) now distinguishes those obligations.
+
+**Owner direction:** a complete redesign of both software/demo experiences is a legitimate recommendation. Do not force either site to retain its current component arrangement, or copy the same sales narrative across both. Shared underlying capabilities, actual executing logic and evidence must remain consistent; company engagement versus personal contribution should determine presentation. This does not waive the original software-evidence/demo prerequisite.
+
 Before final task acceptance:
 
 1. Owner decides material positioning, structure and software adaptation proposals.
 2. Verify the original-product UI and exact working journeys without substituting integration content or speculative screens.
 3. Implement approved corrections; reconcile shared facts, page context, metadata and résumé exports.
-4. Verify the affected flows and reread both complete sites, including unchanged pages.
+4. Close the applicable child/state and criterion-level gaps, recorded performance conditions and rendered résumé/print checks; verify affected flows and reread both complete sites, including unchanged pages, metadata and exports.
 5. Preserve the updated actual records/captures with receipts. Existing snapshots are dated, not continuously synchronized.
 
 The current comparison does not replace remaining page/browser findings, certify the original capability assessment or declare either site ready to publish.

@@ -2,6 +2,10 @@
 
 14 November 2026 · Task 99 · APS-01–08, PORT-01–06 and BOTH-01
 
+## Later report revisions
+
+The existing repository briefs, detailed site reports, cross-site conclusions and delivery index now incorporate the task-wide adequacy findings and the owner's openness to complete software/demo redesign. The external files below predate those revisions. Their original hashes and receipt scope remain unchanged; **these later report updates are not yet claimed included in Drive or Miro**. A revised copy requires its own successful write/readback before being described as current externally.
+
 ## Portfolio and cross-site addition
 
 The later owner-authorized portfolio review and cross-site assessment are preserved **without copying or replacing the existing LLC package**.

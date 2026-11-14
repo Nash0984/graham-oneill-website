@@ -8,6 +8,14 @@ The ordered portfolio review now covers Home → Work → Writing → Résumé �
 
 No new public page, engine, dependency or production configuration was changed. Task 99 remains open for decisions, approved corrections and verification—not marked complete.
 
+## Adequacy against the full task
+
+The portfolio review, LLC review and initial cross-site comparison substantially satisfy assessment and preservation goals. They do **not** establish completed redesign, real-software fidelity, closure of every required child/state or owner acceptance. Existing source-linked cards, earlier color work and passing tests remain useful but do not make the current implementation acceptable by default.
+
+The next scope must address both websites' confirmed corrections and consequential design decisions together. The four small portfolio fixes previously offered are only a subset. Material changes still require agreement; the original software-assessment and demo-authorization limits remain in force.
+
+**Owner direction:** recommend a complete redesign of the software/demo experience where justified, rather than assuming the present cards, atlas or scripted interactions should survive. The replacement must demonstrate real application behavior and fit the portfolio's full narrative; this is not permission to invent new engines or skip source/UI verification.
+
 ## What needs attention
 
 1. **Real software, not another explanatory widget.** All four portfolio “Try it” panels are local scripts. They explain consent, signatures, QC and calculation but do not execute the original applications. Their honesty labels should remain; the solution is source-faithful working journeys, not stronger marketing or more decorative diagrams.
@@ -43,3 +51,7 @@ Portfolio TypeScript, focused source lint, 48 non-browser tests and the shared-c
 Reflow passed at 390/768/1440; a 320px scrollbar-dependent overflow remains recorded. Sampled contrast passed, but full keyboard, screen-reader, zoom and WCAG/USWDS conformance are not certified.
 
 The bounded [retained-evidence cross-check](retained-evidence-cross-reference.md) reused the preserved corpus without restarting mapping or troubleshooting the applications. Original-product screen verification and material redesign/demo selection still require the remaining task gates.
+
+**Required work still open:** complete missing criterion/child-state dispositions; record meaningful performance baseline/final conditions; verify rendered résumé/print output; implement authorized changes; and reread both complete sites afterward, including unchanged copy, metadata and exports. The initial cross-site assessment is not that final gate. “Not tested” is a limitation, not a pass.
+
+**Overall: no-go for task completion or publication.** See the [updated existing delivery index](README.md#current-task-wide-findings). Earlier verified Drive/Miro packets remain dated snapshots; these report revisions are not yet claimed included in them.

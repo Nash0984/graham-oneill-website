@@ -1,10 +1,25 @@
 # Website review and design record
 
-## Current plan-to-delivery audit
+## Current task-wide findings
 
-The owner requested reconciliation of **all work delivered for Task 99**, including the recent ready-to-review outputs, against the full plan before choosing implementation work. Start with [the full-plan goal audit](task-99-goal-audit.html). It distinguishes assessment/preservation credit from unfinished inspection children, remediation, real-demo fidelity, final verification and owner acceptance. The immediate next step is a coherent two-site correction/decision scope, not an isolated four-fix portfolio batch. No application changes are authorized by this audit.
+**Task 99 has substantially delivered assessment and preservation, not completed redesign or final acceptance.** This conclusion covers the latest delivery, all work under the task and its relevant supporting prior work. Ready-to-review items are outputs to assess, not separate tasks or accepted pages.
 
-This is a reconciliation within the existing task, not another task or replacement plan. Older checkpoints below and in their linked records retain their historical wording; later consolidated results and this audit supersede their stale position/status statements. The 18 recent ready-to-review items are not treated as 18 separate tasks or accepted pages.
+The existing briefs and detailed reports incorporate this reconciliation. This index remains the main entry point; the [supplemental goal matrix](task-99-goal-audit.html) is supporting detail, not a replacement report or another plan.
+
+| Full-plan goal | What the existing work establishes | What remains |
+| --- | --- | --- |
+| Ordered page/copy/component assessment | APS-01–08 and PORT-01–06 have substantial findings, retained choices, source references and controlled browser observations. | Complete the missing requirement-to-child/state links and unresolved inspection states in these records. “Reviewed” does not mean every required child passed. |
+| Visual/graphic, usability and USWDS quality | Both identities, custom APS logo, hierarchy, density and selected color/contrast decisions were assessed; limited APS header/focus and hero-text fixes have supporting checks. | Agree and implement justified page-integrated improvements. Palette alignment and sample contrast checks do not certify the whole interface. |
+| Coherent real-software demonstrations | The review identifies useful existing engineering and materially stronger source-supported possibilities. | Portfolio scripts do not run the actual applications; APS fixtures do not represent the full products. Original UI, prerequisite/scope decisions, actual-code adaptation and fidelity verification remain required. |
+| Functional and engineering quality | Existing tests and controlled flows establish bounded working behavior. | Broken LLC AI export, other confirmed corrections, portfolio clipboard/anchor behavior and the recorded LLC lint failure remain unresolved. Earlier green summaries do not override these findings. |
+| Accessibility/responsiveness | Several viewport, focus/menu, skip-link and contrast observations are usable evidence. | Applicable keyboard, announcements/assistive-technology, zoom, target-size and criterion-level dispositions remain incomplete; portfolio 320px behavior remains open. |
+| Performance and exports | Downloads were obtained and their text/structure checked. | Recorded performance baseline/final conditions and rendered résumé/print checks remain unmet requirements, not invisible passes. |
+| Facts, voice and complete visitor experience | Shared evidence infrastructure and an initial cross-site stress test support the same recognizable voice with rational company/personal purposes. | Resolve public software overclaims and material positioning/handoff decisions; reread both complete sites after edits, including unchanged pages, metadata and exports. |
+| Preservation and acceptance | Existing review snapshots have verified Drive receipts and Miro readback. | Later report revisions need separately verified external-copy updates. Page/site acceptance and final technical go/no-go remain open. |
+
+**Next:** reconcile one correction and material-decision scope across both sites, then follow the existing page-led implementation/verification cycle. The previously offered four portfolio fixes are only a subset, not a sufficient next scope for the whole task. Evidence-limited review does not complete the original software assessment or silently release the stricter demo prerequisite. No application change, owner acceptance or publication is implied by these report updates.
+
+**Owner direction on redesign:** the owner agrees the software presentation needs redoing and welcomes recommendations for a complete redesign of the software/demo experience. Do not preserve the current cards, atlas, interaction structure or demo selection merely because they exist. Preserve useful evidence and actual application capabilities; propose coherent, source-faithful working journeys integrated into each site's purpose. This is not an instruction to rebuild the underlying products or a waiver of source-fidelity, safety and prerequisite gates.
 
 ## Bottom line
 
@@ -87,6 +102,8 @@ See [preservation receipts](preservation-receipts.md) for exact artifacts and ve
 Local captures and generated deliverables remain under `generated-artifacts/website-review/`, excluded from Git/deployment by existing rules. External copies now preserve the retained LLC evidence. Supplemental browser images that were only observation references were not local files and are not claimed included.
 
 ## Change record
+
+- 2026-11-14: Incorporated the task-wide adequacy findings into both existing owner briefs, detailed site reports and cross-site conclusions. Distinguished substantial assessment/preservation from incomplete child-state closure, real demos, redesign, verification and acceptance; corrected stale portfolio/cross-site status. Existing external packets remain earlier snapshots pending a verified revision.
 
 - 2026-11-14: Recorded the ordered whole-portfolio assessment and controlled browser results, cross-site voice/purpose stress test and bounded reuse of retained evaluations. Qualified earlier design-record completion claims; preserved the new packet with Drive checksums and Miro readback. No new app changes; owner decisions and original-product screen/fidelity gates remain open.
 - 2026-11-14: Recorded the explicit evidence-limited authorization, restored retained corpus bytes, established the sequential review index and began APS-01 without changing public copy.

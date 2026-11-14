@@ -8,7 +8,9 @@
 
 The whole LLC was reviewed in visitor order: Home → Services → About → Demos → Contact → Privacy → Terms → recovery. The review includes copy, graphics, usability, engineering, safety and tax/benefits context. A controlled browser walkthrough and targeted supplement exercised the displayed journeys. This is an expert review, not participant research, legal approval, production verification or a certification of WCAG/USWDS compliance.
 
-**Decision requested:** agree the correction batch below, then separately decide the positioning and demo direction. No material rewrite or demo expansion has been applied. The portfolio and final cross-site review remain open under the same task.
+**Task-wide status:** this LLC assessment, the later portfolio review and the initial cross-site comparison substantially meet review and preservation goals, not the full redesign or acceptance requirements. Earlier APS header/focus/menu and hero-text contrast fixes are implemented with bounded supporting checks; most whole-site corrections and material redesign remain unapplied.
+
+**Decision scope:** reconcile the LLC correction batch below with the portfolio findings, then separate material positioning/layout and source-faithful demo decisions. Do not reduce the next scope to four portfolio usability fixes. No material rewrite or demo expansion has been applied. The portfolio assessment and initial comparison are delivered; final post-correction cross-site verification and acceptance remain open.
 
 ## What should change first
 
@@ -36,6 +38,8 @@ Include smaller, source-supported corrections in the same approved batch: the br
 
 ## Visual and usability direction
 
+**Owner direction:** a complete redesign of the software/demo experience is welcome if it best addresses the findings. Do not limit the recommendation to repairing or restyling the current widget arrangement. Preserve real source-supported capabilities, useful evidence, the custom identity and safety boundaries while proposing a coherent visitor journey.
+
 Keep the restrained palette, readable typography, custom logo and generous spacing. Do not add ornamental cards, extra badges or stock illustrations just to fill space. On Demos, make **current stage → required action → result** visible together; keep secondary rules, lineage and architecture inspectable through clear disclosures. Essential fictional-data and external-processing limits must remain visible before action.
 
 The calculation table is intentionally in a named, keyboard-focusable horizontal-scroll region. Its width alone is not a confirmed accessibility defect. Scroll discoverability deserves attention. Observed narrow layouts had no page-level overflow; the reflow proxy was not a complete browser-zoom or screen-reader test. Do not remove visible focus outlines for cosmetic reasons.
@@ -56,6 +60,8 @@ These are targeted source findings, not newly executed original-product tests or
 
 LLC tests: **205 passed**. LLC TypeScript: **passed**. Scoped lint: **failed** on the recorded regex rule. Controlled browser results include working navigation, synthetic review paths and two deterministic downloads; AI/contact responses were intercepted, not live-provider proof. No new application changes invalidated those results.
 
-**Release recommendation: no-go pending corrections and proportionate verification.** Owner acceptance, actual original-product screens, production behavior, broader accessibility/performance coverage and the portfolio/cross-site review remain separate open gates. This packet does not certify commercial success or complete task 99.
+**Release recommendation: no-go pending corrections and proportionate verification.** Required child/state and criterion-level closure is incomplete: the broken export blocks its dialog/download states, applicable keyboard/announcements/assistive-technology/zoom checks remain limited, and adequate recorded baseline/final performance measurements are missing. An honest “not tested” entry does not satisfy a mandatory requirement without an explicitly agreed exception.
 
-The detailed page record, repository ownership map, integration/standards decisions, browser observations and captured LLC screens are preserved with this brief. Review the correction batch first; positioning, proof grouping and source-faithful demo coverage are separate decisions.
+Owner acceptance, original-product screens, production qualifications and final post-edit whole-site/cross-site rereads remain open. Evidence-limited review did not complete the original software assessment or authorize bypassing the demo prerequisite. Existing test results do not resolve those gates; this brief does not certify commercial success or complete Task 99.
+
+The [existing delivery index](README.md#current-task-wide-findings) now reconciles both sites against the plan. Detailed findings, repository map, standards decisions and browser evidence remain the supporting records. The previously verified Drive/Miro copies retain their earlier snapshot contents; these later report revisions are not yet claimed copied externally.

@@ -14,6 +14,16 @@ This is a critical expert review, not participant research, current-law validati
 
 ## Existing infrastructure consumed
 
+### Task-wide adequacy finding
+
+The ordered review, controlled observations and preservation materially serve Task 99's assessment goals. They do not finish the task's redesign or acceptance goals. No new portfolio application corrections or source-application demos were implemented by this assessment; earlier cards/color refinements remain challengeable inputs rather than accepted outcomes.
+
+The four small portfolio usability corrections are a subset of the required work, not the entire next scope. Use the [existing two-site delivery index](README.md#current-task-wide-findings) to combine confirmed repairs with material decisions while preserving the original demo prerequisite and approval boundaries.
+
+Missing mandatory closure includes criterion-to-child/state results, applicable keyboard/announcements/assistive-technology/zoom checks, 320px disposition, recorded performance conditions, rendered résumé/print evidence, implemented demo fidelity and final owner decisions. Complete missing evidence against existing references without repeating valid review work. Final whole-site and cross-site rereads must follow approved edits; the current comparison is an initial assessment.
+
+**Owner direction:** a complete redesign of the software/demo experience is welcome where needed. Do not constrain proposals to polishing the current atlas or its four illustrations. A replacement must execute source-faithful behavior, integrate into complete pages and preserve useful capability/evidence—not merely present more elaborate concepts. This direction does not itself verify source/UI fidelity or resolve the outstanding demo prerequisite.
+
 This review uses existing records rather than creating a replacement content system:
 
 | Existing source | Role and limit |

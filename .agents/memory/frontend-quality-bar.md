@@ -56,3 +56,15 @@ Scope clarifications about “current work” are not requests for a report abou
 **Why:** The owner explicitly corrected a process-report interpretation while requesting an assessment against the task's goals.
 
 **How to apply:** Reconstruct chronology internally when useful, but present outcomes, adequacy, defects and remaining obligations rather than a narrative of how the agent worked.
+
+Integrate new review findings into the existing report material rather than leaving them only in chat or making a separate audit the primary deliverable.
+
+**Why:** The owner explicitly corrected delivery of a separate assessment instead of updating the reports already under review.
+
+**How to apply:** Reconcile the existing briefs, detailed findings, delivery index and current conclusions; preserve historical evidence and distinguish later local revisions from externally verified snapshots.
+
+A complete redesign of the websites' software/demo experiences is an acceptable recommendation; existing cards, atlas, widget arrangement and selection are not fixed constraints.
+
+**Why:** The owner explicitly agreed that this presentation needs redoing and asked not to constrain recommendations to incremental polish.
+
+**How to apply:** Recommend the extent justified by usefulness, coherent visual/workflow design and real source-supported behavior. Preserve actual capabilities and evidence; do not treat this as authorization to rebuild underlying products, invent functionality or waive demo prerequisites.
