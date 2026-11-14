@@ -14,3 +14,15 @@ Discover and justify the skills and integrations needed for the review; do not a
 **Why:** The owner corrected that finding suitable tools is the agent's responsibility, not a prerequisite for the owner to supply.
 
 **How to apply:** Search by the required capabilities, inspect current instructions and permissions, and distinguish discovered candidates, connected tools and successfully exercised capabilities. Select tools for an evidenced purpose rather than attempting to use every connection.
+
+Organize website reviews hierarchically by website, page/subpage, section, component and applicable state. Keep inspection, necessary updates, verification and owner acceptance separately visible at each level.
+
+**Why:** The owner requires a systematic, individually reviewable accounting so they can confirm everything was assessed and brought to the required standard where needed.
+
+**How to apply:** Include nested non-route views and shared-component instances, expose retained/no-change decisions as well as fixes, and roll unresolved children up to the parent. Do not treat a site summary or silence as acceptance of every page.
+
+Work through each site from start to finish, page by page and top to bottom within each page, as a person would read and use it. Use stable website/page/section/component references in questions and reports, and retain the current position when interrupted.
+
+**Why:** The owner explicitly wants to know which page and part of the page is being worked on and to share unambiguous reference points for review.
+
+**How to apply:** Read the whole page for context, assess nested states in place, return to the saved position, and finish with a contextual reread. Explain deviations or blocked items rather than silently jumping ahead; do not turn granular tracking into repetitive tool narration.
