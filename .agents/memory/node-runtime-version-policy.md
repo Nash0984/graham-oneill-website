@@ -7,7 +7,7 @@ Prefer the current supported Node.js LTS major across local development, CI, and
 
 **Why:** The owner wants the whole application on the newest suitable LTS and explicitly permits dependency changes. Exact patch pins are also unnecessary when the platform only needs a major version.
 
-**How to apply:** Target the current LTS major consistently. If Replit's supported runtime catalog cannot provide it, do not accept a local-versus-hosted runtime split without the owner's direction.
+**How to apply:** Target the current LTS major consistently. Investigate actual dependency, hosting and security constraints before recommending an older version; an existing hard-coded guard is not independent evidence of incompatibility. Distinguish reproducible builds from an indefinite obsolete-version freeze, and do not rewrite newer-LTS guidance downward merely to match existing configuration. If Replit's supported runtime catalog cannot provide the intended version, do not accept a local-versus-hosted runtime split without the owner's direction.
 
 **Replit Nix note:** Replit documents Node 26 through `pkgs.nodejs-26_x` in `replit.nix` with `.replit` channel `stable-26_05`. Nix changes sync after shell reload; if they do not, restart compute. The managed package installer may not have newer packages in its rippkgs index, so a missing-index result does not mean the Nix package is invalid.
 
