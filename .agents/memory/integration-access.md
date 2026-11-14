@@ -44,3 +44,9 @@ Do not generalize the GitHub runtime limitation to all connected services. Autho
 **Why:** Alternate connected services successfully exposed project records and a named product description even while GitHub repository access remained unavailable.
 
 **How to apply:** Use narrowly scoped, read-only inventory and documentation calls to identify candidate applications. A database name or deployment record is a lead, not proof of application behavior, authorship, completion or a public live URL; verify those separately before publishing portfolio claims.
+
+Identify software sources to the owner using the GitHub owner/repository **and the exact corresponding Replit project name** together.
+
+**Why:** The owner requested this pairing so project references and source-selection questions are unambiguous.
+
+**How to apply:** Verify the mapping from actual project metadata or owner confirmation. Do not assume a repository name, product title, artifact title or local cache directory is the Replit project name. Explicitly mark an unverified half of the pairing instead of inventing it.
