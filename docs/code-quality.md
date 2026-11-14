@@ -2,11 +2,13 @@
 
 ## Bottom line
 
-Both sites have repeatable checks, including browser regressions. The repository
-contains a GitHub Actions workflow for pull requests, pushes to `main`, manual
-runs, and weekly dependency/security checks. A workflow file is not proof that
-GitHub has run it or that merges are blocked: verify the checks on the actual
-pull request before merging.
+Both sites have repeatable checks, including browser regressions. Semaphore is
+the approved replacement for GitHub Actions. The previous `Engineering quality`
+Actions workflow has been disabled remotely, with its configuration and history
+preserved. The replacement definition is `.semaphore/semaphore.yml`; its latest
+execution and activation limits are recorded in
+[repository verification](repository-verification.md). A pipeline definition is
+not proof of a successful run or an enforced merge restriction.
 
 ## Run the same checks locally and in CI
 
@@ -54,10 +56,15 @@ quota, or exercise destructive operations.
 
 ## CI and security
 
-`.github/workflows/quality.yml` uses read-only repository permissions,
-commit-pinned actions, frozen installs, timeouts and cancellation of superseded
-runs. It does not receive application credentials and does not publish either
-site. Its independent jobs check:
+`.semaphore/semaphore.yml` defines three independent blocks, a 30-minute
+execution limit and cancellation of superseded queued runs. It uses native
+Semaphore checkout and artifact handling, receives no application credentials,
+and has no deployment commands. `scripts/ci/run.sh` dispatches its jobs. The
+bootstrap downloads the latest patch of the declared Node major from the
+official distribution, verifies its SHA-256 checksum, selects the repository's
+exact pnpm version outside the workspace, and enforces the existing runtime
+guard before a frozen install. This does not modify the Replit shell runtime.
+Its blocks check:
 
 - Typechecks, tests and builds, with Chromium provisioned before browser tests.
 - Source-security lint against the shipped application code; its rules have a
@@ -68,6 +75,24 @@ site. Its independent jobs check:
   fail, including unfixed advisories). This scans the checked-out tree, **not**
   historical commits or deployed environments; it is not a full SAST/dataflow
   analysis.
+
+The scanner binary is the reviewed Trivy 0.70.0 release (Apache-2.0), verified
+against its official release checksums. Logs contain finding identifiers,
+severity and file locations, not raw secret matches or source snippets. Raw
+scan results are not uploaded. The license inventory is retained as a native
+Semaphore job artifact for two weeks; it remains non-blocking, matching the
+previous workflow's behavior.
+
+The `ci/semaphore-quality` branch is excluded from previews on both Cloudflare
+Pages projects; production `main` and previews for other branches are unchanged.
+Do not push the unpublished local application changes to `main` just to enable
+CI. Main-branch activation and weekly scheduling need the pipeline files to be
+present there through the separately authorized release process.
+
+GitHub's protection/ruleset APIs currently return a private-repository plan
+restriction even with repository administrator access. Reported CI statuses
+must therefore not be described as GitHub-enforced merge protection. No
+repository visibility or billing setting was changed to bypass this.
 
 Dependabot is configured for weekly package and action update pull requests.
 Updates still require review and passing tests; they are not automatically merged.

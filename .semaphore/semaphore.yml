@@ -1,0 +1,44 @@
+version: v1.0
+name: Engineering quality
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2404
+execution_time_limit:
+  minutes: 30
+auto_cancel:
+  queued:
+    when: "true"
+global_job_config:
+  env_vars:
+    - name: CI
+      value: "true"
+  prologue:
+    commands:
+      - checkout
+blocks:
+  - name: Typecheck, tests and builds
+    dependencies: []
+    task:
+      jobs:
+        - name: Workspace quality
+          commands:
+            - bash scripts/ci/run.sh quality
+  - name: Dependency audit and license inventory
+    dependencies: []
+    task:
+      jobs:
+        - name: Dependencies and licenses
+          commands:
+            - bash scripts/ci/run.sh dependencies
+      epilogue:
+        always:
+          commands:
+            - test ! -f generated-artifacts/quality/licenses.json || artifact push job generated-artifacts/quality/licenses.json --destination licenses.json
+  - name: Vulnerabilities, secrets and configuration
+    dependencies: []
+    task:
+      jobs:
+        - name: Trivy filesystem scan
+          commands:
+            - bash scripts/ci/run.sh security
