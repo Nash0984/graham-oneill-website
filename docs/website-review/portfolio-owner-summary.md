@@ -20,6 +20,8 @@ The next scope must address both websites' confirmed corrections and consequenti
 
 **Recommended replacement:** concise software entry on Home; meaningful real-product journeys on Work. Lead with the newer evidence-to-decision workflow, then VITA preparation/review plus site operations and distinct QC/second-look work. Integrate mobile, renewals, burden/planning, communications and model governance as justified depth. Keep architecture, provenance and paused services inspectable without pretending they are live products. The source-backed selection, original UI and safe execution still need the preserved implementation gates.
 
+**Public/client experience now amends all 28 recommendations:** show what applicants, taxpayers and legitimate operational clients actually do, what they see after a handoff, how they understand the outcome and how they correct a problem or get help. [J01–J10](retained-evidence-cross-reference.md#public-applicant-and-client-experience--binding-recommendation-amendments) also require the complete portfolio path from introduction through work/writing/résumé to contact and recovery. A staff dashboard or engine result is not the whole experience. Verify existing views and ask for exact source direction when uncertain; do not invent functions or assume an unlocated view is absent.
+
 ## What needs attention
 
 1. **Real software, not another explanatory widget.** All four portfolio “Try it” panels are local scripts. They explain consent, signatures, QC and calculation but do not execute the original applications. Their honesty labels should remain; the solution is source-faithful working journeys, not stronger marketing or more decorative diagrams.

@@ -25,6 +25,7 @@ The [bounded retained-evidence cross-check](retained-evidence-cross-reference.md
 | Who is this? | Graham's point of view, experience and contribution. | What the firm does and whom it helps; founder context supports About. | Identity, roles, dates, qualifications and attribution. |
 | Why should I trust it? | Concrete “what I did” cases, writing, code and inspectable engineering judgment. | Relevant founder experience plus a credible method, deliverables and limits. | No prior-employer result becomes an APS client outcome. |
 | What can the software do? | Authored work, component relationships, choices, source and meaningful working demonstrations. | Relevant workflows that clarify an engagement or capability without suggesting an unsupported product sale. | Same product identity, capabilities, readiness and proof boundaries. |
+| What does the person actually experience? | Actual applicant/taxpayer or operational-client journey, paired with Graham's contribution. | The same source-supported journey, showing participant needs, staff/partner responsibilities and client-relevant results. | Entry, understandable inputs/consent, real handoff, outcome, correction/help and recovery. No invented public portal or contradictory role/authority claims. |
 | What can I do next? | Examine work, download résumé, discuss collaboration or opportunity; choose a firm engagement when appropriate. | Describe a need and scope an engagement. | Contact identity and truthful processing expectations; no forced sales funnel. |
 | What is not being promised? | Authorship is not deployment, outcome validation or sole credit for teamwork. | Public examples are not official decisions, guaranteed outcomes or universal legal coverage. | Exact limitations should not conflict merely to differentiate tone. |
 
@@ -77,6 +78,16 @@ These are expert walkthrough scenarios and counterarguments, not interviews or o
 - A company/private-work attribution difference is necessary.
 - **Not justified:** factual differences introduced solely to avoid identical copy; counting related artifacts as separate achievements on one site; implying only one site has software the owner authored; calling the same readiness state production on one and conceptual on the other.
 
+### 6. Applicant, taxpayer or other person represented by the software
+
+**Challenge:** “You showed what staff and the engine do. What can I actually do, what am I told, and what happens to me next?”
+
+- Treat this as a required walkthrough, not a decorative persona. Use the original supported experience rather than inventing a universal applicant flow.
+- Follow entry, information/evidence and consent, correction, submission/pending, real staff/partner handoff and the person's supported outcome/help path. A staff approval, model score or receipt is not automatically a public outcome.
+- Preserve privacy: internal QC findings/blinded material do not become an applicant score; a staff-only system need not gain a fictional citizen portal.
+- Distinguish the represented participant from the website's synthetic-demo visitor. Neither website should imply it accepts real applications, filings or household documents.
+- **Required amendment:** all R01–R28 now carry the [public/client experience and J01–J10 requirements](retained-evidence-cross-reference.md#public-applicant-and-client-experience--binding-recommendation-amendments). Unknown UI/functionality must be named for owner direction, not treated as absent or filled with invented screens.
+
 ## Page-pair reconciliation
 
 | Pair | Retain distinct | Reconcile |
@@ -115,7 +126,7 @@ Before final task acceptance:
 1. Owner decides material positioning, structure and software adaptation proposals.
 2. Verify the original-product UI and exact working journeys without substituting integration content or speculative screens.
 3. Implement approved corrections; reconcile shared facts, page context, metadata and résumé exports.
-4. Close the applicable child/state and criterion-level gaps, recorded performance conditions and rendered résumé/print checks; verify affected flows and reread both complete sites, including unchanged pages, metadata and exports.
+4. Close the applicable child/state and criterion-level gaps, recorded performance conditions and rendered résumé/print checks; verify the whole public/client experience including paired roles, understandable outcomes, correction/help and recovery, then reread both complete sites, including unchanged pages, metadata and exports.
 5. Preserve the updated actual records/captures with receipts. Existing snapshots are dated, not continuously synchronized.
 
 The current comparison does not replace remaining page/browser findings, certify the original capability assessment or declare either site ready to publish.

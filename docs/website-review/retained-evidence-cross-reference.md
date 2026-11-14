@@ -56,7 +56,7 @@ Use the same underlying capability account on both websites: personal contributi
 
 **The earlier mechanical scan did not establish recommendation completeness.** The additional bounded reconciliation below now assigns the material finding families in 66 retained parent records and nine already-retained income-product research documents to explicit website recommendations, retention decisions or unresolved gates. The coverage account at the end identifies every input and its disposition. Full retained bodies were supplied without new input truncation to reading assistance; conclusions were reconciled with the atlas, source assessments, original-source anchors and website findings. Truncation *inside older records* remains a limitation.
 
-This is the final recommendation disposition for this declared website-review evidence set, **not** a claim that all historical evidence or every source-code file has been assessed, the original mapping is complete, or the proposed demos have been built. Known missing runtime/UI/public-release evidence is given a concrete consequence below rather than silently promoted to a pass. Task 99 remains open for its implementation and verification obligations.
+The retained-finding dispositions below are not sufficient on their own: the owner subsequently identified that their staff/engine emphasis left the public experience incomplete. The binding public/client journey requirements below now amend **every R01–R28 recommendation**, its priority and its acceptance conditions. No recommendation may be accepted from its technical output alone. This is **not** a claim that all historical evidence or every source-code file has been assessed, the original mapping is complete, or the proposed demos have been built. Known missing runtime/UI/public-release evidence is given a concrete consequence below rather than silently promoted to a pass. Task 99 remains open for its implementation and verification obligations.
 
 ## Evidence-to-recommendation decisions
 
@@ -106,13 +106,150 @@ References R01–R28 are stable recommendation identifiers within the existing T
 
 These are recommendations for the owner, not an instruction to start separately gated demo implementation.
 
-1. **Replace the software presentation as a coherent whole (R01/R21/R22).** Use task/result-led entries and actual product relationships; do not merely add cards to the existing atlas. Keep the established broader site identities and supported public-program material.
-2. **Leading adaptation candidate: the newer income/program-case evidence-to-decision journey (R02/R03/R04).** It best connects visible work, rules, evidence and accountable action in the retained current-source findings. Its existing original UI must be verified before designing the public adaptation; ranking it first is not a claim it is currently running here.
-3. **Second major candidate: VITA preparation/review plus site operations (R06/R07).** This represents both coding and tax-administration expertise better than a tax calculator or signature-status script. Keep transmission synthetic and explain incomplete IRS transport.
-4. **Third major candidate: QC review and interpretable second-look work (R08–R12).** Preserve JAWN's integrated QC and the distinct standalone implementations. Use actual refusal/unavailable, human finding, model identity and comparison behavior; expose intake/retry/governance depth where safely runnable. Do not merge incompatible engines into a fictional single flow.
-5. **Use lifecycle, burden/cliff planning, mobile and communications as meaningful depth, not automatic new products (R05/R13–R15/R20).** They can form subsequent stages or secondary views once their exact operating/UI contracts are verified.
-6. **Keep publication, security and architecture as inspectable engineering evidence where runtime is paused or incomplete (R16–R19).** Their sophistication should be visible without falsely calling them functioning public services.
-7. **Carry the resulting account throughout both sites and their verification (R23–R28).** Specific observed fixes proceed only within their authorized correction scope; full demo selection/adaptation remains subject to the preserved prerequisite and owner decisions.
+1. **Replace the software presentation as a coherent whole (R01/R21/R22).** Start from the person's task and follow it across supported public, partner and staff views to a useful outcome and recovery. A clean staff dashboard or technical trace is not a substitute for the applicant/taxpayer experience. Keep the established broader site identities and supported public-program material.
+2. **Leading adaptation candidate: the newer income/program-case journey (R02/R03/R04; J01/J02 below).** Start with the applicant's purpose, explain requested information and consent, follow submitted evidence into review, show what the applicant sees while waiting or being asked for corrections, and end with an understandable outcome and next action. Dates/proofs support this journey rather than replace it. Verify the actual public and staff UI; ranking this first is not a claim it is currently running here.
+3. **Second major candidate: VITA preparation/review and site operations (R06/R07; J03/J04).** The taxpayer must be able to understand and check the synthetic draft, correct information, give the supported document-specific consent/signature, and understand pending/rejected/completed simulation states. Pair this with the actual volunteer/coordinator experience and its consequences for service capacity. Do not imply an appointment-booking or IRS-filing service from unverified code.
+4. **Third major candidate: QC review and interpretable second-look work (R08–R12; J05).** Follow a synthetic case from intake through worker review, return/correction and the actual output. Show what a quality finding does and does not mean for the affected person. Preserve reviewer confidentiality and do not expose internal risk labels as applicant decisions. Keep integrated and standalone products distinct; do not invent a citizen QC portal or a unified engine.
+5. **Carry lifecycle, burden/cliff planning, mobile and communications through to the person (R05/R13–R15/R20; J02/J06/J07).** Renewal notices, upload failures, requests for evidence and scenario comparisons need understandable public next steps, not only staff states. The full source-supported branch coverage belongs in the journey account even where not all branches fit on the initial screen.
+6. **Connect publication, security and architecture to the experience they protect (R16–R19; J08).** Explain why a person sees a date, a request to review facts, a refusal or a privacy boundary. Keep internal-only/paused tools in their correct roles; do not invent a public settings page to satisfy this requirement.
+7. **Complete the website visitor/client journeys as well (R21–R28; J09/J10).** APS must lead from a recognizable service need through relevant evidence and a clearly scoped inquiry; the portfolio must lead from personal contribution through inspectable work to résumé/collaboration/contact. Verify public-facing completion, help, accessibility and recovery alongside technical behavior. Existing authorization gates still apply.
+
+## Public, applicant and client experience — binding recommendation amendments
+
+**This section changes the recommendations, not merely the review commentary.** Each R-row below is now incomplete without its corresponding experience requirements. There are three different people to account for:
+
+- **The service participant:** applicant, household member, taxpayer, navigator or volunteer using the demonstrated product. Their goal and actual supported experience come first, including what happens after a staff action.
+- **The operational user:** preparer, caseworker, reviewer, supervisor or program/agency client who has real work to complete. Their experience matters too; it does not replace the participant's.
+- **The website visitor:** prospective APS client, hiring/collaboration reader or technical reviewer exploring a *synthetic demonstration*. They need to follow the whole relevant story without being misled into applying for benefits, submitting a real return, contacting an agency or providing personal records.
+
+These are proposed acceptance requirements, **not assertions that every described public function already exists**. Each implemented segment must map to retained source and verified original UI. Where a handoff, notification, save/resume, correction or public outcome view is not established, expose that exact missing segment and keep the recommendation incomplete; do not silently stop at the staff screen or fabricate a successful connection.
+
+**No-invention instruction:** verify and represent the existing experience before prescribing controls, screens or transitions. “Not located/understood by this review” does not mean “not built.” If a necessary segment cannot be located or understood, name its GitHub/Replit product pair and exact known/missing paths or states for the owner to correct. Do not build a substitute, assume a gap or require a public portal for a legitimately internal product. Desired functions below are conditional on that source check, not new-feature authorizations.
+
+### Specific source/UI uncertainties to resolve with the owner when needed
+
+| Product pair | What is actually located or retained | What is not yet established for the recommendation |
+| --- | --- | --- |
+| GitHub `Nash0984/income-verification-screens` + Replit `income-verification-screens` | Retained source tree includes `public/apply.html`, `public/apply.js`, `public/consent.html`, `public/consent.js`, `public/review.html`, `public/review.js`, `public/support.html`, `public/support.js` and `src/server/routes/applicantRoutes.js`, alongside the previously cited staff `public/program-cases.html`. Tree presence alone is not behavioral or rendered-UI proof. | The exact applicant/public state-to-staff-to-applicant follow-through for the selected scenario needs verification. Do **not** describe this product as lacking public screens, use its staff page as the sole interface, or infer review/status behavior just from filenames. |
+| GitHub `Nash0984/jawnarch` + Replit `jawnarch`, standalone `artifacts/jawn-vita-efile-diy` versus integrated Portal | Retained records describe taxpayer documents/intake and VITA preparation/review/operations. The current precise source citations mainly identify filing and operations services; Portal records also identify tax surfaces. | The authoritative taxpayer-facing entry, draft/correction, signature and status screens for the chosen VITA variant are not yet pinned to a verified UI chain here. Ask the owner to identify those exact files/views if retained source cannot resolve it; do not infer their absence or mix variants. |
+| GitHub `Nash0984/jawnarch` + Replit `jawnarch`, and separately GitHub `Nash0984/qc_platform` + Replit `qc_platform` | Retained QC evidence establishes operational reviewer/analyst workflows and separate product boundaries. | Whether a selected QC output has a connected participant-facing communication/correction flow is not established here. Do not invent an applicant QC portal, display internal scores to households or assume the application is deficient for serving staff. The agency/reviewer is a legitimate direct client; explain the household consequence only as supported. |
+
+### Experience amendment for every recommendation
+
+| Recommendation | Public/applicant/client experience now required | Completion and recovery requirement |
+| --- | --- | --- |
+| R01 | Let the visitor enter by the person's task and see the actual applicant/taxpayer, partner and staff contributions within the product. Show channel/product boundaries when the story crosses one. | A reader can follow who acts next and what the person receives, without treating every artifact as a product or a role switch as authentication. |
+| R02 | Applicant understands the purpose, sample-only boundary, requested facts and evidence; can review/correct what is submitted; then sees the supported pending, action-needed or outcome state after staff review. | End with a plain-language result, reason and next step. Include missing/rejected evidence, correction/re-review and exit/help; never stop at a solver result or staff approval. J01. |
+| R03 | Person can understand which period/rules apply and why changed facts or dates require review. Technical provenance is available without making the person decipher a hash or proof. | A stale/unsupported result must not look like a current denial or zero award. Explain what can be corrected and what requires staff help. J01/J08. |
+| R04 | Person chooses what help to explore and understands any program-specific consent, information reuse, optional referral and limits. Keep each program's records/authority distinct. | Explain referral versus application versus confirmed enrollment; show the supported destination/next action and refusal/unknown state without claiming data was sent. J02. |
+| R05 | Existing recipient can understand the renewal task, deadline/source period, evidence request and notice, then see how a response or correction affects progress. | Include action-needed, missing notice/source and pending review; preserve supported review/hearing/help routes. Do not invent delivered notices, legally valid deadlines or accepted appeals. J06. |
+| R06 | Taxpayer follows intake/document review, checks the draft, corrects errors and understands the precise consent/signature and independent review involved. | A changed draft visibly requires the appropriate renewed approval; distinguish pending, rejected and synthetic completion, and provide an understandable record/next action. No real filing promise. J03. |
+| R07 | Volunteer/coordinator can understand requirements, certification, availability and assignment/capacity results. Explain how this affects a taxpayer seeking help. | Show a genuine supported assignment or refusal and recovery. If public site discovery/booking is not verified, do not pretend an appointment was made; identify that service-entry boundary. J04. |
+| R08 | Follow the affected synthetic case and the operational client's reviewer→supervisor→director task. Explain the distinction between internal QC findings and any actual participant-facing decision/communication. | Show return/rework and the supported final output. No invented applicant QC dashboard, automatic benefit change, public risk score or agency release. J05. |
+| R09 | Analyst/reviewer can inspect a real suggestion, its reason/limits, relevant evidence and comparison; a lay visitor can understand why a second look helps without assuming it decides a household's benefits. | Human findings remain distinct from model suggestions. Explain unavailable evidence and errors; preserve private/blinded information and the official-sample boundary. J05. |
+| R10 | Submitter/client can understand input requirements, row errors, accepted/rejected items and progress; corrections should not demand guessing an internal schema. | Follow a genuine supported retry/conflict into the actual stored/result state, explaining duplicate prevention and recovery without claiming a failed batch succeeded. J05. |
+| R11 | Authorized operational client can understand discovered/approved/active/unavailable model and connector states; the affected person's outcome must not silently inherit a misleading status. | Explain a blocked evaluation without translating it into ineligibility. Do not expose tenant/model controls to the applicant or claim approval activated the model. J05/J08. |
+| R12 | Operational user can understand the distinction between a forecast, learned suggestion and heuristic; the visitor sees assumptions and what action a human can actually take. | Missing data or a disabled model gets an honest unavailable/help state, not a confident household label or made-up prediction. Do not surface sensitive churn classifications as an applicant score. J05/J07. |
+| R13 | Person/counsellor explores an income or administrative-burden scenario using understandable inputs, baseline comparison, dates and assumptions; keep their ability to revise the scenario central. | Explain the practical difference, uncertainty and available next action; do not imply automatic case updates, guaranteed net income or measured real-world savings. J07. |
+| R14 | Applicant follows the real mobile capture/upload or supported alternate-file path, understands permissions and evidence status, and can tell whether the upload reached the system. | Include denied permission, unavailable connection, rejected upload and pending worker review. Do not claim offline sync, persistence or cross-device resume unless verified. J01. |
+| R15 | Person understands a request/message/document, can act through a supported channel, and knows whether a handoff was received or only prepared. Staff see the corresponding responsibility. | Include failed/undelivered/pending states and an actual supported help path; no fake calls, translations, notices or partner acknowledgements. J01/J02/J06. |
+| R16 | Program client understands source review/publication; applicant understands the date/source boundary of any result that actually uses it. Keep the internal governance UI separate. | A paused service gets an honest non-working-service description; do not invent public lookup or imply a reviewed source guarantees an accurate benefit decision. J08. |
+| R17 | Person understands why access, a consent boundary or additional review is needed; legitimate staff understand their actual permissions. Avoid exposing technical/private internals as user instructions. | Test safe denial and recovery without role impersonation, cross-tenant leakage or invented compliance. Connect the safeguard to a concrete person/task. J08. |
+| R18 | User sees a useful input/action/result and an understandable explanation of what ran, what it can conclude and who decides—not an SMT draft as the end experience. | Unknown/unsupported/timeout must not become a rejection or verified determination. Keep detailed proof optional and preserve an actual supported correction/help path. J01/J05/J08. |
+| R19 | Website visitor/client sees how architecture or requirements support a real person's journey. Keep retired/internal-only/specification tools identified as such. | Do not add a fake public-facing tool to make internal work look complete; disclose absent execution and connect the artifact to a documented task, not a fictional outcome. J08/J09/J10. |
+| R20 | Each featured program/jurisdiction example names the actual participant, task, supported channel and outcome, with its own evidence/consent/authority limits. | Broader coverage must not hide unsupported programs or turn separate applications into a single universal form. Surface the precise missing public step. J01/J02/J06. |
+| R21 | APS prospective client can recognize their problem, see the participant and staff workflow, understand deliverables/limits and make an appropriately scoped inquiry without knowing the service taxonomy. | Explain what happens next and how to recover from inquiry failure; do not present public-benefit demos as an application service or fabricate a contracted engagement. J09. |
+| R22 | Both sites make the whole journey visually followable: person's task, current stage, action, handoff, result and help. Use actual product views, not only architecture rails or staff dashboards. | Keep meaningful public and operational states reachable, readable and usable on narrow screens; do not hide the participant experience or failure states in optional technical disclosures. J01–J10 as applicable. |
+| R23 | Reader can understand Graham's contribution to people's experience and operations, follow relevant work/writing, obtain an accessible résumé and reach the appropriate contact route. | Preserve contribution/attribution, useful document content and download/read alternatives. Do not substitute a future article or unexplained benchmark for demonstrated work. J10. |
+| R24 | Every correction must improve the real visitor's ability to act: understand AI/data use, enter required information, export a record, navigate or contact without silent failure. | Include announced errors, preserved safe inputs, explicit pending/delivery uncertainty and an actionable fallback. Do not require technical knowledge to recover. J09/J10 and affected demo journey. |
+| R25 | Acceptance follows the participant and client from entry through completion, including assisted/mobile/keyboard use and meaningful wrong/missing information—not just staff happy paths. | Require the journey conditions below, paired roles and corresponding visible states; report unverified segments as incomplete. No participant research or successful outcome may be fabricated. |
+| R26 | Visitor can understand which references are learning/comparison material, why they matter to service users and which tools or affiliations are not being offered. | External links retain a clear return/context and honest access/availability. No implied partnership, endorsement, live connection or unsupported license permission. J09/J10. |
+| R27 | Reader can distinguish archived examples, current source findings and runnable demonstrations before relying on them; service participants are not shown obsolete results as current advice. | Put date/readiness/coverage limits near actions/results and offer an appropriate next step, rather than burying material qualifications in source notes. All journeys. |
+| R28 | Owner can review public, partner and staff states together; the public can eventually follow one consistent product story on both websites. | Keep acceptance and preservation tied to the whole experience. A staff-only capture, exported log or updated report cannot close the public journey. |
+
+### End-to-end journey requirements
+
+These contracts describe what the recommendations must cover, not a mandate to expose staff-only data or to build every source product inside the websites. The synthetic visitor follows the real roles; they do not gain authority by clicking a role selector.
+
+#### J01 — Applicant evidence and decision, including mobile
+
+1. **Enter:** understand the program/task, eligibility-versus-information boundary, sample scenario, privacy and supported jurisdiction/date. Do not ask the visitor to upload real income documents.
+2. **Provide:** understand each requested fact, evidence item and consent purpose; use a supported sample/capture/file route, review extraction candidates and correct errors before the appropriate submission.
+3. **Submit and wait:** distinguish selected, uploading, accepted, received-for-review and failed where the actual implementation supports those states. If waiting/resume is unsupported, say so; do not fake durable progress.
+4. **Staff/partner handoff:** follow the supported review/request-for-more-information path. Return to what the applicant can actually see/do, without exposing private worker notes or claiming a notification was delivered.
+5. **Resolve:** inspect the supported outcome, plain-language reason, applicable date and remaining action. “Unknown” or “review required” is not “ineligible.”
+6. **Recover:** include wrong/missing evidence, rejected file, permission/network failure and changed/stale facts. Preserve safe entries only where supported; show whether retry is safe and how the person can seek help or correct the record.
+
+**Acceptance:** the visitor can tell what was requested, what they supplied, who is responsible now, whether anything completed and what happens next. A solver trace or staff “approved” badge alone fails.
+
+#### J02 — Cross-program navigation and partner referral
+
+Start from the household's need, not a list of engines. Show which facts can support the next program and which require separate consent/evidence. The person understands an optional referral and can decline without a fabricated successful enrollment. Follow any supported partner handoff into a meaningful receipt/status/next step; distinguish a prepared referral from an accepted transmission. Program records remain separate. Where no verified connection exists, show the boundary instead of animating a completed multi-agency exchange.
+
+**Acceptance:** a person can explain which program/action comes next, what information would be used and whether any submission actually occurred.
+
+#### J03 — Taxpayer preparation, correction and review
+
+Follow the taxpayer's intake/documents into the synthetic draft; let the person review relevant facts/totals and request a supported correction. Explain consent and signature on the exact document, separate preparer and quality-review responsibilities, and what changes invalidate. Follow the supported queue/rejection/uncertain-send simulation back to an understandable taxpayer status and record. Keep manual document entry visible where extraction is disabled. Do not use role switching as signing authority or label a synthetic receipt as IRS acceptance.
+
+**Acceptance:** show both a successful supported synthetic path and a changed-document/review-required path. The taxpayer knows whether they signed the current version, whether it was actually filed (it was not in this public demo), and how to respond.
+
+#### J04 — Tax-assistance service operations
+
+Follow the real volunteer/coordinator task: required qualifications, verified certification, site assignment, capacity/refusal and supported correction. Connect the result to what a taxpayer seeking assistance can reasonably expect without inventing public booking, availability guarantees or a completed appointment. If a real site-discovery/public-entry view is selected, verify it and follow its supported next step; otherwise record that missing link explicitly.
+
+**Acceptance:** volunteer/coordinator has a usable result or reasoned refusal; the public story explains service access honestly rather than ending at a staffing metric.
+
+#### J05 — QC intake, review and accountable finding
+
+Follow the operational client's synthetic case/batch through understandable validation, results, review, return/correction and supported sign-off/output. Make learned suggestions, procedural checks, model readiness and human findings distinguishable. Explain how the represented household could be affected **without** claiming QC itself makes an eligibility decision. Where an actual participant-facing correction/communication path is in scope, trace its real source/UI; otherwise mark it outside the demonstrated system, not silently complete.
+
+**Acceptance:** demonstrate at least a supported input problem/retry and a human-review/rework path alongside the ordinary case. Do not expose blinded/sensitive internal fields to the applicant or fabricate official sampling, live persistence, agency transmission or a unified QC product.
+
+#### J06 — Recipient renewal, evidence requests and notices
+
+Begin with what a current recipient needs to understand or respond to. Follow the supported renewal/evidence/notice path into staff review and back to the person's status or next action. Make missing-source/notice delivery and pending review visible. Explain the supported correction/help/review route; do not claim legal notice validity, deadlines, hearing acceptance or live agency data from citations or screen names.
+
+**Acceptance:** where the original product supports a participant response, the person knows what action is needed, how to respond and whether it has been received. Locate that actual experience rather than inventing it. A staff-only lifecycle tool must instead clearly identify its real client, supported communication boundary and unresolved downstream link.
+
+#### J07 — Counselling and planning
+
+Person/counsellor starts with an understandable baseline and changes a supported scenario such as income/hours or administrative steps. Show the actual comparison, affected assumptions, period and uncertainty; let the person revise it. Explain the practical implication and supported next action without changing their real case. Missing program data must not become zero assistance or a guaranteed net-resource estimate.
+
+**Acceptance:** the person can explain what changed, what remains unknown and what to check next. A colourful chart, risk label or composite score alone fails.
+
+#### J08 — Governance and safeguards as experienced by people
+
+For a real applicant-facing result, explain source/date, data control, pending review or unavailable authority in ordinary language. For the operational client, show only the actual governed role, source/model state and permitted task. Keep private administrative and paused services separate; connect their engineering to the public task they protect rather than inventing a public control panel.
+
+**Acceptance:** a person can tell why the system refused or deferred and what legitimate action is available. Approved source/model, published state and accurate participant decision are not interchangeable.
+
+#### J09 — APS prospective-client journey
+
+Home helps a prospective client recognize a need affecting people and staff. Services explains relevant work, method, deliverables, boundaries and engagement route without requiring them to classify the problem first. Demos lets them follow the participant's experience and the operational handoffs, with optional technical evidence. About supplies attributable credibility. Contact permits a non-sensitive inquiry, accessible validation, honest pending/result and practical recovery. Explain the next human scoping step without promising an unimplemented response time, automatic contract or actual public-benefit service.
+
+**Acceptance:** a client understands what APS could help accomplish for whom, what they would receive, what is not promised and how to take the next step. A technical demo that never returns to their service problem is incomplete.
+
+#### J10 — Personal portfolio visitor journey
+
+Home introduces Graham's contribution and connects leadership, public programs and building software. Work follows real participant/operational journeys and makes authored decisions inspectable. Writing/Résumé provide attributable depth and usable documents. Contact distinguishes employment/collaboration from an APS engagement, with an understandable outcome and recovery. A reader can return from a demo/source detail without losing the case-study context.
+
+**Acceptance:** a hiring/collaboration reader can explain both what the software lets people do and what Graham built or led. They need not interpret raw proofs, read every disclosure or mistake the portfolio for an application/filing service.
+
+### Required whole-experience acceptance
+
+For **each applicable recommendation**, the existing page/section/state record must contain:
+
+1. Named participant, operational user and website audience; their purpose and supported entry route.
+2. Public inputs, explanations, consent/control and safe synthetic-data boundary.
+3. Public, partner and staff states in actual order, including what each role can and cannot see.
+4. Visible outcome, useful reason, receipt/status where supported and a clear next action.
+5. Wrong/missing information, unavailable service, pending/uncertain result, correction/rework and help/exit.
+6. Evidence for any persistence, notification, cross-channel handoff or actual external action; no invented connections.
+7. Readable visual hierarchy and understandable wording through the whole flow, with mobile, keyboard, focus/error/status announcements and other applicable accessibility checks.
+8. Source/UI identity for every demonstrated segment and an explicit unresolved disposition for any missing one.
+
+An internal-only recommendation satisfies this by naming the legitimate internal client and its participant-facing consequence/limit—not by inventing applicant functionality. No recommendation passes merely because its backend works or its staff view looks polished. These conditions add to, rather than replace, the engineering, factual, visual, commercial and owner-acceptance requirements.
 
 ### Why this is more than a graphical refresh
 
@@ -122,8 +259,8 @@ The gap is between authored system behavior and what the visitor can meaningfull
 
 | Gate | What is not established | Consequence now, not an implied pass |
 | --- | --- | --- |
-| **U01 — Original UI** | Running or verified rendered original-product screens/states for selected web/mobile journeys. | Recommend the experience overhaul, but do not claim visual fidelity or approve a final adaptation layout from website captures/integration results. |
-| **U02 — Safe reusable contract** | Which exact source modules, dependencies and isolated synthetic persistence can run in the public target without altering semantics. | Do not silently replace them with invented logic. Identify the exact adapter contract after scope/prerequisite authorization; block any journey whose meaningful result cannot be preserved. |
+| **U01 — Original UI** | Running or verified rendered original-product screens/states for each selected public/applicant/taxpayer, partner and staff segment, including outcome and recovery. | A staff screen alone does not establish the full public experience. Do not claim visual fidelity or approve a final adaptation layout from website captures/integration results; identify the missing role/state explicitly. |
+| **U02 — Safe reusable contract** | Which exact source modules, dependencies and isolated synthetic persistence can run in the public target without altering semantics, including supported public↔staff handoffs and statuses. | Do not silently replace them with invented logic or a fake notification. Identify the exact adapter contract after scope/prerequisite authorization; block any journey whose meaningful public and operational results cannot be preserved. |
 | **U03 — Lifecycle and breadth** | Full behavior behind some renewal/hearing/training/cliff/admin UI summaries and their connected endpoints. | Include their evidenced engineering/domain breadth; keep them secondary candidates, not promised executable demos or claims of absent functionality. |
 | **U04 — Tax execution boundary** | Current-year completeness and authorized IRS transport; a faithful safe signature/reviewer execution model for the adaptation. | Show document/review/operations engineering only within a verified synthetic path. Never advertise actual filing or hide missing transport. |
 | **U05 — QC scope** | Safely runnable evaluator/model/parameter path, tenant activation and exact integrated-versus-standalone public contract. | Preserve known source limitations. Do not demonstrate a misleading verified outcome, imply approved means active, or enable an unapproved native connector. |
@@ -132,7 +269,7 @@ The gap is between authored system behavior and what the visitor can meaningfull
 | **U08 — Paused governance services** | Working policy-publication business runtime and complete deployed authority/tenant enforcement. | Present architecture/source evidence, not a functioning live service; do not unpause or repair the source product here. |
 | **U09 — Public source and data release** | Which private code excerpts/captures can be publicly distributed safely. Authorship is already owner-confirmed and is not reopened. | Private citations can support owner review; public examples need cleared material. Do not expose private records, credentials, operational data or unreviewed third-party code. |
 | **U10 — Demo prerequisite and approval** | Completion/acceptance of the original mapping or an explicit permitted change to the stricter demo gate; approval of exact adaptation scope. | Finish this recommendation reconciliation, but do not treat website-review authorization as permission to implement the gated demos. Surface the decision without reviving archived work automatically. |
-| **U11 — Final website verification** | Remaining mandatory accessibility/performance/export/child-state results and post-edit whole-site coherence. | Task 99 cannot be declared fully done or publishable while required checks or accepted exceptions remain unresolved. |
+| **U11 — Final website verification** | Remaining mandatory accessibility/performance/export/child-state results, whole-experience acceptance above and post-edit whole-site coherence. | Staff/engine happy-path proof does not close applicant, taxpayer or client experience. Task 99 cannot be declared fully done or publishable while required checks or accepted exceptions remain unresolved. |
 
 ## Coverage account for this bounded reconciliation
 

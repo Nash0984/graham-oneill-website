@@ -74,3 +74,9 @@ Recommendation completeness requires connecting material retained findings to ex
 **Why:** The owner rejected provisional recommendations supported only by indexing totals and asked for a comprehensive final disposition of the relevant evidence within the website task.
 
 **How to apply:** Reuse retained parent findings and later qualifications; explain what each warrants and why. Account for evidence that broadens or contradicts the shortlist. Separate completed recommendation reconciliation from unresolved source/UI/authorization gates, implementation and acceptance; do not restart exhaustive software assessment to answer a bounded website question.
+
+Every recommendation must cover the appropriate public/applicant/taxpayer or operational-client experience, not only internal staff screens, engines or technical outputs.
+
+**Why:** The owner explicitly said omitting the full public/client experience makes recommendations incomplete and commanded a correction to the recommendations themselves.
+
+**How to apply:** Follow actual entry, inputs/consent, paired roles/handoffs, understandable outcome, correction/help and recovery. Include the websites' own prospective-client and personal-reader journeys. Do not invent controls, screens, notifications or connections. An unlocated view is not an absent feature: name the exact product/path/state uncertainty for owner direction. Legitimately internal tools need their real client and participant-impact boundary, not a fabricated applicant portal.

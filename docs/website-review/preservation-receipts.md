@@ -8,6 +8,8 @@ The existing repository briefs, detailed site reports, cross-site conclusions an
 
 The subsequent bounded evidence reconciliation is also now in the existing records: R01–R28, input dispositions and U01–U11. Those additions likewise require a new verified external revision; old snapshot receipts are not rewritten to imply they already contained them.
 
+The later owner-directed public/client-experience correction amends all R01–R28, adds J01–J10 and identifies exact source/UI uncertainties without inventing absent functionality. The repository briefs and detailed reports include it; existing external snapshots do not yet.
+
 ## Portfolio and cross-site addition
 
 The later owner-authorized portfolio review and cross-site assessment are preserved **without copying or replacing the existing LLC package**.
