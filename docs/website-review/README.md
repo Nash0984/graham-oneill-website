@@ -2,7 +2,7 @@
 
 ## Bottom line
 
-The owner authorized **review with evidence limits** on 14 November 2026. This changes the starting prerequisite for this review; it does not complete or certify the original exhaustive software assessment. Work is proceeding page by page. No website implementation changes have been made in this review yet.
+The owner authorized **review with evidence limits** on 14 November 2026. This changes the starting prerequisite for this review; it does not complete or certify the original exhaustive software assessment. Work is proceeding page by page. APS-01 has received routine navigation/focus and color-contrast corrections; proposed copy and content grouping remain unapplied.
 
 ## Authorization and evidence boundary
 
@@ -15,17 +15,17 @@ The owner authorized **review with evidence limits** on 14 November 2026. This c
 
 ## Current position
 
-**APS-01 / Home / Whole-page findings and proposed copy.**
+**APS-01 / Home / Shared header accessibility and technical verification.**
 
-Phase: assessment and proposal. Complete-page source reading and a desktop full-page visual baseline are recorded. A 390px capture covers the initial viewport only. No browser interactions, assistive-technology checks, full responsive certification or final performance measurements have been completed.
+Phase: routine remediation and focused verification. Source assessment, seven targeted tests, TypeScript, scoped ESLint, route HTTP checks and visual captures are recorded. Interaction testing, assistive-technology coverage and final performance measurements remain open. The owner said “I don't know yet” about the copy proposal; that is not approval.
 
-Next: obtain the consequential home-page copy/presentation decision, then apply authorized changes and verify. Do not describe this page or the overall review as complete.
+Last completed: static responsive inspection and focused engineering checks for the routine fixes. Next: resolve the deferred editorial decision and complete the remaining interaction/acceptance gates, including consolidated final verification where specified. Do not describe the page or overall review as complete, or move to APS-02 as though APS-01 were accepted.
 
 ## Review index
 
 | Reference | Page | Inspection | Remediation | Verification | Owner review |
 | --- | --- | --- | --- | --- | --- |
-| [APS-01](aps-01-home.md) | Home | Source and limited visual assessment | Proposed | Incomplete | Awaiting decision |
+| [APS-01](aps-01-home.md) | Home | Source and recorded multi-width visual assessment | Routine fixes implemented; copy deferred | Focused checks passed; interactions/final checks open | Not accepted; editorial decision deferred |
 | APS-02 | Services | Not started | Not started | Not started | Not presented |
 | APS-03 | About | Not started | Not started | Not started | Not presented |
 | APS-04 | Demos | Not started | Not started | Not started | Not presented |
@@ -50,3 +50,4 @@ Screenshots are generated evidence under `generated-artifacts/website-review/`, 
 ## Change record
 
 - 2026-11-14: Recorded the explicit evidence-limited authorization, restored retained corpus bytes, established the sequential review index and began APS-01 without changing public copy.
+- 2026-11-14: Retained unapproved copy, implemented APS shared-header focus/menu safeguards and a lighter USWDS gold for small hero text, and documented passing focused checks separately from open interaction/owner gates.

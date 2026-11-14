@@ -20,7 +20,7 @@ Route: `/` in the APS artifact. Actual primary navigation order is Services, Dem
 
 | Reference | Component / content | Observation and disposition | Verification / decision |
 | --- | --- | --- | --- |
-| APS-01/S01 | Header, custom mark, wordmark, primary links | Desktop identity and four short labels are legible; retain custom mark and basic header. Source includes skip link and route focus handling. | Mobile capture does not show the header; distinguish actual visibility/scroll behavior before diagnosing. Menu, focus restoration, Escape, overlay and asset behavior still need targeted checks. No keyboard pass claimed. |
+| APS-01/S01 | Header, custom mark, wordmark, primary links | Desktop identity and four short labels are legible. Retained custom mark/basic header. Added expanded/control relationships, named navigation, mobile focus containment, Escape/overlay closing, background scroll lock and desktop resize cleanup. Corrected mount-effect replay behavior and coordinated route focus with trap deactivation. Removed the main element's explicit outline suppression. | Header is visible in later 320/430/768/1440px captures. TypeScript/ESLint pass. Runtime menu, focus restoration, Escape and resizing still require interaction checks. No keyboard pass claimed. |
 | APS-01/S02 | Metadata, audience line, headline and hero copy | Headline focuses on inspecting rules, while the service offer covers operations and software. Hero includes founder name/years contrary to confirmed placement rules and spends substantial space on limitations. Propose coherent rewrite below. | Positioning/wording decision required. Preserve truthful limits without implying that real software work is only small illustrative widgets. |
 | APS-01/S03 | Hero Contact and Services actions | Two actual router links with clear action labels; preserve both and their routes. | Static route wiring inspected; destination interactions not exercised. |
 | APS-01/S04 | Three service summaries and icons | Each currently rendered service is accounted for: program operations, source-linked requirements and traceable prototypes. No fixed “three services” promise. Retain the scope and all three entries. | Service-level wording needs reconciliation at APS-02, including the narrow prototype description. Do not silently expand services or claims. |
@@ -74,10 +74,30 @@ Keep all five current figures, contexts and citations. Recommend three primary r
 
 ### F03 — Verification still open
 
-Do not call this page responsive, accessible, performant or complete based on these captures. Mobile header visibility needs a targeted check; full phone/tablet content, keyboard/focus/menu behavior, long currency values at narrow widths, link destinations, contrast and final performance remain unverified.
+Do not call this page fully responsive, accessible, performant or complete based on captures. Updated static findings and remaining interaction/performance checks are recorded below.
+
+### F04 — Small gold text needs stronger contrast
+
+The existing gold `#ffbe2e` has a 3.86:1 contrast ratio against the hero's opaque teal endpoint, below the 4.5:1 normal-text target. That is a conservative endpoint calculation, not a measurement of every rendered gradient pixel.
+
+Implemented a hero-only eyebrow override using USWDS `gold-10v` (`#ffe396`), retaining the original gold for buttons and decorative accents. The new text token meets 4.5:1 against both opaque gradient endpoints. No headline or service copy changed. Also corrected theme comments that confused WCAG's enhanced 44px target guidance with the AA criterion and implied token configuration alone guaranteed accessibility.
+
+## Focused verification checkpoint — 14 November 2026
+
+- **Passed:** APS TypeScript check; scoped ESLint for the changed layout/test; `git diff --check`.
+- **Passed:** seven targeted tests (five existing editorial/evidence tests and two new color-token regression tests). The color checks use WCAG relative luminance, including hero endpoints, light-surface text and CTA combinations. They do not replace a rendered accessibility audit.
+- **Passed with limited meaning:** GET requests to `/`, `/services`, `/demos`, `/about`, `/contact`, `/privacy`, `/terms` returned HTTP 200 in development. SPA shell availability does not prove client rendering or destination functionality; no forms or live AI calls were made.
+- **Visual:** 320px full-page pre-fix capture showed all content with no apparent page-width clipping; the long refund amount extends beyond its preferred inner padding but stays inside its card. A 430px full-page post-fix capture showed header, hero, all three service cards, all five result cards, process, CTA and footer. At 768px and 1440px, post-fix initial-view captures show the appropriate collapsed/desktop header and legible hero/actions. These are static captures, not zoom/keyboard/touch tests. Earlier desktop full-page evidence remains the lower-page baseline; the final focus-coordination refinement did not change visible layout.
+- **Recorded captures:** `aps-01-320-before.jpg`, `aps-01-430-technical.jpg`, `aps-01-tablet-technical.jpg`, `aps-01-desktop-technical.jpg`, all under `generated-artifacts/website-review/`.
+- **Runtime:** APS workflow restarted after changes and served the captured page without browser-console errors. An existing Sass `mixed-decls` deprecation-warning configuration remains; it is not an application crash. Previously completed broad workflow checks were visible in historical logs but were not rerun or presented as validation of these new edits.
+- **Technical directions:** inspected the installed React-USWDS header/menu implementation, which supplies styling/close controls but not the missing focus/Escape behavior; inspected the installed focus-trap-react guidance on a real DOM container and StrictMode. No new dependency was added. State is not changed from trap activation/deactivation callbacks.
+- **Shared impact:** the header fix applies to every APS route. All affected instances must be revisited in their scheduled page checks and the final shared-navigation journey; this is not acceptance of those pages.
+- **Open:** actual menu open/close/Tab/Shift+Tab/Escape/overlay/route/resize behavior; skip-link focus and focus visibility; zoom/reduced motion; full-tablet lower-page inspection; assistive-technology checks; final rendered contrast audit and baseline/final performance conditions. Consolidate applicable browser journeys as required by the plan rather than launching a full browser pass per page.
+
+The proposed F01/F02 wording and grouping are **deferred, not approved** following the owner's “I don't know yet.” Retain current copy pending direction. The later instruction to follow the task plan authorized continued planned technical review; it was not approval of the proposed text.
 
 ## State and next action
 
-Inspection: full page source and desktop baseline reviewed; limited phone visual review. Remediation: proposed, not implemented. Verification: incomplete. Owner acceptance: awaiting consequential copy/grouping decision.
+Inspection: full-page source plus the recorded static multi-width coverage. Remediation: routine technical fixes implemented; F01/F02 proposals unapplied. Verification: focused checks passed, interaction/final checks incomplete. Owner acceptance: not accepted; consequential copy/grouping decision deferred.
 
-Next: obtain agreement on F01/F02, then implement authorized corrections and carry out focused checks before page acceptance. No website code, tests, dependencies or runtime configuration have changed at this checkpoint.
+Next: complete the remaining applicable verification gates and resolve F01/F02 before page acceptance. Remain at APS-01 with exceptions visible. No dependencies, backend behavior, product claims, submissions or production configuration changed.
