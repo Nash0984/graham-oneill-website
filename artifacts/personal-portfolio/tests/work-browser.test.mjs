@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { spawn } from 'node:child_process';
 import { resolve } from 'node:path';
@@ -10,8 +10,7 @@ import { chromium } from 'playwright';
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
 const chromiumPath =
   process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
-  process.env.CHROMIUM_PATH ||
-  (existsSync('/repl/tools/bin/chromium') ? '/repl/tools/bin/chromium' : undefined);
+  process.env.CHROMIUM_PATH;
 
 let serverProcess;
 let browser;
@@ -81,6 +80,17 @@ test.after(async () => {
   }
 });
 
+async function waitForMenuState(page, expanded, focusTarget = null) {
+  // A route heading can render before React's route-change effect closes the
+  // menu and transfers focus. Observe the outcome; do not sleep or retry tests.
+  await page.waitForFunction(({ expanded, focusTarget }) => {
+    const menu = document.querySelector('[data-testid="button-menu"]');
+    const focus = focusTarget === 'main' ? document.querySelector('main') : menu;
+    return menu?.getAttribute('aria-expanded') === String(expanded)
+      && (!focusTarget || document.activeElement === focus);
+  }, { expanded, focusTarget }, { timeout: 3_000 });
+}
+
 test('mobile navigation opens, closes with Escape, and remains keyboard accessible', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   try {
@@ -94,16 +104,19 @@ test('mobile navigation opens, closes with Escape, and remains keyboard accessib
 
     await menu.focus();
     await page.keyboard.press('Enter');
+    await waitForMenuState(page, true);
     assert.equal(await menu.getAttribute('aria-expanded'), 'true');
     assert.equal(await nav.isVisible(), true);
 
     await page.keyboard.press('Escape');
+    await waitForMenuState(page, false, 'menu');
     assert.equal(await menu.getAttribute('aria-expanded'), 'false');
     assert.equal(await menu.evaluate((element) => element === document.activeElement), true);
 
     await menu.press('Enter');
     await page.getByTestId('link-nav-writing').click();
     await page.getByRole('heading', { name: 'Writing' }).waitFor();
+    await waitForMenuState(page, false, 'main');
     assert.equal(await menu.getAttribute('aria-expanded'), 'false');
     assert.equal(await page.locator('main').evaluate((element) => element === document.activeElement), true);
   } finally {
