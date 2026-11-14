@@ -42,4 +42,4 @@ npm install --prefix "$ci_tools/pnpm" --ignore-scripts --no-audit --no-fund "pnp
 export PATH="$ci_tools/pnpm/node_modules/.bin:$PATH"
 node --version
 pnpm --version
-pnpm run check:node-runtime
+node scripts/check-node-runtime.mjs

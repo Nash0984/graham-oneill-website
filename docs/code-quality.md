@@ -89,9 +89,11 @@ previous workflow's behavior.
 
 The `ci/semaphore-quality` branch is excluded from previews on both Cloudflare
 Pages projects; production `main` and previews for other branches are unchanged.
-Do not push the unpublished local application changes to `main` just to enable
-CI. Main-branch activation and weekly scheduling need the pipeline files to be
-present there through the separately authorized release process.
+Do not push unpublished local application changes to `main` just to enable CI.
+The owner separately authorized a CI-only merge: its isolated main-based branch
+contains only the pipeline, CI helpers, Node validator and CI documentation.
+The merge retains Cloudflare's specific deployment-skip marker, not Semaphore's
+CI-skip marker. See the verification record for main-run and weekly-task status.
 
 GitHub's protection/ruleset APIs currently return a private-repository plan
 restriction even with repository administrator access. Reported CI statuses
