@@ -13,10 +13,14 @@ not proof of a successful run or an enforced merge restriction.
 ## Run the same checks locally and in CI
 
 Use Node 26 and pnpm 10.26.1. The `.nvmrc` and root `packageManager` select the
-package-manager version. Do not use npm or regenerate the dependency graph.
+package-manager version. Do not use npm to install workspace dependencies or
+regenerate the dependency graph. The isolated CI tool bootstrap is not a
+workspace install.
 
 ```sh
 pnpm install --frozen-lockfile
+# Ubuntu runner prerequisites for existing PDF/archive tests:
+# sudo apt-get update && sudo apt-get install --yes poppler-utils unzip
 # On a fresh Linux CI runner, install the browser matching the locked Playwright:
 pnpm --filter @workspace/personal-portfolio exec playwright install --with-deps chromium
 pnpm run ci

@@ -7,6 +7,10 @@ case "${1:-}" in
     source scripts/ci/setup-node.sh
     pnpm install --frozen-lockfile
     if [[ "$1" == "quality" ]]; then
+      # Existing PDF/content tests execute these tools as separate processes.
+      # Install them on the ephemeral Ubuntu runner, never in the shipped app.
+      sudo apt-get update
+      sudo apt-get install --yes --no-install-recommends poppler-utils unzip
       pnpm --filter @workspace/personal-portfolio exec playwright install --with-deps chromium
       pnpm run ci
     else
