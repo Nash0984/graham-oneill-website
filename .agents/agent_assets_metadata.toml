@@ -182,3 +182,17 @@ mtime_ms = 1794669484548
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/580e0ec0-0d25-4732-beb3-13ecd1402fd1/b8a7c2e4-8dce-4161-9eb6-0b0c4b2bc603"
 storage_version_token = "1794669738220944"
 content_type = "text/html"
+
+[[outputs]]
+id = "BfPhiUZMZ-Xc3mq9_EEP4"
+uri = "file://docs/website-review/retained-evidence-cross-reference.md"
+type = "text"
+title = "Website recommendations linked to retained evidence"
+description = "Updated existing review record: 28 recommendations, source dispositions, prioritized redesign scope and 11 explicit evidence or authorization gates."
+logical_id = "7a697187-a4da-458e-b74c-e7e30e79274f"
+content_hash = "sha256:93209698bf8578a4542e5e34f44c2183fac2912229f3af12e19aeada3eac600b"
+size = 46435
+mtime_ms = 1794677307349
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/7a697187-a4da-458e-b74c-e7e30e79274f/0d47c520-645e-4517-9c29-95317546c3ed"
+storage_version_token = "1794677339401293"
+content_type = "text/markdown"

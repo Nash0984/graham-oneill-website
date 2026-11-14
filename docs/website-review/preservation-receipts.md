@@ -6,6 +6,8 @@
 
 The existing repository briefs, detailed site reports, cross-site conclusions and delivery index now incorporate the task-wide adequacy findings and the owner's openness to complete software/demo redesign. The external files below predate those revisions. Their original hashes and receipt scope remain unchanged; **these later report updates are not yet claimed included in Drive or Miro**. A revised copy requires its own successful write/readback before being described as current externally.
 
+The subsequent bounded evidence reconciliation is also now in the existing records: R01–R28, input dispositions and U01–U11. Those additions likewise require a new verified external revision; old snapshot receipts are not rewritten to imply they already contained them.
+
 ## Portfolio and cross-site addition
 
 The later owner-authorized portfolio review and cross-site assessment are preserved **without copying or replacing the existing LLC package**.

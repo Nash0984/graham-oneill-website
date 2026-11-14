@@ -21,7 +21,9 @@ The existing briefs and detailed reports incorporate this reconciliation. This i
 
 **Owner direction on redesign:** the owner agrees the software presentation needs redoing and welcomes recommendations for a complete redesign of the software/demo experience. Do not preserve the current cards, atlas, interaction structure or demo selection merely because they exist. Preserve useful evidence and actual application capabilities; propose coherent, source-faithful working journeys integrated into each site's purpose. This is not an instruction to rebuild the underlying products or a waiver of source-fidelity, safety and prerequisite gates.
 
-**Recommendation completeness is not established.** Extensive retained evidence was indexed and selectively read, not all historical bodies fully reconciled. Specific website defects and underrepresentation findings are supported; the completeness and prioritization of the proposed redesign opportunities remain provisional. See the [existing evidence cross-check's coverage finding](retained-evidence-cross-reference.md#recommendation-coverage-and-confidence). Reconcile relevant retained findings to recommendations before calling a final scope comprehensive; do not substitute record counts for understanding.
+**The bounded recommendation reconciliation is now recorded:** [R01–R28](retained-evidence-cross-reference.md#evidence-to-recommendation-decisions) connect the material findings from 66 retained parent records and nine newer retained income-product documents to explicit change, retain, demonstrate or do-not-claim decisions. The same record accounts for every input, prioritizes the recommendations and exposes U01–U11 as unresolved evidence/authorization gates with concrete consequences. This replaces the earlier “reconcile later” recommendation limitation for that declared evidence set; it does not claim all historical/source material has been assessed or the task is complete.
+
+**Recommended software redesign:** replace the current arrangement with real-product, task/result-led journeys. Lead adaptation consideration with the newer income/program-case evidence-to-decision workflow; pair VITA preparation/review with site administration; and show QC human review and interpretable second-look behavior without merging different QC engines. Lifecycle, mobile, communications, administrative burden, cliff/planning and model governance provide meaningful depth—not an automatic extra card per capability. Preserve paused publication/internal architecture as engineering evidence rather than advertising live services. See the [prioritized scope and exact boundaries](retained-evidence-cross-reference.md#recommended-redesign-scope-and-priorities).
 
 ## Bottom line
 
@@ -105,6 +107,8 @@ Local captures and generated deliverables remain under `generated-artifacts/webs
 
 ## Change record
 
+- 2026-11-14: Completed the bounded retained-finding-to-recommendation reconciliation in the existing evidence cross-check: R01–R28, source/record dispositions, prioritized redesign scope and U01–U11 decision consequences. Updated both briefs and detailed site/cross-site recommendations. No source-application assessment restart or demo implementation; external copies require a verified later revision.
+
 - 2026-11-14: Incorporated the task-wide adequacy findings into both existing owner briefs, detailed site reports and cross-site conclusions. Distinguished substantial assessment/preservation from incomplete child-state closure, real demos, redesign, verification and acceptance; corrected stale portfolio/cross-site status. Existing external packets remain earlier snapshots pending a verified revision.
 
 - 2026-11-14: Recorded the ordered whole-portfolio assessment and controlled browser results, cross-site voice/purpose stress test and bounded reuse of retained evaluations. Qualified earlier design-record completion claims; preserved the new packet with Drive checksums and Miro readback. No new app changes; owner decisions and original-product screen/fidelity gates remain open.
@@ -160,9 +164,9 @@ The source register's recorded current-checkout path, `generated-artifacts/repos
 
 A content-based lookup found 140 matching retained document occurrences in 55 exact-content groups. This is an index/reuse result, **not** 140 new semantic reviews or proof that all 55 groups have been fully assessed. Byte-identical mirrors were linked rather than counted as different findings; nonidentical records were not discarded as duplicates.
 
-### Remaining interpretation work
+### Public expansion boundary after reconciliation
 
-The retained product documents describe a substantially broader application than the public income fixture: staff/applicant access, consent, signed partner records with staff review, source-linked rules/MCP, agency isolation, support and administrative interfaces. Relevant UI markup/styles and proposed research/evaluation material were included in triage. Critical claims still need reviewer reconciliation against actual implementation and recorded execution evidence before public expansion.
+The retained product documents describe a substantially broader application than the public income fixture: staff/applicant access, consent, signed partner records with staff review, source-linked rules/MCP, agency isolation, support and administrative interfaces. Their website implications are now reconciled in [R01–R28](retained-evidence-cross-reference.md#evidence-to-recommendation-decisions), including all nine newer retained research documents. Proposed execution, visual-fidelity and public-release claims still require the specific implementation/UI/authorization evidence in U01–U11; document reading does not supply that proof.
 
 Older brainstorm/readiness statements conflict with later product documentation in places; do not carry forward claims such as “no sign-in” when later source describes staff authentication. Quantitative engine-test-kit claims appear in a draft offer and differ in precision from the README's rounding discussion; no new benchmark was executed or independently reproduced. Do not publish those figures as newly verified results.
 

@@ -94,6 +94,8 @@ Browser observations exercised all five disclosures; topic membership/counts 5/2
 
 ### S04: software crosswalk and explorer
 
+**Replacement recommendation after retained-finding reconciliation:** [R01–R28](retained-evidence-cross-reference.md#evidence-to-recommendation-decisions) account for 66 parent records and nine newer retained income-product documents, with source depth, actual change/retain/demo decisions and U01–U11 consequences. Replace the assumption that these four cards define the strongest or complete story. Lead with real evidence-to-decision behavior, document-bound VITA preparation/review and site operations, and distinct QC/learned second-look work. Add lifecycle/mobile, burden/planning, intake and governance depth where it makes a coherent journey, not a new product card for every feature. Preserve internal/paused work as engineering evidence. This closes the bounded recommendation connection, not the source-application assessment, UI verification or implementation gates.
+
 Read all three crosswalk paragraphs connecting tax-site navigators, QC reviewer attention and explainable SNAP calculation to code. The relationship is plausible and useful; it does **not** prove that the historic programs ran these later applications.
 
 **PORT-F02, confirmed requirement shortfall:** `src/components/software-demos.tsx` implements four portfolio-local illustrations. It does not import or call the original engines. The “Illustration” notice says exactly that. The prior implementation choice conflicts with the owner's real-working-software requirement even though its disclosure and UI tests can pass. This is not fixed by removing the warning, renaming it “interactive” or making the panels more attractive.

@@ -68,3 +68,9 @@ A complete redesign of the websites' software/demo experiences is an acceptable 
 **Why:** The owner explicitly agreed that this presentation needs redoing and asked not to constrain recommendations to incremental polish.
 
 **How to apply:** Recommend the extent justified by usefulness, coherent visual/workflow design and real source-supported behavior. Preserve actual capabilities and evidence; do not treat this as authorization to rebuild underlying products, invent functionality or waive demo prerequisites.
+
+Recommendation completeness requires connecting material retained findings to explicit change, retention, demonstration or exclusion decisions, with unresolved understanding made visible.
+
+**Why:** The owner rejected provisional recommendations supported only by indexing totals and asked for a comprehensive final disposition of the relevant evidence within the website task.
+
+**How to apply:** Reuse retained parent findings and later qualifications; explain what each warrants and why. Account for evidence that broadens or contradicts the shortlist. Separate completed recommendation reconciliation from unresolved source/UI/authorization gates, implementation and acceptance; do not restart exhaustive software assessment to answer a bounded website question.

@@ -16,7 +16,9 @@ The next scope must address both websites' confirmed corrections and consequenti
 
 **Owner direction:** recommend a complete redesign of the software/demo experience where justified, rather than assuming the present cards, atlas or scripted interactions should survive. The replacement must demonstrate real application behavior and fit the portfolio's full narrative; this is not permission to invent new engines or skip source/UI verification.
 
-**Recommendation coverage:** the retained evidence was extensively indexed but only selectively read/reconciled. The observed website defects and underrepresentation conclusion are supported; the candidate journeys are not yet established as exhaustive or the strongest final selection. The [existing evidence cross-check](retained-evidence-cross-reference.md#recommendation-coverage-and-confidence) now records this additional limitation and the bounded reconciliation needed before claiming a comprehensive redesign scope.
+**The bounded evidence reconciliation is now delivered in the existing record:** [R01–R28](retained-evidence-cross-reference.md#evidence-to-recommendation-decisions) connect 66 retained parent records and nine newer retained income-product documents to concrete recommendations. Every input is accounted for; U01–U11 identify unresolved decisions and their consequences. This supersedes the earlier “reconcile later” limitation for that declared set, not the original exhaustive software-assessment limits.
+
+**Recommended replacement:** concise software entry on Home; meaningful real-product journeys on Work. Lead with the newer evidence-to-decision workflow, then VITA preparation/review plus site operations and distinct QC/second-look work. Integrate mobile, renewals, burden/planning, communications and model governance as justified depth. Keep architecture, provenance and paused services inspectable without pretending they are live products. The source-backed selection, original UI and safe execution still need the preserved implementation gates.
 
 ## What needs attention
 

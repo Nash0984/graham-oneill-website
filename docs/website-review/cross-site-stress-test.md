@@ -108,6 +108,8 @@ The recognizable voice is concrete verbs, practical explanation, proportionate c
 
 **Owner direction:** a complete redesign of both software/demo experiences is a legitimate recommendation. Do not force either site to retain its current component arrangement, or copy the same sales narrative across both. Shared underlying capabilities, actual executing logic and evidence must remain consistent; company engagement versus personal contribution should determine presentation. This does not waive the original software-evidence/demo prerequisite.
 
+**Concrete cross-site recommendation:** use the [R01–R28 source-backed decisions](retained-evidence-cross-reference.md#evidence-to-recommendation-decisions) as the common capability account. The portfolio explains authored choices and inspectable technical behavior; APS explains the operational problem, accountable workflow and engagement relevance. An evidence-to-decision journey, VITA preparation/operations and QC review/second-look are the leading adaptation recommendations, not three new products or a permanent cap on coverage. Broader lifecycle/mobile/planning/governance work must not vanish merely because the initial demos are bounded. Internal/paused services and empirical limits must be described consistently. U01–U11 are explicit blockers/qualifications, not permission to invent missing functionality.
+
 Before final task acceptance:
 
 1. Owner decides material positioning, structure and software adaptation proposals.

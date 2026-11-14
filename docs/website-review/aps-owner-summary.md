@@ -56,7 +56,7 @@ These are targeted source findings, not newly executed original-product tests or
 
 **Original screens remain an open gate.** They must come from a running actual application or a verified rendering/capture of its implemented UI. Integrations, evaluation documents, external examples and LLC screenshots are not substitutes. Do not approve a visual-fidelity claim from this packet.
 
-**Recommendation coverage also remains open.** Extensive indexing and selective reading did not reconcile every historical evidence body. The observed defects and underrepresentation finding are supported, but the proposed journeys are not established as exhaustive or the strongest final choices. Reconcile relevant retained findings to recommendations before calling the redesign scope comprehensive; do not restart exhaustive mapping or treat corpus counts as understanding.
+**Retained findings now have decisions:** [R01–R28](retained-evidence-cross-reference.md#evidence-to-recommendation-decisions) reconcile 66 parent records and nine newer retained income-product documents into change/retain/demonstrate/do-not-claim recommendations. Prioritize a real evidence-to-decision journey, VITA preparation/review and site operations, and QC review/second-look work. Use lifecycle, mobile, burden/planning and governance as meaningful depth; do not add a card for every capability. Paused/internal services remain engineering evidence. U01–U11 specify missing UI/runtime/authorization evidence and its consequences. This is bounded recommendation closure, not original mapping completion or permission to implement the gated demos.
 
 ## Verification, limits and next decision
 
