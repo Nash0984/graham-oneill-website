@@ -38,3 +38,9 @@ When resuming, source architecture and demo-fidelity work remain supporting dime
 **Why:** The owner corrected a restart that emphasized software structure and demo fidelity without carrying the full review scope forward.
 
 **How to apply:** Explicitly preserve every page, copy, graphic/visual, usability, accessibility, responsive, USWDS, engineering, safety, domain, commercial and visitor-journey requirement across both websites; retain the saved reading order and evidence/approval gates.
+
+Review prior agent work adversarially, without presuming that implemented pages, earlier “retain” decisions, tests or design records were correct.
+
+**Why:** The owner reiterated that the review must take an oppositional view of the existing work, including the agent's earlier judgments, rather than validate it by default.
+
+**How to apply:** For each major choice, identify plausible misleading claims, task failures, unnecessary complexity and unsupported assumptions; seek evidence that could disprove the earlier conclusion. Distinguish confirmed defects from reasoned design recommendations and unresolved evidence. Do not manufacture faults or treat a passing test as proof of editorial or product adequacy.

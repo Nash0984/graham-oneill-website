@@ -1,10 +1,25 @@
-# LLC review preservation receipts
+# Website review preservation receipts
 
-14 November 2026 · Task 99 · APS-01 through APS-08
+14 November 2026 · Task 99 · APS-01–08, PORT-01–06 and BOTH-01
+
+## Portfolio and cross-site addition
+
+The later owner-authorized portfolio review and cross-site assessment are preserved **without copying or replacing the existing LLC package**.
+
+- [Portfolio/cross-site packet](https://drive.google.com/file/d/1GhzgLWH2HU_yI0kPqWBL7WbdQudezRvq/view): `portfolio-cross-site-review.html`, **2,750,585 bytes**, MD5 `662381c53eead85f96208579ba609844`, SHA-256 `ce55e8bf758d4db4afe696ccbb2dbbbd16fd94775810c5207ec89e6c98b24c9a`.
+- [Input/packet manifest](https://drive.google.com/file/d/1JrVLCLfGWYOacdt9k0BWGGQZjWgYpkNB/view): `portfolio-review-manifest.json`, **10,364 bytes**, MD5 `6b48502643fb317aa830e0f8c99633df`. Both uploads' byte counts and MD5 values matched again on metadata readback.
+- [External receipts](https://drive.google.com/file/d/1S51q7QLOYc6EZQGhWTctR2cDOIqRhZv1/view): `portfolio-external-receipts.json`, **1,898 bytes**, MD5 `3095eed6690713b30cdd3f9f9411ceed`, also matched metadata readback. This records packet/manifest verification and the Miro frame identities without a self-referential checksum.
+- The same existing Drive folder is used; no new sharing permissions or duplicate evidence corpus was created.
+- The packet contains a **693-word** owner brief, full PORT-01–06 review, BOTH-01 comparison, bounded retained-evidence cross-check, original browser report, current voice guide and qualified historical design record. It embeds all **14 locally retained portfolio captures without resampling**, saved JSON/text observations and the actual PDF/DOCX downloaded in the test. The manifest accounts for 38 retained inputs.
+- JAWN atlas-walk and SNAP-result dedicated files were not saved by the tester; the report explicitly distinguishes their session observations. Nothing in this packet is a verified original-product screenshot.
+
+The [portfolio area on the existing Miro board](https://miro.com/app/board/uXjVEO26WAo=/?moveToWidget=3458764690460096625) contains nine new editable frames: owner packet; PORT-01 through PORT-06; BOTH-01; retained-evidence boundary. The target area was read as empty before creation. Creation returned 27 items and no failures; readback confirmed all page references and 27 items. Frame IDs are `3458764690460096625` through `3458764690460096633`. Text measurements changed from requested boxes but remained inside their separate frames, without overlap.
+
+Local packet/manifest/external receipts: `generated-artifacts/website-review/portfolio-review-packet/`. These are dated review snapshots, not continuous synchronization, accepted redesign, completed remediation or completion of task 99. No new application changes or production writes were made.
 
 ## Scope
 
-This preserves the **LLC website review**, not the entire historical software-assessment corpus or the unfinished portfolio review. The review summary is 1,140 words; full records remain available in the packet. No archive is required to open or download individual files.
+The following earlier receipt preserves the **LLC website review**, not the entire historical software-assessment corpus. The portfolio addition above is a separate later snapshot. The LLC summary is 1,140 words; full records remain available in its packet. No archive is required to open or download individual files.
 
 The HTML packet contains the owner brief, ordered detailed report, repository map, standards/integration decisions, earlier Home checkpoint, original browser observations with their targeted supplement, and the two synthetic download bodies. Later reviewer dispositions qualify historical browser observations. Full supporting text is expandable, not deleted or replaced by the brief.
 

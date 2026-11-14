@@ -8,6 +8,7 @@ Use the same underlying commitments across both sites without making them sound 
 
 These decisions come from Graham's prior feedback and project notes, not from editorial inference:
 
+- Both sites should sound like the same person: clear, practical, specific and accountable. Company and personal voice profiles change attribution and purpose, not the underlying standards of judgment or personality.
 - Both sites connect public policy, program operations, technology and people's real experience of public services.
 - The shared themes include making public programs easier to use and run, and turning policy into practical tools.
 - The portfolio speaks in Graham's first person. APS uses a company voice.
@@ -19,6 +20,18 @@ These decisions come from Graham's prior feedback and project notes, not from ed
 - The portfolio homepage headline, “I make complex public programs easier to use—and easier to run,” is approved.
 - APS may describe its work through three flexible themes: connecting policy to program operations, writing build-ready requirements, and prototyping traceable rules and tools. Do not describe these as a permanent or exhaustive service count.
 - Keep claims tied to evidence. Do not present a prototype as a production system, an official eligibility decision, or a verified outcome.
+
+### Cross-site purpose and final stress test
+
+The owner explicitly requested this comparison after the portfolio review. Use the existing shared claims and software evidence, not a second voice or fact register.
+
+- **APS:** help a prospective client understand the firm's relevant services, deliverables, engagement boundaries and next step. Attribute earlier career outcomes to the founder's prior work, not automatically to LLC engagements.
+- **Personal portfolio:** help a hiring executive, collaborator or interested reader understand Graham's contribution, judgment, leadership and hands-on work, with sources, writing and a usable résumé.
+- **Shared software:** the same underlying product should not acquire contradictory capabilities, readiness, ownership or limits between sites. Different workflow selections or explanation depth need an audience-based reason; company-versus-personal branding alone does not justify a factual mismatch.
+- **Distinct presentation:** avoid copying complete introductions, service pitches or project narratives. It is appropriate to repeat proper names, source-supported figures, necessary safeguards and exact approved positioning where context requires them.
+- **Rational handoff:** visitors should understand whether they are exploring Graham's work, asking him about collaboration or discussing an APS engagement. Do not force every personal contact into a sales funnel or make the LLC a second résumé.
+
+Stress-test the result with a prospective client, hiring executive, technical reviewer and public-program practitioner **as expert walkthrough scenarios**, not invented participant research. Ask what each would conclude, what evidence they can inspect, what they can do next and where either site overstates or obscures the work. Test the strongest counterargument to every proposed distinction; a difference that exists only to avoid repeated wording is not sufficient.
 
 ## Voice by site
 

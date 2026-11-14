@@ -2,7 +2,7 @@
 
 ## Bottom line
 
-The owner authorized **review with evidence limits** on 14 November 2026. This changes the starting prerequisite for this review; it does not complete or certify the original exhaustive software assessment. The latest instruction is to restart the LLC review at Home and review the **entire LLC website before checking in for decisions**. Review remains page by page and top to bottom, including all applicable interaction states. Earlier routine navigation/focus and color-contrast corrections remain distinct from unapproved copy and design proposals.
+The owner authorized **review with evidence limits** on 14 November 2026. This changes the starting prerequisite for this review; it does not complete or certify the original exhaustive software assessment. The ordered LLC review was delivered, followed by the requested whole-portfolio review and cross-site stress test. Review remains page by page and top to bottom, including applicable interaction states and their recorded testing limits. Earlier routine navigation/focus and color-contrast corrections remain distinct from unapproved copy and design proposals.
 
 ## Authorization and evidence boundary
 
@@ -17,11 +17,13 @@ The owner authorized **review with evidence limits** on 14 November 2026. This c
 
 **RESUMED at the owner's request — 14 November 2026.**
 
-The ordered LLC browser pass and its targeted supplement have returned. Resume from the unfinished reconciliation of the complete LLC assessment, incorporating the broader original-product context without substituting software mapping for the website review. The owner explicitly corrected an overly narrow restart focused on architecture/demo fidelity: all previously named review dimensions, pages, components, copy and visitor journeys remain in scope, followed by the portfolio and cross-site reconciliation.
+The ordered LLC assessment and preservation snapshot were delivered. The owner then chose the portfolio review and a final comparison: the same recognizable voice with distinct personal/company purposes and consistent facts. The portfolio source/copy/visual review, controlled browser continuation and cross-site assessment are now recorded. Material remediation and acceptance remain open.
+
+Start the new results with the [portfolio/cross-site owner brief](portfolio-owner-summary.md), then [PORT-01–06](portfolio-site-review.md), [BOTH-01](cross-site-stress-test.md) and the [bounded retained-evidence cross-check](retained-evidence-cross-reference.md). The cross-check reuses prior work rather than restarting mapping or diagnosing original software. The review expressly challenges prior agent implementation and “retain” judgments; existing code/tests/design records are evidence to evaluate, not automatic acceptance.
 
 Named-source currentness and targeted source/evaluation checks support this review; they do not authorize restarting the exhaustive capability-mapping task, discarding preserved work, materially changing demo coverage or publishing. The original Replit project contents have not been directly accessed from this workspace. Current GitHub branch access through the existing Git proxy was successfully verified after native project discovery was unavailable and the attached API route returned no usable connection. Do not represent this as fresh direct Replit inspection.
 
-Start with the [owner decision brief](aps-owner-summary.md), then the [ordered detailed report](aps-site-review.md), [repository map](repository-map.md) and [tool/integration triage](tools-and-integrations.md). The browser results and targeted supplement are reconciled in the detailed report; their original observations remain preserved in `generated-artifacts/website-review/llc-whole-site/REPORT.md`. Earlier observations are qualified by the supplement and reviewer dispositions, not silently rewritten.
+For the earlier LLC results, see the [owner decision brief](aps-owner-summary.md), [ordered detailed report](aps-site-review.md), [repository map](repository-map.md) and [tool/integration triage](tools-and-integrations.md). The browser results and targeted supplement are reconciled in the detailed report; their original observations remain preserved in `generated-artifacts/website-review/llc-whole-site/REPORT.md`. Earlier observations are qualified by the supplement and reviewer dispositions, not silently rewritten.
 
 The owner explicitly replaced the earlier page-level pause cadence with one consolidated check-in after the complete LLC review. The earlier deferred copy decision remains deferred; continuing to Services did not imply acceptance of Home.
 
@@ -46,7 +48,7 @@ Copy is a separate required review dimension, including on pages where no visual
 
 Record each substantive finding and its disposition: retain with reason, proposed correction, approved correction, or unresolved decision. Copy review, implementation, factual verification and owner acceptance are separate statuses. Do not mark a page complete merely because the interface works or a literal-copy test passes. Existing approved wording remains protected; substantive unapproved changes stay proposals.
 
-The rows below reflect the returned whole-LLC inspection and controlled browser evidence. They distinguish inspected source, observed interaction, proposed remediation and owner acceptance. No page is marked owner-accepted. Detailed findings and source reconciliation are in [the consolidated report](aps-site-review.md). BOTH-01 must still include the whole-site and cross-site editorial rereads after any approved implementation.
+The rows below reflect both ordered site inspections and controlled browser evidence. They distinguish inspected source, observed interaction, proposed remediation and owner acceptance. No page is marked owner-accepted. Detailed findings are in the linked LLC and portfolio reports. BOTH-01 must still include the whole-site and cross-site editorial rereads after any approved implementation.
 
 | Reference | Page | Inspection | Remediation | Verification | Owner review |
 | --- | --- | --- | --- | --- | --- |
@@ -58,15 +60,17 @@ The rows below reflect the returned whole-LLC inspection and controlled browser 
 | APS-06 | Privacy | Full policy/copy and behavior alignment reviewed | Reconcile Demos disclosure; operational retention remains qualified | Local/external data paths inspected; provider terms not certified | Awaiting consolidated review |
 | APS-07 | Terms | Full page/copy, limits and visual review recorded | Optional tax-reliance consistency proposal | Controlled route/reflow observations; not legal approval | Awaiting consolidated review |
 | APS-08 | APS routing/recovery and final site review | Routes, aliases, recovery, site argument and repository ownership reviewed | Defects/proposals consolidated; no new app changes | Controlled aliases/recovery observed; production HTTP/social/performance/AT limits remain | Awaiting consolidated review |
-| PORT-01 | Home | Not started | Not started | Not started | Not presented |
-| PORT-02 | Work | Not started | Not started | Not started | Not presented |
-| PORT-03 | Writing | Not started | Not started | Not started | Not presented |
-| PORT-04 | Résumé | Not started | Not started | Not started | Not presented |
-| PORT-05 | Contact | Not started | Not started | Not started | Not presented |
-| PORT-06 | Portfolio routing/recovery and final site review | Not started | Not started | Not started | Not presented |
-| BOTH-01 | Cross-site review and delivery | Not started | Not started | Not started | Not presented |
+| PORT-01 | Home | Full source/copy/visual review recorded | Hero balance and duplicated explorer proposals; none applied | Scrolled Reveal content, settled hero and shared explorer spot-check observed | Awaiting consolidated review |
+| PORT-02 | Work | Five cases and all explorer content/states reviewed | Fidelity/architecture, reset hint, labels and structure proposals; none applied | All disclosures, topics/search/recovery, 20 nodes and four scripted examples observed; keyboard limits recorded | Awaiting consolidated review |
+| PORT-03 | Writing | All 4 publications, 6 service roles and 4 talks reviewed | Sticky-header anchor obstruction confirmed; none applied | Entry counts and jump behavior observed; external destinations not visited | Awaiting consolidated review |
+| PORT-04 | Résumé | Full actual JSON-driven content and evidence/generator chain reviewed | Attribution/selectivity and export qualifications recorded; none applied | PDF/DOCX downloaded and text/structure checked; rendered/A4/accessibility limits open | Awaiting consolidated review |
+| PORT-05 | Contact | Full copy, audiences, privacy and controls reviewed | Clipboard failure and purpose/handoff proposals; none applied | Stubbed clipboard success/failure; no actual message sent | Awaiting consolidated review |
+| PORT-06 | Portfolio routing/recovery and final site review | Routes, metadata, recovery, visual language and site argument reviewed | Preview route/reflow/assurance observations consolidated | 390/768/1440 reflow, history/menu/skip observed; 320 and AT/zoom/production limits recorded | Awaiting consolidated review |
+| BOTH-01 | Cross-site review and delivery | Audience, voice, attribution, software and page-pair stress test recorded | Positioning/demo/handoff decisions remain proposals | Shared-fact infrastructure and two site reviews compared; post-edit reread pending implementation | Awaiting consolidated review |
 
 ## Documentation and external copies
+
+The later [portfolio/cross-site packet](https://drive.google.com/file/d/1GhzgLWH2HU_yI0kPqWBL7WbdQudezRvq/view) is now in the same existing Drive folder. It includes the 693-word owner brief, full ordered review/comparison, retained-evidence cross-check, browser results, all 14 retained captures, evidence observations and actual résumé downloads. Packet and manifest byte counts/MD5 values matched metadata readback. Nine [editable Miro frames](https://miro.com/app/board/uXjVEO26WAo=/?moveToWidget=3458764690460096625) cover PORT-01–06, BOTH-01, summary and evidence boundaries; 27 created items were confirmed by readback. Existing LLC files/frames were not recopied or changed. See the receipts for exact snapshot scope and limits.
 
 The LLC review snapshot is now preserved in the existing [Drive folder](https://drive.google.com/drive/folders/13Vm-r7GyTgPtBmhOpPWnrqPVED5VGakA): a self-contained owner brief with full supporting records, three self-contained galleries containing all 35 retained LLC captures, the two actual synthetic JSON downloads and an integrity manifest. The seven content uploads matched Drive's returned MD5 checksums and byte counts.
 
@@ -78,6 +82,7 @@ Local captures and generated deliverables remain under `generated-artifacts/webs
 
 ## Change record
 
+- 2026-11-14: Recorded the ordered whole-portfolio assessment and controlled browser results, cross-site voice/purpose stress test and bounded reuse of retained evaluations. Qualified earlier design-record completion claims; preserved the new packet with Drive checksums and Miro readback. No new app changes; owner decisions and original-product screen/fidelity gates remain open.
 - 2026-11-14: Recorded the explicit evidence-limited authorization, restored retained corpus bytes, established the sequential review index and began APS-01 without changing public copy.
 - 2026-11-14: Retained unapproved copy, implemented APS shared-header focus/menu safeguards and a lighter USWDS gold for small hero text, and documented passing focused checks separately from open interaction/owner gates.
 - 2026-11-14: Made full-page copy review an explicit requirement for every page, including unchanged pages, microcopy, metadata, applicable downloads and final holistic rereads.

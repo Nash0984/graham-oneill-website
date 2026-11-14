@@ -168,3 +168,17 @@ mtime_ms = 1794667160953
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/afaa8254-b80e-4109-8bc1-9bf3ec357c5a/8c7e3fcf-3d83-40fe-9c2c-878134c65eec"
 storage_version_token = "1794667375080234"
 content_type = "text/html"
+
+[[outputs]]
+id = "AbYAQV9KWdo9JpVHU85Xe"
+uri = "file://generated-artifacts/website-review/portfolio-review-packet/portfolio-cross-site-review.html"
+type = "html"
+title = "Portfolio and cross-site review"
+description = "693-word owner brief, full ordered page review, cross-site stress test, retained-evidence cross-check, 14 captures, browser observations and actual résumé downloads. Redesign and acceptance remain open."
+logical_id = "580e0ec0-0d25-4732-beb3-13ecd1402fd1"
+content_hash = "sha256:ce55e8bf758d4db4afe696ccbb2dbbbd16fd94775810c5207ec89e6c98b24c9a"
+size = 2750585
+mtime_ms = 1794669484548
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/580e0ec0-0d25-4732-beb3-13ecd1402fd1/b8a7c2e4-8dce-4161-9eb6-0b0c4b2bc603"
+storage_version_token = "1794669738220944"
+content_type = "text/html"

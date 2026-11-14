@@ -11,6 +11,7 @@ Every page in a website review needs a complete copy review even if it needs no 
 
 Confirmed direction:
 
+- Both sites should sound like the same person in their clarity, judgment and vocabulary, while serving different purposes. Company “we” and personal “I” are grammatical profiles, not permission to create unrelated personalities.
 - The personal portfolio speaks in Graham's first person; Applied Policy Systems speaks as a company.
 - Apply the appropriate site profile to every generated website text, including technical explanations, warnings, instructions and metadata.
 - Both sites can share the themes of connecting public policy, program operations and technology, making programs easier to use and run, and turning policy into practical tools.
@@ -20,6 +21,10 @@ Confirmed direction:
 - Use contractions in public copy when they sound natural.
 - APS uses “we” for the firm's approach and services where natural; keep founder biography and founder-specific experience out of homepage top sections, reserving that context for About.
 - Page descriptions follow each site's voice: first person for the portfolio and company voice for APS, with neutral wording where appropriate (for example, a not-found page).
+
+**Why:** The owner explicitly requires an end-of-review comparison that stress-tests whether the LLC presents work for LLC reasons and the portfolio presents personal work, without duplicated messaging or inconsistent facts.
+
+**How to apply:** Compare each site's audience, page purpose, attribution, service promises, software presentation and next action. Shared facts and underlying software should agree; their framing can differ for a stated reason. Do not force different factual software descriptions merely to avoid repetition.
 
 The written guide in `docs/website-voice.md` includes these confirmed decisions and separately labels remaining editorial assumptions.
 

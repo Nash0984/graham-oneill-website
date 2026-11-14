@@ -1,5 +1,13 @@
 # Portfolio software design record
 
+## Status qualification — 14 November 2026 review
+
+This is a preserved implementation/design checkpoint, not proof that the original exhaustive software assessment or the current two-site review is complete. The older “completed capability atlas” description below overstates that assessment's recorded status; use the corpus's [authoritative limitations](software-evidence-corpus/00-start-here/scope-and-status.md). Historical test counts and source identities below describe that checkpoint, not a newly executed or independently approved review.
+
+The current [website review](website-review/README.md) challenges this implementation rather than presuming it was correct. In particular, the locally scripted illustrations are openly disclosed but do **not** satisfy the owner's requirement for working demonstrations from real applications. Four explorer cards do not settle product boundaries or exhaust the authored work. Current inspection found 15 displayed source links; the older count of 14 below is historical. Source links resolving to retained Git objects do not establish anonymous access, UI fidelity or execution.
+
+The existing voice guide, shared claims package, résumé data/evidence map, generators and tests remain the baseline infrastructure. This qualification preserves earlier work without treating its conclusions as current acceptance.
+
 ## Bottom line
 
 The personal portfolio should show software as part of the same practice as policy and public-program leadership: understanding the rules, modelling the work and building tools people can use. Custom project cards and interactive examples must explain real engineering decisions, rather than serve as unrelated company-demo links.
