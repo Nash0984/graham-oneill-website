@@ -3,11 +3,11 @@ name: Demo fidelity
 description: How public demos should represent the user's real tax and public-benefit systems.
 ---
 
-The completed software-capability mapping is a prerequisite for selecting or implementing the next working demonstrations on either site. Earlier partial maps and existing showcase selections do not satisfy that prerequisite.
+The original completed software-capability mapping prerequisite was explicitly relaxed on 2026-11-14: the owner authorized “Allow review with evidence limits” for the coordinated website review. This is permission to use retained qualified evidence, not a declaration that the exhaustive assessment is complete or that every demo expansion is approved.
 
 **Why:** The user explicitly corrected a proposed implementation sequence that bypassed the still-active capability reconciliation and prematurely centered the current examples.
 
-**How to apply:** Wait for the mapping's completed handover, reuse its detailed findings and evidence limits, then present a source-backed scope in chat for the owner's agreement before changing either site. Do not duplicate the active research, treat existing examples as a fixed shortlist, or mistake limited website exposure for missing application capabilities.
+**How to apply:** Reuse the retained corpus and its detailed evidence limits; present source-backed demo scope in chat for the owner's agreement before changing coverage. Do not restart source research under the website review, treat existing examples as a fixed shortlist, or mistake limited website exposure for missing application capabilities. Required missing evidence still needs direction, not invented conclusions.
 
 The user expects public demos to be useful demonstrations of the actual systems, not artificially narrow widgets that imply the real systems have only the demo's limited capabilities. "Full capabilities" means the relevant supported user workflow end to end, not every backend function or a claim of production readiness.
 
