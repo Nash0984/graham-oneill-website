@@ -49,3 +49,13 @@ Do not carry these model-generated shortcuts into the review:
 The retained work strengthens the finding that current public illustrations underrepresent the software. It does **not** justify inventing a new interface, asserting every integration is live, treating all internal artifacts as independent products, or publishing unverified service claims.
 
 Use the same underlying capability account on both websites: personal contribution/engineering judgment on the portfolio; relevant engagement/workflow value on APS. Verify actual original-product screens before claiming visual fidelity. Material selection/adaptation still needs the owner's decision. All other page, copy, graphic, usability, engineering and safety review requirements remain unchanged.
+
+## Recommendation coverage and confidence
+
+**Not all historical evidence has been read in full and semantically reconciled for this website review.** The mechanical corpus scan and bounded reading batches do not establish that. Existing assessments, summaries, selected implementation and current website/browser findings informed the recommendations at different depths; preserving or indexing a record supplies no additional understanding by itself.
+
+The evidence is sufficient to support the specific observed website defects and the finding that the current software presentation underrepresents the work. It is **not sufficient to call the current candidate journeys exhaustive, the strongest final selection, or the complete set of warranted website recommendations**. The owner's concern about missed or misprioritized recommendations therefore remains substantive, not answered by corpus counts.
+
+Before treating a redesign scope as comprehensive, reconcile the relevant retained parent findings and later overlays against the existing recommendations. For each material finding, record whether it supports a proposed journey/content/design change, supports retention, is unsuitable for public demonstration, or remains unassessed. Preserve its actual source identity and distinguish summaries from implementation and executed behavior. Address the evidence/lifecycle, VITA operations, integrated and standalone QC, model governance, policy publication and actual formal-execution work already identified here; do not assume the existing four cards define the candidate universe.
+
+This is a bounded recommendation-adequacy check within Task 99, not authorization to restart exhaustive mapping, recover old archives, troubleshoot original software or bypass the outstanding demo prerequisite. Missing understanding that affects a consequential selection must be surfaced rather than converted into an unsupported recommendation or exclusion.

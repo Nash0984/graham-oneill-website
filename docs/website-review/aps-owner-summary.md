@@ -56,6 +56,8 @@ These are targeted source findings, not newly executed original-product tests or
 
 **Original screens remain an open gate.** They must come from a running actual application or a verified rendering/capture of its implemented UI. Integrations, evaluation documents, external examples and LLC screenshots are not substitutes. Do not approve a visual-fidelity claim from this packet.
 
+**Recommendation coverage also remains open.** Extensive indexing and selective reading did not reconcile every historical evidence body. The observed defects and underrepresentation finding are supported, but the proposed journeys are not established as exhaustive or the strongest final choices. Reconcile relevant retained findings to recommendations before calling the redesign scope comprehensive; do not restart exhaustive mapping or treat corpus counts as understanding.
+
 ## Verification, limits and next decision
 
 LLC tests: **205 passed**. LLC TypeScript: **passed**. Scoped lint: **failed** on the recorded regex rule. Controlled browser results include working navigation, synthetic review paths and two deterministic downloads; AI/contact responses were intercepted, not live-provider proof. No new application changes invalidated those results.

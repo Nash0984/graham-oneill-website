@@ -16,6 +16,8 @@ The next scope must address both websites' confirmed corrections and consequenti
 
 **Owner direction:** recommend a complete redesign of the software/demo experience where justified, rather than assuming the present cards, atlas or scripted interactions should survive. The replacement must demonstrate real application behavior and fit the portfolio's full narrative; this is not permission to invent new engines or skip source/UI verification.
 
+**Recommendation coverage:** the retained evidence was extensively indexed but only selectively read/reconciled. The observed website defects and underrepresentation conclusion are supported; the candidate journeys are not yet established as exhaustive or the strongest final selection. The [existing evidence cross-check](retained-evidence-cross-reference.md#recommendation-coverage-and-confidence) now records this additional limitation and the bounded reconciliation needed before claiming a comprehensive redesign scope.
+
 ## What needs attention
 
 1. **Real software, not another explanatory widget.** All four portfolio “Try it” panels are local scripts. They explain consent, signatures, QC and calculation but do not execute the original applications. Their honesty labels should remain; the solution is source-faithful working journeys, not stronger marketing or more decorative diagrams.
