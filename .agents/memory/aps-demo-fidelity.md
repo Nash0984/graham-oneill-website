@@ -19,17 +19,11 @@ Use synthetic data in public demos unless the system is explicitly approved for 
 
 **How to apply:** Before editing a demo, inspect the real system's current code, tests, documentation, and readiness caveats. Identify which end-to-end use case the demo represents, compare its behavior against that evidence, and flag any source gap before inventing a broader workflow. Keep products and readiness states distinct.
 
-Prefer isolated, browser-only synthetic simulations for public workflow exploration when embedding the source app would require operational identity, private services or real-data permissions. Do not imply that a role selector is authorization or a local record is the source system's secured audit trail.
-
-**Why:** Public visitors need to explore meaningful handoffs without entering operational systems or confusing a training simulation with an agency service.
-
-**How to apply:** Keep the selected source workflow and its limitations visible, freeze submitted fixture evidence, and distinguish local role simulation, human decisions and AI drafts. Browser interaction and device/accessibility checks are required, not just passing builds.
-
 The user requires neuro-symbolic explanations to be grounded both in actual code behavior and the broader technical field, not used merely as a label.
 
 **Why:** The user explicitly emphasized the technical meaning in their code and in the rest of the world.
 
-**How to apply:** Evaluate repositories only by executable behavior, not comments, names or README assertions. Trace learned components, explicit rules, real handoffs, failures and returned values; distinguish schema checks, deterministic tests and solver execution. Never imply adjacent AI/rule demos, generated formal text or citations alone establish integrated reasoning or legal correctness.
+**How to apply:** Verify claims of integrated neuro-symbolic execution against actual code and connected behavior, not terminology alone. Assess plans, specifications and other documents as design evidence rather than excluding them or promoting them to executed behavior. Trace learned components, explicit rules, real handoffs, failures and returned values; distinguish schema checks, deterministic tests and solver execution. Never imply adjacent AI/rule demos, generated formal text or citations alone establish integrated reasoning or legal correctness.
 
 Every eligibility determination must have an accountable human in the loop. Any integrated eligibility LLM must consult the same canonical, versioned deterministic engine and governing rules used across the entire integrated eligibility system, not a separate prompt, retrieval corpus or copied subset.
 

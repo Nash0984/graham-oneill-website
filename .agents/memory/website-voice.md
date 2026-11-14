@@ -30,7 +30,7 @@ The user also requires custom software cards and demonstrations to fit the perso
 
 **Why:** The user explicitly rejected plug-and-play insertion and clarified that Miro is for durable design documentation, not a substitute for implementing the website.
 
-**How to apply:** Reuse the completed software evidence, integrate the cards and demos in context, review adjacent pages and downloads, and report the actual external-copy status. Standards-informed review is not independent third-party approval.
+**How to apply:** Reuse software evidence at its recorded inspection scope, respecting the [demo prerequisites](aps-demo-fidelity.md); do not assume a retained report means the review is complete. Integrate approved cards and demos in context, review adjacent pages and downloads, and report the actual external-copy status. Standards-informed review is not independent third-party approval.
 
 Preserve USWDS alignment in the personal portfolio's visual direction as well as APS. Keep color roles deliberate and information density manageable; use disclosure for secondary exploration.
 

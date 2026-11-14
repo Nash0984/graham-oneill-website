@@ -98,3 +98,59 @@ mtime_ms = 1794626956717
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/ec04dd65-3911-48c1-8662-7acfb2475c0e/fdca9b86-21f6-4874-b1f4-7dc370ffb5cb"
 storage_version_token = "1794626977703083"
 content_type = "text/markdown"
+
+[[outputs]]
+id = "1USdqC22GLQli9G6D8TvA"
+uri = "file://docs/software-evidence-corpus/00-start-here/assessment.md"
+type = "text"
+title = "Reorganized software evidence corpus"
+description = "Guide to 504 retained file occurrences, 431 privately preserved payloads, full provenance and tested restoration."
+logical_id = "e9ec674f-17b3-494f-ad79-5ace264285d2"
+content_hash = "sha256:fdacd9875c7ffbe7523761fb5624ef393b9718eac07fa5ae2371f44cf50d421e"
+size = 5074
+mtime_ms = 1794628461447
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/e9ec674f-17b3-494f-ad79-5ace264285d2/2897a6d5-b9d5-427e-ba30-ef3e96e3bd16"
+storage_version_token = "1794628491303381"
+content_type = "text/markdown"
+
+[[outputs]]
+id = "22xGmKFOeCXxsdoJTjZ_f"
+uri = "file://docs/software-capability-review/closeout.md"
+type = "text"
+title = "Software evidence assessment — final closeout"
+description = "Preserved earlier closeout, superseded for collection delivery by the reorganized corpus."
+logical_id = "75317a3c-8b62-4f6a-86a6-8bd44c06a346"
+content_hash = "sha256:c1bf865fd1348a6f0b1abdaebec3fd089961ff247bb0547090b93d3c4bfed0b2"
+size = 6557
+mtime_ms = 1794628379087
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/75317a3c-8b62-4f6a-86a6-8bd44c06a346/cc3c4797-c283-4971-9eb8-4b4d959db993"
+storage_version_token = "1794628489949325"
+content_type = "text/markdown"
+
+[[outputs]]
+id = "WFSAfQRhSRJ4jiKNoeW4R"
+uri = "file://generated-artifacts/software-evidence-delivery/software-evidence-corpus-complete.zip"
+type = "unspecified"
+title = "Complete software evidence corpus — download all files"
+description = "18.9 MB ZIP containing the actual organized records, original-path copies, reports, findings, plans and working outputs. Verified archive contents and private upload; no restore command required."
+logical_id = "8c0edd28-00c7-4267-ae78-8813e3943795"
+content_hash = "sha256:fbce7a363a49ef39668e532ffec0f0c1ad4f328b43f4192eaf5e48426e777ef8"
+size = 18858863
+mtime_ms = 1794628933204
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/8c0edd28-00c7-4267-ae78-8813e3943795/dfbd9eb7-3e8f-4a49-a691-d093ec1ad5ba"
+storage_version_token = "1794629002694078"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "TesWJYnGITKCmSQcXprDU"
+uri = "file://docs/software-evidence-corpus/07-methods-and-verification/download-delivery.json"
+type = "unspecified"
+title = "Corpus download — checksum and verification"
+description = "Archive SHA-256, file count and full upload read-back verification for the complete corpus download."
+logical_id = "4d4112dd-ce31-4784-901d-54fac6eb498a"
+content_hash = "sha256:6ab28e67ee3559df447e1b88907c9c3e73821ad26b43c3c42e5e23d0181b6bf4"
+size = 1038
+mtime_ms = 1794628944425
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/4d4112dd-ce31-4784-901d-54fac6eb498a/a329de8c-2ed9-4ccf-ba2a-82c668c7c38c"
+storage_version_token = "1794629004038842"
+content_type = "application/octet-stream"
