@@ -12,6 +12,7 @@
 - [Engineering review lessons](engineering-review-lessons.md) — accepted lint peer dependencies do not prove rule compatibility; verify rejection of deliberately unsafe code.
 - [Owner-reviewed licenses](license-review-policy.md) — honor explicit owner review for exact package versions; do not extend approvals to new versions or packages.
 - [Merge and release readiness](merge-release-readiness.md) — apply the shipping review before commits, merges, pull requests or publication; report a clear go/no-go.
+- [Platform portability](platform-portability.md) — do not introduce Replit-specific application, test or CI dependencies; use portable interfaces.
 - [Persistence testing](contact-budget-testing.md) — simulator adapters can silently discard persistence settings; prove remaining allowance survives full runtime disposal.
 - [Node runtime version policy](node-runtime-version-policy.md) — target the current suitable LTS major; keep the owner-approved Replit runtime deferral explicit.
 - [Contact alert privacy](contact-alert-privacy.md) — use aggregate outcomes, not raw platform logs, and an alert path independent of contact email.
