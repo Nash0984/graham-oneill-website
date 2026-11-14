@@ -44,3 +44,15 @@ Review prior agent work adversarially, without presuming that implemented pages,
 **Why:** The owner reiterated that the review must take an oppositional view of the existing work, including the agent's earlier judgments, rather than validate it by default.
 
 **How to apply:** For each major choice, identify plausible misleading claims, task failures, unnecessary complexity and unsupported assumptions; seek evidence that could disprove the earlier conclusion. Distinguish confirmed defects from reasoned design recommendations and unresolved evidence. Do not manufacture faults or treat a passing test as proof of editorial or product adequacy.
+
+Reconcile “current work” across the latest turn, the whole active website task and its supporting prior work, in the actual sequence performed—not only the newest packet or activity labels.
+
+**Why:** The owner repeatedly clarified that progress must reflect what actually exists and happened; later findings can invalidate earlier completion claims.
+
+**How to apply:** Distinguish inherited implementation, inspection, actual edits, executed checks, preservation and owner decisions. Reuse valid evidence, let later observations supersede stale claims and never count a new report as an application change or a review label as acceptance.
+
+Scope clarifications about “current work” are not requests for a report about the agent's working process.
+
+**Why:** The owner explicitly corrected a process-report interpretation while requesting an assessment against the task's goals.
+
+**How to apply:** Reconstruct chronology internally when useful, but present outcomes, adequacy, defects and remaining obligations rather than a narrative of how the agent worked.

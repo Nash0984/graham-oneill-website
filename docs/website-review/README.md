@@ -1,5 +1,11 @@
 # Website review and design record
 
+## Current plan-to-delivery audit
+
+The owner requested reconciliation of **all work delivered for Task 99**, including the recent ready-to-review outputs, against the full plan before choosing implementation work. Start with [the full-plan goal audit](task-99-goal-audit.html). It distinguishes assessment/preservation credit from unfinished inspection children, remediation, real-demo fidelity, final verification and owner acceptance. The immediate next step is a coherent two-site correction/decision scope, not an isolated four-fix portfolio batch. No application changes are authorized by this audit.
+
+This is a reconciliation within the existing task, not another task or replacement plan. Older checkpoints below and in their linked records retain their historical wording; later consolidated results and this audit supersede their stale position/status statements. The 18 recent ready-to-review items are not treated as 18 separate tasks or accepted pages.
+
 ## Bottom line
 
 The owner authorized **review with evidence limits** on 14 November 2026. This changes the starting prerequisite for this review; it does not complete or certify the original exhaustive software assessment. The ordered LLC review was delivered, followed by the requested whole-portfolio review and cross-site stress test. Review remains page by page and top to bottom, including applicable interaction states and their recorded testing limits. Earlier routine navigation/focus and color-contrast corrections remain distinct from unapproved copy and design proposals.

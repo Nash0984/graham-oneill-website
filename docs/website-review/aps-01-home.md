@@ -1,5 +1,7 @@
 # APS-01 — Home
 
+> Historical page checkpoint. The later [whole-LLC review](aps-site-review.md) supplies the returned interaction results and supersedes the old “remain at APS-01” position below. The [Task 99 goal audit](task-99-goal-audit.html) records current plan coverage and open gates. Proposed copy remains unapproved; this qualification does not alter the earlier evidence.
+
 ## Purpose and visitor journey
 
 Prospective agency, vendor and service-partner visitors should understand the firm's offer, see appropriately attributed evidence and reach Services or Contact without reading a research report. This is an expert walkthrough, not participant research.

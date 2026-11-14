@@ -69,4 +69,4 @@ The frames summarize the review and direct readers to Drive. They are not a reco
 - Content upload sizes/checksums and Miro readback were verified.
 - No app code, dependencies, runtime configuration or production data changed in this packaging step; existing application-check results remain qualified in the report.
 - The scoped lint failure, broken session export, other corrections and untested production/accessibility/performance conditions remain open.
-- Owner review, source-faithful original-product UI verification, portfolio review and cross-site reconciliation remain outstanding. This receipt does not complete task 99.
+- At the earlier LLC snapshot, portfolio review and cross-site assessment were outstanding; their later delivery is recorded at the top of this receipt. Owner acceptance, source-faithful original-product UI verification and final post-remediation cross-site reconciliation remain open. See the [current Task 99 goal audit](task-99-goal-audit.html). This receipt does not complete task 99.

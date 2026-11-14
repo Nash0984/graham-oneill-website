@@ -1,5 +1,7 @@
 # Repository map for the website review
 
+> Scope of this map: the earlier LLC review checkpoint. The portfolio review has since been delivered in [PORT-01–06](portfolio-site-review.md); statements below that describe it as later/not part of the LLC pass are historical, not its current delivery status. See the [Task 99 goal audit](task-99-goal-audit.html) for current completion limits.
+
 Reviewed 14 November 2026. This is a structural map, not a claim that every line of every archived repository was re-audited.
 
 ## Bottom line
