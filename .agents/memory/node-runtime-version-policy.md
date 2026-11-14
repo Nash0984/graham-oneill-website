@@ -13,9 +13,9 @@ Prefer the current supported Node.js LTS major across local development, CI, and
 
 **Why:** The owner corrected premature acceptance of installer failures as a project blocker. The official upstream runtime was usable despite both managed and configured Nix installation routes failing. Documentation advice alone is also not proof of an installed or usable runtime.
 
-**Platform/application separation:** An older Replit base module may remain for platform tooling while every managed application and validation command explicitly selects the agreed upstream runtime. Document the difference for manual shells rather than claiming the whole editor automatically changed.
+**Platform/application separation:** Trace actual module declarations, executable resolution and startup configuration before attributing an older runtime to a platform restriction. An older platform module need not determine the effective default in ordinary user shells. Keep interactive shells and managed commands on the agreed runtime; explain any remaining execution-context differences precisely.
 
-**Why:** This preserves platform tooling without downgrading application requirements or depending on a provider's catalog catching up.
+**Why:** The owner rejected the assumption that the editor's default could not be changed. A verified project startup hook can select the upstream runtime without replacing platform-owned files or downgrading application requirements.
 
 **Runtime setup authorization:** The owner subsequently approved resolving Replit runtime setup as part of current-LTS alignment. If provisioning is blocked, explain the demonstrated constraint before selecting an older runtime or a workaround; do not silently weaken the guard or claim alignment. The earlier deferral is not a requirement to abandon an otherwise supported upgrade.
 

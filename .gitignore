@@ -63,3 +63,8 @@ Thumbs.db
 # reproducible corpus navigation, manifest and restore tool in Git.
 /docs/software-evidence-corpus/*/records/
 /docs/software-evidence-corpus/08-original-paths/
+
+# Preserve only the project's shell startup hook, not private tool settings.
+!/.config/
+/.config/*
+!/.config/bashrc
