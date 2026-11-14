@@ -91,6 +91,7 @@ Screenshots are generated evidence under `generated-artifacts/website-review/`, 
 
 ### Income-verification product: inspected retained source and evaluation material
 
+- Owner-confirmed source pairing: **GitHub `Nash0984/income-verification-screens` + Replit project `income-verification-screens`**. The matching name identifies the original project; it does not mean its current contents were directly inspected from this workspace.
 - `generated-artifacts/repository-review/income-verification-screens-full/` — actual retained `Nash0984/income-verification-screens` clone. Local repository root, normalized origin and HEAD were checked; no fresh remote fetch was made in this pass.
 - Within that clone: `README.md`, `handoff-income-verification-screens.md`, all files under `docs/`, `.agents/memory/`, public HTML/CSS under `public/` (including `public/programs/`), and `frontend/staffAuth.jsx` informed direct or focused LLM-assisted contextual review.
 - Within that clone, selected implementation reads/searches included `src/partners/partnerService.js`, `src/iee/adapterRegistry.js`, `src/cases/caseService.js` and `public/shared.js`. These targeted checks are not a new full-file audit of all 180 source files.
