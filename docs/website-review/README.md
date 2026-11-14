@@ -23,6 +23,21 @@ Last completed: static responsive inspection and focused engineering checks for 
 
 ## Review index
 
+### Mandatory copy review on every page
+
+Copy is a separate required review dimension, including on pages where no visual or technical change is needed. Read the entire page in visitor reading order and reread it after edits. For each page, record:
+
+- Audience, purpose, overall argument, completeness and whether the page makes sense on its own.
+- Headline, introduction, every section, repeated cards, evidence captions, technical explanations, links and calls to action.
+- Navigation, control labels, instructions, help, error/success/loading/empty states and other applicable microcopy.
+- Page title, description, social-preview text and applicable print/download copy.
+- Plain language, factual accuracy and evidence limits, chronology, contribution/attribution, terminology, repetition, grammar, voice and tone.
+- Fit with the whole site and consistency between sites for the same underlying facts/software, while retaining distinct company and personal voices.
+
+Record each substantive finding and its disposition: retain with reason, proposed correction, approved correction, or unresolved decision. Copy review, implementation, factual verification and owner acceptance are separate statuses. Do not mark a page complete merely because the interface works or a literal-copy test passes. Existing approved wording remains protected; substantive unapproved changes stay proposals.
+
+The page rows below retain the current inspection/remediation/verification/owner states. **Copy status:** APS-01 is assessed with open editorial decisions and no copy changes; every subsequent page is not started. Add a dated copy disposition to each page's checklist during its scheduled cycle. BOTH-01 must include the whole-site and cross-site editorial rereads.
+
 | Reference | Page | Inspection | Remediation | Verification | Owner review |
 | --- | --- | --- | --- | --- | --- |
 | [APS-01](aps-01-home.md) | Home | Source and recorded multi-width visual assessment | Routine fixes implemented; copy deferred | Focused checks passed; interactions/final checks open | Not accepted; editorial decision deferred |
@@ -51,3 +66,4 @@ Screenshots are generated evidence under `generated-artifacts/website-review/`, 
 
 - 2026-11-14: Recorded the explicit evidence-limited authorization, restored retained corpus bytes, established the sequential review index and began APS-01 without changing public copy.
 - 2026-11-14: Retained unapproved copy, implemented APS shared-header focus/menu safeguards and a lighter USWDS gold for small hero text, and documented passing focused checks separately from open interaction/owner gates.
+- 2026-11-14: Made full-page copy review an explicit requirement for every page, including unchanged pages, microcopy, metadata, applicable downloads and final holistic rereads.

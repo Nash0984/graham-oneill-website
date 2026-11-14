@@ -98,6 +98,8 @@ The proposed F01/F02 wording and grouping are **deferred, not approved** followi
 
 ## State and next action
 
+Copy review: assessed across the whole-page source and top-to-bottom content checklist, including metadata, service summaries, all five evidence cards, process, actions and shared navigation/footer. F01/F02 remain unresolved editorial findings. No new wording is approved or applied, and the page has not passed its final contextual/cross-site reread. Passing existing copy tests does not settle those editorial findings.
+
 Inspection: full-page source plus the recorded static multi-width coverage. Remediation: routine technical fixes implemented; F01/F02 proposals unapplied. Verification: focused checks passed, interaction/final checks incomplete. Owner acceptance: not accepted; consequential copy/grouping decision deferred.
 
 Next: complete the remaining applicable verification gates and resolve F01/F02 before page acceptance. Remain at APS-01 with exceptions visible. No dependencies, backend behavior, product claims, submissions or production configuration changed.
