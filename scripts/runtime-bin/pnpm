@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+set -eu
+exec node "${WORKSPACE_PNPM_ENTRYPOINT:?Use scripts/with-node-runtime.sh to select pnpm}" "$@"

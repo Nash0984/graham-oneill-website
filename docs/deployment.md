@@ -26,8 +26,10 @@ Cloudflare deployments are enabled: pushing a watched branch can publish.
 **Runtime alignment:** the repository now targets Node `>=26 <27`, and both
 Pages projects select `NODE_VERSION=26` in production and preview. Full CI
 passed on official Node 26.13.1. No subsequent hosted Pages build was triggered
-or verified. The Replit editor runtime remains Node 24; its upgrade is explicitly
-deferred by the owner, as documented in [workspace migration](workspace-migration.md#commands).
+or verified. Replit's base editor module remains Node 24, but the managed
+workflows select official Node 26 through a launcher, as documented in
+[workspace migration](workspace-migration.md#commands). The ignored local
+toolchain is not shipped to Cloudflare; hosted builds use their selected runtime.
 
 The watch list above is observed configuration, not a completeness guarantee.
 Shared inputs such as `pnpm-workspace.yaml` and `lib/website-claims/**` also

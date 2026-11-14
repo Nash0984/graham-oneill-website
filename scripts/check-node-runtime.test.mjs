@@ -35,9 +35,24 @@ function makeFixture(t, { engine = ">=24 <25", versions = {} } = {}) {
   return rootDir;
 }
 
-test("the current workspace runtime configuration is aligned on Node 24", () => {
+test("the current workspace version files match the declared engine major", () => {
   const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   assert.deepEqual(validateNodeRuntime(rootDir), []);
+});
+
+test("the runtime launcher runs pnpm itself on the declared Node major", () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
+  const major = fs.readFileSync(path.join(rootDir, ".nvmrc"), "utf8").trim();
+  const assertion = `if (process.versions.node.split(".")[0] !== ${JSON.stringify(major)}) throw new Error("Wrong package-manager runtime");`;
+  const result = spawnSync("bash", ["scripts/with-node-runtime.sh", "pnpm", "--version"], {
+    cwd: rootDir,
+    encoding: "utf8",
+    timeout: 15_000,
+    env: { ...process.env, NODE_OPTIONS: `--import=data:text/javascript,${encodeURIComponent(assertion)}` },
+  });
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim(), manifest.packageManager.split("@").at(-1));
 });
 
 test("accepts a major-wide range and patch-specific version files", (t) => {
@@ -85,6 +100,10 @@ test("reads the supported major from engines.node rather than hardcoding it", (t
   const fixture = makeFixture(t, { engine: ">=26.0.0 <27.0.0" });
   assert.deepEqual(validateActiveNodeRuntime(fixture, "26.1.0"), []);
   assert.match(validateActiveNodeRuntime(fixture, "24.22.1")[0], /requires Node 26/u);
+  for (const relativePath of NODE_VERSION_FILES) {
+    fs.writeFileSync(path.join(fixture, relativePath), "26\n");
+  }
+  assert.deepEqual(validateNodeRuntime(fixture), []);
 });
 
 test("fails closed when the declared runtime is missing, invalid, or unreadable", (t) => {
@@ -177,6 +196,6 @@ test("pnpm root and filtered commands reject an unsupported active Node before s
     assert.ifError(result.error);
     assert.notEqual(result.status, 0, `pnpm ${args.join(" ")} must fail`);
     assert.match(result.stderr, /Unsupported Node.js runtime "22.22.0"/u);
-    assert.match(result.stderr, /requires Node 24/u);
+    assert.match(result.stderr, /requires Node 26/u);
   }
 });

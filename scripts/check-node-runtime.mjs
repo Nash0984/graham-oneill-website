@@ -59,7 +59,7 @@ export function validateActiveNodeRuntime(rootDir, version = process.versions.no
   if (supportedMajor === null) {
     return [
       `Cannot check the active Node runtime: package.json engines.node must ` +
-      `declare a full major range such as ">=24 <25"; found ${JSON.stringify(range)}.`,
+      `declare a full major range such as ">=26 <27"; found ${JSON.stringify(range)}.`,
     ];
   }
 
@@ -69,14 +69,17 @@ export function validateActiveNodeRuntime(rootDir, version = process.versions.no
       `Unsupported Node.js runtime ${JSON.stringify(version)}. ` +
       `This repository requires Node ${supportedMajor} (${range}). ` +
       `Switch Node versions (for example, run "nvm install ${supportedMajor}" ` +
-      `and "nvm use ${supportedMajor}"), then rerun the command.`,
+      `and "nvm use ${supportedMajor}"), then rerun the command. ` +
+      `On Replit, use "bash scripts/setup-node-runtime.sh" for setup and ` +
+      `"bash scripts/with-node-runtime.sh COMMAND" to run project commands.`,
     ];
   }
   return [];
 }
 
-export function validateNodeRuntime(rootDir, expectedMajor = 24) {
+export function validateNodeRuntime(rootDir) {
   const errors = [];
+  let expectedMajor = null;
   const packagePath = path.join(rootDir, "package.json");
   let packageJson;
 
@@ -88,10 +91,11 @@ export function validateNodeRuntime(rootDir, expectedMajor = 24) {
 
   if (packageJson) {
     const range = packageJson.engines?.node;
-    if (parseMajorRange(range) !== expectedMajor) {
+    expectedMajor = parseMajorRange(range);
+    if (expectedMajor === null) {
       errors.push(
-        `package.json engines.node must allow the full Node ${expectedMajor} major, ` +
-          `for example ">=${expectedMajor} <${expectedMajor + 1}"; found ${JSON.stringify(range)}.`,
+        `package.json engines.node must allow one full Node major, ` +
+          `for example ">=26 <27"; found ${JSON.stringify(range)}.`,
       );
     }
   }
@@ -114,7 +118,7 @@ export function validateNodeRuntime(rootDir, expectedMajor = 24) {
       versionParts.length >= 1 &&
       versionParts.length <= 3 &&
       versionParts.every((part) => /^\d+$/u.test(part));
-    if (!isValidVersion || Number(versionParts[0]) !== expectedMajor) {
+    if (!isValidVersion || (expectedMajor !== null && Number(versionParts[0]) !== expectedMajor)) {
       errors.push(
         `${relativePath} must specify Node ${expectedMajor}; found ${JSON.stringify(version)}.`,
       );
@@ -137,6 +141,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === scriptPath) {
     console.error(errors.join("\n"));
     process.exitCode = 1;
   } else if (!preflight) {
-    console.log("Node runtime configuration is aligned on major 24.");
+    console.log("Node runtime configuration is aligned with package.json engines.node.");
   }
 }

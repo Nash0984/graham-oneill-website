@@ -12,7 +12,7 @@ paths = [ "/personal-portfolio/" ]
 localPort = 20176
 
 [services.development]
-run = "pnpm --filter @workspace/personal-portfolio run dev"
+run = "bash ../../scripts/with-node-runtime.sh pnpm --filter @workspace/personal-portfolio run dev"
 
 [services.production]
 build = [ "pnpm", "--filter", "@workspace/personal-portfolio", "run", "build" ]

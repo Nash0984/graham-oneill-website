@@ -39,7 +39,8 @@ The scaffold database is unused; no database migration is needed.
 ## Requirements and checks
 
 Use **Node 26** and **pnpm 10.26.1**, matching `package.json` and CI.
-The Replit editor runtime remains a documented, owner-deferred exception; see
+Replit workflows select the official runtime through the documented launcher;
+the base editor module can remain older. See
 [workspace migration notes](docs/workspace-migration.md#commands).
 
 ```sh

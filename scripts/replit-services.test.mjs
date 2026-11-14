@@ -9,9 +9,11 @@ test("Pages receives only the Gemini secret, never unrelated secrets or connecto
   const env = pagesEnvironment({
     PATH: "/bin", HOME: "/home/example", GEMINI_API_KEY: "test-only", SESSION_SECRET: "private",
     REPL_IDENTITY: "private", CLOUDFLARE_API_TOKEN: "private", NODE_OPTIONS: "--inspect",
+    LD_LIBRARY_PATH: "/example/toolchain/lib",
   });
   assert.equal(env.GEMINI_API_KEY, "test-only");
   assert.equal(env.CLOUDFLARE_INCLUDE_PROCESS_ENV, "true");
+  assert.equal(env.LD_LIBRARY_PATH, "/example/toolchain/lib");
   for (const name of ["SESSION_SECRET", "REPL_IDENTITY", "CLOUDFLARE_API_TOKEN", "NODE_OPTIONS"]) {
     assert.equal(env[name], undefined);
   }
