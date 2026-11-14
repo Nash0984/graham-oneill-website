@@ -108,6 +108,8 @@ The source register's recorded current-checkout path, `generated-artifacts/repos
 
 ### Cross-record lookup and supporting context
 
+**Owner-confirmed QC source relationships:** GitHub `Nash0984/qc_platform` corresponds to Replit project `qc_platform`. GitHub `Nash0984/jawnarch` corresponds to the separately identified Replit project `jawnarch`. The owner states that `jawnarch` contains the most robust QC code in the collection. Accordingly, a future QC demo-fidelity assessment must not treat the standalone `qc_platform` example as the upper bound of the owner's QC work. Preserve both implementations, their component relationships, differences and relevant integrations. This is recorded owner direction, not a newly executed comparison or validation of live integrations. Work remains paused.
+
 - `docs/software-capability-review/` — retained evaluation/coverage/source and handoff registers; relevant entries were queried, not every unrelated body re-reviewed.
 - `docs/software-evidence-corpus/` — preservation manifest and canonical/original-path copies used to identify exact retained material and qualifications.
 - `generated-artifacts/repository-review/summaries/` — supporting evaluation lookup; the misleadingly general `small-a.md` and `small-b.md` were read and found to cover other JAWN artifacts, not treated as income-project evaluations because of their titles.

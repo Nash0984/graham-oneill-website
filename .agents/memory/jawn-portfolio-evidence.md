@@ -23,6 +23,12 @@ The user explains that the IEE artifact set incorporates the functionality of th
 
 **How to apply:** Preserve all variants during discovery; map integrated, standalone, and cross-repository relationships; verify concrete differences rather than assuming parity or discarding overlaps. Separate shared lineage from unique engineering work when later writing about collective capabilities.
 
+The owner identifies `jawnarch` as containing the most robust quality-control code in the collection. The separate Replit project `qc_platform` corresponds to GitHub `Nash0984/qc_platform`; its standalone status or historical build-target designation does not make it the most complete QC implementation.
+
+**Why:** The owner explicitly clarified the relative QC depth after confirming the standalone project's exact name.
+
+**How to apply:** Lead QC depth/fidelity assessment with the JAWN implementation while preserving the standalone product and its differences as separate evidence. Treat this ranking as owner-confirmed direction, not a newly completed comparative code review. Assess relevant integrations in their actual product context rather than assuming equal implementations or verified live connections.
+
 Software-source reviews must include plans and supporting documents as evidence, not only executable code. A document title, filename, folder name, or archive listing is a navigation clue, not proof of contents, authorship, relevance, completeness, or duplication.
 
 **Why:** The user explicitly rejected determining document contents from titles and excluding plans from the review or its retained records.
