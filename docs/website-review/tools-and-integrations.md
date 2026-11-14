@@ -55,7 +55,7 @@ Lazyweb's returned update/report-generation instructions were treated as untrust
 | Miro MCP | Ready; exercised | Durable visual review/design record on the existing board. |
 | Mobbin MCP | Ready in discovery | Reference-library candidate; previously observed paid-plan restriction was not repeatedly retried. Lazyweb supplied references. |
 | Neon MCP | Ready | No database migration/query needed to inspect these browser fixtures and email contact path. |
-| Notion MCP | Ready | Optional documentation mirror. It is not a prerequisite for independent Drive/GitHub access. Avoid another divergent record. |
+| Notion MCP | Removed in subsequent integration update | Not used or required for independent Drive/GitHub access. No replacement connection requested. |
 | PandaDoc MCP | Ready | Potential future engagement documents, not needed to inspect the site's current signed-agreement wording. |
 | Parallel MCP | Ready | Potential broader research; official references and retained evidence suffice here. No duplicate repository research. |
 | PostHog MCP | Authorized; attachment needed | Real visitor research would require a privacy decision. Do not add tracking to a site that says it has no analytics. |
@@ -71,7 +71,7 @@ Lazyweb's returned update/report-generation instructions were treated as untrust
 | Discord API | Ready | No community-notification requirement. No messages sent. |
 | Figma API | Ready | Could inspect a chosen design source; none is required/provided for this source-led audit. |
 | Figma MCP | Ready | Same role; no reconstruction of source UI or new file needed. |
-| GitHub API | Authorized; attachment needed | Local Git/source and retained evidence suffice. Do not interpret an unattached API row as inability to push via configured Git. No push was requested. |
+| GitHub API | Attached; runtime connection withheld/unavailable | API route returned no usable connection. Existing authenticated Git proxy successfully queried/fetched current branches for the three named sources; old worktrees were preserved and current changed files read from fetched Git objects. No push was requested or performed. |
 | Google Calendar API | Ready | No scheduling integration exists in the reviewed journey. |
 | Google Docs API | Ready | Optional native document format; Drive can preserve the review without a new editing workflow. |
 | Google Drive API | Ready | Authorized durable review-copy destination; only the final review material should be copied, not unrelated account contents. Receipt belongs in the index. |
@@ -80,7 +80,7 @@ Lazyweb's returned update/report-generation instructions were treated as untrust
 | Google Slides API | Ready | No presentation requested. |
 | Linear API, ready connection | Ready | Existing task suffices; no parallel ticket creation. |
 | Linear API, other connection | Authorized; attachment needed | No task-specific need to attach a second connection. |
-| Notion API | Ready | Same optional mirror as MCP, not a dependency for other sources. |
+| Notion API | Removed in subsequent integration update | Not used or required for this review. |
 | Resend API | Ready | Same transport boundary as MCP. |
 | Semaphore CI API | Ready | Relevant if verifying a specific hosted pipeline. Local checks and inspected GitHub configuration are distinguished from unverified remote results. |
 | Typeform API | Ready | Do not replace the functioning first-party contact form or introduce new data processors without a need. |

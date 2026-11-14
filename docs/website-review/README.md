@@ -9,15 +9,17 @@ The owner authorized **review with evidence limits** on 14 November 2026. This c
 - Owner decision in chat: “Allow review with evidence limits.”
 - Use the retained [corpus](../software-evidence-corpus/README.md) and its [authoritative limitations](../software-evidence-corpus/00-start-here/scope-and-status.md). Do not promote inventory, preserved findings, source implementation or integrity checks into proof of execution, policy accuracy or production readiness.
 - Missing local corpus bodies were restored with the documented restoration tool. It reported original-byte hash verification. This was preservation reuse, not new repository/archive research.
-- No new source research, real submissions, publishing, purchases or production writes are authorized by this decision.
+- The original evidence-limited decision did not authorize restarting source research. Subsequent owner direction identified the original projects as better evaluation sources and resumed review with that context; targeted current-source checks support the website assessment, not a renewed exhaustive portfolio-mapping task. Real submissions, publishing, purchases and production writes remain unauthorized.
 - Material redesign and demo-coverage changes still require the owner's agreement with exact proposed scope and evidence.
 - The assigned task's original gate wording remains historical context; this record documents the owner's explicit permitted change rather than editing the accepted task.
 
 ## Current position
 
-**PAUSED at the owner's request — 14 November 2026.**
+**RESUMED at the owner's request — 14 November 2026.**
 
-The ordered LLC browser pass and its targeted supplement have returned. The latest work was incorporating the broader retained income-verification evaluations into the demo-fidelity assessment. This reconciliation and final delivery remain unfinished. No implementation, new research, external synchronization or further testing should continue until the owner resumes work.
+The ordered LLC browser pass and its targeted supplement have returned. Resume from the unfinished reconciliation of the complete LLC assessment, incorporating the broader original-product context without substituting software mapping for the website review. The owner explicitly corrected an overly narrow restart focused on architecture/demo fidelity: all previously named review dimensions, pages, components, copy and visitor journeys remain in scope, followed by the portfolio and cross-site reconciliation.
+
+Named-source currentness and targeted source/evaluation checks support this review; they do not authorize restarting the exhaustive capability-mapping task, discarding preserved work, materially changing demo coverage or publishing. The original Replit project contents have not been directly accessed from this workspace. Current GitHub branch access through the existing Git proxy was successfully verified after native project discovery was unavailable and the attached API route returned no usable connection. Do not represent this as fresh direct Replit inspection.
 
 The consolidated working report is [aps-site-review.md](aps-site-review.md), supported by [the repository map](repository-map.md) and [tool/integration triage](tools-and-integrations.md). Some report/ledger entries still say browser reconciliation is pending: the returned results are preserved in `generated-artifacts/website-review/llc-whole-site/REPORT.md`, including its appended supplement. Do not mistake an unfinished report reconciliation for a missing browser run.
 
@@ -25,7 +27,9 @@ The owner explicitly replaced the earlier page-level pause cadence with one cons
 
 Every page must receive additive engineering, human-centered design, UX/UI, visual/graphic, usability, accessibility, responsive, editorial, privacy/security and domain review. Apply public-benefits, tax-filing, program-operations and the owner's other evidenced expertise without inventing legal validation, capabilities or market research. Visual review explicitly covers hierarchy, typography, color, spacing, logo treatment, graphic consistency, readability, crowding and affordances.
 
-A single browser walkthrough is exercising the LLC journey with fictional inputs and intercepted contact/AI responses. Mocked UI behavior is not proof of live mail delivery, live model quality, current legal correctness or production readiness. Repository orientation is tracing imports, build scripts and symlinks before classifying apparent duplicates. No directory deletion or migration is authorized.
+The owner clarified that integrations do not contain or establish the official product screens. Visual fidelity requires the actual original application or verified rendering/captures of its implemented UI. GitHub source, Miro/Drive preservation and external design references have separate roles; the LLC website captures are not evidence of the original income/JAWN screen appearance. That original-screen verification remains open.
+
+A single browser walkthrough and targeted supplement exercised the LLC journey with fictional inputs and intercepted contact/AI responses. Reuse those returned results rather than launch another whole-site run. Mocked UI behavior is not proof of live mail delivery, live model quality, current legal correctness or production readiness. Repository orientation traced imports, build scripts and symlinks before classifying apparent duplicates. No directory deletion or migration is authorized.
 
 ## Review index
 
@@ -42,18 +46,18 @@ Copy is a separate required review dimension, including on pages where no visual
 
 Record each substantive finding and its disposition: retain with reason, proposed correction, approved correction, or unresolved decision. Copy review, implementation, factual verification and owner acceptance are separate statuses. Do not mark a page complete merely because the interface works or a literal-copy test passes. Existing approved wording remains protected; substantive unapproved changes stay proposals.
 
-The earlier rows below are the pre-whole-site-review checkpoint and will be reconciled to the consolidated LLC findings when the ordered inspection and browser evidence are collected. **They are not current claims that later pages have been skipped.** Every page's final record must distinguish inspected source, observed interaction, proposed remediation and owner acceptance. BOTH-01 must include the whole-site and cross-site editorial rereads.
+The rows below reflect the returned whole-LLC inspection and controlled browser evidence. They distinguish inspected source, observed interaction, proposed remediation and owner acceptance. No page is marked owner-accepted. Detailed findings and source reconciliation are in [the consolidated report](aps-site-review.md). BOTH-01 must still include the whole-site and cross-site editorial rereads after any approved implementation.
 
 | Reference | Page | Inspection | Remediation | Verification | Owner review |
 | --- | --- | --- | --- | --- | --- |
-| [APS-01](aps-01-home.md) | Home | Source and recorded multi-width visual assessment | Routine fixes implemented; copy deferred | Focused checks passed; interactions/final checks open | Not accepted; editorial decision deferred |
-| APS-02 | Services | Not started | Not started | Not started | Not presented |
-| APS-03 | About | Not started | Not started | Not started | Not presented |
-| APS-04 | Demos | Not started | Not started | Not started | Not presented |
-| APS-05 | Contact | Not started | Not started | Not started | Not presented |
-| APS-06 | Privacy | Not started | Not started | Not started | Not presented |
-| APS-07 | Terms | Not started | Not started | Not started | Not presented |
-| APS-08 | APS routing/recovery and final site review | Not started | Not started | Not started | Not presented |
+| [APS-01](aps-01-home.md) | Home | Full copy, component/source and visual review recorded | Earlier routine fixes retained; copy/proof grouping proposed | Controlled menu, resize, focus and skip-link checks observed | Not accepted; editorial decision deferred |
+| APS-02 | Services | Full page/copy, anchors, examples and visual review recorded | Positioning/spacing proposals; none applied in whole-site audit | Navigation and observed reflow checked; one history anomaly not reproduced | Awaiting consolidated review |
+| APS-03 | About | Full page/copy, chronology and visual review recorded | Definite biography sentence correction proposed | Rendered sentence and responsive observations retained | Awaiting consolidated review |
+| APS-04 | Demos | Every displayed workflow/experiment and source/visual/copy review recorded | Export/disclosure/state defects and source-fidelity redesign decisions open | Controlled flows and two system downloads observed; AI export children blocked; external responses mocked | Awaiting consolidated review |
+| APS-05 | Contact | Full fields/copy/source and recovery review recorded | Required semantics and bounded, honest delivery recovery proposed | Controlled validation/success/failures/config states; no real delivery | Awaiting consolidated review |
+| APS-06 | Privacy | Full policy/copy and behavior alignment reviewed | Reconcile Demos disclosure; operational retention remains qualified | Local/external data paths inspected; provider terms not certified | Awaiting consolidated review |
+| APS-07 | Terms | Full page/copy, limits and visual review recorded | Optional tax-reliance consistency proposal | Controlled route/reflow observations; not legal approval | Awaiting consolidated review |
+| APS-08 | APS routing/recovery and final site review | Routes, aliases, recovery, site argument and repository ownership reviewed | Defects/proposals consolidated; no new app changes | Controlled aliases/recovery observed; production HTTP/social/performance/AT limits remain | Awaiting consolidated review |
 | PORT-01 | Home | Not started | Not started | Not started | Not presented |
 | PORT-02 | Work | Not started | Not started | Not started | Not presented |
 | PORT-03 | Writing | Not started | Not started | Not started | Not presented |
@@ -75,6 +79,7 @@ Screenshots are generated evidence under `generated-artifacts/website-review/`, 
 - 2026-11-14: Made full-page copy review an explicit requirement for every page, including unchanged pages, microcopy, metadata, applicable downloads and final holistic rereads.
 - 2026-11-14: Owner requested a fresh Home review followed by the entire LLC site without intermediate approval pauses. Added explicit visual/graphic and usability criteria without removing any engineering, visitor-experience or subject-matter criteria.
 - 2026-11-14: Paused on request after receiving the LLC browser supplement and expanding the retained income-product evaluation review. Application code remains unchanged during this audit; report reconciliation, external copies, owner decisions and the portfolio review remain open.
+- 2026-11-14: Owner resumed the review and clarified that internal JAWN standalone artifacts coexist with a master service set and web/mobile layers. Confirmed that this context adds to, rather than replaces or narrows, the complete two-site review.
 
 ## Exact retained source paths at pause
 

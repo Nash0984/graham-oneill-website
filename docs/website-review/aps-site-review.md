@@ -4,9 +4,9 @@
 
 ## Bottom line up front
 
-**Keep the underlying visual identity and the working software demonstrations. Targeted corrections are more justified than a replacement theme or a new demo framework.** The custom connected-cube mark, USWDS-based typography/components, restrained teal/navy/gold palette, clear service categories and source-linked workflow examples provide a credible foundation.
+**Keep the underlying visual identity and preserve the real functional work, but do not freeze the current demo coverage.** The custom connected-cube mark, USWDS-based typography/components, restrained teal/navy/gold palette and clear service categories provide a credible foundation. Targeted page corrections are justified; the software showcase needs a more substantial, source-led presentation assessment than a cosmetic cleanup of its existing widgets.
 
-The ordered review restarted at Home and covers Services, About, Demos, Contact, Privacy, Terms and recovery. It includes page copy and microcopy, visual/graphic presentation, usability, responsive/accessibility behavior, engineering, privacy/security and the meaning of the tax/benefits/program-operations claims. Source inspection is complete for those page bodies and the relevant interaction implementations. **Browser evidence is being reconciled separately; pending observations must not be presented as passes.**
+The ordered review restarted at Home and covers Services, About, Demos, Contact, Privacy, Terms and recovery. It includes page copy and microcopy, visual/graphic presentation, usability, responsive/accessibility behavior, engineering, privacy/security and the meaning of the tax/benefits/program-operations claims. The page-body review and controlled browser walkthrough, including its targeted supplement, have returned. Their observed results and remaining limits are reconciled below; this is not blanket acceptance, a production test or a complete assistive-technology audit.
 
 The strongest confirmed corrections are:
 
@@ -19,6 +19,8 @@ The strongest confirmed corrections are:
 The principal design recommendation is **less competition between explanation and action**, especially on Demos—not less evidence, fewer capabilities or decorative redesign. Keep source/readiness detail accessible while making the task, current stage, next action and result easier to scan. The owner subsequently made the higher-order acceptance question explicit: the demonstration must be coherent, useful, visually faithful to the actual product and representative of the sophistication of the work—not merely a functioning collection of controls.
 
 The demos **do demonstrate software development**: deterministic arithmetic, input/effective-date boundaries, role/stage transition gates, evidence confirmation, human review/return/reopen paths, records and JSON downloads. The separate AI experiments demonstrate provider orchestration and typed response handling. Neither a role selector nor a local download establishes production authentication or a secured audit ledger; neither model output nor a passing schema establishes legal accuracy. These are limits on what the public examples prove, not claims that the owner's broader software lacks those capabilities.
+
+Current GitHub source checks materially strengthen that last distinction: the original income product now includes a real Z3 evaluation worker, governed policy/case workflows and program-specific evidence/submission controls that are not represented by the small historical public fixture. JAWN includes integrated QC routes and related services as well as separate artifact variants. The owner identifies JAWN as the most robust QC implementation. These sources must inform the showcase, but neither internal documents nor selected code reads prove every feature works in a current running original application. Detailed sources and remaining boundaries follow the verification ledger.
 
 No new application copy, theme, service offering or demo coverage has been implemented during this whole-site audit. Earlier Home navigation/contrast fixes remain a separate checkpoint. No live email/model submission, publication, production write or folder deletion was performed.
 
@@ -217,14 +219,54 @@ Read the information-only/no-legal-advice statement, relationship disclaimer, pr
 | LLC TypeScript | Passed. | Type consistency, not all runtime behavior. |
 | LLC-scoped ESLint | Failed at `tests/docs.test.ts:48`, unsafe-regex rule. | Open engineering gate; do not report “all checks green.” |
 | Runtime GET checks | Development health HTTP 200; contact configuration says development. | Not production readiness. |
-| Ordered controlled browser walkthrough | Reconciliation pending. | Do not mark unobserved controls/states passed. |
-| Visual inspection | Current About full-page capture plus prior Home captures; walkthrough captures being collected. | Design judgments are not real-user research. |
+| Ordered controlled browser walkthrough | Completed controlled pass plus targeted supplement; full report retained at `generated-artifacts/website-review/llc-whole-site/REPORT.md`. | Confirmed session-export defect blocks its dialog/download children. Other unexercised combinations remain open; intercepted POST results do not verify live providers. |
+| Visual inspection | Saved Home, Services, About, Demos, Contact, Privacy and Terms captures, responsive states and supplemental browser observations. | Supplemental observation-only images are not all saved files. Design judgments are expert assessment, not real-user research. |
 | Legal/domain | Bounded fixture/source and claim review, plus focused official rule excerpts. | Not exhaustive program-law validation or legal approval. |
 | Privacy/security | Relevant source paths and safe data flow inspected; external POSTs intercepted in browser. | No full penetration test or live-provider evaluation claimed. |
 | Performance/assistive technology | No complete production benchmark or screen-reader matrix performed. | Must remain explicitly limited; no blanket conformance claim. |
 | Remediation | No whole-site application changes applied. | Defects and proposals are for consolidated owner review. |
 | Owner acceptance | Not yet requested for this consolidated report. | Inspection does not imply acceptance of every page. |
 | Portfolio/cross-site | Not part of this LLC pass. | Overall two-site task remains open. |
+
+## Original-product source reconciliation after resumption
+
+This is supporting evidence for the complete website review, not a replacement capability-mapping task or a new shortlist. Preserve all other earlier source families and their qualifications.
+
+| GitHub repository + owner-confirmed Replit project | Current GitHub observation | Inspection and consequence |
+| --- | --- | --- |
+| `Nash0984/income-verification-screens` + `income-verification-screens` | Current `main` observed as `40462ec59cc00129d013e5b8abcd2dd97f882ac4`. | Older retained working tree remains unchanged at its historical revision. Read current source with `git show` from the fetched branch, not the old working-tree files. New project-local evaluation documents and selected implementation materially expand the demo assessment. |
+| `Nash0984/jawnarch` + `jawnarch` | Current `main` observed as `a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89`, matching the retained tree. | Checked artifact package boundaries, product-readiness qualifications and the integrated QC route implementation. The owner's internal master-service/web/mobile/standalone structure is retained; exact runtime sharing is not inferred from names. |
+| `Nash0984/qc_platform` + `qc_platform` | Current `main` observed as `d605b31cdedf801409908c7721b84c933fe98e2f`, matching the retained tree. | Standalone product and earlier evidence remain distinct. No new full comparative assessment, application run or independent ranking was performed. |
+
+These identities record what was actually observed, not a restriction to historical pinned versions. Direct access to the other Replit workspaces was not established: the documented native discovery callback was unavailable. The GitHub API connection attached but supplied no usable runtime connection; authenticated Git-proxy reads succeeded. Do not describe that as disconnected GitHub or as direct inspection of another Replit workspace.
+
+### Specific source-project evidence and website implications
+
+1. **Product breadth:** `income-verification-screens/docs/research/portfolio-capability-map.md`, especially “Product boundary” and its capability table, describes applicant, partner, caseworker, agency-owner and platform-owner work. Its separate `portfolio-evidence-ledger.md` records source transfers, their boundaries and prior verification. These are project-local evaluations, not newly executed tests in this review.
+2. **Actual formal execution, not only an AI-generated draft:** `src/rules/z3Worker.js` imports `z3-solver`, constructs a solver, calls `solver.check()`, and performs an alternate-result uniqueness check. `src/programs/programCaseEvaluation.js` connects the shared engine to program-case evaluation. This is source evidence of executable evaluation work omitted by the website's isolated SMT-drafting experiment; it is not legal certification or a new runtime pass.
+3. **Whole tasks rather than disconnected controls:** `src/programs/programCaseService.js` contains human-decision and synthetic-submission actions and integrity/gating checks. `public/program-cases.html` provides the associated staff-workspace markup and explicitly limits named-rule checks. A credible demonstration should let visitors follow a meaningful evidence → evaluation → human review → result/receipt journey from actual product behavior, not show only rule text.
+4. **Governance and evidence are part of the engineering:** the capability map and implementation preserve source/input hashes, dated policy binding, evidence review and proof limitations. Make these legible through workflow states and inspectable result details, rather than a long introductory wall of text or an unexplained score.
+5. **JAWN QC must not be represented solely by the standalone fixture:** `artifacts/jawn-iee/source/api/routes/qcReview.routes.ts` defines integrated review routes and imports case-review, clearance, calculation-sheet, audit and risk-explanation services. This establishes a richer implementation context, not that every imported integration is live or that its outcomes have been independently measured. Preserve JAWN's standalone QC artifact as a related variant rather than counting it as a separate achievement without explanation.
+6. **Broader skills must remain visible without unsupported service promises:** project-local `solo-developer-portfolio-report.md` and `snap-mcp-evaluation.md` address formal reasoning, tax/VITA, other program workflows and bounded tool interfaces. Their older statements, embedded source identities and test counts require interpretation alongside newer code. Claimed 403-test/prior browser results were not rerun here. A source transfer as data and subsequent execution by a local solver are compatible—not a contradiction. Shared styling likewise does not erase separate SNAP/Medicaid policy or data boundaries.
+
+### Presentation recommendation, not an authorized redesign
+
+**Official-screen evidence boundary:** Integrations are access/reference/preservation channels, not the authority for original application screens. The website screenshots in this packet show the LLC website. Original-product UI fidelity requires a running original application or a verified rendering/capture of its implemented UI, with source and state identified. GitHub UI markup, project-local evaluation documents, Miro records and external examples are distinct evidence types; none alone proves the original product's current visual appearance. No original income/JAWN screen is claimed verified by the LLC captures.
+
+Keep a clear task-first entry, then a coherent, source-faithful workflow with visible stage, meaningful controls, evidence, result and recovery. Use progressive disclosure for rules, proof, lineage and readiness. Explain how master services support web/mobile layers and how standalone variants differ, with code-supported diagrams where useful; do not invent shared databases or imply every artifact is an independent product.
+
+The public fixture remains useful as a bounded example, but cannot define the upper limit of the author's software capability. Consider the richer original workflows before choosing final cards or adapting any source. Preserve tax/VITA, cross-enrollment, QC and predictive work in the broader evidence set; do not infer they are all integrated into the income product. Original running UI fidelity, selected integration contracts and exact adaptation scope still need verification/owner decisions before implementation.
+
+### Browser supplement dispositions
+
+- Mobile navigation, keyboard containment/Escape, resize cleanup, route focus and observed skip-link paths passed the controlled checks.
+- Both deterministic synthetic-system JSON downloads worked. The separate AI session-log export did not open its dialog; those child states remain blocked.
+- The pay-stub escalation/return path restored the confirmation-required state rather than incorrectly making the case ready.
+- Calculation results use a named, focusable horizontal-scroll table container at desktop/mobile widths; no document-level overflow was observed. Visible scroll discoverability remains a design question, not an established WCAG failure.
+- Unsupported/oversized document files were refused and analysis stayed disabled, but the refused filename remained visibly selected: correct that minor UI-state inconsistency.
+- Contact honeypot silent drop is intentional client behavior; it did not send a real request. Server-side honeypot coverage remains separate.
+- The 720-CSS-pixel reflow proxy showed no document overflow on the observed pages. It is not an actual browser-zoom or complete screen-reader test.
+- One anomalous Services history-scroll reading did not reproduce and is not a confirmed app defect.
 
 ## Additional observed copy, graphic and interaction findings
 

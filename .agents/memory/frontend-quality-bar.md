@@ -32,3 +32,9 @@ Visual and graphic appearance and usability are explicit additional review dimen
 **Why:** The owner explicitly added these perspectives to prevent a technically functional review from omitting appearance, usability or domain meaning.
 
 **How to apply:** Assess hierarchy, typography, color, spacing, density, custom logo and graphic consistency, readability and action affordances on each page and relevant screen size. Separate design judgments, verified program facts, owner-confirmed experience and issues needing legal or source validation.
+
+When resuming, source architecture and demo-fidelity work remain supporting dimensions of the whole website review, not a narrower replacement task.
+
+**Why:** The owner corrected a restart that emphasized software structure and demo fidelity without carrying the full review scope forward.
+
+**How to apply:** Explicitly preserve every page, copy, graphic/visual, usability, accessibility, responsive, USWDS, engineering, safety, domain, commercial and visitor-journey requirement across both websites; retain the saved reading order and evidence/approval gates.
