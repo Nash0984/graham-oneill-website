@@ -84,3 +84,17 @@ mtime_ms = 1794587955772
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/0367b147-3e02-469c-a10f-7559a2e8818c/a2d5a36a-a8e3-4520-b1d0-8a1c20fd2bec"
 storage_version_token = "1794587988431444"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "0MlGKKwK_i9K_K172fCiL"
+uri = "file://.local/tasks/review-redesign-both-frontends.md"
+type = "text"
+title = "Both-site frontend review — first draft"
+description = "Draft review-and-remediation plan with independently discovered tools, required standards, commercial-quality criteria and software-evidence gates. Not scheduled or implemented."
+logical_id = "ec04dd65-3911-48c1-8662-7acfb2475c0e"
+content_hash = "sha256:4a7a1119efac7e268241a856ab5cde104cb4991514ea7c1305df58446feee543"
+size = 19555
+mtime_ms = 1794626956717
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/ec04dd65-3911-48c1-8662-7acfb2475c0e/fdca9b86-21f6-4874-b1f4-7dc370ffb5cb"
+storage_version_token = "1794626977703083"
+content_type = "text/markdown"
