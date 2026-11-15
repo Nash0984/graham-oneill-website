@@ -14,6 +14,8 @@ The personal portfolio should show software as part of the same practice as poli
 
 This document is the repository copy of the design record. The chat records the decisions and delivery summary; Miro records the visual rationale; Drive retains a supporting document snapshot. These are manually aligned snapshots, not a continuous synchronization service. Final checks and external-copy status are recorded below.
 
+**New proposed branding comparisons:** [Directions 1 and 2 for both sites](website-review/brand-directions.md) are separately labeled **BRAND-PORT-1/2** and **BRAND-APS-1/2**. They are not applied to the live sites. This comparison delivery is preserved in Drive and canvas only, following the owner's current instruction; no new Miro board or update is included.
+
 ## User requirements
 
 - Integrate software information into the existing personal portfolio, including home and work, with substantive rewrites rather than plug-and-play additions.

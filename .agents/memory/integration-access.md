@@ -3,6 +3,14 @@ name: Source access routes
 description: Native discovery, Admin API and source-control access; distinguishes authorization, attachment, callable runtime access and output restrictions.
 ---
 
+## Branding work: creation and preservation
+
+For brand-direction work, use integrations to enhance creation and preserve the finished state, not to search connected accounts for existing material unless the owner specifically requests that search.
+
+**Why:** The owner explicitly corrected a branding exploration that used connected accounts as a recovery search instead of supporting the requested creative work and saving its output.
+
+**How to apply:** Use the local approved voice, verified assets and current theme sources as the starting point. Keep source code, design boards and exported records linked, distinguish proposed designs from live applications, and save finished outputs through the requested connected services. Obtain any separately required confirmation before creating a new external board.
+
 For Replit project discovery, check the native past-work skill before treating the Enterprise Admin API as the only route. A locally installed skill may document a callback that is not exposed in the current execution context.
 
 **Why:** The native project-discovery skill was present despite not appearing in skill-search results, but its documented callback failed as undefined in this project session. The Admin API's separate authentication failure did not explain that missing callback.

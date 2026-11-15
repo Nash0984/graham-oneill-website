@@ -196,3 +196,17 @@ mtime_ms = 1794679739310
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/7a697187-a4da-458e-b74c-e7e30e79274f/d7c871d5-0c49-4b95-9892-dbf6e286a0ba"
 storage_version_token = "1794679826297478"
 content_type = "text/markdown"
+
+[[outputs]]
+id = "D41mJN_L-iFd6h2Ee7Nnu"
+uri = "file://generated-artifacts/branding/brand-directions-comparison.html"
+type = "html"
+title = "Portfolio + APS — Four proposed branding guides"
+description = "Directions 1 and 2 for both sites, with embedded fonts/images, native disclosures, downloadable palettes, and font notices. Opens without the project server. These are proposed brand guides, not live-site changes."
+logical_id = "904d429a-7163-4ba3-8ac3-ebdb11b7ffe0"
+content_hash = "sha256:d80dd0862635647b368f31798b8071e23c9e3a9eff2aa00f9d42fac76914df9c"
+size = 1701138
+mtime_ms = 1794711215411
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/904d429a-7163-4ba3-8ac3-ebdb11b7ffe0/180dd4b1-034c-41eb-96f0-92c0390de38b"
+storage_version_token = "1794711426845674"
+content_type = "text/html"
