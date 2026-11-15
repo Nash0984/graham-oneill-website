@@ -32,7 +32,8 @@ false delivery success while that connection is unavailable.
   lockfile graph and platform-specific release-age exemptions.
 - Removed hardcoded platform Chromium paths. Browser checks now use standard
   Playwright installation or explicit `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` /
-  `CHROMIUM_PATH` overrides.
+  `CHROMIUM_PATH` overrides. The tool launcher can also discover standard
+  Chromium/Chrome commands from `PATH`, without a platform-specific path.
 - Removed CLI identity creation, connector proxy requests and platform auth
   headers from the development mail helper. The old helper filename is kept
   for compatibility; its remaining mail transport is explicitly injected and
@@ -81,10 +82,11 @@ false delivery success while that connection is unavailable.
 - The separate original-software solver-test failure and scoped test-file
   ESLint finding recorded in the recommendations were not fixed by removing
   platform dependencies. No full-suite or release-readiness pass is asserted.
-- The existing local full-test workflow also reports eight browser-test
-  launch failures because the standard Playwright Chromium executable is
-  missing. This is not a successful browser run. CI already installs its own
-  browser; do not restore a platform-specific hardcoded path to hide this.
+- The first closeout validation reported eight browser-test launch failures
+  because Playwright's downloaded Chromium was missing. Standard command
+  discovery now makes the already-installed browser available to the tests
+  without restoring a hardcoded platform path. That failed run remains
+  historical; the final closeout validation records whether the rerun passed.
 - All four application/design/API workflows restarted successfully; both
   website home pages rendered in fresh preview screenshots without browser
   errors. The API logged mail mode `unavailable`, consistent with the failed
