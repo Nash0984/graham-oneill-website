@@ -9,6 +9,28 @@ For Replit project discovery, check the native past-work skill before treating t
 
 **How to apply:** Locate the relevant skill by targeted filename search when necessary, follow its documented interface, and distinguish an unavailable runtime callback from an authentication or connection problem. Do not request another key or reconnect an account to fix an absent callback, and do not claim account-wide access from a workspace artifact list.
 
+## Admin API capability boundaries
+
+Consult the live Admin API OpenAPI contract, not only the skill's endpoint
+summary. Its directory and administrative permissions do not establish
+cross-project filesystem, shell or source-export access. The project listing
+explicitly excludes personal-workspace projects.
+
+**Why:** The owner asked whether the Admin API could provide complete source
+context across projects and explicitly requested checking write capabilities
+too. The live contract included membership, publishing and budget approval
+operations absent from the skill's shorter endpoint table, but no source-file
+operations. Broad administrative write authority is not code access.
+
+**How to apply:** Distinguish supported operations, credentials present,
+successful authenticated requests and verified permissions. Being inside the
+editor does not establish authentication to this separate documented API.
+Use existing credentials without displaying them; do not request replacements
+when the API cannot supply the source material needed anyway. Agent-side
+diagnostics do not require adding an Admin API client or Replit dependencies
+to either website. Never test write permissions by changing budgets, granting
+membership or publishing a project without the corresponding intended action.
+
 ## Required readiness checks
 
 Before diagnosing an integration as unavailable, requesting credentials, or asking the owner to reconnect, use the integration-management guidance to check its current authorization and attachment status. Proactively attach existing authorized connections to this project when instructed, then verify and report the resulting state. Read the relevant provider instructions before making service calls; use skill discovery to select the appropriate primary and secondary skills rather than assuming tools are unavailable.
