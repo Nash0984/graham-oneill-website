@@ -4,6 +4,16 @@
 
 ## Purpose and boundary
 
+**Controlling code-freshness rule — 14 November 2026, America/New_York:** use
+today's current-code captures. An older code snapshot requires an explicit
+reason and owner approval before use. This does **not** restrict access to
+historical documentation, research, evaluations, dated tests, decisions or
+other non-code information. Those records remain usable with their original
+scope and qualifications, not as an automatic current execution pass or
+substitute for reading current code. Matching an old snapshot's hash alone is
+not a substitute for today's current-source read. Record capture dates
+separately from code commit dates.
+
 Use the already collected software evaluations, rule evidence, generated research and shared content infrastructure to judge what the two websites demonstrate. The owner clarified that this is **informing the review/redesign**, not troubleshooting original applications or tracing every historical disagreement. Follow implementation details only when needed to understand a consequential website claim or demonstration.
 
 This is a bounded reuse of existing material. No new repository discovery, source recovery, original application execution, rule inventory or new evidence corpus was performed.
@@ -53,6 +63,25 @@ The retained work strengthens the finding that current public illustrations unde
 Use the same underlying capability account on both websites: personal contribution/engineering judgment on the portfolio; relevant engagement/workflow value on APS. Verify actual original-product screens before claiming visual fidelity. Material selection/adaptation still needs the owner's decision. All other page, copy, graphic, usability, engineering and safety review requirements remain unchanged.
 
 ## Recommendation coverage and confidence
+
+**Current recommendation-currency audit is not yet complete.** Today's live
+checks found the six software branch heads unchanged since the preceding
+current-source retrieval. A selected current-code read also located the
+program-case application's own applicant mode
+(`public/program-cases.js`, `/api/person/program-cases`); do not assume that
+this experience must be invented or joined to the separate income-upload
+flow to exist.
+
+Today's exact ESLint check of
+`artifacts/applied-policy-systems/tests/docs.test.ts` still fails at 48:51
+(`security/detect-unsafe-regex`). The green standard CI check does not cover
+that test-file lint scope. A separate current-source synthetic solver test
+failed with `ERR_WORKER_INVALID_EXEC_ARGV` when `z3Engine.js` forwarded
+test-process flags into a Worker. That is a verified test-execution failure,
+not proof that every original application launch fails. The interrupted/
+timed-out whole-file attempts are not passing suite results. Evidence is
+retained in today's `generated-artifacts/website-review/` logs; neither
+website nor the original application was repaired by these checks.
 
 **The earlier mechanical scan did not establish recommendation completeness.** The additional bounded reconciliation below now assigns the material finding families in 66 retained parent records and nine already-retained income-product research documents to explicit website recommendations, retention decisions or unresolved gates. The coverage account at the end identifies every input and its disposition. Full retained bodies were supplied without new input truncation to reading assistance; conclusions were reconciled with the atlas, source assessments, original-source anchors and website findings. Truncation *inside older records* remains a limitation.
 
