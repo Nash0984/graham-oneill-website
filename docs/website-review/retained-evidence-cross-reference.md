@@ -126,12 +126,66 @@ These are proposed acceptance requirements, **not assertions that every describe
 
 **No-invention instruction:** verify and represent the existing experience before prescribing controls, screens or transitions. “Not located/understood by this review” does not mean “not built.” If a necessary segment cannot be located or understood, name its GitHub/Replit product pair and exact known/missing paths or states for the owner to correct. Do not build a substitute, assume a gap or require a public portal for a legitimately internal product. Desired functions below are conditional on that source check, not new-feature authorizations.
 
+### Current GitHub source check
+
+The existing authenticated GitHub CLI and Git proxy successfully listed eight
+owner repositories, checked six relevant software default branches and fetched
+the current income/QC branches into the retained source clones. No new
+permission, connector, application dependency or source-application execution
+was needed. Old working trees were preserved; changed current files were read
+from fetched Git objects, not mistaken for the older checkout.
+
+GitHub `Nash0984/income-verification-screens` + Replit
+`income-verification-screens` was observed at `c964000a`; GitHub
+`Nash0984/qc_platform` + Replit `qc_platform` at `382ed405`. Compared with the
+older capability source-register baselines, their changesets contain 749 and
+344 paths respectively. These include documentation and infrastructure;
+they are not feature counts or assertions that every path was previously
+unreviewed. `Nash0984/jawnarch`, `Nash0984/JAWNmono1` and `Nash0984/og2` still
+matched those registers. `Nash0984/qc_platform_ag` was also found, but its
+relationship and contents are not inferred from its name. The existing
+`ogqc1` content exclusion was preserved.
+
+Selected implementation reads refine the recommendations:
+
+- **Income applicant experience:** current
+  [`public/apply.js`](https://github.com/Nash0984/income-verification-screens/blob/main/public/apply.js#L170-L246)
+  implements source-specific consent, recovery when a notice changes, and
+  selection between synthetic payroll and uploaded test documents. It
+  explicitly distinguishes evidence for staff review from an eligibility
+  decision or benefit award. The demonstration must preserve this participant
+  choice and correction context, not reduce it to a staff calculation.
+- **VITA taxpayer experience:** the unchanged current JAWN standalone
+  [`source/App.tsx`](https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-vita-efile-diy/source/App.tsx#L96-L105)
+  registers the dashboard, intake, documents and taxpayer consent pages.
+  [`TaxpayerDashboard.tsx`](https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-vita-efile-diy/source/pages/TaxpayerDashboard.tsx)
+  links intake/document updates and signing a reviewed return; its timeline
+  distinguishes unavailable e-file information rather than inventing a
+  transmission or acknowledgement. These are located source views, not
+  missing screens. Preserve the taxpayer's progress and next action alongside
+  preparation/site operations. This does not merge the standalone variant
+  with Portal or establish live IRS authorization.
+- **QC source transparency:** current
+  [`portal/pages/rules/source_inventory.tsx`](https://github.com/Nash0984/qc_platform/blob/main/portal/pages/rules/source_inventory.tsx#L51-L85)
+  loads a searchable source/runtime inventory; the
+  [`inventory/export routes`](https://github.com/Nash0984/qc_platform/blob/main/server/routes/rules.ts#L176-L187)
+  invoke the inventory-access guard. Treat this as an internal reviewer's
+  traceability experience, not a public applicant portal, proof of unique
+  legally correct rules or a verified prediction.
+
+The complete branch identities and changeset path lists are retained under
+`generated-artifacts/website-review/`. These targeted code reads do not verify
+rendered original screens, every server handoff, permissions in operation or
+the whole product. U01 and the applicable end-to-end fidelity gates remain
+open. This is a bounded update to this website review, not a restart or
+completion of the exhaustive software assessment.
+
 ### Specific source/UI uncertainties to resolve with the owner when needed
 
 | Product pair | What is actually located or retained | What is not yet established for the recommendation |
 | --- | --- | --- |
 | GitHub `Nash0984/income-verification-screens` + Replit `income-verification-screens` | Retained source tree includes `public/apply.html`, `public/apply.js`, `public/consent.html`, `public/consent.js`, `public/review.html`, `public/review.js`, `public/support.html`, `public/support.js` and `src/server/routes/applicantRoutes.js`, alongside the previously cited staff `public/program-cases.html`. Tree presence alone is not behavioral or rendered-UI proof. | The exact applicant/public state-to-staff-to-applicant follow-through for the selected scenario needs verification. Do **not** describe this product as lacking public screens, use its staff page as the sole interface, or infer review/status behavior just from filenames. |
-| GitHub `Nash0984/jawnarch` + Replit `jawnarch`, standalone `artifacts/jawn-vita-efile-diy` versus integrated Portal | Retained records describe taxpayer documents/intake and VITA preparation/review/operations. The current precise source citations mainly identify filing and operations services; Portal records also identify tax surfaces. | The authoritative taxpayer-facing entry, draft/correction, signature and status screens for the chosen VITA variant are not yet pinned to a verified UI chain here. Ask the owner to identify those exact files/views if retained source cannot resolve it; do not infer their absence or mix variants. |
+| GitHub `Nash0984/jawnarch` + Replit `jawnarch`, standalone `artifacts/jawn-vita-efile-diy` versus integrated Portal | Selected current source now locates standalone dashboard, intake, document and taxpayer-consent routes in `source/App.tsx`, with update/signing/status affordances in `source/pages/TaxpayerDashboard.tsx`. Retained Portal evidence remains separate. | Complete rendered entry-to-intake/documents-to-signature-to-status/correction behavior and server enforcement for the chosen variant remain unverified. Do not ask for already located files, infer absence or mix variants. Request owner direction only for a specific remaining segment that the retained/current source cannot resolve. |
 | GitHub `Nash0984/jawnarch` + Replit `jawnarch`, and separately GitHub `Nash0984/qc_platform` + Replit `qc_platform` | Retained QC evidence establishes operational reviewer/analyst workflows and separate product boundaries. | Whether a selected QC output has a connected participant-facing communication/correction flow is not established here. Do not invent an applicant QC portal, display internal scores to households or assume the application is deficient for serving staff. The agency/reviewer is a legitimate direct client; explain the household consequence only as supported. |
 
 ### Experience amendment for every recommendation

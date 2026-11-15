@@ -2,6 +2,14 @@
 
 ## Current task-wide findings
 
+**Current source access:** the existing GitHub CLI/proxy was used successfully
+for private-repository discovery, current-branch checks and income/QC source
+retrieval; no further access was requested. The
+[bounded current-source update](retained-evidence-cross-reference.md#current-github-source-check)
+records newer income/QC branches, located JAWN taxpayer views and the resulting
+participant/staff experience constraints. This refines the recommendations,
+not a claim of completed software assessment or rendered-demo fidelity.
+
 **Task 99 has substantially delivered assessment and preservation, not completed redesign or final acceptance.** This conclusion covers the latest delivery, all work under the task and its relevant supporting prior work. Ready-to-review items are outputs to assess, not separate tasks or accepted pages.
 
 The existing briefs and detailed reports incorporate this reconciliation. This index remains the main entry point; the [supplemental goal matrix](task-99-goal-audit.html) is supporting detail, not a replacement report or another plan.

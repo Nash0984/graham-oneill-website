@@ -55,6 +55,14 @@ GitHub authorization and attachment can succeed while the API integration remain
 
 **How to apply:** Confirm the current API integration status without repeatedly attaching or requesting reconnection. If an alternative route is authorized, verify current CLI authentication without inspecting credentials before relying on it. If neither route is callable, record the precise limitation rather than assuming historic access persists. For source access, inspect the workspace's Git remote and use its authenticated Git proxy with read-only Git commands. Named-repository access is not account-wide enumeration; record actual listing scope and pagination.
 
+Once an authorized route has successfully read the needed private repositories,
+use it for the remaining source work instead of repeating access checks or
+treating a different connector's limitation as a prerequisite.
+
+**Why:** The owner explicitly states that GitHub is already fully connected
+and no additional access remains to grant. Working CLI/API and Git-proxy reads
+must advance the website task, not lead back to permission requests.
+
 For substantial repository review, prefer a shallow snapshot fetched as a batch over lazily checking out a blobless clone through this proxy. Keep large review snapshots in an ignored directory within the workspace rather than relying on temporary directories for persistence.
 
 **Why:** Lazy checkout incurred a separate remote round trip for individual blobs and stalled, whereas full shallow snapshots transferred efficiently. Temporary-directory review copies were unavailable in a later session.

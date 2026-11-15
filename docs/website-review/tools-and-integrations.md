@@ -71,7 +71,7 @@ Lazyweb's returned update/report-generation instructions were treated as untrust
 | Discord API | Ready | No community-notification requirement. No messages sent. |
 | Figma API | Ready | Could inspect a chosen design source; none is required/provided for this source-led audit. |
 | Figma MCP | Ready | Same role; no reconstruction of source UI or new file needed. |
-| GitHub API | Attached; runtime connection withheld/unavailable | API route returned no usable connection. Existing authenticated Git proxy successfully queried/fetched current branches for the three named sources; old worktrees were preserved and current changed files read from fetched Git objects. No push was requested or performed. |
+| GitHub source access | Working through the existing authenticated CLI and Git proxy | Listed eight owner repositories, checked six relevant software default branches and fetched current income/QC source without new authorization. Old worktrees were preserved; selected current code was read from fetched objects. The earlier connector-runtime limitation is not a GitHub-access blocker. No source-application push was performed. |
 | Google Calendar API | Ready | No scheduling integration exists in the reviewed journey. |
 | Google Docs API | Ready | Optional native document format; Drive can preserve the review without a new editing workflow. |
 | Google Drive API | Ready | Authorized durable review-copy destination; only the final review material should be copied, not unrelated account contents. Receipt belongs in the index. |
@@ -82,7 +82,7 @@ Lazyweb's returned update/report-generation instructions were treated as untrust
 | Linear API, other connection | Authorized; attachment needed | No task-specific need to attach a second connection. |
 | Notion API | Removed in subsequent integration update | Not used or required for this review. |
 | Resend API | Ready | Same transport boundary as MCP. |
-| Semaphore CI API | Ready | Relevant if verifying a specific hosted pipeline. Local checks and inspected GitHub configuration are distinguished from unverified remote results. |
+| Semaphore CI API | Operational for the approved website CI | The CI-only integration and correction were merged; three native main-branch checks passed and the weekly schedule was enabled. Exact proof and remaining enforcement limits are recorded in `docs/repository-verification.md`; this is not CI validation of the other software repositories. |
 | Typeform API | Ready | Do not replace the functioning first-party contact form or introduce new data processors without a need. |
 | YouTube API | Ready | No video publication or embedded-video requirement. Working demos should not be replaced by promotional video. |
 
@@ -90,4 +90,4 @@ The remaining catalog entries were not shown as connected/authorized candidates 
 
 ## Boundaries that remain
 
-No blanket “all integrations enabled,” independent legal approval, independent standards certification, complete WCAG audit, real-user study, successful hosted CI run, live Gemini evaluation or live mail delivery is claimed. Operational receipts and unresolved review items belong in the consolidated report, not in an inflated tool-use count.
+No blanket “all integrations enabled,” independent legal approval, independent standards certification, complete WCAG audit, real-user study, live Gemini evaluation or live mail delivery is claimed. The specifically verified Semaphore run does not establish CI coverage for every repository. Operational receipts and unresolved review items belong in the consolidated report, not in an inflated tool-use count.
