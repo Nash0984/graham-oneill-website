@@ -35,9 +35,15 @@ The API development entrypoint is not the separately compiled Express health
 server. Functions remain in `artifacts/applied-policy-systems/functions/` so
 Cloudflare discovers them alongside the LLC site.
 
-The current gateway preserves the previously approved `--email=gmail` mode.
-Removing that flag disables development delivery and valid contact submissions
-return an explicit unavailable response. Do not send test mail without approval.
+The API workflow enables the development backup with `--email=cloudflare`.
+It reuses the existing private `aps-mailer` service through the installed
+Wrangler tooling and standard Cloudflare authentication, not a platform CLI
+or connector SDK. No additional dependency or email provider is required.
+Startup uses a non-sending GET readiness check; missing access is reported
+explicitly, leaves contact delivery unavailable and does not take the API down.
+Omitting the flag disables development delivery and returns an honest
+unavailable response. Production mailer bindings are unchanged; development
+sends share the Worker's recipient budget. Do not send test mail without approval.
 
 ## AI configuration
 

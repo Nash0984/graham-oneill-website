@@ -1,5 +1,23 @@
 # Website review and design record
 
+## Owner-directed closeout — 14 November 2026
+
+**Bottom line:** the owner asked to close the current task and finish the
+redesign later. This is an explicitly partial closeout, **not** a statement
+that the redesign, evidence audit, page acceptance or release gates passed.
+No further redesign work is authorized by this closeout.
+
+- Preserve all page reviews, R01–R28 recommendations, source qualifications,
+  client/applicant journeys and open findings linked below. Their existing
+  implementation and acceptance statuses remain unchanged.
+- Resume any later redesign from this index and the original task plan;
+  do not restart the assessment or count deferred changes as implemented.
+- The repository portability inspection and targeted cleanup are recorded in
+  [Portability and technical closeout](portability-closeout.md).
+- The development backup has a portable Cloudflare implementation, but its
+  live readiness check was rejected during remote-worker authentication.
+  It must not be described as operational until that check succeeds.
+
 ## Current task-wide findings
 
 **Current source access:** the existing GitHub CLI/proxy was used successfully

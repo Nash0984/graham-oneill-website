@@ -1,0 +1,10 @@
+# Local-only private bridge. Never deployed and never given a public route.
+name = "aps-development-mail-bridge"
+account_id = "1a0e5b56691129bb0ea23ba40e751048"
+compatibility_date = "2026-04-09"
+send_metrics = false
+
+[[services]]
+binding = "MAILER"
+service = "aps-mailer"
+remote = true

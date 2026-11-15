@@ -1,8 +1,5 @@
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
 import { z } from "zod";
 
-const exec = promisify(execFile);
 export const MAILBOX = "graham@appliedpolicysystems.com";
 const MailSchema = z.object({
   subject: z.string().min(1).max(200).refine((s) => !/[\r\n]/.test(s)),
@@ -11,27 +8,9 @@ const MailSchema = z.object({
   replyTo: z.email().max(320).optional(),
 }).strict();
 
-/** Development only. The proxy supplies OAuth; no Gmail credentials are retrieved. */
-export async function gmailProxy(path, init) {
-  // Mint an audience-scoped identity, keeping its value out of logs and files.
-  const { stdout } = await exec("replit", ["identity", "create", "--audience", "https://connectors.replit.com"],
-    { timeout: 5000, maxBuffer: 64 * 1024 });
-  const token = stdout.trim();
-  if (!token) throw new Error("Replit identity unavailable");
-  return fetch(`https://connectors.replit.com/api/v2/proxy${path}`, {
-    ...init,
-    headers: {
-      "Replit-Authentication": `Bearer ${token}`,
-      "Connector-Name": "google-mail",
-      "Content-Type": "application/json",
-    },
-    signal: AbortSignal.timeout(20_000),
-    redirect: "error",
-  });
-}
-
-/** Fixed sender/receiver. Form input cannot choose recipients or inject headers. */
-export function createGmailMailer(proxy = gmailProxy) {
+/** Portable injected transport; this module never authenticates or discovers a connector. */
+export function createGmailMailer(proxy) {
+  if (typeof proxy !== "function") throw new TypeError("An explicit mail transport is required");
   return {
     async fetch(_url, init) {
       const parsed = MailSchema.safeParse(JSON.parse(String(init?.body)));
@@ -66,7 +45,7 @@ export function createGmailMailer(proxy = gmailProxy) {
   };
 }
 
-/** Allow-list what Pages can see; never import all Replit Secrets as bindings. */
+/** Allow-list what Pages can see; never import the whole environment as bindings. */
 export function pagesEnvironment(env) {
   const result = {};
   // LD_LIBRARY_PATH lets the selected Linux Node binary find Nix's libatomic.

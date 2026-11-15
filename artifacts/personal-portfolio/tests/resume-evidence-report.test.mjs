@@ -204,8 +204,7 @@ test("A4 and Letter PDFs keep fitting entries together and paginate oversized ev
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "resume-report-print-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
-    process.env.CHROMIUM_PATH ||
-    (fs.existsSync("/repl/tools/bin/chromium") ? "/repl/tools/bin/chromium" : undefined);
+    process.env.CHROMIUM_PATH || undefined;
   const browser = await chromium.launch({
     ...(executablePath ? { executablePath } : {}),
     headless: true,

@@ -2,6 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createGmailMailer, MAILBOX, pagesEnvironment } from "./replit-services.mjs";
 
+test("mail transport must be injected and never falls back to a platform identity", () => {
+  assert.throws(() => createGmailMailer(), /explicit mail transport/);
+});
+
 const message = { subject: "Development test", text: "No customer data.", html: "<p>No customer data.</p>", replyTo: "test@example.org" };
 const send = (mailer, body = message) => mailer.fetch("https://aps-mailer/send", { body: JSON.stringify(body) });
 

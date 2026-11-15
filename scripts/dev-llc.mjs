@@ -1,24 +1,27 @@
 import { spawn } from "node:child_process";
 import http from "node:http";
 import { fileURLToPath } from "node:url";
-import { createGmailMailer, gmailProxy, MAILBOX, pagesEnvironment } from "./replit-services.mjs";
+import { pagesEnvironment } from "./replit-services.mjs";
 import { createDevelopmentContactHandler } from "./development-contact.mjs";
+import { createDevelopmentMailer } from "./development-mail.mjs";
 
-const emailEnabled = process.argv.includes("--email=gmail");
-if (process.argv.slice(2).some((arg) => arg !== "--email=gmail")) {
-  throw new Error("Usage: node --experimental-strip-types scripts/dev-llc.mjs [--email=gmail]");
+const emailEnabled = process.argv.includes("--email=cloudflare");
+if (process.argv.slice(2).some((arg) => arg !== "--email=cloudflare")) {
+  throw new Error("Usage: node scripts/dev-llc.mjs [--email=cloudflare]");
 }
+let mailSession = { mailer: undefined, dispose: async () => {} };
 if (emailEnabled) {
-  const response = await gmailProxy("/gmail/v1/users/me/profile", { method: "GET" });
-  if (!response.ok || (await response.json()).emailAddress !== MAILBOX) {
-    throw new Error("Development Gmail must be connected to the configured site mailbox");
+  try {
+    mailSession = await createDevelopmentMailer();
+  } catch {
+    // Keep the API available, but never pretend that a failed bridge can deliver.
+    console.error(JSON.stringify({ event: "development_mail_unavailable" }));
   }
 }
-const mailer = emailEnabled ? createGmailMailer() : undefined;
-const handleContact = createDevelopmentContactHandler(mailer);
+const handleContact = createDevelopmentContactHandler(mailSession.mailer);
 console.info(JSON.stringify({
   event: "development_services",
-  mailerMode: emailEnabled ? "enabled" : "disabled",
+  mailerMode: mailSession.mailer ? "cloudflare" : emailEnabled ? "unavailable" : "disabled",
   aiConfigured: Boolean(process.env.GEMINI_API_KEY),
 }));
 
@@ -41,6 +44,7 @@ for (let attempt = 0; attempt < 120 && pages.exitCode === null; attempt++) {
 }
 if (!ready) {
   pages.kill();
+  await mailSession.dispose();
   throw new Error("Local Pages runtime did not start");
 }
 const server = http.createServer(async (req, res) => {
@@ -75,4 +79,8 @@ server.listen(port, "0.0.0.0");
 const stop = () => { server.close(); pages.kill("SIGTERM"); };
 process.on("SIGINT", stop);
 process.on("SIGTERM", stop);
-pages.on("exit", (code) => { server.close(); process.exit(code ?? 1); });
+pages.on("exit", async (code) => {
+  server.close();
+  await mailSession.dispose();
+  process.exit(code ?? 1);
+});

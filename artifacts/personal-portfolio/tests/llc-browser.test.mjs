@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -10,8 +9,7 @@ import { chromium } from 'playwright';
 // Exercise the other site's real app, not a copied or mocked component.
 const llcRoot = fileURLToPath(new URL('../../applied-policy-systems/', import.meta.url));
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
-  process.env.CHROMIUM_PATH ||
-  (existsSync('/repl/tools/bin/chromium') ? '/repl/tools/bin/chromium' : undefined);
+  process.env.CHROMIUM_PATH || undefined;
 
 test('LLC public pages render on phone and desktop without runtime errors or horizontal overflow', async () => {
   const reservation = createServer();

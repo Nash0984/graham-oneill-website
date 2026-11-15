@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-import { existsSync, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 
 // Run against the managed preview; no second server and no sensitive fixtures.
 const base = process.env.PORTFOLIO_CHECK_URL || 'http://127.0.0.1:80/personal-portfolio';
-const executablePath = existsSync('/repl/tools/bin/chromium') ? '/repl/tools/bin/chromium' : undefined;
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
+  process.env.CHROMIUM_PATH || undefined;
 const browser = await chromium.launch({ executablePath, args: ['--no-sandbox'] });
 const output = '../../generated-artifacts/portfolio-design';
 mkdirSync(output, { recursive: true });
