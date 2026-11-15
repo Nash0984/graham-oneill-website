@@ -20,3 +20,4 @@
 - [Print pagination validation](print-pagination-validation.md) — verify actual A4 and Letter PDF pages; screen geometry and keep-together CSS alone do not prove pagination.
 - [Current-source review](source-review-freshness.md) — use today's code captures; older code snapshots need approval, not historical non-code context; today is America/New_York.
 - [Evidence-generation boundaries](evidence-generation.md) — preserve accepted gap decisions and resume points; verify source identity and reuse retained findings without recovery searches.
+- [Canvas reference labels](canvas-reference-labels.md) — managed artifact titles reset; use persistent adjacent labels and preserve theme references for reusable deprecated designs.
