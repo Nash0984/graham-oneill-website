@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import http from "node:http";
 import { once } from "node:events";
 import { createDevelopmentContactHandler } from "./development-contact.mjs";
-import { SECURITY_HEADERS } from "../apps/llc/src/config/securityHeaders.ts";
+import { SECURITY_HEADERS } from "../artifacts/applied-policy-systems/src/config/securityHeaders.ts";
 
 const body = JSON.stringify({ name: "Test", email: "test@example.org", organization: "Test organization", message: "Synthetic test only" });
 

@@ -9,7 +9,6 @@ brands and previews; shared tooling does not make them one product.
 | `artifacts/applied-policy-systems` | LLC website, USWDS interface and Cloudflare Pages Functions |
 | `artifacts/personal-portfolio` | Interactive personal portfolio |
 | `artifacts/api-server` | Local Pages gateway; separate compiled health service |
-| `apps/llc` | Compatibility symlink to the LLC artifact |
 | `apps/portfolio` | Original static portfolio generator |
 | `apps/mailer` | Contact email Worker |
 | `packages/shared`, `lib` | Reusable code and shared factual claims |

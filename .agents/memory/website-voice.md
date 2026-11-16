@@ -13,6 +13,7 @@ Confirmed direction:
 
 - Both sites should sound like the same person in their clarity, judgment and vocabulary, while serving different purposes. Company “we” and personal “I” are grammatical profiles, not permission to create unrelated personalities.
 - The personal portfolio speaks in Graham's first person; Applied Policy Systems speaks as a company.
+- The personal portfolio is Graham's own website, not an agency or tenant application; do not add agency-provider controls there.
 - Apply the appropriate site profile to every generated website text, including technical explanations, warnings, instructions and metadata.
 - Both sites can share the themes of connecting public policy, program operations and technology, making programs easier to use and run, and turning policy into practical tools.
 - The two sites should use varied, page-appropriate wording rather than duplicate whole sentences.
@@ -36,6 +37,9 @@ When changing any page copy, reconsider the whole page and its components rather
 The user explicitly rejected a text-heavy demo entry and required work on the functional browser demos before supporting design boards.
 
 **How to apply:** Preserve confirmed wording and facts. Use contractions naturally; use APS “we” for firm work without forcing it into founder facts; keep founder biography and founder-specific experience out of APS homepage top sections and use About for that context; keep the personal portfolio in first person without founder positioning; have metadata follow each site's voice, using neutral wording where the page calls for it. When editing, reread the full route, its metadata and repeated copy; integrate changes by rewriting or repositioning nearby material where needed. Treat other inferred style defaults as reversible. Apply Google guidance to content quality, WCAG to accessibility, and USWDS to APS components; state the criterion behind design changes and keep company claims and portfolio outcomes tied to evidence.
+**Why:** Graham clarified that the personal website has no agencies; agency-level controls belong elsewhere.
+
+**How to apply:** Keep portfolio features personal and do not use its preview or artifact as the target for multi-agency administration.
 
 The user also requires custom software cards and demonstrations to fit the personal portfolio, followed by a whole-portfolio voice pass. Keep the chat's design record aligned with Miro's visual record and Drive supporting documents; describe these as dated snapshots unless continuous synchronization is actually implemented.
 

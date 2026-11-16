@@ -1,18 +1,16 @@
 ---
-name: Contact alert privacy
-description: Why contact alerts use aggregate outcomes and a notification path independent of contact delivery.
+name: Contact alert scope
+description: The owner does not want a separate webhook-based contact alert destination.
 ---
 
-Use aggregate, enumerated outcomes for contact operational alerts rather than
-forwarding raw invocation logs. Keep alert delivery independent of contact mail.
+Do not add a separate webhook-based operational alert destination for the contact
+form unless the owner asks for it. The owner explicitly said the organization
+does not need this alert channel.
 
-**Why:** Raw platform tail events can contain request headers, URLs and exception
-messages even when application log lines are safe. Sending alerts through the
-same mail path being monitored would also suppress alerts during its outage.
-These were engineering tradeoffs chosen for privacy-safe contact monitoring,
-not evidence that any live monitoring endpoint was activated.
+**Why:** A separate external notification destination was not needed for this
+project and added operational setup and release dependencies.
 
-**How to apply:** When extending monitoring, reconstruct payloads from fixed
-safe fields; do not forward raw log envelopes or caught errors. Keep synthetic
-verification separate from real mail sends, and distinguish provider acceptance
-from confirmed inbox delivery.
+**How to apply:** Keep contact email delivery independent of any alert webhook.
+Retain ordinary safe application logs if useful, but do not recreate the webhook
+Worker, its Durable Object, or `CONTACT_MONITOR` service bindings without a new
+owner request.

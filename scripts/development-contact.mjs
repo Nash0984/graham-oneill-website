@@ -1,5 +1,5 @@
-import { createContactHandler } from "../apps/llc/functions/api/contact.ts";
-import { onRequest } from "../apps/llc/functions/_middleware.ts";
+import { createContactHandler } from "../artifacts/applied-policy-systems/functions/api/contact.ts";
+import { onRequest } from "../artifacts/applied-policy-systems/functions/_middleware.ts";
 
 /** Reuse the Pages middleware as well as the handler on the development-only route. */
 export function createDevelopmentContactHandler(mailer) {

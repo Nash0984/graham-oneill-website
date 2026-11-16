@@ -3822,7 +3822,7 @@
         }
       ],
       "exclude": [
-        "apps/llc/tests/**",
+        "artifacts/applied-policy-systems/tests/**",
         "apps/mailer/tests/**",
         "apps/portfolio/tests/**",
         "package-lock.json"

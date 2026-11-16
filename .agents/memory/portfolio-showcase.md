@@ -5,13 +5,15 @@ description: User-defined scope for coding examples on the personal portfolio.
 
 Feature real applications selected across the user's accessible projects and repositories, not just this workspace. Do not use the portfolio itself as a coding example, link to APS versions, or mention Replit in public project-card copy.
 
+The personal portfolio's purpose is to help its owner get a full-time job. It is distinct from the one-person APS consulting firm website and from the JAWN tax-and-benefits product family.
+
 Use the user's approved public-program positioning across the personal portfolio and LLC site in varied, page-appropriate language. Keep the personal site first-person and the LLC company-voiced. Center making services easier to use and run, turning policy into practical tools, and how programs work in real life.
 
 Choose projects for functional correctness and what they demonstrate about the user's software capabilities: product workflows, policy logic, integrations, architecture, AI features, testing, accessibility, security, or other implementation work. Production deployment is not a prerequisite for a portfolio example. Describe project status accurately and do not imply production readiness unless it is verified.
 
-**Why:** The user explicitly rejected portfolio self-reference, company-demo substitutions and hosting-platform labels, then approved varied public-program positioning across both sites. They want their actual coding work to demonstrate what they can build; functional behavior and capability evidence matter more than whether a project is production-deployed.
+**Why:** The user explicitly said the portfolio is intended to help them get a full-time job, and distinguished it from APS and JAWN. They also rejected portfolio self-reference, company-demo substitutions and hosting-platform labels, then approved varied public-program positioning across both sites. They want their actual coding work to demonstrate what they can build; functional behavior and capability evidence matter more than whether a project is production-deployed.
 
-**How to apply:** Verify the particular features described by inspecting code, tests, or a working preview/API. Explain what those features demonstrate about the user's technical range, and label prototypes or incomplete projects honestly. A project need not be independently deployed if its functionality and role can be substantiated. If a source cannot be accessed, report the limitation rather than inventing evidence.
+**How to apply:** Aim the portfolio at prospective employers and hiring decision-makers, not agency users of a JAWN product. Verify the particular features described by inspecting code, tests, or a working preview/API. Explain what those features demonstrate about the user's technical range, and label prototypes or incomplete projects honestly. A project need not be independently deployed if its functionality and role can be substantiated. If a source cannot be accessed, report the limitation rather than inventing evidence.
 
 The purpose of repository-wide research is to understand the code built across all discoverable Replit projects and GitHub repositories in full detail: each application and its component parts, and how the complete body of work fits together—including shared capabilities, overlap, integration, lineage, and differences in scope or completeness.
 

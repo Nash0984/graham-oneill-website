@@ -30,7 +30,7 @@ const pages = spawn(process.execPath, [
   "pages", "dev", "../../artifacts/api-server/pages-assets",
   "--ip", "127.0.0.1", "--port", "5001", "--inspector-port", "9230",
 ], {
-  cwd: fileURLToPath(new URL("../apps/llc/", import.meta.url)),
+  cwd: fileURLToPath(new URL("../artifacts/applied-policy-systems/", import.meta.url)),
   env: pagesEnvironment(process.env),
   stdio: ["ignore", "inherit", "inherit"],
 });

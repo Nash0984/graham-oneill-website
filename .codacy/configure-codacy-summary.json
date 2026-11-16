@@ -372,7 +372,7 @@
   },
   "warnings": [
     "Semgrep/Opengrep reports status 'partial' with 1 error and 0 issues on 72 files",
-    "Stylelint CssSyntaxError on apps/llc/src/styles/uswds-theme.scss:1 (SCSS parsed as CSS)",
+    "Stylelint CssSyntaxError on artifacts/applied-policy-systems/src/styles/uswds-theme.scss:1 (SCSS parsed as CSS)",
     "ESLint9 no-undef fires 3 times on Node .mjs files missing node globals"
   ],
   "fileExclusions": {

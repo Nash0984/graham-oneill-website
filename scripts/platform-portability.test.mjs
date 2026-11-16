@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
@@ -13,6 +13,7 @@ const active = tracked.filter((file) =>
   /^(artifacts|apps|lib|packages|scripts|\.semaphore|\.github)\//.test(file)
   && !file.includes('/.replit-artifact/'));
 const read = (file) => readFileSync(new URL(file, new URL('../', import.meta.url)), 'utf8');
+const present = (file) => existsSync(new URL(file, new URL('../', import.meta.url)));
 const platformPackage = /@replit\/|stripe-replit-sync/i;
 
 test('all active manifests and the resolved workspace lockfile are platform-independent', () => {
@@ -39,7 +40,8 @@ test('active code, tests and CI do not require a platform CLI, SDK, identity or 
     [/["']Replit-Authentication["']/, 'platform identity header'],
     [new RegExp(['/repl', '/tools/bin/'].join('')), 'platform browser path'],
   ];
-  for (const file of active.filter((name) => /\.(?:[cm]?[jt]sx?|sh|ya?ml|html|s?css)$/.test(name))) {
+  for (const file of active.filter((name) =>
+    present(name) && /\.(?:[cm]?[jt]sx?|sh|ya?ml|html|s?css)$/.test(name))) {
     const content = read(file);
     for (const [pattern, reason] of checks) {
       assert.doesNotMatch(content, pattern, `${file}: ${reason}`);

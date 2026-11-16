@@ -12,12 +12,12 @@ Cloudflare deployments are enabled: pushing a watched branch can publish.
 
 | Setting | Current configuration |
 | --- | --- |
-| Root directory | `artifacts/applied-policy-systems` (`apps/llc` is a compatibility symlink) |
+| Root directory | `artifacts/applied-policy-systems` |
 | Build command | `cd ../.. && pnpm install --frozen-lockfile && pnpm run build:llc` |
 | Build output directory | `dist`, relative to the configured root |
 | Dependency installation | `SKIP_DEPENDENCY_INSTALL=1` disables Cloudflare's automatic install; the build command runs one frozen workspace install |
 | Supported repository runtime | Node 26, pnpm 10.26.1 |
-| Node selection | `artifacts/applied-policy-systems/.nvmrc` selects Node 26 for both environments |
+| Node selection | `NODE_VERSION=26` in production and preview; the app `.nvmrc` also targets Node 26 |
 | Watch paths | LLC source, mailer, shared `lib`/`packages`, build scripts, workspace/package manifests, lockfile and Node config |
 | Required AI secret | `GEMINI_API_KEY` |
 | Optional model override | `GEMINI_MODEL` |
@@ -69,15 +69,6 @@ is unavailable. Its production activation has not been performed or verified.
 Local fake-email tests and a Wrangler dry-run neither activate edge limits nor
 verify a live deployment.
 
-Contact operational monitoring has a separate
-[activation checklist and incident runbook](../ops/contact-monitoring/README.md).
-The declared `CONTACT_MONITOR` bindings require the private
-`aps-contact-monitor` Worker to be released first, with an independent owner
-notification webhook stored as a secret. Alert counters never include contact
-content or provider responses. These changes do not activate monitoring or
-address Pages build failures; an approved release and notification destination
-are still required.
-
 The Worker reference command is:
 
 ```sh
@@ -85,7 +76,7 @@ pnpm --filter @aps/mailer run deploy
 ```
 
 This is a reference, **not approval to run a release**. Verify the deployed
-bindings and monitoring under an owner-approved release process first.
+bindings under an owner-approved release process first.
 
 {% hint style="danger" %}
 Do not enable inbound Email Routing on `appliedpolicysystems.com`. It replaces
