@@ -31,9 +31,12 @@ Managed workflows provide the required ports and base paths. API requests use
 the shared proxy; there is no Vite API proxy and no need to hardcode localhost
 into browser code. The mockup sandbox is for design work, not a third live site.
 
-The API development entrypoint is not the separately compiled Express health
-server. Functions remain in `artifacts/applied-policy-systems/functions/` so
-Cloudflare discovers them alongside the LLC site.
+The LLC API development entrypoint is not the separately compiled Express
+service: it runs the Pages Functions locally. Those functions remain in
+`artifacts/applied-policy-systems/functions/` so Cloudflare discovers them
+alongside the LLC site. The Express service currently exposes only
+`/api/healthz`; this workspace does not identify a client that uses it, so do
+not treat it as the LLC API or as an established mobile API.
 
 The API workflow enables the development backup with `--email=cloudflare`.
 It reuses the existing private `aps-mailer` service through the installed

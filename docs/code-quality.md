@@ -50,8 +50,9 @@ website builds. It is a local integration check, not a remote merge restriction.
 The API artifact's development entrypoint delegates to the Cloudflare Pages
 development harness; it serves the LLC contact/AI handlers locally and includes
 the approved development mail gateway. Those handlers live in the LLC's Pages
-Functions and deploy to Cloudflare. The separate compiled Express entrypoint
-currently serves only health; its new test does not verify the Pages deployment.
+Functions and deploy to Cloudflare. The separate Express service currently
+serves only health; its process test does not verify the Pages deployment or a
+mobile client contract. This workspace does not identify its intended consumer.
 Security lint includes the real development entrypoint and gateway scripts.
 Boundary tests compose site middleware
 with handlers/AI middleware; they do not prove production bindings exist.

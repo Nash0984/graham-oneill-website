@@ -8,7 +8,7 @@ brands and previews; shared tooling does not make them one product.
 | --- | --- |
 | `artifacts/applied-policy-systems` | LLC website, USWDS interface and Cloudflare Pages Functions |
 | `artifacts/personal-portfolio` | Interactive personal portfolio |
-| `artifacts/api-server` | Local Pages gateway; separate compiled health service |
+| `artifacts/api-server` | LLC Pages development gateway; separate Express service currently exposing only `/api/healthz` |
 | `apps/portfolio` | Original static portfolio generator |
 | `apps/mailer` | Contact email Worker |
 | `packages/shared`, `lib` | Reusable code and shared factual claims |

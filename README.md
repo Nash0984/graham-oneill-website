@@ -22,7 +22,7 @@ Graham O’Neill’s work in the first person.
 | --- | --- |
 | `artifacts/applied-policy-systems/` | LLC React/Vite/USWDS site and Cloudflare Pages Functions; preview `/`, Cloudflare Pages root |
 | `artifacts/personal-portfolio/` | Interactive personal portfolio; preview `/personal-portfolio/` |
-| `artifacts/api-server/` | Managed development gateway for `/api`; separate compiled Express health service |
+| `artifacts/api-server/` | LLC Pages development gateway plus a separate Express service that currently exposes only `/api/healthz` |
 | `artifacts/mockup-sandbox/` | Design previews, not a published customer site |
 | `apps/portfolio/` | Preserved script-free static portfolio generator used by Cloudflare |
 | `apps/mailer/` | Contact-delivery Cloudflare Worker |
@@ -71,10 +71,11 @@ Use the existing managed workflows, which supply ports and artifact base paths:
 - `artifacts/api-server: API Server`
 - `artifacts/personal-portfolio: web`
 
-The shared proxy routes `/api` to the Pages development harness, not to a Vite
-proxy. The compiled Express health service is a separate test surface. See
-[getting started](docs/getting-started.md) before running development commands
-outside managed workflows.
+The shared proxy routes LLC `/api` requests to the Pages development harness,
+not to a Vite proxy. The separate Express service currently exposes only
+`/api/healthz`; this workspace does not establish which client, if any, is
+intended to use it. See [getting started](docs/getting-started.md) before
+running development commands outside managed workflows.
 
 ## Safety and release boundaries
 
