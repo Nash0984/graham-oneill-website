@@ -10,7 +10,6 @@ const browser = await chromium.launch({ executablePath, args: ['--no-sandbox'] }
 const output = '../../generated-artifacts/portfolio-design';
 mkdirSync(output, { recursive: true });
 const failures = [];
-const developmentWarnings = new Set();
 async function setToggle(page, id, checked) {
   const control = page.getByTestId(id);
   if (await control.isChecked() !== checked) {
@@ -33,10 +32,6 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce' });
     page.on('pageerror', error => failures.push(error.message));
     page.on('response', response => {
-      if (response.status() === 404 && new URL(response.url()).pathname === '/@replit/vite-plugin-dev-banner/banner-script.js') {
-        developmentWarnings.add('Preview developer-banner script returned 404; not an application asset and not included in the production build.');
-        return;
-      }
       if (response.status() >= 400 && !response.url().endsWith('/favicon.ico')) {
         failures.push(`${response.status()} ${response.url()}`);
       }
@@ -116,7 +111,6 @@ try {
     await page.close();
   }
   assert.deepEqual(failures, [], 'Browser errors or failed resources');
-  for (const warning of developmentWarnings) console.warn(`DEVELOPMENT WARNING: ${warning}`);
 } finally {
   await browser.close();
 }
