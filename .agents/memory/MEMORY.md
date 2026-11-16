@@ -21,3 +21,5 @@
 - [Current-source review](source-review-freshness.md) — use today's code captures; older code snapshots need approval, not historical non-code context; today is America/New_York.
 - [Evidence-generation boundaries](evidence-generation.md) — preserve accepted gap decisions and resume points; verify source identity and reuse retained findings without recovery searches.
 - [Canvas reference labels](canvas-reference-labels.md) — managed artifact titles reset; use persistent adjacent labels and preserve theme references for reusable deprecated designs.
+- [Portfolio domain](portfolio-domain.md) — grahamoneill.com is owner-registered; verify hosting and DNS before treating it as live.
+- [Solo ownership](solo-ownership.md) — the user owns and operates this workspace alone; assess unclear files by evidence, not assumptions about other contributors.

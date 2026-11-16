@@ -29,6 +29,8 @@ The CI-only integration uses a `[CF-Pages-Skip]` commit prefix, documented by
 Cloudflare, to avoid publishing either website. This is deliberately **not**
 Semaphore's `[skip ci]` marker: the CI checks must still run. The integration
 must not contain changes under application, package or website-content paths.
+Both Pages projects exclude preview branches matching `ci/*`; production
+deployments from `main` remain enabled.
 
 The obsolete Actions quality workflow has been removed from the current tree;
 its prior definition remains in Git history. Semaphore is the only configured

@@ -15,7 +15,7 @@ Cloudflare deployments are enabled: pushing a watched branch can publish.
 | Root directory | `artifacts/applied-policy-systems` (`apps/llc` is a compatibility symlink) |
 | Build command | `cd ../.. && pnpm install --frozen-lockfile && pnpm run build:llc` |
 | Build output directory | `dist`, relative to the configured root |
-| Dependency installation | Cloudflare automatic install is not disabled; the build command also runs a frozen workspace install |
+| Dependency installation | `SKIP_DEPENDENCY_INSTALL=1` disables Cloudflare's automatic install; the build command runs one frozen workspace install |
 | Supported repository runtime | Node 26, pnpm 10.26.1 |
 | Node selection | `artifacts/applied-policy-systems/.nvmrc` selects Node 26 for both environments |
 | Watch paths | LLC source, mailer, shared `lib`/`packages`, build scripts, workspace/package manifests, lockfile and Node config |
@@ -23,11 +23,12 @@ Cloudflare deployments are enabled: pushing a watched branch can publish.
 | Optional model override | `GEMINI_MODEL` |
 | Contact service | `MAILER` to `aps-mailer`, declared in the LLC Wrangler config |
 
-**Runtime alignment:** the repository now targets Node `>=26 <27`, and both
-Pages projects select `NODE_VERSION=26` in production and preview. Full CI
-passed on official Node 26.13.1. No subsequent hosted Pages build was triggered
-or verified. Replit's base editor module remains Node 24, but the managed
-workflows select official Node 26 through a launcher, as documented in
+**Runtime alignment:** the repository now targets Node `>=26 <27`. Both Pages
+projects select Node 26 in production and preview: APS uses its `.nvmrc`, and
+the portfolio uses `NODE_VERSION=26`. Full CI passed on official Node 26.13.1.
+No subsequent hosted Pages build was triggered or verified. Replit's base editor
+module remains Node 24, but the managed workflows select official Node 26
+through a launcher, as documented in
 [workspace migration](workspace-migration.md#commands). The ignored local
 toolchain is not shipped to Cloudflare; hosted builds use their selected runtime.
 
@@ -101,6 +102,7 @@ the Google Workspace MX records and stops mail to the Google inboxes.
 | Watch paths | `apps/portfolio/*` |
 | Supported repository runtime | Node 26 |
 | Build environment variables | `NODE_VERSION=26`; `SKIP_DEPENDENCY_INSTALL=1` in production and preview |
+| Custom domain | `grahamoneill.com` is active in Cloudflare but not yet attached to this Pages project; the zone currently has no DNS records |
 
 This Pages project builds the **original static portfolio**, not the interactive
 artifact under `artifacts/personal-portfolio`. Changing that target is a separate

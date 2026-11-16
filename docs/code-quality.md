@@ -5,8 +5,8 @@
 Both sites have repeatable checks, including browser regressions. Semaphore is
 the approved replacement for GitHub Actions. The obsolete `Engineering quality`
 Actions workflow is removed from the current tree; its prior definition remains
-in Git history. The replacement definition is `.semaphore/semaphore.yml`; its latest
-execution and activation limits are recorded in
+in Git history. The replacement definition is `.semaphore/semaphore.yml`; its
+latest execution and activation limits are recorded in
 [repository verification](repository-verification.md). A pipeline definition is
 not proof of a successful run or an enforced merge restriction.
 
@@ -87,8 +87,8 @@ scan results are not uploaded. The license inventory is retained as a native
 Semaphore job artifact for two weeks; it remains non-blocking, matching the
 previous workflow's behavior.
 
-The `ci/semaphore-quality` branch is excluded from previews on both Cloudflare
-Pages projects; production `main` and previews for other branches are unchanged.
+Branches matching `ci/*` are excluded from previews on both Cloudflare Pages
+projects; production `main` and previews for other branches are unchanged.
 Do not push unpublished local application changes to `main` just to enable CI.
 The owner separately authorized a CI-only merge: its isolated main-based branch
 contains only the pipeline, CI helpers, Node validator and CI documentation.
