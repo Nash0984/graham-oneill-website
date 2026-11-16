@@ -12,13 +12,13 @@ Cloudflare deployments are enabled: pushing a watched branch can publish.
 
 | Setting | Current configuration |
 | --- | --- |
-| Root directory | `apps/llc` (compatibility symlink to `artifacts/applied-policy-systems`) |
+| Root directory | `artifacts/applied-policy-systems` (`apps/llc` is a compatibility symlink) |
 | Build command | `cd ../.. && pnpm install --frozen-lockfile && pnpm run build:llc` |
 | Build output directory | `dist`, relative to the configured root |
-| Dependency installation | `SKIP_DEPENDENCY_INSTALL=1` when using the explicit install command |
+| Dependency installation | Cloudflare automatic install is not disabled; the build command also runs a frozen workspace install |
 | Supported repository runtime | Node 26, pnpm 10.26.1 |
-| Build environment variable | `NODE_VERSION=26` in production and preview |
-| Existing watch paths | `apps/llc/*`, `apps/mailer/*`, `packages/*`, `package.json`, `package-lock.json`, `artifacts/applied-policy-systems/**`, `pnpm-lock.yaml` |
+| Node selection | `artifacts/applied-policy-systems/.nvmrc` selects Node 26 for both environments |
+| Watch paths | LLC source, mailer, shared `lib`/`packages`, build scripts, workspace/package manifests, lockfile and Node config |
 | Required AI secret | `GEMINI_API_KEY` |
 | Optional model override | `GEMINI_MODEL` |
 | Contact service | `MAILER` to `aps-mailer`, declared in the LLC Wrangler config |
@@ -98,14 +98,20 @@ the Google Workspace MX records and stops mail to the Google inboxes.
 | Root directory | `apps/portfolio` |
 | Build command | `node build.mjs` |
 | Build output directory | `dist` |
-| Existing watch paths | `apps/portfolio/*` |
+| Watch paths | `apps/portfolio/*` |
 | Supported repository runtime | Node 26 |
-| Build environment variable | `NODE_VERSION=26` in production and preview |
+| Build environment variables | `NODE_VERSION=26`; `SKIP_DEPENDENCY_INSTALL=1` in production and preview |
 
 This Pages project builds the **original static portfolio**, not the interactive
 artifact under `artifacts/personal-portfolio`. Changing that target is a separate
 release decision. Its Node 26 setting does not change the deployed application
 architecture or verify a subsequent hosted build.
+
+Both Pages projects exclude `ci/*` from preview deployment while keeping
+production deployments on `main` enabled. Their watch paths include the actual
+build inputs, so documentation-only changes are skipped rather than queued as
+site builds. Cloudflare accepted the latest docs-only push and marked both
+deployments skipped for `path_config`; this was not a waiting build.
 
 ## Release checks
 

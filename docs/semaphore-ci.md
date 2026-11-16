@@ -30,5 +30,7 @@ Cloudflare, to avoid publishing either website. This is deliberately **not**
 Semaphore's `[skip ci]` marker: the CI checks must still run. The integration
 must not contain changes under application, package or website-content paths.
 
-The old Actions workflow remains available for rollback, but is disabled in
-GitHub. Copilot and Dependabot automation are separate and are not disabled.
+The obsolete Actions quality workflow has been removed from the current tree;
+its prior definition remains in Git history. Semaphore is the only configured
+repository quality pipeline. GitHub Actions service-level controls and
+unrelated Copilot and Dependabot automation are separate and unchanged.

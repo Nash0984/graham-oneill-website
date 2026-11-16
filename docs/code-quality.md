@@ -3,9 +3,9 @@
 ## Bottom line
 
 Both sites have repeatable checks, including browser regressions. Semaphore is
-the approved replacement for GitHub Actions. The previous `Engineering quality`
-Actions workflow has been disabled remotely, with its configuration and history
-preserved. The replacement definition is `.semaphore/semaphore.yml`; its latest
+the approved replacement for GitHub Actions. The obsolete `Engineering quality`
+Actions workflow is removed from the current tree; its prior definition remains
+in Git history. The replacement definition is `.semaphore/semaphore.yml`; its latest
 execution and activation limits are recorded in
 [repository verification](repository-verification.md). A pipeline definition is
 not proof of a successful run or an enforced merge restriction.
