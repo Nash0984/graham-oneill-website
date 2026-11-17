@@ -6,11 +6,9 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { chromium } from 'playwright';
+import { chromiumExecutablePath } from './chromium-path.mjs';
 
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
-const chromiumPath =
-  process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
-  process.env.CHROMIUM_PATH;
 
 let serverProcess;
 let browser;
@@ -60,7 +58,7 @@ test.before(async () => {
   );
   await waitForServer(baseURL);
   browser = await chromium.launch({
-    ...(chromiumPath ? { executablePath: chromiumPath } : {}),
+    ...(chromiumExecutablePath ? { executablePath: chromiumExecutablePath } : {}),
     headless: true,
     args: ['--no-sandbox'],
   });

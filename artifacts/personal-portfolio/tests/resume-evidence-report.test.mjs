@@ -7,6 +7,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { CLAIMS, resolveClaimReferences } from "@workspace/website-claims";
 import { chromium } from "playwright";
+import { chromiumExecutablePath } from "./chromium-path.mjs";
 import {
   renderResumeEvidenceReport,
   writeResumeEvidenceReport,
@@ -203,10 +204,8 @@ function pdfPages(pdfPath) {
 test("A4 and Letter PDFs keep fitting entries together and paginate oversized evidence without loss", async (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "resume-report-print-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
-  const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
-    process.env.CHROMIUM_PATH || undefined;
   const browser = await chromium.launch({
-    ...(executablePath ? { executablePath } : {}),
+    ...(chromiumExecutablePath ? { executablePath: chromiumExecutablePath } : {}),
     headless: true,
     args: ["--no-sandbox"],
   });

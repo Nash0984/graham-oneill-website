@@ -4,12 +4,11 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { chromium } from 'playwright';
+import { chromiumExecutablePath } from './chromium-path.mjs';
 
 // Keep browser tooling in the existing workspace that already owns Playwright.
 // Exercise the other site's real app, not a copied or mocked component.
 const llcRoot = fileURLToPath(new URL('../../applied-policy-systems/', import.meta.url));
-const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
-  process.env.CHROMIUM_PATH || undefined;
 
 test('LLC public pages render on phone and desktop without runtime errors or horizontal overflow', async () => {
   const reservation = createServer();
@@ -43,7 +42,7 @@ test('LLC public pages render on phone and desktop without runtime errors or hor
     }
     assert.ok(ready, 'LLC test server must start');
     browser = await chromium.launch({
-      ...(executablePath ? { executablePath } : {}),
+      ...(chromiumExecutablePath ? { executablePath: chromiumExecutablePath } : {}),
       headless: true,
       args: ['--no-sandbox'],
     });

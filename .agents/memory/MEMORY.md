@@ -2,7 +2,7 @@
 - [APS logo source](aps-logo-source.md) — Drive's custom mark is a transparent cube/network with a two-line LLC wordmark; use a static, compact version in USWDS.
 - [JAWN portfolio evidence](jawn-portfolio-evidence.md) — user confirms authorship and wants VITA, tax, cross-enrollment and predictive work represented without unsupported claims.
 - [Policy-to-software opportunities](policy-systems-opportunities.md) — connect research findings to service ideas, product messaging, portfolio evidence and potential ecosystem collaborators.
-- [Source access routes](integration-access.md) — check native Replit discovery before Admin API; distinguish missing callbacks from authentication failures and verify current Git access.
+- [Source access routes](integration-access.md) — check native discovery before Admin API, distinguish auth/runtime gaps, and verify remote state before retrying Git cleanup.
 - [Website voice decisions](website-voice.md) — portfolio uses Graham's first person; APS uses company voice, with shared themes expressed in distinct copy.
 - [Frontend quality bar](frontend-quality-bar.md) — all previously named baselines remain required; commercially viable quality is an additional acceptance requirement.
 - [APS business model](aps-business-model.md) — one-person consulting firm; personal portfolio supports a job search; JAWN products are separate.

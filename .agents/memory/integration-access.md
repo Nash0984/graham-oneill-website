@@ -73,6 +73,20 @@ Once an authorized route has successfully read the needed private repositories,
 use it for the remaining source work instead of repeating access checks or
 treating a different connector's limitation as a prerequisite.
 
+When a Git command deletes a remote ref but the editor's safety gate rejects
+the local tracking-ref update, verify the remote first; never blindly repeat
+the destructive push. If the remote ref is gone, prune only the stale local
+tracking ref with the explicitly permitted Git command.
+
+**Why:** A guarded remote deletion succeeded before the local ref lock was
+blocked, so treating the overall command failure as proof that nothing happened
+could cause an unsafe retry.
+
+**How to apply:** Separate remote state from local tracking state. Confirm the
+remote ref's current SHA, then use a narrowly scoped `fetch --prune` when the
+remote deletion is already confirmed. Do not bypass the safety gate for broad
+or unverified Git operations.
+
 **Why:** The owner explicitly states that GitHub is already fully connected
 and no additional access remains to grant. Working CLI/API and Git-proxy reads
 must advance the website task, not lead back to permission requests.
