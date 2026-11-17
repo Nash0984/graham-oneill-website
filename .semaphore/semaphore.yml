@@ -23,7 +23,6 @@ blocks:
       jobs:
         - name: Workspace quality
           commands:
-            - bash -c 'echo "Controlled status-verification failure" >&2; exit 42'
             - bash scripts/ci/run.sh quality
   - name: Dependency audit and license inventory
     dependencies: []
