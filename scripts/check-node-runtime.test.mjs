@@ -12,6 +12,31 @@ import {
 } from "./check-node-runtime.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const manifests = [
+  "package.json",
+  "artifacts/api-server/package.json",
+  "artifacts/applied-policy-systems/package.json",
+  "artifacts/personal-portfolio/package.json",
+  "artifacts/mockup-sandbox/package.json",
+  "apps/mailer/package.json",
+  "apps/portfolio/package.json",
+  "lib/api-spec/package.json",
+  "scripts/package.json",
+];
+const checkCommands = manifests.flatMap((manifest) => {
+  const { name: packageName, scripts } = JSON.parse(
+    fs.readFileSync(path.join(rootDir, manifest), "utf8"),
+  );
+  return Object.keys(scripts)
+    .filter((name) => /^(?:lint|typecheck)(?::|$)|^codegen$/u.test(name))
+    .map((name) => ({
+      manifest,
+      name,
+      args: manifest === "package.json"
+        ? ["run", name]
+        : ["--filter", packageName, "run", name],
+    }));
+});
 
 // Only child processes receive the simulated version; production has no override.
 function versionArgs(version) {
@@ -150,23 +175,17 @@ test("the preflight CLI is silent on success and exits before the next command o
   }
 });
 
-test("every development, test, and build package command starts with the preflight", () => {
-  const manifests = [
-    "package.json",
-    "artifacts/api-server/package.json",
-    "artifacts/applied-policy-systems/package.json",
-    "artifacts/personal-portfolio/package.json",
-    "artifacts/mockup-sandbox/package.json",
-    "apps/mailer/package.json",
-    "apps/portfolio/package.json",
-  ];
+test("every development, test, build, lint, typecheck, and codegen command starts with the preflight", () => {
   for (const manifest of manifests) {
     const { scripts } = JSON.parse(fs.readFileSync(path.join(rootDir, manifest), "utf8"));
-    const prefix = manifest === "package.json" ? "" : "../../";
+    const relativeGuard = path.posix.relative(
+      path.posix.dirname(manifest), "scripts/check-node-runtime.mjs",
+    );
+    const guard = relativeGuard.includes("/") ? relativeGuard : `./${relativeGuard}`;
     for (const [name, command] of Object.entries(scripts)) {
-      if (!/^(?:dev|test|build)(?::|$)|^(?:ci|coverage)$/u.test(name)) continue;
+      if (!/^(?:dev|test|build|lint|typecheck)(?::|$)|^(?:ci|coverage|codegen)$/u.test(name)) continue;
       assert.ok(
-        command.startsWith(`node ${prefix}scripts/check-node-runtime.mjs --preflight && `),
+        command.startsWith(`node ${guard} --preflight && `),
         `${manifest} script "${name}" must stop before running tools on an unsupported Node version`,
       );
     }
@@ -185,6 +204,7 @@ test("pnpm root and filtered commands reject an unsupported active Node before s
     ["--filter", "@workspace/api-server", "run", "dev"],
     ["--filter", "@workspace/personal-portfolio", "test"],
     ["--filter", "@aps/portfolio", "run", "build"],
+    ...checkCommands.map(({ args }) => args),
   ];
   for (const args of commands) {
     const result = spawnSync("pnpm", args, {
@@ -197,5 +217,71 @@ test("pnpm root and filtered commands reject an unsupported active Node before s
     assert.notEqual(result.status, 0, `pnpm ${args.join(" ")} must fail`);
     assert.match(result.stderr, /Unsupported Node.js runtime "22.22.0"/u);
     assert.match(result.stderr, /requires Node 26/u);
+  }
+});
+
+test("lint, typecheck, and codegen invoke tools only on supported Node versions", (t) => {
+  // Use the actual manifest commands in an isolated workspace. Tool stand-ins
+  // prove reachability without regenerating API files or compiling the repo.
+  const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
+  const major = Number(fs.readFileSync(path.join(rootDir, ".nvmrc"), "utf8").trim());
+  const fixture = makeFixture(t, { engine: manifest.engines.node });
+  for (const relativePath of manifests) {
+    const destination = path.join(fixture, relativePath);
+    fs.mkdirSync(path.dirname(destination), { recursive: true });
+    const { name, scripts } = JSON.parse(
+      fs.readFileSync(path.join(rootDir, relativePath), "utf8"),
+    );
+    fs.writeFileSync(destination, JSON.stringify({
+      name, scripts, private: true,
+      ...(relativePath === "package.json" ? { engines: manifest.engines } : {}),
+    }));
+  }
+  fs.writeFileSync(path.join(fixture, "pnpm-workspace.yaml"),
+    "packages:\n  - artifacts/*\n  - apps/*\n  - lib/*\n  - scripts\n");
+  fs.copyFileSync(
+    path.join(rootDir, "scripts/check-node-runtime.mjs"),
+    path.join(fixture, "scripts/check-node-runtime.mjs"),
+  );
+  const binDir = path.join(fixture, "bin");
+  fs.mkdirSync(binDir);
+  const marker = path.join(fixture, "tools-ran");
+  for (const tool of ["tsc", "eslint", "orval"]) {
+    fs.writeFileSync(path.join(binDir, tool),
+      `#!/bin/sh\nprintf '%s\\n' '${tool}' >> "$NODE_RUNTIME_TOOL_MARKER"\n`,
+      { mode: 0o755 });
+  }
+  const preloader = path.join(fixture, "version.mjs");
+  for (const version of [`${major - 1}.0.0`, `${major + 1}.0.0`, `${major}.0.0`, `${major}.99.99`]) {
+    fs.writeFileSync(preloader,
+      `Object.defineProperty(process.versions, "node", { value: ${JSON.stringify(version)} });`);
+    const supported = version.split(".")[0] === String(major);
+    for (const { args } of checkCommands) {
+      fs.rmSync(marker, { force: true });
+      const result = spawnSync("pnpm", args, {
+        cwd: fixture,
+        encoding: "utf8",
+        timeout: 15_000,
+        env: {
+          ...process.env,
+          PATH: `${binDir}${path.delimiter}${process.env.PATH}`,
+          NODE_OPTIONS: `--import=${preloader}`,
+          NODE_RUNTIME_TOOL_MARKER: marker,
+        },
+      });
+      const context = `Node ${version}: pnpm ${args.join(" ")}\n${result.stdout}\n${result.stderr}`;
+      assert.ifError(result.error);
+      if (supported) {
+        assert.equal(result.status, 0, context);
+        assert.ok(fs.existsSync(marker), `Tools must run: ${context}`);
+        if (args.at(-1) === "codegen") {
+          assert.equal(fs.readFileSync(marker, "utf8"), "orval\ntsc\n", context);
+        }
+      } else {
+        assert.notEqual(result.status, 0, context);
+        assert.match(result.stderr, /Unsupported Node.js runtime/u, context);
+        assert.equal(fs.existsSync(marker), false, `Tools must not run: ${context}`);
+      }
+    }
   }
 });
