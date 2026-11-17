@@ -103,6 +103,21 @@ Do not generalize the GitHub runtime limitation to all connected services. Autho
 
 **How to apply:** Use narrowly scoped, read-only inventory and documentation calls to identify candidate applications. A database name or deployment record is a lead, not proof of application behavior, authorship, completion or a public live URL; verify those separately before publishing portfolio claims.
 
+## Semaphore API and MCP are separate access routes
+
+A Semaphore MCP read denial for an organization does not establish that the
+separate Semaphore API integration is unavailable. The API route can still
+read projects, workflows, pipelines and their commit-linked results.
+
+**Why:** The MCP tools returned an organization-level read restriction while
+the separately connected API route successfully read the same organization's
+project and CI history.
+
+**How to apply:** Check the available integration routes and use the working
+API route for read-only CI verification. Treat the MCP restriction as specific
+to that route; do not reconnect credentials or claim that Semaphore history is
+inaccessible without checking the API route.
+
 Identify software sources to the owner using the GitHub owner/repository **and the exact corresponding Replit project name** together.
 
 **Why:** The owner requested this pairing so project references and source-selection questions are unambiguous.
