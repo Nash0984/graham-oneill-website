@@ -55,6 +55,12 @@ The Cloudflare connector is attached and has successfully performed account, zon
 
 **How to apply:** Read `.local/integration_skills/cloudflare_e1e86d27_mcp/SKILL.md` and use its registered Cloudflare callbacks for account/API operations. Check the integration before requesting credentials or treating Wrangler authentication as the only route. Never display API or Turnstile secret values.
 
+Cloudflare Pages can update static assets even when its Functions deployment fails because of configuration or service-binding errors. After an approved release, inspect the Functions build result and verify the live API route returns its expected response; a deployment marked active is not sufficient evidence.
+
+**Why:** A prior production Pages build updated the site assets while its API route returned HTML instead of JSON, showing that the static deployment status did not confirm the Functions were live.
+
+**How to apply:** Check the Functions build logs and relevant live route before calling a Pages release complete. Use the owner's approved deployment path; do not infer backend success from static asset availability.
+
 ## GitHub source access
 
 GitHub authorization and attachment can succeed while the API integration remains non-callable. Past sessions have had authenticated CLI and Git-proxy access, but those routes are not guaranteed in a new execution context. An unavailable API route does not establish that the account is disconnected or its repositories are inaccessible.
