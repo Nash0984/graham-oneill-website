@@ -23,14 +23,15 @@ Cloudflare deployments are enabled: pushing a watched branch can publish.
 | Optional model override | `GEMINI_MODEL` |
 | Contact service | `MAILER` to `aps-mailer`, declared in the LLC Wrangler config |
 
-**Runtime alignment:** the repository now targets Node `>=26 <27`. Both Pages
-projects select Node 26 in production and preview: APS uses its `.nvmrc`, and
-the portfolio uses `NODE_VERSION=26`. Full CI passed on official Node 26.13.1.
-No subsequent hosted Pages build was triggered or verified. Replit's base editor
-module remains Node 24, but the managed workflows select official Node 26
-through a launcher, as documented in
-[workspace migration](workspace-migration.md#commands). The ignored local
-toolchain is not shipped to Cloudflare; hosted builds use their selected runtime.
+**Runtime alignment:** the repository targets Node `>=26 <27`. Both Pages
+projects' production and preview settings select Node 26 and set
+`SKIP_DEPENDENCY_INSTALL=1`. The Replit interactive terminal selects Node
+26.13.1 through the project shell startup hook; managed commands also use
+26.13.1. The project still declares the Node 24 Replit module, so a
+non-interactive shell that does not load the hook can report Node 24; distinguish
+that process from the interactive terminal. Semaphore's main push run for commit
+`027aa7e` passed all three check blocks on Nov 18 at 18:28 UTC. The ignored local
+runtime is not shipped to Cloudflare; Pages uses its configured runtime.
 
 The watch list above is observed configuration, not a completeness guarantee.
 Shared inputs such as `pnpm-workspace.yaml` and `lib/website-claims/**` also
@@ -93,7 +94,7 @@ the Google Workspace MX records and stops mail to the Google inboxes.
 | Watch paths | `apps/portfolio/*` |
 | Supported repository runtime | Node 26 |
 | Build environment variables | `NODE_VERSION=26`; `SKIP_DEPENDENCY_INSTALL=1` in production and preview |
-| Custom domain | `grahamoneill.com` is active in Cloudflare but not yet attached to this Pages project; the zone currently has no DNS records |
+| Custom domain | `grahamoneill.com` is attached and active; Cloudflare reports an active validation status and a proxied apex CNAME record |
 
 This Pages project builds the **original static portfolio**, not the interactive
 artifact under `artifacts/personal-portfolio`. Changing that target is a separate
@@ -103,8 +104,12 @@ architecture or verify a subsequent hosted build.
 Both Pages projects exclude `ci/*` from preview deployment while keeping
 production deployments on `main` enabled. Their watch paths include the actual
 build inputs, so documentation-only changes are skipped rather than queued as
-site builds. Cloudflare accepted the latest docs-only push and marked both
-deployments skipped for `path_config`; this was not a waiting build.
+site builds. In the Cloudflare snapshot checked Nov 18, 2026 at 18:26 UTC,
+portfolio production for main commit `027aa7e` succeeded and included the
+`grahamoneill.com` alias. The matching LLC production record was still idle in
+that snapshot; do not treat that site update as deployed until Cloudflare reports
+completion. This deployment status does not replace the production smoke checks
+below.
 
 ## Release checks
 
