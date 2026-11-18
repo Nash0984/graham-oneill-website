@@ -1,7 +1,7 @@
 import { claimText } from '@workspace/website-claims';
 
 export const SITE_NAME = claimText('identity.founder-name');
-export const EMAIL = 'graham.oneill@gmail.com';
+export const EMAIL = 'contact@grahamoneill.com';
 export const LINKEDIN = 'https://www.linkedin.com/in/grahamoneill1';
 
 export const NAV = [
