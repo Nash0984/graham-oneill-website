@@ -2,6 +2,16 @@
 
 14 November 2026 · Applied Policy Systems · review and recommendations, not approval to rewrite
 
+## Implementation update — 18 November 2026, 18:38:37 EST
+
+The owner approved applying the clearly evidenced LLC corrections. This update supersedes only the matching “unapplied” statuses below; the original review remains a dated record of what was observed before the fixes.
+
+- **APS-03 About:** corrected the duplicated role sentence to “He directed the Office of Benefits Access at the Maryland Department of Human Services.” Rendered at phone, tablet and desktop widths.
+- **APS-04 Demos:** corrected the notice to distinguish what is sent to Gemini from the sample case ID and session log that remain local unless the visitor chooses the session-conflict draft. Removed the uncalibrated “statutory sufficiency” score and primary/secondary classification from the document experiment. The model now returns extracted details and a human-review note; prompt notes are explicitly unverified, and prompts prohibit legal-sufficiency, compliance or eligibility conclusions. The confirmation dialog now stays open under React Strict Mode; a mocked local browser check confirmed it opens with focus inside and closes with Escape. Delayed object-URL revocation so the browser can start the export; the actual downloaded file was not independently confirmed in the headless browser.
+- **APS-05 Contact:** all inputs now have native required semantics. Delivery has a strict 30-second bound even if the transport ignores abort; uncertain results say “Delivery not confirmed” and offer direct email without automatic resend. No live contact was submitted.
+- **Verification:** LLC TypeScript passed; 210 tests passed; build and website-claim checks passed. The browser check used synthetic content and a locally mocked AI response, not Gemini. Phone, tablet and desktop layouts were visually checked on the changed pages. Full screen-reader/zoom testing, live contact delivery, and the headless session-log file download remain unverified. The existing Sass deprecation warning remains.
+- **Unchanged decisions:** Home and Services positioning, demo hierarchy/redesign, 90-day retention operations, Terms wording, production HTTP/social previews, performance measurements, legal validation and broader acceptance were not changed or implied complete.
+
 ## Bottom line up front
 
 **Keep the underlying visual identity and preserve the real functional work, but do not freeze the current demo coverage.** The custom connected-cube mark, USWDS-based typography/components, restrained teal/navy/gold palette and clear service categories provide a credible foundation. Targeted page corrections are justified; the software showcase needs a more substantial, source-led presentation assessment than a cosmetic cleanup of its existing widgets.

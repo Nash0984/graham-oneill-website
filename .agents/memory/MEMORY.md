@@ -26,3 +26,4 @@
 - [Canvas reference labels](canvas-reference-labels.md) — managed artifact titles reset; use persistent adjacent labels and preserve theme references for reusable deprecated designs.
 - [Portfolio domain](portfolio-domain.md) — grahamoneill.com is owner-registered; verify hosting and DNS before treating it as live.
 - [Solo ownership](solo-ownership.md) — the user owns and operates this workspace alone; assess unclear files by evidence, not assumptions about other contributors.
+- [Strict Mode modal focus](react-strictmode-modal-focus.md) — avoid closing a focus-trapped modal from deactivation; React Strict Mode cleanup can trigger it during development.

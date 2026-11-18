@@ -2,6 +2,10 @@
 
 14 November 2026 · Task 99 · APS-01 through APS-08
 
+## Implementation update — 18 November 2026, 18:38:37 EST
+
+The owner approved a bounded correction batch. The About wording, Demos privacy/AI-assurance behavior, and Contact required/error-recovery behavior have been updated. The Demos session-log confirmation dialog now opens and handles Escape in a local browser check; the final downloaded file was not confirmed in headless Chromium. TypeScript, all 210 LLC tests, and the build passed. No real contact or Gemini request was made during verification. The original observations and broader redesign/production/accessibility gates below remain historical or open where not specifically superseded by this dated update.
+
 ## Bottom line up front
 
 **Retain the LLC's custom identity and sound service structure; correct the confirmed defects before release, and develop a more representative software showcase from the actual applications.** The site is coherent enough to improve rather than replace. The present demos contain real engineering, but their small fixtures and separate AI tools do not adequately communicate the breadth or sophistication of the underlying products.

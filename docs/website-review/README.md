@@ -1,5 +1,15 @@
 # Website review and design record
 
+## Dated LLC correction update — 18 November 2026, 18:38:37 EST
+
+The owner approved a bounded batch, superseding the earlier 14 November statement that no further app corrections were authorized:
+
+- **APS-03 About:** duplicated role wording corrected and rendered at phone, tablet and desktop sizes.
+- **APS-04 Demos:** Gemini/local-data disclosure corrected; unsupported legal-sufficiency scoring removed from the AI document experiment; prompts now treat supplied policy notes as unverified and require human review. The session-log confirmation dialog was verified to open, receive focus and close with Escape. The actual session-log download was not confirmed in headless Chromium.
+- **APS-05 Contact:** required-field semantics and a strict 30-second timeout were added, with honest uncertain-delivery recovery and no automatic retry.
+- TypeScript passed, all 210 LLC tests passed, the build and website-claim checks passed. Browser verification used synthetic inputs and a mocked AI response only; no live Gemini request or contact submission was made.
+- The 90-day retention operation, Home/Services decisions, broad demo redesign, full assistive-technology/zoom coverage, legal validation, production status, performance measurements and owner acceptance remain open.
+
 ## Owner-directed closeout — 14 November 2026
 
 **Bottom line:** the owner asked to close the current task and finish the
@@ -37,7 +47,7 @@ The existing briefs and detailed reports incorporate this reconciliation. This i
 | Ordered page/copy/component assessment | APS-01–08 and PORT-01–06 have substantial findings, retained choices, source references and controlled browser observations. | Complete the missing requirement-to-child/state links and unresolved inspection states in these records. “Reviewed” does not mean every required child passed. |
 | Visual/graphic, usability and USWDS quality | Both identities, custom APS logo, hierarchy, density and selected color/contrast decisions were assessed; limited APS header/focus and hero-text fixes have supporting checks. | Agree and implement justified page-integrated improvements. Palette alignment and sample contrast checks do not certify the whole interface. |
 | Coherent real-software demonstrations | The review identifies useful existing engineering and materially stronger source-supported possibilities. | Portfolio scripts do not run the actual applications; APS fixtures do not represent the full products. Original UI, prerequisite/scope decisions, actual-code adaptation and fidelity verification remain required. |
-| Functional and engineering quality | Existing tests and controlled flows establish bounded working behavior. | Broken LLC AI export, other confirmed corrections, portfolio clipboard/anchor behavior and the recorded LLC lint failure remain unresolved. Earlier green summaries do not override these findings. |
+| Functional and engineering quality | Existing tests and controlled flows establish bounded working behavior. The About, AI disclosure/assurance and Contact corrections now have current implementation checks. | The actual session-log file download, portfolio clipboard/anchor behavior and the recorded LLC lint failure remain unresolved. Earlier green summaries do not override these findings. |
 | Accessibility/responsiveness | Several viewport, focus/menu, skip-link and contrast observations are usable evidence. | Applicable keyboard, announcements/assistive-technology, zoom, target-size and criterion-level dispositions remain incomplete; portfolio 320px behavior remains open. |
 | Performance and exports | Downloads were obtained and their text/structure checked. | Recorded performance baseline/final conditions and rendered résumé/print checks remain unmet requirements, not invisible passes. |
 | Facts, voice and complete visitor experience | Shared evidence infrastructure and an initial cross-site stress test support the same recognizable voice with rational company/personal purposes. | Resolve public software overclaims and material positioning/handoff decisions; reread both complete sites after edits, including unchanged pages, metadata and exports. |
@@ -107,10 +117,10 @@ The rows below reflect both ordered site inspections and controlled browser evid
 | --- | --- | --- | --- | --- | --- |
 | [APS-01](aps-01-home.md) | Home | Full copy, component/source and visual review recorded | Earlier routine fixes retained; copy/proof grouping proposed | Controlled menu, resize, focus and skip-link checks observed | Not accepted; editorial decision deferred |
 | APS-02 | Services | Full page/copy, anchors, examples and visual review recorded | Positioning/spacing proposals; none applied in whole-site audit | Navigation and observed reflow checked; one history anomaly not reproduced | Awaiting consolidated review |
-| APS-03 | About | Full page/copy, chronology and visual review recorded | Definite biography sentence correction proposed | Rendered sentence and responsive observations retained | Awaiting consolidated review |
-| APS-04 | Demos | Every displayed workflow/experiment and source/visual/copy review recorded | Export/disclosure/state defects and source-fidelity redesign decisions open | Controlled flows and two system downloads observed; AI export children blocked; external responses mocked | Awaiting consolidated review |
-| APS-05 | Contact | Full fields/copy/source and recovery review recorded | Required semantics and bounded, honest delivery recovery proposed | Controlled validation/success/failures/config states; no real delivery | Awaiting consolidated review |
-| APS-06 | Privacy | Full policy/copy and behavior alignment reviewed | Reconcile Demos disclosure; operational retention remains qualified | Local/external data paths inspected; provider terms not certified | Awaiting consolidated review |
+| APS-03 | About | Full page/copy, chronology and visual review recorded | Duplicated biography sentence corrected | Rendered at phone, tablet and desktop widths | Awaiting owner review |
+| APS-04 | Demos | Every displayed workflow/experiment and source/visual/copy review recorded | Disclosure and unsupported AI assurance corrected; source-faithful redesign decisions remain open | Local mocked browser check confirmed modal focus/open/Escape; final downloaded session-log file not verified | Awaiting owner review |
+| APS-05 | Contact | Full fields/copy/source and recovery review recorded | Required semantics and bounded, honest delivery recovery applied | Unit tests passed; no live delivery | Awaiting owner review |
+| APS-06 | Privacy | Full policy/copy and behavior alignment reviewed | Demos now matches the existing local/external disclosure; operational retention remains qualified | Local/external data paths inspected; provider terms not certified | Awaiting consolidated review |
 | APS-07 | Terms | Full page/copy, limits and visual review recorded | Optional tax-reliance consistency proposal | Controlled route/reflow observations; not legal approval | Awaiting consolidated review |
 | APS-08 | APS routing/recovery and final site review | Routes, aliases, recovery, site argument and repository ownership reviewed | Defects/proposals consolidated; no new app changes | Controlled aliases/recovery observed; production HTTP/social/performance/AT limits remain | Awaiting consolidated review |
 | PORT-01 | Home | Full source/copy/visual review recorded | Hero balance and duplicated explorer proposals; none applied | Scrolled Reveal content, settled hero and shared explorer spot-check observed | Awaiting consolidated review |
