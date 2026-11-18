@@ -20,3 +20,9 @@ Do not search again for earlier findings that have already been indexed and reta
 **Why:** The owner explicitly distinguished reusing saved research from repeatedly looking for it again, and directed that recovery searches stop.
 
 **How to apply:** Use the existing research indices and their recorded payloads. Checking the integrity of those copies is reuse, not permission for new Git-history, Drive or conversation recovery searches. Any later current-source review is separate from recovering earlier analyses.
+
+Before proposing additional evidence collection or asserting gaps, inventory and review the relevant retained evidence itself—not just its summary, completion counter, or latest ledger. A source excluded from new follow-up collection may still have existing findings that must be read and reused.
+
+**Why:** The owner wants recommendations grounded in the full body of prior work, including detailed assessments and component findings, while avoiding duplicate research and unsupported gap claims.
+
+**How to apply:** Reconcile retained assessments, outputs, summaries, source manifests, overlays, accepted limitations, and dates. Treat historical code captures as historical unless current-source use is authorized; historical non-code research can remain relevant. Distinguish confirmed gaps from stale counts, unresolved reconciliation, and evidence not yet understood. Do not expand into fresh source collection unless a specific gap remains after this review.
