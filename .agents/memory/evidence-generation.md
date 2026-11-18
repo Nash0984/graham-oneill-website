@@ -9,20 +9,8 @@ Regenerating a research package must preserve the current user-approved gap disp
 
 **How to apply:** Separate ongoing decisions from historical inputs and preserve them during regeneration. Follow the owner's current-source direction: use current repository branches, record the identity actually observed, and do not constrain discovery to historical commits. A matching local cache name is not sufficient provenance.
 
-Feasibility decisions and handoffs must consider the entire retained research across turns, not only the newest strict full-file completion counter.
+Before proposing new evidence collection or asserting gaps, review the full relevant retained research—not just its latest summary, completion counter, or ledger. Reuse indexed notes, source findings, analysis inputs, plans, accepted decisions, history indices, and their recorded payloads. A source excluded from new follow-up collection may still have existing findings that must be read. Do not repeat recovery searches through Git history, Drive, or conversation for already-indexed findings unless the owner explicitly reopens that work; checking retained-copy integrity is reuse, not recovery.
 
-**Why:** The owner explicitly required a whole-record determination. A small strict completion counter can coexist with substantial earlier component analysis; neither should erase the other or be mistaken for exhaustive coverage.
+**Why:** Recommendations must reflect the whole body of prior work without duplicating research or making unsupported gap claims. A small completion counter does not establish that earlier component analysis is absent or that coverage was exhaustive.
 
-**How to apply:** Reuse the notes, exact-source findings, analysis inputs, plans, accepted directions and history indices already retained. Preserve the original scope and each finding's evidence limits. Sentence-sized navigation fragments do not become independently verified claims, and preserved source hashes must not be rewritten to make old findings match changed files.
-
-Do not search again for earlier findings that have already been indexed and retained, unless the owner explicitly reopens recovery work.
-
-**Why:** The owner explicitly distinguished reusing saved research from repeatedly looking for it again, and directed that recovery searches stop.
-
-**How to apply:** Use the existing research indices and their recorded payloads. Checking the integrity of those copies is reuse, not permission for new Git-history, Drive or conversation recovery searches. Any later current-source review is separate from recovering earlier analyses.
-
-Before proposing additional evidence collection or asserting gaps, inventory and review the relevant retained evidence itself—not just its summary, completion counter, or latest ledger. A source excluded from new follow-up collection may still have existing findings that must be read and reused.
-
-**Why:** The owner wants recommendations grounded in the full body of prior work, including detailed assessments and component findings, while avoiding duplicate research and unsupported gap claims.
-
-**How to apply:** Reconcile retained assessments, outputs, summaries, source manifests, overlays, accepted limitations, and dates. Treat historical code captures as historical unless current-source use is authorized; historical non-code research can remain relevant. Distinguish confirmed gaps from stale counts, unresolved reconciliation, and evidence not yet understood. Do not expand into fresh source collection unless a specific gap remains after this review.
+**How to apply:** Preserve each finding's scope and evidence limits. Reconcile assessments, outputs, manifests, overlays, accepted limitations, and dates. Treat historical code captures as historical unless current-source use is authorized; historical non-code research may remain relevant. Do not treat navigation fragments as verified claims or rewrite preserved hashes to match changed files. Distinguish confirmed gaps from stale counts, unresolved reconciliation, and evidence not yet understood. Collect new evidence only for a specific gap remaining after this review.
