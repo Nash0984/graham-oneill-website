@@ -75,6 +75,12 @@ Recommendation completeness requires connecting material retained findings to ex
 
 **How to apply:** Reuse retained parent findings and later qualifications; explain what each warrants and why. Account for evidence that broadens or contradicts the shortlist. Separate completed recommendation reconciliation from unresolved source/UI/authorization gates, implementation and acceptance; do not restart exhaustive software assessment to answer a bounded website question.
 
+Every item presented for the owner's review must include its date and local timestamp.
+
+**Why:** The owner will not evaluate an undated item and explicitly required a timestamp with each review request.
+
+**How to apply:** Before asking for an item-level review or approval, state the current date, time and timezone next to its stable item/page reference. Do not treat a response to an undated prompt as the requested review decision; re-present it with a timestamp.
+
 Every recommendation must cover the appropriate public/applicant/taxpayer or operational-client experience, not only internal staff screens, engines or technical outputs.
 
 **Why:** The owner explicitly said omitting the full public/client experience makes recommendations incomplete and commanded a correction to the recommendations themselves.

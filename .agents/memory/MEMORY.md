@@ -4,7 +4,7 @@
 - [Policy-to-software opportunities](policy-systems-opportunities.md) — connect research findings to service ideas, product messaging, portfolio evidence and potential ecosystem collaborators.
 - [Source access routes](integration-access.md) — check native discovery before Admin API, distinguish auth/runtime gaps, and verify remote state before retrying Git cleanup.
 - [Website voice decisions](website-voice.md) — portfolio uses Graham's first person; APS uses company voice, with shared themes expressed in distinct copy.
-- [Frontend quality bar](frontend-quality-bar.md) — all previously named baselines remain required; commercially viable quality is an additional acceptance requirement.
+- [Frontend quality bar](frontend-quality-bar.md) — retain all named baselines, date and time each owner-review item, and require commercial quality.
 - [APS business model](aps-business-model.md) — one-person consulting firm; personal portfolio supports a job search; JAWN products are separate.
 - [Research findings retention](research-findings-retention.md) — preserve unique, useful findings as they emerge, with sources, dates and uncertainty where relevant.
 - [Assets under artifact base paths](artifact-base-path-assets.md) — bundle fonts and icons through Vite in path-mounted previews; root-relative URLs can return HTML instead.
