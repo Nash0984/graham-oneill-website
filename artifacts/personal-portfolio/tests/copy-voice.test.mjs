@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { CASES } from '../src/data/cases.ts';
-import { META } from '../src/data/site.ts';
+import { EMAIL, META } from '../src/data/site.ts';
 
 const home = readFileSync(new URL('../src/pages/home.tsx', import.meta.url), 'utf8');
 const work = readFileSync(new URL('../src/pages/work.tsx', import.meta.url), 'utf8');
@@ -50,4 +50,16 @@ test('portfolio copy keeps public evidence and contribution limits visible', () 
   const virtualReturns = CASES.find((study) => study.id === 'virtual');
   assert.match(virtualReturns.source.label, /partnership only; timing and count are owner-reported/);
   assert.match(guide, /a partnership source does not necessarily verify a reported count/);
+});
+
+test('portfolio shows only the public contact address', () => {
+  const resumeData = JSON.parse(readFileSync(new URL('../src/data/resume-data.json', import.meta.url), 'utf8'));
+  assert.equal(EMAIL, 'contact@grahamoneill.com');
+  assert.equal(resumeData.contact.email, EMAIL);
+  const site = readFileSync(new URL('../src/data/site.ts', import.meta.url), 'utf8');
+  for (const [name, source] of Object.entries({ home, work, writing, resume, contact, site, resumeData: JSON.stringify(resumeData) })) {
+    for (const [address] of source.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)) {
+      assert.equal(address, EMAIL, `${name} shows ${address}`);
+    }
+  }
 });

@@ -104,6 +104,21 @@ test("the contact action has one name and mailto links show the address", () => 
   }
 });
 
+test("pages show only the public address, kept out of Cloudflare email scrambling", () => {
+  const builtPages = readdirSync(dist, { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".html"));
+  assert.ok(builtPages.length >= allPages.length);
+  for (const file of builtPages) {
+    const html = read(file);
+    for (const [address] of html.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)) {
+      assert.strictEqual(address, "contact@grahamoneill.com", `${file} shows ${address}`);
+    }
+    // Cloudflare rewrites addresses outside <!--email_off--> into a link that needs a script this site's CSP blocks.
+    const outside = html.replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/g, "");
+    assert.doesNotMatch(outside, /@[\w-]+\.[a-z]/i, `${file} has an address Cloudflare would scramble`);
+  }
+  assert.match(read("contact/index.html"), /href="mailto:contact@grahamoneill\.com"/);
+});
+
 test("no page, stylesheet or header rule requests Google Fonts; font files are on the site", () => {
   const google = /fonts\.(googleapis|gstatic)\.com/;
   for (const file of [...allPages, "styles.css", "_headers"]) {
