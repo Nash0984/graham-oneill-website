@@ -3,8 +3,8 @@ name: Owner-reviewed licenses
 description: How the project owner wants explicit dependency license decisions recorded.
 ---
 
-The project owner explicitly approved the eight package/license findings recorded in `scripts/license-reviews.json` for their exact listed versions. The three `@replit` packages are confirmed by the owner as Replit-provided code with approved use in this project. Preserve the inventory's raw missing-SPDX metadata separately; do not label the owner-confirmed use itself as unknown or invent a formal license identifier.
+The project owner explicitly reviewed and approved only the exact package versions and reported licenses recorded in the license-review register. Do not infer blanket approval for other packages, versions, or changed license metadata.
 
-**Why:** The project owner stated that their approval is sufficient for these findings and clarified that the `@replit` packages are confirmed Replit-provided code and are okay to use here.
+**Why:** License obligations can change when package versions or metadata change; the owner's approval is specific to the reviewed findings, not a general license policy.
 
-**How to apply:** Treat only exact package-name, version, and license matches in the review register as owner-reviewed. A new package, changed version, or changed license identifier must be presented for review; never infer blanket approval.
+**How to apply:** Treat only exact package-name, version, and license matches as owner-reviewed. Present new packages, changed versions, or changed license identifiers for explicit review before relying on them commercially.
