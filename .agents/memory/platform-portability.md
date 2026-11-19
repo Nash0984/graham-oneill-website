@@ -44,3 +44,15 @@ Anthropic-backed application calls through Replit.
 **Why:** The owner has asked about Anthropic's value for project work before;
 conflating the app blueprint with Claude Code would wrongly dismiss a useful
 way to continue development.
+
+For a platform handoff, the owner requires the full contents of the identified
+Library assets, including original versions, embedded files, archive members,
+and necessary companions. Keep historical exports and current revisions
+distinct; a title or a link back to Replit does not count as preservation.
+
+**Why:** Library downloads can contain different bytes from files at the same
+workspace paths, and some downloads have no local file at all.
+
+**How to apply:** Reconcile exact versions against saved hashes and contents;
+verify private destination copies outside Replit and report unavailable originals
+explicitly rather than substituting a newer file or a summary.
