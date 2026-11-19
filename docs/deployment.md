@@ -34,9 +34,10 @@ review. The outer agent shell remains Node 24.22.3 when it does not load the
 project hook. Replit's documentation says shell package changes take effect
 after a reload; the newly opened editor terminal was not directly observed.
 Semaphore's latest `main` pipeline passed all three blocks for commit
-`e56864b` on Nov 18. The three local commits ahead of GitHub were also checked
-locally on Node 26. The local runtime is not shipped to Cloudflare; Pages uses
-its configured runtime.
+`e56864b` on Nov 18. The four local commits ahead of GitHub were checked
+locally on Node 26; the latest adds generated-output cleanup and no application
+code. The local runtime is not shipped to Cloudflare; Pages uses its configured
+runtime.
 
 The watch list above is observed configuration, not a completeness guarantee.
 Shared inputs such as `pnpm-workspace.yaml` and `lib/website-claims/**` also
@@ -54,8 +55,10 @@ website build does not test paid model calls.
 
 With the declared bindings deployed, `POST /api/contact` calls the `aps-mailer`
 Worker through `MAILER`. Its `send_email` binding is locked to one configured
-sender and receiver. The local development gateway uses its separately approved
-Gmail path. Neither path should be tested with real mail without approval.
+sender and receiver. The local development gateway defaults to email-disabled;
+`--email=cloudflare` explicitly connects it to the private Cloudflare mailer
+using installed Wrangler tooling, with no Gmail connector or added email SDK.
+Do not use it to send live mail without approval.
 
 The mail Worker's `CONTACT_SEND_LIMITER` native rate-limit binding and
 `RECIPIENT_BUDGET` SQLite Durable Object are declared in
@@ -64,8 +67,9 @@ the object supplies a persistent worldwide ceiling of 20 delivery attempts per
 rolling minute when enforcement is enabled. The Pages handler also has
 per-isolate limits, and the development gateway uses those limits.
 No manual namespace creation or additional required Pages limiter is needed:
-the Worker deployment provisions its declared resources. Do not change the
-approved development Gmail path.
+the Worker deployment provisions its declared resources. Keep the local
+development path email-disabled unless Cloudflare mail is explicitly enabled;
+do not send live mail without approval.
 
 Follow the [two-stage contact budget rollout](contact-budget-rollout.md):
 provision first in explicit `prepare` mode, verify the private no-email readiness
@@ -152,6 +156,7 @@ does not replace the production smoke checks below.
 Cloudflare references:
 [build tools and version overrides](https://developers.cloudflare.com/pages/configuration/build-image/),
 [monorepos](https://developers.cloudflare.com/pages/configuration/monorepos/),
+[build watch paths](https://developers.cloudflare.com/pages/configuration/build-watch-paths/),
 [service bindings](https://developers.cloudflare.com/pages/functions/bindings/#service-bindings),
 and [rate-limit accuracy](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
 
