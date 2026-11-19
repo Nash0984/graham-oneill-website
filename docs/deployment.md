@@ -3,10 +3,11 @@
 Cloudflare is the existing hosting target. Do not replace Pages Functions or
 the mail Worker with a generic static deployment.
 
-Successful website deployments exist, but a published page is not proof that
-contact delivery, AI bindings or release monitoring are operationally approved.
-Changes are published only with the owner's explicit decision. Automatic
-Cloudflare deployments are enabled: pushing a watched branch can publish.
+Both sites have successful production deployments, but a published page is not
+proof that contact delivery, AI bindings or release monitoring are operational.
+Cloudflare production deployments are enabled: pushing a watched path on `main`
+can publish. Do not push a release candidate until the owner approves that exact
+commit.
 
 ## LLC site: Pages project `apsllccode`
 
@@ -25,17 +26,25 @@ Cloudflare deployments are enabled: pushing a watched branch can publish.
 
 **Runtime alignment:** the repository targets Node `>=26 <27`. Both Pages
 projects' production and preview settings select Node 26 and set
-`SKIP_DEPENDENCY_INSTALL=1`. The Replit interactive terminal selects Node
-26.13.1 through the project shell startup hook; managed commands also use
-26.13.1. The project still declares the Node 24 Replit module, so a
-non-interactive shell that does not load the hook can report Node 24; distinguish
-that process from the interactive terminal. Semaphore's main push run for commit
-`027aa7e` passed all three check blocks on Nov 18 at 18:28 UTC. The ignored local
-runtime is not shipped to Cloudflare; Pages uses its configured runtime.
+`SKIP_DEPENDENCY_INSTALL=1`. `.replit` no longer declares a Node 24 module; it
+selects the Python base module and lists Node 26 and pnpm as Nix packages.
+`.config/bashrc` loads the project Node selector, and both it and
+`scripts/with-node-runtime.sh` selected Node 26.13.1 with pnpm 10.26.1 in this
+review. The outer agent shell remains Node 24.22.3 when it does not load the
+project hook. Replit's documentation says shell package changes take effect
+after a reload; the newly opened editor terminal was not directly observed.
+Semaphore's latest `main` pipeline passed all three blocks for commit
+`e56864b` on Nov 18. The three local commits ahead of GitHub were also checked
+locally on Node 26. The local runtime is not shipped to Cloudflare; Pages uses
+its configured runtime.
 
 The watch list above is observed configuration, not a completeness guarantee.
 Shared inputs such as `pnpm-workspace.yaml` and `lib/website-claims/**` also
-affect builds and must be considered when reviewing future build triggers.
+affect builds and must be considered when reviewing future build triggers. The
+APS list currently uses `artifacts/applied-policy-systems/**`; Cloudflare's
+current documentation describes `*` as matching across path separators but
+does not confirm this `**` form. The exact effect was not tested and the live
+setting was not changed.
 
 AI endpoints return an explicit unavailable response when required secrets or
 limiter bindings are missing. Their inputs must be synthetic; a successful
@@ -66,9 +75,28 @@ so do not skip the provisioning step on the first release.
 
 The handler's three-per-client and twenty-total limits are per isolate and reset
 on restart. The worldwide budget survives restarts and fails closed when storage
-is unavailable. Its production activation has not been performed or verified.
+is unavailable. The current deployed Worker has not been verified against this
+configuration; the persistent budget and challenge-claim route are not active in
+the live Worker settings.
 Local fake-email tests and a Wrangler dry-run neither activate edge limits nor
 verify a live deployment.
+
+### Live contact deployment check — November 19, 2026
+
+The latest successful APS Pages deployment is `3e3509d` from Nov 17. Its
+contact handler calls `/_contact/challenge/claim` before sending. Cloudflare
+reports one `aps-mailer` deployment, dated Nov 8; the deployed Worker settings
+list only the `EMAIL` binding. The current source added the private claim route,
+native limiter and Durable Object later, so the current Pages and Worker
+contracts do not match. Based on the checked handler, a token-claim request
+reaches the older mailer handler as an invalid email request and Pages fails
+closed. No live request or email was sent.
+
+Both production and preview Pages bind to the same `aps-mailer` Worker. Preview
+therefore must not be used for a real submission after the Worker is updated.
+The owner reports that Replit is already working on contact emails; this review
+did not change or deploy the contact code or Cloudflare settings. Recheck the
+merged Pages and Worker versions together before any live test.
 
 The Worker reference command is:
 
@@ -102,14 +130,13 @@ release decision. Its Node 26 setting does not change the deployed application
 architecture or verify a subsequent hosted build.
 
 Both Pages projects exclude `ci/*` from preview deployment while keeping
-production deployments on `main` enabled. Their watch paths include the actual
-build inputs, so documentation-only changes are skipped rather than queued as
-site builds. In the Cloudflare snapshot checked Nov 18, 2026 at 18:26 UTC,
-portfolio production for main commit `027aa7e` succeeded and included the
-`grahamoneill.com` alias. The matching LLC production record was still idle in
-that snapshot; do not treat that site update as deployed until Cloudflare reports
-completion. This deployment status does not replace the production smoke checks
-below.
+production deployments on `main` enabled. The latest Cloudflare records for
+`e56864b` are idle at the queued stage and include the explicit skip marker; they
+are not active builds. Portfolio production last succeeded at `027aa7e` on
+Nov 18 at 18:25 UTC and includes `grahamoneill.com`. LLC production last
+succeeded at `3e3509d` on Nov 17 at 06:38 UTC. Its later `e56864b` record did
+not start a build; do not treat it as a successful update. Deployment status
+does not replace the production smoke checks below.
 
 ## Release checks
 

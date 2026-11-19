@@ -20,6 +20,7 @@ brands and previews; shared tooling does not make them one product.
 - [API reference](api.md): `/api` inputs and responses.
 - [Demo tools](demos.md): simulations and focused AI experiments.
 - [Code quality](code-quality.md): repeatable checks and their limits.
+- [Engineering quality review](engineering-quality-review.md): current release status, data flows, control applicability and unresolved gates.
 
 The repository also retains detailed engineering, design and research records.
 The current local/external reconciliation is in
