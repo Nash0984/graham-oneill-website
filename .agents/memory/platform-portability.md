@@ -19,8 +19,19 @@ integration connection is not a substitute for portable application credentials.
 **Why:** The owner explicitly instructed, "Do not program in any Replit
 dependencies," while the external CI replacement was being completed.
 
+The owner has also stated they do not have a Replit Enterprise account. Do not
+make project work depend on Enterprise-only access or request it when a standard
+provider login or existing integration is sufficient.
+
+**Why:** The owner clarified that Enterprise-only Replit access is unavailable;
+the move to Claude Code must not be blocked on an upgrade or an unnecessary key.
+
 **How to apply:** Using authorized integrations to configure services is
 different from making the resulting software depend on the editor platform.
 Do not add Replit SDKs or runtime APIs for CI. Existing integrations must be
 reviewed before any broad removal; this instruction is not authorization to
 break existing application functionality.
+
+For an off-Replit handoff, use direct, documented provider authentication where
+available. Do not treat Replit's Anthropic app integration as Claude Code
+authentication, or assume a Replit-only connector transfers to another client.
