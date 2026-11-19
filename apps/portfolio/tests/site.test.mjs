@@ -55,7 +55,7 @@ test("internal links point at pages that exist", () => {
   }
 });
 
-test("pages carry no phone number and no Applied Policy Systems branding outside the résumé line", () => {
+test("pages carry no phone number and no Applied Policy Systems branding outside the resume line", () => {
   for (const file of allPages) {
     const html = readFileSync(join(dist, file), "utf8");
     assert.doesNotMatch(html, /\(\d{3}\)\s*\d{3}-\d{4}|\d{3}-\d{3}-\d{4}/, `${file} shows a phone number`);
@@ -117,6 +117,10 @@ test("pages show only the public address, kept out of Cloudflare email scramblin
     assert.doesNotMatch(outside, /@[\w-]+\.[a-z]/i, `${file} has an address Cloudflare would scramble`);
   }
   assert.match(read("contact/index.html"), /href="mailto:contact@grahamoneill\.com"/);
+});
+
+test("pages spell Resume without accent marks", () => {
+  for (const file of allPages) assert.doesNotMatch(read(file), /Résumé|résumé/, `${file} spells Resume with accents`);
 });
 
 test("no page, stylesheet or header rule requests Google Fonts; font files are on the site", () => {
