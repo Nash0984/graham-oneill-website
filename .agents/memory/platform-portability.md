@@ -35,3 +35,12 @@ break existing application functionality.
 For an off-Replit handoff, use direct, documented provider authentication where
 available. Do not treat Replit's Anthropic app integration as Claude Code
 authentication, or assume a Replit-only connector transfers to another client.
+
+When the owner asks about Anthropic for project work, distinguish their
+Claude/Anthropic account used by Claude Code from Replit's Anthropic blueprint.
+The former can help with external code work; the latter only configures
+Anthropic-backed application calls through Replit.
+
+**Why:** The owner has asked about Anthropic's value for project work before;
+conflating the app blueprint with Claude Code would wrongly dismiss a useful
+way to continue development.
