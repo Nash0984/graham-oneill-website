@@ -21,3 +21,13 @@ fits the larger design system without mistaking a mockup for an adopted design.
 Record each frame's site, theme, status, and source; keep editable code and tokens
 linked instead of maintaining duplicate definitions. Don't mark a proposal
 adopted or a working preview published without separate evidence.
+
+Stop the old managed workflows before renaming their services. A service rename
+can replace the workflow in the editor without shutting down its old process.
+
+**Why:** Old processes kept their assigned ports during a rename. Both website
+servers refused to start and the sandbox silently tried a different port.
+
+**How to apply:** Verify the old runs have released their ports before starting
+the new workflow names. Check the routed content and the actual listening port;
+a workflow badge alone can reflect the old listener.

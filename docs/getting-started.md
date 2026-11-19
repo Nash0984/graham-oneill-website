@@ -17,19 +17,24 @@ pnpm install --frozen-lockfile
 Do not use npm workspaces or create a second lockfile. Do not delete
 `node_modules` while previews are using it.
 
-## Open the two sites in Replit
+## Workspace previews
 
-Start the existing managed workflows:
+Start the existing managed workflows. The display name also appears after the
+colon in the workflow name:
 
-| Workflow | Preview path | What it runs |
-| --- | --- | --- |
-| `artifacts/applied-policy-systems: web` | `/` | LLC Vite frontend |
-| `artifacts/api-server: API Server` | `/api` | Development gateway and private Cloudflare Pages runtime |
-| `artifacts/personal-portfolio: web` | `/personal-portfolio/` | Independent interactive portfolio |
+| Display name | Managed workflow | Workspace URL | Purpose |
+| --- | --- | --- | --- |
+| Applied Policy Systems | `artifacts/applied-policy-systems: Applied Policy Systems` | `/` | LLC website preview |
+| Graham O’Neill Portfolio | `artifacts/personal-portfolio: Graham O’Neill Portfolio` | `/personal-portfolio/` | Interactive personal website preview |
+| Canvas Design Previews | `artifacts/mockup-sandbox: Canvas Design Previews` | `/__mockup/preview/<component>` | Proposed and historical design previews; see the [design index](website-review/brand-directions.md#canvas-design-index) |
+| Applied Policy Systems Development API | `artifacts/api-server: Applied Policy Systems Development API` | `/api` (health: `/api/health`) | Development gateway for the LLC site, not a separate website |
 
-Managed workflows provide the required ports and base paths. API requests use
-the shared proxy; there is no Vite API proxy and no need to hardcode localhost
-into browser code. The mockup sandbox is for design work, not a third live site.
+Display names describe what users open. Workspace paths, package names, artifact
+IDs, and routes are stable identifiers; don't rename them just to match a label.
+Managed workflows provide the required ports and base paths. API requests use the
+shared proxy, not a Vite proxy. Workspace previews are separate from the
+[public Cloudflare deployments](deployment.md), including the static portfolio
+currently built from `apps/portfolio/`.
 
 The LLC API development entrypoint is not the separately compiled Express
 service: it runs the Pages Functions locally. Those functions remain in

@@ -1,4 +1,4 @@
-# Applied Policy Systems and personal portfolio
+# Applied Policy Systems and Graham O’Neill Portfolio
 
 Two independent websites share a pnpm workspace, a development API gateway, and
 reusable code. The LLC uses company voice; the personal portfolio describes
@@ -65,11 +65,8 @@ in `ci`. Recorded license approvals apply only to the exact reviewed versions.
 
 ## Replit previews
 
-Use the existing managed workflows, which supply ports and artifact base paths:
-
-- `artifacts/applied-policy-systems: web`
-- `artifacts/api-server: API Server`
-- `artifacts/personal-portfolio: web`
+Use the existing managed workflows. The [workspace preview directory](docs/getting-started.md#workspace-previews)
+maps each display name to its workflow, stable URL path, and purpose.
 
 The shared proxy routes LLC `/api` requests to the Pages development harness,
 not to a Vite proxy. The separate Express service currently exposes only

@@ -15,7 +15,26 @@ The two identities should share clear, practical, evidence-based judgment withou
 | **BRAND-PORT-2** | Personal portfolio | **Systems Builder:** a precise account of how public-program understanding becomes inspectable work. | Executive leadership and public purpose must remain visible alongside technical detail. |
 | **BRAND-APS-2** | Applied Policy Systems | **Verifiable Systems:** review boundaries, understandable deliverables and traceable decisions lead. | Public/client experience must not be reduced to an engineering ledger or developer console. |
 
-These references are deliberately different from the historical **PORT-01**, **PORT-02** and **APS-01** mockup references and the **LIVE-PORT** and **LIVE-APS** application references.
+## Canvas design index
+
+Names follow **status · site · reference · theme**. The reference identifies
+the same design in review notes and saved exports. **Workspace preview** means
+the running application in this workspace, not the public deployment.
+**Proposed** means not adopted; **Historical reference** means retained for
+comparison, not current. These labels describe design status, not whether an
+embedded preview happens to load.
+
+| Status | Site | Reference | Theme | Workspace URL |
+| --- | --- | --- | --- | --- |
+| Workspace preview | Applied Policy Systems | `LIVE-APS` | Teal & Gold Civic Systems | `/` |
+| Workspace preview | Graham O’Neill Portfolio | `LIVE-PORT` | Warm-Neutral Editorial Portfolio | `/personal-portfolio/` |
+| Proposed | Applied Policy Systems | `BRAND-APS-1` | Civic Delivery | `/__mockup/preview/brand-directions/leadership/ApsCivicDelivery` |
+| Proposed | Applied Policy Systems | `BRAND-APS-2` | Verifiable Systems | `/__mockup/preview/brand-directions/systems/ApsVerifiableSystems` |
+| Proposed | Graham O’Neill Portfolio | `BRAND-PORT-1` | Public Leadership | `/__mockup/preview/brand-directions/leadership/PortfolioLeadership` |
+| Proposed | Graham O’Neill Portfolio | `BRAND-PORT-2` | Systems Builder | `/__mockup/preview/brand-directions/systems/PortfolioSystemsBuilder` |
+| Historical reference | Applied Policy Systems | `APS-01` | Teal & Gold Services Home | `/__mockup/preview/site-review/CurrentApsHome` |
+| Historical reference | Graham O’Neill Portfolio | `PORT-01` | Warm Editorial Portrait Home | `/__mockup/preview/site-review/CurrentPortfolioHome` |
+| Historical reference | Graham O’Neill Portfolio | `PORT-02` | Filterable Case-Study Cards | `/__mockup/preview/site-review/CurrentPortfolioWork` |
 
 ## What the comparisons contain
 
