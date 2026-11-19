@@ -8,3 +8,16 @@ Managed application artifact frames can restore their registered titles after a 
 **Why:** A rename appeared successful and survived an immediate read, but a later board read restored the two managed artifact titles. The owner also wants to reference useful design features in deprecated mockups by their variation themes.
 
 **How to apply:** Inspect current board state and source styling before naming themes. Preserve stable short reference codes, the live/deprecated distinction, historical designs, and existing frame positions. Place adjacent labels in empty space. A running application preview is not proof of published production content. Deprecated mockups remain valid sources of selected design ideas, not authoritative current application designs.
+
+Keep a single durable, versioned design reference for both websites, with shared
+rules, site-specific rules and an index of proposals and historical references.
+Distinguish the published site, workspace app preview, unselected proposals and
+deprecated references; preview availability is separate from design status.
+
+**Why:** The owner wants to compare directions by name and see how each direction
+fits the larger design system without mistaking a mockup for an adopted design.
+
+**How to apply:** Link Canvas frames and dated exports to the versioned record.
+Record each frame's site, theme, status, and source; keep editable code and tokens
+linked instead of maintaining duplicate definitions. Don't mark a proposal
+adopted or a working preview published without separate evidence.

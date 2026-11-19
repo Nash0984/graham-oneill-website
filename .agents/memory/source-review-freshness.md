@@ -27,3 +27,13 @@ Keep their dates, scope and qualifications visible; do not present historical
 test results as a fresh execution or older source findings as today's code.
 Freshly captured current-source copies may record a commit for traceability,
 but that identity must not constrain a later review to an obsolete version.
+
+Before editing either website, check the current GitHub source for the affected
+pages and shared claims, even if the workspace already has edits under review.
+
+**Why:** The owner clarified that another agent can update website copy and code
+directly on GitHub while this workspace is reviewing them.
+
+**How to apply:** Compare against a fresh remote branch tip and distinguish
+GitHub source, workspace preview, and the public deployment. Preserve upstream
+changes; never infer that matching Git branches mean the live site has updated.
