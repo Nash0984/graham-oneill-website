@@ -51,21 +51,16 @@ Thumbs.db
 .cursor/rules/nx-rules.mdc
 .github/instructions/nx.instructions.md
 
-# Replit
+# Local tool caches and Cloudflare development files
 .cache/
-.local/
 .wrangler/
 .dev.vars
 .dev.vars.*
 !.dev.vars.example
 /generated-artifacts/
 
-# Private research payloads have verified App Storage copies; keep the
-# reproducible corpus navigation, manifest and restore tool in Git.
+# Private research payloads stay out of Git; keep the corpus navigation,
+# manifest and restore tool in Git.
 /docs/software-evidence-corpus/*/records/
 /docs/software-evidence-corpus/08-original-paths/
 
-# Preserve only the project's shell startup hook, not private tool settings.
-!/.config/
-/.config/*
-!/.config/bashrc

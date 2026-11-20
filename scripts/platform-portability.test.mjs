@@ -10,8 +10,7 @@ const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: '
 // Historical evidence and IDE configuration are not application dependencies.
 // Scan every tracked live application, shared library, script and CI file.
 const active = tracked.filter((file) =>
-  /^(artifacts|apps|lib|packages|scripts|\.semaphore|\.github)\//.test(file)
-  && !file.includes('/.replit-artifact/'));
+  /^(artifacts|apps|lib|packages|scripts|\.semaphore|\.github)\//.test(file));
 const read = (file) => readFileSync(new URL(file, new URL('../', import.meta.url)), 'utf8');
 const present = (file) => existsSync(new URL(file, new URL('../', import.meta.url)));
 const platformPackage = /@replit\/|stripe-replit-sync/i;
@@ -47,4 +46,13 @@ test('active code, tests and CI do not require a platform CLI, SDK, identity or 
       assert.doesNotMatch(content, pattern, `${file}: ${reason}`);
     }
   }
+});
+
+test('the repository carries no Replit workspace, workflow or preview configuration', () => {
+  // The tracked historical import snapshot is evidence, not live configuration.
+  const platformFiles = tracked.filter((file) => !file.startsWith('.migration-backup/')).filter((file) =>
+    /(?:^|\/)(?:\.replit|\.replitignore|replit\.md|replit\.nix)$/.test(file)
+    || file.includes('/.replit-artifact/')
+    || file === '.agents/agent_assets_metadata.toml');
+  assert.deepEqual(platformFiles, []);
 });

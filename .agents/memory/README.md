@@ -5,7 +5,6 @@ This directory is the canonical home for this project's durable, cross-agent con
 - `MEMORY.md` is a short index of links to topic files, not a second place to store the details.
 - Each topic file holds durable project context, not authoritative implementation evidence. Current user directions and verified sources take precedence over a stale or incorrect note.
 - `AGENTS.md` describes how agents should find and use project memory.
-- `replit.md` retains Replit-specific workspace and runtime instructions and points to the shared guidance.
 
 These files are project context, not a private store or guaranteed automatic memory for every tool. A tool may not load them unless they are supplied. Never promise that a tool automatically reads `AGENTS.md`.
 
@@ -20,7 +19,7 @@ These files are project context, not a private store or guaranteed automatic mem
 7. Update the matching `MEMORY.md` pointer. Keep each entry one bullet in the form `- [Topic title](topic-file.md) — brief hook`, under 200 characters. The link must target a topic in this directory; do not put detailed facts or multiple copies of a topic in the index.
 8. Before saving, remove secrets, credentials, tokens, unnecessary personal or sensitive information, raw private records, task/ticket identifiers, and conversation-only implementation notes. Do not store information merely because the user asked if it is prohibited or unsafe.
 
-Do not save facts already stated in `AGENTS.md` or `replit.md`; refer to the canonical instruction instead. Do not use memory for a changelog, temporary progress, or implementation details that a future agent can obtain by reading the code.
+Do not save facts already stated in `AGENTS.md`; refer to the canonical instruction instead. Do not use memory for a changelog, temporary progress, or implementation details that a future agent can obtain by reading the code.
 
 ## Lightweight structure check
 

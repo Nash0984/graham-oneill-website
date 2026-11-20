@@ -34,8 +34,7 @@ TypeScript checking with `lint:security`: a focused ESLint security baseline
 covering both sites, their servers, the shared API, mailer and shared helpers.
 It rejects dynamic execution, unsafe regular expressions and unsafe legacy
 buffer operations, with zero warnings allowed. It is not a full style or
-accessibility lint configuration. The post-merge setup also runs full typechecking, lint, tests, and both
-website builds. It is a local integration check, not a remote merge restriction.
+accessibility lint configuration.
 
 | Area | Executable coverage |
 | --- | --- |
@@ -68,7 +67,7 @@ and has no deployment commands. `scripts/ci/run.sh` dispatches its jobs. The
 bootstrap downloads the latest patch of the declared Node major from the
 official distribution, verifies its SHA-256 checksum, selects the repository's
 exact pnpm version outside the workspace, and enforces the existing runtime
-guard before a frozen install. This does not modify the Replit shell runtime.
+guard before a frozen install.
 Its blocks check:
 
 - Typechecks, tests and builds, with Chromium provisioned before browser tests.
@@ -104,10 +103,9 @@ repository visibility or billing setting was changed to bypass this.
 Dependabot is configured for weekly package and action update pull requests.
 Updates still require review and passing tests; they are not automatically merged.
 
-Replit's dependency, SAST and privacy-dataflow scanners can be run for an
-independent snapshot. A clean scan is not proof of security or compliance.
-They are not invoked by the GitHub YAML. Keep scanner results, scope and known
-limitations in the engineering review record.
+Earlier dependency, SAST and privacy-dataflow scans ran in Replit; their results
+stay in the engineering review record. Semaphore's Trivy scan is the current
+repository scan. A clean scan is not proof of security or compliance.
 
 The existing `.codacy/codacy.config.json` specifies ESLint9, Stylelint,
 Opengrep, Trivy, Checkov, complexity and documentation checks. Local configuration
