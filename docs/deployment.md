@@ -129,17 +129,24 @@ the Google Workspace MX records and stops mail to the Google inboxes.
 | Custom domain | Keep `grahamoneill.com` on this Pages project; no DNS change is required |
 
 **staticGFO — Archived Portfolio** (`apps/staticGFO`) is a local historical
-reference, not a public build target. Cloudflare Pages serves the interactive app's root HTML for
-direct routes such as `/work/`; the app handles navigation in the browser.
-In the workspace, this app is labeled **Graham O’Neill Portfolio — Interactive
-Preview** and retains its `/personal-portfolio/` path.
+reference, not a public build target. The workspace app is labeled **Graham
+O’Neill Portfolio — Interactive Preview** and retains its `/personal-portfolio/`
+path.
 
-Changing build settings does not replace the already-served deployment.
-At the November 19 check before cutover, `grahamoneill.com` served the old
-static build from commit `d627a3d`. Verify the next approved interactive
-deployment before treating it as live. Confirm direct links to Work, Writing,
-Resume, and Contact resolve, the Work controls work, and both Resume files download.
-Keep the last successful deployment available for rollback.
+The interactive build is live on `grahamoneill.com` from commit `4ca5411`.
+Direct requests to the project and deployment `pages.dev` URLs serve the
+interactive app consistently. The custom domain intermittently serves old
+static HTML at `/work/`, `/writing/`, `/resume/`, and `/contact/`, despite the
+active production alias and a successful targeted cache purge. No custom Cache
+Rules, Page Rules, or Worker routes were found. Do not add a static fallback or
+compatibility layer; see the dated [Cloudflare incident record](cloudflare-pages-stale-routes.md).
+
+The prior November 19 check correctly recorded that the old static build was
+still live before cutover. The November 20 deployment replaced it with the
+interactive build; the remaining issue is inconsistent custom-domain delivery,
+not the repository build target. The latest `main` commit `11fae1d` changes
+documentation only and has not triggered another Pages deployment. Keep the
+successful interactive deployment available while Cloudflare investigates.
 
 ## Release checks
 

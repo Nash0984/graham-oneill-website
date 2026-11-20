@@ -25,7 +25,7 @@ use the matching managed workflow below. The workflow names remain unchanged:
 | Display name | Managed workflow | Workspace URL | Purpose |
 | --- | --- | --- | --- |
 | Applied Policy Systems LLC — Business Website | `artifacts/applied-policy-systems: Applied Policy Systems` | `/` | Workspace preview of the LLC site |
-| Graham O’Neill Portfolio — Interactive Preview | `artifacts/personal-portfolio: Graham O’Neill Portfolio` | `/personal-portfolio/` | Interactive personal site; intended for `grahamoneill.com`, but not yet released there |
+| Graham O’Neill Portfolio — Interactive Preview | `artifacts/personal-portfolio: Graham O’Neill Portfolio` | `/personal-portfolio/` | Interactive personal site; live on `grahamoneill.com`. The custom domain intermittently serves stale HTML; see the [Cloudflare incident record](cloudflare-pages-stale-routes.md) |
 | Canvas Design Previews | `artifacts/mockup-sandbox: Canvas Design Previews` | `/__mockup/preview/<component>` | Proposed and historical design previews; see the [design index](website-review/brand-directions.md#canvas-design-index) |
 | Applied Policy Systems Development API | `artifacts/api-server: Applied Policy Systems Development API` | `/api` (health: `/api/health`) | Development gateway for the LLC site, not a separate website |
 
