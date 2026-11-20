@@ -45,14 +45,15 @@ Anthropic-backed application calls through Replit.
 conflating the app blueprint with Claude Code would wrongly dismiss a useful
 way to continue development.
 
-For a platform handoff, the owner requires the full contents of the identified
-Library assets, including original versions, embedded files, archive members,
-and necessary companions. Keep historical exports and current revisions
-distinct; a title or a link back to Replit does not count as preservation.
+For the website handoff, use Library assets and related records as sources for
+rebuilding the work, not as deliverables that must be reproduced byte for byte.
 
-**Why:** Library downloads can contain different bytes from files at the same
-workspace paths, and some downloads have no local file at all.
+**Why:** The owner clarified that the test is whether the sites and supporting
+work can be rebuilt when needed, not whether each historical export can be
+recovered.
 
-**How to apply:** Reconcile exact versions against saved hashes and contents;
-verify private destination copies outside Replit and report unavailable originals
-explicitly rather than substituting a newer file or a summary.
+**How to apply:** Check whether the code, assets, setup, and decisions needed to
+rebuild are available from retained sources. Keep historical and current
+versions distinct. If a missing file contains necessary information that is not
+available elsewhere, ask the owner for that specific file and explain why it
+matters. Do not treat a missing exact export as a blocker on its own.
