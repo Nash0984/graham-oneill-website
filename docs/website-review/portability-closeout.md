@@ -49,7 +49,7 @@ false delivery success while that connection is unavailable.
 
 - `.replit`, artifact registration and workspace workflow metadata let this
   editor run previews; they do not supply an imported application SDK.
-- `.migration-backup/`, historical corpus/documents, license-approval history
+- `.migration-backup/` (removed 2026-11-20; still in Git history at `f72490c`), historical corpus/documents, license-approval history
   and synthetic license-test fixtures remain intact. Their references are not
   installed dependencies or live identity calls.
 - Ignored research copies, generated evidence, downloaded toolchains and

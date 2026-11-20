@@ -54,7 +54,7 @@ The map was checked against tracked paths, the workspace manifest, package/build
 | Other `docs/*.md` | Getting-started, deployment, code-quality, API, voice and operational instructions. | Cross-links matter; some runtime advice is stale, as noted below. |
 | `generated-artifacts/website-review/` | Local screenshots and browser-review evidence. | Ignored generated output, not a delivered backup by itself. |
 | Other `generated-artifacts/` subdirectories | Prior design/quality/repository/software-review outputs and restored working copies. | Do not infer contents or completeness from names; retain until preservation ownership is resolved. Not live app source. |
-| `.migration-backup/` | Tracked historical import snapshot. | Preserve history; do not edit it as the current app or remove it during this review. |
+| `.migration-backup/` (removed) | Historical import snapshot, deleted on 2026-11-20 because it held a direct email address. | Recover any file with `git show f72490c:.migration-backup/<path>`. |
 | `attached_assets/` | Owner-supplied reference material. | The supplied file-tree screenshot initiated this map; uploaded references are not automatically deployment inputs. |
 | `ops/` | Contact-retention instructions/Apps Script and monitoring procedures. | A script's existence does not prove it is enabled. No new Gmail automation is required by this review. |
 | `scripts/` | Development adapters, checks, smoke tests, reporting and documentation/reconciliation helpers. | Inspect the actual command before claiming a workflow exercises a given runtime. |
