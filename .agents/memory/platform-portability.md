@@ -57,3 +57,13 @@ rebuild are available from retained sources. Keep historical and current
 versions distinct. If a missing file contains necessary information that is not
 available elsewhere, ask the owner for that specific file and explain why it
 matters. Do not treat a missing exact export as a blocker on its own.
+
+Both public websites should be interactive. Successfully rebuilding an older
+static portfolio does not make it the desired handoff or release target.
+
+**Why:** The owner explicitly rejected a static end state for either site.
+
+**How to apply:** Distinguish the currently configured publishing source from the
+intended visitor experience. Verify the interactive build and carry over useful
+public content before recommending a publishing change. Static hosting for a
+browser-based interactive app is not the same as a static-only visitor experience.
