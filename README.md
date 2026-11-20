@@ -24,7 +24,7 @@ Graham O’Neill’s work in the first person.
 | `artifacts/personal-portfolio/` | **Graham O’Neill Portfolio — Interactive Preview**; workspace preview `/personal-portfolio/` |
 | `artifacts/api-server/` | LLC Pages development gateway plus a separate Express service that currently exposes only `/api/healthz` |
 | `artifacts/mockup-sandbox/` | Design previews, not a published customer site |
-| `apps/staticGFO/` | **staticGFO — Archived Portfolio**; preserved for local reference, not a workspace app or a public build target |
+| `apps/staticGFO/` | **staticGFO — Archived Portfolio**; preserved as a local reference, not a separate website or a public build target |
 | `apps/mailer/` | Contact-delivery Cloudflare Worker |
 | `packages/shared/`, `lib/` | Shared helpers, claims and workspace libraries |
 | `scripts/` | Development adapters, validation and documentation tooling |

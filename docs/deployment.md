@@ -123,7 +123,7 @@ the Google Workspace MX records and stops mail to the Google inboxes.
 | Root directory | `artifacts/personal-portfolio` |
 | Build command | `cd ../.. && pnpm install --frozen-lockfile && BASE_PATH=/ pnpm --filter @workspace/personal-portfolio run build` |
 | Build output directory | `dist/public`, relative to the configured root |
-| Watch paths | Interactive portfolio, shared libraries, and required workspace/build inputs; not `staticGFO` |
+| Watch paths | Interactive portfolio, shared libraries, workspace/build inputs including `.npmrc`; not `staticGFO` |
 | Supported repository runtime | Node 26, pnpm 10.26.1 |
 | Build environment variables | `NODE_VERSION=26`; `SKIP_DEPENDENCY_INSTALL=1` in production and preview |
 | Custom domain | Keep `grahamoneill.com` on this Pages project; no DNS change is required |
