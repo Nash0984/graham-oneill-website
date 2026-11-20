@@ -15,7 +15,7 @@ export const NAV = [
   { href: "/", label: "Home", key: "home" },
   { href: "/work/", label: "Work", key: "work" },
   { href: "/writing/", label: "Writing", key: "writing" },
-  { href: "/resume/", label: "Résumé", key: "resume" },
+  { href: "/resume/", label: "Resume", key: "resume" },
   { href: "/contact/", label: "Contact", key: "contact" },
 ];
 

@@ -690,7 +690,7 @@ li {
   margin-top: 0.75rem;
 }
 
-/* Résumé */
+/* Resume */
 .resume-head {
   margin-bottom: 1.5rem;
 }
@@ -787,7 +787,7 @@ li {
   font-weight: 600;
 }
 
-/* Print: the résumé page prints as a clean PDF */
+/* Print: the resume page prints as a clean PDF */
 @media print {
   :root {
     --bg: #fff;
