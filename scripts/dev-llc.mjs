@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import http from "node:http";
 import { fileURLToPath } from "node:url";
-import { pagesEnvironment } from "./replit-services.mjs";
+import { pagesEnvironment } from "./development-pages-environment.mjs";
 import { createDevelopmentContactHandler } from "./development-contact.mjs";
 import { createDevelopmentMailer } from "./development-mail.mjs";
 

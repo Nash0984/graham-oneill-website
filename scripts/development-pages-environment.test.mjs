@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pagesEnvironment } from "./replit-services.mjs";
+import { pagesEnvironment } from "./development-pages-environment.mjs";
 
 test("Pages receives only the Gemini secret, never unrelated secrets or loader settings", () => {
   const env = pagesEnvironment({
