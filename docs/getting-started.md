@@ -19,13 +19,13 @@ Do not use npm workspaces or create a second lockfile. Do not delete
 
 ## Workspace previews
 
-Start the existing managed workflows. The display name also appears after the
-colon in the workflow name:
+Open the app by its display name in the workspace. If you need to start it,
+use the matching managed workflow below. The workflow names remain unchanged:
 
 | Display name | Managed workflow | Workspace URL | Purpose |
 | --- | --- | --- | --- |
-| Applied Policy Systems | `artifacts/applied-policy-systems: Applied Policy Systems` | `/` | LLC website preview |
-| Graham O’Neill Portfolio | `artifacts/personal-portfolio: Graham O’Neill Portfolio` | `/personal-portfolio/` | Interactive personal website preview |
+| Applied Policy Systems LLC — Business Website | `artifacts/applied-policy-systems: Applied Policy Systems` | `/` | Workspace preview of the LLC site |
+| Graham O’Neill Portfolio — Interactive Preview | `artifacts/personal-portfolio: Graham O’Neill Portfolio` | `/personal-portfolio/` | Interactive personal site; intended for `grahamoneill.com`, but not yet released there |
 | Canvas Design Previews | `artifacts/mockup-sandbox: Canvas Design Previews` | `/__mockup/preview/<component>` | Proposed and historical design previews; see the [design index](website-review/brand-directions.md#canvas-design-index) |
 | Applied Policy Systems Development API | `artifacts/api-server: Applied Policy Systems Development API` | `/api` (health: `/api/health`) | Development gateway for the LLC site, not a separate website |
 
@@ -33,8 +33,9 @@ Display names describe what users open. Workspace paths, package names, artifact
 IDs, and routes are stable identifiers; don't rename them just to match a label.
 Managed workflows provide the required ports and base paths. API requests use the
 shared proxy, not a Vite proxy. Workspace previews are separate from the
-[public Cloudflare deployments](deployment.md). The older static portfolio,
-`staticGFO`, is retained for local reference only.
+[public Cloudflare deployments](deployment.md). **staticGFO — Archived Portfolio**
+is kept in `apps/staticGFO` for local reference only. It is not a third app
+or the build target for the next public release.
 
 The LLC API development entrypoint is not the separately compiled Express
 service: it runs the Pages Functions locally. Those functions remain in

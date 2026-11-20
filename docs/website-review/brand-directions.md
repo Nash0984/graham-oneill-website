@@ -26,8 +26,8 @@ embedded preview happens to load.
 
 | Status | Site | Reference | Theme | Workspace URL |
 | --- | --- | --- | --- | --- |
-| Workspace preview | Applied Policy Systems | `LIVE-APS` | Teal & Gold Civic Systems | `/` |
-| Workspace preview | Graham O’Neill Portfolio | `LIVE-PORT` | Warm-Neutral Editorial Portfolio | `/personal-portfolio/` |
+| Workspace preview | Applied Policy Systems LLC — Business Website | `LIVE-APS` | Teal & Gold Civic Systems | `/` |
+| Workspace preview | Graham O’Neill Portfolio — Interactive Preview | `LIVE-PORT` | Warm-Neutral Editorial Portfolio | `/personal-portfolio/` |
 | Proposed | Applied Policy Systems | `BRAND-APS-1` | Civic Delivery | `/__mockup/preview/brand-directions/leadership/ApsCivicDelivery` |
 | Proposed | Applied Policy Systems | `BRAND-APS-2` | Verifiable Systems | `/__mockup/preview/brand-directions/systems/ApsVerifiableSystems` |
 | Proposed | Graham O’Neill Portfolio | `BRAND-PORT-1` | Public Leadership | `/__mockup/preview/brand-directions/leadership/PortfolioLeadership` |

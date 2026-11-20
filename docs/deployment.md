@@ -128,10 +128,11 @@ the Google Workspace MX records and stops mail to the Google inboxes.
 | Build environment variables | `NODE_VERSION=26`; `SKIP_DEPENDENCY_INSTALL=1` in production and preview |
 | Custom domain | Keep `grahamoneill.com` on this Pages project; no DNS change is required |
 
-`apps/staticGFO` is a local historical reference. Do not build or publish it
-on Cloudflare. Cloudflare Pages serves the interactive app's root HTML for
+**staticGFO — Archived Portfolio** (`apps/staticGFO`) is a local historical
+reference, not a public build target. Cloudflare Pages serves the interactive app's root HTML for
 direct routes such as `/work/`; the app handles navigation in the browser.
-The Replit preview retains a separate `/personal-portfolio/` base path.
+In the workspace, this app is labeled **Graham O’Neill Portfolio — Interactive
+Preview** and retains its `/personal-portfolio/` path.
 
 Changing build settings does not replace the already-served deployment.
 At the November 19 check before cutover, `grahamoneill.com` served the old

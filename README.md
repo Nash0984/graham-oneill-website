@@ -20,11 +20,11 @@ Graham O’Neill’s work in the first person.
 
 | Location | Responsibility |
 | --- | --- |
-| `artifacts/applied-policy-systems/` | LLC React/Vite/USWDS site and Cloudflare Pages Functions; preview `/`, Cloudflare Pages root |
-| `artifacts/personal-portfolio/` | Interactive personal portfolio; preview `/personal-portfolio/` |
+| `artifacts/applied-policy-systems/` | **Applied Policy Systems LLC — Business Website**; workspace preview `/` |
+| `artifacts/personal-portfolio/` | **Graham O’Neill Portfolio — Interactive Preview**; workspace preview `/personal-portfolio/` |
 | `artifacts/api-server/` | LLC Pages development gateway plus a separate Express service that currently exposes only `/api/healthz` |
 | `artifacts/mockup-sandbox/` | Design previews, not a published customer site |
-| `apps/staticGFO/` | `staticGFO`: preserved script-free portfolio for local reference only |
+| `apps/staticGFO/` | **staticGFO — Archived Portfolio**; preserved for local reference, not a workspace app or a public build target |
 | `apps/mailer/` | Contact-delivery Cloudflare Worker |
 | `packages/shared/`, `lib/` | Shared helpers, claims and workspace libraries |
 | `scripts/` | Development adapters, validation and documentation tooling |

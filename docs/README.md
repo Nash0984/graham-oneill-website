@@ -6,10 +6,10 @@ brands and previews; shared tooling does not make them one product.
 
 | Location | Responsibility |
 | --- | --- |
-| `artifacts/applied-policy-systems` | LLC website, USWDS interface and Cloudflare Pages Functions |
-| `artifacts/personal-portfolio` | Interactive personal portfolio |
+| `artifacts/applied-policy-systems` | **Applied Policy Systems LLC — Business Website**; USWDS interface and Cloudflare Pages Functions |
+| `artifacts/personal-portfolio` | **Graham O’Neill Portfolio — Interactive Preview**; the source for the next public portfolio release |
 | `artifacts/api-server` | LLC Pages development gateway; separate Express service currently exposing only `/api/healthz` |
-| `apps/staticGFO` | Original static portfolio, kept as a local reference |
+| `apps/staticGFO` | **staticGFO — Archived Portfolio**; the original static portfolio, kept for local reference |
 | `apps/mailer` | Contact email Worker |
 | `packages/shared`, `lib` | Reusable code and shared factual claims |
 
