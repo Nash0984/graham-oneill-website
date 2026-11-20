@@ -67,3 +67,15 @@ static portfolio does not make it the desired handoff or release target.
 intended visitor experience. Verify the interactive build and carry over useful
 public content before recommending a publishing change. Static hosting for a
 browser-based interactive app is not the same as a static-only visitor experience.
+
+The owner moved coding and day-to-day administration of both sites off Replit
+on November 20, 2026 (owner's words: "I'm ready to move the coding and
+day-to-day administration of both sites off Replit now"). GitHub is the source
+of truth; Cloudflare Pages builds and hosts; local work uses Windows with WSL 2.
+
+**Why:** The Replit workspace files, workflows and Node launcher scripts were
+removed from the repository in the same change.
+
+**How to apply:** Do not restore `.replit`, `replit.md`, `.replit-artifact`
+folders or Replit workflows. `scripts/platform-portability.test.mjs` fails if
+they return.

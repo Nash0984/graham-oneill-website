@@ -17,9 +17,7 @@ The report is written to `generated-artifacts/resume-evidence.html` at the
 workspace root, outside the public website and excluded from Git and deployment.
 The usual `resume:generate` workflow also refreshes this report whenever it
 regenerates the résumé PDF and DOCX. The regular project checks refresh it too.
-To get an updated copy without typing a command, run the project's usual
-**Project** workflow in Replit; the report will be regenerated as part of its
-tests. Open the file in a browser to read, share, or print it to PDF. It
+Running `pnpm test` also regenerates it. Open the file in a browser to read, share, or print it to PDF. It
 contains résumé contact details, so review it before sharing.
 
 For a different location, run from the workspace root:

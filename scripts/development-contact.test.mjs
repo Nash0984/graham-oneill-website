@@ -57,7 +57,7 @@ test("gateway accepts its actual same-origin request and preserves security head
 test("gateway uses incoming public host and forwarded HTTPS for same-origin policy", async (t) => {
   let sends = 0;
   const url = await gateway(t, { fetch: async () => { sends++; return Response.json({ ok: true }); } });
-  // Node fetch rewrites Host; use a raw HTTP client to model the Replit proxy.
+  // Node fetch rewrites Host; use a raw HTTP client to model a reverse proxy.
   const response = await new Promise((resolve, reject) => {
     const request = http.request(`${url}/api/contact`, {
       method: "POST",

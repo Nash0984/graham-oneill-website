@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Source on Semaphore's Ubuntu runner; do not change the Replit shell runtime.
+# Source on Semaphore's Ubuntu runner only.
 set -euo pipefail
 
 if [[ "${CI:-}" != "true" || -z "${SEMAPHORE_JOB_ID:-}" ]]; then

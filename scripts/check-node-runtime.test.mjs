@@ -65,21 +65,6 @@ test("the current workspace version files match the declared engine major", () =
   assert.deepEqual(validateNodeRuntime(rootDir), []);
 });
 
-test("the runtime launcher runs pnpm itself on the declared Node major", () => {
-  const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
-  const major = fs.readFileSync(path.join(rootDir, ".nvmrc"), "utf8").trim();
-  const assertion = `if (process.versions.node.split(".")[0] !== ${JSON.stringify(major)}) throw new Error("Wrong package-manager runtime");`;
-  const result = spawnSync("bash", ["scripts/with-node-runtime.sh", "pnpm", "--version"], {
-    cwd: rootDir,
-    encoding: "utf8",
-    timeout: 15_000,
-    env: { ...process.env, NODE_OPTIONS: `--import=data:text/javascript,${encodeURIComponent(assertion)}` },
-  });
-  assert.ifError(result.error);
-  assert.equal(result.status, 0, result.stderr);
-  assert.equal(result.stdout.trim(), manifest.packageManager.split("@").at(-1));
-});
-
 test("accepts a major-wide range and patch-specific version files", (t) => {
   const rootDir = makeFixture(t, {
     engine: ">=24.0.0 <25.0.0",

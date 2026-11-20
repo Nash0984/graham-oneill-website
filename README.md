@@ -30,7 +30,7 @@ Graham O’Neill’s work in the first person.
 | `scripts/` | Development adapters, validation and documentation tooling |
 | `docs/`, `ops/` | Technical/evidence records and operational procedures |
 | `.migration-backup/` | Tracked historical import snapshot; not the current application |
-| `generated-artifacts/` | Local research copies and generated reports; excluded from Git and publishing |
+| `generated-artifacts/` | Local generated reports; excluded from Git and publishing |
 
 Do not remove historical evidence or migration snapshots as routine cleanup.
 The scaffold database is unused; no database migration is needed.
@@ -38,9 +38,9 @@ The scaffold database is unused; no database migration is needed.
 ## Requirements and checks
 
 Use **Node 26** and **pnpm 10.26.1**, matching `package.json` and CI.
-New Replit Shells activate Node 26 automatically; workflows use the same
-activation logic through a launcher. The underlying module can remain older. See
-[workspace migration notes](docs/workspace-migration.md#commands).
+On Windows, work inside WSL 2 and select Node with `nvm install` (it reads
+`.nvmrc`); `corepack enable` supplies the pinned pnpm. See
+[getting started](docs/getting-started.md).
 
 ```sh
 pnpm install --frozen-lockfile
@@ -63,13 +63,14 @@ in `ci`. Recorded license approvals apply only to the exact reviewed versions.
 | `pnpm run build:portfolio` | `artifacts/personal-portfolio/dist/public` (interactive public build) |
 | `pnpm run build:static-gfo` | `apps/staticGFO/dist` (local reference only) |
 
-## Replit previews
+## Local previews
 
-Use the existing managed workflows. The [workspace preview directory](docs/getting-started.md#workspace-previews)
-maps each display name to its workflow, stable URL path, and purpose.
+The [local preview table](docs/getting-started.md#local-previews) lists each
+site's command and address. Code is changed on GitHub branches and pull
+requests; Cloudflare Pages builds `main`. Replit is no longer used.
 
-The shared proxy routes LLC `/api` requests to the Pages development harness,
-not to a Vite proxy. The separate Express service currently exposes only
+The LLC's Vite server forwards `/api` requests to the Pages development
+gateway. The separate Express service currently exposes only
 `/api/healthz`; this workspace does not establish which client, if any, is
 intended to use it. See [getting started](docs/getting-started.md) before
 running development commands outside managed workflows.

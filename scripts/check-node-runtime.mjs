@@ -69,9 +69,7 @@ export function validateActiveNodeRuntime(rootDir, version = process.versions.no
       `Unsupported Node.js runtime ${JSON.stringify(version)}. ` +
       `This repository requires Node ${supportedMajor} (${range}). ` +
       `Switch Node versions (for example, run "nvm install ${supportedMajor}" ` +
-      `and "nvm use ${supportedMajor}"), then rerun the command. ` +
-      `On Replit, use "bash scripts/setup-node-runtime.sh" for setup and ` +
-      `"bash scripts/with-node-runtime.sh COMMAND" to run project commands.`,
+      `and "nvm use ${supportedMajor}"), then rerun the command.`,
     ];
   }
   return [];

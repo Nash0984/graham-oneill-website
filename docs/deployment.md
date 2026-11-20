@@ -1,7 +1,32 @@
 # Deployment
 
-Cloudflare is the existing hosting target. Do not replace Pages Functions or
-the mail Worker with a generic static deployment.
+**Bottom line:** GitHub holds the code, and Cloudflare Pages builds and serves
+both sites. Merging a pull request into `main` can publish a site. Replit is no
+longer part of building, editing or hosting either site.
+
+## How a change reaches a site
+
+1. Make the change on a branch: in a Claude Code session or a local clone
+   ([Windows with WSL 2 setup](getting-started.md#set-up-a-computer-windows-with-wsl-2)).
+2. Open a pull request into `main` on `Nash0984/apsllccode`. Semaphore runs the
+   checks in [Code quality](code-quality.md).
+3. The owner merges. Cloudflare Pages sees the push to `main` and builds each
+   project whose watch paths changed.
+4. Check the Cloudflare dashboard (Workers & Pages, then the project, then
+   Deployments) for the new deployment, and run `pnpm run smoke:aps-domains`
+   after an LLC release.
+
+| Job | Where it runs |
+| --- | --- |
+| Source of truth and code review | GitHub `Nash0984/apsllccode`, branch `main` |
+| Checks on every pull request | Semaphore (`.semaphore/semaphore.yml`) |
+| Website builds and hosting | Cloudflare Pages projects `apsllccode` and `grahamoneill` |
+| Contact mail | Cloudflare Worker `aps-mailer` (`apps/mailer`) |
+| Secrets | Cloudflare Pages and Worker settings; never in Git |
+| Dependency updates | Dependabot pull requests |
+
+Cloudflare is the hosting target. Do not replace Pages Functions or the mail
+Worker with a generic static deployment.
 
 Both sites have successful production deployments, but a published page is not
 proof that contact delivery, AI bindings or release monitoring are operational.
@@ -25,19 +50,10 @@ commit.
 | Contact service | `MAILER` to `aps-mailer`, declared in the LLC Wrangler config |
 
 **Runtime alignment:** the repository targets Node `>=26 <27`. Both Pages
-projects' production and preview settings select Node 26 and set
-`SKIP_DEPENDENCY_INSTALL=1`. `.replit` no longer declares a Node 24 module; it
-selects the Python base module and lists Node 26 and pnpm as Nix packages.
-`.config/bashrc` loads the project Node selector, and both it and
-`scripts/with-node-runtime.sh` selected Node 26.13.1 with pnpm 10.26.1 in this
-review. The outer agent shell remains Node 24.22.3 when it does not load the
-project hook. Replit's documentation says shell package changes take effect
-after a reload; the newly opened editor terminal was not directly observed.
-Semaphore's latest `main` pipeline passed all three blocks for commit
-`e56864b` on Nov 18. The four local commits ahead of GitHub were checked
-locally on Node 26; the latest adds generated-output cleanup and no application
-code. The local runtime is not shipped to Cloudflare; Pages uses its configured
-runtime.
+projects' production and preview settings select Node 26 (`NODE_VERSION=26`)
+and set `SKIP_DEPENDENCY_INSTALL=1`, so the build command runs the one frozen
+pnpm install. Semaphore installs the same Node major from nodejs.org. Local
+computers use `nvm install` and `corepack enable`.
 
 The watch list above is observed configuration, not a completeness guarantee.
 Shared inputs such as `pnpm-workspace.yaml` and `lib/website-claims/**` also
@@ -98,9 +114,8 @@ closed. No live request or email was sent.
 
 Both production and preview Pages bind to the same `aps-mailer` Worker. Preview
 therefore must not be used for a real submission after the Worker is updated.
-The owner reports that Replit is already working on contact emails; this review
-did not change or deploy the contact code or Cloudflare settings. Recheck the
-merged Pages and Worker versions together before any live test.
+That review did not change or deploy the contact code or Cloudflare settings.
+Recheck the merged Pages and Worker versions together before any live test.
 
 The Worker reference command is:
 
