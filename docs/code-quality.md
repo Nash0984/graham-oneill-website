@@ -41,7 +41,7 @@ website builds. It is a local integration check, not a remote merge restriction.
 | --- | --- |
 | `artifacts/applied-policy-systems` | Pages Functions, validation, origin/security headers, AI budgets, mocked model/email failures, demo logic, copy and documentation |
 | `apps/mailer` | Private mail Worker validation and send behavior |
-| `apps/portfolio` | Legacy script-free HTML build and separation from LLC branding |
+| `apps/staticGFO` | Local-only script-free HTML build and separation from LLC branding |
 | `artifacts/personal-portfolio` | Software filtering, evidence/copy rules, résumé exports, keyboard navigation, clipboard and downloads |
 | LLC browser smoke | Real public routes at 390px and 1280px, one main/title, runtime errors and horizontal overflow |
 | `artifacts/api-server` | Built service startup, `/api/healthz` contract and absent routes |

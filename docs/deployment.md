@@ -118,29 +118,27 @@ the Google Workspace MX records and stops mail to the Google inboxes.
 
 ## Portfolio: Pages project `grahamoneill`
 
-| Setting | Current configuration |
+| Setting | Interactive portfolio release target |
 | --- | --- |
-| Root directory | `apps/portfolio` |
-| Build command | `node build.mjs` |
-| Build output directory | `dist` |
-| Watch paths | `apps/portfolio/*` |
-| Supported repository runtime | Node 26 |
+| Root directory | `artifacts/personal-portfolio` |
+| Build command | `cd ../.. && pnpm install --frozen-lockfile && BASE_PATH=/ pnpm --filter @workspace/personal-portfolio run build` |
+| Build output directory | `dist/public`, relative to the configured root |
+| Watch paths | Interactive portfolio, shared libraries, and required workspace/build inputs; not `staticGFO` |
+| Supported repository runtime | Node 26, pnpm 10.26.1 |
 | Build environment variables | `NODE_VERSION=26`; `SKIP_DEPENDENCY_INSTALL=1` in production and preview |
-| Custom domain | `grahamoneill.com` is attached and active; Cloudflare reports an active validation status and a proxied apex CNAME record |
+| Custom domain | Keep `grahamoneill.com` on this Pages project; no DNS change is required |
 
-This Pages project builds the **original static portfolio**, not the interactive
-artifact under `artifacts/personal-portfolio`. Changing that target is a separate
-release decision. Its Node 26 setting does not change the deployed application
-architecture or verify a subsequent hosted build.
+`apps/staticGFO` is a local historical reference. Do not build or publish it
+on Cloudflare. Cloudflare Pages serves the interactive app's root HTML for
+direct routes such as `/work/`; the app handles navigation in the browser.
+The Replit preview retains a separate `/personal-portfolio/` base path.
 
-Both Pages projects exclude `ci/*` from preview deployment while keeping
-production deployments on `main` enabled. The latest Cloudflare records for
-`e56864b` are idle at the queued stage and include the explicit skip marker; they
-are not active builds. Portfolio production last succeeded at `027aa7e` on
-Nov 18 at 18:25 UTC and includes `grahamoneill.com`. LLC production last
-succeeded at `3e3509d` on Nov 17 at 06:38 UTC. Its later `e56864b` record did
-not start a build; do not treat it as a successful update. Deployment status
-does not replace the production smoke checks below.
+Changing build settings does not replace the already-served deployment.
+At the November 19 check before cutover, `grahamoneill.com` served the old
+static build from commit `d627a3d`. Verify the next approved interactive
+deployment before treating it as live. Confirm direct links to Work, Writing,
+Resume, and Contact resolve, the Work controls work, and both Resume files download.
+Keep the last successful deployment available for rollback.
 
 ## Release checks
 

@@ -39,7 +39,7 @@ This review uses existing records rather than creating a replacement content sys
 
 The owner's additional retained-record cross-check is documented in [retained-evidence-cross-reference.md](retained-evidence-cross-reference.md). It mechanically reused the full preserved corpus and bounded existing evaluation contexts without restarting mapping or diagnosing original software. It materially reinforces the broader evidence/lifecycle, governance, VITA operations, QC persistence/model-control and formal-execution opportunities—not a requirement to add a new card for each capability. Prior agent/model conclusions remain challengeable.
 
-The current target is `artifacts/personal-portfolio/`, preview `/personal-portfolio/`. `apps/portfolio/` is a distinct preserved static generator; root `build:portfolio` still targets it, while `build:sites` builds the interactive artifact under its base path. Neither is deleted or substituted for the other. Current review findings must not be assumed to describe the legacy deployment.
+The interactive target is `artifacts/personal-portfolio/`, preview `/personal-portfolio/`. `apps/staticGFO/` is the distinct preserved static generator for local reference. Root `build:portfolio` builds the interactive artifact for the public domain root. Current review findings must not be assumed to describe the legacy deployment.
 
 ## PORT-01 — Home `/personal-portfolio/`
 

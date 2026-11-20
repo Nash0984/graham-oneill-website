@@ -33,7 +33,7 @@ packages:
   - lib/integrations/*
   - scripts
   - apps/mailer
-  - apps/portfolio
+  - apps/staticGFO
   - packages/*
 
 catalog:

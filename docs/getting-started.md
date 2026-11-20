@@ -33,8 +33,8 @@ Display names describe what users open. Workspace paths, package names, artifact
 IDs, and routes are stable identifiers; don't rename them just to match a label.
 Managed workflows provide the required ports and base paths. API requests use the
 shared proxy, not a Vite proxy. Workspace previews are separate from the
-[public Cloudflare deployments](deployment.md), including the static portfolio
-currently built from `apps/portfolio/`.
+[public Cloudflare deployments](deployment.md). The older static portfolio,
+`staticGFO`, is retained for local reference only.
 
 The LLC API development entrypoint is not the separately compiled Express
 service: it runs the Pages Functions locally. Those functions remain in
@@ -91,11 +91,11 @@ or deployed service bindings.
 | Command | Output |
 | --- | --- |
 | `pnpm run build:llc` | `artifacts/applied-policy-systems/dist` |
-| `pnpm run build:portfolio` | `apps/portfolio/dist` |
-| `BASE_PATH=/personal-portfolio/ pnpm run build:portfolio:app` | `artifacts/personal-portfolio/dist/public` |
+| `pnpm run build:portfolio` | `artifacts/personal-portfolio/dist/public` (public domain root) |
+| `pnpm run build:static-gfo` | `apps/staticGFO/dist` (local reference only) |
 
-The original static portfolio remains a separate compatibility target. It does
-not become the interactive artifact merely because both builds succeed.
+The interactive app's workspace preview continues to use `/personal-portfolio/`.
+The public build uses `/` so that direct links and assets resolve at the domain root.
 
 See the root repository README, [quality guide](code-quality.md) and
 [deployment precautions](deployment.md) for the remaining boundaries.

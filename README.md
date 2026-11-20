@@ -24,7 +24,7 @@ Graham O’Neill’s work in the first person.
 | `artifacts/personal-portfolio/` | Interactive personal portfolio; preview `/personal-portfolio/` |
 | `artifacts/api-server/` | LLC Pages development gateway plus a separate Express service that currently exposes only `/api/healthz` |
 | `artifacts/mockup-sandbox/` | Design previews, not a published customer site |
-| `apps/portfolio/` | Preserved script-free static portfolio generator used by Cloudflare |
+| `apps/staticGFO/` | `staticGFO`: preserved script-free portfolio for local reference only |
 | `apps/mailer/` | Contact-delivery Cloudflare Worker |
 | `packages/shared/`, `lib/` | Shared helpers, claims and workspace libraries |
 | `scripts/` | Development adapters, validation and documentation tooling |
@@ -60,8 +60,8 @@ in `ci`. Recorded license approvals apply only to the exact reviewed versions.
 | Build command | Output |
 | --- | --- |
 | `pnpm run build:llc` | `artifacts/applied-policy-systems/dist` |
-| `pnpm run build:portfolio` | `apps/portfolio/dist` |
-| `BASE_PATH=/personal-portfolio/ pnpm run build:portfolio:app` | `artifacts/personal-portfolio/dist/public` |
+| `pnpm run build:portfolio` | `artifacts/personal-portfolio/dist/public` (interactive public build) |
+| `pnpm run build:static-gfo` | `apps/staticGFO/dist` (local reference only) |
 
 ## Replit previews
 

@@ -7,7 +7,7 @@ import { filterCases } from '../src/data/filter-cases.ts';
 test('interactive artifact stays separate from the script-free legacy site', () => {
   const appHeaders = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
   const legacyHeaders = readFileSync(
-    new URL('../../../apps/portfolio/static/_headers', import.meta.url),
+    new URL('../../../apps/staticGFO/static/_headers', import.meta.url),
     'utf8',
   );
 
