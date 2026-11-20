@@ -29,7 +29,6 @@ Graham O’Neill’s work in the first person.
 | `packages/shared/`, `lib/` | Shared helpers, claims and workspace libraries |
 | `scripts/` | Development adapters, validation and documentation tooling |
 | `docs/`, `ops/` | Technical/evidence records and operational procedures |
-| `.migration-backup/` | Tracked historical import snapshot; not the current application |
 | `generated-artifacts/` | Local generated reports; excluded from Git and publishing |
 
 Do not remove historical evidence or migration snapshots as routine cleanup.

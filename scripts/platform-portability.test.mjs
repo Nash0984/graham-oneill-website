@@ -49,8 +49,7 @@ test('active code, tests and CI do not require a platform CLI, SDK, identity or 
 });
 
 test('the repository carries no Replit workspace, workflow or preview configuration', () => {
-  // The tracked historical import snapshot is evidence, not live configuration.
-  const platformFiles = tracked.filter((file) => !file.startsWith('.migration-backup/')).filter((file) =>
+  const platformFiles = tracked.filter((file) =>
     /(?:^|\/)(?:\.replit|\.replitignore|replit\.md|replit\.nix)$/.test(file)
     || file.includes('/.replit-artifact/')
     || file === '.agents/agent_assets_metadata.toml');
