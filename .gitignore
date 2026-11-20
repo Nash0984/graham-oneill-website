@@ -51,6 +51,13 @@ Thumbs.db
 .cursor/rules/nx-rules.mdc
 .github/instructions/nx.instructions.md
 
+# Replit workspace files: both sites are built on GitHub and Cloudflare, and
+# scripts/platform-portability.test.mjs fails if these are committed.
+.replit
+.replitignore
+replit.md
+replit.nix
+
 # Local tool caches and Cloudflare development files
 .cache/
 .wrangler/
