@@ -33,7 +33,7 @@ function EntryList({ items, id }: { items: Entry[]; id: string }) {
 }
 
 const SECTIONS = [
-  { id: 'publications', title: 'Publications', items: PUBLICATIONS },
+  { id: 'publications', title: 'Publications and contributions', items: PUBLICATIONS },
   { id: 'committees', title: 'Advisory committees and boards', items: COMMITTEES },
   { id: 'talks', title: 'Talks and media', items: TALKS },
 ];
@@ -46,12 +46,12 @@ export default function Writing() {
         <p className="eyebrow">Publications, committees and media</p>
         <h1>Writing and service</h1>
         <p className="lede">
-          I write about how tax and public-benefit programs work in practice—and how they can work better.
-          Here are reports I wrote or edited, research I co-authored, and advisory, speaking and media
-          contributions. Each entry states my role.
+          I write about how people find and use public services, from free tax preparation to claiming credits.
+          Start with the publications to see what I wrote, edited or contributed to, or browse my advisory work,
+          talks and interviews. Each entry identifies my role.
         </p>
       </header>
-      <nav className="jump" aria-label="On this page">
+      <nav className="jump" aria-label="Writing and service sections">
         {SECTIONS.map((s) => (
           <a key={s.id} href={`#${s.id}`} data-testid={`link-jump-${s.id}`}>
             {s.title} <span className="count">{s.items.length}</span>

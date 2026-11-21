@@ -10,7 +10,7 @@ export default function NotFound() {
       <header className="page-head">
         <p className="eyebrow">Error 404</p>
         <h1>Page not found</h1>
-        <p className="lede">That page is not on this site. It may have moved, or the link may have a typo.</p>
+        <p className="lede">That page isn’t here. Start at the home page or browse my work.</p>
       </header>
       <div className="actions">
         <Link className="button" href="/" data-testid="link-404-home">Go to the home page</Link>

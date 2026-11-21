@@ -10,7 +10,7 @@ import { chromiumExecutablePath } from './chromium-path.mjs';
 // Exercise the other site's real app, not a copied or mocked component.
 const llcRoot = fileURLToPath(new URL('../../applied-policy-systems/', import.meta.url));
 
-test('LLC public pages render on phone and desktop without runtime errors or horizontal overflow', async () => {
+test('APS public pages render with unique page metadata on phone and desktop', async () => {
   const reservation = createServer();
   await new Promise((resolve, reject) => {
     reservation.once('error', reject);
@@ -50,12 +50,20 @@ test('LLC public pages render on phone and desktop without runtime errors or hor
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       const errors = [];
       page.on('pageerror', (error) => errors.push(error.message));
+      const descriptions = new Set();
       try {
-        for (const route of ['/', '/services', '/about', '/demos', '/contact', '/privacy', '/terms']) {
+        for (const route of ['/', '/services', '/about', '/demos', '/contact', '/privacy', '/terms', '/not-a-page']) {
           await page.goto(`${base}${route}`);
           await page.getByRole('heading', { level: 1 }).waitFor();
           assert.equal(await page.getByRole('main').count(), 1, `${route}: one main landmark`);
           assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1, `${route}: one page title`);
+          const description = page.locator('head meta[name="description"]');
+          assert.equal(await description.count(), 1, `${route}: one description`);
+          const text = await description.getAttribute('content');
+          assert.ok(text && !descriptions.has(text), `${route}: its own description`);
+          descriptions.add(text);
+          assert.equal(await page.locator('head meta[property="og:description"]').getAttribute('content'), text);
+          assert.equal(await page.locator('head meta[name="twitter:description"]').getAttribute('content'), text);
           assert.ok(await page.evaluate(() =>
             document.documentElement.scrollWidth <= window.innerWidth + 1,
           ), `${route} overflows at ${width}px`);

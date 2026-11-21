@@ -141,7 +141,7 @@ test('skip link and topic filters work with the keyboard on desktop', async () =
     await allProjects.focus();
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.getByTestId('radio-filter-benefits').isChecked(), true);
-    assert.equal((await page.getByTestId('text-result-count').innerText()).trim(), 'Showing 2 of 5 projects');
+    assert.equal((await page.getByTestId('text-result-count').innerText()).trim(), 'Showing 2 of 5 case studies');
   } finally {
     await page.close();
   }
@@ -185,7 +185,7 @@ for (const viewport of [
         { label: 'PDF', name: 'graham-oneill-resume.pdf', signature: '%PDF' },
         { label: 'Word', name: 'graham-oneill-resume.docx', signature: 'PK' },
       ]) {
-        const link = page.getByRole('link', { name: `Download ${file.label} resume` });
+        const link = page.getByRole('link', { name: `Download résumé (${file.label})` });
         assert.equal(await link.isVisible(), true);
         assert.equal(await link.getAttribute('download'), file.name);
 
@@ -218,16 +218,16 @@ for (const viewport of [
     try {
       await page.goto(`${baseURL}/work`);
       await page.getByTestId('radio-filter-tax').check();
-      assert.equal((await page.getByTestId('text-result-count').innerText()).trim(), 'Showing 4 of 5 projects');
+      assert.equal((await page.getByTestId('text-result-count').innerText()).trim(), 'Showing 4 of 5 case studies');
 
       await page.getByTestId('input-search').fill('Philadelphia');
-      assert.equal((await page.getByTestId('text-result-count').innerText()).trim(), 'Showing 3 of 5 projects');
+      assert.equal((await page.getByTestId('text-result-count').innerText()).trim(), 'Showing 3 of 5 case studies');
       assert.equal(await page.getByTestId('card-case-yei').isVisible(), true);
 
       await page.getByTestId('input-search').fill('no-such-case-study');
       assert.equal(await page.getByTestId('state-empty').isVisible(), true);
       await page.getByTestId('button-reset-filters').click();
-      assert.equal((await page.getByTestId('text-result-count').innerText()).trim(), 'Showing 5 of 5 projects');
+      assert.equal((await page.getByTestId('text-result-count').innerText()).trim(), 'Showing 5 of 5 case studies');
 
       const firstCaseToggle = page.getByTestId('button-toggle-case-sunbucks');
       assert.equal(await firstCaseToggle.getAttribute('aria-expanded'), 'true');

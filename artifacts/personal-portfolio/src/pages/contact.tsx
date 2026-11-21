@@ -23,8 +23,8 @@ export default function Contact() {
         <p className="eyebrow">Contact</p>
         <h1>Get in touch</h1>
         <p className="lede">
-          I work where public policy, program operations and software meet. If you’re improving a service,
-          building a tool or bringing partners together, I’d like to hear what you’re trying to solve.
+          I’m glad to hear about roles, collaborations or questions about the work on this site. Tell me what your
+          team does and what you’d like to discuss.
         </p>
         <p>Email is the best way to reach me. Please don’t send tax returns or sensitive household information.</p>
       </header>
@@ -39,14 +39,14 @@ export default function Contact() {
           {typeof navigator !== 'undefined' && navigator.clipboard && (
             <button type="button" className="button ghost" onClick={copy} data-testid="button-copy-email">
               {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-              {copied ? 'Copied' : 'Copy address'}
+              {copied ? 'Copied' : 'Copy email address'}
             </button>
           )}
         </div>
         <p className="sr-only" role="status" aria-live="polite">{copied ? 'Email address copied' : ''}</p>
       </div>
 
-      <h2>What I can help with</h2>
+      <h2>What we might talk about</h2>
       <ul className="help-grid">
         {HELP.map((h, i) => (
           <Reveal as="li" key={h.who} delay={i * 80} className={`help accent-${['rust', 'green', 'ochre', 'plum'][i]}`}>

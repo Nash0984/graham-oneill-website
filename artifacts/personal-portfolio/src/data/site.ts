@@ -8,7 +8,7 @@ export const NAV = [
   { href: '/', label: 'Home', key: 'home' },
   { href: '/work', label: 'Work', key: 'work' },
   { href: '/writing', label: 'Writing', key: 'writing' },
-  { href: '/resume', label: 'Resume', key: 'resume' },
+  { href: '/resume', label: 'Résumé', key: 'resume' },
   { href: '/contact', label: 'Contact', key: 'contact' },
 ] as const;
 
@@ -18,27 +18,27 @@ export const META = {
   home: {
     title: 'Home',
     description:
-      'I bring tax and public-benefit leadership together with hands-on software work: casework, VITA preparation, QC review and explainable calculations.',
+      'I’ve led public-benefit and free tax programs and built software for casework, tax preparation and benefit calculations.',
   },
   work: {
     title: 'Work',
     description:
-      'I share policy case studies I sourced from Maryland and Philadelphia, alongside software I built for related problems, with links to the code.',
+      'See what I led in Maryland and Philadelphia, what program teams delivered and how I tackled related problems in code.',
   },
   writing: {
     title: 'Writing and service',
     description:
-      'I share reports I wrote or edited, research I co-authored, and my advisory, speaking and media work on tax and public benefits.',
+      'Find reports I wrote, edited or contributed to, alongside my advisory service, talks and interviews on tax and public benefits.',
   },
   resume: {
-    title: 'Resume',
+    title: 'Résumé',
     description:
-      'I bring public-program leadership, policy, technology and administration experience across tax and benefits.',
+      'Browse my roles, software and policy experience, and public service. My résumé is available as a PDF or Word document.',
   },
   contact: {
     title: 'Contact',
     description:
-      'Contact me about public policy, program operations, software development and partnerships across tax and public benefits.',
+      'Email me about a role, a collaboration or a question about my public-program or software work.',
   },
   notFound: {
     title: 'Page not found',

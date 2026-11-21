@@ -21,12 +21,12 @@ export default function Home() {
             I make <em>complex public programs</em> easier to use—and easier to run.
           </h1>
           <p className="lede stagger" style={{ ['--d' as string]: 2 }}>
-            Families often deal with tax filing and public benefits through separate offices. For {claimText('career.experience-years')}, I have worked
-            across that divide—from free tax sites to directing a state benefits office.
+            Filing a return, claiming a credit and renewing benefits can mean telling the same story to different offices.
+            Over {claimText('career.experience-years')}, I’ve worked on those handoffs from free tax sites to a state benefits office I directed.
           </p>
           <p className="hero-software stagger" style={{ ['--d' as string]: 3 }}>
-            <strong>I also write code</strong> to turn policy into practical tools. My software work includes tax
-            preparation, VITA administration, tax-benefit screening and predictive analytics.
+            <strong>I also write code.</strong> I’ve built software for preparing returns, running volunteer tax sites,
+            screening for benefits and helping reviewers decide which cases to look at next.
           </p>
           <p className="audience stagger" style={{ ['--d' as string]: 4 }}>
             <span className="audience-label">I work with</span>
@@ -36,7 +36,7 @@ export default function Home() {
           </p>
           <div className="actions">
             <Link className="button" href="/work" data-testid="link-hero-work">
-              See the case studies <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
+              Read my case studies <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
             </Link>
             <a className="button secondary" href="#software" data-testid="link-hero-software">See the software</a>
           </div>
@@ -54,7 +54,7 @@ export default function Home() {
       </section>
 
       <section className="band" aria-labelledby="results-title">
-        <Reveal as="h2" id="results-title">Selected results</Reveal>
+        <Reveal as="h2" id="results-title">Results from programs I worked on</Reveal>
         <ul className="stats">
           {STATS.map((s, i) => (
             <Reveal as="li" key={s.num} delay={i * 90} className={`stat accent-${s.accent}`} data-testid={`stat-${i}`}>
@@ -74,11 +74,11 @@ export default function Home() {
       <section className="builds" id="software" aria-labelledby="builds-title">
         <Reveal as="div" className="builds-heading">
           <p className="eyebrow">Software I built</p>
-          <h2 id="builds-title">The same problems, worked out in code.</h2>
+          <h2 id="builds-title">What I built for applicants and staff</h2>
           <p className="lede">
-            The programs above taught me where families and staff get stuck. These four projects are my attempts to fix
-            that in software: one integrated product and three focused builds. Pick one to see how it works, what it
-            costs and what it is not, or try a small fictional scenario.
+            I use code to work through questions I’ve faced in programs: how to confirm income, hand off a return for
+            review or explain a benefit estimate. Pick a project to see the code, the tradeoffs and what the examples
+            don’t establish. The interactive scenarios use fictional data.
           </p>
         </Reveal>
         <SoftwareAtlas />
@@ -89,7 +89,7 @@ export default function Home() {
       )}
 
       <section aria-labelledby="bring-title" className="bring">
-        <Reveal as="h2" id="bring-title">Making public services simpler to reach, use, and deliver.</Reveal>
+        <Reveal as="h2" id="bring-title">How I’ve moved programs from plan to practice</Reveal>
         <ol className="strengths">
           {STRENGTHS.map((s, i) => (
             <Reveal as="li" key={s.title} delay={i * 80} className="strength">
@@ -102,12 +102,13 @@ export default function Home() {
       </section>
 
       <Reveal as="section" className="cta" aria-labelledby="cta-title">
-        <h2 id="cta-title">Let’s talk about what you’re working on.</h2>
-        <p>Whether you’re shaping a public program or building software for one, I’d like to hear what you’re trying to solve.</p>
+        <h2 id="cta-title">Hiring or looking for a collaborator?</h2>
+        <p>My résumé puts the roles and dates in one place. If the work looks relevant, tell me what your team is trying to improve.</p>
         <div className="actions">
           <Link className="button" href="/contact" data-testid="link-cta-contact">
             Get in touch <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
           </Link>
+          <Link className="button secondary" href="/resume">View my résumé</Link>
         </div>
       </Reveal>
     </>

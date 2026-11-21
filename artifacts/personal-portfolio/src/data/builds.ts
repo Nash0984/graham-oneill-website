@@ -148,7 +148,7 @@ export const BUILDS: Build[] = [
     accent: 'ochre',
     kind: 'Focused example · transparent SNAP calculation',
     title: 'Transparent SNAP calculator',
-    purpose: 'Every dollar shows its work, with the rule and the date it came from.',
+    purpose: 'Show which dated rule produced a benefit estimate.',
     summary:
       'I implemented a SNAP benefit calculation that explains each step, cites the rule behind it and picks the rule set in effect on the date in question. Income-verification screens for applicants and caseworkers sit on top.',
     stack: ['JavaScript', 'Dated rule sets', 'Step explanations', 'Boundary tests'],
@@ -167,6 +167,7 @@ export const BUILDS: Build[] = [
     boundary: [
       'One program’s calculation, not all SNAP policy, every state or every benefit.',
       'State rounding choices and deductions still need jurisdiction review.',
+      'My separate Living Policy Manual mockup compares one fictional household on two dates. Its AI wording and solver output are illustrations, not a live feature or an independently reproduced result.',
     ],
     sources: [
       { label: 'Calculation', href: `${SNAP}/src/calculation/calculateSnapBenefit.js#L1-L287` },

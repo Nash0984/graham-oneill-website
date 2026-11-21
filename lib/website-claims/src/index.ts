@@ -122,6 +122,20 @@ function placeholderClaim(id: string, display: string, reviewQuestion: string): 
  * This is a public-copy evidence register, not a software-project register.
  */
 export const CLAIMS = {
+  "publication.vita-outreach-credit": publicClaim(
+    "publication.vita-outreach-credit",
+    "Justin Chu, author; Graham O’Neill, acknowledged contributor",
+    {
+      type: "public_source",
+      label: "Prosperity Now, Examining Outreach Strategies for VITA Programs, January 2023",
+      url: "https://prosperitynow.org/wp-content/uploads/2023/03/Citi_Report_022823.pdf",
+    },
+    {
+      status: "source_verified",
+      sourceScope: "The author line credits Justin Chu. The acknowledgments on page 2 name Graham O’Neill but do not specify his contribution.",
+      reviewedAt: "2026-11-21",
+    },
+  ),
   "identity.founder-name": ownerClaim("identity.founder-name", "Graham O’Neill", {
     formats: { firstName: "Graham" },
   }),
@@ -336,7 +350,9 @@ export const CLAIMS = {
     {
       status: "source_verified",
       numericValue: 36,
-      formats: { compact: "$36M" },
+      formats: { compact: "$36M", exact: "$36.2 million" },
+      sourceScope: "The report gives $36.2 million in federal refunds, including $10.6 million in EITC refunds. The short formats round total federal refunds.",
+      reviewedAt: "2026-11-21",
     },
   ),
   "results.yepi-fees-avoided": publicClaim(

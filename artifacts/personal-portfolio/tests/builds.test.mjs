@@ -48,14 +48,13 @@ test('home and work both present the software, with the empty-state guard kept',
   assert.match(work, /filterCases\(CASES, topic, q\)/);
 });
 
-test('homepage keeps approved copy while adding software', () => {
+test('homepage keeps the approved headline and paths to work, software and résumé', () => {
   const home = readFileSync(new URL('../src/pages/home.tsx', import.meta.url), 'utf8');
   assert.match(home, /I make <em>complex public programs<\/em> easier to use—and easier to run\./);
-  assert.match(home, /Families often deal with tax filing and public benefits through separate offices/);
   assert.match(home, /I also write code/);
-  assert.match(home, /to turn policy into practical tools/);
-  assert.match(home, /Making public services simpler to reach, use, and deliver/);
-  assert.match(home, /Let’s talk about what you’re working on/);
+  for (const path of ['/work', '#software', '/resume', '/contact']) {
+    assert.ok(home.includes(`href="${path}"`), `homepage links to ${path}`);
+  }
   assert.doesNotMatch(home, /Working on benefits at tax time/);
   const footer = readFileSync(new URL('../src/components/layout.tsx', import.meta.url), 'utf8');
   assert.match(footer, /I make complex public programs easier to use—and easier to run/);

@@ -90,7 +90,7 @@ export function SoftwareAtlas({ headingLevel = 'h3' }: { headingLevel?: 'h2' | '
           </ul>
         </div>
 
-        <div className="lenses" role="group" aria-label="Choose a view">
+        <div className="lenses" role="group" aria-label="Views of this software project">
           {LENSES.map((l) => (
             <button key={l.id} type="button" className="lens" aria-pressed={lens === l.id} onClick={() => setLens(l.id)} data-testid={`button-lens-${l.id}`}>
               {l.label}

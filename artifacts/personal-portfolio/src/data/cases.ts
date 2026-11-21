@@ -29,7 +29,7 @@ export const CASES: CaseStudy[] = [
     accent: 'rust',
     topics: ['benefits'],
     kicker: `Maryland Department of Human Services · ${claimText('results.sunbucks-campaign-period', 'year')}`,
-    title: 'SUN Bucks families to SNAP by text',
+    title: 'From a SUN Bucks text to SNAP enrollment',
     figure: {
       num: claimText('results.sunbucks-enrolled'),
       label: `enrolled in SNAP across all ${claimText('results.sunbucks-jurisdictions')} Maryland jurisdictions`,
@@ -40,7 +40,7 @@ export const CASES: CaseStudy[] = [
       'I monitored the contract with mRelief, the text campaign vendor.',
       'I moved the launch from May to the date SUN Bucks benefits were issued, when families were more likely to notice the message.',
     ],
-    outcome: `The campaign ran ${claimText('results.sunbucks-campaign-period')}. It texted ${claimText('results.sunbucks-households')} households and enrolled ${claimText('results.sunbucks-enrolled')} in SNAP, ${claimText('results.sunbucks-benefits')} in benefits over six months.`,
+    outcome: `Maryland DHS and mRelief report that the ${claimText('results.sunbucks-campaign-period')} campaign texted ${claimText('results.sunbucks-households')} households and that ${claimText('results.sunbucks-enrolled')} enrolled in SNAP, representing ${claimText('results.sunbucks-benefits')} in benefits over six months. Households contacted, completed applications and enrollments are different measures.`,
     source: {
       label: getClaim('results.sunbucks-households').sources[0].label,
       href: getClaim('results.sunbucks-households').sources[0].url!,
@@ -84,7 +84,7 @@ export const CASES: CaseStudy[] = [
       'I managed the awareness contract from the request for proposals through vendor selection and monitoring.',
       'I wrote and edited the City’s EITC reports.',
     ],
-    outcome: `In tax year ${claimText('results.yepi-tax-year')}: ${claimText('results.yepi-returns')} returns, ${claimText('results.yepi-refunds')} in federal refunds, including ${claimText('results.yepi-eitc-refunds')} in citywide EITC refunds across ${claimText('results.yepi-sites')} City sites. Provider results: Campaign for Working Families operated ${claimText('results.yepi-cwf-sites')} sites and reported ${claimText('results.yepi-cwf-eitc-refunds')} in EITC refunds; Pathways PA operated ${claimText('results.yepi-pathways-sites')} site and reported ${claimText('results.yepi-pathways-eitc-refunds')}. The campaign avoided ${claimText('results.yepi-fees-avoided')} in preparation fees, and mailings reached ${claimText('results.yepi-mailings')} residents likely to be eligible.`,
+    outcome: `For tax year ${claimText('results.yepi-tax-year')}, the City reported ${claimText('results.yepi-returns')} returns and ${claimText('results.yepi-refunds', 'exact')} in federal refunds, including ${claimText('results.yepi-eitc-refunds')} in Earned Income Tax Credit (EITC) refunds across ${claimText('results.yepi-sites')} City-sponsored sites. Campaign for Working Families operated ${claimText('results.yepi-cwf-sites')} sites and reported ${claimText('results.yepi-cwf-eitc-refunds')} in EITC refunds; Pathways PA operated ${claimText('results.yepi-pathways-sites')} site and reported ${claimText('results.yepi-pathways-eitc-refunds')}. The City also reported ${claimText('results.yepi-fees-avoided')} in preparation costs avoided and ${claimText('results.yepi-mailings')} mailings to residents likely to be eligible.`,
     source: {
       label: getClaim('results.yepi-refunds').sources[0].label,
       href: getClaim('results.yepi-refunds').sources[0].url!,

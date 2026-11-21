@@ -1,4 +1,4 @@
-import { claimText } from '@workspace/website-claims';
+import { claimText, getClaim } from '@workspace/website-claims';
 
 export interface Entry {
   title: string;
@@ -17,6 +17,11 @@ export const PUBLICATIONS: Entry[] = [
     title: 'Innovations to Improve Access & Build a More Equitable Tax System',
     href: 'https://www.taxequityfunders.org/wp-content/uploads/2023/09/Innovation-Briefs-FINAL-Sept-2023.pdf',
     meta: 'Tax Equity Funders Network and Prosperity Now’s Taxpayer Opportunity Network, August 2023 · Editor and publisher of six briefs by authors from CASH Campaign of Maryland, Center for Taxpayer Rights, SaverLife, United Way Worldwide, Code for America and the Foundation for American Innovation',
+  },
+  {
+    title: 'Examining Outreach Strategies for VITA Programs',
+    href: getClaim('publication.vita-outreach-credit').sources[0].url,
+    meta: `Prosperity Now, January 2023 · ${claimText('publication.vita-outreach-credit')}`,
   },
   {
     title: 'Electronic Tax Administration Advisory Committee annual report',
@@ -52,6 +57,11 @@ export const COMMITTEES: Entry[] = [
 ];
 
 export const TALKS: Entry[] = [
+  {
+    title: 'Maximizing Community Impact: Scaling VITA Services with Self-Preparation',
+    href: 'https://www.youtube.com/watch?v=ZBdgMOqs_J8',
+    meta: 'Prosperity Now webinar, April 27, 2023 · Host. The panel discussed how free tax sites can offer assisted self-preparation alongside other filing options.',
+  },
   {
     title: 'Prosperity Now Summit, September 2022',
     meta: 'Presentation on alternative tax-refund products, with the CASH Campaign of Maryland, the Women’s Foundation of Arkansas and Baltimore County Public Library',

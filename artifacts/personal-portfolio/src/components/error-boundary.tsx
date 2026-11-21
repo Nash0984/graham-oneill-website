@@ -43,7 +43,7 @@ function DefaultFallback({ error, resetError }: ErrorFallbackProps) {
           This page couldn’t load
         </h1>
         <p className="lede">
-          Try loading it again, or use the navigation to explore another part of my work.
+          Try again. If it still doesn’t load, use the menu to browse another page.
         </p>
         {/* Dev only: messages can carry API responses and other internals. */}
         {import.meta.env.DEV ? (

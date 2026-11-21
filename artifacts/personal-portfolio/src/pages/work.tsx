@@ -33,22 +33,22 @@ export default function Work() {
         <p className="eyebrow">Case studies</p>
         <h1>Work</h1>
         <p className="lede">
-          These five case studies cover tax filing and public benefits in Maryland and Philadelphia. Each identifies my
-          role, reports what changed and links to a source; I note when that source verifies only part of the account.
-          After them are four software projects I built for the same kinds of problems, each linked to its code.
+          I’ve led work on benefits outreach, free filing and tax credits in Maryland and Philadelphia.
+          The case studies separate what I did from what teams and partners delivered. The software projects below
+          show how I approached related problems in code, with links to the implementation and notes on its limits.
         </p>
-        <nav className="jump" aria-label="On this page">
-          <a href="#case-browser-title" data-testid="link-jump-cases">Policy case studies</a>
+        <nav className="jump" aria-label="Work sections">
+          <a href="#case-browser-title" data-testid="link-jump-cases">Program case studies</a>
           <a href="#software" data-testid="link-jump-software">Software</a>
         </nav>
       </header>
 
       <section className="case-browser" aria-labelledby="case-browser-title">
-        <h2 id="case-browser-title" className="case-browser-title">Browse projects by topic</h2>
+        <h2 id="case-browser-title" className="case-browser-title">Browse case studies by topic</h2>
         <div className="browser-controls">
           <fieldset className="case-filters" aria-describedby="case-filter-hint">
-            <legend>Show projects about</legend>
-            <p className="case-filter-hint" id="case-filter-hint">Select a topic to show related case studies. Choose all projects to reset.</p>
+            <legend>Filter case studies</legend>
+            <p className="case-filter-hint" id="case-filter-hint">Pick a topic or search by keyword. You can use both together.</p>
             <div className="case-filter-buttons">
               {TOPICS.map((t) => (
                 <label key={t.value} className="case-filter" data-checked={topic === t.value}>
@@ -61,7 +61,7 @@ export default function Work() {
                     data-testid={`radio-filter-${t.value}`}
                   />
                   <span>{t.label}</span>
-                  <span className="count" aria-label={`${counts[t.value] ?? 0} projects`}>{counts[t.value] ?? 0}</span>
+                  <span className="count" aria-label={`${counts[t.value] ?? 0} case studies`}>{counts[t.value] ?? 0}</span>
                 </label>
               ))}
             </div>
@@ -88,7 +88,7 @@ export default function Work() {
           </div>
         </div>
         <p className="result-count" role="status" aria-live="polite" data-testid="text-result-count">
-          Showing {results.length} of {CASES.length} projects
+          Showing {results.length} of {CASES.length} case studies
         </p>
 
         {results.length > 0 ? (
@@ -100,9 +100,9 @@ export default function Work() {
         ) : (
           <div className="empty" data-testid="state-empty">
             <p className="empty-title">No case study matches that.</p>
-            <p className="muted">Try a broader word, or look through all five projects.</p>
+            <p className="muted">Try a different search term or reset the filters.</p>
             <button type="button" className="button secondary" onClick={reset} data-testid="button-reset-filters">
-              Show all projects
+              Reset case study filters
             </button>
           </div>
         )}
@@ -112,9 +112,9 @@ export default function Work() {
         <p className="eyebrow">Software</p>
         <h2 id="software-title">From the policy work to the code</h2>
         <div className="crosswalk">
-          <p><strong>Navigators at tax sites</strong> showed me that tax and benefits data meet at one table. JAWN and the VITA software model that meeting: consent first, then screening, then a person.</p>
-          <p><strong>Quality control</strong> depends on where reviewers look. The QC platform suggests where, and leaves the finding to them.</p>
-          <p><strong>Explaining SNAP to families and staff</strong> is why the calculator shows every step and the rule behind it.</p>
+          <p><strong>Referrals from tax sites.</strong> I built consent into the tax-to-benefits screening path. Agreeing to share information is separate from getting an estimate or enrolling.</p>
+          <p><strong>Quality control.</strong> I worked on ways to direct a reviewer’s attention without letting a score become a finding. The reviewer still checks the evidence.</p>
+          <p><strong>Explaining SNAP.</strong> I built a calculator that shows the rule and date behind a step, so a reviewer can see why an estimate changed.</p>
         </div>
         <SoftwareAtlas />
       </section>

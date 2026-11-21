@@ -4,6 +4,10 @@
 **Prepared:** November 14, 2026, America/New_York.  
 **Preservation:** Canvas and Google Drive only, as requested. No new Miro board.
 
+**Copy review v2:** November 21, 2026, 5:56 a.m. EST. The four editable previews and their voice examples were revised in place. Public Leadership leads with leadership and partner results; Systems Builder starts with a rule and shows the work in code. Civic Delivery starts with a service handoff; Verifiable Systems starts with a requirement the client can test. The [copy review](./website-copy-review-2026-11-21.md) records the changes and evidence. These are still proposals.
+
+The v2 offline comparison and individual boards were exported separately under `generated-artifacts/branding/copy-review-v2-2026-11-21/`. The November 14–15 offline and Drive snapshots remain as captured. No Drive write or palette change was made for this revision.
+
 ## Bottom line
 
 The two identities should share clear, practical, evidence-based judgment without becoming the same website. Direction 1 foregrounds personal leadership and client delivery. Direction 2 foregrounds systems understanding and reviewable work. Both retain public-program expertise and hands-on software work; neither permits unsupported claims or substitutes interface concepts for working software demonstrations.
