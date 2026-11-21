@@ -1,6 +1,6 @@
 # Civic-tech publication evidence and prior art
 
-**Checked November 21, 2026, Eastern time.** This record supports the two website plans. It is not public copy, a legal review, a complete repository assessment, or proof that an opportunity is unique.
+**Checked November 21, 2026, Eastern time.** This record supports the website, publication, and private JAWN research drafts. It is not public copy, a legal review, a complete repository assessment, or proof that an opportunity is unique.
 
 ## Bottom line
 
@@ -59,3 +59,15 @@ The January 2023 [*Examining Outreach Strategies for VITA Programs*](https://pro
 | VITA measurement across filing options | Drive's *Maximizing Community Impact: Scaling VITA Services with Self-Preparation* Q&A already covers site identifiers, partner portal reporting, crediting completed returns, and routing across in-person and remote options. The archived 2022 VITA recommendations already discuss referral simplification and drop-off. | Use these as starting material, not new publication topics on their own. A follow-on earns a place only if it adds a worked reconciliation showing how to count the same return observed by two partners once and report unconfirmed outcomes separately, without sharing taxpayer data. |
 
 **Coverage limit:** Drive search returns only files visible and indexed to the connection. Archive, workbook, and PDF reads above are targeted; they do not clear every nested export. This chat could inspect the current workspace and known repository mirrors, but could not list or open every separate private Replit project or check its unsynced files. The earlier Engine Test Kit and the policy manual evidence already settle the no-build decision; the remaining coverage gap means the narrower writing angles cannot be called new across all of Graham's work.
+
+## What the AI and solver code actually does
+
+**Source review: November 21, 2026, Eastern time.** These findings describe the linked revision, not a tested deployment or an approval to change the product.
+
+| Finding | What it warrants |
+| --- | --- |
+| The [Living Policy Manual mockup](https://docs.google.com/document/d/1EzZu39NKjxhzYp386CXoSQ91wpfLba-cTkZ3roEFk_U/edit) labels its AI wording and solver proof as samples. It cites § 273.9(d)(1) for the 20% earned-income deduction; the deduction is in [§ 273.9(d)(2)](https://www.law.cornell.edu/cfr/text/7/273.9#d_2). | Check that each source supports the calculation it is linked to. Keep sample output separate from what was executed and independently checked. |
+| [`jawnarch` policy assistant](https://github.com/Nash0984/jawnarch/blob/a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89/artifacts/jawn-iee/source/engine/z3/policyAssistant.service.ts#L143-L188) calls the solver service. Its fact mapping substitutes total income for earned income both when earned income is absent and when it is explicitly zero. | Do not reuse this input mapping in a policy example. Compare three cases on both sides of the effective date: missing earnings, explicit zero earned income with unearned income, and confirmed wages. Verify each case in the intended engine before making public claims. Distinguish this source finding from the separately executed reference calculator's zero assumption. |
+| [`jawnarch` document proof service](https://github.com/Nash0984/jawnarch/blob/a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89/artifacts/jawn-iee/source/documents/verification/documentProofValidation.service.ts#L774-L845) reports `SAT` or `UNSAT` from a document-type and required-field checklist at this point, not from executing a solver. | Describe the actual check. Separate extraction, evidence review, and a determination. A resident can correct a suggested field; staff can return to the source and route unresolved evidence to review. Neither the label nor model confidence proves document authenticity or eligibility. |
+
+**Design recommendation, not an implementation assignment:** Give policy analysts AI assistance finding changed passages and suggesting test cases, but require reviewed, dated rules and independently expected results for the calculation. Keep predictions in QC and outreach advisory; keep VITA and taxpayer calculations and filing checks in reviewed code. A resident should see the reason and their next step before the technical trace. Compare with existing work before adding anything. [Logic-LM](https://aclanthology.org/2023.findings-emnlp.248/) and [Catala](https://github.com/CatalaLang/catala) are prior art for the constituent approaches, not evidence of JAWN deployment, novelty, or legal correctness.
