@@ -205,6 +205,76 @@ test("pnpm root and filtered commands reject an unsupported active Node before s
   }
 });
 
+test("root build and CI stop at a failed prerequisite and run in order on success", (t) => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
+  const fixture = makeFixture(t, { engine: manifest.engines.node });
+  const scriptsDirectory = path.join(fixture, "scripts");
+  const apiDirectory = path.join(fixture, "artifacts/api-server");
+  fs.mkdirSync(scriptsDirectory, { recursive: true });
+  fs.mkdirSync(apiDirectory, { recursive: true });
+  fs.copyFileSync(path.join(rootDir, "scripts/check-node-runtime.mjs"),
+    path.join(scriptsDirectory, "check-node-runtime.mjs"));
+  fs.writeFileSync(path.join(scriptsDirectory, "record-stage.mjs"), `
+    import { appendFileSync } from "node:fs";
+    const stage = process.argv[2];
+    appendFileSync(process.env.STAGE_LOG, stage + "\\n");
+    if (stage === process.env.STAGE_TO_FAIL) {
+      console.error("Intentional failure: " + stage);
+      process.exitCode = 29;
+    }
+  `);
+  fs.writeFileSync(path.join(apiDirectory, "package.json"), JSON.stringify({
+    name: "@workspace/api-server",
+    private: true,
+    scripts: { build: "node ../../scripts/record-stage.mjs api-build" },
+  }));
+  fs.writeFileSync(path.join(fixture, "pnpm-workspace.yaml"),
+    "packages:\n  - artifacts/*\n");
+  fs.writeFileSync(path.join(fixture, "package.json"), JSON.stringify({
+    name: manifest.name,
+    engines: manifest.engines,
+    packageManager: manifest.packageManager,
+    private: true,
+    scripts: {
+      build: manifest.scripts.build,
+      ci: manifest.scripts.ci,
+      typecheck: "node scripts/record-stage.mjs typecheck",
+      lint: "node scripts/record-stage.mjs lint",
+      test: "node scripts/record-stage.mjs test",
+      "build:sites": "node scripts/record-stage.mjs build-sites",
+    },
+  }));
+
+  const cases = [
+    ["build", "typecheck", ["typecheck"]],
+    ["ci", "typecheck", ["typecheck"]],
+    ["ci", "lint", ["typecheck", "lint"]],
+    ["ci", "test", ["typecheck", "lint", "test"]],
+    ["ci", "build-sites", ["typecheck", "lint", "test", "build-sites"]],
+    ["build", "", ["typecheck", "api-build"]],
+    ["ci", "", ["typecheck", "lint", "test", "build-sites", "api-build"]],
+  ];
+  for (const [index, [command, failStage, expectedStages]] of cases.entries()) {
+    const marker = path.join(fixture, `stages-${index}.log`);
+    const result = spawnSync("pnpm", ["run", command], {
+      cwd: fixture,
+      encoding: "utf8",
+      timeout: 15_000,
+      env: { ...process.env, STAGE_LOG: marker, STAGE_TO_FAIL: failStage },
+    });
+    assert.ifError(result.error);
+    assert.equal(result.signal, null);
+    const output = `${result.stdout}\n${result.stderr}`;
+    if (failStage) {
+      assert.notEqual(result.status, 0, output);
+      assert.ok(output.includes(`Intentional failure: ${failStage}`), output);
+    } else {
+      assert.equal(result.status, 0, output);
+    }
+    assert.deepEqual(fs.readFileSync(marker, "utf8").trimEnd().split("\n"), expectedStages);
+  }
+});
+
 test("lint, typecheck, and codegen invoke tools only on supported Node versions", (t) => {
   // Use the actual manifest commands in an isolated workspace. Tool stand-ins
   // prove reachability without regenerating API files or compiling the repo.

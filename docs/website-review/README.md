@@ -1,5 +1,15 @@
 # Website review and design record
 
+## Preserved original-software review
+
+These November 2026 records describe what was inspected at the time, not
+what is deployed or approved today. Use them to avoid repeating discovery:
+
+- [Original-software journey map](consolidated-journey-map.md)
+- [Original-app screen and access evidence](original-app-screen-evidence.md)
+- [Research and Library coverage](research-coverage-status.md)
+- [Prior work on standards, user needs, and alternatives](standards-and-user-needs-reuse-search.md)
+
 ## Dated LLC correction update — 18 November 2026, 18:38:37 EST
 
 The owner approved a bounded batch, superseding the earlier 14 November statement that no further app corrections were authorized:
