@@ -14,3 +14,7 @@ Test routing at the hosting layer as well as in the framework preview. Keep host
 **Why:** Cloudflare's local Pages runner rejected an APS catch-all rewrite as a loop and ignored it, even though the configured rule names the homepage. A passing local request cannot establish how current production routing, cache, or custom domains will behave.
 
 **How to apply:** Before release, verify the exact candidate on Pages and check both a secondary route and an unknown route directly without JavaScript. After an approved release, repeat the checks on each custom domain, not just the deployment URL.
+
+For the release comparison, use the approved deployment's unique hash URL, not a moving Pages alias. Share the intended page copy with the checker, but keep required tags and status expectations independent of the renderer so a missing tag cannot silently become acceptable on both hosts.
+
+**Why:** Old and new HTML were observed at the same custom-domain URL, while Pages served the newer build. A single successful request proves only what that request saw.

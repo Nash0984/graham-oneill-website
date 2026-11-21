@@ -15,6 +15,7 @@
     "build:portfolio": "node scripts/check-node-runtime.mjs --preflight && BASE_PATH=/ pnpm --filter @workspace/personal-portfolio run build",
     "build:static-gfo": "node scripts/check-node-runtime.mjs --preflight && pnpm --filter @aps/static-gfo run build",
     "smoke:aps-domains": "node scripts/smoke-test-aps-domains.mjs",
+    "smoke:release-link-previews": "node scripts/check-node-runtime.mjs --preflight && node scripts/smoke-test-release-link-previews.mjs",
     "lint": "node scripts/check-node-runtime.mjs --preflight && pnpm --filter @workspace/applied-policy-systems run lint && pnpm --filter @aps/mailer run lint && pnpm --filter @workspace/personal-portfolio run typecheck && pnpm run lint:security",
     "lint:security": "node scripts/check-node-runtime.mjs --preflight && eslint artifacts/applied-policy-systems/src artifacts/applied-policy-systems/functions artifacts/applied-policy-systems/server artifacts/personal-portfolio/src artifacts/api-server/src artifacts/api-server/dev.mjs scripts/dev-llc.mjs scripts/development-pages-environment.mjs scripts/development-contact.mjs scripts/development-mail.mjs apps/mailer/src packages/shared --max-warnings=0",
     "test": "node scripts/check-node-runtime.mjs --preflight && pnpm --filter @workspace/applied-policy-systems test && pnpm --filter @aps/mailer test && pnpm --filter @aps/static-gfo test && pnpm --filter @workspace/personal-portfolio test && pnpm --filter @workspace/api-server test && node --test scripts/*.test.mjs",
@@ -36,6 +37,7 @@
     "@eslint/compat": "^2.1.1",
     "eslint": "^10.14.0",
     "eslint-plugin-security": "^3.0.1",
+    "parse5": "8.1.1",
     "prettier": "^3.9.10",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.72.2"

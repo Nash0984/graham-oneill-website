@@ -13,8 +13,8 @@ longer part of building, editing or hosting either site.
 3. The owner merges. Cloudflare Pages sees the push to `main` and builds each
    project whose watch paths changed.
 4. Check the Cloudflare dashboard (Workers & Pages, then the project, then
-   Deployments) for the new deployment, and run `pnpm run smoke:aps-domains`
-   after an LLC release.
+   Deployments) for the new deployment, and run the [release checks](#release-checks)
+   for each released site.
 
 | Job | Where it runs |
 | --- | --- |
@@ -173,6 +173,35 @@ successful interactive deployment available while Cloudflare investigates.
    `pnpm run smoke:aps-domains` to request both APS production domains and
    confirm each serves the expected LLC page title and site identity. The check
    reports failures by domain; it does not test contact delivery or paid AI.
+6. Check link previews from the **exact release checkout**. In Cloudflare's
+   **Deployments** tab, confirm the deployed commit and copy its public,
+   deployment-specific URL (not the project or branch alias). Once the owner
+   approves checking both the deployment and its custom domain, run the
+   command below from the repository root, replacing `PORTFOLIO_URL` and
+   `APS_URL` with those full HTTPS URLs. If only one site was approved, omit the
+   other site's two `--approved-target` arguments and their values.
+
+   ```sh
+   pnpm run smoke:release-link-previews \
+     --approved-target https://grahamoneill.com --approved-target PORTFOLIO_URL \
+     --approved-target https://appliedpolicysystems.com --approved-target APS_URL
+   ```
+
+   The command makes anonymous, read-only HTML requests; it does not deploy,
+   follow redirects, bypass the cache, or run JavaScript. It expects `/work`
+   (portfolio) and `/services` (APS) to return HTTP 200 with exactly one copy
+   of each expected metadata tag. The trailing-slash form must either return
+   the same metadata (including the slash-free public URL) or permanently
+   redirect there on the same host. A missing path must return HTTP 404 with
+   its own `noindex` metadata and no preferred page URL.
+
+   Check the **Custom domains** and **Pages deployment URLs** sections
+   separately. A passing deployment URL with a failing custom domain shows
+   the public domain is not serving the expected release response at the
+   tested URL; it does not by itself explain why. The report includes
+   Cloudflare cache and request identifiers when available. Exit code `0`
+   means every requested check passed, `1` means a check failed, and `2`
+   means the target list was invalid. Unapproved targets are not checked.
 
 Cloudflare references:
 [build tools and version overrides](https://developers.cloudflare.com/pages/configuration/build-image/),
