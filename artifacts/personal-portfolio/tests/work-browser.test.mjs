@@ -242,3 +242,63 @@ for (const viewport of [
     }
   });
 }
+
+for (const width of [320, 390, 768, 1280]) {
+  test(`fragment links remain below the header after delayed fonts at ${width}px`, async () => {
+    for (const entry of ['direct', 'jump']) {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+      let releaseFonts;
+      const fontsAvailable = new Promise((resolveFonts) => { releaseFonts = resolveFonts; });
+      try {
+        await page.route('**/*.woff2', async (route) => {
+          await fontsAvailable;
+          await route.continue();
+        });
+        await page.goto(`${baseURL}/work${entry === 'direct' ? '#software' : ''}`, { waitUntil: 'domcontentloaded' });
+        await page.getByRole('heading', { level: 1 }).waitFor();
+        await page.waitForFunction(() => document.fonts.status === 'loading');
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+          `Work must reflow with fallback fonts at ${width}px`);
+        if (entry === 'jump') await page.getByTestId('link-jump-software').click();
+        releaseFonts();
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForFunction(() => {
+          const target = document.getElementById('software').getBoundingClientRect();
+          const header = document.querySelector('.site-header').getBoundingClientRect();
+          return target.top >= header.bottom && target.top < window.innerHeight;
+        }, null, { timeout: 3_000 });
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+          `Work must reflow after fonts load at ${width}px`);
+      } finally {
+        releaseFonts();
+        await page.close();
+      }
+    }
+  });
+}
+
+test('late fonts do not pull a visitor back after keyboard scrolling', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 900 }, reducedMotion: 'reduce' });
+  let releaseFonts;
+  const fontsAvailable = new Promise((resolveFonts) => { releaseFonts = resolveFonts; });
+  try {
+    await page.route('**/*.woff2', async (route) => {
+      await fontsAvailable;
+      await route.continue();
+    });
+    await page.goto(`${baseURL}/work#software`, { waitUntil: 'domcontentloaded' });
+    await page.getByRole('heading', { level: 1 }).waitFor();
+    await page.waitForFunction(() => window.scrollY > 0 && document.fonts.status === 'loading');
+    await page.keyboard.press('Control+Home');
+    await page.waitForFunction(() => window.scrollY === 0);
+    releaseFonts();
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise((resolveFrame) => requestAnimationFrame(() => requestAnimationFrame(resolveFrame)));
+    });
+    assert.equal(await page.evaluate(() => window.scrollY), 0);
+  } finally {
+    releaseFonts();
+    await page.close();
+  }
+});

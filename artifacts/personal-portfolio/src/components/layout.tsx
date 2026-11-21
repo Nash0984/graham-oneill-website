@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
 import { EMAIL, LINKEDIN, NAV, SITE_NAME } from '@/data/site';
+import { useFragmentScroll } from '@/hooks/use-fragment-scroll';
 
 function isCurrent(href: string, location: string) {
   if (href === '/') return location === '/' || location === '';
@@ -14,18 +15,14 @@ export function Layout({ children }: { children: ReactNode }) {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const first = useRef(true);
   const [scrolled, setScrolled] = useState(false);
+  useFragmentScroll(location);
 
   useEffect(() => {
     setOpen(false);
     if (window.location.hash) {
-      const frame = window.requestAnimationFrame(() => {
-        let id: string;
-        try { id = decodeURIComponent(window.location.hash.slice(1)); }
-        catch { return; }
-        document.getElementById(id)?.scrollIntoView({ block: 'start' });
-      });
+      // useFragmentScroll places the target and corrects it after fonts load.
       first.current = false;
-      return () => window.cancelAnimationFrame(frame);
+      return undefined;
     }
     if (first.current) {
       first.current = false;

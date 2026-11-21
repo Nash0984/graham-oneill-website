@@ -57,6 +57,7 @@ Thumbs.db
 .replitignore
 replit.md
 replit.nix
+.agents/agent_assets_metadata.toml
 
 # Local tool caches and Cloudflare development files
 .cache/
