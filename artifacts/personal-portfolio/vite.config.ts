@@ -2,6 +2,8 @@ import path from 'path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
+import { staticPageMetadata } from '../../lib/website-metadata/vite-page-metadata.ts';
+import { PORTFOLIO_METADATA } from './src/data/site.ts';
 
 const rawPort = process.env.PORT || '5174';
 const port = Number(rawPort);
@@ -17,6 +19,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    staticPageMetadata(PORTFOLIO_METADATA),
   ],
   resolve: {
     alias: {

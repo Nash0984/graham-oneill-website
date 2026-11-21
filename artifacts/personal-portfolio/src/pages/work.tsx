@@ -1,8 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'wouter';
 import { Search, X } from 'lucide-react';
-import { usePageMeta } from '@/hooks/use-page-meta';
-import { META } from '@/data/site';
 import { CASES, MORE_WORK, TOPICS, type CaseStudy, type Topic } from '@/data/cases';
 import { filterCases } from '@/data/filter-cases';
 import { CaseCard } from '@/components/case-card';
@@ -10,7 +8,6 @@ import { Reveal } from '@/components/motion';
 import { SoftwareAtlas } from '@/components/software-atlas';
 
 export default function Work() {
-  usePageMeta(META.work);
   const [topic, setTopic] = useState<Topic | 'all'>('all');
   const [query, setQuery] = useState('');
   const q = query.trim().toLowerCase();

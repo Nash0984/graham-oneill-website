@@ -2,14 +2,11 @@ import { Download, ExternalLink } from "lucide-react";
 import { Link } from "wouter";
 import resume from "@/data/resume-data.json";
 import { resolveClaimReferences } from "@workspace/website-claims";
-import { usePageMeta } from "@/hooks/use-page-meta";
-import { META } from "@/data/site";
 
 const baseUrl = import.meta.env.BASE_URL;
 const resumeContent = resolveClaimReferences(resume);
 
 export default function Resume() {
-  usePageMeta(META.resume);
   return (
     <>
       <header className="page-head resume-head">

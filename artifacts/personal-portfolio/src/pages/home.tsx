@@ -1,7 +1,5 @@
 import { Link } from 'wouter';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { usePageMeta } from '@/hooks/use-page-meta';
-import { META } from '@/data/site';
 import { AUDIENCES, CREDENTIAL, STATS, STRENGTHS } from '@/data/home';
 import { BUILDS } from '@/data/builds';
 import { CountUp, Reveal } from '@/components/motion';
@@ -11,7 +9,6 @@ import { claimText } from '@workspace/website-claims';
 const portrait = `${import.meta.env.BASE_URL}graham-oneill.jpg`;
 
 export default function Home() {
-  usePageMeta({ ...META.home, home: true });
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">

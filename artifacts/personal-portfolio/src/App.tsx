@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { type ComponentType, type ReactNode } from 'react';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Layout } from '@/components/layout';
@@ -8,22 +8,42 @@ import Writing from '@/pages/writing';
 import Resume from '@/pages/resume';
 import Contact from '@/pages/contact';
 import NotFound from '@/pages/not-found';
+import { usePageMeta } from '@/hooks/use-page-meta';
+import type { PORTFOLIO_METADATA } from '@/data/site';
+
+type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
+
+const pages = {
+  '/': Home,
+  '/work': Work,
+  '/writing': Writing,
+  '/resume': Resume,
+  '/contact': Contact,
+} satisfies Record<PublicPath, ComponentType>;
+
+function PageMetadata({ path }: { path: PublicPath | null }) {
+  usePageMeta(path);
+  return null;
+}
 
 function Router() {
   return (
     <Layout>
       <RoutedErrorBoundary>
         <Switch>
-          <Route path="/" component={Home} />
-          <Route path="/work" component={Work} />
-          <Route path="/work/" component={Work} />
-          <Route path="/writing" component={Writing} />
-          <Route path="/writing/" component={Writing} />
-          <Route path="/resume" component={Resume} />
-          <Route path="/resume/" component={Resume} />
-          <Route path="/contact" component={Contact} />
-          <Route path="/contact/" component={Contact} />
-          <Route component={NotFound} />
+          {(Object.keys(pages) as PublicPath[]).flatMap((path) => {
+            const Page = pages[path];
+            return (path === '/' ? [path] : [path, `${path}/`]).map((variant) => (
+              <Route key={variant} path={variant}>
+                <PageMetadata path={path} />
+                <Page />
+              </Route>
+            ));
+          })}
+          <Route>
+            <PageMetadata path={null} />
+            <NotFound />
+          </Route>
         </Switch>
       </RoutedErrorBoundary>
     </Layout>

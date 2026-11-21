@@ -1,4 +1,5 @@
 import { claimText } from '@workspace/website-claims';
+import type { SiteMetadata } from '../../../../lib/website-metadata/page-metadata.ts';
 
 export const SITE_NAME = claimText('identity.founder-name');
 export const EMAIL = 'contact@grahamoneill.com';
@@ -45,3 +46,21 @@ export const META = {
     description: 'The page you asked for is not on this site. Go to the home page or use the menu.',
   },
 } as const;
+
+const withSiteTitle = ({ title, description }: { title: string; description: string }) => ({
+  title: `${title} | ${SITE_NAME}`,
+  description,
+});
+
+export const PORTFOLIO_METADATA = {
+  origin: 'https://grahamoneill.com',
+  imageAlt: 'Graham O’Neill’s portfolio in a warm paper-and-rust color palette.',
+  pages: {
+    '/': { ...META.home, title: SITE_NAME },
+    '/work': withSiteTitle(META.work),
+    '/writing': withSiteTitle(META.writing),
+    '/resume': withSiteTitle(META.resume),
+    '/contact': withSiteTitle(META.contact),
+  },
+  notFound: withSiteTitle(META.notFound),
+} satisfies SiteMetadata;

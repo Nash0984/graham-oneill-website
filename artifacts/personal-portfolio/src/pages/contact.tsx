@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
-import { usePageMeta } from '@/hooks/use-page-meta';
-import { EMAIL, LINKEDIN, META } from '@/data/site';
+import { EMAIL, LINKEDIN } from '@/data/site';
 import { HELP } from '@/data/resume';
 import { Reveal } from '@/components/motion';
 
 export default function Contact() {
-  usePageMeta(META.contact);
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {

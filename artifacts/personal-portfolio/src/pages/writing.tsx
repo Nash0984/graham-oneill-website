@@ -1,6 +1,4 @@
 import { ArrowUpRight } from 'lucide-react';
-import { usePageMeta } from '@/hooks/use-page-meta';
-import { META } from '@/data/site';
 import { COMMITTEES, PUBLICATIONS, TALKS, type Entry } from '@/data/writing';
 import { Reveal } from '@/components/motion';
 
@@ -39,7 +37,6 @@ const SECTIONS = [
 ];
 
 export default function Writing() {
-  usePageMeta(META.writing);
   return (
     <>
       <header className="page-head">

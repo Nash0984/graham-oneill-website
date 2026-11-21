@@ -3,7 +3,7 @@ import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { CASES } from '../src/data/cases.ts';
 import { PUBLICATIONS, TALKS } from '../src/data/writing.ts';
-import { EMAIL, META } from '../src/data/site.ts';
+import { EMAIL, META, PORTFOLIO_METADATA } from '../src/data/site.ts';
 
 const home = readFileSync(new URL('../src/pages/home.tsx', import.meta.url), 'utf8');
 const work = readFileSync(new URL('../src/pages/work.tsx', import.meta.url), 'utf8');
@@ -30,9 +30,6 @@ test('portfolio metadata keeps neutral labels and page-specific descriptions', (
   assert.doesNotMatch(META.notFound.description, /\bI\b|\bme\b/);
   assert.ok(Object.values(META).every(({ title }) => typeof title === 'string' && title.length > 0));
 
-  const metaHook = readFileSync(new URL('../src/hooks/use-page-meta.ts', import.meta.url), 'utf8');
-  assert.match(metaHook, /og:description', description/);
-  assert.match(metaHook, /twitter:description', description/);
   assert.match(META.notFound.description, /page you asked for is not on this site/i);
 
   const descriptions = Object.values(META).map(({ description }) => description);
@@ -58,12 +55,10 @@ test('public VITA references distinguish an acknowledgment from webinar hosting'
   assert.equal(selfPreparation[0].href, 'https://www.youtube.com/watch?v=ZBdgMOqs_J8');
 });
 
-test('portfolio home metadata agrees before and after the app loads', () => {
-  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  for (const key of ['description', 'og:description', 'twitter:description']) {
-    const description = html.match(new RegExp(`(?:property|name)="${key}" content="([^"]+)"`))?.[1];
-    assert.equal(description, META.home.description);
-  }
+test('the portfolio page list preserves distinct metadata descriptions', () => {
+  const descriptions = Object.values(PORTFOLIO_METADATA.pages).map(({ description }) => description);
+  assert.deepEqual(descriptions, ['home', 'work', 'writing', 'resume', 'contact'].map((page) => META[page].description));
+  assert.equal(PORTFOLIO_METADATA.notFound.description, META.notFound.description);
 });
 
 test('portfolio copy keeps public evidence and contribution limits visible', () => {

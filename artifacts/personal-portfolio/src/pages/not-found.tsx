@@ -1,9 +1,6 @@
 import { Link } from 'wouter';
-import { usePageMeta } from '@/hooks/use-page-meta';
-import { META } from '@/data/site';
 
 export default function NotFound() {
-  usePageMeta({ ...META.notFound, noindex: true });
   return (
     <div className="nf">
       <div className="nf-stamp" aria-hidden="true">404</div>
