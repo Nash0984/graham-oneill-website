@@ -6,6 +6,8 @@ Graham O’Neill’s work in the first person.
 
 ## Start here
 
+- [Project record](PROJECT-RECORD.md): what was built, benefits and tax expertise,
+  design decisions, and where to find the evidence and handoff records.
 - [Getting started](docs/getting-started.md): requirements, previews and commands.
 - [Workspace architecture](docs/workspace-migration.md): routing, compatibility
   paths and preserved services.
