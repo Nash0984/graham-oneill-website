@@ -4,7 +4,21 @@
 
 ## Bottom line
 
-Do not recommend another general benefits screener, before/after calculator, AI policy chatbot, MCP server, or rule-replay tool. The field already has much of this, and Graham's own Living Policy Manual, publication tests, and Engine Test Kit already cover the proposed core. The one genuinely useful question still open is whether the observed **missing-earnings case** belongs in an existing test or guide as a concrete release safeguard. That is an addition to existing work, not a new product or a claim of novelty.
+Do not recommend another general benefits screener, before/after calculator, AI policy chatbot, MCP server, or rule-replay tool. The field already has much of this, and Graham's own Living Policy Manual, publication tests, and Engine Test Kit already cover the proposed core. The **missing-earnings case** is a product improvement for `jawn_iee` and `jawn_the_younger`, not a feature for either professional website. This record hands off the work; it does not report a fix.
+
+## JAWN handoff: Keep unknown wages out of SNAP estimates
+
+Run the same synthetic household cases through the current estimate path in both products, including what the person sees and how they continue. Reuse the Engine Test Kit and rule-publication cases where they fit. Derive expectations independently using the applicable USDA tables and [SNAP income and deduction rules](https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/section-273.9), not the calculator's output.
+
+| Case | What both products should do |
+| --- | --- |
+| Required wages are unknown | Give no dollar estimate, explain what needs confirming, and let the person continue once they confirm it. |
+| Wages are confirmed as $0 and the household has unearned income | Keep wages at $0, count unearned income separately under the applicable rules, and do not apply an earned-income deduction to it. |
+| Confirmed wages are unchanged across a rule's effective date | Use the rules for the jurisdiction and benefit period. Show which rule and effective date were used, and explain any resulting difference. If no applicable rules are available, give no estimate. |
+
+The earlier reference calculator run substituted $0 for omitted wages. A separate source review found that `jawn_iee` substituted total income for missing or zero wages. Neither finding establishes how `jawn_the_younger` behaves. Verify each product independently, then bring proven improvements from either product into the other where they fit. No shared dependency or new calculator is required.
+
+The goal is a working estimate and evidence-review flow, not an official eligibility determination, an authorization to change benefits, or regulatory sign-off. Keep it out of public website copy until the behavior described there has been verified.
 
 ## Actual result from current source
 
