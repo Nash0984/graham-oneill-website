@@ -14,3 +14,9 @@ Local runtime guards must work for both root and filtered package commands witho
 **Why:** pnpm does not run arbitrary `pre*` hooks by default, and Cloudflare, CI and local commands invoke package scripts directly. A root-only or hook-only check can leave those commands unprotected.
 
 **How to apply:** Keep runtime enforcement explicit when changing command entry points; use the declared engine range rather than silently allowing a different runtime.
+
+Check the package runner's Node separately from the shell and the app.
+
+**Why:** A package runner can select its interpreter through an absolute shebang, independent of the shell's `PATH`. An engine warning can therefore describe the runner rather than the application.
+
+**How to apply:** Verify the interpreter of the actual running processes before changing runtime requirements or investigating a version mismatch.
