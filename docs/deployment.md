@@ -101,21 +101,37 @@ the live Worker settings.
 Local fake-email tests and a Wrangler dry-run neither activate edge limits nor
 verify a live deployment.
 
-### Live contact deployment check — November 19, 2026
+### Live contact deployment check — November 21, 2026
 
-The latest successful APS Pages deployment is `3e3509d` from Nov 17. Its
-contact handler calls `/_contact/challenge/claim` before sending. Cloudflare
-reports one `aps-mailer` deployment, dated Nov 8; the deployed Worker settings
-list only the `EMAIL` binding. The current source added the private claim route,
-native limiter and Durable Object later, so the current Pages and Worker
-contracts do not match. Based on the checked handler, a token-claim request
-reaches the older mailer handler as an invalid email request and Pages fails
-closed. No live request or email was sent.
+The live `GET /api/contact` on all three APS hostnames returned `503` without
+reaching Turnstile in Chromium. Cloudflare retained the production secret
+binding and the managed widget's three allowed hostnames, but not the two
+public Pages variables. Cloudflare reported a Wrangler configuration hash
+matching the deployed repository file, which did not declare those variables.
+The repository now declares the public key and hostname list in
+`artifacts/applied-policy-systems/wrangler.toml`. The secret remains in
+Cloudflare. A public key and list are not enough to enable preview or local
+verification: the production secret must not be copied there.
+
+Cloudflare also reports that 100% of traffic to `aps-mailer` still uses the
+Nov 8 Worker version, with only the `EMAIL` binding. The newer Pages handler
+requires a private token claim, and the newer Worker needs the native send
+limiter and persistent budget before it can deliver safely. Restoring the
+public Pages variables alone will not make email work. No production contact
+submission or email was sent.
 
 Both production and preview Pages bind to the same `aps-mailer` Worker. Preview
 therefore must not be used for a real submission after the Worker is updated.
-That review did not change or deploy the contact code or Cloudflare settings.
-Recheck the merged Pages and Worker versions together before any live test.
+Use a local mail sink for rehearsal, then verify the private mailer readiness
+route and the live public configuration before any owner-approved delivery
+test. Neither site nor mailer was deployed for this check.
+
+The installed standalone `wrangler pages functions build` accepts the function
+code, but enabling deployment-metadata validation rejects the pre-existing
+Pages `secrets` and `ratelimits` fields. That CLI check is not the same as the
+Cloudflare Git build, which recorded the matching configuration hash. Do not
+remove the existing restrictions or switch release paths to work around this
+without independently checking how the replacement preserves them.
 
 The Worker reference command is:
 
