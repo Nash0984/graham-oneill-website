@@ -59,7 +59,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-block-start: calc(var(--portfolio-header-height, 5rem) + 1rem); text-size-adjust: 100%; }
 body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); font: 1.125rem/1.58 var(--sans); }
 button, input { font: inherit; }
 img { display: block; max-width: 100%; height: auto; }
@@ -208,7 +208,7 @@ mark { padding: 0 .08em; background: var(--highlight); color: var(--text); }
 .jump a { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .5rem; padding: .4rem .85rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); text-decoration: none; font-size: .98rem; }
 .jump a:hover { background: var(--surface-2); }
 .jump .count { font-size: .8rem; color: var(--muted); }
-.entry-section { margin: 3rem 0; scroll-margin-top: 6rem; }
+.entry-section { margin: 3rem 0; }
 .entry-section h2 { padding-bottom: .7rem; border-bottom: 2px solid var(--accent); }
 .plain-list { list-style: none; margin: 0; padding: 0; }
 .plain-list > li { max-width: none; padding: 1.1rem 0; border-top: 1px solid var(--rule); }
@@ -262,9 +262,8 @@ mark { padding: 0 .08em; background: var(--highlight); color: var(--text); }
 /* Software atlas: ledger-ink panels evolved from the green accent */
 .builds-more { margin: 1.2rem 0 0; font-weight: 700; }
 .page-head .jump { margin: 1.2rem 0 0; }
-.work-software { margin: 3.5rem 0 0; scroll-margin-top: 6rem; }
+.work-software { margin: 3.5rem 0 0; }
 .work-software h2 { margin-top: .2rem; }
-#software { scroll-margin-top: 6rem; }
 .crosswalk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.5rem; margin: 0 0 1.6rem; }
 .crosswalk p { margin: 0; padding-left: .9rem; border-left: 3px solid var(--green); font-size: 1rem; }
 .atlas { display: grid; gap: 1rem; }
