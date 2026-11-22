@@ -1,12 +1,16 @@
 # Shared Project Instructions
 
-This file is the shared, plain-Markdown entry point for project guidance that can be read across coding agents. `AGENTS.md` is a widely used convention, **not** a universal automatic-memory protocol: tools may ignore it, load it only in certain folders, or use another entry point. When a tool does not load it automatically, provide this file and the canonical memory index as project context; do not assume that writing this file configures another product.
+This is the shared entry point for repository work. Start at the repository root with these instructions loaded. Claude Code uses [`CLAUDE.md`](CLAUDE.md) to import this file; tools that recognize `AGENTS.md` can read it directly. For any other tool or delegated session, supply this file explicitly if it is not loaded. Loading instructions gives an agent context; it does not enforce compliance.
 
 ## Read Project Memory
 
-Before making a change, read `.agents/memory/MEMORY.md`. Follow only the topic links relevant to the task, and verify source-based claims against the current source before relying on them. Treat user-confirmed facts, verified implementation, dated historical findings, and inference as different evidence. Respect the user's stated scope and correct a stale note only when the replacement is verified.
+Before starting repository work, including a review, read [the project memory index](.agents/memory/MEMORY.md). Follow only the topic links relevant to the task, and verify source-based claims against the current source before relying on them. Treat user-confirmed facts, verified implementation, dated historical findings, and inference as different evidence. Respect the user's stated scope and correct a stale note only when the replacement is verified.
 
-The detailed project context lives in `.agents/memory/` topic files. Keep one canonical account of each durable fact in the relevant topic rather than copying facts into this file or another agent's instructions. See `.agents/memory/README.md` for provenance, privacy, correction, and review conventions.
+The detailed project context lives in `.agents/memory/` topic files. Keep each durable fact in its relevant topic rather than duplicating it in another instruction file. See [.agents/memory/README.md](.agents/memory/README.md) for provenance, privacy, correction, and review conventions.
+
+## Use Retained Website Evidence
+
+Before proposing or changing either site's design, public copy, or demos, use the [website review index](docs/website-review/README.md) and the [generated evidence scan](docs/website-review/generated-evidence-scan-2026-11-21.md) to find relevant records. In the recommendation or pull request, name the specific evidence you used, what it supports keeping or changing, and what you verified against today's code or live behavior. If missing evidence affects the decision, report the gap before proceeding. Do not treat an archived screen, proposal, or prior test as proof of current behavior.
 
 ## Keep Instructions In Their Right Place
 
@@ -25,8 +29,6 @@ GitHub (`Nash0984/apsllccode`, branch `main`) is the single source of truth. Cod
 - Merging into `main` can publish a site. Do not merge, publish, purchase domains, change DNS or create production credentials without the owner's decision.
 - The sites use no database; do not add database dependencies or run a schema push.
 - Known imported behavior: Wrangler warns about the existing catch-all redirect. Neither it nor a local-preview analytics beacon failure is a regression.
-
-`AGENTS.md` and `.agents/memory/` do not replace task-specific instructions, source verification, or a tool's built-in memory. Do not assume another agent automatically receives every file; provide the relevant canonical links or contents when needed.
 
 ## Maintain Memory Safely
 

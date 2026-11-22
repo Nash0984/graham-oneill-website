@@ -33,6 +33,17 @@ References: [Node.js on WSL](https://learn.microsoft.com/windows/dev-environment
 
 Do not use npm workspaces or create a second lockfile.
 
+## Start a coding-agent session
+
+Open the repository root. [`AGENTS.md`](../AGENTS.md) is the shared project
+guide, and [`CLAUDE.md`](../CLAUDE.md) imports it without duplicating rules.
+In a fresh Claude Code session, run `/context all` and check **Memory files**
+for `CLAUDE.md` and its `AGENTS.md` import. If the import is missing, check
+Claude Code's project-instruction setting and any import prompt before relying
+on the session. See [Anthropic's instruction-loading guide](https://code.claude.com/docs/en/memory#agents-md).
+[Codex loads `AGENTS.md` directly](https://developers.openai.com/codex/guides/agents-md/);
+for tools that do not load it, supply the root file explicitly.
+
 ## Local previews
 
 Run each command in its own terminal from the repository root. Windows browsers

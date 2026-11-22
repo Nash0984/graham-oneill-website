@@ -2,6 +2,9 @@
 
 Describe the user-facing outcome and why the change is needed.
 
+For website design, public copy, or demos, cite the retained evidence used
+and what it supports keeping or changing. Record remaining evidence gaps below.
+
 ## Verification
 
 - [ ] `pnpm run ci` passed (includes existing browser regressions).
