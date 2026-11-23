@@ -18,7 +18,7 @@
     "smoke:release-link-previews": "node scripts/check-node-runtime.mjs --preflight && node scripts/smoke-test-release-link-previews.mjs",
     "lint": "node scripts/check-node-runtime.mjs --preflight && pnpm --filter @workspace/applied-policy-systems run lint && pnpm --filter @aps/mailer run lint && pnpm --filter @workspace/personal-portfolio run typecheck && pnpm run lint:security",
     "lint:security": "node scripts/check-node-runtime.mjs --preflight && eslint artifacts/applied-policy-systems/src artifacts/applied-policy-systems/functions artifacts/applied-policy-systems/server artifacts/personal-portfolio/src artifacts/api-server/src artifacts/api-server/dev.mjs scripts/dev-llc.mjs scripts/development-pages-environment.mjs scripts/development-contact.mjs scripts/development-mail.mjs apps/mailer/src packages/shared --max-warnings=0",
-    "test": "node scripts/check-node-runtime.mjs --preflight && pnpm --filter @workspace/applied-policy-systems test && pnpm --filter @aps/mailer test && pnpm --filter @aps/static-gfo test && pnpm --filter @workspace/personal-portfolio test && pnpm --filter @workspace/api-server test && node --test scripts/*.test.mjs",
+    "test": "node scripts/check-node-runtime.mjs --preflight && node scripts/check-workspace-tests.mjs && node scripts/check-test-coverage.mjs && pnpm -r --workspace-concurrency=1 --if-present run test",
     "check:agent-memory": "node scripts/check-agent-memory.mjs",
     "claims:check-links": "node --experimental-strip-types scripts/check-citation-links.mjs",
     "docs:sync": "node scripts/sync-gitbook.mjs",
