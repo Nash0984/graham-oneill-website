@@ -9,6 +9,6 @@
     "test": "node ../../scripts/check-node-runtime.mjs --preflight && node build.mjs && node --test \"tests/**/*.test.mjs\""
   },
   "devDependencies": {
-    "axe-core": "^4.10.0"
+    "axe-core": "^4.14.1"
   }
 }
