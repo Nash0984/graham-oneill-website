@@ -185,7 +185,7 @@ for (const viewport of [
         { label: 'PDF', name: 'graham-oneill-resume.pdf', signature: '%PDF' },
         { label: 'Word', name: 'graham-oneill-resume.docx', signature: 'PK' },
       ]) {
-        const link = page.getByRole('link', { name: `Download résumé (${file.label})` });
+        const link = page.getByRole('link', { name: `Download resume (${file.label})` });
         assert.equal(await link.isVisible(), true);
         assert.equal(await link.getAttribute('download'), file.name);
 
@@ -305,13 +305,20 @@ test('late fonts do not pull a visitor back after keyboard scrolling', async () 
 
 for (const width of [320, 390, 768, 1280]) {
   test(`JAWN name tooltip supports keyboard, pointer, and touch at ${width}px`, async () => {
-    const page = await browser.newPage({ viewport: { width, height: 844 }, hasTouch: true });
+    // Reduced motion from the first paint, as in the other browser tests here: the page's
+    // smooth scrolling and card transitions would otherwise still be moving the page when
+    // the trigger is focused, and the tooltip closes on any page scroll.
+    const page = await browser.newPage({ viewport: { width, height: 844 }, hasTouch: true, reducedMotion: 'reduce' });
     page.setDefaultTimeout(5_000);
     try {
       await page.goto(`${baseURL}/work`);
       const trigger = page.getByRole('button', { name: 'About JAWN', exact: true });
       await trigger.scrollIntoViewIfNeeded();
-      await page.emulateMedia({ reducedMotion: 'reduce' });
+      // Late web fonts reflow the page and move the scroll position; settle before interacting.
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((resolveFrame) => requestAnimationFrame(() => requestAnimationFrame(resolveFrame)));
+      });
 
       await trigger.focus();
       const tooltip = page.getByRole('tooltip');
