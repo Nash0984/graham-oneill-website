@@ -23,7 +23,7 @@ pnpm --filter @workspace/personal-portfolio exec playwright install --with-deps 
 pnpm run ci
 ```
 
-`ci` runs type checks, security lint, all tests and the public build. The Cloudflare Pages build runs the same checks on every pull request and on `main` (see [deployment](docs/deployment.md)).
+`ci` runs type checks, security lint, all tests and the public build. The Cloudflare Pages build runs the same checks, plus a dependency audit and a Trivy security scan, on every pull request and on `main` (see [deployment](docs/deployment.md)).
 
 | Command | Result |
 | --- | --- |

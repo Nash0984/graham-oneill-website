@@ -21,7 +21,7 @@
 | Custom domain | `grahamoneill.com` |
 | Secrets | None |
 
-`SKIP_DEPENDENCY_INSTALL=1` turns off Cloudflare's own install, so the build command runs the one frozen pnpm install. `ci:cloudflare` downloads the test browser, then runs type checks, lint, all tests and the public build. A failed check stops the build, so a failing `main` never publishes.
+`SKIP_DEPENDENCY_INSTALL=1` turns off Cloudflare's own install, so the build command runs the one frozen pnpm install. `ci:cloudflare` downloads the test browser, then runs type checks, lint, all tests, the public build, the dependency audit (`pnpm run check:dependencies`) and a Trivy security scan (`scripts/ci/scan.sh`). High or critical findings fail the build. A failed check stops the build, so a failing `main` never publishes.
 
 ## Release check
 
