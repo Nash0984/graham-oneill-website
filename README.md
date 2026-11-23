@@ -23,7 +23,7 @@ pnpm --filter @workspace/personal-portfolio exec playwright install --with-deps 
 pnpm run ci
 ```
 
-`ci` runs type checks, security lint, all tests and the public build. Semaphore runs the same command on every pull request, plus a dependency audit, license inventory and a Trivy scan (`.semaphore/semaphore.yml`).
+`ci` runs type checks, security lint, all tests and the public build. The Cloudflare Pages build runs the same checks on every pull request and on `main` (see [deployment](docs/deployment.md)).
 
 | Command | Result |
 | --- | --- |

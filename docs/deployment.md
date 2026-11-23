@@ -4,7 +4,7 @@
 
 ## How a change reaches the site
 
-1. Make the change on a branch and open a pull request into `main`. Semaphore runs `pnpm run ci`.
+1. Make the change on a branch and open a pull request into `main`. The Cloudflare preview build runs every check and shows a pass or fail on the pull request.
 2. The owner merges. Cloudflare Pages builds the new `main` commit.
 3. Check the deployment in the Cloudflare dashboard (Workers & Pages, the project, Deployments), then run the release check below.
 
@@ -14,14 +14,14 @@
 | --- | --- |
 | Project | `graham-oneill-website` |
 | Root directory | `artifacts/personal-portfolio` |
-| Build command | `cd ../.. && pnpm install --frozen-lockfile && BASE_PATH=/ pnpm --filter @workspace/personal-portfolio run build` |
+| Build command | `cd ../.. && pnpm install --frozen-lockfile && pnpm run ci:cloudflare` |
 | Build output directory | `dist/public` |
 | Environment variables | `NODE_VERSION=26`, `SKIP_DEPENDENCY_INSTALL=1` (production and preview) |
 | Watch paths | None; every push to `main` builds, because this repository holds only this site |
 | Custom domain | `grahamoneill.com` |
 | Secrets | None |
 
-`SKIP_DEPENDENCY_INSTALL=1` turns off Cloudflare's own install, so the build command runs the one frozen pnpm install.
+`SKIP_DEPENDENCY_INSTALL=1` turns off Cloudflare's own install, so the build command runs the one frozen pnpm install. `ci:cloudflare` downloads the test browser, then runs type checks, lint, all tests and the public build. A failed check stops the build, so a failing `main` never publishes.
 
 ## Release check
 
