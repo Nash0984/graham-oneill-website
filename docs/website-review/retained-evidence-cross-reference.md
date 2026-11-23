@@ -256,7 +256,7 @@ These contracts describe what the recommendations must cover, not a mandate to e
 
 #### J01 — Applicant evidence and decision, including mobile
 
-1. **Enter:** understand the program/task, eligibility-versus-information boundary, sample scenario, privacy and supported jurisdiction/date. Do not ask the visitor to upload real income documents.
+1. **Enter:** understand the program/task, eligibility-versus-information boundary, privacy and supported jurisdiction/date. The earlier restriction against a visitor uploading their own income document was superseded by the owner's 23 November 2026 direction recorded below.
 2. **Provide:** understand each requested fact, evidence item and consent purpose; use a supported sample/capture/file route, review extraction candidates and correct errors before the appropriate submission.
 3. **Submit and wait:** distinguish selected, uploading, accepted, received-for-review and failed where the actual implementation supports those states. If waiting/resume is unsupported, say so; do not fake durable progress.
 4. **Staff/partner handoff:** follow the supported review/request-for-more-information path. Return to what the applicant can actually see/do, without exposing private worker notes or claiming a notification was delivered.
@@ -402,3 +402,11 @@ Reading assistance did not decide these recommendations. In particular, rejected
 ### What was deliberately not restarted
 
 No re-review of all 631 archives, no semantic audit of thousands of source files, no rule-count recovery, no new GitHub/Replit account census, no original-product bug fixing and no live provider/agency operation. Existing corpus scope and accepted exclusions remain authoritative. This finite reconciliation makes the recommendations accountable to the retained findings without pretending to complete those separate obligations.
+
+## Owner direction update — 23 November 2026
+
+The owner requires the eventual public demonstration to let a visitor choose a document from their own device and see a result driven by the same deterministic rules engine used by the actual product. This supersedes the earlier J01 instruction not to accept a visitor's own income document.
+
+This is a target for the redesigned demonstration, not a claim that the current upload experiment meets it. The current APS document-analysis experiment is a separate Gemini path; it does not call the integrated eligibility engine. The existing browser workflow simulations are also narrower than the source applications. Neither should be mistaken for the requested final document-to-result journey. This direction does not decide the current experiment's interim availability or authorize sending a visitor's own document through that Gemini path; no change to its operation was made here.
+
+The redesign must follow the actual source-supported journey and its real user-facing states. Before a visitor's document is processed, the experience must clearly explain the information being used and where it goes; apply the required consent, minimization and retention protections; and let the visitor review and correct extracted facts before the rules evaluation. Do not substitute a prompt-based estimate, copied rule subset or scripted result for the product's engine. The implementation and its safety conditions remain to be verified before describing the redesigned journey as available.
