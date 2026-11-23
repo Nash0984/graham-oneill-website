@@ -10,7 +10,7 @@ The detailed project context lives in `.agents/memory/` topic files. Keep each d
 
 ## Use Retained Website Evidence
 
-Before proposing or changing either site's design, public copy, or demos, use the [website review index](docs/website-review/README.md) and the [generated evidence scan](docs/website-review/generated-evidence-scan-2026-11-21.md) to find relevant records. In the recommendation or pull request, name the specific evidence you used, what it supports keeping or changing, and what you verified against today's code or live behavior. If missing evidence affects the decision, report the gap before proceeding. Do not treat an archived screen, proposal, or prior test as proof of current behavior.
+Before proposing or changing the site's design, public copy, or demos, use the [website review index](docs/website-review/README.md) and the [generated evidence scan](docs/website-review/generated-evidence-scan-2026-11-21.md) to find relevant records. In the recommendation or pull request, name the specific evidence you used, what it supports keeping or changing, and what you verified against today's code or live behavior. If missing evidence affects the decision, report the gap before proceeding. Do not treat an archived screen, proposal, or prior test as proof of current behavior.
 
 ## Keep Instructions In Their Right Place
 
@@ -18,17 +18,13 @@ Use this file for project-level guidance. Do not place private, cross-project pr
 
 ## Where Work Happens
 
-GitHub (`Nash0984/apsllccode`, branch `main`) is the single source of truth. Code changes are made on a branch, by a pull request, from a Claude Code session or a local clone (Windows with WSL 2 is the owner's setup). Cloudflare Pages builds both sites from `main`. Replit is retired: do not add Replit files, workflows, packages or environment variables. See [docs/getting-started.md](docs/getting-started.md) and [docs/deployment.md](docs/deployment.md).
+GitHub (`Nash0984/graham-oneill-website`, branch `main`) is the single source of truth for grahamoneill.com. The Applied Policy Systems site lives in `Nash0984/apsllccode`. Code changes are made on a branch, by a pull request, from a Claude Code session or a local clone (Windows with WSL 2 is the owner's setup). Cloudflare Pages builds the site from `main`. Replit is retired: do not add Replit files, workflows, packages or environment variables. See [docs/getting-started.md](docs/getting-started.md) and [docs/deployment.md](docs/deployment.md).
 
 ## Service And Release Safety
 
-- Handle one owner-authorized site or package at a time; do not change neighboring projects without direction.
-- Gemini uses the existing `GEMINI_API_KEY` secret through the Pages binding allow-list. Never log secrets or write them to files. A missing AI key returns an explicit 503.
-- Contact delivery uses the private `aps-mailer` Worker. Keep the fixed sender and recipient, no automatic send retries, validation, Origin policy and safe failures. Do not send real test email without approval, and do not log submissions, provider bodies or credentials.
-- Do not enable inbound Cloudflare Email Routing on `appliedpolicysystems.com`: it would replace the domain's Google Workspace MX records.
-- Merging into `main` can publish a site. Do not merge, publish, purchase domains, change DNS or create production credentials without the owner's decision.
-- The sites use no database; do not add database dependencies or run a schema push.
-- Known imported behavior: Wrangler warns about the existing catch-all redirect. Neither it nor a local-preview analytics beacon failure is a regression.
+- The site uses no secrets, no database and no server functions. Do not add them without the owner's decision.
+- Merging into `main` publishes the site. Do not merge, publish, purchase domains, change DNS or create production credentials without the owner's decision.
+- Career facts live in `lib/website-claims`. The Applied Policy Systems repo keeps its own copy of the facts it shows; when a shared fact changes, change both copies.
 
 ## Maintain Memory Safely
 

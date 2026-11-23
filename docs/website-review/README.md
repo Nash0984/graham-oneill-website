@@ -80,7 +80,7 @@ The owner authorized **review with evidence limits** on 14 November 2026. This c
 ## Authorization and evidence boundary
 
 - Owner decision in chat: “Allow review with evidence limits.”
-- Use the retained [corpus](../software-evidence-corpus/README.md) and its [authoritative limitations](../software-evidence-corpus/00-start-here/scope-and-status.md). Do not promote inventory, preserved findings, source implementation or integrity checks into proof of execution, policy accuracy or production readiness.
+- Use the retained [corpus](https://github.com/Nash0984/apsllccode/blob/main/docs/software-evidence-corpus/README.md) and its [authoritative limitations](https://github.com/Nash0984/apsllccode/blob/main/docs/software-evidence-corpus/00-start-here/scope-and-status.md). Do not promote inventory, preserved findings, source implementation or integrity checks into proof of execution, policy accuracy or production readiness.
 - Missing local corpus bodies were restored with the documented restoration tool. It reported original-byte hash verification. This was preservation reuse, not new repository/archive research.
 - The original evidence-limited decision did not authorize restarting source research. Subsequent owner direction identified the original projects as better evaluation sources and resumed review with that context; targeted current-source checks support the website assessment, not a renewed exhaustive portfolio-mapping task. Real submissions, publishing, purchases and production writes remain unauthorized.
 - Material redesign and demo-coverage changes still require the owner's agreement with exact proposed scope and evidence.

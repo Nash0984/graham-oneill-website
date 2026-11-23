@@ -30,17 +30,12 @@ function listSourceFiles(directory) {
 
 const copyPaths = [
   ...listSourceFiles("artifacts/personal-portfolio/src"),
-  ...listSourceFiles("artifacts/applied-policy-systems/src"),
 ].sort();
 const outcomeCopyPaths = new Set([
   "artifacts/personal-portfolio/src/data/home.ts",
   "artifacts/personal-portfolio/src/data/cases.ts",
   "artifacts/personal-portfolio/src/data/resume-data.json",
   "artifacts/personal-portfolio/src/pages/home.tsx",
-  "artifacts/applied-policy-systems/src/content/proof.ts",
-  "artifacts/applied-policy-systems/src/pages/About.tsx",
-  "artifacts/applied-policy-systems/src/pages/Home.tsx",
-  "artifacts/applied-policy-systems/src/pages/Services.tsx",
 ]);
 
 const errors = [

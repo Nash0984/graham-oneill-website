@@ -50,7 +50,6 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
-    "@workspace/api-client-react": "workspace:*",
     "@workspace/website-claims": "workspace:*",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",

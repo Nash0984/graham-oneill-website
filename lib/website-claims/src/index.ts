@@ -142,7 +142,6 @@ export const CLAIMS = {
   "career.experience-years": ownerClaim("career.experience-years", "15 years", {
     numericValue: 15,
   }),
-  "career.aps-founded": ownerClaim("career.aps-founded", "March 2026"),
   "career.aps-range": ownerClaim("career.aps-range", "Mar 2026–Present", {
     formats: { years: "2026 to present" },
   }),

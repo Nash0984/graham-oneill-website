@@ -1,6 +1,6 @@
 # Editorial inventory: writing, appearances, and relationships
 
-**Checked November 21, 2026 (Eastern time). Internal working record; inclusion does not grant republication rights.** Start from the [project record](../../../PROJECT-RECORD.md), the [Writing inventory](../../../artifacts/personal-portfolio/src/data/writing.ts), the [claim register](../../../lib/website-claims/src/index.ts), and the [retained evidence cross-reference](../retained-evidence-cross-reference.md). The entries below distinguish the original publisher’s evidence from owner and portfolio statements.
+**Checked November 21, 2026 (Eastern time). Internal working record; inclusion does not grant republication rights.** Start from the [project record](https://github.com/Nash0984/apsllccode/blob/main/PROJECT-RECORD.md), the [Writing inventory](../../../artifacts/personal-portfolio/src/data/writing.ts), the [claim register](../../../lib/website-claims/src/index.ts), and the [retained evidence cross-reference](../retained-evidence-cross-reference.md). The entries below distinguish the original publisher’s evidence from owner and portfolio statements.
 
 ## Published writing, reports, and credit
 
