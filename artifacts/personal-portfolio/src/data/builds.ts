@@ -37,6 +37,9 @@ export interface Build {
   linkLabel?: string;
 }
 
+/** The repositories below are private. While false, the site lists the reviewed files without linking to them. */
+export const CODE_IS_PUBLIC = false;
+
 const JAWN = 'https://github.com/Nash0984/jawnarch/blob/a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89';
 const SNAP = 'https://github.com/Nash0984/income-verification-screens/blob/0e00bf4b95c84a1f46c39fe9ca4471e2c8f2ed7b';
 const QC = 'https://github.com/Nash0984/qc_platform/blob/d605b31cdedf801409908c7721b84c933fe98e2f';
@@ -105,7 +108,7 @@ export const BUILDS: Build[] = [
     ],
     sources: [
       { label: 'Consent, signatures and separate reviewer', href: `${JAWN}/artifacts/jawn-vita-efile-diy/server/filing/consentSignature.service.ts#L1-L497` },
-      { label: 'Tenant-bound queue claims', href: `${JAWN}/artifacts/jawn-vita-efile-diy/server/filing/eFileQueueService.ts#L432-L567` },
+      { label: 'Agency-bound queue claims', href: `${JAWN}/artifacts/jawn-vita-efile-diy/server/filing/eFileQueueService.ts#L432-L567` },
       { label: 'Site and volunteer operations', href: `${JAWN}/artifacts/jawn-vita-efile-diy/server/compliance/operations.routes.ts#L1-L371` },
       { label: 'Transmission client and its gaps', href: `${JAWN}/artifacts/jawn-vita-efile-diy/server/filing/mefTransmission.service.ts#L1-L627` },
     ],
@@ -132,7 +135,7 @@ export const BUILDS: Build[] = [
       { title: 'Build in the comparison group', choice: 'Randomized, blinded comparison cases ride along with flagged ones.', tradeoff: 'Reviewer time spent on unflagged cases, which is how you learn whether the flags mean anything.' },
     ],
     boundary: [
-      'Synthetic data only. 16 policy figures are source-checked; some Kansas period rules and agency scanner approval remain unresolved.',
+      'Fictional sample data only. 16 policy figures are source-checked; some Kansas period rules and agency scanner approval remain unresolved.',
       'No empirical accuracy or performance claims.',
       'The learned rules are a model. The separate churn index in JAWN is a hand-weighted heuristic, and I keep them apart.',
     ],

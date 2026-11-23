@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { Link } from 'wouter';
 import { ArrowUpRight } from 'lucide-react';
-import { BUILDS, THREADS, type Build } from '@/data/builds';
+import { BUILDS, CODE_IS_PUBLIC, THREADS, type Build } from '@/data/builds';
 import { DEMOS } from '@/components/software-demos';
 
 type Lens = 'flow' | 'decisions' | 'boundary' | 'try';
@@ -125,15 +126,21 @@ export function SoftwareAtlas({ headingLevel = 'h3' }: { headingLevel?: 'h2' | '
         </div>
 
         <div className="atlas-sources">
-          <span className="sources-label">Read the code</span>
+          <span className="sources-label">{CODE_IS_PUBLIC ? 'Read the code' : 'Code reviewed'}</span>
           <ul>
             {[...b.sources, ...(b.href && b.linkLabel ? [{ label: b.linkLabel, href: b.href }] : [])].map((s) => (
               <li key={s.href}>
-                <a href={s.href} data-testid={`link-source-${b.id}`}>{s.label}<ArrowUpRight size={14} aria-hidden="true" /></a>
+                {CODE_IS_PUBLIC
+                  ? <a href={s.href} data-testid={`link-source-${b.id}`}>{s.label}<ArrowUpRight size={14} aria-hidden="true" /></a>
+                  : s.label}
               </li>
             ))}
           </ul>
-          <p className="sources-note">Links are pinned to the reviewed commit. Some repositories may require access.</p>
+          <p className="sources-note">
+            {CODE_IS_PUBLIC
+              ? 'Links are pinned to the reviewed commit.'
+              : <>The code is in private repositories. It’s available on request through my <Link href="/contact">contact page</Link>.</>}
+          </p>
         </div>
       </section>
     </div>

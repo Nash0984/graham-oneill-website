@@ -21,3 +21,15 @@ test('the page template carries valid Person structured data with no personal em
   assert.equal(person.url, 'https://grahamoneill.com/');
   assert.doesNotMatch(match[1], /@gmail\.com|graham@appliedpolicysystems\.com/);
 });
+
+test('every page asks browsers to keep using HTTPS for six months', () => {
+  assert.match(read('../public/_headers'), /^\/\*\n  Strict-Transport-Security: max-age=15552000$/m);
+});
+
+test('private repositories are listed without links until they are made public', async () => {
+  const { BUILDS, CODE_IS_PUBLIC } = await import('../src/data/builds.ts');
+  const atlas = read('../src/components/software-atlas.tsx');
+  assert.equal(CODE_IS_PUBLIC, false);
+  assert.ok(BUILDS.every((build) => build.sources.length > 0));
+  assert.match(atlas, /available on request through my <Link href="\/contact">contact page<\/Link>/);
+});
