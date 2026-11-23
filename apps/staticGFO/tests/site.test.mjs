@@ -120,7 +120,7 @@ test("pages show only the public address, kept out of Cloudflare email scramblin
 });
 
 test("pages spell Resume without accent marks", () => {
-  for (const file of allPages) assert.doesNotMatch(read(file), /Résumé|résumé/, `${file} spells Resume with accents`);
+  for (const file of allPages) assert.doesNotMatch(read(file), /r\u00e9sum\u00e9/i, `${file} spells Resume with accents`);
 });
 
 test("no page, stylesheet or header rule requests Google Fonts; font files are on the site", () => {

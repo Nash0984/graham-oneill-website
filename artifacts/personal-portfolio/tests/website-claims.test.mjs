@@ -100,7 +100,7 @@ test("unresolved claims cannot be used in public website copy", () => {
   }
 });
 
-test("explicit placeholders are allowed only in résumé copy", () => {
+test("explicit placeholders are allowed only in resume copy", () => {
   const claim = getClaim("results.bdt-benefit-programs");
   const original = {
     status: claim.status,
@@ -117,7 +117,7 @@ test("explicit placeholders are allowed only in résumé copy", () => {
 
     assert.ok(
       validatePublicClaim("results.bdt-benefit-programs").some((error) =>
-        error.includes("résumé-only placeholder"),
+        error.includes("resume-only placeholder"),
       ),
     );
     assert.deepEqual(

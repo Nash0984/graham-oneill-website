@@ -48,7 +48,7 @@ test('home and work both present the software, with the empty-state guard kept',
   assert.match(work, /filterCases\(CASES, topic, q\)/);
 });
 
-test('homepage keeps the approved headline and paths to work, software and résumé', () => {
+test('homepage keeps the approved headline and paths to work, software and resume', () => {
   const home = readFileSync(new URL('../src/pages/home.tsx', import.meta.url), 'utf8');
   assert.match(home, /I make <em>complex public programs<\/em> easier to use—and easier to run\./);
   assert.match(home, /I also write code/);

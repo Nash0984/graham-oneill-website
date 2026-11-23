@@ -1,6 +1,6 @@
-# Résumé evidence
+# Resume evidence
 
-Check current résumé wording against its evidence map and the shared website
+Check current resume wording against its evidence map and the shared website
 claim register:
 
 ```sh
@@ -16,9 +16,9 @@ pnpm --filter @workspace/personal-portfolio resume:evidence-report
 The report is written to `generated-artifacts/resume-evidence.html` at the
 workspace root, outside the public website and excluded from Git and deployment.
 The usual `resume:generate` workflow also refreshes this report whenever it
-regenerates the résumé PDF and DOCX. The regular project checks refresh it too.
+regenerates the resume PDF and DOCX. The regular project checks refresh it too.
 Running `pnpm test` also regenerates it. Open the file in a browser to read, share, or print it to PDF. It
-contains résumé contact details, so review it before sharing.
+contains resume contact details, so review it before sharing.
 
 For a different location, run from the workspace root:
 
@@ -29,13 +29,13 @@ pnpm --filter @workspace/personal-portfolio resume:check-evidence --report ../..
 Custom output paths are relative to the command's working directory (the
 portfolio directory when using `pnpm --filter`). The format is always HTML.
 Without `--report`, the evidence check only prints its existing terminal review;
-the routine résumé generation workflow still saves the report automatically.
+the routine resume generation workflow still saves the report automatically.
 
-Every run reads current résumé data, evidence entries, and shared claim records.
+Every run reads current resume data, evidence entries, and shared claim records.
 The report includes exact resolved wording, whole-statement evidence statuses,
 evidence bases, and supporting shared facts with their individual statuses,
-source links, scope notes, and review dates. Pending résumé entries and pending
-shared facts are shown separately; shared pending facts not used by the résumé
+source links, scope notes, and review dates. Pending resume entries and pending
+shared facts are shown separately; shared pending facts not used by the resume
 are explicitly labeled. Owner-reported statements are not upgraded simply
 because some supporting facts have public sources.
 

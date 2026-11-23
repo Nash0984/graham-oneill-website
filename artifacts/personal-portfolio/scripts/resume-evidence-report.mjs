@@ -62,7 +62,7 @@ export function renderResumeEvidenceReport(resume, evidence, { generatedAt = new
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Résumé evidence report</title>
+<title>Resume evidence report</title>
 <style>
 body{font:16px/1.6 system-ui,sans-serif;color:#17212b;background:#fff;max-width:900px;margin:2rem auto;padding:0 1.25rem}
 h1,h2,h3{line-height:1.3}h2{border-bottom:2px solid #d4dce3;padding-bottom:.4rem}
@@ -89,15 +89,15 @@ a::after{content:" (" attr(href) ")";overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<h1>Résumé evidence report</h1>
-<p>Generated: ${escapeHtml(generatedAt.toISOString())}. Evidence check passed for ${rows.length} résumé entries.</p>
-<p>This is a snapshot of the current résumé wording, evidence map, and shared claim register, not an independent audit or live verification.
+<h1>Resume evidence report</h1>
+<p>Generated: ${escapeHtml(generatedAt.toISOString())}. Evidence check passed for ${rows.length} resume entries.</p>
+<p>This is a snapshot of the current resume wording, evidence map, and shared claim register, not an independent audit or live verification.
 Owner-reported claims rely on the owner's account. Source-verified labels reflect the recorded evidence basis;
 public sources may support program results without verifying personal attribution.
 Pending claims still require confirmation; placeholders are not established facts.</p>
-<p>Entry labels describe whole résumé statements. Supporting shared facts retain their own statuses, source scope, and last-review dates.
+<p>Entry labels describe whole resume statements. Supporting shared facts retain their own statuses, source scope, and last-review dates.
 A supporting source does not upgrade an owner-reported statement.
-Generation time is not a new evidence review. Contact details from the résumé are included; review before sharing.</p>
+Generation time is not a new evidence review. Contact details from the resume are included; review before sharing.</p>
 <nav aria-label="Report sections">${groups.map(([id, title]) =>
     `<a href="#${id}">${title}</a>`).join("\n")}<a href="#shared-pending">Shared pending confirmations</a></nav>
 ${groups.map(([id, title]) => {
@@ -105,20 +105,20 @@ ${groups.map(([id, title]) => {
     return `<section id="${id}"><h2>${title} (${claims.length})</h2>
 ${claims.length ? claims.map((claim) => `<article>
 <h3>${escapeHtml(claim.path)}</h3>
-<p class="claim-status">Résumé evidence status: <strong>${LABELS[claim.status]}</strong></p>
+<p class="claim-status">Resume evidence status: <strong>${LABELS[claim.status]}</strong></p>
 <blockquote>${escapeHtml(claim.text)}</blockquote>
 <p><strong>Evidence basis:</strong> ${escapeHtml(claim.basis)}</p>
 ${claim.references.length ? `<h4>Supporting shared facts</h4><ul>${claim.references.map(renderSharedClaim).join("\n")}</ul>` : "<p>No shared claim references; the evidence basis above is the recorded support.</p>"}
 </article>`).join("\n") : "<p>None recorded.</p>"}</section>`;
   }).join("\n")}
 <section id="shared-pending"><h2>Shared pending confirmations (${pending.length})</h2>
-<p class="pending-intro">This section includes pending facts across the shared register, including those not used in this résumé.</p>
+<p class="pending-intro">This section includes pending facts across the shared register, including those not used in this resume.</p>
 ${pending.length ? `<ul>${pending.map(({ id }) => {
     const usedAt = rows.filter((row) => row.references.some((record) => record.id === id)).map((row) => row.path);
-    return `<li class="pending-entry"><p class="pending-usage">${usedAt.length ? `Used in this résumé: ${escapeHtml(usedAt.join(", "))}` : "Not used in this résumé."}</p><ul>${renderSharedClaim(CLAIMS[id])}</ul></li>`;
+    return `<li class="pending-entry"><p class="pending-usage">${usedAt.length ? `Used in this resume: ${escapeHtml(usedAt.join(", "))}` : "Not used in this resume."}</p><ul>${renderSharedClaim(CLAIMS[id])}</ul></li>`;
   }).join("\n")}</ul>` : "<p>None recorded.</p>"}</section>
 <footer><p>Regenerate from the repository with <code>pnpm --filter @workspace/personal-portfolio resume:evidence-report</code>.
-Inputs: résumé data, résumé evidence map, and shared website claim register. This generated file is not maintained by hand.</p></footer>
+Inputs: resume data, resume evidence map, and shared website claim register. This generated file is not maintained by hand.</p></footer>
 </body>
 </html>
 `;

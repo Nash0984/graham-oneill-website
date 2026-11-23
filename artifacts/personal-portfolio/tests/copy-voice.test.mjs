@@ -36,7 +36,7 @@ test('portfolio metadata keeps neutral labels and page-specific descriptions', (
   assert.equal(new Set(descriptions).size, descriptions.length, 'each page should have its own description');
 });
 
-test('portfolio résumé and contact narrative keep Graham’s first-person voice', () => {
+test('portfolio resume and contact narrative keep Graham’s first-person voice', () => {
   assert.match(resume, /Read my <Link href="\/work">case studies and software notes<\/Link>/);
   assert.match(contact, /I’m glad to hear about roles, collaborations or questions/);
   assert.match(contact, /Please don’t send tax returns or sensitive household information/);
@@ -76,6 +76,22 @@ test('portfolio shows only the public contact address', () => {
   for (const [name, source] of Object.entries({ home, work, writing, resume, contact, site, resumeData: JSON.stringify(resumeData) })) {
     for (const [address] of source.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)) {
       assert.equal(address, EMAIL, `${name} shows ${address}`);
+    }
+  }
+});
+
+test('portfolio source spells Resume without accent marks', async () => {
+  // Owner rule: the sites write "Resume", never the accented spelling.
+  const { readdirSync, statSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const root = new URL('..', import.meta.url).pathname;
+  const pending = ['src', 'index.html', 'scripts'];
+  while (pending.length) {
+    const path = join(root, pending.pop());
+    if (statSync(path).isDirectory()) {
+      for (const name of readdirSync(path)) pending.push(join(path, name).slice(root.length));
+    } else if (/\.(tsx?|mjs|json|html|css|md)$/.test(path)) {
+      assert.doesNotMatch(readFileSync(path, 'utf8'), /r\u00e9sum\u00e9/i, `${path} spells Resume with accents`);
     }
   }
 });

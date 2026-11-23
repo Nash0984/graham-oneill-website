@@ -696,7 +696,7 @@ export function validatePublicClaim(
     errors.push(`Public copy uses a claim that needs confirmation: ${id}.`);
   }
   if (record.status === "placeholder" && !options.allowPlaceholder) {
-    errors.push(`Public copy uses a résumé-only placeholder: ${id}.`);
+    errors.push(`Public copy uses a resume-only placeholder: ${id}.`);
   }
   if (
     record.status === "source_verified" &&

@@ -59,7 +59,8 @@ export default function Work() {
                     data-testid={`radio-filter-${t.value}`}
                   />
                   <span>{t.label}</span>
-                  <span className="count" aria-label={`${counts[t.value] ?? 0} case studies`}>{counts[t.value] ?? 0}</span>
+                  <span className="count" aria-hidden="true">{counts[t.value] ?? 0}</span>
+                  <span className="sr-only">{`${counts[t.value] ?? 0} ${(counts[t.value] ?? 0) === 1 ? 'case study' : 'case studies'}`}</span>
                 </label>
               ))}
             </div>

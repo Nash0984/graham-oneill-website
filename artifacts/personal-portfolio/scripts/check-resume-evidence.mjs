@@ -34,7 +34,7 @@ if (errors.length) {
   console.log(`Resume evidence check passed for ${evidence.claims.length} claims.`);
   const ownerReported = getOwnerReportedResumeClaims(resume, evidence);
   if (ownerReported.length) {
-    console.log(`Owner-reported résumé claims (${ownerReported.length}):`);
+    console.log(`Owner-reported resume claims (${ownerReported.length}):`);
     for (const claim of ownerReported) {
       console.log(`- ${claim.path}: ${claim.text}`);
       console.log(`  Evidence basis: ${claim.basis}`);
@@ -57,6 +57,6 @@ if (errors.length) {
 
   if (values.report !== undefined) {
     const reportPath = writeResumeEvidenceReport(resume, evidence, values.report);
-    console.log(`Résumé evidence report saved to ${reportPath}`);
+    console.log(`Resume evidence report saved to ${reportPath}`);
   }
 }

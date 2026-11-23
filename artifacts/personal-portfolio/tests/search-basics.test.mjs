@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { PORTFOLIO_METADATA } from '../src/data/site.ts';
+
+const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+
+test('the sitemap lists every public page and robots.txt points to it', () => {
+  const sitemap = read('../public/sitemap.xml');
+  const listed = [...sitemap.matchAll(/<loc>https:\/\/grahamoneill\.com(\/[^<]*)<\/loc>/g)].map(([, path]) => path);
+  assert.deepEqual(listed.sort(), Object.keys(PORTFOLIO_METADATA.pages).sort());
+  assert.match(read('../public/robots.txt'), /^Sitemap: https:\/\/grahamoneill\.com\/sitemap\.xml$/m);
+});
+
+test('the page template carries valid Person structured data with no personal email', () => {
+  const html = read('../index.html');
+  const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(match, 'index.html should include JSON-LD');
+  const person = JSON.parse(match[1]);
+  assert.equal(person['@type'], 'Person');
+  assert.equal(person.url, 'https://grahamoneill.com/');
+  assert.doesNotMatch(match[1], /@gmail\.com|graham@appliedpolicysystems\.com/);
+});

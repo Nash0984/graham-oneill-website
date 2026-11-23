@@ -90,8 +90,10 @@ export function CountUp({
   }, [seen, value]);
   const done = n === null || n === value;
   return (
-    <span ref={ref} className="num" aria-label={finalText}>
+    <span ref={ref} className="num">
       <span aria-hidden="true">{done ? finalText : `${prefix}${n.toLocaleString('en-US')}${suffix}`}</span>
+      {/* A plain span cannot carry aria-label, so screen readers get the final number as hidden text. */}
+      <span className="sr-only">{finalText}</span>
     </span>
   );
 }

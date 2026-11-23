@@ -124,6 +124,6 @@ if (errors.length) {
     evidence,
     path.join(workspaceRoot, "generated-artifacts/resume-evidence.html"),
   );
-  console.log(`Refreshed private résumé evidence report at ${reportPath}.`);
+  console.log(`Refreshed private resume evidence report at ${reportPath}.`);
   console.log(`Source-verified outcomes must be manually reviewed within ${OUTCOME_REVIEW_WINDOW_DAYS} days. This checks recorded dates, not live sources.`);
 }

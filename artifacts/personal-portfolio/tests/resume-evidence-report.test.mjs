@@ -57,7 +57,7 @@ test("report regenerates wording and basis rather than using an old snapshot", (
   assert.ok(!html.includes(resume.headline));
 });
 
-test("pending shared facts cannot be hidden behind a verified résumé label", () => {
+test("pending shared facts cannot be hidden behind a verified resume label", () => {
   const record = CLAIMS["results.sunbucks-households"];
   const original = structuredClone(record);
   try {
@@ -68,7 +68,7 @@ test("pending shared facts cannot be hidden behind a verified résumé label", (
     assert.match(pendingSection, /roles\[1\]\.bullets\[1\]/);
     assert.match(pendingSection, /Pending confirmation/);
     assert.match(pendingSection, /Confirm the household count/);
-    assert.match(html, /Used in this résumé: roles\[1\]\.bullets\[1\]/);
+    assert.match(html, /Used in this resume: roles\[1\]\.bullets\[1\]/);
     assert.match(html, /Source-verified claims \(1\)/);
   } finally {
     for (const key of Object.keys(record)) delete record[key];
@@ -76,7 +76,7 @@ test("pending shared facts cannot be hidden behind a verified résumé label", (
   }
 });
 
-test("unused shared placeholders are explicitly pending and outside the résumé", () => {
+test("unused shared placeholders are explicitly pending and outside the resume", () => {
   const record = CLAIMS["results.navigator-cohort-year"];
   const original = structuredClone(record);
   try {
@@ -90,7 +90,7 @@ test("unused shared placeholders are explicitly pending and outside the résumé
     record.reviewQuestion = "Confirm the cohort year.";
     const html = render();
     assert.match(html, /Pending placeholder/);
-    assert.match(html, /Not used in this résumé/);
+    assert.match(html, /Not used in this resume/);
     assert.match(html, /Confirm the cohort year/);
     assert.match(html, /Pending claims \(0\)/);
   } finally {
@@ -110,7 +110,7 @@ test("entry-level pending and placeholder statuses appear in the pending section
   }
 });
 
-test("unreviewed or stale résumé data cannot produce a report", () => {
+test("unreviewed or stale resume data cannot produce a report", () => {
   const copy = structuredClone(resume);
   copy.headline = "Unreviewed change";
   assert.throws(() => render(copy), /Cannot generate evidence report/);
@@ -159,7 +159,7 @@ test("CLI writes current standalone HTML, replaces old output, and keeps termina
   const first = check("--report", output);
   assert.equal(first.status, 0, first.stderr);
   assert.match(first.stdout, /Resume evidence check passed/);
-  assert.match(first.stdout, /Résumé evidence report saved/);
+  assert.match(first.stdout, /Resume evidence report saved/);
   assert.match(fs.readFileSync(output, "utf8"), /<!doctype html>/);
   fs.writeFileSync(output, "Old report");
   const second = check("--report", output);
@@ -167,7 +167,7 @@ test("CLI writes current standalone HTML, replaces old output, and keeps termina
   assert.ok(fs.readFileSync(output, "utf8").includes(resolveClaimReferences(resume).headline.replaceAll("&", "&amp;")));
   const terminal = check();
   assert.equal(terminal.status, 0, terminal.stderr);
-  assert.match(terminal.stdout, /Owner-reported résumé claims/);
+  assert.match(terminal.stdout, /Owner-reported resume claims/);
   assert.doesNotMatch(terminal.stdout, /report saved/);
 });
 

@@ -381,7 +381,7 @@ async function main() {
   fs.writeFileSync(path.join(outputDir, "graham-oneill-resume.docx"), docxBuffer);
   writeResumeEvidenceReport(sourceData, evidence, reportPath);
   console.log(`Generated one-page PDF and DOCX; PDF content ends at ${Math.ceil(finalY)}pt.`);
-  console.log(`Generated private résumé evidence report at ${reportPath}.`);
+  console.log(`Generated private resume evidence report at ${reportPath}.`);
 }
 
 main().catch((error) => {
