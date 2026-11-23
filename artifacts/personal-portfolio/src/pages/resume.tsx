@@ -10,7 +10,7 @@ export default function Resume() {
   return (
     <>
       <header className="page-head resume-head">
-        <p className="eyebrow">Résumé</p>
+        <p className="eyebrow">Resume</p>
         <h1>{resumeContent.name}</h1>
         <p className="resume-role">{resumeContent.headline}</p>
         <p className="meta resume-contact">
@@ -28,7 +28,7 @@ export default function Resume() {
         links to the source material and examples you can try.
       </p>
 
-      <nav className="resume-downloads" aria-label="Résumé downloads">
+      <nav className="resume-downloads" aria-label="Resume downloads">
         <a
           className="button"
           href={`${baseUrl}downloads/graham-oneill-resume.pdf`}
@@ -36,7 +36,7 @@ export default function Resume() {
           target="_blank"
           rel="noreferrer"
         >
-          <Download size={17} aria-hidden="true" /> Download résumé (PDF)
+          <Download size={17} aria-hidden="true" /> Download resume (PDF)
         </a>
         <a
           className="button secondary"
@@ -45,7 +45,7 @@ export default function Resume() {
           target="_blank"
           rel="noreferrer"
         >
-          <Download size={17} aria-hidden="true" /> Download résumé (Word)
+          <Download size={17} aria-hidden="true" /> Download resume (Word)
         </a>
       </nav>
 

@@ -9,7 +9,7 @@ export const NAV = [
   { href: '/', label: 'Home', key: 'home' },
   { href: '/work', label: 'Work', key: 'work' },
   { href: '/writing', label: 'Writing', key: 'writing' },
-  { href: '/resume', label: 'Résumé', key: 'resume' },
+  { href: '/resume', label: 'Resume', key: 'resume' },
   { href: '/contact', label: 'Contact', key: 'contact' },
 ] as const;
 
@@ -32,9 +32,9 @@ export const META = {
       'Find reports I wrote, edited or contributed to, alongside my advisory service, talks and interviews on tax and public benefits.',
   },
   resume: {
-    title: 'Résumé',
+    title: 'Resume',
     description:
-      'Browse my roles, software and policy experience, and public service. My résumé is available as a PDF or Word document.',
+      'Browse my roles, software and policy experience, and public service. My resume is available as a PDF or Word document.',
   },
   contact: {
     title: 'Contact',

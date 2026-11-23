@@ -5,6 +5,7 @@ import { CASES, MORE_WORK, TOPICS, type CaseStudy, type Topic } from '@/data/cas
 import { filterCases } from '@/data/filter-cases';
 import { CaseCard } from '@/components/case-card';
 import { Reveal } from '@/components/motion';
+import { JawnName } from '@/components/jawn-name';
 import { SoftwareAtlas } from '@/components/software-atlas';
 
 export default function Work() {
@@ -109,7 +110,7 @@ export default function Work() {
         <p className="eyebrow">Software</p>
         <h2 id="software-title">From the policy work to the code</h2>
         <div className="crosswalk">
-          <p><strong>Referrals from tax sites.</strong> I built consent into the tax-to-benefits screening path. Agreeing to share information is separate from getting an estimate or enrolling.</p>
+          <p><strong>Referrals from tax sites.</strong> I built consent into the tax-to-benefits screening path in <JawnName punctuation="." /> Agreeing to share information is separate from getting an estimate or enrolling.</p>
           <p><strong>Quality control.</strong> I worked on ways to direct a reviewer’s attention without letting a score become a finding. The reviewer still checks the evidence.</p>
           <p><strong>Explaining SNAP.</strong> I built a calculator that shows the rule and date behind a step, so a reviewer can see why an estimate changed.</p>
         </div>

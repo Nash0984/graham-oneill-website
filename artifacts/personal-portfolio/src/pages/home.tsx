@@ -100,12 +100,12 @@ export default function Home() {
 
       <Reveal as="section" className="cta" aria-labelledby="cta-title">
         <h2 id="cta-title">Hiring or looking for a collaborator?</h2>
-        <p>My résumé puts the roles and dates in one place. If the work looks relevant, tell me what your team is trying to improve.</p>
+        <p>My resume puts the roles and dates in one place. If the work looks relevant, tell me what your team is trying to improve.</p>
         <div className="actions">
           <Link className="button" href="/contact" data-testid="link-cta-contact">
             Get in touch <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
           </Link>
-          <Link className="button secondary" href="/resume">View my résumé</Link>
+          <Link className="button secondary" href="/resume">View my resume</Link>
         </div>
       </Reveal>
     </>

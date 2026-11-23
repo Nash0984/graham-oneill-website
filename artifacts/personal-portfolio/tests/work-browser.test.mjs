@@ -302,3 +302,41 @@ test('late fonts do not pull a visitor back after keyboard scrolling', async () 
     await page.close();
   }
 });
+
+for (const width of [320, 390, 768, 1280]) {
+  test(`JAWN name tooltip supports keyboard, pointer, and touch at ${width}px`, async () => {
+    const page = await browser.newPage({ viewport: { width, height: 844 }, hasTouch: true });
+    page.setDefaultTimeout(5_000);
+    try {
+      await page.goto(`${baseURL}/work`);
+      const trigger = page.getByRole('button', { name: 'About JAWN', exact: true });
+      await trigger.scrollIntoViewIfNeeded();
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+
+      await trigger.focus();
+      const tooltip = page.getByRole('tooltip');
+      await tooltip.waitFor({ state: 'visible' });
+      assert.match(await tooltip.innerText(), /Joint Access Welfare Net/);
+      assert.match(await tooltip.innerText(), /IEE is the shared eligibility and casework core/);
+      assert.equal(await trigger.getAttribute('aria-describedby'), await tooltip.getAttribute('id'));
+
+      await page.keyboard.press('Escape');
+      await tooltip.waitFor({ state: 'hidden' });
+      await trigger.blur();
+      await page.mouse.move(0, 0);
+      await trigger.hover();
+      await tooltip.waitFor({ state: 'visible' });
+      const bounds = await page.locator('.jawn-context-note').boundingBox();
+      assert.ok(bounds && bounds.x >= 0 && bounds.x + bounds.width <= width);
+
+      await page.keyboard.press('Escape');
+      await page.mouse.move(0, 0);
+      await trigger.tap();
+      await tooltip.waitFor({ state: 'visible' });
+      await trigger.tap();
+      await tooltip.waitFor({ state: 'hidden' });
+    } finally {
+      await page.close();
+    }
+  });
+}
