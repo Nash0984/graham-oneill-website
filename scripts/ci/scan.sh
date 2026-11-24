@@ -8,7 +8,7 @@ if [[ "${CF_PAGES:-}" != "1" ]]; then
 fi
 
 # Apache-2.0. Matches the scanner shipped by the reviewed Trivy action update.
-version="0.70.0"
+version="0.76.2"
 archive="trivy_${version}_Linux-64bit.tar.gz"
 tools="$(mktemp -d "${TMPDIR:-/tmp}/aps-ci-trivy.XXXXXX")"
 trap 'rm -rf "$tools"' EXIT
