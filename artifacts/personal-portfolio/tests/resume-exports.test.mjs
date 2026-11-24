@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { readPdfText, readZipEntry } from "./document-text.mjs";
 import {
   claimsNeedingConfirmation,
   getClaim,
@@ -184,14 +184,12 @@ test("generated Word resume is a valid ZIP-based DOCX package", () => {
   assert.ok(docx.length > 5_000);
 });
 
-test("PDF and Word exports contain all resume content from the source data", () => {
+test("PDF and Word exports contain all resume content from the source data", async () => {
   const downloadsDir = path.join(artifactDir, "public/downloads");
   const pdfPath = path.join(downloadsDir, "graham-oneill-resume.pdf");
   const docxPath = path.join(downloadsDir, "graham-oneill-resume.docx");
-  const pdfText = execFileSync("pdftotext", [pdfPath, "-"], { encoding: "utf8" });
-  const docxXml = execFileSync("unzip", ["-p", docxPath, "word/document.xml"], {
-    encoding: "utf8",
-  });
+  const pdfText = await readPdfText(pdfPath);
+  const docxXml = readZipEntry(docxPath, "word/document.xml");
   const docxText = decodeXmlEntities(
     [...docxXml.matchAll(/<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>/g)]
       .map((match) => match[1])

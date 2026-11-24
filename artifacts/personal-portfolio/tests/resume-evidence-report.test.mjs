@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { CLAIMS, resolveClaimReferences } from "@workspace/website-claims";
 import { chromium } from "playwright";
 import { chromiumExecutablePath } from "./chromium-path.mjs";
+import { readPdfWordBoxes } from "./document-text.mjs";
 import {
   renderResumeEvidenceReport,
   writeResumeEvidenceReport,
@@ -184,22 +185,7 @@ test("CLI fails visibly on missing paths, unknown options, and unwritable destin
 
 // Inspect the actual paginated PDF, not screen bounding boxes: print layout can
 // move an otherwise intact entry or clip text without changing the screen DOM.
-function pdfPages(pdfPath) {
-  const xml = execFileSync("pdftotext", ["-bbox", pdfPath, "-"], {
-    encoding: "utf8",
-    maxBuffer: 10 * 1024 * 1024,
-  });
-  return [...xml.matchAll(/<page width="([^"]+)" height="([^"]+)">([\s\S]*?)<\/page>/g)]
-    .map(([, width, height, content]) => ({
-      width: Number(width),
-      height: Number(height),
-      words: [...content.matchAll(/<word xMin="([^"]+)" yMin="([^"]+)" xMax="([^"]+)" yMax="([^"]+)">([\s\S]*?)<\/word>/g)]
-        .map(([, xMin, yMin, xMax, yMax, text]) => ({
-          xMin: Number(xMin), yMin: Number(yMin),
-          xMax: Number(xMax), yMax: Number(yMax), text,
-        })),
-    }));
-}
+const pdfPages = readPdfWordBoxes;
 
 test("A4 and Letter PDFs keep fitting entries together and paginate oversized evidence without loss", async (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "resume-report-print-"));
@@ -253,7 +239,7 @@ test("A4 and Letter PDFs keep fitting entries together and paginate oversized ev
         assert.equal(await page.locator("nav").isVisible(), false);
         const pdfPath = path.join(dir, `${format}.pdf`);
         await page.pdf({ path: pdfPath, format, printBackground: false, displayHeaderFooter: false });
-        const pages = pdfPages(pdfPath);
+        const pages = await pdfPages(pdfPath);
         assert.ok(pages.length > 5, "fixture must exercise many page boundaries");
         const pageOf = (text) => pages.findIndex(({ words }) => words.some((word) => word.text === text));
         const expectPresent = (text) => {
