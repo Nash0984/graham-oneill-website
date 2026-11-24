@@ -2,6 +2,7 @@ import path from 'path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
+import { publicClaimsOnly } from '../../lib/website-claims/vite-public-claims.ts';
 import { staticPageMetadata } from '../../lib/website-metadata/vite-page-metadata.ts';
 import { PORTFOLIO_METADATA } from './src/data/site.ts';
 
@@ -17,6 +18,7 @@ const basePath = process.env.BASE_PATH || '/';
 export default defineConfig({
   base: basePath,
   plugins: [
+    publicClaimsOnly(),
     react(),
     tailwindcss(),
     staticPageMetadata(PORTFOLIO_METADATA),

@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { chromium } from 'playwright';
 import { build, preview } from 'vite';
-import { APS_METADATA } from '../../applied-policy-systems/src/content/page-metadata.ts';
 import { PORTFOLIO_METADATA } from '../src/data/site.ts';
 import { chromiumExecutablePath } from './chromium-path.mjs';
 
@@ -17,13 +16,6 @@ const sites = [
     metadata: PORTFOLIO_METADATA,
     paths: ['/', '/work', '/writing', '/resume', '/contact'],
     navigationPath: '/work',
-  },
-  {
-    root: fileURLToPath(new URL('../../applied-policy-systems/', import.meta.url)),
-    name: 'APS',
-    metadata: APS_METADATA,
-    paths: ['/', '/services', '/about', '/demos', '/contact', '/privacy', '/terms'],
-    navigationPath: '/services',
   },
 ];
 

@@ -30,11 +30,8 @@ minimumReleaseAge: 1440
 packages:
   - artifacts/*
   - lib/*
-  - lib/integrations/*
   - scripts
-  - apps/mailer
   - apps/staticGFO
-  - packages/*
 
 catalog:
   '@tailwindcss/vite': ^4.3.5
@@ -63,7 +60,7 @@ autoInstallPeers: false
 
 # Which packages may run install scripts (pnpm 10.26 allowBuilds; replaces
 # onlyBuiltDependencies). The false entries stay off, as before: builds and
-# tests pass without them on Cloudflare Pages and Semaphore. Listing them
+# tests pass without them on Cloudflare Pages. Listing them
 # records that decision and removes pnpm's "Ignored build scripts" warning.
 allowBuilds:
   '@swc/core': true

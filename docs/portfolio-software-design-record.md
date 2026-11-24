@@ -2,7 +2,7 @@
 
 ## Status qualification — 14 November 2026 review
 
-This is a preserved implementation/design checkpoint, not proof that the original exhaustive software assessment or the current two-site review is complete. The older “completed capability atlas” description below overstates that assessment's recorded status; use the corpus's [authoritative limitations](software-evidence-corpus/00-start-here/scope-and-status.md). Historical test counts and source identities below describe that checkpoint, not a newly executed or independently approved review.
+This is a preserved implementation/design checkpoint, not proof that the original exhaustive software assessment or the current two-site review is complete. The older “completed capability atlas” description below overstates that assessment's recorded status; use the corpus's [authoritative limitations](https://github.com/Nash0984/apsllccode/blob/main/docs/software-evidence-corpus/00-start-here/scope-and-status.md). Historical test counts and source identities below describe that checkpoint, not a newly executed or independently approved review.
 
 The current [website review](website-review/README.md) challenges this implementation rather than presuming it was correct. In particular, the locally scripted illustrations are openly disclosed but do **not** satisfy the owner's requirement for working demonstrations from real applications. Four explorer cards do not settle product boundaries or exhaust the authored work. Current inspection found 15 displayed source links; the older count of 14 below is historical. Source links resolving to retained Git objects do not establish anonymous access, UI fidelity or execution.
 
@@ -33,7 +33,7 @@ The known problem calls for implementation, not another speculative design works
 
 ## Evidence
 
-The completed [capability atlas](software-capability-review/atlas.md) and [pinned source list](software-capability-review/sources.md) are the factual foundation. Earlier implementation details remain in that review rather than being discarded.
+The completed [capability atlas](https://github.com/Nash0984/apsllccode/blob/main/docs/software-capability-review/atlas.md) and [pinned source list](https://github.com/Nash0984/apsllccode/blob/main/docs/software-capability-review/sources.md) are the factual foundation. Earlier implementation details remain in that review rather than being discarded.
 
 - JAWN's IEE, Portal and Mobile form one integrated product.
 - VITA preparation and site operations demonstrate workflow, consent, content-bound approval and role separation, without a verified live IRS filing integration.
@@ -89,7 +89,7 @@ Contact, writing, résumé, metadata, fallback text and navigation were reviewed
 
 ### Handover
 
-[Drive supporting document](https://drive.google.com/file/d/19i7wGlsYxSq0n-s9_-vuye6khT17fEjY/view) was successfully created. It contains the implementation, decisions, evidence boundaries, standards and verification sections above. This final upload receipt is kept here and in chat; it does not claim the Miro write was verified.
+Drive supporting document was successfully created. It contains the implementation, decisions, evidence boundaries, standards and verification sections above. This final upload receipt is kept here and in chat; it does not claim the Miro write was verified.
 
 ## Follow-on review: color, density and USWDS alignment
 

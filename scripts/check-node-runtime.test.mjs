@@ -14,13 +14,8 @@ import {
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const manifests = [
   "package.json",
-  "artifacts/api-server/package.json",
-  "artifacts/applied-policy-systems/package.json",
   "artifacts/personal-portfolio/package.json",
-  "artifacts/mockup-sandbox/package.json",
-  "apps/mailer/package.json",
   "apps/staticGFO/package.json",
-  "lib/api-spec/package.json",
   "scripts/package.json",
 ];
 const checkCommands = manifests.flatMap((manifest) => {
@@ -183,10 +178,9 @@ test("pnpm root and filtered commands reject an unsupported active Node before s
   fs.writeFileSync(preloader,
     'Object.defineProperty(process.versions, "node", { value: "22.22.0" });');
   const commands = [
-    ["run", "dev:llc"],
+    ["run", "dev"],
     ["test"],
     ["run", "build"],
-    ["--filter", "@workspace/api-server", "run", "dev"],
     ["--filter", "@workspace/personal-portfolio", "test"],
     ["--filter", "@aps/static-gfo", "run", "build"],
     ...checkCommands.map(({ args }) => args),
@@ -205,13 +199,11 @@ test("pnpm root and filtered commands reject an unsupported active Node before s
   }
 });
 
-test("root build and CI stop at a failed prerequisite and run in order on success", (t) => {
+test("root CI stops at a failed prerequisite and run in order on success", (t) => {
   const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
   const fixture = makeFixture(t, { engine: manifest.engines.node });
   const scriptsDirectory = path.join(fixture, "scripts");
-  const apiDirectory = path.join(fixture, "artifacts/api-server");
   fs.mkdirSync(scriptsDirectory, { recursive: true });
-  fs.mkdirSync(apiDirectory, { recursive: true });
   fs.copyFileSync(path.join(rootDir, "scripts/check-node-runtime.mjs"),
     path.join(scriptsDirectory, "check-node-runtime.mjs"));
   fs.writeFileSync(path.join(scriptsDirectory, "record-stage.mjs"), `
@@ -223,11 +215,6 @@ test("root build and CI stop at a failed prerequisite and run in order on succes
       process.exitCode = 29;
     }
   `);
-  fs.writeFileSync(path.join(apiDirectory, "package.json"), JSON.stringify({
-    name: "@workspace/api-server",
-    private: true,
-    scripts: { build: "node ../../scripts/record-stage.mjs api-build" },
-  }));
   fs.writeFileSync(path.join(fixture, "pnpm-workspace.yaml"),
     "packages:\n  - artifacts/*\n");
   fs.writeFileSync(path.join(fixture, "package.json"), JSON.stringify({
@@ -236,23 +223,20 @@ test("root build and CI stop at a failed prerequisite and run in order on succes
     packageManager: manifest.packageManager,
     private: true,
     scripts: {
-      build: manifest.scripts.build,
       ci: manifest.scripts.ci,
+      build: "node scripts/record-stage.mjs build",
       typecheck: "node scripts/record-stage.mjs typecheck",
       lint: "node scripts/record-stage.mjs lint",
       test: "node scripts/record-stage.mjs test",
-      "build:sites": "node scripts/record-stage.mjs build-sites",
     },
   }));
 
   const cases = [
-    ["build", "typecheck", ["typecheck"]],
     ["ci", "typecheck", ["typecheck"]],
     ["ci", "lint", ["typecheck", "lint"]],
     ["ci", "test", ["typecheck", "lint", "test"]],
-    ["ci", "build-sites", ["typecheck", "lint", "test", "build-sites"]],
-    ["build", "", ["typecheck", "api-build"]],
-    ["ci", "", ["typecheck", "lint", "test", "build-sites", "api-build"]],
+    ["ci", "build", ["typecheck", "lint", "test", "build"]],
+    ["ci", "", ["typecheck", "lint", "test", "build"]],
   ];
   for (const [index, [command, failStage, expectedStages]] of cases.entries()) {
     const marker = path.join(fixture, `stages-${index}.log`);

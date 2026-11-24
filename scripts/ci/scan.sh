@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-if [[ "${CI:-}" != "true" || -z "${SEMAPHORE_JOB_ID:-}" ]]; then
-  echo "This scanner bootstrap is for Semaphore CI jobs only." >&2
+# Cloudflare Pages sets CF_PAGES=1 in its build environment.
+if [[ "${CF_PAGES:-}" != "1" ]]; then
+  echo "This scanner bootstrap is for the Cloudflare Pages build only." >&2
   exit 1
 fi
 

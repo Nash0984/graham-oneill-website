@@ -13,6 +13,14 @@ This package is the source of truth for selected career dates, credentials, and 
 
 Changing a claim's evidence status or review date is a deliberate edit to the register. No personal contact details or sensitive government identifiers are stored here.
 
+## What the public site receives
+
+The site's production build uses `publicClaimsOnly()` from `vite-public-claims.ts`.
+Page code that imports this package receives only each claim's display text, formats,
+number and public source links. Review status, review dates, review questions and
+owner notes stay in this repository and are not in the published site's files. Tests,
+scripts and the `claims:check` gate still read the full register.
+
 ## Outcome evidence freshness
 
 Source-verified outcome claims (`results.*` with status `source_verified`) must be

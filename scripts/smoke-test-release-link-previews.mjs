@@ -1,11 +1,9 @@
 import { pathToFileURL } from "node:url";
 import { parse } from "parse5";
-import { APS_METADATA } from "../artifacts/applied-policy-systems/src/content/page-metadata.ts";
 import { PORTFOLIO_METADATA } from "../artifacts/personal-portfolio/src/data/site.ts";
 
 const SITES = [
-  { metadata: PORTFOLIO_METADATA, project: "grahamoneill", route: "/work" },
-  { metadata: APS_METADATA, project: "apsllccode", route: "/services" },
+  { metadata: PORTFOLIO_METADATA, project: "graham-oneill-website", route: "/work" },
 ];
 const UNKNOWN_PATH = "/release-link-preview-check/does-not-exist";
 const TIMEOUT_MS = 10_000;
@@ -24,10 +22,10 @@ function approvedTargets(args) {
     const origin = args[i + 1].replace(/\/$/, "");
     if (URL.parse(origin)?.origin !== origin) throw new Error("Pass a bare public HTTPS origin.");
     const custom = SITES.find(({ metadata }) => origin === metadata.origin);
-    const deployment = /^https:\/\/[0-9a-f]{8}\.(grahamoneill|apsllccode)\.pages\.dev$/.exec(origin);
+    const deployment = /^https:\/\/[0-9a-f]{8}\.(graham-oneill-website)\.pages\.dev$/.exec(origin);
     const site = custom ?? SITES.find(({ project }) => project === deployment?.[1]);
     if (!site) {
-      throw new Error("Targets must be a listed custom domain or a deployment-specific HTTPS URL for grahamoneill or apsllccode on Pages.");
+      throw new Error("Targets must be a listed custom domain or a deployment-specific HTTPS URL for graham-oneill-website on Pages.");
     }
     const group = custom ? "custom" : "pages";
     const key = `${site.project}:${group}`;

@@ -1,3 +1,5 @@
+import { CLAIM_TOKEN, createClaimReader } from "./read-claims.ts";
+
 export type ClaimStatus =
   | "source_verified"
   | "user_reported"
@@ -142,7 +144,6 @@ export const CLAIMS = {
   "career.experience-years": ownerClaim("career.experience-years", "15 years", {
     numericValue: 15,
   }),
-  "career.aps-founded": ownerClaim("career.aps-founded", "March 2026"),
   "career.aps-range": ownerClaim("career.aps-range", "Mar 2026–Present", {
     formats: { years: "2026 to present" },
   }),
@@ -539,21 +540,14 @@ export const CLAIMS = {
 
 export type ClaimId = keyof typeof CLAIMS;
 
+const claimReader = createClaimReader(CLAIMS);
+
 export function getClaim(id: ClaimId): (typeof CLAIMS)[ClaimId] {
-  return CLAIMS[id];
+  return claimReader.getClaim(id);
 }
 
-export function claimText(id: ClaimId, format = "display"): string {
-  const record = getClaim(id);
-  if (format === "display") return record.display;
-  const formatted = record.formats?.[format];
-  if (formatted === undefined) {
-    throw new Error(`Claim ${id} has no "${format}" format.`);
-  }
-  return formatted;
-}
+export const { claimText, resolveClaimText, resolveClaimReferences } = claimReader;
 
-const CLAIM_TOKEN = /\{\{claim:([^}|]+)(?:\|([^}]+))?\}\}/g;
 const OUTCOME_FIGURE =
   /(?:\$\s*)?\d[\d,]*(?:\.\d+)?(?:\s*\+)?(?:\s+(?:million|billion|thousand)(?:\s+in\s+(?:(?:federal|state)\s+)?(?:benefits?|refunds?|grants?|funding|fees|cash[- ]match))?|\s+(?:households?|returns?|refunds?|jurisdictions?|navigators?|programs?|weeks?|months?|seasons?|sites?|people|families|clients|staff|specialists|practitioners|enrollments?|awards?|dollars?|grants?|petitions?|years?|employees?|applications?|members?|taxpayers?|transactions?|in\s+(?:(?:federal|state)\s+)?(?:benefits?|refunds?|grants?|funding|fees|cash[- ]match|SNAP))|\s*%)/gi;
 
@@ -567,32 +561,6 @@ export function findUnregisteredOutcomeFigures(text: string): string[] {
     .replace(/https?:\/\/[^\s'"`]+/g, "")
     .replace(/\bCOVID-19\b/g, "COVID");
   return [...copyWithoutReferences.matchAll(OUTCOME_FIGURE)].map((match) => match[0].trim());
-}
-
-export function resolveClaimText(text: string, stack: string[] = []): string {
-  return text.replace(CLAIM_TOKEN, (_token, rawId: string, rawFormat?: string) => {
-    const id = rawId.trim();
-    const format = rawFormat?.trim() ?? "display";
-    if (!(id in CLAIMS)) throw new Error(`Unknown shared claim: ${id}.`);
-    if (stack.includes(id)) throw new Error(`Circular shared claim reference: ${[...stack, id].join(" -> ")}.`);
-    const record = CLAIMS[id as ClaimId];
-    const value = format === "display" ? record.display : record.formats?.[format];
-    if (value === undefined) throw new Error(`Claim ${id} has no "${format}" format.`);
-    return resolveClaimText(value, [...stack, id]);
-  });
-}
-
-export function resolveClaimReferences<T>(input: T): T {
-  if (typeof input === "string") return resolveClaimText(input) as T;
-  if (Array.isArray(input)) {
-    return input.map((item) => resolveClaimReferences(item)) as T;
-  }
-  if (input && typeof input === "object") {
-    return Object.fromEntries(
-      Object.entries(input).map(([key, value]) => [key, resolveClaimReferences(value)]),
-    ) as T;
-  }
-  return input;
 }
 
 /** Manual source review is valid for 365 UTC calendar days, including day 365. */

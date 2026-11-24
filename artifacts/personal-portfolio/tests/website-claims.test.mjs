@@ -153,3 +153,17 @@ test("missing sources and unknown claims fail public-copy validation", () => {
     error.includes("Unknown shared claim"),
   ));
 });
+
+test("the portfolio build ships the published copy of each claim and no review record", async () => {
+  const { publicClaimsOnly } = await import("../../../lib/website-claims/vite-public-claims.ts");
+  const plugin = publicClaimsOnly();
+  const moduleId = plugin.resolveId("@workspace/website-claims");
+  assert.ok(moduleId, "the claims package resolves to the published copy");
+  const code = plugin.load(moduleId);
+  assert.ok(code);
+  for (const reviewField of ["status", "reviewedAt", "reviewQuestion", "owner_reported", "source_verified"]) {
+    assert.ok(!code.includes(reviewField), `published copy contains ${reviewField}`);
+  }
+  assert.ok(code.includes(JSON.stringify(getClaim("career.experience-years").display)));
+  assert.ok(code.includes(getClaim("results.sunbucks-households").sources[0].url));
+});

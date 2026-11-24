@@ -2,7 +2,7 @@
 
 **November 21, 2026 (Eastern time) · For Graham O’Neill’s editorial review · Not approved for publication.**
 
-The current review packet and approval record live in the private [Civic-tech publication review folder on Google Drive](https://drive.google.com/drive/folders/1uAMsrxdwtvccgWkqITY2TNRoNGz5Z-Fn). Start with the [review guide](https://docs.google.com/document/d/12BgP8hxovrwMqGiuiuNhO706QjqnoRfj80RxzEm7Ej0/edit). The files here preserve the November 21 review snapshot, not a second place to make editorial decisions.
+The current review packet and approval record live in the private Civic-tech publication review folder on Google Drive. Start with the review guide. The files here preserve the November 21 review snapshot, not a second place to make editorial decisions.
 
 | Read | Intended home | Recommendation |
 | --- | --- | --- |
