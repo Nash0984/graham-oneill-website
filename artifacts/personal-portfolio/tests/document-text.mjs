@@ -35,13 +35,14 @@ export async function readPdfText(pdfPath) {
  * Word boxes per page, in points with the origin at the top left, like
  * `pdftotext -bbox`. A text run's width is shared across its words by
  * character count; the top and bottom come from the font's ascent and descent.
+ * Words are returned in reading order (line by line, left to right). PDF
+ * writers such as Chrome often split one word into several text runs, so runs
+ * that touch on the same line are joined back into one word, as pdftotext does.
  */
 export async function readPdfWordBoxes(pdfPath) {
   const pages = await loadPdfPages(pdfPath);
-  return pages.map(({ width, height, items, styles }) => ({
-    width,
-    height,
-    words: items.flatMap((item) => {
+  return pages.map(({ width, height, items, styles }) => {
+    const pieces = items.flatMap((item, itemIndex) => {
       if (!item.str.trim()) return [];
       const [, , , scaleY, x, y] = item.transform;
       const fontSize = Math.abs(scaleY) || item.height;
@@ -51,19 +52,60 @@ export async function readPdfWordBoxes(pdfPath) {
       const top = height - (y + ascent * fontSize);
       const bottom = height - (y + descent * fontSize);
       const perCharacter = item.str.length ? item.width / item.str.length : 0;
-      const words = [];
-      for (const match of item.str.matchAll(/\S+/g)) {
-        words.push({
-          text: match[0],
-          xMin: x + match.index * perCharacter,
-          xMax: x + (match.index + match[0].length) * perCharacter,
-          yMin: top,
-          yMax: bottom,
-        });
+      return [...item.str.matchAll(/\S+/g)].map((match) => ({
+        text: match[0],
+        xMin: x + match.index * perCharacter,
+        xMax: x + (match.index + match[0].length) * perCharacter,
+        yMin: top,
+        yMax: bottom,
+        baseline: y,
+        fontSize,
+        // A piece can join a neighbouring run only at the run's own edge.
+        opensRun: match.index === 0,
+        closesRun: match.index + match[0].length === item.str.length,
+        itemIndex,
+      }));
+    });
+
+    pieces.sort((a, b) => b.baseline - a.baseline);
+    const lines = [];
+    for (const piece of pieces) {
+      const line = lines.at(-1);
+      if (line && Math.abs(line[0].baseline - piece.baseline) <= line[0].fontSize * 0.3) line.push(piece);
+      else lines.push([piece]);
+    }
+
+    const words = [];
+    for (const line of lines) {
+      line.sort((a, b) => a.xMin - b.xMin);
+      let current = null;
+      for (const piece of line) {
+        const touches = current
+          && current.closesRun
+          && piece.opensRun
+          && piece.itemIndex !== current.itemIndex
+          && piece.xMin - current.xMax <= Math.min(current.fontSize, piece.fontSize) * 0.15;
+        if (touches) {
+          current.text += piece.text;
+          current.xMax = Math.max(current.xMax, piece.xMax);
+          current.yMin = Math.min(current.yMin, piece.yMin);
+          current.yMax = Math.max(current.yMax, piece.yMax);
+          current.closesRun = piece.closesRun;
+          current.itemIndex = piece.itemIndex;
+        } else {
+          if (current) words.push(current);
+          current = { ...piece };
+        }
       }
-      return words;
-    }),
-  }));
+      if (current) words.push(current);
+    }
+
+    return {
+      width,
+      height,
+      words: words.map(({ text, xMin, yMin, xMax, yMax }) => ({ text, xMin, yMin, xMax, yMax })),
+    };
+  });
 }
 
 /** One file from a ZIP package such as a .docx, read from its central directory. */
