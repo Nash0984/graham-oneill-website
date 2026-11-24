@@ -73,7 +73,7 @@ Keep body copy readable, use semantic reading order and visible keyboard focus, 
 - Direction 1 components, tokens and guidance: `artifacts/mockup-sandbox/src/components/mockups/brand-directions/leadership/`.
 - Direction 2 components, tokens and guidance: `artifacts/mockup-sandbox/src/components/mockups/brand-directions/systems/`.
 - Generated offline guide, captures, token downloads, source-preservation record, notices and verification: `generated-artifacts/branding/`. This directory is excluded from Git history and deployment output.
-- Drive preservation folder: https://drive.google.com/drive/folders/17EexRh4wPk9XAUyMOxxI0HOqS-A6WcrX.
+- Drive preservation folder: kept privately in Google Drive; no link is stored here.
 
 The source folders are the editable implementation; canvas frames render those components. Drive and offline exports are dated snapshots, not continuous synchronization. The archive includes a source-content record with SHA-256 hashes so the preserved state can be identified independently of the running previews.
 

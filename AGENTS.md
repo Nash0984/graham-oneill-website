@@ -22,6 +22,7 @@ GitHub (`Nash0984/graham-oneill-website`, branch `main`) is the single source of
 
 ## Service And Release Safety
 
+- Do not link to the owner's Google Drive (Drive, Docs, Sheets or file downloads) from any file in this repository. `scripts/no-google-drive-links.test.mjs` fails the tests if one appears.
 - The site uses no secrets, no database and no server functions. Do not add them without the owner's decision.
 - Merging into `main` publishes the site. Do not merge, publish, purchase domains, change DNS or create production credentials without the owner's decision.
 - Career facts live in `lib/website-claims`. The Applied Policy Systems repo keeps its own copy of the facts it shows; when a shared fact changes, change both copies.

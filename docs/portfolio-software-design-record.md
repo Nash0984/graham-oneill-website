@@ -89,7 +89,7 @@ Contact, writing, résumé, metadata, fallback text and navigation were reviewed
 
 ### Handover
 
-[Drive supporting document](https://drive.google.com/file/d/19i7wGlsYxSq0n-s9_-vuye6khT17fEjY/view) was successfully created. It contains the implementation, decisions, evidence boundaries, standards and verification sections above. This final upload receipt is kept here and in chat; it does not claim the Miro write was verified.
+Drive supporting document was successfully created. It contains the implementation, decisions, evidence boundaries, standards and verification sections above. This final upload receipt is kept here and in chat; it does not claim the Miro write was verified.
 
 ## Follow-on review: color, density and USWDS alignment
 
