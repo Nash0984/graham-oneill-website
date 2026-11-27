@@ -26,6 +26,10 @@ export default function Contact() {
           team does and what you’d like to discuss.
         </p>
         <p>Email is the best way to reach me. Please don’t send tax returns or sensitive household information.</p>
+        <p>
+          For an agency project, you can also reach my firm,{' '}
+          <a href="https://appliedpolicysystems.com/contact" data-testid="link-firm-contact">Applied Policy Systems</a>.
+        </p>
       </header>
       <div className="contact-card">
         <div className="actions">

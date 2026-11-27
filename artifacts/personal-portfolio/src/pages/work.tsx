@@ -68,6 +68,12 @@ export default function Work() {
           {MORE_WORK.map((m, i) => (
             <Reveal as="li" key={m.lead} delay={i * MORE_WORK_REVEAL_STEP_MS}>
               <strong>{m.lead}</strong> {m.body}
+              {m.firmLink && (
+                <>
+                  {' '}
+                  <a href="https://appliedpolicysystems.com/services" data-testid="link-more-firm">See its services</a>.
+                </>
+              )}
               {m.writingLink && (
                 <>
                   {' '}

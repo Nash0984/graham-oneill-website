@@ -198,7 +198,12 @@ export const CASES: CaseStudy[] = [
   },
 ];
 
-export const MORE_WORK: { lead: string; body: string; writingLink?: boolean }[] = [
+export const MORE_WORK: { lead: string; body: string; writingLink?: boolean; firmLink?: boolean }[] = [
+  {
+    lead: 'Applied Policy Systems.',
+    body: 'I founded my firm in 2026 to keep working with agencies on benefits access, payment accuracy and free tax filing. It maps where rules stall in an office, writes requirements vendors build from, and builds software tied to the rule.',
+    firmLink: true,
+  },
   {
     lead: 'Taxpayer Opportunity Network.',
     body: `I directed the network at Prosperity Now. When Prosperity Now stepped back from it, I took it on so its history would not be lost. I still own and run it, along with the Free Tax Preparation Roundtable, an email list running since ${claimText('career.practitioner-network-ownership', 'listSince')}.`,
