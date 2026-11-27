@@ -38,11 +38,12 @@ test('software copy keeps claim boundaries and avoids absolute guarantees', () =
   assert.doesNotMatch(text, /no double transmissions|never sending|in production|live service/i);
 });
 
-test('home and work both present the software', () => {
+test('the software appears once, on Work, and Home links to it', () => {
   const home = readFileSync(new URL('../src/pages/home.tsx', import.meta.url), 'utf8');
   const work = readFileSync(new URL('../src/pages/work.tsx', import.meta.url), 'utf8');
-  assert.match(home, /BUILDS\.length > 0 &&/);
-  assert.match(home, /<SoftwareAtlas \/>/);
+  // Nov 27, 2026: Graham chose a structure where each fact has one home and other pages link to it.
+  assert.doesNotMatch(home, /<SoftwareAtlas \/>/);
+  assert.match(home, /href="\/work#software"/);
   assert.match(work, /id="software"/);
   assert.match(work, /<SoftwareAtlas \/>/);
 });

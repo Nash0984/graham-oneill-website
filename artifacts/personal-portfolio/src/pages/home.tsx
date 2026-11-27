@@ -1,12 +1,16 @@
 import { Link } from 'wouter';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { AUDIENCES, CREDENTIAL, STATS, STRENGTHS } from '@/data/home';
-import { BUILDS } from '@/data/builds';
-import { CountUp, Reveal } from '@/components/motion';
-import { SoftwareAtlas } from '@/components/software-atlas';
+import { ArrowRight } from 'lucide-react';
+import { FEATURED_CASE_IDS, HOW_I_LEAD } from '@/data/home';
+import { CASES } from '@/data/cases';
+import { Reveal } from '@/components/motion';
 import { claimText } from '@workspace/website-claims';
 
 const portrait = `${import.meta.env.BASE_URL}graham-oneill.jpg`;
+const featured = FEATURED_CASE_IDS.map((id) => {
+  const found = CASES.find((c) => c.id === id);
+  if (!found) throw new Error(`Featured case ${id} is not in CASES`);
+  return found;
+});
 
 export default function Home() {
   return (
@@ -18,20 +22,10 @@ export default function Home() {
             I make <em>complex public programs</em> easier to use—and easier to run.
           </h1>
           <p className="lede stagger" style={{ ['--d' as string]: 2 }}>
-            For {claimText('career.experience-years')} I’ve led public programs and the teams and partners behind them: in
-            Philadelphia’s city government, at a nonprofit tax coalition, across a national network of free tax practitioners
-            and as director of Maryland’s Office of Benefits Access. The work spans benefits access, tax credits, renewals,
-            payment accuracy, AI policy and reentry. I started on the benefits phones, and I still start from what a program
-            asks of the person applying.
-          </p>
-          <p className="hero-software stagger" style={{ ['--d' as string]: 3 }}>
-            I also build software, to test policy questions and to work closely with product and engineering teams.
-          </p>
-          <p className="audience stagger" style={{ ['--d' as string]: 4 }}>
-            <span className="audience-label">I work with</span>
-            <span className="audience-chips">
-              {AUDIENCES.map((a) => <span key={a} className="chip">{a}</span>)}
-            </span>
+            For {claimText('career.experience-years')} I’ve led public programs and the teams and partners behind them, from
+            Philadelphia’s city government and a national network of free tax practitioners to Maryland’s Office of
+            Benefits Access. I started on the benefits phones, and I still start from what a program asks of the person
+            applying.
           </p>
           <div className="actions">
             <Link className="button" href="/work" data-testid="link-hero-work">
@@ -52,58 +46,36 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="bring-title" className="bring">
-        <Reveal as="h2" id="bring-title">How I lead programs</Reveal>
-        <ol className="strengths">
-          {STRENGTHS.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 80} className="strength">
-              <span className="strength-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-            </Reveal>
-          ))}
-        </ol>
+      <section className="lead" aria-labelledby="lead-title">
+        <Reveal as="h2" id="lead-title">How I lead</Reveal>
+        {HOW_I_LEAD.map((paragraph) => (
+          <Reveal as="p" key={paragraph.slice(0, 40)}>{paragraph}</Reveal>
+        ))}
       </section>
 
-      <section className="band" aria-labelledby="results-title">
-        <Reveal as="h2" id="results-title">Results from programs I worked on</Reveal>
-        <ul className="stats">
-          {STATS.map((s, i) => (
-            <Reveal as="li" key={s.num} delay={i * 90} className={`stat accent-${s.accent}`} data-testid={`stat-${i}`}>
-              {s.count ? <CountUp {...s.count} finalText={s.num} /> : <span className="num">{s.num}</span>}
-              <span className="label">{s.label}</span>
-              <a className="stat-source" href={s.source.href}>
-                {s.source.label}
-                <ArrowUpRight size={15} aria-hidden="true" className="ext" />
-              </a>
+      <section className="band" aria-labelledby="featured-title">
+        <Reveal as="h2" id="featured-title">Selected case studies</Reveal>
+        <ul className="stats stats-three">
+          {featured.map((c, i) => (
+            <Reveal as="li" key={c.id} delay={i * 90} className={`stat accent-${c.accent}`} data-testid={`featured-${c.id}`}>
+              {c.figure && <span className="num">{c.figure.num}</span>}
+              <h3>{c.title}</h3>
+              {c.figure && <span className="label">{c.figure.label}</span>}
+              <Link className="stat-source" href={`/work#case-${c.id}`} data-testid={`link-featured-${c.id}`}>
+                Read the case study
+              </Link>
             </Reveal>
           ))}
         </ul>
-        <Reveal as="p" className="credential">{CREDENTIAL}</Reveal>
-      </section>
-
-      {BUILDS.length > 0 && (
-      <section className="builds" id="software" aria-labelledby="builds-title">
-        <Reveal as="div" className="builds-heading">
-          <p className="eyebrow">Software I built</p>
-          <h2 id="builds-title">What I built for applicants and staff</h2>
-          <p className="lede">
-            I use code to work through questions I’ve faced in programs: how to confirm income, hand off a return for
-            review or explain a benefit estimate. Pick a project to see the code, the tradeoffs and what the examples
-            don’t establish. The interactive scenarios use fictional data.
-          </p>
-        </Reveal>
-        <SoftwareAtlas />
         <p className="builds-more">
-          <Link href="/work#software" data-testid="link-home-software-work">See how the software connects to the case studies</Link>
+          I also build software to test policy questions.{' '}
+          <Link href="/work#software" data-testid="link-home-software-work">See the software</Link>
         </p>
       </section>
-      )}
-
 
       <Reveal as="section" className="cta" aria-labelledby="cta-title">
         <h2 id="cta-title">Hiring or looking for a collaborator?</h2>
-        <p>My resume puts the roles and dates in one place. If the work looks relevant, tell me what your team is trying to improve.</p>
+        <p>Tell me what your team is trying to improve.</p>
         <div className="actions">
           <Link className="button" href="/contact" data-testid="link-cta-contact">
             Get in touch <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />

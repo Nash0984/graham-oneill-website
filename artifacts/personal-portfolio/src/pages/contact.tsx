@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { EMAIL, LINKEDIN } from '@/data/site';
-import { HELP } from '@/data/contact';
-import { Reveal } from '@/components/motion';
 
 export default function Contact() {
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
@@ -52,13 +50,10 @@ export default function Contact() {
       </div>
 
       <h2>What I can help with</h2>
-      <ul className="help-grid">
-        {HELP.map((h, i) => (
-          <Reveal as="li" key={h.who} delay={i * 80} className={`help accent-${['rust', 'green', 'ochre', 'plum'][i]}`}>
-            <strong>{h.who}</strong> {h.what}
-          </Reveal>
-        ))}
-      </ul>
+      <p>
+        I help agencies, nonprofits, funders and product teams plan and run public programs and the partnerships behind
+        them.
+      </p>
     </>
   );
 }
