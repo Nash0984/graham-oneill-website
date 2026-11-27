@@ -33,3 +33,12 @@ test('private repositories are listed without links until they are made public',
   assert.ok(BUILDS.every((build) => build.sources.length > 0));
   assert.match(atlas, /available on request through my <Link href="\/contact">contact page<\/Link>/);
 });
+
+test('interactive artifact stays separate from the script-free legacy site', () => {
+  const appHeaders = read('../public/_headers');
+  const legacyHeaders = read('../../../apps/staticGFO/static/_headers');
+
+  assert.match(appHeaders, /script-src 'self'/);
+  assert.doesNotMatch(appHeaders, /script-src[^;]*unsafe-inline/);
+  assert.match(legacyHeaders, /script-src 'none'/);
+});

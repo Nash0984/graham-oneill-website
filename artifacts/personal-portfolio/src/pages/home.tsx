@@ -18,12 +18,15 @@ export default function Home() {
             I make <em>complex public programs</em> easier to use—and easier to run.
           </h1>
           <p className="lede stagger" style={{ ['--d' as string]: 2 }}>
-            Filing a return, claiming a credit and renewing benefits can mean telling the same story to different offices.
-            Over {claimText('career.experience-years')}, I’ve worked on those handoffs from free tax sites to a state benefits office I directed.
+            For {claimText('career.experience-years')} I’ve worked where tax help and public benefits meet. I started on the
+            benefits phones at Benefits Data Trust, ran Philadelphia’s EITC campaign, ran free tax sites, directed a national
+            network of free tax practitioners and directed Maryland’s Office of Benefits Access. The same families renew SNAP
+            at one office and claim the EITC at another, often months apart. My work is making those two systems serve them
+            as one.
           </p>
           <p className="hero-software stagger" style={{ ['--d' as string]: 3 }}>
-            <strong>I also write code.</strong> I’ve built software for preparing returns, running volunteer tax sites,
-            screening for benefits and helping reviewers decide which cases to look at next.
+            <strong>I also build software.</strong> I’ve built tools for income checks, SNAP quality control review and free
+            tax preparation, written to the same rules caseworkers and preparers use.
           </p>
           <p className="audience stagger" style={{ ['--d' as string]: 4 }}>
             <span className="audience-label">I work with</span>

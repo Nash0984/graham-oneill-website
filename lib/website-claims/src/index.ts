@@ -170,7 +170,11 @@ export const CLAIMS = {
     formats: { years: "2018 to 2021" },
   }),
   "career.cwf-company": ownerClaim("career.cwf-company", "Campaign for Working Families, Philadelphia"),
-  "career.cwf-title": ownerClaim("career.cwf-title", "Director of Partnerships"),
+  "career.cwf-title": ownerClaim(
+    "career.cwf-title",
+    "Director of Partnerships & Virtual Tax Operations",
+    { reviewedAt: "2026-11-27" },
+  ),
   "career.philadelphia-revenue-range": ownerClaim(
     "career.philadelphia-revenue-range",
     "Sep 2016–Aug 2018",
@@ -182,7 +186,8 @@ export const CLAIMS = {
   ),
   "career.philadelphia-revenue-title": ownerClaim(
     "career.philadelphia-revenue-title",
-    "Director of Taxpayer Assistance & Credit Programs",
+    "Administrator, then Director, of Taxpayer Assistance & Credit Programs",
+    { reviewedAt: "2026-11-27" },
   ),
   "career.philadelphia-mayor-range": ownerClaim(
     "career.philadelphia-mayor-range",
@@ -208,6 +213,14 @@ export const CLAIMS = {
   ),
   "career.practitioner-network": ownerClaim("career.practitioner-network", "10,000+", {
     numericValue: 10000,
+  }),
+  "career.practitioner-network-ownership": ownerClaim(
+    "career.practitioner-network-ownership",
+    "Owner since 2024",
+    { reviewedAt: "2026-11-27" },
+  ),
+  "career.vita-sites-growth": ownerClaim("career.vita-sites-growth", "from two to four", {
+    reviewedAt: "2026-11-27",
   }),
   "career.direct-file-committees": ownerClaim("career.direct-file-committees", "both", {
   }),
@@ -293,6 +306,14 @@ export const CLAIMS = {
       numericValue: 24,
     },
   ),
+  "results.sunbucks-list-before": ownerClaim("results.sunbucks-list-before", "about 230,000", {
+    numericValue: 230000,
+    reviewedAt: "2026-11-27",
+  }),
+  "results.sunbucks-list-after": ownerClaim("results.sunbucks-list-after", "194,400", {
+    numericValue: 194400,
+    reviewedAt: "2026-11-27",
+  }),
   "results.navigator-count": publicClaim(
     "results.navigator-count",
     "15",

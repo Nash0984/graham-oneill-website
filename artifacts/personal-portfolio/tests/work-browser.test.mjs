@@ -122,7 +122,7 @@ test('mobile navigation opens, closes with Escape, and remains keyboard accessib
   }
 });
 
-test('skip link and topic filters work with the keyboard on desktop', async () => {
+test('skip link and case details work with the keyboard on desktop', async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   try {
     await page.goto(`${baseURL}/work`);
@@ -137,11 +137,12 @@ test('skip link and topic filters work with the keyboard on desktop', async () =
     await page.keyboard.press('Enter');
     assert.equal(await page.locator('main').evaluate((element) => element === document.activeElement), true);
 
-    const allProjects = page.getByTestId('radio-filter-all');
-    await allProjects.focus();
-    await page.keyboard.press('ArrowRight');
-    assert.equal(await page.getByTestId('radio-filter-benefits').isChecked(), true);
-    assert.equal((await page.getByTestId('text-result-count').innerText()).trim(), 'Showing 2 of 5 case studies');
+    const toggle = page.getByTestId('button-toggle-case-renewals');
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    assert.equal(await page.getByText('I wrote the approach for lining up SNAP, TANF and Medicaid renewals').isVisible(), true);
   } finally {
     await page.close();
   }
@@ -171,6 +172,27 @@ for (const viewport of [
     }
   });
 }
+
+test('a failed copy says so and shows the address to copy by hand', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: () => Promise.reject(new Error('Clipboard blocked for this test')) },
+      });
+    });
+    await page.goto(`${baseURL}/contact`);
+    const email = (await page.getByTestId('link-email').getAttribute('href')).replace('mailto:', '');
+    await page.getByTestId('button-copy-email').click();
+    const status = page.getByRole('status');
+    await status.getByText('Copying didn’t work').waitFor();
+    assert.equal(await status.innerText(), `Copying didn’t work in this browser. My address is ${email}.`);
+    assert.equal(await status.isVisible(), true);
+  } finally {
+    await page.close();
+  }
+});
 
 for (const viewport of [
   { label: 'phone', width: 390, height: 844 },
@@ -213,30 +235,28 @@ for (const viewport of [
   { label: 'phone', width: 390, height: 844 },
   { label: 'desktop', width: 1280, height: 900 },
 ]) {
-  test(`case filters, search, empty state, and details work at ${viewport.label} width`, async () => {
+  test(`case studies show as one plain list with working details at ${viewport.label} width`, async () => {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
     try {
       await page.goto(`${baseURL}/work`);
-      await page.getByTestId('radio-filter-tax').check();
-      assert.equal((await page.getByTestId('text-result-count').innerText()).trim(), 'Showing 4 of 5 case studies');
-
-      await page.getByTestId('input-search').fill('Philadelphia');
-      assert.equal((await page.getByTestId('text-result-count').innerText()).trim(), 'Showing 3 of 5 case studies');
+      const cases = page.locator('ol.cases > li');
+      assert.equal(await cases.count(), 10);
+      assert.equal(await page.getByRole('searchbox').count(), 0);
+      assert.equal(await page.getByRole('radio').count(), 0);
+      assert.equal(await page.getByRole('heading', { level: 2, name: 'Case studies' }).isVisible(), true);
+      assert.equal(await page.getByRole('heading', { level: 3, name: 'Tax and benefits at one table' }).isVisible(), true);
       assert.equal(await page.getByTestId('card-case-yei').isVisible(), true);
 
-      await page.getByTestId('input-search').fill('no-such-case-study');
-      assert.equal(await page.getByTestId('state-empty').isVisible(), true);
-      await page.getByTestId('button-reset-filters').click();
-      assert.equal((await page.getByTestId('text-result-count').innerText()).trim(), 'Showing 5 of 5 case studies');
-
-      const firstCaseToggle = page.getByTestId('button-toggle-case-sunbucks');
+      const firstCaseToggle = page.getByTestId('button-toggle-case-tax-and-benefits');
       assert.equal(await firstCaseToggle.getAttribute('aria-expanded'), 'true');
       await firstCaseToggle.click();
       assert.equal(await firstCaseToggle.getAttribute('aria-expanded'), 'false');
       await firstCaseToggle.focus();
       await page.keyboard.press('Enter');
       assert.equal(await firstCaseToggle.getAttribute('aria-expanded'), 'true');
-      assert.equal(await page.getByText('Families getting SUN Bucks, the Summer EBT grocery benefit for children, were often eligible for SNAP but not enrolled.').isVisible(), true);
+      assert.equal(await page.getByText('Free tax sites and benefits offices served the same families, but separately and often months apart.').isVisible(), true);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+        `Work must not scroll sideways at ${viewport.width}px`);
     } finally {
       await page.close();
     }

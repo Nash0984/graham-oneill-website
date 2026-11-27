@@ -45,13 +45,12 @@ test('home and work both present the software, with the empty-state guard kept',
   assert.match(home, /<SoftwareAtlas \/>/);
   assert.match(work, /id="software"/);
   assert.match(work, /<SoftwareAtlas \/>/);
-  assert.match(work, /filterCases\(CASES, topic, q\)/);
 });
 
 test('homepage keeps the approved headline and paths to work, software and resume', () => {
   const home = readFileSync(new URL('../src/pages/home.tsx', import.meta.url), 'utf8');
   assert.match(home, /I make <em>complex public programs<\/em> easier to use—and easier to run\./);
-  assert.match(home, /I also write code/);
+  assert.match(home, /I also build software/);
   for (const path of ['/work', '#software', '/resume', '/contact']) {
     assert.ok(home.includes(`href="${path}"`), `homepage links to ${path}`);
   }

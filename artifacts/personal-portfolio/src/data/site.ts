@@ -24,7 +24,7 @@ export const META = {
   work: {
     title: 'Work',
     description:
-      'See what I led in Maryland and Philadelphia, what program teams delivered and how I tackled related problems in code.',
+      'Read case studies from my work in Maryland, Philadelphia and national tax policy: what I did, what partners delivered and how I lead.',
   },
   writing: {
     title: 'Writing and service',
@@ -34,7 +34,7 @@ export const META = {
   resume: {
     title: 'Resume',
     description:
-      'Browse my roles, software and policy experience, and public service. My resume is available as a PDF or Word document.',
+      'See my roles in public benefits and tax administration, from the benefits phones to directing a benefits office, and download my resume as a PDF or Word file.',
   },
   contact: {
     title: 'Contact',

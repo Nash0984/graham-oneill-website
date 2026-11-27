@@ -66,10 +66,10 @@ test("pending shared facts cannot be hidden behind a verified resume label", () 
     record.reviewQuestion = "Confirm the household count.";
     const html = render();
     const pendingSection = html.split('<section id="pending">')[1].split("</section>")[0];
-    assert.match(pendingSection, /roles\[1\]\.bullets\[1\]/);
+    assert.match(pendingSection, /roles\[1\]\.bullets\[2\]/);
     assert.match(pendingSection, /Pending confirmation/);
     assert.match(pendingSection, /Confirm the household count/);
-    assert.match(html, /Used in this resume: roles\[1\]\.bullets\[1\]/);
+    assert.match(html, /Used in this resume: roles\[1\]\.bullets\[2\]/);
     assert.match(html, /Source-verified claims \(1\)/);
   } finally {
     for (const key of Object.keys(record)) delete record[key];

@@ -40,8 +40,8 @@ test("owner-confirmed BDT counts appear as owner-reported claims", () => {
   assert.equal(getClaim("results.bdt-outreach-specialists").display, "10+");
   assert.equal(getClaim("results.bdt-outreach-specialists").numericValue, 10);
   assert.equal(getClaim("results.bdt-outreach-specialists").reviewedAt, "2026-11-13");
-  assert.match(renderedResumeData.roles[5].bullets[0], /20\+ benefit programs/);
-  assert.match(renderedResumeData.roles[5].bullets[1], /Supervised 10\+ outreach specialists/);
+  assert.match(renderedResumeData.roles[6].bullets[0], /20\+ benefit programs/);
+  assert.match(renderedResumeData.roles[6].bullets[1], /Supervised 10\+ outreach specialists/);
 });
 
 test("evidence report separates owner-reported claims with current text and basis", () => {
@@ -52,21 +52,21 @@ test("evidence report separates owner-reported claims with current text and basi
   assert.ok(
     ownerReported.some(
       ({ path, text, basis }) =>
-        path === "roles[5].bullets[0]" &&
+        path === "roles[6].bullets[0]" &&
         text.includes("20+ benefit programs") &&
         basis.includes("owner-reported"),
     ),
   );
   assert.ok(
-    !ownerReported.some(({ path }) => path === "roles[1].bullets[1]"),
+    !ownerReported.some(({ path }) => path === "roles[1].bullets[2]"),
     "source-verified claims should not appear in the owner-reported section",
   );
 
   const changedResume = structuredClone(resumeData);
   const changedEvidence = structuredClone(resumeEvidence);
-  const changedPath = "roles[5].bullets[0]";
+  const changedPath = "roles[6].bullets[0]";
   const changedText = "Enrolled clients in 21+ benefit programs across three states.";
-  changedResume.roles[5].bullets[0] = changedText;
+  changedResume.roles[6].bullets[0] = changedText;
   const changedEntry = changedEvidence.claims.find((claim) => claim.path === changedPath);
   changedEntry.value = changedText;
   changedEntry.basis = "Updated owner confirmation; no primary record is stored.";
@@ -156,10 +156,10 @@ test("evidence check catches new, changed, stale, and unreviewed claims", () => 
   const errors = validateResumeEvidence(editedResume, resumeEvidence, { blockPending: false });
   assert.ok(errors.some((error) => error.includes("Resume text changed") && error.includes("summary")));
 
-  editedResume.roles[5].bullets.push("New unreviewed claim.");
+  editedResume.roles[6].bullets.push("New unreviewed claim.");
   const newClaimErrors = validateResumeEvidence(editedResume, resumeEvidence, { blockPending: false });
   assert.ok(
-    newClaimErrors.some((error) => error.includes("no evidence status") && error.includes("roles[5].bullets[2]")),
+    newClaimErrors.some((error) => error.includes("no evidence status") && error.includes("roles[6].bullets[2]")),
   );
 
   const invalidEvidence = structuredClone(resumeEvidence);
@@ -170,11 +170,15 @@ test("evidence check catches new, changed, stale, and unreviewed claims", () => 
   );
 });
 
-test("generated resume is one page and describes the approved executive target", () => {
+test("generated resume is one page and leads with the approved positioning", () => {
   const pdf = fs.readFileSync(path.join(artifactDir, "public/downloads/graham-oneill-resume.pdf"));
   assert.equal(pdf.subarray(0, 4).toString("ascii"), "%PDF");
-  assert.match(resumeData.headline, /Public Program, Policy, Technology & Administration Executive/);
-  assert.equal(resumeData.roles.length, 6);
+  // Owner-approved headline from the November 2026 content plan; the old four-noun executive title was retired.
+  assert.equal(resumeData.headline, "Public benefits and tax administration leader");
+  // Eight entries: the Mayor’s Office role and the 2006 to 2011 earlier work now appear so the dates support the 15-year count.
+  assert.equal(resumeData.roles.length, 8);
+  assert.equal(renderedResumeData.roles[5].title, "Benefits Access Coordinator");
+  assert.equal(resumeData.roles[7].company, "Earlier work");
   assert.match(renderedResumeData.education.join(" "), /Current IRS VITA\/TCE Advanced certification/);
 });
 
