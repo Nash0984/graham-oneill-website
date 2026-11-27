@@ -11,11 +11,11 @@ export default function Work() {
   return (
     <>
       <header className="page-head">
-        <p className="eyebrow">Case studies</p>
+        <p className="eyebrow">Selected work</p>
         <h1>Work</h1>
         <p className="lede">
           I’ve led programs, partnerships and teams in Maryland, in Philadelphia and nationally.
-          Each case study separates what I did from what teams and partners delivered.
+          Each example separates what I did from what teams and partners delivered.
           <Link href="/#lead-title" data-testid="link-work-home-lead">See how I lead</Link>.
         </p>
         <nav className="jump" aria-label="Work sections">

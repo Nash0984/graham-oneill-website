@@ -1,7 +1,7 @@
 import type { Accent } from './site';
 import { claimText, getClaim } from '@workspace/website-claims';
 
-/** The three subjects the Work page groups the case studies under, in page order. */
+/** The three subjects the Work page groups the examples under, in page order. */
 export const CASE_GROUPS = [
   { id: 'benefits', title: 'Benefits access' },
   { id: 'tax', title: 'Free tax help and tax credits' },
@@ -102,7 +102,7 @@ export const CASES: CaseStudy[] = [
       'I wrote a request to USDA for electronic earnings verification.',
     ],
     outcome:
-      'The work was still in progress when I left, and I can’t claim the error rate. Most of it was built to show up in later years, so we tracked measures that move sooner: list quality, call volume, form turnaround and how fast supervisors heard about errors.',
+      'The work was still in progress, so I can’t claim the error rate. Most of it was built to show up in later years, so we tracked measures that move sooner: list quality, call volume, form turnaround and how fast supervisors heard about errors.',
   },
   {
     id: 'ai-rules',
@@ -110,7 +110,7 @@ export const CASES: CaseStudy[] = [
     accent: 'rust',
     kicker: 'Maryland Department of Human Services · 2025',
     title: 'Rules families can rely on: AI in eligibility work',
-    context: 'Agencies were being offered AI tools for eligibility before the department had written down what those tools may do.',
+    context: 'Agencies were being offered AI tools for eligibility before clear rules existed for what those tools may do.',
     did: [
       'I drafted the AI Policy Accuracy Standard, which the department’s standing policy committee approved.',
       'I wrote three rules into it: fixed rules do the benefit math, tools answer only from cited policy, and no adverse action rests on an AI recommendation alone.',
@@ -150,7 +150,7 @@ export const CASES: CaseStudy[] = [
       'I ran it unfunded on GetYourRefund as drop-off free tax preparation, with local low-income taxpayer clinics.',
       'I originated and drafted a Maryland reentry bill so people leaving prison could get Medicaid, SNAP and cash assistance before release, through an agreement among the departments of Human Services, Health, and Public Safety and Correctional Services.',
     ],
-    outcome: 'Before I left, the Governor’s office confirmed the reentry work would move forward as an interagency partnership.',
+    outcome: 'The Governor’s office confirmed the reentry work would move forward as an interagency partnership.',
   },
   {
     id: 'chop',

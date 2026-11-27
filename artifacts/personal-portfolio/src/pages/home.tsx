@@ -29,7 +29,7 @@ export default function Home() {
           </p>
           <div className="actions">
             <Link className="button" href="/work" data-testid="link-hero-work">
-              Read my case studies <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
+              See my work <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
             </Link>
             <Link className="button secondary" href="/resume" data-testid="link-hero-resume">View my resume</Link>
           </div>
@@ -59,7 +59,7 @@ export default function Home() {
       </section>
 
       <section className="band" aria-labelledby="featured-title">
-        <Reveal as="h2" id="featured-title">Selected case studies</Reveal>
+        <Reveal as="h2" id="featured-title">Selected work</Reveal>
         <ul className="stats stats-three">
           {featured.map((c, i) => (
             <Reveal as="li" key={c.id} delay={i * 90} className={`stat accent-${c.accent}`} data-testid={`featured-${c.id}`}>

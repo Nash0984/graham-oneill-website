@@ -23,7 +23,7 @@ test('portfolio narrative uses first person and keeps the approved positioning',
   assert.doesNotMatch(home, /<SoftwareAtlas \/>/);
   for (const id of FEATURED_CASE_IDS) assert.ok(CASES.some((c) => c.id === id), `featured case ${id} exists on Work`);
   assert.doesNotMatch(home, /className="actions stagger"/);
-  assert.match(work, /Each case study separates what I did from what teams and partners delivered/);
+  assert.match(work, /Each example separates what I did from what teams and partners delivered/);
   assert.match(writing, /Each entry identifies my role/);
   assert.ok(CASES.every((study) => study.did.every((action) => action.startsWith('I '))));
   for (const page of ['home', 'work', 'writing', 'resume', 'contact']) {
@@ -43,7 +43,7 @@ test('portfolio metadata keeps neutral labels and page-specific descriptions', (
 });
 
 test('portfolio resume and contact narrative keep Graham’s first-person voice', () => {
-  assert.match(resume, /Read my <Link href="\/work">case studies and software notes<\/Link>/);
+  assert.match(resume, /Read my <Link href="\/work">selected work and software notes<\/Link>/);
   assert.match(contact, /I’m glad to hear about program leadership roles, partnerships or questions/);
   assert.match(contact, /Please don’t send tax returns or sensitive household information/);
 });

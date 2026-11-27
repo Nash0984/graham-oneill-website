@@ -24,7 +24,7 @@ export const META = {
   work: {
     title: 'Work',
     description:
-      'Read case studies from programs I led in Maryland, in Philadelphia and nationally: what I did, what partners delivered and how I lead.',
+      'See selected work from programs I led in Maryland, in Philadelphia and nationally: what I did and what partners delivered.',
   },
   writing: {
     title: 'Writing and service',
