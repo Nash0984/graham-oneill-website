@@ -353,14 +353,21 @@ async function main() {
 
   const slack = TARGET_Y - finalY;
   if (slack > 16) {
-    spacing = {
+    // Spread spare room into the gaps, but keep the tighter layout if the
+    // looser one no longer fits: line height grows on every wrapped line.
+    const looser = {
       ...spacing,
       sectionGap: spacing.sectionGap + Math.min(4, slack / 4),
       roleGap: spacing.roleGap + Math.min(1.4, slack / 8),
       lineHeight: spacing.lineHeight + Math.min(0.6, slack / 45),
     };
-    pdf = new jsPDF({ unit: "pt", format: "letter" });
-    finalY = renderPdf(pdf, data, spacing);
+    const looserPdf = new jsPDF({ unit: "pt", format: "letter" });
+    const looserY = renderPdf(looserPdf, data, looser);
+    if (looserY <= TARGET_Y && looserPdf.getNumberOfPages() === 1) {
+      spacing = looser;
+      pdf = looserPdf;
+      finalY = looserY;
+    }
   }
   if (finalY > TARGET_Y || pdf.getNumberOfPages() !== 1) {
     throw new Error("Resume did not fit on exactly one US Letter page.");
