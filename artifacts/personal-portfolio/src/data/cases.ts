@@ -1,12 +1,11 @@
 import type { Accent } from './site';
 import { claimText, getClaim } from '@workspace/website-claims';
 
-/** The four ways the Work page groups the case studies, in page order. */
+/** The three subjects the Work page groups the case studies under, in page order. */
 export const CASE_GROUPS = [
-  { id: 'teams', title: 'Leading teams through change' },
-  { id: 'partnerships', title: 'Building partnerships' },
-  { id: 'programs', title: 'Launching programs' },
-  { id: 'policy', title: 'Policy and product' },
+  { id: 'benefits', title: 'Benefits access' },
+  { id: 'tax', title: 'Free tax help and tax credits' },
+  { id: 'accuracy', title: 'Payment accuracy and AI policy' },
 ] as const;
 
 export type CaseGroupId = (typeof CASE_GROUPS)[number]['id'];
@@ -33,7 +32,7 @@ const etaacSource = getClaim('career.etac-start').sources[0];
 export const CASES: CaseStudy[] = [
   {
     id: 'tax-and-benefits',
-    group: 'partnerships',
+    group: 'benefits',
     accent: 'green',
     kicker: 'Campaign for Working Families and Maryland Department of Human Services · 2018 to 2026',
     title: 'Tax and benefits at one table',
@@ -54,7 +53,7 @@ export const CASES: CaseStudy[] = [
   },
   {
     id: 'sunbucks',
-    group: 'programs',
+    group: 'benefits',
     accent: 'rust',
     kicker: `Maryland Department of Human Services · ${claimText('results.sunbucks-campaign-period', 'year')}`,
     title: 'From a SUN Bucks text to SNAP enrollment',
@@ -77,7 +76,7 @@ export const CASES: CaseStudy[] = [
   },
   {
     id: 'renewals',
-    group: 'policy',
+    group: 'benefits',
     accent: 'ochre',
     kicker: 'Maryland Department of Human Services · 2025',
     title: 'Renewals that line up across SNAP, TANF and Medicaid',
@@ -90,7 +89,7 @@ export const CASES: CaseStudy[] = [
   },
   {
     id: 'payment-accuracy',
-    group: 'policy',
+    group: 'accuracy',
     accent: 'plum',
     kicker: 'Maryland Department of Human Services · 2025',
     title: 'Payment accuracy, diagnosis first',
@@ -107,7 +106,7 @@ export const CASES: CaseStudy[] = [
   },
   {
     id: 'ai-rules',
-    group: 'policy',
+    group: 'accuracy',
     accent: 'rust',
     kicker: 'Maryland Department of Human Services · 2025',
     title: 'Rules families can rely on: AI in eligibility work',
@@ -121,7 +120,7 @@ export const CASES: CaseStudy[] = [
   },
   {
     id: 'national',
-    group: 'partnerships',
+    group: 'tax',
     accent: 'green',
     kicker: `Prosperity Now · ${claimText('career.prosperity-range', 'years')}; IRS advisory committee · ${claimText('career.etac-start')} to now`,
     title: 'Free tax sites in the national conversation',
@@ -141,7 +140,7 @@ export const CASES: CaseStudy[] = [
   },
   {
     id: 'reentry',
-    group: 'programs',
+    group: 'benefits',
     accent: 'ochre',
     kicker: 'Campaign for Working Families, Philadelphia · 2021, and Maryland Department of Human Services · 2025',
     title: 'Tax help and benefits for people in jail and leaving prison',
@@ -155,7 +154,7 @@ export const CASES: CaseStudy[] = [
   },
   {
     id: 'chop',
-    group: 'partnerships',
+    group: 'tax',
     accent: 'plum',
     kicker: `Campaign for Working Families with Children’s Hospital of Philadelphia · Published ${claimText('results.chop-publication-year')}`,
     title: 'Tax credits through a children’s hospital',
@@ -175,7 +174,7 @@ export const CASES: CaseStudy[] = [
   },
   {
     id: 'virtual',
-    group: 'teams',
+    group: 'tax',
     accent: 'rust',
     kicker: `Campaign for Working Families, Philadelphia · ${claimText('results.virtual-season-year')}`,
     title: `Free tax filing online in ${claimText('results.virtual-launch-time', 'title')}`,
@@ -196,7 +195,7 @@ export const CASES: CaseStudy[] = [
   },
   {
     id: 'yei',
-    group: 'teams',
+    group: 'tax',
     accent: 'green',
     kicker: `City of Philadelphia, Department of Revenue · Tax year ${claimText('results.yepi-tax-year')}`,
     title: 'You Earned It Philly',

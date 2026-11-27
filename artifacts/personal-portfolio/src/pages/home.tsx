@@ -17,7 +17,7 @@ export default function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-text">
-          <p className="eyebrow stagger" style={{ ['--d' as string]: 0 }}>Program leadership in the safety net</p>
+          <p className="eyebrow stagger" style={{ ['--d' as string]: 0 }}>Benefits access, tax and public programs</p>
           <h1 id="hero-title" className="stagger" style={{ ['--d' as string]: 1 }}>
             I make <em>complex public programs</em> easier to use—and easier to run.
           </h1>
@@ -48,9 +48,14 @@ export default function Home() {
 
       <section className="lead" aria-labelledby="lead-title">
         <Reveal as="h2" id="lead-title">How I lead</Reveal>
-        {HOW_I_LEAD.map((paragraph) => (
-          <Reveal as="p" key={paragraph.slice(0, 40)}>{paragraph}</Reveal>
-        ))}
+        <ul className="lead-points">
+          {HOW_I_LEAD.map((point, i) => (
+            <Reveal as="li" key={point.title} delay={i * 70}>
+              <h3>{point.title}</h3>
+              <p>{point.body}</p>
+            </Reveal>
+          ))}
+        </ul>
       </section>
 
       <section className="band" aria-labelledby="featured-title">
@@ -59,11 +64,10 @@ export default function Home() {
           {featured.map((c, i) => (
             <Reveal as="li" key={c.id} delay={i * 90} className={`stat accent-${c.accent}`} data-testid={`featured-${c.id}`}>
               {c.figure && <span className="num">{c.figure.num}</span>}
-              <h3>{c.title}</h3>
+              <h3>
+                <Link href={`/work#case-${c.id}`} data-testid={`link-featured-${c.id}`}>{c.title}</Link>
+              </h3>
               {c.figure && <span className="label">{c.figure.label}</span>}
-              <Link className="stat-source" href={`/work#case-${c.id}`} data-testid={`link-featured-${c.id}`}>
-                Read the case study
-              </Link>
             </Reveal>
           ))}
         </ul>
@@ -80,7 +84,7 @@ export default function Home() {
           <Link className="button" href="/contact" data-testid="link-cta-contact">
             Get in touch <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
           </Link>
-          <Link className="button secondary" href="/resume">View my resume</Link>
+          <a className="button secondary" href={`${import.meta.env.BASE_URL}downloads/graham-oneill-resume.pdf`} data-testid="link-cta-resume-pdf">Download my resume (PDF)</a>
         </div>
       </Reveal>
     </>

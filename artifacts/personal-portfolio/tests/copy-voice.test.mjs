@@ -119,7 +119,7 @@ test('Work lists the case studies in career order as a plain list', () => {
   assert.doesNotMatch(work, /filterCases|case-search|radio-filter|result-count/);
   // How I lead has one home, on Home; Work links there.
   assert.match(home, /id="lead-title">How I lead</);
-  assert.match(HOW_I_LEAD[0], /^I run a portfolio the same way every time/);
+  assert.match(HOW_I_LEAD[0].body, /one named owner/);
   assert.doesNotMatch(work, /id="lead-title"|MORE_WORK/);
   assert.match(work, /href="\/#lead-title"/);
   const resumePage = readFileSync(new URL('../src/pages/resume.tsx', import.meta.url), 'utf8');
@@ -136,7 +136,7 @@ test('copy uses the owner’s words for audiences, titles and the network', () =
   assert.match(network.meta, /Director at Prosperity Now, 2022 to 2024 · Owner and operator since Prosperity Now stepped back from it/);
   const yei = CASES.find(({ id }) => id === 'yei');
   assert.match(yei.figure.label, /in federal refunds and \$7\.2 million in prep fees saved/);
-  assert.match(HOW_I_LEAD[1], /I’ve been in both rooms/);
+  assert.match(HOW_I_LEAD[2].body, /Code for America six years running/);
 });
 
 test('payment accuracy is one case among many and claims no error-rate result', () => {

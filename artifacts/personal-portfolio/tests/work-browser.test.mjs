@@ -235,7 +235,7 @@ for (const viewport of [
   { label: 'phone', width: 390, height: 844 },
   { label: 'desktop', width: 1280, height: 900 },
 ]) {
-  test(`case studies show in four groups with working details at ${viewport.label} width`, async () => {
+  test(`case studies show in three subject groups with working details at ${viewport.label} width`, async () => {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
     try {
       await page.goto(`${baseURL}/work`);
@@ -243,21 +243,21 @@ for (const viewport of [
       assert.equal(await cases.count(), 10);
       assert.equal(await page.getByRole('searchbox').count(), 0);
       assert.equal(await page.getByRole('radio').count(), 0);
-      // Nov 27, 2026: Work groups the cases by what a program director does; each case appears once.
-      for (const name of ['Leading teams through change', 'Building partnerships', 'Launching programs', 'Policy and product']) {
+      // Nov 27, 2026: Work groups the cases by the subjects of Graham's career; each case appears once.
+      for (const name of ['Benefits access', 'Free tax help and tax credits', 'Payment accuracy and AI policy']) {
         assert.equal(await page.getByRole('heading', { level: 2, name }).isVisible(), true);
       }
       assert.equal(await page.getByRole('heading', { level: 3, name: 'Tax and benefits at one table' }).isVisible(), true);
       assert.equal(await page.getByTestId('card-case-yei').isVisible(), true);
 
-      const firstCaseToggle = page.getByTestId('button-toggle-case-virtual');
+      const firstCaseToggle = page.getByTestId('button-toggle-case-tax-and-benefits');
       assert.equal(await firstCaseToggle.getAttribute('aria-expanded'), 'true');
       await firstCaseToggle.click();
       assert.equal(await firstCaseToggle.getAttribute('aria-expanded'), 'false');
       await firstCaseToggle.focus();
       await page.keyboard.press('Enter');
       assert.equal(await firstCaseToggle.getAttribute('aria-expanded'), 'true');
-      assert.equal(await page.getByText('COVID-19 closed the in-person free tax sites in March 2020, in the middle of filing season.').isVisible(), true);
+      assert.equal(await page.getByText('Free tax sites and benefits offices served the same families, but separately and often months apart.').isVisible(), true);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
         `Work must not scroll sideways at ${viewport.width}px`);
     } finally {
