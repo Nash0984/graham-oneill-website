@@ -75,7 +75,7 @@ export const STRENGTHS = [
     body: `At Maryland DHS I designed the benefit navigator model, where the same navigators handle benefits and tax returns, and grew our VITA sites ${claimText('career.vita-sites-growth')}. In Philadelphia I started Prison Prep so people in the City’s jails could file returns.`,
   },
   {
-    title: 'Funding, contracts and reporting',
+    title: 'Funding and contracts',
     body: `I wrote the navigator funding application and the request for proposals for Philadelphia’s EITC campaign, monitored Maryland’s mRelief texting contract and raised ${claimText('career.grant-total')} at Campaign for Working Families.`,
   },
   {
