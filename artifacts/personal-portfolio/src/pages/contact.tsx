@@ -1,18 +1,19 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { EMAIL, LINKEDIN } from '@/data/site';
-import { HELP } from '@/data/resume';
+import { HELP } from '@/data/contact';
 import { Reveal } from '@/components/motion';
 
 export default function Contact() {
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const copied = copyState === 'copied';
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(EMAIL);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      setCopyState('copied');
+      window.setTimeout(() => setCopyState('idle'), 2200);
     } catch {
-      setCopied(false);
+      setCopyState('failed');
     }
   };
   return (
@@ -25,6 +26,10 @@ export default function Contact() {
           team does and what you’d like to discuss.
         </p>
         <p>Email is the best way to reach me. Please don’t send tax returns or sensitive household information.</p>
+        <p>
+          For an agency project, you can also reach my firm,{' '}
+          <a href="https://appliedpolicysystems.com/contact" data-testid="link-firm-contact">Applied Policy Systems</a>.
+        </p>
       </header>
       <div className="contact-card">
         <div className="actions">
@@ -41,10 +46,12 @@ export default function Contact() {
             </button>
           )}
         </div>
-        <p className="sr-only" role="status" aria-live="polite">{copied ? 'Email address copied' : ''}</p>
+        <p className={copyState === 'failed' ? 'copy-status' : 'sr-only'} role="status" aria-live="polite">
+          {copied ? 'Email address copied' : copyState === 'failed' ? `Copying didn’t work in this browser. My address is ${EMAIL}.` : ''}
+        </p>
       </div>
 
-      <h2>What we might talk about</h2>
+      <h2>What I can help with</h2>
       <ul className="help-grid">
         {HELP.map((h, i) => (
           <Reveal as="li" key={h.who} delay={i * 80} className={`help accent-${['rust', 'green', 'ochre', 'plum'][i]}`}>

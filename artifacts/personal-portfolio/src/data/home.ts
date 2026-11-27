@@ -25,7 +25,7 @@ export const STATS: Stat[] = [
   {
     num: claimText('results.yepi-refunds', 'compact'),
     count: { value: getClaim('results.yepi-refunds').numericValue!, prefix: '$', suffix: 'M' },
-    label: `in federal refunds from ${claimText('results.yepi-returns')} free tax returns in one Philadelphia season`,
+    label: `in federal refunds and ${claimText('results.yepi-fees-avoided')} in prep fees saved, from ${claimText('results.yepi-returns')} free tax returns in one Philadelphia season`,
     source: {
       label: getClaim('results.yepi-refunds').sources[0].label,
       href: getClaim('results.yepi-refunds').sources[0].url!,
@@ -59,21 +59,25 @@ export const CREDENTIAL =
 
 export const STRENGTHS = [
   {
-    title: 'Program design and launch',
-    body: 'At Maryland DHS I designed the model that puts benefit navigators at volunteer tax sites, led the build and wrote the training.',
+    title: 'Running a portfolio and a team',
+    body: 'I give every project one named owner, a milestone and a measure. In Maryland I built an office from no staff to five and met with each person every week.',
   },
   {
-    title: 'Procurement and contracts',
-    body: 'I ran Philadelphia’s EITC awareness contract from the request for proposals to vendor monitoring. In Maryland I monitored the mRelief contract behind the SUN Bucks texts.',
+    title: 'Program design and launch',
+    body: `At Maryland DHS I grew our VITA sites ${claimText('career.vita-sites-growth')} and designed the benefit navigator model, where the same navigators handle benefits and tax returns.`,
   },
   {
     title: 'Coalitions with many partners',
-    body: 'I brought Campaign for Working Families into Code for America’s GetYourRefund pilot. In June 2023 I brought together United Way, Code for America, ideas42 and others for the IRS Direct File briefing.',
+    body: `I directed the Taxpayer Opportunity Network of ${claimText('career.practitioner-network')} free tax practitioners, and I’ve worked with Code for America six years running. A program director spends the morning with an agency official working out a slipping deadline and the afternoon with a product team explaining what the rules allow. I’ve been in both rooms.`,
+  },
+  {
+    title: 'Procurement and contracts',
+    body: 'I wrote the request for proposals for Philadelphia’s EITC campaign and monitored Maryland’s mRelief texting contract.',
   },
   {
     title: 'Policy writing and funding',
-    body: `I wrote the application for ${claimText('results.navigator-cash-match')} in Maryland state cash match and the proposals behind ${claimText('career.grant-total')} in grants at Campaign for Working Families. I co-wrote an NEJM Catalyst article.`,
+    body: `I wrote the navigator funding application, raised ${claimText('career.grant-total')} at Campaign for Working Families and co-wrote an NEJM Catalyst article.`,
   },
 ];
 
-export const AUDIENCES = ['state agencies', 'nonprofits', 'funders', 'tech teams'];
+export const AUDIENCES = ['agencies', 'nonprofits', 'funders', 'product teams'];

@@ -1,42 +1,28 @@
 import { useId, useState } from 'react';
 import { ArrowUpRight, Plus } from 'lucide-react';
 import type { CaseStudy } from '@/data/cases';
-import { TOPICS } from '@/data/cases';
 
-function Mark({ text, query }: { text: string; query: string }) {
-  if (!query) return <>{text}</>;
-  const i = text.toLowerCase().indexOf(query.toLowerCase());
-  if (i < 0) return <>{text}</>;
-  return (
-    <>
-      {text.slice(0, i)}
-      <mark>{text.slice(i, i + query.length)}</mark>
-      {text.slice(i + query.length)}
-    </>
-  );
-}
+/** Case numbers show as two digits: 01, 02 and so on. */
+const CASE_NUMBER_DIGITS = 2;
 
-export function CaseCard({ c, index, query, defaultOpen = false }: { c: CaseStudy; index: number; query: string; defaultOpen?: boolean }) {
+export function CaseCard({ c, index, defaultOpen = false }: { c: CaseStudy; index: number; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
   const panelId = useId();
-  const q = query.trim();
-  const topicLabels = c.topics.map((t) => TOPICS.find((x) => x.value === t)?.label ?? t);
 
   return (
     <li className={`case accent-${c.accent} ${open ? 'is-open' : ''}`} data-testid={`card-case-${c.id}`}>
       <article aria-labelledby={`case-${c.id}`}>
         <div className="case-top">
-          <span className="case-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <span className="case-index" aria-hidden="true">{String(index + 1).padStart(CASE_NUMBER_DIGITS, '0')}</span>
           <div className="case-main">
-            <p className="case-kicker"><Mark text={c.kicker} query={q} /></p>
-            <h2 id={`case-${c.id}`}><Mark text={c.title} query={q} /></h2>
-            <p className="case-figure">
-              <span className="num">{c.figure.num}</span>{' '}
-              <span className="figure-label"><Mark text={c.figure.label} query={q} /></span>
-            </p>
-            <ul className="case-tags" aria-label="Topics">
-              {topicLabels.map((t) => <li key={t}>{t}</li>)}
-            </ul>
+            <p className="case-kicker">{c.kicker}</p>
+            <h3 id={`case-${c.id}`}>{c.title}</h3>
+            {c.figure && (
+              <p className="case-figure">
+                <span className="num">{c.figure.num}</span>{' '}
+                <span className="figure-label">{c.figure.label}</span>
+              </p>
+            )}
           </div>
         </div>
         <button
@@ -54,24 +40,26 @@ export function CaseCard({ c, index, query, defaultOpen = false }: { c: CaseStud
         <div id={panelId} className="case-details" hidden={!open}>
           <div className="case-cols">
             <section>
-              <h3>Context</h3>
-              <p><Mark text={c.context} query={q} /></p>
+              <h4>Context</h4>
+              <p>{c.context}</p>
             </section>
             <section>
-              <h3>What I did</h3>
+              <h4>What I did</h4>
               <ul>
-                {c.did.map((d) => <li key={d}><Mark text={d} query={q} /></li>)}
+                {c.did.map((d) => <li key={d}>{d}</li>)}
               </ul>
             </section>
             <section className="case-outcome">
-              <h3>Outcome</h3>
-              <p><Mark text={c.outcome} query={q} /></p>
+              <h4>Outcome</h4>
+              <p>{c.outcome}</p>
             </section>
           </div>
         </div>
-        <p className="case-source">
-          Source: <a href={c.source.href} data-testid={`link-source-${c.id}`}>{c.source.label}<ArrowUpRight size={15} aria-hidden="true" className="ext" /></a>
-        </p>
+        {c.source && (
+          <p className="case-source">
+            Source: <a href={c.source.href} data-testid={`link-source-${c.id}`}>{c.source.label}<ArrowUpRight size={15} aria-hidden="true" className="ext" /></a>
+          </p>
+        )}
       </article>
     </li>
   );

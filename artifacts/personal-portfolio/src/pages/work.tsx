@@ -1,110 +1,54 @@
-import { useMemo, useState } from 'react';
 import { Link } from 'wouter';
-import { Search, X } from 'lucide-react';
-import { CASES, MORE_WORK, TOPICS, type CaseStudy, type Topic } from '@/data/cases';
-import { filterCases } from '@/data/filter-cases';
+import { CASES, MORE_WORK } from '@/data/cases';
 import { CaseCard } from '@/components/case-card';
 import { Reveal } from '@/components/motion';
 import { JawnName } from '@/components/jawn-name';
 import { SoftwareAtlas } from '@/components/software-atlas';
 
+/** Milliseconds between each More work item's reveal. */
+const MORE_WORK_REVEAL_STEP_MS = 70;
+
 export default function Work() {
-  const [topic, setTopic] = useState<Topic | 'all'>('all');
-  const [query, setQuery] = useState('');
-  const q = query.trim().toLowerCase();
-
-  const results = useMemo(() => filterCases(CASES, topic, q), [topic, q]);
-  const counts = useMemo(() => {
-    const m: Record<string, number> = { all: CASES.length };
-    for (const c of CASES) for (const t of c.topics) m[t] = (m[t] ?? 0) + 1;
-    return m;
-  }, []);
-
-  const reset = () => {
-    setTopic('all');
-    setQuery('');
-  };
-
   return (
     <>
       <header className="page-head">
         <p className="eyebrow">Case studies</p>
         <h1>Work</h1>
         <p className="lede">
-          I’ve led work on benefits outreach, free filing and tax credits in Maryland and Philadelphia.
-          The case studies separate what I did from what teams and partners delivered. The software projects below
-          show how I approached related problems in code, with links to the implementation and notes on its limits.
+          I’ve led benefits outreach, free filing and tax credit work in Maryland, in Philadelphia and with national
+          partners. Each case study separates what I did from what teams and partners delivered. The software section
+          shows how I’ve worked through related problems in code, with notes on its limits.
         </p>
         <nav className="jump" aria-label="Work sections">
-          <a href="#case-browser-title" data-testid="link-jump-cases">Program case studies</a>
+          <a href="#cases-title" data-testid="link-jump-cases">Case studies</a>
+          <a href="#lead-title" data-testid="link-jump-lead">How I lead</a>
           <a href="#software" data-testid="link-jump-software">Software</a>
         </nav>
       </header>
 
-      <section className="case-browser" aria-labelledby="case-browser-title">
-        <h2 id="case-browser-title" className="case-browser-title">Browse case studies by topic</h2>
-        <div className="browser-controls">
-          <fieldset className="case-filters" aria-describedby="case-filter-hint">
-            <legend>Filter case studies</legend>
-            <p className="case-filter-hint" id="case-filter-hint">Pick a topic or search by keyword. You can use both together.</p>
-            <div className="case-filter-buttons">
-              {TOPICS.map((t) => (
-                <label key={t.value} className="case-filter" data-checked={topic === t.value}>
-                  <input
-                    type="radio"
-                    name="case-filter"
-                    value={t.value}
-                    checked={topic === t.value}
-                    onChange={() => setTopic(t.value)}
-                    data-testid={`radio-filter-${t.value}`}
-                  />
-                  <span>{t.label}</span>
-                  <span className="count" aria-hidden="true">{counts[t.value] ?? 0}</span>
-                  <span className="sr-only">{`${counts[t.value] ?? 0} ${(counts[t.value] ?? 0) === 1 ? 'case study' : 'case studies'}`}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          <div className="search">
-            <label htmlFor="case-search">Search case studies</label>
-            <div className="search-box">
-              <Search size={18} aria-hidden="true" />
-              <input
-                id="case-search"
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Try SNAP, Philadelphia, mRelief"
-                autoComplete="off"
-                data-testid="input-search"
-              />
-              {query && (
-                <button type="button" className="search-clear" onClick={() => setQuery('')} aria-label="Clear search" data-testid="button-clear-search">
-                  <X size={16} aria-hidden="true" />
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-        <p className="result-count" role="status" aria-live="polite" data-testid="text-result-count">
-          Showing {results.length} of {CASES.length} case studies
-        </p>
+      <section className="case-list" aria-labelledby="cases-title">
+        <h2 id="cases-title" className="case-list-title">Case studies</h2>
+        <ol className="cases">
+          {CASES.map((c, i) => (
+            <CaseCard key={c.id} c={c} index={i} defaultOpen={i === 0} />
+          ))}
+        </ol>
+      </section>
 
-        {results.length > 0 ? (
-          <ol className="cases">
-            {results.map((c, i) => (
-              <CaseCard key={c.id} c={c} index={CASES.indexOf(c)} query={query} defaultOpen={i === 0 && !q && topic === 'all'} />
-            ))}
-          </ol>
-        ) : (
-          <div className="empty" data-testid="state-empty">
-            <p className="empty-title">No case study matches that.</p>
-            <p className="muted">Try a different search term or reset the filters.</p>
-            <button type="button" className="button secondary" onClick={reset} data-testid="button-reset-filters">
-              Reset case study filters
-            </button>
-          </div>
-        )}
+      <section className="lead" aria-labelledby="lead-title">
+        <Reveal as="h2" id="lead-title">How I lead</Reveal>
+        <p>
+          I run a portfolio the same way every time: one named owner per project, a milestone and a measure, and one
+          rule for bad news. Tell me early and bring an option. In Maryland that was about 20 projects and an office
+          that grew from no staff to five. I met with each person every week, set written goals each review period and
+          wrote their evaluations. At Campaign for Working Families the tax site managers reported to me, and several of
+          them started as part-time workers or assistant managers.
+        </p>
+        <p>
+          Leading also meant stopping things. I stopped a school toolkit that listed SNAP’s income limit at 100% of
+          poverty when Maryland’s is 200%. I scaled back a Community Schools pilot when engagement stayed low, because we
+          had started too close to the school year.
+        </p>
       </section>
 
       <section id="software" className="work-software" aria-labelledby="software-title">
@@ -122,8 +66,14 @@ export default function Work() {
         <Reveal as="h2" id="more-title">More work</Reveal>
         <ul className="more-list">
           {MORE_WORK.map((m, i) => (
-            <Reveal as="li" key={m.lead} delay={i * 70}>
+            <Reveal as="li" key={m.lead} delay={i * MORE_WORK_REVEAL_STEP_MS}>
               <strong>{m.lead}</strong> {m.body}
+              {m.firmLink && (
+                <>
+                  {' '}
+                  <a href="https://appliedpolicysystems.com/services" data-testid="link-more-firm">See its services</a>.
+                </>
+              )}
               {m.writingLink && (
                 <>
                   {' '}
