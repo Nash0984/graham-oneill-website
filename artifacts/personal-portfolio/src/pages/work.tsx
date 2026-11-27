@@ -15,9 +15,10 @@ export default function Work() {
         <p className="eyebrow">Case studies</p>
         <h1>Work</h1>
         <p className="lede">
-          I’ve led benefits outreach, free filing and tax credit work in Maryland, in Philadelphia and with national
-          partners. Each case study separates what I did from what teams and partners delivered. The software section
-          shows how I’ve worked through related problems in code, with notes on its limits.
+          I’ve led programs, partnerships and teams in Maryland, in Philadelphia and nationally, across benefits access,
+          tax credits, payment accuracy, AI policy, health partnerships and reentry.
+          Each case study separates what I did from what teams and partners delivered.
+          The software section at the end shows code I wrote to test policy questions.
         </p>
         <nav className="jump" aria-label="Work sections">
           <a href="#cases-title" data-testid="link-jump-cases">Case studies</a>

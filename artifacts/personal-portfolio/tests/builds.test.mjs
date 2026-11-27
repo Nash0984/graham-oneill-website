@@ -47,11 +47,11 @@ test('home and work both present the software', () => {
   assert.match(work, /<SoftwareAtlas \/>/);
 });
 
-test('homepage keeps the approved headline and paths to work, software and resume', () => {
+test('homepage keeps the approved headline and paths to work, resume and contact', () => {
   const home = readFileSync(new URL('../src/pages/home.tsx', import.meta.url), 'utf8');
   assert.match(home, /I make <em>complex public programs<\/em> easier to use—and easier to run\./);
   assert.match(home, /I also build software/);
-  for (const path of ['/work', '#software', '/resume', '/contact']) {
+  for (const path of ['/work', '/resume', '/contact']) {
     assert.ok(home.includes(`href="${path}"`), `homepage links to ${path}`);
   }
   assert.doesNotMatch(home, /Working on benefits at tax time/);

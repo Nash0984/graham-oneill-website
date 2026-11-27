@@ -60,7 +60,7 @@ export const CREDENTIAL =
 export const STRENGTHS = [
   {
     title: 'Running a portfolio and a team',
-    body: 'I give every project one named owner, a milestone and a measure. In Maryland I built an office from no staff to five and met with each person every week.',
+    body: 'I give every project one named owner, a milestone and a measure. In Maryland I ran about 20 projects and built an office from no staff to five, meeting with each person every week.',
   },
   {
     title: 'Program design and launch',

@@ -18,7 +18,10 @@ test('portfolio narrative uses first person and keeps the approved positioning',
   assert.match(home, /I make <em>complex public programs<\/em> easier to use—and easier to run\./);
   // The November 2026 plan names the tools and the rules they follow; "I also write code" was retired with it.
   assert.match(home, /I also build software/);
-  assert.match(home, /income checks, SNAP quality control review and free\s+tax preparation, written to the same rules caseworkers and preparers use/);
+  // Nov 27, 2026: Graham asked that the site lead with program leadership, with software as a supporting skill.
+  assert.match(home, /I run portfolios and teams/);
+  assert.ok(home.indexOf('bring-title') < home.indexOf('results-title'), 'leadership comes before results');
+  assert.ok(home.indexOf('bring-title') < home.indexOf('id="software"'), 'leadership comes before software');
   assert.doesNotMatch(home, /className="actions stagger"/);
   assert.match(work, /Each case study separates what I did from what teams and partners delivered/);
   assert.match(writing, /Each entry identifies my role/);

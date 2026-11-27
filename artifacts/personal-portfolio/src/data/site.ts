@@ -19,12 +19,12 @@ export const META = {
   home: {
     title: 'Home',
     description:
-      'I’ve led public-benefit and free tax programs and built software for casework, tax preparation and benefit calculations.',
+      'I lead public programs, teams and partnerships across benefits access, tax credits, payment accuracy, AI policy and reentry.',
   },
   work: {
     title: 'Work',
     description:
-      'Read case studies from my work in Maryland, Philadelphia and national tax policy: what I did, what partners delivered and how I lead.',
+      'Read case studies from programs I led in Maryland, in Philadelphia and nationally: what I did, what partners delivered and how I lead.',
   },
   writing: {
     title: 'Writing and service',
@@ -34,7 +34,7 @@ export const META = {
   resume: {
     title: 'Resume',
     description:
-      'See my roles in public benefits and tax administration, from the benefits phones to directing a benefits office, and download my resume as a PDF or Word file.',
+      'See my roles leading public programs, from the benefits phones to directing a benefits office, and download my resume as a PDF or Word file.',
   },
   contact: {
     title: 'Contact',

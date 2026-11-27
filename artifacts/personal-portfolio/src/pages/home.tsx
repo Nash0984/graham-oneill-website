@@ -13,20 +13,20 @@ export default function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-text">
-          <p className="eyebrow stagger" style={{ ['--d' as string]: 0 }}>Public benefits and tax administration</p>
+          <p className="eyebrow stagger" style={{ ['--d' as string]: 0 }}>Safety net programs, partnerships and teams</p>
           <h1 id="hero-title" className="stagger" style={{ ['--d' as string]: 1 }}>
             I make <em>complex public programs</em> easier to use—and easier to run.
           </h1>
           <p className="lede stagger" style={{ ['--d' as string]: 2 }}>
-            For {claimText('career.experience-years')} I’ve worked where tax help and public benefits meet. I started on the
-            benefits phones at Benefits Data Trust, ran Philadelphia’s EITC campaign, ran free tax sites, directed a national
-            network of free tax practitioners and directed Maryland’s Office of Benefits Access. The same families renew SNAP
-            at one office and claim the EITC at another, often months apart. My work is making those two systems serve them
-            as one.
+            For {claimText('career.experience-years')} I’ve led public programs from almost every seat: the benefits phones,
+            a city government, a nonprofit tax coalition, a national practitioner network, an IRS advisory committee and
+            Maryland’s Office of Benefits Access. I run portfolios and teams, keep government partners and funders on one
+            plan, and get policy, operations and product teams to agree on what a program owes the people it serves. The
+            work has covered benefits access, tax credits, payment accuracy, AI policy, health partnerships and reentry.
           </p>
           <p className="hero-software stagger" style={{ ['--d' as string]: 3 }}>
-            <strong>I also build software.</strong> I’ve built tools for income checks, SNAP quality control review and free
-            tax preparation, written to the same rules caseworkers and preparers use.
+            <strong>I also build software.</strong> It helps me work with product and engineering teams on what the rules
+            require.
           </p>
           <p className="audience stagger" style={{ ['--d' as string]: 4 }}>
             <span className="audience-label">I work with</span>
@@ -38,7 +38,7 @@ export default function Home() {
             <Link className="button" href="/work" data-testid="link-hero-work">
               Read my case studies <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
             </Link>
-            <a className="button secondary" href="#software" data-testid="link-hero-software">See the software</a>
+            <Link className="button secondary" href="/resume" data-testid="link-hero-resume">View my resume</Link>
           </div>
         </div>
         <div className="hero-portrait stagger" style={{ ['--d' as string]: 2 }}>
@@ -51,6 +51,19 @@ export default function Home() {
             <span>Benefits</span>
           </div>
         </div>
+      </section>
+
+      <section aria-labelledby="bring-title" className="bring">
+        <Reveal as="h2" id="bring-title">How I lead programs</Reveal>
+        <ol className="strengths">
+          {STRENGTHS.map((s, i) => (
+            <Reveal as="li" key={s.title} delay={i * 80} className="strength">
+              <span className="strength-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </Reveal>
+          ))}
+        </ol>
       </section>
 
       <section className="band" aria-labelledby="results-title">
@@ -88,18 +101,6 @@ export default function Home() {
       </section>
       )}
 
-      <section aria-labelledby="bring-title" className="bring">
-        <Reveal as="h2" id="bring-title">How I’ve moved programs from plan to practice</Reveal>
-        <ol className="strengths">
-          {STRENGTHS.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 80} className="strength">
-              <span className="strength-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </section>
 
       <Reveal as="section" className="cta" aria-labelledby="cta-title">
         <h2 id="cta-title">Hiring or looking for a collaborator?</h2>

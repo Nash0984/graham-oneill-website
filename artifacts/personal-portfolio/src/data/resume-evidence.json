@@ -8,9 +8,9 @@
     },
     {
       "path": "headline",
-      "value": "Public benefits and tax administration leader",
+      "value": "Safety net program leader",
       "status": "user_reported",
-      "basis": "Owner-approved positioning from the November 2026 content plan, which replaced the earlier executive headline."
+      "basis": "Owner asked on November 27, 2026 for the site to read less narrowly than tax and benefits and less like a software developer, for the Code for America Program Director (Safety Net) role. Replaces the November 2026 content plan headline."
     },
     {
       "path": "contact.email",
@@ -26,7 +26,7 @@
     },
     {
       "path": "summary",
-      "value": "I bring {{claim:career.experience-years}} of experience running public benefits and free tax programs, from the benefits phones to directing Maryland’s Office of Benefits Access. I lead teams and partners, and I build working software on the rules agencies use.",
+      "value": "I bring {{claim:career.experience-years}} of experience leading public programs, from the benefits phones to directing Maryland’s Office of Benefits Access. I run portfolios and teams, build partnerships across levels of government, and work closely with product and engineering teams.",
       "status": "user_reported",
       "basis": "Owner-reported experience and work areas; no primary employment records are stored here."
     },

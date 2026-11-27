@@ -174,7 +174,7 @@ test("generated resume is one page and leads with the approved positioning", () 
   const pdf = fs.readFileSync(path.join(artifactDir, "public/downloads/graham-oneill-resume.pdf"));
   assert.equal(pdf.subarray(0, 4).toString("ascii"), "%PDF");
   // Owner-approved headline from the November 2026 content plan; the old four-noun executive title was retired.
-  assert.equal(resumeData.headline, "Public benefits and tax administration leader");
+  assert.equal(resumeData.headline, "Safety net program leader");
   // Eight entries: the Mayor’s Office role and the 2006 to 2011 earlier work now appear so the dates support the 15-year count.
   assert.equal(resumeData.roles.length, 8);
   assert.equal(renderedResumeData.roles[5].title, "Benefits Access Coordinator");

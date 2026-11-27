@@ -1,11 +1,11 @@
 {
   "name": "{{claim:identity.founder-name}}",
-  "headline": "Public benefits and tax administration leader",
+  "headline": "Safety net program leader",
   "contact": {
     "email": "contact@grahamoneill.com",
     "linkedin": "linkedin.com/in/grahamoneill1"
   },
-  "summary": "I bring {{claim:career.experience-years}} of experience running public benefits and free tax programs, from the benefits phones to directing Maryland’s Office of Benefits Access. I lead teams and partners, and I build working software on the rules agencies use.",
+  "summary": "I bring {{claim:career.experience-years}} of experience leading public programs, from the benefits phones to directing Maryland’s Office of Benefits Access. I run portfolios and teams, build partnerships across levels of government, and work closely with product and engineering teams.",
   "roles": [
     {
       "company": "{{claim:career.aps-company}}",
