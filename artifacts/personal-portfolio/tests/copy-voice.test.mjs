@@ -116,6 +116,8 @@ test('Work lists the case studies in career order as a plain list', () => {
   assert.doesNotMatch(work, /filterCases|case-search|radio-filter|result-count/);
   assert.match(work, /id="lead-title">How I lead</);
   assert.match(work, /I run a portfolio the same way every time/);
+  const resumePage = readFileSync(new URL('../src/pages/resume.tsx', import.meta.url), 'utf8');
+  assert.match(resumePage, /role\.bullets\.length > 0 &&/, 'a role without bullets renders no empty list');
 });
 
 test('copy uses the owner’s words for audiences, titles and the network', () => {

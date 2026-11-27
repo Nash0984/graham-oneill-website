@@ -38,7 +38,7 @@ test('software copy keeps claim boundaries and avoids absolute guarantees', () =
   assert.doesNotMatch(text, /no double transmissions|never sending|in production|live service/i);
 });
 
-test('home and work both present the software, with the empty-state guard kept', () => {
+test('home and work both present the software', () => {
   const home = readFileSync(new URL('../src/pages/home.tsx', import.meta.url), 'utf8');
   const work = readFileSync(new URL('../src/pages/work.tsx', import.meta.url), 'utf8');
   assert.match(home, /BUILDS\.length > 0 &&/);

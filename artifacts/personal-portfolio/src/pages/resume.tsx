@@ -59,9 +59,11 @@ export default function Resume() {
                 <span className="meta">{role.dates}</span>
               </div>
               <p className="meta resume-role-title">{role.title}</p>
-              <ul>
-                {role.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-              </ul>
+              {role.bullets.length > 0 && (
+                <ul>
+                  {role.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                </ul>
+              )}
             </li>
           ))}
         </ol>

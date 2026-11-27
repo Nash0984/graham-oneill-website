@@ -18,7 +18,7 @@ export interface CaseStudy {
 const navigatorSource = getClaim('results.navigator-count').sources[0];
 const etaacSource = getClaim('career.etac-start').sources[0];
 
-/** The first case spans the whole career; the rest run from the newest work to the oldest. */
+/** The first case spans the whole career; the rest run newest first, by the year the work started. */
 export const CASES: CaseStudy[] = [
   {
     id: 'tax-and-benefits',
