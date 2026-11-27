@@ -19,7 +19,7 @@ export const META = {
   home: {
     title: 'Home',
     description:
-      'I lead public programs, teams and partnerships across benefits access, tax credits, payment accuracy, AI policy and reentry.',
+      'I lead public programs and the teams and partners behind them, across benefits access, tax credits, renewals, payment accuracy, AI policy and reentry.',
   },
   work: {
     title: 'Work',
@@ -29,7 +29,7 @@ export const META = {
   writing: {
     title: 'Writing and service',
     description:
-      'Find reports I wrote, edited or contributed to, alongside my advisory service, talks and interviews on tax and public benefits.',
+      'Find reports I wrote, edited or contributed to, alongside my advisory service, talks and interviews on public programs and tax policy.',
   },
   resume: {
     title: 'Resume',
@@ -39,7 +39,7 @@ export const META = {
   contact: {
     title: 'Contact',
     description:
-      'Email me about a role, a collaboration or a question about my public-program or software work.',
+      'Email me about a role, a partnership or a question about my work on public programs.',
   },
   notFound: {
     title: 'Page not found',

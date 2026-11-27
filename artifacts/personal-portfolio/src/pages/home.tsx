@@ -13,20 +13,19 @@ export default function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-text">
-          <p className="eyebrow stagger" style={{ ['--d' as string]: 0 }}>Safety net programs, partnerships and teams</p>
+          <p className="eyebrow stagger" style={{ ['--d' as string]: 0 }}>Program leadership in the safety net</p>
           <h1 id="hero-title" className="stagger" style={{ ['--d' as string]: 1 }}>
             I make <em>complex public programs</em> easier to use—and easier to run.
           </h1>
           <p className="lede stagger" style={{ ['--d' as string]: 2 }}>
-            For {claimText('career.experience-years')} I’ve led public programs from almost every seat: the benefits phones,
-            a city government, a nonprofit tax coalition, a national practitioner network, an IRS advisory committee and
-            Maryland’s Office of Benefits Access. I run portfolios and teams, keep government partners and funders on one
-            plan, and get policy, operations and product teams to agree on what a program owes the people it serves. The
-            work has covered benefits access, tax credits, payment accuracy, AI policy, health partnerships and reentry.
+            For {claimText('career.experience-years')} I’ve led public programs and the teams and partners behind them: in
+            Philadelphia’s city government, at a nonprofit tax coalition, across a national network of free tax practitioners
+            and as director of Maryland’s Office of Benefits Access. The work spans benefits access, tax credits, renewals,
+            payment accuracy, AI policy and reentry. I started on the benefits phones, and I still start from what a program
+            asks of the person applying.
           </p>
           <p className="hero-software stagger" style={{ ['--d' as string]: 3 }}>
-            <strong>I also build software.</strong> It helps me work with product and engineering teams on what the rules
-            require.
+            I also build software, to test policy questions and to work closely with product and engineering teams.
           </p>
           <p className="audience stagger" style={{ ['--d' as string]: 4 }}>
             <span className="audience-label">I work with</span>
@@ -46,9 +45,9 @@ export default function Home() {
             <img src={portrait} alt={`Portrait of ${claimText('identity.founder-name')}`} width={385} height={385} data-testid="img-portrait" />
           </div>
           <div className="bridge" aria-hidden="true">
-            <span>Tax filing</span>
+            <span>Families</span>
             <svg viewBox="0 0 120 24" className="bridge-line"><path d="M2 12 C 30 -4, 90 28, 118 12" /></svg>
-            <span>Benefits</span>
+            <span>Agencies</span>
           </div>
         </div>
       </section>

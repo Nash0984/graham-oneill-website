@@ -19,7 +19,7 @@ test('portfolio narrative uses first person and keeps the approved positioning',
   // The November 2026 plan names the tools and the rules they follow; "I also write code" was retired with it.
   assert.match(home, /I also build software/);
   // Nov 27, 2026: Graham asked that the site lead with program leadership, with software as a supporting skill.
-  assert.match(home, /I run portfolios and teams/);
+  assert.match(home, /led public programs and the teams and partners behind them/);
   assert.ok(home.indexOf('bring-title') < home.indexOf('results-title'), 'leadership comes before results');
   assert.ok(home.indexOf('bring-title') < home.indexOf('id="software"'), 'leadership comes before software');
   assert.doesNotMatch(home, /className="actions stagger"/);
@@ -44,7 +44,7 @@ test('portfolio metadata keeps neutral labels and page-specific descriptions', (
 
 test('portfolio resume and contact narrative keep Graham’s first-person voice', () => {
   assert.match(resume, /Read my <Link href="\/work">case studies and software notes<\/Link>/);
-  assert.match(contact, /I’m glad to hear about roles, collaborations or questions/);
+  assert.match(contact, /I’m glad to hear about program leadership roles, partnerships or questions/);
   assert.match(contact, /Please don’t send tax returns or sensitive household information/);
 });
 

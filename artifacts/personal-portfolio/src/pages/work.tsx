@@ -15,26 +15,16 @@ export default function Work() {
         <p className="eyebrow">Case studies</p>
         <h1>Work</h1>
         <p className="lede">
-          I’ve led programs, partnerships and teams in Maryland, in Philadelphia and nationally, across benefits access,
-          tax credits, payment accuracy, AI policy, health partnerships and reentry.
+          I’ve led programs, partnerships and teams in Maryland, in Philadelphia and nationally.
           Each case study separates what I did from what teams and partners delivered.
           The software section at the end shows code I wrote to test policy questions.
         </p>
         <nav className="jump" aria-label="Work sections">
-          <a href="#cases-title" data-testid="link-jump-cases">Case studies</a>
           <a href="#lead-title" data-testid="link-jump-lead">How I lead</a>
+          <a href="#cases-title" data-testid="link-jump-cases">Case studies</a>
           <a href="#software" data-testid="link-jump-software">Software</a>
         </nav>
       </header>
-
-      <section className="case-list" aria-labelledby="cases-title">
-        <h2 id="cases-title" className="case-list-title">Case studies</h2>
-        <ol className="cases">
-          {CASES.map((c, i) => (
-            <CaseCard key={c.id} c={c} index={i} defaultOpen={i === 0} />
-          ))}
-        </ol>
-      </section>
 
       <section className="lead" aria-labelledby="lead-title">
         <Reveal as="h2" id="lead-title">How I lead</Reveal>
@@ -50,6 +40,15 @@ export default function Work() {
           poverty when Maryland’s is 200%. I scaled back a Community Schools pilot when engagement stayed low, because we
           had started too close to the school year.
         </p>
+      </section>
+
+      <section className="case-list" aria-labelledby="cases-title">
+        <h2 id="cases-title" className="case-list-title">Case studies</h2>
+        <ol className="cases">
+          {CASES.map((c, i) => (
+            <CaseCard key={c.id} c={c} index={i} defaultOpen={i === 0} />
+          ))}
+        </ol>
       </section>
 
       <section id="software" className="work-software" aria-labelledby="software-title">

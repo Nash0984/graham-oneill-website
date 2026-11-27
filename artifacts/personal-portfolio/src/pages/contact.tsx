@@ -22,7 +22,7 @@ export default function Contact() {
         <p className="eyebrow">Contact</p>
         <h1>Get in touch</h1>
         <p className="lede">
-          I’m glad to hear about roles, collaborations or questions about the work on this site. Tell me what your
+          I’m glad to hear about program leadership roles, partnerships or questions about my work. Tell me what your
           team does and what you’d like to discuss.
         </p>
         <p>Email is the best way to reach me. Please don’t send tax returns or sensitive household information.</p>

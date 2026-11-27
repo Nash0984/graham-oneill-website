@@ -26,7 +26,7 @@
     },
     {
       "path": "summary",
-      "value": "I bring {{claim:career.experience-years}} of experience leading public programs, from the benefits phones to directing Maryland’s Office of Benefits Access. I run portfolios and teams, build partnerships across levels of government, and work closely with product and engineering teams.",
+      "value": "I lead public programs and the teams and partners behind them. Over {{claim:career.experience-years}} I’ve gone from the benefits phones to directing Maryland’s Office of Benefits Access, running portfolios, building partnerships across levels of government and working with product teams on what the rules require.",
       "status": "user_reported",
       "basis": "Owner-reported experience and work areas; no primary employment records are stored here."
     },
@@ -50,7 +50,7 @@
     },
     {
       "path": "roles[0].bullets[0]",
-      "value": "Helps agencies put new benefit and tax rules into practice; builds working software on the rules agencies use.",
+      "value": "Helps agencies put new benefit and tax rules into practice: maps where cases stall, writes requirements vendors build from and builds software tied to the rule.",
       "status": "user_reported",
       "basis": "Owner-reported description of current work, in the software wording the owner chose on 2026-11-23."
     },
@@ -284,19 +284,19 @@
     },
     {
       "path": "skills[0].items",
-      "value": "Portfolio and team leadership, tax administration, VITA/TCE, public benefits, cross-enrollment, renewals and churn",
+      "value": "Portfolio and team leadership, partnerships across levels of government, funding and contracts, VITA/TCE, public benefits, renewals and churn",
       "status": "user_reported",
       "basis": "Owner-approved summary of professional skills, updated with the November 2026 content plan."
     },
     {
       "path": "skills[1].category",
-      "value": "Technology and policy",
+      "value": "Policy and product",
       "status": "user_reported",
       "basis": "Owner-approved summary of professional skills."
     },
     {
       "path": "skills[1].items",
-      "value": "Working software built on program rules, policy implementation, tax-benefit screening, AI guardrails for eligibility work",
+      "value": "Policy implementation, AI guardrails for eligibility work, tax-benefit screening, working software built on program rules",
       "status": "user_reported",
       "basis": "Owner-approved summary of professional skills, updated with the November 2026 content plan; predictive analytics was removed because no measured model result supports it."
     },

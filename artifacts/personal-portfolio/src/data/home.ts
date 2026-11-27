@@ -63,20 +63,24 @@ export const STRENGTHS = [
     body: 'I give every project one named owner, a milestone and a measure. In Maryland I ran about 20 projects and built an office from no staff to five, meeting with each person every week.',
   },
   {
-    title: 'Program design and launch',
-    body: `At Maryland DHS I grew our VITA sites ${claimText('career.vita-sites-growth')} and designed the benefit navigator model, where the same navigators handle benefits and tax returns.`,
+    title: 'Partnerships across government',
+    body: 'I work with agencies at every level of government and the community groups beside them. In Maryland I set up the Benefits Access Work Group within two months and designed the data agreements partners needed to start work.',
   },
   {
     title: 'Coalitions with many partners',
     body: `I directed the Taxpayer Opportunity Network of ${claimText('career.practitioner-network')} free tax practitioners, and I’ve worked with Code for America six years running. A program director spends the morning with an agency official working out a slipping deadline and the afternoon with a product team explaining what the rules allow. I’ve been in both rooms.`,
   },
   {
-    title: 'Procurement and contracts',
-    body: 'I wrote the request for proposals for Philadelphia’s EITC campaign and monitored Maryland’s mRelief texting contract.',
+    title: 'Program design and launch',
+    body: `At Maryland DHS I designed the benefit navigator model, where the same navigators handle benefits and tax returns, and grew our VITA sites ${claimText('career.vita-sites-growth')}. In Philadelphia I started Prison Prep so people in the City’s jails could file returns.`,
   },
   {
-    title: 'Policy writing and funding',
-    body: `I wrote the navigator funding application, raised ${claimText('career.grant-total')} at Campaign for Working Families and co-wrote an NEJM Catalyst article.`,
+    title: 'Funding, contracts and reporting',
+    body: `I wrote the navigator funding application and the request for proposals for Philadelphia’s EITC campaign, monitored Maryland’s mRelief texting contract and raised ${claimText('career.grant-total')} at Campaign for Working Families.`,
+  },
+  {
+    title: 'Policy and product',
+    body: 'I drafted Maryland’s AI Policy Accuracy Standard and the approach for lining up SNAP, TANF and Medicaid renewals. With product teams, I explain what the rules require and check the result against real cases.',
   },
 ];
 
