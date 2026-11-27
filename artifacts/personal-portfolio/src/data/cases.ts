@@ -200,8 +200,8 @@ export const CASES: CaseStudy[] = [
 
 export const MORE_WORK: { lead: string; body: string; writingLink?: boolean }[] = [
   {
-    lead: `Taxpayer Opportunity Network, ${claimText('career.practitioner-network-ownership').toLowerCase()}.`,
-    body: 'When Prosperity Now stepped back from the network I directed, I took it on so its history would not be lost. I still own and run it, along with the Free Tax Preparation Roundtable, an email list running since at least 2011.',
+    lead: 'Taxpayer Opportunity Network.',
+    body: `I directed the network at Prosperity Now. When Prosperity Now stepped back from it, I took it on so its history would not be lost. I still own and run it, along with the Free Tax Preparation Roundtable, an email list running since ${claimText('career.practitioner-network-ownership', 'listSince')}.`,
   },
   {
     lead: 'Innovation Briefs, August 2023.',

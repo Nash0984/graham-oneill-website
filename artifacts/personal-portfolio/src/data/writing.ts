@@ -63,11 +63,11 @@ export const COMMITTEES: Entry[] = [
   { title: 'IRS Direct File national stakeholder committees', meta: 'Subject matter experts and outreach committees, while at Prosperity Now' },
   {
     title: 'Taxpayer Opportunity Network',
-    meta: `Steering committee, January 2021 to January 2022 · Director at Prosperity Now, ${claimText('career.prosperity-range', 'years')} · ${claimText('career.practitioner-network-ownership')}`,
+    meta: `Steering committee, January 2021 to January 2022 · Director at Prosperity Now, ${claimText('career.prosperity-range', 'years')} · Owner and operator since Prosperity Now stepped back from it`,
   },
   {
     title: 'Free Tax Preparation Roundtable',
-    meta: 'Owner and administrator of a national email list for free tax preparation practitioners, active since at least 2011',
+    meta: `Owner and administrator of a national email list for free tax preparation practitioners, active since ${claimText('career.practitioner-network-ownership', 'listSince')}`,
   },
   { title: 'New Kensington Community Development Corporation', meta: claimText('career.nkcdc-board') },
 ];

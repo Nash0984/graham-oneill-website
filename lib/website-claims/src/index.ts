@@ -216,11 +216,20 @@ export const CLAIMS = {
   }),
   "career.practitioner-network-ownership": ownerClaim(
     "career.practitioner-network-ownership",
-    "Owner since 2024",
-    { reviewedAt: "2026-11-27" },
+    "took on the Taxpayer Opportunity Network when Prosperity Now stepped back from it, and still owns and runs it, with its Free Tax Preparation Roundtable list",
+    {
+      formats: {
+        network: "Taxpayer Opportunity Network",
+        list: "Free Tax Preparation Roundtable list",
+        listSince: "at least 2011",
+      },
+      reviewedAt: "2026-11-24",
+    },
   ),
   "career.vita-sites-growth": ownerClaim("career.vita-sites-growth", "from two to four", {
-    reviewedAt: "2026-11-27",
+    numericValue: 4,
+    formats: { digits: "from 2 to 4" },
+    reviewedAt: "2026-11-24",
   }),
   "career.direct-file-committees": ownerClaim("career.direct-file-committees", "both", {
   }),

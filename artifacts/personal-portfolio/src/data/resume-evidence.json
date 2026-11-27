@@ -134,9 +134,9 @@
     },
     {
       "path": "roles[2].bullets[2]",
-      "value": "{{claim:career.practitioner-network-ownership}}: took the network on when Prosperity Now stepped back.",
+      "value": "Later {{claim:career.practitioner-network-ownership}}.",
       "status": "user_reported",
-      "basis": "The owner confirmed on 2026-11-24 that he took the network on when Prosperity Now stepped back and still owns and runs it."
+      "basis": "The owner confirmed on 2026-11-24 that he took on the Taxpayer Opportunity Network when Prosperity Now stepped back and still owns and runs it, with its Free Tax Preparation Roundtable list."
     },
     {
       "path": "roles[3].company",
