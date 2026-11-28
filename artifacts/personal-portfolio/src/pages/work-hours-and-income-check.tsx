@@ -125,8 +125,8 @@ export default function WorkHoursAndIncomeCheck() {
                 <li key={item.id} className="tool-card">
                   <h3>{item.title}</h3>
                   <p>{item.summary}</p>
-                  <button className="button" type="button" onClick={() => { void check.chooseCase(item.id); }}>
-                    Use this case<span className="sr-only">: {item.title}</span>
+                  <button className="button" type="button" aria-label={`Use this case: ${item.title}`} onClick={() => { void check.chooseCase(item.id); }}>
+                    Use this case
                   </button>
                 </li>
               ))}
