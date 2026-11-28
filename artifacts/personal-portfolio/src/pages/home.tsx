@@ -73,7 +73,7 @@ export default function Home() {
         </ul>
         <p className="builds-more">
           I also build software to test policy questions.{' '}
-          <Link href="/work#software" data-testid="link-home-software-work">See the software</Link>
+          <Link href="/tools" data-testid="link-home-tools">Try my tools</Link>
         </p>
       </section>
 

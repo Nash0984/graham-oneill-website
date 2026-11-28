@@ -473,3 +473,53 @@ p, li { max-width: var(--measure); }
 .demo-switch::after { top: .075rem; left: .075rem; }
 .demo-body :focus-visible { outline-color: var(--focus); }
 @media (max-width: 640px) { .atlas-panel { padding: 1.25rem; } .demo-body { padding: 1rem; } }
+
+/* Tools: work hours and income check. Status is always a dot and a word. */
+.tool-list { display: grid; gap: 1rem; margin: 1.5rem 0; padding: 0; list-style: none; }
+@media (min-width: 48em) { .tool-list { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); } }
+.tool-card { padding: 1.4rem; background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--rust); border-radius: var(--radius); }
+.tool-card h2, .tool-card h3 { margin-top: 0; }
+.tool-limits { margin: 1.2rem 0; padding: 1rem 1.2rem; background: var(--surface-2); border-left: 4px solid var(--ochre); border-radius: var(--radius); }
+.tool-limits h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
+.tool-limits ul { margin: 0; }
+.tool-steps-short { font-weight: 700; }
+.tool-rail { display: none; }
+@media (min-width: 48em) {
+  .tool-steps-short { display: none; }
+  .tool-rail { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: 0 0 1.5rem; padding: 0; list-style: none; font-size: .95rem; }
+  .tool-rail li.is-current { font-weight: 700; color: var(--rust); }
+}
+.tool-rail-number { font-family: var(--serif); }
+.tool-screen h2:focus { outline: 3px solid var(--rust); outline-offset: 4px; }
+.tool-status { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; }
+.tool-status-dot { width: .75rem; height: .75rem; border-radius: 50%; border: 2px solid currentColor; }
+.tool-status-good { color: var(--green); }
+.tool-status-good .tool-status-dot { background: var(--green); }
+.tool-status-bad { color: var(--rust); }
+.tool-status-bad .tool-status-dot { background: var(--rust); }
+.tool-status-warn { color: var(--ochre); }
+.tool-status-warn .tool-status-dot { background: var(--ochre); }
+.tool-status-neutral { color: var(--text); }
+.tool-status-neutral .tool-status-dot { background: transparent; }
+.tool-table { width: 100%; margin: 1rem 0; border-collapse: collapse; }
+.tool-table caption { text-align: left; font-weight: 700; padding-bottom: .4rem; }
+.tool-table th, .tool-table td { padding: .6rem .5rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+@media (max-width: 47.99em) {
+  .tool-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tool-table tr { display: block; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+  .tool-table td { display: block; border: 0; padding: .2rem 0; }
+  .tool-table td::before { content: attr(data-label) ": "; font-weight: 700; }
+}
+.tool-columns { display: grid; gap: 2rem; }
+@media (min-width: 60em) { .tool-columns { grid-template-columns: 1fr 1fr; } }
+.tool-note { display: block; color: var(--text); font-size: .95rem; }
+.tool-trace { margin: 1.5rem 0; padding: 1rem 1.2rem; background: var(--ink); color: var(--paper-on-ink); border-radius: var(--radius); }
+.tool-trace summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+.tool-trace code { overflow-wrap: anywhere; }
+.tool-form { display: grid; gap: .6rem; max-width: 36rem; }
+.tool-form input, .tool-form textarea { min-height: 44px; padding: .5rem .7rem; border: 2px solid var(--rule); border-radius: 8px; font: inherit; }
+.tool-form textarea { min-height: 6rem; }
+.tool-error { margin: 0; color: var(--rust); font-weight: 700; }
+.tool-record { padding-left: 1.5rem; }
+.tool-record li { margin-bottom: .75rem; overflow-wrap: anywhere; }
+.tool-screen .button { min-height: 44px; }

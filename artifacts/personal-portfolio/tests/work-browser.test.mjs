@@ -370,3 +370,29 @@ for (const width of [320, 390, 768, 1280]) {
     }
   });
 }
+
+test('the work hours and income check runs a sample case end to end at phone width', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    await page.goto(`${baseURL}/tools/work-hours-and-income-check`);
+    await page.getByRole('button', { name: /Use this case: Renewal with a pay mismatch/ }).click();
+    await page.getByRole('button', { name: 'Check my income for me' }).click();
+    await page.getByText('Conflict', { exact: true }).first().waitFor();
+    await page.getByRole('button', { name: 'Switch to the caseworker' }).click();
+    await page.getByLabel('Monthly income to use, in whole dollars').fill('1100');
+    await page.getByRole('button', { name: 'Confirm and run the rules' }).click();
+    await page.getByRole('alert').filter({ hasText: 'Give the reason' }).waitFor();
+    await page.getByLabel(/Reason for a change/).fill('Person showed a corrected pay stub.');
+    await page.getByLabel('Monthly income to use, in whole dollars').fill('1238');
+    await page.getByRole('button', { name: 'Confirm and run the rules' }).click();
+    await page.getByRole('heading', { name: 'Medicaid work rule' }).waitFor();
+    await page.getByRole('button', { name: 'See the SNAP benefit' }).click();
+    await page.getByText('Monthly SNAP benefit: $168').waitFor();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the tool overflows at 390px');
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});

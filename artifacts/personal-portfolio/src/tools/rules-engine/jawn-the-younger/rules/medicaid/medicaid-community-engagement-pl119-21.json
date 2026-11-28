@@ -1,0 +1,134 @@
+{
+  "id": "medicaid-community-engagement-pl119-21",
+  "program": "Medicaid",
+  "requirement": "Community engagement requirement for certain individuals",
+  "effective": { "from": "2025-07-04", "to": "2099-12-31" },
+  "note": "Pub. L. 119-21 sec. 71119 added section 1902(xx) of the Social Security Act (42 U.S.C. 1396a(xx)). CMS implemented it in 42 CFR 435.550 to 435.563 (interim final rule, 91 FR 33348, June 3, 2026, effective July 31, 2026). This file covers the 50 states and the District of Columbia; 42 CFR 435.550 says these sections do not apply to the territories. A null value in a jurisdiction row means no primary source was found, and the checker answers unknown for any result that depends on it.",
+  "verification": {
+    "checkedOn": "2026-11-27",
+    "method": "Each value was read on 2026-11-27 in the text named in its citation: 42 CFR 435.550 to 435.560 on law.cornell.edu (eCFR blocks automated reading), the Federal Register record of the interim final rule, CMS SMD #26-006, the CMS approval letters for Nebraska SPA NE-26-0002 and Montana SPA MT-26-0008, and the opinion in Commonwealth of Massachusetts v. Oz. The statute text of sec. 71119 was not read directly (the congress.gov page could not be read that far); the rule text and the SPA letters cite it."
+  },
+  "sources": [
+    { "title": "Public Law 119-21, sec. 71119, adding Social Security Act 1902(xx) (42 U.S.C. 1396a(xx))", "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm" },
+    { "title": "CMS interim final rule, Medicaid Program; Community Engagement Requirement for Certain Individuals, 91 FR 33348 (2026-06-03, effective 2026-07-31)", "url": "https://www.federalregister.gov/documents/2026/06/03/2026-11094/medicaid-program-community-engagement-requirement-for-certain-individuals" },
+    { "title": "42 CFR 435.550 to 435.563 (read on law.cornell.edu)", "url": "https://www.law.cornell.edu/cfr/text/42/435.552" },
+    { "title": "CMS SMD #26-006, Optional Hold Harmless Period for Community Engagement Implementation (2026-11-13)", "url": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf" },
+    { "title": "CMS approval of Nebraska SPA NE-26-0002 (approved 2026-09-04, effective 2026-05-01)", "url": "https://www.medicaid.gov/medicaid/spa/downloads/NE-26-0002.pdf" },
+    { "title": "CMS approval of Montana SPA MT-26-0008 (approved 2026-11-04, effective 2026-07-01)", "url": "https://www.medicaid.gov/medicaid/spa/downloads/MT-26-0008.pdf" },
+    { "title": "Commonwealth of Massachusetts v. Oz, No. 26-12962-RGS (D. Mass. Oct. 29, 2026)", "url": "https://www.govinfo.gov/content/pkg/USCOURTS-mad-1_26-cv-12962/pdf/USCOURTS-mad-1_26-cv-12962-1.pdf" }
+  ],
+  "applicableAge": {
+    "minimum": 19,
+    "underAge": 65,
+    "citation": "42 CFR 435.551 (at least 19 and under 65 years of age); 42 CFR 435.553(a)(1) (under 19 is deemed to meet the requirement)"
+  },
+  "monthlyHoursRequired": 80,
+  "maximumHoursInOneMonth": 744,
+  "qualifyingActivities": [
+    { "code": "work", "label": "Work", "citation": "42 CFR 435.552(a)(1)" },
+    { "code": "community_service", "label": "Community service", "citation": "42 CFR 435.552(a)(2)" },
+    { "code": "work_program", "label": "Work program", "citation": "42 CFR 435.552(a)(3)" },
+    { "code": "half_time_education", "label": "Enrolled in an educational program at least half time (meets the month by itself)", "citation": "42 CFR 435.552(a)(4)" },
+    { "code": "combination", "label": "Any combination of work, community service, work program and education hours totaling at least 80", "citation": "42 CFR 435.552(a)(5)" }
+  ],
+  "incomeTest": {
+    "federalMinimumWageCents": 725,
+    "hoursMultiplier": 80,
+    "monthlyIncomeThresholdCents": 58000,
+    "seasonalWorkerAverageMonths": 6,
+    "citation": "42 CFR 435.552(a)(6) (monthly income not less than the minimum wage under section 6 of the Fair Labor Standards Act of 1938 times 80 hours); 29 U.S.C. 206(a)(1)(C) ($7.25 an hour)",
+    "seasonalCitation": "42 CFR 435.552(a)(7) (average monthly income over the preceding 6 months, for a seasonal worker under 26 U.S.C. 45R(d)(5)(B))",
+    "incomeMethodNote": "The interim final rule preamble says monthly income uses MAGI-based household income under 42 CFR 435.603 and that a jurisdiction's own minimum wage cannot be substituted. The caller supplies the monthly income figure in cents."
+  },
+  "specifiedExcludedIndividuals": [
+    { "code": "former_foster_youth", "label": "Former foster care youth under 26 in the group described in SSA 1902(a)(10)(A)(i)(IX)", "citation": "42 CFR 435.554(c)(1); SSA 1902(xx)(9)(A)(ii)(I)" },
+    { "code": "indian", "label": "Indian, as defined in 42 CFR 447.51", "citation": "42 CFR 435.554(c)(2)" },
+    { "code": "parent_or_caretaker", "label": "Parent, guardian, caretaker relative or family caregiver of a dependent child 13 years of age or under or of a disabled individual", "citation": "42 CFR 435.554(c)(3)" },
+    { "code": "veteran_total_disability", "label": "Veteran with a disability rated total under 38 U.S.C. 1155", "citation": "42 CFR 435.554(c)(4)" },
+    {
+      "code": "medically_frail",
+      "label": "Medically frail or with special medical needs",
+      "citation": "42 CFR 435.554(c)(5), as limited by Commonwealth of Massachusetts v. Oz, No. 26-12962-RGS (D. Mass. Oct. 29, 2026); CMS SMD #26-006 footnote 3",
+      "categories": [
+        { "code": "blind_or_disabled", "label": "Blind or disabled under section 1614 of the Social Security Act", "citation": "42 CFR 435.554(c)(5)(i)(A)" },
+        { "code": "substance_use_disorder", "label": "Substance use disorder", "citation": "42 CFR 435.554(c)(5)(i)(B)" },
+        { "code": "disabling_mental_disorder", "label": "Disabling mental disorder", "citation": "42 CFR 435.554(c)(5)(i)(C)" },
+        { "code": "physical_intellectual_or_developmental_disability", "label": "Physical, intellectual or developmental disability that significantly impairs activities of daily living", "citation": "42 CFR 435.554(c)(5)(i)(D)" },
+        { "code": "serious_or_complex_medical_condition", "label": "Serious or complex medical condition", "citation": "42 CFR 435.554(c)(5)(i)(E)" }
+      ],
+      "courtRulingNote": "The court vacated the rule's added test that a condition must significantly impair the person's ability to comply, so belonging to one of the five categories is enough. The court stayed enforcement of medically frail determinations for six months; it did not move the January 1, 2027 deadline."
+    },
+    { "code": "complying_with_tanf_work_requirements", "label": "Complying with requirements imposed under section 407 of the Social Security Act (TANF work requirements)", "citation": "42 CFR 435.554(c)(6)" },
+    { "code": "snap_household_member_meeting_work_requirements", "label": "Member of a household receiving SNAP benefits who is not exempt from SNAP work requirements", "citation": "42 CFR 435.554(c)(7)" },
+    { "code": "treatment_program", "label": "Participating in a drug addiction or alcoholic treatment and rehabilitation program", "citation": "42 CFR 435.554(c)(8)" },
+    { "code": "inmate_of_public_institution", "label": "Inmate of a public institution", "citation": "42 CFR 435.554(c)(9)" },
+    { "code": "pregnant_or_postpartum", "label": "Pregnant or entitled to postpartum medical assistance under SSA 1902(e)(5) or (16)", "citation": "42 CFR 435.554(c)(10)" }
+  ],
+  "mandatoryDeemedCompliance": [
+    { "code": "medicare", "label": "Entitled to or enrolled in Medicare Part A, or enrolled in Part B", "citation": "42 CFR 435.553(a)(2)" },
+    { "code": "mandatory_coverage_group", "label": "Eligible in a mandatory group under SSA 1902(a)(10)(A)(i)(I) through (VII)", "citation": "42 CFR 435.553(a)(3)" }
+  ],
+  "recentlyReleasedInmate": {
+    "monthsEndingOnFirstDay": 3,
+    "citation": "42 CFR 435.553(b) (an inmate of a public institution at any point in the 3 months ending on the first day of the month is deemed to meet the requirement)"
+  },
+  "optionalShortTermHardship": [
+    { "code": "inpatient_or_institutional_care", "label": "Inpatient hospital, nursing facility, ICF/IID or inpatient psychiatric care", "citation": "42 CFR 435.555(d)(1)" },
+    { "code": "disaster_area", "label": "Lives in a county under a presidentially declared emergency or disaster", "citation": "42 CFR 435.555(d)(2)" },
+    { "code": "high_unemployment_county", "label": "Lives in a county with unemployment at or above the lesser of 8 percent or 1.5 times the national rate", "citation": "42 CFR 435.555(d)(3)" },
+    { "code": "medical_travel", "label": "Travels outside the community for a serious or complex medical condition", "citation": "42 CFR 435.555(d)(4)" }
+  ],
+  "lookBack": {
+    "applicantMonths": { "minimum": 1, "maximum": 3, "consecutive": true, "endsWith": "the month before the month of application", "citation": "42 CFR 435.556(a)(1)" },
+    "beneficiaryMonths": { "minimum": 1, "consecutive": false, "citation": "42 CFR 435.556(a)(2)" }
+  },
+  "startDate": {
+    "default": "2027-01-01",
+    "citation": "42 CFR 435.559(a) (medical assistance furnished on or after January 1, 2027); 435.559(b) (a jurisdiction may elect to implement before January 1, 2027)"
+  },
+  "holdHarmless": {
+    "through": "2027-06-30",
+    "citation": "CMS SMD #26-006 (2026-11-13): a jurisdiction that elects it in its mitigation plan may suspend denials and disenrollments for failing the requirement through June 30, 2027, but must still assess whether each person meets it",
+    "asOf": "2026-11-27"
+  },
+  "goodFaithExemption": {
+    "latestEnd": "2028-12-31",
+    "citation": "42 CFR 435.560(c)"
+  },
+  "jurisdictionsNotCovered": {
+    "codes": ["AS", "GU", "MP", "PR", "VI"],
+    "citation": "42 CFR 435.550 (these sections do not apply to the territories)"
+  },
+  "jurisdictionRowsNote": "Every jurisdiction not listed under jurisdictions uses startDate.default and has null for each option. A null holdHarmlessElected, goodFaithExemptionThrough, applicantLookBackMonths, beneficiaryMonths or hardship option means no primary source was found by asOf.",
+  "jurisdictions": [
+    {
+      "code": "NE",
+      "startDate": "2026-05-01",
+      "applicantLookBackMonths": 1,
+      "beneficiaryMonths": 1,
+      "holdHarmlessElected": null,
+      "goodFaithExemptionThrough": null,
+      "optionalShortTermHardship": null,
+      "source": "CMS approval of Nebraska SPA NE-26-0002, approved 2026-09-04: \"This approval is effective as of May 1, 2026\"; look-back 1 month before the month of application; 1 month at renewal",
+      "url": "https://www.medicaid.gov/medicaid/spa/downloads/NE-26-0002.pdf",
+      "asOf": "2026-11-27"
+    },
+    {
+      "code": "MT",
+      "startDate": "2026-07-01",
+      "applicantLookBackMonths": null,
+      "beneficiaryMonths": 3,
+      "holdHarmlessElected": null,
+      "goodFaithExemptionThrough": null,
+      "optionalShortTermHardship": null,
+      "source": "CMS approval of Montana SPA MT-26-0008, approved 2026-11-04, \"with an effective date of July 01, 2026\"; 3 months at renewal, whether or not consecutive; the applicant look-back choice was not legible in the copy read",
+      "url": "https://www.medicaid.gov/medicaid/spa/downloads/MT-26-0008.pdf",
+      "asOf": "2026-11-27"
+    }
+  ],
+  "openItems": [
+    "Iowa: a December 1, 2026 start is reported by the KFF tracker only. No primary source was read, so Iowa uses the January 1, 2027 default.",
+    "No jurisdiction's hold-harmless election under SMD #26-006 was found in a primary source by 2026-11-27.",
+    "The statute text of Pub. L. 119-21 sec. 71119 was not read directly; values rest on the implementing rule text."
+  ]
+}

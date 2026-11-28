@@ -1,0 +1,66 @@
+{
+  "id": "snap-fy2026-48-states-dc",
+  "program": "SNAP",
+  "area": "48 states and the District of Columbia",
+  "stateCodes": ["AL", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", "DC"],
+  "effective": { "from": "2025-10-01", "to": "2026-09-30" },
+  "sources": [
+    {
+      "title": "FNS SNAP Fiscal Year 2026 Cost-of-Living Adjustments memo (signed 2025-08-14)",
+      "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf"
+    },
+    { "title": "Public Law 119-21, sec. 10101(a), 7 U.S.C. 2012(u)(2)(I) as rewritten (signed 2025-07-04)", "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm" },
+    { "title": "FNS Information Memorandum, SNAP Provisions of the One Big Beautiful Bill Act of 2025 (2025-09-04): sec. 10101 effective October 1, 2025", "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-implementation.pdf" },
+    { "title": "7 CFR 273.9 Income and deductions", "url": "https://www.ecfr.gov/current/title-7/section-273.9" },
+    { "title": "7 CFR 273.10 Determining household eligibility and benefit levels", "url": "https://www.ecfr.gov/current/title-7/section-273.10" },
+    { "title": "7 CFR 273.2 Office operations and application processing", "url": "https://www.ecfr.gov/current/title-7/section-273.2" }
+  ],
+  "grossMonthlyIncomeLimit": {
+    "bySize": { "1": 1696, "2": 2292, "3": 2888, "4": 3483, "5": 4079, "6": 4675, "7": 5271, "8": 5867 },
+    "eachAdditionalMember": 596
+  },
+  "netMonthlyIncomeLimit": {
+    "bySize": { "1": 1305, "2": 1763, "3": 2221, "4": 2680, "5": 3138, "6": 3596, "7": 4055, "8": 4513 },
+    "eachAdditionalMember": 459
+  },
+  "maximumAllotment": {
+    "bySize": { "1": 298, "2": 546, "3": 785, "4": 994, "5": 1183, "6": 1421, "7": 1571, "8": 1789 },
+    "eachAdditionalMember": 218,
+    "caps": [{ "minimumHouseholdSize": 18, "maximumAmount": 3777 }]
+  },
+  "standardDeduction": {
+    "bySize": { "1": 209, "2": 209, "3": 209, "4": 223, "5": 261 },
+    "aboveTableAmount": 299
+  },
+  "minimumBenefit": 24,
+  "minimumBenefitHouseholdSize": 2,
+  "initialMonthMinimumAllotment": 10,
+  "earnedIncomeDeductionPercent": 20,
+  "householdSharePercent": 30,
+  "excessShelterHalfIncomePercent": 50,
+  "excessMedicalThreshold": 35,
+  "homelessShelterDeductionMaximumCents": 19899,
+  "maximumExcessShelterDeduction": 744,
+  "processingDays": 30,
+  "citations": {
+    "grossLimit": "7 CFR 273.9(a)(1)",
+    "netLimit": "7 CFR 273.9(a)(2)",
+    "eligibilityTests": "7 CFR 273.10(e)(2)(i)",
+    "earnedIncomeDeduction": "7 CFR 273.9(d)(2)",
+    "standardDeduction": "7 CFR 273.9(d)(1)",
+    "medicalDeduction": "7 CFR 273.10(e)(1)(i)(D)",
+    "dependentCareDeduction": "7 CFR 273.10(e)(1)(i)(E)",
+    "excessShelterDeduction": "7 CFR 273.10(e)(1)(i)(H) and (I)",
+    "rounding": "7 CFR 273.10(e)(1)(ii)(A)",
+    "householdShare": "7 CFR 273.10(e)(2)(ii)(A)",
+    "maximumAllotment": "FNS SNAP Fiscal Year 2026 Cost-of-Living Adjustments memo, maximum monthly allotments table; cap for 18 or more people derived from 7 U.S.C. 2012(u)(2)(I) as rewritten by Pub. L. 119-21 sec. 10101(a) (\"an additional 22 percent per person, which additional percentage shall not total more than 200 percent\"), effective October 1, 2025 per the FNS information memorandum of 2025-09-04: 180 + 200 = 380 percent of the $994 4-person allotment is $3,777.20, rounded down to $3,777 as the FY2027 memo rounds its $3,887 cap. The FY2026 memo itself is silent on the cap",
+    "minimumBenefit": "7 CFR 273.10(e)(2)(ii)(C)",
+    "initialMonthMinimum": "7 CFR 273.10(e)(2)(ii)(B)",
+    "noBenefitLargeHousehold": "7 CFR 273.10(e)(2)(iii)",
+    "processingStandard": "7 CFR 273.2(g)(1)",
+    "homelessShelterDeduction": "7 CFR 273.9(d)(6)(i); 7 CFR 273.10(e)(1)(i)(G); maximum from the FNS SNAP Fiscal Year 2026 Cost-of-Living Adjustments memo ($198.99)",
+    "childSupportDeduction": "7 CFR 273.9(d)(5); 7 CFR 273.10(e)(1)(i)(F)",
+    "utilityAllowance": "7 CFR 273.9(d)(6)(iii)",
+    "initialMonthProration": "7 CFR 273.10(a)(1)(ii) and (iii)"
+  }
+}
