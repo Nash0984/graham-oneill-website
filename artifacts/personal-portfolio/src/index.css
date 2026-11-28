@@ -490,13 +490,14 @@ p, li { max-width: var(--measure); }
 .tool-trace { margin: 1.5rem 0; padding: 1rem 1.2rem; background: var(--ink); color: var(--paper-on-ink); border-radius: var(--radius); }
 .tool-trace summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
 .tool-trace .tool-table th, .tool-trace .tool-table td { border-color: var(--ink-2); }
+.page-head .lede + p { max-width: 62ch; margin: 1rem 0 0; }
 .screen-notice { margin: 1.2rem 0 0; padding: 1rem 1.2rem; max-width: 62ch; background: var(--surface-2); border-left: 4px solid var(--ochre); border-radius: var(--radius); }
 .screen-path { display: grid; gap: .6rem; margin: 0 0 1rem; padding: 0; list-style: none; }
 @media (min-width: 40em) { .screen-path { grid-template-columns: repeat(4, 1fr); } }
 .screen-path li { display: flex; align-items: center; gap: .6rem; padding: .7rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); font-weight: 700; }
 .screen-number { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--ink); color: var(--paper-on-ink); font-family: var(--sans); font-size: 1rem; font-weight: 700; letter-spacing: 0; }
 .screen-step { padding: 1.5rem 0; border-top: 1px solid var(--rule); }
-.screen-step > p { max-width: 62ch; }
+.screen-step > p { max-width: 62ch; margin: 1rem 0; }
 .screen-step-heading { display: flex; align-items: center; gap: .75rem; margin-top: 0; }
 .screen-case, .screen-consent { max-width: 44rem; padding: 1.25rem; background: var(--surface); border: 1px solid var(--rule); border-left: 6px solid var(--green); border-radius: var(--radius); }
 .screen-consent { border-left-color: var(--rust); }
