@@ -1,4 +1,4 @@
-import { type ComponentType, type ReactNode } from 'react';
+import { lazy, Suspense, type ComponentType, type ReactNode } from 'react';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Layout } from '@/components/layout';
@@ -6,12 +6,15 @@ import Home from '@/pages/home';
 import Work from '@/pages/work';
 import Writing from '@/pages/writing';
 import Tools from '@/pages/tools';
-import TaxCreditsAndBenefitsScreening from '@/pages/tax-credits-and-benefits-screening';
 import Resume from '@/pages/resume';
 import Contact from '@/pages/contact';
 import NotFound from '@/pages/not-found';
 import { usePageMeta } from '@/hooks/use-page-meta';
 import type { PORTFOLIO_METADATA } from '@/data/site';
+
+// The screening carries the copied qc_platform code and its rule files, so it loads in its own chunk when a
+// visitor opens it, and the other pages stay small.
+const TaxCreditsAndBenefitsScreening = lazy(() => import('@/pages/tax-credits-and-benefits-screening'));
 
 type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
 
@@ -34,21 +37,23 @@ function Router() {
   return (
     <Layout>
       <RoutedErrorBoundary>
-        <Switch>
-          {(Object.keys(pages) as PublicPath[]).flatMap((path) => {
-            const Page = pages[path];
-            return (path === '/' ? [path] : [path, `${path}/`]).map((variant) => (
-              <Route key={variant} path={variant}>
-                <PageMetadata path={path} />
-                <Page />
-              </Route>
-            ));
-          })}
-          <Route>
-            <PageMetadata path={null} />
-            <NotFound />
-          </Route>
-        </Switch>
+        <Suspense fallback={<p role="status">Loading the page.</p>}>
+          <Switch>
+            {(Object.keys(pages) as PublicPath[]).flatMap((path) => {
+              const Page = pages[path];
+              return (path === '/' ? [path] : [path, `${path}/`]).map((variant) => (
+                <Route key={variant} path={variant}>
+                  <PageMetadata path={path} />
+                  <Page />
+                </Route>
+              ));
+            })}
+            <Route>
+              <PageMetadata path={null} />
+              <NotFound />
+            </Route>
+          </Switch>
+        </Suspense>
       </RoutedErrorBoundary>
     </Layout>
   );
