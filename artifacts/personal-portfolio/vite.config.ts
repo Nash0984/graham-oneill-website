@@ -26,9 +26,11 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, 'src'),
-      // The copied rules engine imports node:fs and node:path; the browser build gets stand-ins (src/tools/rules-engine).
+      // The copied qc_platform code imports node:fs, node:crypto and z3-solver; the browser build gets
+      // stand-ins (src/tools/rules-engine) that fail loudly if a tool ever calls them.
       'node:fs': path.resolve(import.meta.dirname, 'src/tools/rules-engine/browser-file-system.js'),
-      'node:path': path.resolve(import.meta.dirname, 'src/tools/rules-engine/browser-path.js'),
+      'node:crypto': path.resolve(import.meta.dirname, 'src/tools/rules-engine/browser-crypto.js'),
+      'z3-solver': path.resolve(import.meta.dirname, 'src/tools/rules-engine/z3-solver-stand-in.js'),
     },
     dedupe: ['react', 'react-dom'],
   },

@@ -6,7 +6,7 @@ import Home from '@/pages/home';
 import Work from '@/pages/work';
 import Writing from '@/pages/writing';
 import Tools from '@/pages/tools';
-import WorkHoursAndIncomeCheck from '@/pages/work-hours-and-income-check';
+import TaxCreditsAndBenefitsScreening from '@/pages/tax-credits-and-benefits-screening';
 import Resume from '@/pages/resume';
 import Contact from '@/pages/contact';
 import NotFound from '@/pages/not-found';
@@ -19,7 +19,7 @@ const pages = {
   '/': Home,
   '/work': Work,
   '/tools': Tools,
-  '/tools/work-hours-and-income-check': WorkHoursAndIncomeCheck,
+  '/tools/tax-credits-and-benefits-screening': TaxCreditsAndBenefitsScreening,
   '/writing': Writing,
   '/resume': Resume,
   '/contact': Contact,

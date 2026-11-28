@@ -1,7 +1,15 @@
 {
   "extends": "../../tsconfig.base.json",
   "include": ["src/**/*"],
-  "exclude": ["node_modules", "build", "dist", "**/*.test.ts"],
+  "exclude": [
+    "node_modules",
+    "build",
+    "dist",
+    "**/*.test.ts",
+    "src/tools/rules-engine/qc-platform",
+    "src/tools/rules-engine/qc-platform-rules.js",
+    "src/tools/tax-credits-and-benefits-screening/run-screening.js"
+  ],
   "compilerOptions": {
     "noEmit": true,
     "jsx": "preserve",

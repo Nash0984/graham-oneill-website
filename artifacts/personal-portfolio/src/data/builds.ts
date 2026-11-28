@@ -87,10 +87,10 @@ export const BUILDS: Build[] = [
     title: 'VITA preparation and review',
     purpose: 'The software side of a free tax site: who prepared it, who checked it, who agreed to it.',
     summary:
-      'I modelled what a volunteer tax site actually does: preparation, federal and Maryland return documents, consent, signatures, an independent quality review, and the volunteers, certifications and hours behind them.',
+      'I modelled what a volunteer tax site actually does: preparation, federal and state return documents, consent, signatures, an independent quality review, and the volunteers, certifications and hours behind them.',
     stack: ['TypeScript', 'Document generation', 'State machine', 'Tenant-scoped queue', 'Role-based access'],
     flow: [
-      { id: 'prepare', label: 'Prepare return', tag: 'Draft', detail: 'Federal and Maryland return documents are generated from the stored return. Status moves through draft, ready, queued and transmitted.' },
+      { id: 'prepare', label: 'Prepare return', tag: 'Draft', detail: 'Federal and state return documents are generated from the stored return. Status moves through draft, ready, queued and transmitted.' },
       { id: 'consent', label: 'Consent and signature', tag: 'Sign', detail: 'Consent is recorded by purpose. The signature is verified against the stored filing document, not against whatever is on screen.' },
       { id: 'qr', label: 'Independent review', tag: 'Review', detail: 'Quality review must be done by someone other than the preparer, alongside the preparer attestation. When the stored filing document changes, earlier approvals no longer match it and are invalidated.' },
       { id: 'queue', label: 'Filing queue', tag: 'Queue', detail: 'Queueing requires consent, a verified signature, attestation and separate review. Queue claims are tenant-scoped and use compare-and-set status checks to reduce duplicate claims. Uncertain sends, retries and acknowledgements have explicit handling.' },

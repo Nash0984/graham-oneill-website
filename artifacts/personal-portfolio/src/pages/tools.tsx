@@ -8,17 +8,17 @@ export default function Tools() {
         <h1>Tools you can run</h1>
         <p className="lede">
           I build software on the rules agencies use, so a program team can see what a rule does to a real case before
-          it changes a notice or a screen. Each tool runs on fictional sample cases in your browser.
+          it changes a notice or a screen. Each tool runs on a fictional case in your browser.
         </p>
       </header>
       <ul className="tool-list">
         <li className="tool-card">
           <h2>
-            <Link href="/tools/work-hours-and-income-check" data-testid="link-tool-work-hours">Work hours and income check</Link>
+            <Link href="/tools/tax-credits-and-benefits-screening" data-testid="link-tool-tax-credits">Tax credits and benefits screening</Link>
           </h2>
           <p>
-            Checks a fictional person’s pay and hours against the SNAP time limit and the Medicaid work rule, month by
-            month, then works out the SNAP benefit. Every step cites its rule, and a caseworker confirms the income first.
+            Walks a fictional family through a free tax site visit: the Earned Income and Child Tax Credits on their
+            return, why the refund does not count against their benefits, and a SNAP screen they agree to first.
           </p>
         </li>
       </ul>
