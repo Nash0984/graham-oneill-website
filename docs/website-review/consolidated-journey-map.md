@@ -164,7 +164,7 @@ There is no globally authoritative repository selected by spelling or capitaliza
 
 **Concrete boundaries from inspected source:** approval and activation are separate operations despite the “Approve and activate” UI label. CAP state setters do not establish an enforced predecessor state machine. Completing an item does not establish automatic CAP closure. CAP XML export requires the application's signing key; unavailable authorized case data can block reports. A report/download is not an agency submission.
 
-**Gate:** establish the actual configuration reader, request validation, role/tenant enforcement, case-backed report generation and usable export/recovery. Do not copy production signing credentials into a demo. If a faithful safe export cannot run, demonstrate the original refusal or keep that branch as source evidence.
+**Gate:** establish the actual configuration reader, request validation, role/agency enforcement, case-backed report generation and usable export/recovery. Do not copy production signing credentials into a demo. If a faithful safe export cannot run, demonstrate the original refusal or keep that branch as source evidence.
 
 **Coverage:** J05/J08; R08/R10/R11/R16/R17; U01/U02/U05/U08/U09/U10/U11.
 

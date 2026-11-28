@@ -115,9 +115,9 @@ Read all three crosswalk paragraphs connecting tax-site navigators, QC reviewer 
 
 #### Build 02 — VITA preparation and review
 
-- Read preparation, consent/signature, separate reviewer, tenant-bound queue, site operations; document-bound approvals, compare-and-set and operations tradeoffs; transmission/Direct File boundaries; four sources.
+- Read preparation, consent/signature, separate reviewer, agency-bound queue, site operations; document-bound approvals, compare-and-set and operations tradeoffs; transmission/Direct File boundaries; four sources.
 - **Retain:** this meaningfully demonstrates the author's domain understanding through source-linked explanations of workflow and safe boundaries.
-- **Challenge:** the local Draft → Signed → Reviewed → Queued buttons say “signature verified” and “independent reviewer approved,” but do not hash/sign documents, authenticate two people, claim a tenant queue or operate the site. The global illustration notice helps, but successful button progression is not evidence of these engine properties.
+- **Challenge:** the local Draft → Signed → Reviewed → Queued buttons say “signature verified” and “independent reviewer approved,” but do not hash/sign documents, authenticate two people, claim an agency's queue or operate the site. The global illustration notice helps, but successful button progression is not evidence of these engine properties.
 - Distinguish “the source models transmitted status” from “this demo or service files with the IRS.” Do not erase missing MeF transport/authorization boundaries to make the card sound more complete.
 - Relate the JAWN VITA artifact to the integrated product and any standalone variants; do not count the same authored module twice as independent product proof.
 

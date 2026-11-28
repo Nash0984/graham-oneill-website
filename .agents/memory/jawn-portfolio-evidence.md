@@ -37,9 +37,9 @@ Software-source reviews must include plans and supporting documents as evidence,
 
 The user says the software was intended to be data-driven, white-label, and easy for non-technical staff to update, with functionality stored in a database. They explained that rules from research reports may be loaded through seed or migration files.
 
-**Why:** Intended product design supplies questions for the software review; it does not establish implemented storage, editable configuration, tenant isolation or a working publication lifecycle.
+**Why:** Intended product design supplies questions for the software review; it does not establish implemented storage, editable configuration, agency isolation or a working publication lifecycle.
 
-**How to apply:** Trace configuration sources, database readers/writers, staff interfaces and APIs, permissions and tenant behavior before treating the data-driven or white-label design as implemented. Preserve intended and verified behavior separately; do not assume that all functionality resides in one storage format.
+**How to apply:** Trace configuration sources, database readers/writers, staff interfaces and APIs, permissions and agency scoping before treating the data-driven or white-label design as implemented. Preserve intended and verified behavior separately; do not assume that all functionality resides in one storage format.
 
 The user clarified that their software work spans tax filing, VITA administration and preparation, a Direct File model, tax-to-benefits cross-enrollment, and machine learning/predictive analytics applied across tax and public benefits. Treat these as connected capabilities that appear across multiple projects, not as a claim that one app contains every feature. They want examples chosen for functional correctness and for what each demonstrates about their abilities.
 
