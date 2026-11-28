@@ -6,7 +6,7 @@ import { fixupPluginRules } from '@eslint/compat';
 // for the external full SAST/dataflow scans or independent engineering review.
 export default [
   {
-    ignores: ['**/node_modules/**', '**/dist/**', 'generated-artifacts/**'],
+    ignores: ['**/node_modules/**', '**/dist/**', 'generated-artifacts/**', '**/src/tools/rules-engine/jawn-the-younger/**'],
   },
   {
     files: ['**/*.{js,mjs,cjs,ts,tsx,jsx}'],

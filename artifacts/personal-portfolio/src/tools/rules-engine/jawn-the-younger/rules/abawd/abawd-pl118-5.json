@@ -1,0 +1,68 @@
+{
+  "id": "abawd-pl118-5",
+  "program": "SNAP ABAWD time limit",
+  "effective": { "from": "2023-09-01", "to": "2025-07-03" },
+  "note": "The SNAP time limit as the Fiscal Responsibility Act of 2023 (Pub. L. 118-5) left it, for months from 2023-09-01 until Pub. L. 119-21 was enacted on 2025-07-04. The age band rose in three steps. The homeless, veteran and former foster youth exceptions applied from 2023-09-01. This file is used only to answer months in that span; months before 2023-09-01 have no rule file here and are answered unknown.",
+  "verification": {
+    "checkedOn": "2026-11-27",
+    "method": "Read against the FNS memo of 2023-06-30 (Implementing SNAP Provisions in the Fiscal Responsibility Act of 2023) for the age steps and the exception start date, 7 CFR 273.24 on law.cornell.edu for the exceptions and the three-year period, and 7 CFR 273.7(b)(1) on law.cornell.edu for the work requirement exemptions carried in by 273.24(c)(5).",
+    "openItems": [
+      "State agencies could start screening for the new exceptions on 2023-07-01. This file applies them from 2023-09-01, the date FNS required.",
+      "Ages 16 to 18 who are not heads of household (7 U.S.C. 2015(d)(2)) are under the age band and need no separate code."
+    ]
+  },
+  "sources": [
+    { "title": "FNS memo, Implementing SNAP Provisions in the Fiscal Responsibility Act of 2023 (2023-06-30)", "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-FRA-Implementation-Memo.pdf" },
+    { "title": "7 CFR 273.24 Time limit for able-bodied adults", "url": "https://www.law.cornell.edu/cfr/text/7/273.24" },
+    { "title": "7 CFR 273.7 Work provisions", "url": "https://www.law.cornell.edu/cfr/text/7/273.7" }
+  ],
+  "ageRanges": [
+    { "from": "2023-09-01", "to": "2023-09-30", "min": 18, "max": 50 },
+    { "from": "2023-10-01", "to": "2024-09-30", "min": 18, "max": 52 },
+    { "from": "2024-10-01", "to": "2025-07-03", "min": 18, "max": 54 }
+  ],
+  "dependentChildUnderAge": 18,
+  "monthlyHoursRequired": 80,
+  "countableMonthsAllowed": 3,
+  "periodMonths": 36,
+  "maximumHoursInOneRecord": 744,
+  "citations": {
+    "ageRange": { "citation": "FNS memo 2023-06-30 (age 50 from 2023-09-01, 52 from 2023-10-01, 54 from 2024-10-01); 7 CFR 273.24(c)(1)", "verified": true },
+    "dependentChildUnderAge": { "citation": "7 CFR 273.24(c)(3)-(4)", "verified": true },
+    "monthlyHoursRequired": { "citation": "7 CFR 273.24(a)(1)(i)", "verified": true },
+    "countableMonthsAllowed": { "citation": "7 CFR 273.24(b)(1)", "verified": true },
+    "periodMonths": { "citation": "7 CFR 273.24(b)(1), (b)(3)", "verified": true },
+    "maximumHoursInOneRecord": { "citation": "none: 31 days x 24 hours, a sanity bound and not a legal limit", "verified": false }
+  },
+  "workfare": { "citation": "7 CFR 273.24(a)(1)(iv)", "verified": true },
+  "hourActivities": [
+    { "code": "work", "label": "Paid or in-kind work", "partnerTypes": ["employer"], "citation": "7 CFR 273.24(a)(1)(i)", "verified": true },
+    { "code": "volunteer", "label": "Unpaid or volunteer work", "partnerTypes": ["volunteer_site"], "citation": "7 CFR 273.24(a)(2)(iii)", "verified": true },
+    { "code": "training", "label": "Work program or SNAP job training", "partnerTypes": ["training_provider"], "citation": "7 CFR 273.24(a)(1)(ii)", "verified": true }
+  ],
+  "exemptions": [
+    { "code": "medically_unfit", "label": "Medically certified as unfit for work", "partnerTypes": ["medical_provider"], "citation": "7 CFR 273.24(c)(2)", "verified": true },
+    { "code": "pregnant", "label": "Pregnant", "partnerTypes": ["medical_provider", "case_manager"], "citation": "7 CFR 273.24(c)(6)", "verified": true },
+    { "code": "child_under_18", "label": "Parent of, or living in a household with, a household member under 18", "partnerTypes": ["case_manager"], "citation": "7 CFR 273.24(c)(3)-(4)", "verified": true },
+    { "code": "child_under_14", "label": "Responsible for a dependent child under 14 (also a household member under 18 in this period)", "partnerTypes": ["case_manager"], "citation": "7 CFR 273.24(c)(3)-(4)", "verified": true },
+    { "code": "caring_for_incapacitated", "label": "Caring for an incapacitated person", "partnerTypes": ["case_manager", "medical_provider"], "citation": "7 CFR 273.24(c)(5); 7 CFR 273.7(b)(1)(iv)", "verified": true },
+    { "code": "treatment_program", "label": "Regular participant in a drug or alcohol treatment program", "partnerTypes": ["treatment_program"], "citation": "7 CFR 273.24(c)(5); 7 CFR 273.7(b)(1)(vi)", "verified": true },
+    { "code": "student_half_time", "label": "Enrolled at least half time in school or training", "partnerTypes": ["case_manager", "training_provider"], "citation": "7 CFR 273.24(c)(5); 7 CFR 273.7(b)(1)(viii)", "verified": true },
+    { "code": "unemployment_compensation", "label": "Receiving, or applied for and not yet receiving, unemployment compensation", "partnerTypes": ["case_manager"], "citation": "7 CFR 273.24(c)(5); 7 CFR 273.7(b)(1)(v)", "verified": true },
+    { "code": "tanf_work_compliance", "label": "Subject to and complying with a work requirement under title IV of the Social Security Act (TANF)", "partnerTypes": ["case_manager"], "citation": "7 CFR 273.24(c)(5); 7 CFR 273.7(b)(1)(iii)", "verified": true },
+    { "code": "employed_30_hours", "label": "Employed at least 30 hours a week, or earning weekly at least the federal minimum wage times 30", "partnerTypes": ["employer"], "citation": "7 CFR 273.24(c)(5); 7 CFR 273.7(b)(1)(vii)", "verified": true },
+    { "code": "homeless", "label": "Experiencing homelessness", "partnerTypes": ["case_manager"], "citation": "7 CFR 273.24(c)(7); FNS memo 2023-06-30", "verified": true },
+    { "code": "veteran", "label": "Veteran", "partnerTypes": ["case_manager"], "citation": "7 CFR 273.24(c)(8); FNS memo 2023-06-30", "verified": true },
+    { "code": "former_foster_youth", "label": "Aged out of foster care, 24 or younger", "partnerTypes": ["case_manager"], "citation": "7 CFR 273.24(c)(9); FNS memo 2023-06-30", "verified": true }
+  ],
+  "removedExemptions": [],
+  "partnerTypes": [
+    "employer",
+    "volunteer_site",
+    "training_provider",
+    "medical_provider",
+    "treatment_program",
+    "case_manager",
+    "tribal_office"
+  ]
+}

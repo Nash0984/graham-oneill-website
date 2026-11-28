@@ -8,6 +8,7 @@ export const LINKEDIN = 'https://www.linkedin.com/in/grahamoneill1';
 export const NAV = [
   { href: '/', label: 'Home', key: 'home' },
   { href: '/work', label: 'Work', key: 'work' },
+  { href: '/tools', label: 'Tools', key: 'tools' },
   { href: '/writing', label: 'Writing', key: 'writing' },
   { href: '/resume', label: 'Resume', key: 'resume' },
   { href: '/contact', label: 'Contact', key: 'contact' },
@@ -25,6 +26,16 @@ export const META = {
     title: 'Work',
     description:
       'See selected work from programs I led in Maryland, in Philadelphia and nationally: what I did and what partners delivered.',
+  },
+  tools: {
+    title: 'Tools',
+    description:
+      'Run software I built on the rules agencies use, on fictional sample cases, with a citation on every step.',
+  },
+  workHoursAndIncomeCheck: {
+    title: 'Work hours and income check',
+    description:
+      'Check a fictional person’s pay and hours against the SNAP time limit and the Medicaid work rule, month by month, with each step cited.',
   },
   writing: {
     title: 'Writing and service',
@@ -58,6 +69,8 @@ export const PORTFOLIO_METADATA = {
   pages: {
     '/': { ...META.home, title: SITE_NAME },
     '/work': withSiteTitle(META.work),
+    '/tools': withSiteTitle(META.tools),
+    '/tools/work-hours-and-income-check': withSiteTitle(META.workHoursAndIncomeCheck),
     '/writing': withSiteTitle(META.writing),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),

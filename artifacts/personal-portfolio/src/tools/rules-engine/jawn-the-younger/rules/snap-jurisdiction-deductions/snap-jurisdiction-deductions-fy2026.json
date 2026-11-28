@@ -1,0 +1,33 @@
+{
+  "id": "snap-jurisdiction-deductions-fy2026",
+  "program": "SNAP",
+  "effective": { "from": "2025-10-01", "to": "2026-09-30" },
+  "note": "Agency choices that change a SNAP benefit: utility allowances, the homeless shelter deduction, how legally obligated child support paid is treated, how the first month is prorated, and how weekly or every-two-weeks pay is converted. Only Maryland is recorded. Every other jurisdiction has no values here, so a calculation that needs one of them answers \"I cannot confirm that\". A null value means no primary source was read for it.",
+  "checkedOn": "2026-11-27",
+  "jurisdictions": [
+    {
+      "code": "MD",
+      "name": "Maryland",
+      "agency": "Maryland Department of Human Services, Family Investment Administration",
+      "utilityAllowances": {
+        "heating_and_cooling": 572,
+        "limited": 350,
+        "telephone": 40
+      },
+      "utilityAllowanceCitation": "Maryland DHS Action Transmittal 26-05, SNAP Mass Changes for October 2025 (issued 2025-10-03, effective 2025-10-01): Standard Utility Allowance $572, Limited Utility Allowance $350, Telephone Allowance $40; 7 CFR 273.9(d)(6)(iii)",
+      "homelessShelterDeductionCents": 19899,
+      "homelessShelterDeductionCitation": "Maryland DHS Action Transmittal 26-05: \"The maximum homeless shelter deduction increased to $198.99\"; Maryland SNAP Manual 409.3(H) and (J) (a household cannot receive both an excess shelter deduction and a homeless shelter allowance); 7 CFR 273.9(d)(6)(i)",
+      "childSupport": "deduction",
+      "childSupportCitation": "Maryland SNAP Manual 409.3(G), revised September 2026: \"Subtract payments for child support for a person living outside the home\"; 7 CFR 273.9(d)(5)",
+      "prorationMethod": null,
+      "prorationNote": "Maryland SNAP Manual 409 says the system prorates the initial month as described in Section 412. Section 412 (412 Prorating Initial Allotment, July 2023) could not be read, so the 30-day or exact-days choice is not recorded.",
+      "incomeConversionMethod": null,
+      "incomeConversionNote": "No Maryland source read on 2026-11-27 names its choice among the federal multipliers, its public assistance standard or the exact monthly figure (7 CFR 273.10(c)(2)(i)).",
+      "sources": [
+        { "title": "Maryland DHS Action Transmittal 26-05, SNAP Mass Changes for October 2025", "url": "https://dhs.maryland.gov/documents/FIA/Action Transmittals-AT - Information Memo-IM/AT-IM2026/26-05 AT SNAP Mass Changes for October 2025.pdf" },
+        { "title": "Maryland SNAP Manual Section 409 Income Standard, revised September 2026", "url": "https://dhs.maryland.gov/documents/FIA/Manuals/Supplemental Nutrition Assistance Program (SNAP)/409 Income Eligibility/409-Income-Standard-rev-September 2026.pdf" }
+      ],
+      "asOf": "2026-11-27"
+    }
+  ]
+}

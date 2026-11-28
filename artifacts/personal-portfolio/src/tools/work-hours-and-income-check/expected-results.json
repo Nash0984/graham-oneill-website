@@ -1,0 +1,127 @@
+{
+  "part-time-worker-maryland": {
+    "evidence": {
+      "source": "employerRecord",
+      "status": "verified",
+      "record": 540,
+      "difference": 0
+    },
+    "snapTimeLimit": {
+      "months": [
+        {
+          "month": "2026-09",
+          "status": "met"
+        },
+        {
+          "month": "2026-10",
+          "status": "short"
+        },
+        {
+          "month": "2026-11",
+          "status": "short"
+        },
+        {
+          "month": "2026-12",
+          "status": "met"
+        }
+      ],
+      "shortMonths": 2
+    },
+    "medicaid": {
+      "status": "not_met",
+      "months": [
+        {
+          "month": "2026-11",
+          "status": "not_met"
+        },
+        {
+          "month": "2026-12",
+          "status": "met",
+          "metBy": "work"
+        },
+        {
+          "month": "2027-01",
+          "status": "not_met"
+        }
+      ]
+    },
+    "snapBenefit": {
+      "benefit": 306,
+      "netIncome": 0,
+      "householdShare": 0,
+      "ruleSetId": "snap-fy2027-48-states-dc"
+    }
+  },
+  "parent-twice-monthly-pay": {
+    "evidence": {
+      "source": "payStubs",
+      "status": "unknown",
+      "record": 2000,
+      "difference": 0
+    },
+    "snapTimeLimit": {
+      "months": [
+        {
+          "month": "2026-12",
+          "status": "exempt"
+        },
+        {
+          "month": "2027-01",
+          "status": "exempt"
+        }
+      ],
+      "shortMonths": 0
+    },
+    "medicaid": {
+      "status": "excluded",
+      "months": []
+    },
+    "snapBenefit": {
+      "benefit": 635,
+      "netIncome": 575,
+      "householdShare": 173,
+      "ruleSetId": "snap-fy2027-48-states-dc"
+    }
+  },
+  "renewal-nebraska-conflict": {
+    "evidence": {
+      "source": "employerRecord",
+      "status": "conflict",
+      "record": 1238,
+      "difference": 138
+    },
+    "snapTimeLimit": {
+      "months": [
+        {
+          "month": "2026-09",
+          "status": "met"
+        },
+        {
+          "month": "2026-10",
+          "status": "met"
+        },
+        {
+          "month": "2026-11",
+          "status": "short"
+        }
+      ],
+      "shortMonths": 1
+    },
+    "medicaid": {
+      "status": "met",
+      "months": [
+        {
+          "month": "2026-11",
+          "status": "met",
+          "metBy": "combination"
+        }
+      ]
+    },
+    "snapBenefit": {
+      "benefit": 168,
+      "netIncome": 460,
+      "householdShare": 138,
+      "ruleSetId": "snap-fy2027-48-states-dc"
+    }
+  }
+}

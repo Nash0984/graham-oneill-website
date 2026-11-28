@@ -1,0 +1,132 @@
+{
+  "id": "abawd-pl119-21",
+  "program": "SNAP ABAWD time limit",
+  "effective": { "from": "2025-07-04", "to": "2099-12-31" },
+  "note": "Public Law 119-21 sec. 10102 has no effective-date clause, so it applies from enactment on 2025-07-04. Secondary reports say FNS held states harmless on quality control error liability until 2025-11-01, and states set their own system implementation dates (Kansas applied the new age limit to benefits issued on or after 2025-11-01). An entry marked verified: true was checked against the primary text named in its citation on 2026-11-09. Entries marked verified: false were not.",
+  "verification": {
+    "checkedOn": "2026-11-09",
+    "method": "Read against Pub. L. 119-21 (congress.gov and govinfo), 7 U.S.C. 2015 (Cornell) and 7 CFR 273.24 (Cornell). The Cornell regulation text predates the amendment. The FNS memo of 2025-10-03 was read through a copy hosted by NAWDP, and state sources were read from North Carolina, Texas and Maryland (Kansas rests on its memo as reported by a helper). eCFR could not be read.",
+    "openItems": [
+      "ageRange.max: 7 U.S.C. 2015(o)(3)(A) reads 'under 18, or over 65, years of age' in 4 sources (govinfo HTML and PDF, congress.gov, Cornell). Read literally, a 65-year-old is still under the time limit. The FNS memo of 2025-10-03 says 18 to 64, and North Carolina, Texas, Maryland and Kansas apply 18 to 64 (exempt from the month of the 65th birthday); each is listed under sources. Georgia DFCS says 18 to 65. This file follows FNS. An attorney should say whether the statutory wording binds. Only people aged exactly 65 are affected.",
+      "State implementation dates: recorded for 12 states under stateImplementation, from the documents named there. Not found at the primary source: Virginia, Pennsylvania, New Jersey, Arizona, Illinois, Ohio, Michigan, Colorado, Florida, Delaware and the New York state documents. Confirm each date against the original document before use.",
+      "Ages 16 to 18 who are not heads of household (7 U.S.C. 2015(d)(2)) are under the age band and need no separate code. Unemployment compensation, TANF work compliance, 30 hours a week of employment (7 CFR 273.7(b)(1)(iii), (v), (vii), read 2026-11-27) and workfare (7 CFR 273.24(a)(1)(iv)) were added on 2026-11-27."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Public Law 119-21, sec. 10102, 139 Stat. 81-83 (signed 2025-07-04)",
+      "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm"
+    },
+    {
+      "title": "7 U.S.C. 2015 Eligibility disqualifications",
+      "url": "https://www.law.cornell.edu/uscode/text/7/2015"
+    },
+    {
+      "title": "Kansas DCF EES Policy Memo 25-10-08, ABAWD Changes (2025-10-22), read for the age band and removed exemptions",
+      "url": "https://content.dcf.ks.gov/ees/KEESM/Policy_Memo/25-10-08%20ABAWD%20Changes.pdf"
+    },
+    {
+      "title": "FNS OBBB ABAWD exceptions implementation memo (2025-10-03): subjects ages 18 to 64 to the time limit; read through a copy hosted by NAWDP",
+      "url": "https://www.fns.usda.gov/snap/obbb-abawd-exemptions-implementation"
+    },
+    {
+      "title": "FNS OBBB ABAWD memo of 2025-10-03, copy hosted by NAWDP (the copy that was read)",
+      "url": "https://www.nawdp.org/wp-content/uploads/2025/10/SNAP-OBBB-Memo-on-Policy-Changes.pdf"
+    },
+    {
+      "title": "North Carolina DHHS letter FNS/EFS 20-2025 (2025-11-03): individuals aged 18 to 64 are subject to the time limit",
+      "url": "https://www.ncdhhs.gov/efs-fnsep-20-2025/download"
+    },
+    {
+      "title": "North Carolina FNS 260 Able-Bodied Adults without Dependents manual page: not applicable from age 65",
+      "url": "https://policies.ncdhhs.gov/wp-content/uploads/FNS-260-Able-Bodied-Adults-without-Dependents-ABAWD-11.26.2025-1.pdf"
+    },
+    {
+      "title": "Texas HHSC MEPD and TW Bulletin 25-16 (2025-10-01): stops applying the month a person turns 65",
+      "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-tw-bulletin-25-16.pdf"
+    },
+    {
+      "title": "Maryland DHS Action Transmittal 26-09 (2025-10-16): ABAWD age range 18 to 64",
+      "url": "https://dhs.maryland.gov/documents/FIA/Action%20Transmittals-AT%20-%20Information%20Memo-IM/AT-IM2026/26-09%20AT%20H.R.%201%202025%20Modifications%20to%20SNAP%20Work%20Requirements%20for%20ABAWD%20combined%20new.pdf"
+    },
+    {
+      "title": "Georgia DFCS ABAWD page: says 18 to 65 (seen as a search snippet, date not confirmed)",
+      "url": "https://dhs.georgia.gov/node/22521"
+    },
+    { "title": "7 CFR 273.24 Time limit for able-bodied adults (text predates P.L. 119-21)", "url": "https://www.law.cornell.edu/cfr/text/7/273.24" },
+    { "title": "7 CFR 273.2(f) Verification, not read; 273.24(b)(6) cross-refers to it", "url": "https://www.ecfr.gov/current/title-7/section-273.2" }
+  ],
+  "ageRange": { "min": 18, "max": 64 },
+  "dependentChildUnderAge": 14,
+  "monthlyHoursRequired": 80,
+  "countableMonthsAllowed": 3,
+  "periodMonths": 36,
+  "maximumHoursInOneRecord": 744,
+  "citations": {
+    "ageRange": { "citation": "7 U.S.C. 2015(o)(3)(A); FNS memo 2025-10-03", "verified": false },
+    "dependentChildUnderAge": { "citation": "7 U.S.C. 2015(o)(3)(C)", "verified": true },
+    "monthlyHoursRequired": { "citation": "7 CFR 273.24(a)(1)(i); 7 U.S.C. 2015(o)(2)(A)", "verified": true },
+    "countableMonthsAllowed": { "citation": "7 CFR 273.24(b); 7 U.S.C. 2015(o)(2)", "verified": true },
+    "periodMonths": { "citation": "7 CFR 273.24(b); 7 U.S.C. 2015(o)(2)", "verified": true },
+    "maximumHoursInOneRecord": { "citation": "none: 31 days x 24 hours, a sanity bound and not a legal limit", "verified": false }
+  },
+  "workfare": { "citation": "7 CFR 273.24(a)(1)(iv): participating in and complying with a workfare program fulfills the work requirement", "verified": true },
+  "hourActivities": [
+    { "code": "work", "label": "Paid or in-kind work", "partnerTypes": ["employer"], "citation": "7 CFR 273.24(a)(1)(i), (a)(2)(i)-(ii); 7 U.S.C. 2015(o)(2)(A)", "verified": true },
+    { "code": "volunteer", "label": "Unpaid or volunteer work", "partnerTypes": ["volunteer_site"], "citation": "7 CFR 273.24(a)(2)(iii)", "verified": true },
+    { "code": "training", "label": "Work program or SNAP job training", "partnerTypes": ["training_provider"], "citation": "7 CFR 273.24(a)(1)(ii), (a)(3); 7 U.S.C. 2015(o)(1), (o)(2)(B)", "verified": true }
+  ],
+  "exemptions": [
+    { "code": "medically_unfit", "label": "Medically certified as unfit for work", "partnerTypes": ["medical_provider"], "citation": "7 U.S.C. 2015(o)(3)(B); 7 CFR 273.24(c)(2)", "verified": true },
+    { "code": "pregnant", "label": "Pregnant", "partnerTypes": ["medical_provider", "case_manager"], "citation": "7 U.S.C. 2015(o)(3)(E); 7 CFR 273.24(c)(6)", "verified": true },
+    { "code": "child_under_14", "label": "Responsible for a dependent child under 14", "partnerTypes": ["case_manager"], "citation": "7 U.S.C. 2015(o)(3)(C), as amended by Pub. L. 119-21 sec. 10102(a)", "verified": true },
+    { "code": "caring_for_incapacitated", "label": "Caring for an incapacitated person", "partnerTypes": ["case_manager", "medical_provider"], "citation": "7 U.S.C. 2015(d)(2)(B), applied through 2015(o)(3)(D)", "verified": true },
+    { "code": "treatment_program", "label": "Regular participant in a drug or alcohol treatment program", "partnerTypes": ["treatment_program"], "citation": "7 U.S.C. 2015(d)(2)(D), applied through 2015(o)(3)(D)", "verified": true },
+    { "code": "student_half_time", "label": "Enrolled at least half time in school or training", "partnerTypes": ["case_manager", "training_provider"], "citation": "7 U.S.C. 2015(d)(2)(C), applied through 2015(o)(3)(D)", "verified": true },
+    { "code": "unemployment_compensation", "label": "Receiving, or applied for and not yet receiving, unemployment compensation", "partnerTypes": ["case_manager"], "citation": "7 CFR 273.7(b)(1)(v), applied through 7 U.S.C. 2015(o)(3)(D)", "verified": true },
+    { "code": "tanf_work_compliance", "label": "Subject to and complying with a work requirement under title IV of the Social Security Act (TANF)", "partnerTypes": ["case_manager"], "citation": "7 CFR 273.7(b)(1)(iii), applied through 7 U.S.C. 2015(o)(3)(D)", "verified": true },
+    { "code": "employed_30_hours", "label": "Employed at least 30 hours a week, or earning weekly at least the federal minimum wage times 30", "partnerTypes": ["employer"], "citation": "7 CFR 273.7(b)(1)(vii), applied through 7 U.S.C. 2015(o)(3)(D)", "verified": true },
+    {
+      "code": "indian",
+      "label": "Indian, Urban Indian or California Indian under the Indian Health Care Improvement Act",
+      "partnerTypes": ["tribal_office"],
+      "citation": "7 U.S.C. 2015(o)(3)(F)-(G), as amended by Pub. L. 119-21 sec. 10102(a); 25 U.S.C. 1603(13), 1603(28) and 1679(a) (IHCIA sec. 4(13), 4(28) and 809(a))",
+      "verified": true,
+      "definitions": {
+        "indian": "A person who is a member of an Indian tribe (25 U.S.C. 1603(13)). The extra clauses in that paragraph apply only to IHCIA sections 1612 and 1613, not to SNAP.",
+        "urbanIndian": "A person who resides in an urban center and meets one of four criteria: tribal member or first or second degree descendant, Alaska Native, determined an Indian by the Secretary of the Interior, or determined an Indian by the Secretary of Health and Human Services (25 U.S.C. 1603(28) and 1603(c)(1)-(4)).",
+        "californiaIndian": "A member of a federally recognized tribe; a descendant of an Indian residing in California on 1852-06-01 who is a member of the community served by a local Indian Health Service program and is regarded as an Indian by that community; an Indian holding trust interests in public domain, national forest or reservation allotments in California; or an Indian of California on the 1958 rancheria distribution plans, or a descendant (25 U.S.C. 1679(a))."
+      },
+      "verificationNote": "7 CFR 273.2(f) and 273.24(l) apply: documents are needed only if the statement is questionable. California, Kansas, Texas and North Carolina accept self-attestation unless questionable. Documents named by states: tribal enrollment or membership card, Certificate of Degree of Indian Blood, letter from the Bureau of Indian Affairs or the tribal government, an Interior or HHS determination, a letter from an Indian Health Service funded Urban Indian Organization, and for California Indians a tribal letter or trust or allotment records. Missouri ties the exemption to Indian Health Service eligibility, which is looser than the statute. The FNS memo of 2025-10-03 cites the Urban Indian definition as 1603(18) in its body; the statute number is 1603(28). The FNS Q&A was not read."
+    }
+  ],
+  "removedExemptions": [
+    { "code": "homeless", "label": "Experiencing homelessness", "removedBy": "Pub. L. 119-21 sec. 10102(a), striking and replacing 7 U.S.C. 2015(o)(3)", "verified": true },
+    { "code": "veteran", "label": "Veteran", "removedBy": "Pub. L. 119-21 sec. 10102(a), striking and replacing 7 U.S.C. 2015(o)(3)", "verified": true },
+    { "code": "former_foster_youth", "label": "Aged out of foster care, 24 or younger", "removedBy": "Pub. L. 119-21 sec. 10102(a), striking and replacing 7 U.S.C. 2015(o)(3)", "verified": true }
+  ],
+  "stateImplementationNote": "The statute has no effective-date clause, so FNS treats the changes as effective on enactment, 2025-07-04, with quality control error liability held harmless until 2025-11-01. Later state dates reflect system timing and that window, not a different legal date. null means not found or set by a later system release, not no change. A row with scope 'partial' applied only to the areas under partial.areas, so its date fields are null and must not be read as statewide. Dates come from the documents named and need confirming against the originals.",
+  "stateImplementation": [
+    {"state": "MD", "scope": "statewide", "ageBandFrom": "2025-11-01", "removalsFrom": "2025-11-01", "indianExemptionFrom": "2025-11-01", "source": "Maryland DHS Action Transmittal 26-09, 2025-10-16", "quote": "effective for SNAP applications processed on or after November 1, 2025, and redeterminations beginning November 2025"},
+    {"state": "NC", "scope": "statewide", "ageBandFrom": "2025-12-01", "removalsFrom": "2025-12-01", "indianExemptionFrom": "2025-11-01", "source": "NCDHHS letter FNS/EFS 20-2025, 2025-11-03", "quote": "Effective December 1, 2025 Counties will begin applying all other changes enacted by H.R. 1"},
+    {"state": "TX", "scope": "statewide", "ageBandFrom": "2025-11-01", "removalsFrom": "2025-11-01", "indianExemptionFrom": "2025-11-01", "source": "Texas HHSC MEPD and TW Bulletin 25-16, 2025-10-01", "quote": "For applications and redeterminations with a file date on or after Nov. 1, 2025 ... TIERS will apply the new ABAWD exception and age limit policies"},
+    {"state": "KS", "scope": "statewide", "ageBandFrom": "2025-11-01", "removalsFrom": null, "indianExemptionFrom": null, "source": "Kansas DCF EES Policy Memo 25-10-08, 2025-10-22", "quote": "All other OBBB-related ABAWD changes will be implemented in KEES in a future KEES release."},
+    {"state": "GA", "scope": "statewide", "ageBandFrom": "2025-11-01", "removalsFrom": "2025-11-01", "indianExemptionFrom": null, "source": "Georgia DFCS release, 2025-10-31", "quote": "will be implemented in Georgia on Nov. 1, 2025"},
+    {"state": "OR", "scope": "partial", "ageBandFrom": null, "removalsFrom": null, "indianExemptionFrom": null, "partial": {"from": "2025-10-01", "areas": "6 counties", "statewideFrom": "January 2026 (day not stated)"}, "source": "Oregon DHS release, 2025-09-30 (6 counties first, statewide Jan 2026)", "quote": "Beginning Oct. 1, 2025, people with ABAWD status in 6 counties ... will be reviewed at application or renewal"},
+    {"state": "CA", "scope": "statewide", "ageBandFrom": "2026-06-01", "removalsFrom": "2026-06-01", "indianExemptionFrom": "2026-06-01", "source": "CDSS ACL 25-93, 2025-12-31", "quote": "the guidance provided via this letter is effective June 1, 2026"},
+    {"state": "NY", "scope": "statewide", "ageBandFrom": "2025-11-01", "removalsFrom": "2025-11-01", "indianExemptionFrom": null, "sourceNote": "Local agency deck, not a state document", "source": "NYC HRA information session deck, 2025-10-21 (state documents not read)", "quote": "As of November 1, 2025, New York State will be required to implement ABAWD work requirements based upon the new criteria."},
+    {"state": "WV", "scope": "statewide", "ageBandFrom": "2025-11-01", "removalsFrom": "2025-11-01", "indianExemptionFrom": "2025-11-01", "source": "West Virginia DoHS notice, 2025-11-03", "quote": "effective November 1, 2025"},
+    {"state": "MO", "scope": "statewide", "ageBandFrom": "2025-11-01", "removalsFrom": "2025-11-01", "indianExemptionFrom": "2025-11-01", "source": "Missouri DSS H.R. 1 FAQ, undated", "quote": "The changes will take effect on November 1, 2025."},
+    {"state": "WA", "scope": "statewide", "ageBandFrom": "2025-07-04", "removalsFrom": null, "indianExemptionFrom": null, "status": "proposed rule", "source": "Washington WSR 26-01-029 proposed rule, filed 2025-12-05", "quote": "Is age 18 through 64 beginning July 4, 2025"},
+    {"state": "RI", "scope": "statewide", "ageBandFrom": "2026-03-01", "removalsFrom": "2026-03-01", "indianExemptionFrom": "2026-03-01", "source": "Rhode Island DHS flyer, Feb 2026 (Portuguese)", "quote": "(Efetivo em 1º de março de 2026)"}
+  ],
+  "partnerTypes": [
+    "employer",
+    "volunteer_site",
+    "training_provider",
+    "medical_provider",
+    "treatment_program",
+    "case_manager",
+    "tribal_office"
+  ]
+}

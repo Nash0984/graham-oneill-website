@@ -5,6 +5,8 @@ import { Layout } from '@/components/layout';
 import Home from '@/pages/home';
 import Work from '@/pages/work';
 import Writing from '@/pages/writing';
+import Tools from '@/pages/tools';
+import WorkHoursAndIncomeCheck from '@/pages/work-hours-and-income-check';
 import Resume from '@/pages/resume';
 import Contact from '@/pages/contact';
 import NotFound from '@/pages/not-found';
@@ -16,6 +18,8 @@ type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
 const pages = {
   '/': Home,
   '/work': Work,
+  '/tools': Tools,
+  '/tools/work-hours-and-income-check': WorkHoursAndIncomeCheck,
   '/writing': Writing,
   '/resume': Resume,
   '/contact': Contact,
