@@ -1,0 +1,2193 @@
+{
+  "$comment": "SNAP QC sanction liability, 7 CFR 275.23(d)-(e). Tier 1. Edited only through the rule change gate (HG-7).",
+  "rules": [
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.qc.liability.trigger_pct_of_national",
+      "kind": "parameter",
+      "title": "QC liability: state error rate must exceed this percent of the national performance measure",
+      "unit": "percent",
+      "value": 105,
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(d) (Cornell LII mirror, read 2026-10-10: https://www.law.cornell.edu/cfr/text/7/275.23); 7 USC 2025(c)(1)(C) (Cornell LII, https://www.law.cornell.edu/uscode/text/7/2025)",
+        "snippet": "exceeds 105 percent of the national performance measure",
+        "snippetHash": "8b2e40325c8ce3f9f80a3e195727ee070f4ff7e6bf77f768562d0c2068c6cab9",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System states the requirement recorded in this rule (QC liability: state error rate must exceed this percent of the national performance measure)"
+          },
+          {
+            "identity": "usc-7-2025",
+            "citation": "7 U.S.C. 2025",
+            "documentType": "statute",
+            "url": "https://www.law.cornell.edu/uscode/text/7/2025",
+            "sha256": "sha256:9abc3474785df1ad50e3669435f5b7f01df96f552754ece85891ec21e2643d1a",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "establishes_requirement",
+            "roleExplanation": "7 U.S.C. 2025, Administrative cost-sharing and quality control states the requirement recorded in this rule (QC liability: state error rate must exceed this percent of the national performance measure)"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Also needs a 95 percent statistical probability. Pre-2025 sanction framework (7 USC 2025(c)); separate from the P.L. 119-21 state cost-share."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.qc.liability.consecutive_years",
+      "kind": "parameter",
+      "title": "QC liability: consecutive fiscal years the trigger must hold",
+      "unit": "count",
+      "value": 2,
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(d) (Cornell LII mirror, read 2026-10-10: https://www.law.cornell.edu/cfr/text/7/275.23); 7 USC 2025(c)(1)(C) (Cornell LII, https://www.law.cornell.edu/uscode/text/7/2025)",
+        "snippet": "for the second or subsequent consecutive fiscal year",
+        "snippetHash": "791826333cf8cfecd36c82436e40b5237ab8a836f710971258b606f40acebe27",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System states the requirement recorded in this rule (QC liability: consecutive fiscal years the trigger must hold)"
+          },
+          {
+            "identity": "usc-7-2025",
+            "citation": "7 U.S.C. 2025",
+            "documentType": "statute",
+            "url": "https://www.law.cornell.edu/uscode/text/7/2025",
+            "sha256": "sha256:9abc3474785df1ad50e3669435f5b7f01df96f552754ece85891ec21e2643d1a",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "establishes_requirement",
+            "roleExplanation": "7 U.S.C. 2025, Administrative cost-sharing and quality control states the requirement recorded in this rule (QC liability: consecutive fiscal years the trigger must hold)"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Liability starts in the second year. Pre-2025 sanction framework (7 USC 2025(c)); separate from the P.L. 119-21 state cost-share."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.qc.liability.base_error_rate_pct",
+      "kind": "parameter",
+      "title": "QC liability: error rate floor subtracted from the state rate",
+      "unit": "percent",
+      "value": 6,
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(d) (Cornell LII mirror, read 2026-10-10: https://www.law.cornell.edu/cfr/text/7/275.23); 7 USC 2025(c)(1)(C) (Cornell LII, https://www.law.cornell.edu/uscode/text/7/2025)",
+        "snippet": "the difference between the State agency's payment error rate and 6 percent",
+        "snippetHash": "21991db2514ec7cd9a5a409242133dfff33cfd621ea72391ce2b123d9065e1de",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System states the requirement recorded in this rule (QC liability: error rate floor subtracted from the state rate)"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Amount = value of all allotments issued x (state PER - 6%) x 10%. Pre-2025 sanction framework (7 USC 2025(c)); separate from the P.L. 119-21 state cost-share."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.qc.liability.multiplier_pct",
+      "kind": "parameter",
+      "title": "QC liability: multiplier on the excess error rate",
+      "unit": "percent",
+      "value": 10,
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(d) (Cornell LII mirror, read 2026-10-10: https://www.law.cornell.edu/cfr/text/7/275.23); 7 USC 2025(c)(1)(C) (Cornell LII, https://www.law.cornell.edu/uscode/text/7/2025)",
+        "snippet": "multiplied by 10 percent",
+        "snippetHash": "d658efe45c591ac901195368d49c8bcc7e1f53e3688ff91a75fbc330620a0441",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System states the requirement recorded in this rule (QC liability: multiplier on the excess error rate)"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "See base error rate. Pre-2025 sanction framework (7 USC 2025(c)); separate from the P.L. 119-21 state cost-share."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.qc.liability.max_investment_pct",
+      "kind": "parameter",
+      "title": "QC liability: share FNS may require the state to invest in administration improvements, and share that may be held at risk",
+      "unit": "percent",
+      "value": 50,
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(d) (Cornell LII mirror, read 2026-10-10: https://www.law.cornell.edu/cfr/text/7/275.23); 7 USC 2025(c)(1)(C) (Cornell LII, https://www.law.cornell.edu/uscode/text/7/2025)",
+        "snippet": "up to 50 percent of the liability",
+        "snippetHash": "717184f5ca43a797090fcc5b380520c5acae8976fdc4c70a0e65236a9eb457a7",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System states the requirement recorded in this rule (QC liability: share FNS may require the state to invest in administration improvements, and share that may be held at risk)"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Both limits are 50 percent (275.23(e)(1)). Pre-2025 sanction framework (7 USC 2025(c)); separate from the P.L. 119-21 state cost-share."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.cost_share.tiers",
+      "kind": "parameter",
+      "title": "State share of SNAP allotment costs by payment error rate (percent of PER, share in percent)",
+      "unit": "json",
+      "value": [
+        {
+          "minPer": 0,
+          "sharePct": 0
+        },
+        {
+          "minPer": 6,
+          "sharePct": 5
+        },
+        {
+          "minPer": 8,
+          "sharePct": 10
+        },
+        {
+          "minPer": 10,
+          "sharePct": 15
+        }
+      ],
+      "effective": {
+        "from": "2027-10-01"
+      },
+      "source": {
+        "citation": "7 USC 2013(a)(2)(B)(i) as added by P.L. 119-21 section 10105(a) (Cornell LII, https://www.law.cornell.edu/uscode/text/7/2013)",
+        "snippet": "equal to or greater than 8 percent but less than 10 percent, the Federal share of the cost of the allotment described in paragraph (1) for that State in a fiscal year shall be 90 percent, and the State share shall be 10 percent",
+        "snippetHash": "025aba5425cb5bab9f359c68ec020a22da537418c5309bc19a8bb4832cd89423",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "usc-7-2013",
+            "citation": "7 U.S.C. 2013",
+            "documentType": "statute",
+            "url": "https://www.law.cornell.edu/uscode/text/7/2013",
+            "sha256": "sha256:afeeb5b2ca8a5be098d3bba53a2c5a8dec4652385016e58b8a06cb3cce7d78bc",
+            "retrievedAt": "2026-10-11",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "establishes_requirement",
+            "roleExplanation": "7 U.S.C. 2013 states the requirement recorded in this rule (State cost share of benefits)"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Applies beginning fiscal year 2028. Lower bounds are inclusive: a PER of exactly 8 percent is in the 10 percent share tier, and exactly 10 percent in the 15 percent tier. NOT MODELLED: the FY2028 election to use the FY2025 or FY2026 PER; FY2029 onward uses the PER of the third preceding fiscal year; delayed implementation to FY2029 (FY2025 PER x 1.5 at or above 20 percent) or FY2030 (FY2026 PER x 1.5 at or above 20 percent) under (a)(2)(B)(iii). An earlier JAWN extraction put exactly 8 and 10 percent in the lower tier, which the statute text contradicts."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.admin.federal_share_pct",
+      "kind": "parameter",
+      "title": "Federal share of State SNAP administrative costs",
+      "unit": "percent",
+      "value": 25,
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "source": {
+        "citation": "7 USC 2025(a) as amended by P.L. 119-21 section 10106 (Cornell LII, https://www.law.cornell.edu/uscode/text/7/2025)",
+        "snippet": "for fiscal year 2027 and each fiscal year thereafter, 25 percent, of all administrative costs involved in each State agency",
+        "snippetHash": "3e27057d38db5a63b898c08f9d138eddf27e5e99d4628805c99265727279feda",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "usc-7-2025",
+            "citation": "7 U.S.C. 2025",
+            "documentType": "statute",
+            "url": "https://www.law.cornell.edu/uscode/text/7/2025",
+            "sha256": "sha256:9abc3474785df1ad50e3669435f5b7f01df96f552754ece85891ec21e2643d1a",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "establishes_requirement",
+            "roleExplanation": "7 U.S.C. 2025 states the requirement recorded in this rule (Federal share of administrative costs)"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "State share is the remainder (75 percent) from fiscal year 2027, subject to 2025(k). The federal share was 50 percent through fiscal year 2026; no earlier effective date is recorded here."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.rate.regressed_overissued_avg",
+      "kind": "computation",
+      "title": "Regressed average overissuance y1' = y1 + b1 (X1 - x1)",
+      "unit": "cents",
+      "expr": {
+        "op": "add",
+        "args": [
+          {
+            "fact": "v.y1_fed_avg_overissued"
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "fact": "v.b1_regression_coef"
+              },
+              {
+                "op": "sub",
+                "args": [
+                  {
+                    "fact": "v.X1_state_full_sample_avg_overissued"
+                  },
+                  {
+                    "fact": "v.x1_state_rereview_avg_overissued"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.y1_fed_avg_overissued",
+        "fact:v.b1_regression_coef",
+        "fact:v.X1_state_full_sample_avg_overissued",
+        "fact:v.x1_state_rereview_avg_overissued"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(b)(2)(i)(A)",
+        "snippet": "y 1 ′ = y 1 + b 1 ( X 1 − x 1 )",
+        "snippetHash": "90812d5e5a536224bcf0686ddd88eaf88574cc644482292247a8baf2f6a82bda",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Stratified designs use stratum-weighted averages and a combined coefficient with weights summing to 1.0 proportional to estimated stratum caseloads. r1' = y1'/u needs a division operator the engine lacks (open item)."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.rate.regressed_underissued_avg",
+      "kind": "computation",
+      "title": "Regressed average underissuance y2' = y2 + b2 (X2 - x2)",
+      "unit": "cents",
+      "expr": {
+        "op": "add",
+        "args": [
+          {
+            "fact": "v.y2_fed_avg_underissued"
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "fact": "v.b2_regression_coef"
+              },
+              {
+                "op": "sub",
+                "args": [
+                  {
+                    "fact": "v.X2_state_full_sample_avg_underissued"
+                  },
+                  {
+                    "fact": "v.x2_state_rereview_avg_underissued"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.y2_fed_avg_underissued",
+        "fact:v.b2_regression_coef",
+        "fact:v.X2_state_full_sample_avg_underissued",
+        "fact:v.x2_state_rereview_avg_underissued"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(b)(2)(i)(B)",
+        "snippet": "y 2 ′ = y 2 + b 2 ( X 2 − x 2",
+        "snippetHash": "17dd34358feb8ecc57769d58c4623ca0813901ea86cb27018de79ea674ffd48c",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "r2' = y2'/u needs division (open item). The paragraph quotes an unclosed parenthesis in the printed regulation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.rate.completion_adjust_threshold",
+      "kind": "parameter",
+      "title": "Error-rate adjustment applies when State completes less than this percent of its required sample",
+      "unit": "percent",
+      "value": 98,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(b)(2)(iii)",
+        "snippet": "Should a State agency fail to complete 98 percent of its required sample size, FNS shall adjust the State agency's regressed error rates",
+        "snippetHash": "55be3e4a814ef878c4aa1d9f5308cab0d3aafa42f9ad226db2e76f79ae684905",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.rate.completion_adjust_applies",
+      "kind": "test",
+      "title": "Completion adjustment applies: completion rate below 98 percent",
+      "unit": "bool",
+      "expr": {
+        "op": "lt",
+        "args": [
+          {
+            "fact": "v.sample_completion_pct"
+          },
+          {
+            "ref": "qc.rate.completion_adjust_threshold"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.sample_completion_pct",
+        "qc.rate.completion_adjust_threshold"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(b)(2)(iii)",
+        "snippet": "Should a State agency fail to complete 98 percent of its required sample size",
+        "snippetHash": "33f4d22675972905ccfda8c2c72bdbaa2070e55bbe8c9d4c592f18aaf9aade05",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "sample_completion_pct is C expressed as a percent (C=0.97 is 97)."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.rate.adjusted_overpayment_rate",
+      "kind": "computation",
+      "title": "Adjusted regressed overpayment rate r1'' = r1' + 2(1 - C) S1 (r1'' = r1' if sample fully completed)",
+      "unit": "percent",
+      "expr": {
+        "op": "if",
+        "args": [
+          {
+            "op": "lt",
+            "args": [
+              {
+                "fact": "v.sample_completion_pct"
+              },
+              {
+                "ref": "qc.rate.completion_adjust_threshold"
+              }
+            ]
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "fact": "v.r1_regressed_overpayment_rate"
+              },
+              {
+                "op": "mul",
+                "args": [
+                  2,
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "sub",
+                        "args": [
+                          1,
+                          {
+                            "fact": "v.C_completion_decimal"
+                          }
+                        ]
+                      },
+                      {
+                        "fact": "v.S1_overpayment_std_error"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "v.r1_regressed_overpayment_rate"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.sample_completion_pct",
+        "fact:v.r1_regressed_overpayment_rate",
+        "fact:v.C_completion_decimal",
+        "fact:v.S1_overpayment_std_error",
+        "qc.rate.completion_adjust_threshold"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(b)(2)(iii)(A)",
+        "snippet": "r 1 ″ = r 1 ′ + 2(1− C ) S 1",
+        "snippetHash": "859844043950ef378323ccd882beb255c9d53a4b57ef66cfa7f64e04dd135ff4",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Rates and standard error in percent units (6 = 6%, consistent with snap.qc.liability.*); C as a decimal fraction. The adjustment applies only when completion is below 98 percent; at full completion the regressed rate is used unchanged."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.rate.adjusted_underpayment_rate",
+      "kind": "computation",
+      "title": "Adjusted regressed underpayment rate r2'' = r2' + 2(1 - C) S2 (r2'' = r2' if sample fully completed)",
+      "unit": "percent",
+      "expr": {
+        "op": "if",
+        "args": [
+          {
+            "op": "lt",
+            "args": [
+              {
+                "fact": "v.sample_completion_pct"
+              },
+              {
+                "ref": "qc.rate.completion_adjust_threshold"
+              }
+            ]
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "fact": "v.r2_regressed_underpayment_rate"
+              },
+              {
+                "op": "mul",
+                "args": [
+                  2,
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "sub",
+                        "args": [
+                          1,
+                          {
+                            "fact": "v.C_completion_decimal"
+                          }
+                        ]
+                      },
+                      {
+                        "fact": "v.S2_underpayment_std_error"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "v.r2_regressed_underpayment_rate"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.sample_completion_pct",
+        "fact:v.r2_regressed_underpayment_rate",
+        "fact:v.C_completion_decimal",
+        "fact:v.S2_underpayment_std_error",
+        "qc.rate.completion_adjust_threshold"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(b)(2)(iii)(B)",
+        "snippet": "r 2 ″ = r 2 ′ + 2(1− C ) S 2",
+        "snippetHash": "c8931d720813128be1e45002a4d447e887e33058656de08e15eccf79ed210d96",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Same conventions as the overpayment adjustment."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.rate.adjusted_payment_error_rate",
+      "kind": "computation",
+      "title": "State payment error rate = adjusted overpayment rate + adjusted underpayment rate (r1'' + r2'')",
+      "unit": "percent",
+      "expr": {
+        "op": "add",
+        "args": [
+          {
+            "ref": "qc.rate.adjusted_overpayment_rate"
+          },
+          {
+            "ref": "qc.rate.adjusted_underpayment_rate"
+          }
+        ]
+      },
+      "inputs": [
+        "qc.rate.adjusted_overpayment_rate",
+        "qc.rate.adjusted_underpayment_rate"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(b)(2)(i)(D)",
+        "snippet": "The adjusted regressed payment error rate is given by r 1 ″ + r 2 ″.",
+        "snippetHash": "c9a35dcb287a880799cc3e0a0de2c2136bd194ea4f3ae85958abc3c510d0e5a0",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.rate.case_review_arbitration_done_by",
+      "kind": "parameter",
+      "title": "Case review and arbitration of all difference cases complete by this date after the fiscal year ends (month-day)",
+      "unit": "text",
+      "value": "05-31",
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(c)",
+        "snippet": "The case review process and the arbitration of all difference cases shall be completed by May 31 following the end of the fiscal year.",
+        "snippetHash": "fd4743fab78d3037a3991dafe79252ae409d45c936380524a6a9e6d3a5f221fc",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.rate.announce_by",
+      "kind": "parameter",
+      "title": "FNS announces national average and State error rates and liabilities by this date after the fiscal year ends (month-day)",
+      "unit": "text",
+      "value": "06-30",
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(c)",
+        "snippet": "FNS shall determine and announce the national average payment and negative case error rates for the fiscal year by June 30 following the end of the fiscal year.",
+        "snippetHash": "87d293595b779dff6d6048270ddc8140563dd8955d350cd13df877b60e1b1592",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Not binding when late State QC data prevents calculation. Notice of potential liability also goes to the State's chief executive officer and legislature."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.rate.assigned_when_uncorrectable",
+      "kind": "test",
+      "title": "FNS assigns an error rate from best available information when it cannot accurately correct a State sampling, estimation or data-management deficiency",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.state_sampling_or_estimation_deficient"
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "v.fns_can_correct_accurately"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.state_sampling_or_estimation_deficient",
+        "fact:v.fns_can_correct_accurately"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(b)(2)(ii)",
+        "snippet": "If FNS cannot accurately correct the State agency's deficiency, FNS will assign the State agency a payment error rate or negative case error rate based upon the best information available.",
+        "snippetHash": "f17da5c038de5761a992bb32d2fc3279f10d931da09d51d7e67841970b748d6c",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Assigned rate is used in liability after consultation; State may appeal under Part 283."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.liability.confidence_pct",
+      "kind": "parameter",
+      "title": "Statistical probability required that the payment error rate exceeds the trigger before liability is established",
+      "unit": "percent",
+      "value": 95,
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(d)(2)",
+        "snippet": "liability for payment shall be established whenever there is a 95 percent statistical probability",
+        "snippetHash": "d262c1b376a05ad990ada22a52f1889e8f2900ca59e38a0ce80e68d0b9ecc433",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Applies to FY2003 and later."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.liability.established",
+      "kind": "test",
+      "title": "Liability established: rate exceeds 105 percent of the national performance measure with 95 percent probability for the second or subsequent consecutive year",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "v.consecutive_years_over"
+              },
+              {
+                "ref": "snap.qc.liability.consecutive_years"
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "v.probability_over_trigger_pct"
+              },
+              {
+                "ref": "qc.liability.confidence_pct"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.consecutive_years_over",
+        "fact:v.probability_over_trigger_pct",
+        "snap.qc.liability.consecutive_years",
+        "qc.liability.confidence_pct"
+      ],
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(d)(2)",
+        "snippet": "for the second or subsequent consecutive fiscal year, a State agency's payment error rate exceeds 105 percent of the national performance measure",
+        "snippetHash": "29b5fe7242ac3d52e8ff07cd689b9f8247fa1b26a3aedfd2ec9c7c4c39bcdee2",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "consecutive_years_over counts consecutive fiscal years in which the 95 percent probability of exceeding 105 percent of the national performance measure holds. Whether the probability condition holds is a statistical test on the state rate and its standard error and is supplied as a fact."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.liability.amount_cents",
+      "kind": "computation",
+      "title": "Liability amount = allotments issued in the second (or later) consecutive year x (State payment error rate - 6 percent) x 10 percent",
+      "unit": "cents",
+      "expr": {
+        "op": "mul",
+        "args": [
+          {
+            "fact": "v.allotments_issued_cents"
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "sub",
+                    "args": [
+                      {
+                        "fact": "v.state_payment_error_rate_pct"
+                      },
+                      {
+                        "ref": "snap.qc.liability.base_error_rate_pct"
+                      }
+                    ]
+                  },
+                  0.01
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "ref": "snap.qc.liability.multiplier_pct"
+                  },
+                  0.01
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.allotments_issued_cents",
+        "fact:v.state_payment_error_rate_pct",
+        "snap.qc.liability.base_error_rate_pct",
+        "snap.qc.liability.multiplier_pct"
+      ],
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(d)(2)",
+        "snippet": "multiplied by the difference between the State agency's payment error rate and 6 percent; multiplied by 10 percent",
+        "snippetHash": "60bcea901ba3261927f8150458c386cf77130ddb1020a6c366254bc80c04ac12",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Applies only when qc.liability.established is true. Rounding of the dollar amount is not specified."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.liability.national_performance_measure",
+      "kind": "computation",
+      "title": "National performance measure = sum over States of (State error rate x State share of total national allotments issued)",
+      "unit": "percent",
+      "expr": {
+        "fact": "v.weighted_sum_state_rate_x_allotment_share"
+      },
+      "inputs": ["fact:v.weighted_sum_state_rate_x_allotment_share"],
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(d)(1)",
+        "snippet": "The national performance measure is the sum of the products of each State agency's error rate multiplied by that State agency's proportion of the total value of national allotments issued for the fiscal year",
+        "snippetHash": "338c3c08fb3839c6b76e8c07e9632a8516d19a1e22fec2b93ffc2e00ad12499b",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Uses the most recent issuance data available when the State is notified. Announced by June 30 after the fiscal year; not subject to administrative or judicial appeal. The weighted sum is supplied as a fact because the engine has no per-State aggregation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.liability.not_negligence_basis",
+      "kind": "test",
+      "title": "QC results are never used to determine negligence under 7 CFR 276.3, and liability under QC and negligence is never billed twice for the same loss",
+      "unit": "bool",
+      "expr": {
+        "op": "not",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "fact": "v.billed_under_qc_liability"
+              },
+              {
+                "fact": "v.billed_under_negligence_same_loss"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.billed_under_qc_liability",
+        "fact:v.billed_under_negligence_same_loss"
+      ],
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(d)(4)",
+        "snippet": "FNS shall not bill a State for the same dollar loss under both provisions.",
+        "snippetHash": "bef8d25e3e623272fae412f18ad11af03d29ff8bb08051d211a854b0436506aa",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "True means the billing is permissible. QC liability is also not subject to the 276.4(d) warning process."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.liability.appeal_available",
+      "kind": "test",
+      "title": "Payment error rate and the 105 percent trigger are reviewable only if a liability amount is established; the national performance measure and prior-year rates are never appealable",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.liability_amount_established"
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "v.appeal_targets_national_measure_or_prior_year_rate"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.liability_amount_established",
+        "fact:v.appeal_targets_national_measure_or_prior_year_rate"
+      ],
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(d)(3)",
+        "snippet": "shall be subject to administrative or judicial review only if a liability amount is established for that fiscal year",
+        "snippetHash": "a24a2636e5d2acb4ee89caeb0ab1c391d4a4718cff0e104bb9023b51896b398c",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Appeals follow Part 283. A State may still raise good-cause matters from the immediately prior fiscal year that affected the current year."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.liability.at_risk_max_pct",
+      "kind": "parameter",
+      "title": "FNS may designate up to this percent of the liability as at-risk for repayment if liability recurs the next fiscal year",
+      "unit": "percent",
+      "value": 50,
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(e)(1)(ii)",
+        "snippet": "Designate up to 50 percent of the liability as “at-risk” for repayment",
+        "snippetHash": "919a990c07b3ccc61257ace41c09035f72999554d11ae9d37f586bb324c1869f",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "FNS may combine new-investment and at-risk options (up to 50 percent each, 100 percent combined). At-risk amounts are not negotiable and the percentage determination is not appealable."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.liability.allocation_within_100",
+      "kind": "test",
+      "title": "New investment and at-risk percentages are each at most 50 percent of the liability",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "le",
+            "args": [
+              {
+                "fact": "v.new_investment_pct"
+              },
+              {
+                "ref": "snap.qc.liability.max_investment_pct"
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "fact": "v.at_risk_pct"
+              },
+              {
+                "ref": "qc.liability.at_risk_max_pct"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.new_investment_pct",
+        "fact:v.at_risk_pct",
+        "snap.qc.liability.max_investment_pct",
+        "qc.liability.at_risk_max_pct"
+      ],
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(e)(1)",
+        "snippet": "Choose any combination of these options.",
+        "snippetHash": "8ba080541a1bde115c7df1b82698e0dcdf44971c9e6e14015633277e5ed616a6",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.goodcause.showing_required",
+      "kind": "test",
+      "title": "Good cause relief: what the State must show",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.event_adverse_uncontrollable_impact"
+          },
+          {
+            "fact": "v.event_caused_uncontrollable_rate_increase"
+          },
+          {
+            "fact": "v.otherwise_effective_administration"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.event_adverse_uncontrollable_impact",
+        "fact:v.event_caused_uncontrollable_rate_increase",
+        "fact:v.otherwise_effective_administration"
+      ],
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(f)",
+        "snippet": "The State agency must demonstrate that the event had an adverse and uncontrollable impact on program operations during the relevant period, and the event caused an uncontrollable increase in the error rate.",
+        "snippetHash": "d6ece8837faa997bf76b317717a8dfc87085fd78ca471729c7a2660bfec4fd79",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Relief is only for the portion of the error rate or liability attributable to the event. Occurrence of an event alone does not establish good cause. File an appeal with the ALJ under Part 283."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.goodcause.event_categories",
+      "kind": "parameter",
+      "title": "Recognized unusual events for good cause",
+      "unit": "json",
+      "value": [
+        "natural_disaster_or_civil_disorder",
+        "strike",
+        "caseload_growth",
+        "program_change",
+        "significant_circumstance"
+      ],
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(f)(1)-(5)",
+        "snippet": "The following are unusual events which State agencies may use as a basis for requesting good cause relief",
+        "snippetHash": "7947046bd71b12666e75938f16e7b84f39b3632cfaf3dacebe6cb76d55535150",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Program changes and other circumstances count only to the extent not common to all States. A strike means State agency staff necessary to determine eligibility and process changes."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.goodcause.disaster_waiver_cents",
+      "kind": "computation",
+      "title": "Fallback waiver for disasters, civil disorders and strikes: W = (Ia/Ib) x (M/12 or Mp/18) x L, capped at L",
+      "unit": "cents",
+      "expr": {
+        "op": "min",
+        "args": [
+          {
+            "fact": "v.liability_cents"
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "fact": "v.affected_county_issuance_share"
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "fact": "v.duration_fraction"
+                  },
+                  {
+                    "fact": "v.liability_cents"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.liability_cents",
+        "fact:v.affected_county_issuance_share",
+        "fact:v.duration_fraction"
+      ],
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(f)(1)(iii)",
+        "snippet": "W = Ia/Ib × [M/12 or Mp/18] × L",
+        "snippetHash": "b8db4c13535f7d11e3e93eb9559ac59e899c7fb0a613da523113b8bcb28117b2",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "affected_county_issuance_share is Ia/Ib: affected counties' issuance over State total issuance for the first full month before the event (excluding FNS-authorized disaster-certification issuances). duration_fraction is M/12 (months in the subject fiscal year with adverse impact), or Mp/18 (months in April-September of the prior year) when the event carried over. Used only when the State gave insufficient information for factual analysis; strikes use the same formula per (f)(2)(iii). No more than 100 percent of the liability is waived. Ratios are supplied as facts because the engine has no division operator. Effects ending before the second half of the prior fiscal year are ignored unless a direct uncontrollable impact is shown."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.goodcause.prior_year_effects_excluded",
+      "kind": "test",
+      "title": "Effects of an event that ended before the second half (April-September) of the prior fiscal year are not considered, unless a direct uncontrollable impact on the error rate is shown",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.event_ended_before_prior_year_second_half"
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "v.direct_uncontrollable_impact_shown"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.event_ended_before_prior_year_second_half",
+        "fact:v.direct_uncontrollable_impact_shown"
+      ],
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(f)(1)(iii)",
+        "snippet": "unless the State agency can demonstrate a direct uncontrollable impact on the error rate, the effects of disasters or civil disorders that ended prior to the second half of the prior fiscal year will not be considered",
+        "snippetHash": "abaa437a59e7b0f93ed6876ea3d85786ee4009aecc5cafcafc6efedddf308610",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "True means the event is not considered. Same limit for strikes ((f)(2)(iii)) and caseload growth ((f)(3)(ii))."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.goodcause.caseload_growth_min_pct",
+      "kind": "parameter",
+      "title": "Caseload growth below this percent is not considered under the fallback caseload-growth waiver",
+      "unit": "percent",
+      "value": 15,
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(f)(3)(iv)",
+        "snippet": "caseload growth of less than 15% and/or occurring in the last three months of the subject fiscal year will not be considered",
+        "snippetHash": "b97593d5a158d3a8ac4d261b50a603b13d76e02c5b9ae7eebd881d9877d37e46",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Growth that historically rises in certain periods of the year is not unusual."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.goodcause.caseload_growth_excluded_final_months",
+      "kind": "parameter",
+      "title": "Caseload growth occurring in the last this many months of the subject fiscal year is not considered",
+      "unit": "months",
+      "value": 3,
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(f)(3)(iv)",
+        "snippet": "occurring in the last three months of the subject fiscal year will not be considered",
+        "snippetHash": "52288a300624b39c4fa3d5b94be19b7666c9b8eedde054d110a973b5cc0f5f11",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.goodcause.caseload_growth_base_months",
+      "kind": "parameter",
+      "title": "Caseload growth base period: twelve consecutive months ending with March of the prior fiscal year",
+      "unit": "months",
+      "value": 12,
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(f)(3)(iii)(A)",
+        "snippet": "the base period consisting of twelve consecutive months ending with March of the prior fiscal year",
+        "snippetHash": "8616eedad117f0a304cf8d896a84973415bace3deb1b9512ebf54848c2717ed8",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Comparison period is any twelve consecutive months from April of the prior fiscal year through June of the current year (Step 2)."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.goodcause.caseload_growth_considered",
+      "kind": "test",
+      "title": "Caseload growth is considered: growth is at least 15 percent and did not occur in the last three months of the fiscal year",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "v.caseload_growth_pct"
+              },
+              {
+                "ref": "qc.goodcause.caseload_growth_min_pct"
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "v.growth_in_final_three_months"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.caseload_growth_pct",
+        "fact:v.growth_in_final_three_months",
+        "qc.goodcause.caseload_growth_min_pct"
+      ],
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(f)(3)(iv)",
+        "snippet": "caseload growth of less than 15% and/or occurring in the last three months of the subject fiscal year will not be considered",
+        "snippetHash": "b97593d5a158d3a8ac4d261b50a603b13d76e02c5b9ae7eebd881d9877d37e46",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.goodcause.caseload_growth_waiver_cents",
+      "kind": "computation",
+      "title": "Fallback caseload-growth waiver = (caseload growth percent / percent by which error rate exceeds national measure) x liability, capped at the liability",
+      "unit": "cents",
+      "expr": {
+        "op": "if",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "ge",
+                "args": [
+                  {
+                    "fact": "v.caseload_growth_pct"
+                  },
+                  {
+                    "ref": "qc.goodcause.caseload_growth_min_pct"
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "fact": "v.growth_in_final_three_months"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "min",
+            "args": [
+              {
+                "fact": "v.liability_cents"
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "fact": "v.growth_over_excess_quotient"
+                  },
+                  {
+                    "fact": "v.liability_cents"
+                  }
+                ]
+              }
+            ]
+          },
+          0
+        ]
+      },
+      "inputs": [
+        "fact:v.caseload_growth_pct",
+        "fact:v.growth_in_final_three_months",
+        "fact:v.growth_over_excess_quotient",
+        "fact:v.liability_cents",
+        "qc.goodcause.caseload_growth_min_pct"
+      ],
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(f)(3)(iii)",
+        "snippet": "divide the percentage of caseload growth increase arrived at in step 2 by the percentage the error rate for the subject fiscal year exceeds the national performance measure",
+        "snippetHash": "4c5b1ec90d5e61cc42c0c4dba1cd18557f546539f21bacc6db3a3a646e4287e4",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Five steps: base-period average households; percent increase over the comparison period; percent by which the State error rate exceeds the national performance measure; quotient of steps 2 and 3 (supplied as growth_over_excess_quotient since the engine has no division); multiply by the fiscal year liability. No more than 100 percent of the liability is waived."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.goodcause.alj_decision_final",
+      "kind": "test",
+      "title": "The ALJ's initial good-cause decision is the final determination for judicial review",
+      "unit": "bool",
+      "expr": {
+        "fact": "v.alj_initial_decision_issued"
+      },
+      "inputs": ["fact:v.alj_initial_decision_issued"],
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(f)(8)",
+        "snippet": "The initial decision of the ALJ concerning good cause shall constitute the final determination for purposes of judicial review",
+        "snippetHash": "f7e816ac7685e4958c2c9dbbc2e6f1a88ab1924f1ecd84af512b96a979a5351e",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Judicial review per 7 CFR 283.17 and 283.20."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.appeal.federal_match_pct_new_investment_when_state_wins",
+      "kind": "parameter",
+      "title": "If the State wholly prevails (liability reduced to $0) after starting new investment, FNS pays this percent of the new investment expended",
+      "unit": "percent",
+      "value": 50,
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(g)(1)",
+        "snippet": "FNS shall pay to the State agency an amount equal to 50 percent of the new investment amount that was expended by the State agency",
+        "snippetHash": "4f54227b15732ea10cc43dd8cda3956d143a881eeb36053c9773a0314f07b093",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "If neither side wholly prevails, the original waiver, new-investment and at-risk percentages apply to the appeal-established liability; State spending above the new required amount is matched ((g)(3)). If FNS wholly prevails the State invests the designated amount or pays it to the Federal government ((g)(2))."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.invest.plan_conditions_met",
+      "kind": "validation",
+      "title": "New investment plan is acceptable: directly tied to error reduction with specific objectives, new or increased spending beyond required administration, and funded in full by the State",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.invest_error_reduction_objectives"
+          },
+          {
+            "fact": "v.invest_new_or_increased_spend"
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "v.invest_is_basic_training_or_ongoing_cap"
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "v.invest_is_demo_research_or_evaluation"
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "v.invest_includes_waiver_request"
+              }
+            ]
+          },
+          {
+            "fact": "v.invest_funded_fully_by_state"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.invest_error_reduction_objectives",
+        "fact:v.invest_new_or_increased_spend",
+        "fact:v.invest_is_basic_training_or_ongoing_cap",
+        "fact:v.invest_is_demo_research_or_evaluation",
+        "fact:v.invest_includes_waiver_request",
+        "fact:v.invest_funded_fully_by_state"
+      ],
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(h)(1)",
+        "snippet": "The activity or activities must be directly related to error reduction in the ongoing program, with specific objectives regarding the amount of error reduction, and type of errors that will be reduced.",
+        "snippetHash": "5927cd6d311b5e3c77ec6851b09e38719e2adba6f5405bf3b37fdc84fb691323",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Demonstration, research and evaluation projects under Act sections 17(a)-(c) are excluded; a waiver request cannot be a plan component. A previous initiative qualifies only if entirely State funded, an increase in spending, and with no remaining Federal funds earmarked. Spending above the settled amount may be matched."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.invest.request_contents",
+      "kind": "validation",
+      "title": "Investment request includes liability amount offset, activity description, planned expenditures with schedule, anticipated impact, no-supplanting documentation, and no-reallocation statement",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.req_liability_statement"
+          },
+          {
+            "fact": "v.req_activity_description"
+          },
+          {
+            "fact": "v.req_planned_expenditures"
+          },
+          {
+            "fact": "v.req_anticipated_impact"
+          },
+          {
+            "fact": "v.req_no_supplanting_documentation"
+          },
+          {
+            "fact": "v.req_not_reallocation_statement"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.req_liability_statement",
+        "fact:v.req_activity_description",
+        "fact:v.req_planned_expenditures",
+        "fact:v.req_anticipated_impact",
+        "fact:v.req_no_supplanting_documentation",
+        "fact:v.req_not_reallocation_statement"
+      ],
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(h)(2)",
+        "snippet": "A statement of the amount of money that is a quality control liability claim that is to be offset by investment in program improvements",
+        "snippetHash": "4b8120118ea01523179ee3620152eba240945c3700ae154886ba1b97c71609a3",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.invest.progress_report_contents",
+      "kind": "validation",
+      "title": "Periodic investment report details the funds spent and their source, the actual activity, and its effect on errors with any planned-versus-actual discrepancy",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.rep_expenditure_detail"
+          },
+          {
+            "fact": "v.rep_activity_description"
+          },
+          {
+            "fact": "v.rep_effect_on_errors"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.rep_expenditure_detail",
+        "fact:v.rep_activity_description",
+        "fact:v.rep_effect_on_errors"
+      ],
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(h)(4)",
+        "snippet": "A detailed description of the expenditure of funds, including the source of funds and the actual goods and services purchased or rented with the funds",
+        "snippetHash": "24298512278cc44244e22719690d00340a1a0009b6f9fd5d0acd380bef7069ab",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Reports follow the schedule in the approved plan. Plan modifications need prior Department approval. Undocumented funds may be recovered after the State is given a chance to supply documentation; interest applies under 275.23(j)."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.invest.nonexpenditure_payback_days",
+      "kind": "parameter",
+      "title": "State repays new-investment funds not invested within this many days of notice of non-expenditure",
+      "unit": "days",
+      "value": 30,
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(j)(1)",
+        "snippet": "the State agency has 30 days from the date of receipt of notification of non-expenditure of new investment funds to pay the Department the amount of funds not so invested",
+        "snippetHash": "0402f28d36a3811b13c593e211327ca4167e0d10b63982da62cc4319defe7fad",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Interest runs from the date the notification was received if unpaid after 30 days."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.at_risk.payment_due_trigger",
+      "kind": "test",
+      "title": "At-risk money for the prior year is payable when the subsequent year's liability is established and not reduced to $0",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.subsequent_year_liability_established"
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "v.subsequent_liability_reduced_to_zero"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.subsequent_year_liability_established",
+        "fact:v.subsequent_liability_reduced_to_zero"
+      ],
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(i)",
+        "snippet": "If the subsequent year's liability is reduced to $0, the at-risk money from for the prior fiscal year will not be required to be paid.",
+        "snippetHash": "9b99aec5669616dbe9d784547dec5d0f9c205747f002249f71f72856d3d4653a",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Due within 30 days of the final billing (see qc.liability.at_risk_payment_days) or, where the subsequent liability is appealed, within 30 days of the appeal decision. Payment is held in abeyance during the appeal. Collection by letter-of-credit offset (277.16(c)), direct bill or Debt Collection Improvement Act mechanisms."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.interest.appeal_accrual_max_months",
+      "kind": "parameter",
+      "title": "On appealed claims interest accrues from the earlier of the administrative appeal decision or this many months after the bill was received",
+      "unit": "months",
+      "value": 12,
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(j)(1)",
+        "snippet": "or from a date that is one year after the date the bill is received, whichever is earlier",
+        "snippetHash": "d59c481f5a5a217958c41891f6491aaa758a208130f2390b87ba0eed43713c60",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.interest.rate_basis",
+      "kind": "parameter",
+      "title": "Interest rate basis: average bond-equivalent of weekly 90-day Treasury bill auction rates over the accrual period; simple interest; billed quarterly",
+      "unit": "text",
+      "value": "avg_weekly_90day_tbill_bond_equivalent_simple_interest_quarterly_billing",
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.23(j)(3)",
+        "snippet": "computed at a rate determined by the Secretary based on the average of the bond equivalent of the weekly 90-day Treasury bill auction rates during the period such interest accrues",
+        "snippetHash": "18f27d5912cd17829a5a9d6d7bff5ac3999b10b31a92dbea0bd59fb1589ec605",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Secretary uses the 365-day investment rate in simple interest. The rate is a time series from Treasury data, not a constant. A State paying early and later winning gets a refund with interest from the date received until returned ((j)(2))."
+    }
+  ]
+}

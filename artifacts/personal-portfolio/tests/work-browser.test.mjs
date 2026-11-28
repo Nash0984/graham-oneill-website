@@ -371,28 +371,30 @@ for (const width of [320, 390, 768, 1280]) {
   });
 }
 
-test('the work hours and income check runs a sample case end to end at phone width', async () => {
+test('the tax credits and benefits screening walks the sample family at phone width', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   try {
-    await page.goto(`${baseURL}/tools/work-hours-and-income-check`);
-    await page.getByRole('button', { name: /Use this case: Renewal with a pay mismatch/ }).click();
-    await page.getByRole('button', { name: 'Check my income for me' }).click();
-    await page.getByText('Conflict', { exact: true }).first().waitFor();
-    await page.getByRole('button', { name: 'Switch to the caseworker' }).click();
-    await page.getByLabel('Monthly income to use, in whole dollars').fill('1100');
-    await page.getByRole('button', { name: 'Confirm and run the rules' }).click();
-    await page.getByRole('alert').filter({ hasText: 'Give the reason' }).waitFor();
-    await page.getByLabel(/Reason for a change/).fill('Person showed a corrected pay stub.');
-    await page.getByLabel('Monthly income to use, in whole dollars').fill('1238');
-    await page.getByRole('button', { name: 'Confirm and run the rules' }).click();
-    await page.getByRole('heading', { name: 'Medicaid work rule' }).waitFor();
-    await page.getByRole('button', { name: 'See the SNAP benefit' }).click();
-    await page.getByText('Monthly SNAP benefit: $168').waitFor();
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the tool overflows at 390px');
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
+    await page.getByTestId('text-screen-refund').filter({ hasText: '$10,271' }).waitFor();
+    await page.getByText('Earned Income Tax Credit: $7,316').waitFor();
+    await page.getByRole('button', { name: 'Yes, check for SNAP' }).click();
+    await page.getByText('$539', { exact: true }).waitFor();
+    await page.getByRole('button', { name: /\$30,000/ }).click();
+    await page.getByText('Earned Income Tax Credit: $6,024').waitFor();
+    await page.getByText('$305', { exact: true }).waitFor();
+    await page.getByRole('button', { name: /\$45,000/ }).click();
+    await page.getByText(/over the \$2,960 gross income limit for 3 people/).waitFor();
+    await page.getByRole('button', { name: 'No, thanks' }).click();
+    await page.getByText('No screen is run. The return is filed the same way, on the same day.').waitFor();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the screening overflows at 390px');
     assert.deepEqual(errors, []);
   } finally {
     await page.close();
   }
+});
+
+test('the retired work hours and income check address leads to Tools', () => {
+  assert.match(readFileSync(new URL('../public/_redirects', import.meta.url), 'utf8'), /^\/tools\/work-hours-and-income-check \/tools 301$/m);
 });

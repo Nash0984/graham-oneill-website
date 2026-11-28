@@ -64,7 +64,7 @@ const VITA_STEPS = ['Draft', 'Signed', 'Reviewed', 'Queued'] as const;
 function VitaDemo() {
   const [stage, setStage] = useState(0);
   const [sameReviewer, setSameReviewer] = useState(false);
-  const [note, setNote] = useState('A volunteer has prepared a fictional federal and Maryland return.');
+  const [note, setNote] = useState('A volunteer has prepared a fictional federal and state return.');
   const advance = () => {
     if (stage === 1 && sameReviewer) {
       setNote('Refused: the preparer cannot be the quality reviewer. Assign someone else.');
@@ -98,7 +98,7 @@ function VitaDemo() {
           {stage === 0 ? 'Sign' : stage === 1 ? 'Run quality review' : stage === 2 ? 'Queue' : 'Queued'}
         </button>
         <button type="button" className="demo-btn ghost" onClick={edit} disabled={stage === 0} data-testid="button-vita-edit">Edit the return</button>
-        <Reset id="vita" onClick={() => { setStage(0); setSameReviewer(false); setNote('A volunteer has prepared a fictional federal and Maryland return.'); }} />
+        <Reset id="vita" onClick={() => { setStage(0); setSameReviewer(false); setNote('A volunteer has prepared a fictional federal and state return.'); }} />
       </div>
       <p className="demo-note" role="status" aria-live="polite" data-testid="text-vita-note">{note}</p>
     </div>

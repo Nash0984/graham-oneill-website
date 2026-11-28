@@ -1,0 +1,53 @@
+{
+  "$comment": "Federal figures for a tax year 2026 return (filed in 2027) by a head of household with two qualifying children. Money in cents. Each value names the primary source it was read from on 2026-11-28.",
+  "taxYear": 2026,
+  "filingStatus": "head of household",
+  "standardDeduction": {
+    "cents": 2415000,
+    "citation": "Rev. Proc. 2025-32, section 4.14(1): Heads of Households $24,150"
+  },
+  "taxRates": {
+    "brackets": [
+      { "overCents": 0, "baseCents": 0, "ratePercent": 10 },
+      { "overCents": 1770000, "baseCents": 177000, "ratePercent": 12 }
+    ],
+    "upToCents": 6745000,
+    "citation": "Rev. Proc. 2025-32, section 4.01, Table 2 (Heads of Households): 10% to $17,700; $1,770 plus 12% of the excess to $67,450"
+  },
+  "taxTable": {
+    "rows": [
+      { "fromCents": 0, "toCents": 500 },
+      { "fromCents": 500, "toCents": 1500 },
+      { "fromCents": 1500, "toCents": 2500 },
+      { "fromCents": 2500, "toCents": 300000, "widthCents": 2500 },
+      { "fromCents": 300000, "toCents": 10000000, "widthCents": 5000 }
+    ],
+    "citation": "Instructions for Form 1040, Tax Table: the tax for each row is figured at the row's midpoint and rounded to the dollar (2025 table: $5,850 to $5,900 is $588)"
+  },
+  "earnedIncomeCredit": {
+    "qualifyingChildren": 2,
+    "creditRatePercent": 40,
+    "earnedIncomeAmountCents": 1829000,
+    "maximumCreditCents": 731600,
+    "thresholdPhaseoutCents": 2389000,
+    "phaseoutRateBasisPoints": 2106,
+    "completedPhaseoutCents": 5862900,
+    "tableRowWidthCents": 5000,
+    "citation": "Rev. Proc. 2025-32, section 4.06(1): two children, earned income amount $18,290, maximum credit $7,316, phaseout from $23,890 to $58,629 (filers other than married filing jointly); 26 U.S.C. 32(b)(1): 40% credit rate, 21.06% phaseout rate",
+    "tableCitation": "Instructions for Form 1040, EIC Table: rows $50 wide, credit figured at the row's midpoint (2025 table: $1 to $50 is $10 with two children)"
+  },
+  "childTaxCredit": {
+    "perChildCents": 220000,
+    "refundablePerChildCents": 170000,
+    "earnedIncomeFloorCents": 250000,
+    "refundableRatePercent": 15,
+    "citation": "Rev. Proc. 2025-32, section 4.05: $2,200 a child, up to $1,700 of it refundable; 26 U.S.C. 24(d)(1)(B)(i): 15% of earned income over $2,500"
+  },
+  "refundNotCounted": {
+    "months": 12,
+    "citation": "26 U.S.C. 6409: a refund is not counted as income, and not counted as resources for 12 months from receipt, for any federal or federally funded program"
+  },
+  "consentToShare": {
+    "citation": "26 CFR 301.7216-3: a tax return preparer needs the taxpayer's written, knowing and voluntary consent before sharing return information for another purpose"
+  }
+}

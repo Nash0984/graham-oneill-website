@@ -13,7 +13,7 @@ Confirmed direction:
 
 - Both sites should sound like the same person in their clarity, judgment and vocabulary, while serving different purposes. Company “we” and personal “I” are grammatical profiles, not permission to create unrelated personalities.
 - The personal portfolio speaks in Graham's first person; Applied Policy Systems speaks as a company.
-- The personal portfolio is Graham's own website, not an agency or tenant application; do not add agency-provider controls there.
+- The personal portfolio is Graham's own website, not an agency application; do not add agency-provider controls there.
 - Apply the appropriate site profile to every generated website text, including technical explanations, warnings, instructions and metadata.
 - Both sites can share the themes of connecting public policy, program operations and technology, making programs easier to use and run, and turning policy into practical tools.
 - The two sites should use varied, page-appropriate wording rather than duplicate whole sentences.

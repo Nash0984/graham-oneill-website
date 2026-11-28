@@ -32,10 +32,10 @@ export const META = {
     description:
       'Run software I built on the rules agencies use, on fictional sample cases, with a citation on every step.',
   },
-  workHoursAndIncomeCheck: {
-    title: 'Work hours and income check',
+  taxCreditsAndBenefitsScreening: {
+    title: 'Tax credits and benefits screening',
     description:
-      'Check a fictional person’s pay and hours against the SNAP time limit and the Medicaid work rule, month by month, with each step cited.',
+      'Walk a fictional family through a free tax site visit: their tax credits, why the refund does not count against benefits, and a SNAP screen.',
   },
   writing: {
     title: 'Writing and service',
@@ -70,7 +70,7 @@ export const PORTFOLIO_METADATA = {
     '/': { ...META.home, title: SITE_NAME },
     '/work': withSiteTitle(META.work),
     '/tools': withSiteTitle(META.tools),
-    '/tools/work-hours-and-income-check': withSiteTitle(META.workHoursAndIncomeCheck),
+    '/tools/tax-credits-and-benefits-screening': withSiteTitle(META.taxCreditsAndBenefitsScreening),
     '/writing': withSiteTitle(META.writing),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),

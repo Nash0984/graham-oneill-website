@@ -47,7 +47,7 @@ test('the software appears once, on Work, and Home links to the tools', () => {
   assert.match(home, /href="\/tools"/);
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
   assert.match(tools, /href="\/work#software"/);
-  assert.match(tools, /href="\/tools\/work-hours-and-income-check"/);
+  assert.match(tools, /href="\/tools\/tax-credits-and-benefits-screening"/);
   assert.match(work, /id="software"/);
   assert.match(work, /<SoftwareAtlas \/>/);
 });
