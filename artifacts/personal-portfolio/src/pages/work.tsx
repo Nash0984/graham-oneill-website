@@ -1,55 +1,44 @@
 import { Link } from 'wouter';
-import { CASES, MORE_WORK } from '@/data/cases';
+import { CASES, CASE_GROUPS } from '@/data/cases';
 import { CaseCard } from '@/components/case-card';
-import { Reveal } from '@/components/motion';
 import { JawnName } from '@/components/jawn-name';
 import { SoftwareAtlas } from '@/components/software-atlas';
 
-/** Milliseconds between each More work item's reveal. */
-const MORE_WORK_REVEAL_STEP_MS = 70;
+/** Cases in page order: by group, then by their order in CASES. Numbers run 1 to 10 down the page. */
+const ORDERED = CASE_GROUPS.flatMap((g) => CASES.filter((c) => c.group === g.id));
 
 export default function Work() {
   return (
     <>
       <header className="page-head">
-        <p className="eyebrow">Case studies</p>
+        <p className="eyebrow">Selected work</p>
         <h1>Work</h1>
         <p className="lede">
-          I’ve led benefits outreach, free filing and tax credit work in Maryland, in Philadelphia and with national
-          partners. Each case study separates what I did from what teams and partners delivered. The software section
-          shows how I’ve worked through related problems in code, with notes on its limits.
+          I’ve led programs, partnerships and teams in Maryland, in Philadelphia and nationally.
+          Each example separates what I did from what teams and partners delivered.
+          <Link href="/#lead-title" data-testid="link-work-home-lead">See how I lead</Link>.
         </p>
         <nav className="jump" aria-label="Work sections">
-          <a href="#cases-title" data-testid="link-jump-cases">Case studies</a>
-          <a href="#lead-title" data-testid="link-jump-lead">How I lead</a>
+          {CASE_GROUPS.map((g) => (
+            <a key={g.id} href={`#group-${g.id}`} data-testid={`link-jump-${g.id}`}>{g.title}</a>
+          ))}
           <a href="#software" data-testid="link-jump-software">Software</a>
         </nav>
       </header>
 
-      <section className="case-list" aria-labelledby="cases-title">
-        <h2 id="cases-title" className="case-list-title">Case studies</h2>
-        <ol className="cases">
-          {CASES.map((c, i) => (
-            <CaseCard key={c.id} c={c} index={i} defaultOpen={i === 0} />
-          ))}
-        </ol>
-      </section>
-
-      <section className="lead" aria-labelledby="lead-title">
-        <Reveal as="h2" id="lead-title">How I lead</Reveal>
-        <p>
-          I run a portfolio the same way every time: one named owner per project, a milestone and a measure, and one
-          rule for bad news. Tell me early and bring an option. In Maryland that was about 20 projects and an office
-          that grew from no staff to five. I met with each person every week, set written goals each review period and
-          wrote their evaluations. At Campaign for Working Families the tax site managers reported to me, and several of
-          them started as part-time workers or assistant managers.
-        </p>
-        <p>
-          Leading also meant stopping things. I stopped a school toolkit that listed SNAP’s income limit at 100% of
-          poverty when Maryland’s is 200%. I scaled back a Community Schools pilot when engagement stayed low, because we
-          had started too close to the school year.
-        </p>
-      </section>
+      {CASE_GROUPS.map((g) => {
+        const cases = ORDERED.filter((c) => c.group === g.id);
+        return (
+          <section key={g.id} className="case-list" aria-labelledby={`group-${g.id}`}>
+            <h2 id={`group-${g.id}`} className="case-list-title">{g.title}</h2>
+            <ol className="cases" start={ORDERED.indexOf(cases[0]) + 1}>
+              {cases.map((c) => (
+                <CaseCard key={c.id} c={c} index={ORDERED.indexOf(c)} defaultOpen={ORDERED.indexOf(c) === 0} />
+              ))}
+            </ol>
+          </section>
+        );
+      })}
 
       <section id="software" className="work-software" aria-labelledby="software-title">
         <p className="eyebrow">Software</p>
@@ -60,29 +49,6 @@ export default function Work() {
           <p><strong>Explaining SNAP.</strong> I built a calculator that shows the rule and date behind a step, so a reviewer can see why an estimate changed.</p>
         </div>
         <SoftwareAtlas />
-      </section>
-
-      <section aria-labelledby="more-title" className="more">
-        <Reveal as="h2" id="more-title">More work</Reveal>
-        <ul className="more-list">
-          {MORE_WORK.map((m, i) => (
-            <Reveal as="li" key={m.lead} delay={i * MORE_WORK_REVEAL_STEP_MS}>
-              <strong>{m.lead}</strong> {m.body}
-              {m.firmLink && (
-                <>
-                  {' '}
-                  <a href="https://appliedpolicysystems.com/services" data-testid="link-more-firm">See its services</a>.
-                </>
-              )}
-              {m.writingLink && (
-                <>
-                  {' '}
-                  <Link href="/writing" data-testid="link-more-writing">See Writing</Link>.
-                </>
-              )}
-            </Reveal>
-          ))}
-        </ul>
       </section>
     </>
   );

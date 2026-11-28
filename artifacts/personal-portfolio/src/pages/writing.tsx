@@ -43,7 +43,7 @@ export default function Writing() {
         <p className="eyebrow">Publications, committees and media</p>
         <h1>Writing and service</h1>
         <p className="lede">
-          I write about how people find and use public services, from free tax preparation to claiming credits.
+          I write and speak about how public programs reach the people they serve, from free tax preparation to benefits and tax policy.
           Start with the publications to see what I wrote, edited or contributed to, or browse my advisory work,
           talks and interviews. Each entry identifies my role.
         </p>

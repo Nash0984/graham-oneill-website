@@ -1,18 +1,18 @@
 {
   "name": "{{claim:identity.founder-name}}",
-  "headline": "Public benefits and tax administration leader",
+  "headline": "Public benefits and tax program leader",
   "contact": {
     "email": "contact@grahamoneill.com",
     "linkedin": "linkedin.com/in/grahamoneill1"
   },
-  "summary": "I bring {{claim:career.experience-years}} of experience running public benefits and free tax programs, from the benefits phones to directing Maryland’s Office of Benefits Access. I lead teams and partners, and I build working software on the rules agencies use.",
+  "summary": "I lead public programs and the teams and partners behind them. Over {{claim:career.experience-years}} I’ve gone from the benefits phones to directing Maryland’s Office of Benefits Access, running portfolios, building partnerships across levels of government and working with product teams on what the rules require.",
   "roles": [
     {
       "company": "{{claim:career.aps-company}}",
       "title": "{{claim:career.aps-title}}",
       "dates": "{{claim:career.aps-range}}",
       "bullets": [
-        "Helps agencies put new benefit and tax rules into practice; builds working software on the rules agencies use."
+        "Helps agencies put new benefit and tax rules into practice: maps where cases stall, writes requirements vendors build from and builds software tied to the rule."
       ]
     },
     {
@@ -83,11 +83,11 @@
   "skills": [
     {
       "category": "Program leadership",
-      "items": "Portfolio and team leadership, tax administration, VITA/TCE, public benefits, cross-enrollment, renewals and churn"
+      "items": "Portfolio and team leadership, partnerships across levels of government, funding and contracts, VITA/TCE, public benefits, renewals and churn"
     },
     {
-      "category": "Technology and policy",
-      "items": "Working software built on program rules, policy implementation, tax-benefit screening, AI guardrails for eligibility work"
+      "category": "Policy and product",
+      "items": "Policy implementation, AI guardrails for eligibility work, tax-benefit screening, working software built on program rules"
     }
   ],
   "education": [
@@ -100,11 +100,11 @@
     "{{claim:career.nkcdc-board}}"
   ],
   "spacing": {
-    "sectionGap": 6.399999999999999,
-    "roleGap": 2.8000000000000007,
-    "bulletGap": 0.6000000000000001,
-    "lineHeight": 10.400000000000002,
-    "bodyFontSize": 8.800000000000002,
+    "sectionGap": 5.999999999999998,
+    "roleGap": 2.500000000000001,
+    "bulletGap": 0.5000000000000001,
+    "lineHeight": 10.200000000000003,
+    "bodyFontSize": 8.600000000000003,
     "headlineFontSize": 10.5
   }
 }

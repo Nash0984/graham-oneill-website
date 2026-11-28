@@ -3,8 +3,7 @@ import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { CASES } from '../src/data/cases.ts';
 import { COMMITTEES, PUBLICATIONS, TALKS } from '../src/data/writing.ts';
-import { AUDIENCES, STRENGTHS } from '../src/data/home.ts';
-import { HELP } from '../src/data/contact.ts';
+import { FEATURED_CASE_IDS, HOW_I_LEAD } from '../src/data/home.ts';
 import { EMAIL, META, PORTFOLIO_METADATA } from '../src/data/site.ts';
 
 const home = readFileSync(new URL('../src/pages/home.tsx', import.meta.url), 'utf8');
@@ -18,9 +17,13 @@ test('portfolio narrative uses first person and keeps the approved positioning',
   assert.match(home, /I make <em>complex public programs<\/em> easier to use—and easier to run\./);
   // The November 2026 plan names the tools and the rules they follow; "I also write code" was retired with it.
   assert.match(home, /I also build software/);
-  assert.match(home, /income checks, SNAP quality control review and free\s+tax preparation, written to the same rules caseworkers and preparers use/);
+  // Nov 27, 2026: Graham asked that the site lead with program leadership, with software as a supporting skill.
+  assert.match(home, /led public programs and the teams and partners behind them/);
+  assert.ok(home.indexOf('lead-title') < home.indexOf('featured-title'), 'How I lead comes before the featured cases');
+  assert.doesNotMatch(home, /<SoftwareAtlas \/>/);
+  for (const id of FEATURED_CASE_IDS) assert.ok(CASES.some((c) => c.id === id), `featured case ${id} exists on Work`);
   assert.doesNotMatch(home, /className="actions stagger"/);
-  assert.match(work, /Each case study separates what I did from what teams and partners delivered/);
+  assert.match(work, /Each example separates what I did from what teams and partners delivered/);
   assert.match(writing, /Each entry identifies my role/);
   assert.ok(CASES.every((study) => study.did.every((action) => action.startsWith('I '))));
   for (const page of ['home', 'work', 'writing', 'resume', 'contact']) {
@@ -40,8 +43,8 @@ test('portfolio metadata keeps neutral labels and page-specific descriptions', (
 });
 
 test('portfolio resume and contact narrative keep Graham’s first-person voice', () => {
-  assert.match(resume, /Read my <Link href="\/work">case studies and software notes<\/Link>/);
-  assert.match(contact, /I’m glad to hear about roles, collaborations or questions/);
+  assert.match(resume, /Read my <Link href="\/work">selected work and software notes<\/Link>/);
+  assert.match(contact, /I’m glad to hear about program leadership roles, partnerships or questions/);
   assert.match(contact, /Please don’t send tax returns or sensitive household information/);
 });
 
@@ -114,28 +117,30 @@ test('Work lists the case studies in career order as a plain list', () => {
     'yei',
   ]);
   assert.doesNotMatch(work, /filterCases|case-search|radio-filter|result-count/);
-  assert.match(work, /id="lead-title">How I lead</);
-  assert.match(work, /I run a portfolio the same way every time/);
+  // How I lead has one home, on Home; Work links there.
+  assert.match(home, /id="lead-title">How I lead</);
+  assert.match(HOW_I_LEAD[0].body, /one named owner/);
+  assert.doesNotMatch(work, /id="lead-title"|MORE_WORK/);
+  assert.match(work, /href="\/#lead-title"/);
   const resumePage = readFileSync(new URL('../src/pages/resume.tsx', import.meta.url), 'utf8');
   assert.match(resumePage, /role\.bullets\.length > 0 &&/, 'a role without bullets renders no empty list');
 });
 
 test('copy uses the owner’s words for audiences, titles and the network', () => {
   // Owner rules: "agency" or "jurisdiction", never "state" as the general idea; "product teams", not "tech teams".
-  assert.deepEqual(AUDIENCES, ['agencies', 'nonprofits', 'funders', 'product teams']);
-  assert.deepEqual(HELP.map(({ who }) => who), ['Agencies:', 'Nonprofits:', 'Funders:', 'Product teams:']);
   assert.match(contact, /<h2>What I can help with<\/h2>/);
-  const copy = JSON.stringify({ CASES, STRENGTHS, HELP, home, work, contact });
+  assert.match(contact, /agencies, nonprofits, funders and product teams/);
+  const copy = JSON.stringify({ CASES, HOW_I_LEAD, home, work, contact });
   assert.doesNotMatch(copy, /\bstate (?:agencies|benefits office|cash match|approved)|tech teams|state-match|unlocked|charged with/i);
   const network = COMMITTEES.find(({ title }) => title === 'Taxpayer Opportunity Network');
   assert.match(network.meta, /Director at Prosperity Now, 2022 to 2024 · Owner and operator since Prosperity Now stepped back from it/);
   const yei = CASES.find(({ id }) => id === 'yei');
   assert.match(yei.figure.label, /in federal refunds and \$7\.2 million in prep fees saved/);
-  assert.match(STRENGTHS[2].body, /I’ve been in both rooms\./);
+  assert.match(HOW_I_LEAD[2].body, /Code for America six years running/);
 });
 
 test('payment accuracy is one case among many and claims no error-rate result', () => {
-  const pages = JSON.stringify({ CASES, STRENGTHS, home, work });
+  const pages = JSON.stringify({ CASES, HOW_I_LEAD, home, work });
   assert.equal(CASES.filter(({ title }) => /payment accuracy/i.test(title)).length, 1);
   assert.doesNotMatch(pages, /reduced the (?:payment )?error rate|error rate (?:fell|dropped)/i);
   const payment = CASES.find(({ id }) => id === 'payment-accuracy');

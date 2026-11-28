@@ -235,7 +235,7 @@ for (const viewport of [
   { label: 'phone', width: 390, height: 844 },
   { label: 'desktop', width: 1280, height: 900 },
 ]) {
-  test(`case studies show as one plain list with working details at ${viewport.label} width`, async () => {
+  test(`case studies show in three subject groups with working details at ${viewport.label} width`, async () => {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
     try {
       await page.goto(`${baseURL}/work`);
@@ -243,7 +243,10 @@ for (const viewport of [
       assert.equal(await cases.count(), 10);
       assert.equal(await page.getByRole('searchbox').count(), 0);
       assert.equal(await page.getByRole('radio').count(), 0);
-      assert.equal(await page.getByRole('heading', { level: 2, name: 'Case studies' }).isVisible(), true);
+      // Nov 27, 2026: Work groups the cases by the subjects of Graham's career; each case appears once.
+      for (const name of ['Benefits access', 'Free tax help and tax credits', 'Payment accuracy and AI policy']) {
+        assert.equal(await page.getByRole('heading', { level: 2, name }).isVisible(), true);
+      }
       assert.equal(await page.getByRole('heading', { level: 3, name: 'Tax and benefits at one table' }).isVisible(), true);
       assert.equal(await page.getByTestId('card-case-yei').isVisible(), true);
 

@@ -19,27 +19,27 @@ export const META = {
   home: {
     title: 'Home',
     description:
-      'I’ve led public-benefit and free tax programs and built software for casework, tax preparation and benefit calculations.',
+      'I lead public programs and the teams and partners behind them, across benefits access, tax credits, renewals, payment accuracy, AI policy and reentry.',
   },
   work: {
     title: 'Work',
     description:
-      'Read case studies from my work in Maryland, Philadelphia and national tax policy: what I did, what partners delivered and how I lead.',
+      'See selected work from programs I led in Maryland, in Philadelphia and nationally: what I did and what partners delivered.',
   },
   writing: {
     title: 'Writing and service',
     description:
-      'Find reports I wrote, edited or contributed to, alongside my advisory service, talks and interviews on tax and public benefits.',
+      'Find reports I wrote, edited or contributed to, alongside my advisory service, talks and interviews on public programs and tax policy.',
   },
   resume: {
     title: 'Resume',
     description:
-      'See my roles in public benefits and tax administration, from the benefits phones to directing a benefits office, and download my resume as a PDF or Word file.',
+      'See my roles leading public programs, from the benefits phones to directing a benefits office, and download my resume as a PDF or Word file.',
   },
   contact: {
     title: 'Contact',
     description:
-      'Email me about a role, a collaboration or a question about my public-program or software work.',
+      'Email me about a role, a partnership or a question about my work on public programs.',
   },
   notFound: {
     title: 'Page not found',
