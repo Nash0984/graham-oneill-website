@@ -26,11 +26,11 @@ export const EVIDENCE_STATUS = {
 };
 
 const MEDICAID_MET_BY = {
-  work: '80 hours of work',
-  community_service: '80 hours of community service',
-  work_program: '80 hours in a work program',
+  work: 'work',
+  community_service: 'community service',
+  work_program: 'a work program',
   half_time_education: 'half-time school',
-  combination: 'a mix of activities totaling 80 hours',
+  combination: 'a mix of activities',
   income: 'income of at least $580 (80 hours times $7.25)',
   seasonal_income_average: 'a seasonal worker’s six-month income average',
   recently_released_inmate: 'release from a public institution',
@@ -120,7 +120,7 @@ export function snapMonthWhy(month, snap) {
 /** How a Medicaid month was met, missed or left unknown, with the citation. */
 export function medicaidMonthHow(month) {
   const how = {
-    met: () => `${medicaidMetBy(month.metBy)} [${month.citation}]`,
+    met: () => `${month.hours ? `${month.hours} hours of ` : ''}${medicaidMetBy(month.metBy)} [${month.citation}]`,
     deemed_met: () => `${medicaidMetBy(month.metBy)} [${month.citation}]`,
     not_met: () => `${month.hours} of 80 hours and ${centsAsDollars(month.incomeShortCents)} under the $580 income test [${month.citation}]`,
   }[month.status];

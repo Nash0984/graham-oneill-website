@@ -38,7 +38,7 @@
     "rules-engine/rule-context.js": "86e94a48c949538ce743da13a7f38bd13aefc25233ee467178f5d8103b47be49",
     "work-hours-and-income-check/case-record.js": "00014afb72dbf7a760475c28c74045ef28125f5a8e19f94c3dd8bfe453e2292a",
     "work-hours-and-income-check/expected-results.json": "5d688b6733b1febaa3e9475ec03ea8bc7666664ae6639285d7435525cba33e0f",
-    "work-hours-and-income-check/result-text.js": "2843b22370c92bc783a9d297dcbc2aa0543d9efb0c8de3a00c79cc314497553c",
+    "work-hours-and-income-check/result-text.js": "ca78a966b2a7bd90c7b59fb81f89a1bda68c35bd9d56f257d8328429685fda04",
     "work-hours-and-income-check/run-check.js": "f238663a17c4830732d6750c632135f1008dfc642af36a8119077c60dc81930f",
     "work-hours-and-income-check/sample-cases.js": "efb9636adc45e8842f6f53073d43cb7d38404cddb3475869a8f0a7e214e0930a",
     "work-hours-and-income-check/use-work-hours-and-income-check.ts": "e0c2f287c8cc7967e5a587ede376aadceddc82b117734eee93ec041b205a6015"
