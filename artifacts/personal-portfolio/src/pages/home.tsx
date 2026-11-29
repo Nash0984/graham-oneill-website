@@ -63,11 +63,15 @@ export default function Home() {
         <ul className="stats stats-three">
           {featured.map((c, i) => (
             <Reveal as="li" key={c.id} delay={i * 90} className={`stat accent-${c.accent}`} data-testid={`featured-${c.id}`}>
-              {c.figure && <span className="num">{c.figure.num}</span>}
+              {c.figure && (
+                <p className="stat-figure">
+                  <span className="num">{c.figure.num}</span>{' '}
+                  <span className="label">{c.figure.label}</span>
+                </p>
+              )}
               <h3>
                 <Link href={`/work#case-${c.id}`} data-testid={`link-featured-${c.id}`}>{c.title}</Link>
               </h3>
-              {c.figure && <span className="label">{c.figure.label}</span>}
             </Reveal>
           ))}
         </ul>
