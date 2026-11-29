@@ -71,7 +71,10 @@ article h3{margin-top:0}p,li{overflow-wrap:anywhere}a{color:#174e86}
 nav{display:flex;gap:1rem;flex-wrap:wrap}blockquote{margin:1rem 0;border-left:3px solid #758699;padding-left:1rem}
 @page{margin:15mm}
 @media print{
-body{font:11pt/1.5 system-ui,sans-serif;max-width:none;margin:0;padding:0;color:#000;background:#fff}
+/* Contextual alternates (Inter's raised parentheses beside digits) print as
+   glyphs that PDF readers built on pdf.js, such as Firefox's viewer, cannot
+   map back to text, so "(16)" would read and search as "16". */
+body{font:11pt/1.5 system-ui,sans-serif;font-feature-settings:"calt" 0;max-width:none;margin:0;padding:0;color:#000;background:#fff}
 nav{display:none}
 h1,h2,h3,h4,.claim-status,.shared-heading,.pending-usage,.pending-intro{break-after:avoid;page-break-after:avoid}
 article,.shared-claim,li{break-inside:avoid;page-break-inside:avoid}

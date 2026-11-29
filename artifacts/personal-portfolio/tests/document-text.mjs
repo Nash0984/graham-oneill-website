@@ -47,8 +47,10 @@ export async function readPdfWordBoxes(pdfPath) {
       const [, , , scaleY, x, y] = item.transform;
       const fontSize = Math.abs(scaleY) || item.height;
       const style = styles[item.fontName] ?? {};
-      const ascent = style.ascent ?? 0.8;
-      const descent = style.descent ?? -0.2;
+      // pdf.js reports NaN metrics for Type 3 fonts, which Chrome writes for
+      // some OpenType fonts such as Inter; fall back as for a missing value.
+      const ascent = Number.isFinite(style.ascent) ? style.ascent : 0.8;
+      const descent = Number.isFinite(style.descent) ? style.descent : -0.2;
       const top = height - (y + ascent * fontSize);
       const bottom = height - (y + descent * fontSize);
       const perCharacter = item.str.length ? item.width / item.str.length : 0;
