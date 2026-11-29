@@ -1,44 +1,96 @@
 // The tax credits and benefits screening works the federal return in run-screening.js and asks qc_platform's
-// calc() for the SNAP screen. These tests check every wage choice against the hand-worked answers in
-// expected-results.json, and the Tax Table method against rows of the IRS's own 2025 table.
+// calc() for the SNAP screen. These tests check each household in expected-results.json against its
+// hand-worked answers, the Tax Table and EIC Table methods against rows of the IRS's own 2025 tables, and
+// that every line built on a published figure links to its source.
 import './support/qc-platform-hooks.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-const { earnedIncomeCredit, snapScreen, taxFromTable, taxReturn } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
-const { WAGE_CHOICES } = await import('../src/tools/tax-credits-and-benefits-screening/sample-family.js');
+const { checkHousehold, earnedIncomeCredit, payCurve, snapScreen, taxFromTable, taxReturn } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
+const { SAMPLE_HOUSEHOLD, WAGE_CHOICES } = await import('../src/tools/tax-credits-and-benefits-screening/sample-family.js');
 const EXPECTED = JSON.parse(readFileSync(new URL('../src/tools/tax-credits-and-benefits-screening/expected-results.json', import.meta.url), 'utf8'));
 
-test('each wage choice gives the hand-worked return and SNAP screen', () => {
-  assert.deepEqual(WAGE_CHOICES.map((choice) => choice.cents).sort(), EXPECTED.families.map((family) => family.wagesCents).sort());
+test('each household gives the hand-worked return and SNAP screen', () => {
   for (const expected of EXPECTED.families) {
-    const result = taxReturn(expected.wagesCents);
+    const result = taxReturn(expected.household);
     for (const key of ['taxableCents', 'taxCents', 'eitcCents', 'childCreditUsedCents', 'refundableChildCreditCents', 'refundCents']) {
       assert.equal(result[key], expected[key], `${key}: ${expected.work}`);
     }
-    const snap = snapScreen(expected.wagesCents);
+    const snap = snapScreen(expected.household);
     assert.equal(snap.eligible, expected.snapEligible, expected.work);
     assert.equal(snap.benefitCents, expected.snapBenefitCents, expected.work);
-    assert.equal(snap.maximumBenefitCents, 80800);
-    assert.equal(snap.grossLimitCents, 296000);
   }
 });
 
-test('the Tax Table method gives the IRS table rows at the 10% rate', () => {
-  for (const row of EXPECTED.irsTableChecks) assert.equal(taxFromTable(row.taxableCents), row.taxCents, row.what);
+test('every wage quick pick is a hand-worked case for the sample family', () => {
+  const fields = ['filingStatus', 'children', 'withheldCents', 'rentCents', 'childCareCents'];
+  const sampleCases = EXPECTED.families.filter((family) => fields.every((field) => family.household[field] === SAMPLE_HOUSEHOLD[field]));
+  assert.deepEqual(WAGE_CHOICES.map((choice) => choice.cents).sort(), sampleCases.map((family) => family.household.wagesCents).sort());
+});
+
+test('a household that owes tax shows the amount owed', () => {
+  const owed = taxReturn({ filingStatus: 'single', children: 0, wagesCents: 6000000, withheldCents: 0, rentCents: 100000, childCareCents: 0 });
+  assert.equal(owed.refundCents, -502300);
+  assert.deepEqual(owed.lines.at(-1), { label: 'Amount owed', cents: 502300, sources: [] });
+});
+
+test('the Tax Table method gives the IRS table rows', () => {
+  for (const row of EXPECTED.irsTableChecks) assert.equal(taxFromTable(row.taxableCents, 'single'), row.taxCents, row.what);
 });
 
 test('the EIC Table method gives $10 on the first row, the full credit on the plateau and nothing past the phaseout', () => {
-  assert.equal(earnedIncomeCredit(0), 0);
-  assert.equal(earnedIncomeCredit(2000), 1000);
-  assert.equal(earnedIncomeCredit(2000000), 731600);
-  assert.equal(earnedIncomeCredit(5862900), 0);
+  assert.equal(earnedIncomeCredit(0, 2), 0);
+  assert.equal(earnedIncomeCredit(2000, 2), 1000);
+  assert.equal(earnedIncomeCredit(2000000, 2), 731600);
+  assert.equal(earnedIncomeCredit(5862900, 2), 0);
+  assert.equal(earnedIncomeCredit(1954000, 0), 0);
+  assert.equal(earnedIncomeCredit(1800000, 0, true), 66400, 'a married couple with no children keeps the full credit at $18,000');
+  assert.equal(earnedIncomeCredit(1954000, 0, true), 55800, 'and gets $664 - 7.65% of ($19,525 - $18,140) = $558.05, so $558, at $19,540');
+  assert.equal(earnedIncomeCredit(6297400, 3), 0);
+  assert.equal(earnedIncomeCredit(6297400, 3, true) > 0, true, 'the joint phaseout runs to $70,244');
 });
 
-test('every line of the return that uses a federal figure names its source', () => {
-  const { lines } = taxReturn(3000000);
-  for (const label of ['Standard deduction', 'Tax', 'Earned Income Tax Credit']) {
-    assert.match(lines.find((line) => line.label === label).citation, /Rev\. Proc\. 2025-32|Form 1040/);
+test('the screen refuses a household it cannot work', () => {
+  const ok = SAMPLE_HOUSEHOLD;
+  assert.throws(() => checkHousehold({ ...ok, filingStatus: 'head_of_household', children: 0 }), /qualifying child/);
+  assert.throws(() => checkHousehold({ ...ok, children: 6 }), /0 to 5 children/);
+  assert.throws(() => checkHousehold({ ...ok, wagesCents: 10000100 }), /\$100,000/);
+  assert.throws(() => checkHousehold({ ...ok, wagesCents: 1000000, withheldCents: 1000100 }), /withheld/);
+  assert.throws(() => checkHousehold({ ...ok, rentCents: -1 }), /Rent/);
+  assert.throws(() => checkHousehold({ ...ok, filingStatus: 'married_filing_separately' }), /Choose single/);
+});
+
+test('every line built on a published figure links to its primary source', () => {
+  const allowed = /^https:\/\/(www\.irs\.gov|www\.law\.cornell\.edu|www\.ecfr\.gov|www\.usda\.gov)\//;
+  const tax = taxReturn({ ...SAMPLE_HOUSEHOLD, wagesCents: 3000000 });
+  for (const label of ['Income tax', 'Earned Income Tax Credit', 'Child Tax Credit paid as a refund']) {
+    const sources = tax.lines.find((line) => line.label === label).sources;
+    assert.ok(sources.length > 0, `${label} names a source`);
+    for (const source of sources) assert.match(source.url, allowed, `${label}: ${source.url}`);
   }
+  assert.ok(tax.lines.find((line) => line.label.startsWith('Standard deduction')).sources[0].url.startsWith('https://www.irs.gov/'));
+  const snap = snapScreen(SAMPLE_HOUSEHOLD);
+  const figures = snap.lines.filter((line) => /limit|deduction|share|Maximum/.test(line.label) && !line.label.startsWith('Income after'));
+  assert.ok(figures.length >= 7);
+  for (const line of figures) {
+    assert.ok(line.sources.length > 0, `${line.label} names a source`);
+    for (const source of line.sources) assert.match(source.url, allowed, `${line.label}: ${source.url}`);
+  }
+});
+
+test('the SNAP screen stops at the gross income test when pay is over the limit', () => {
+  const snap = snapScreen({ ...SAMPLE_HOUSEHOLD, wagesCents: 4500000 });
+  assert.equal(snap.grossFail, true);
+  assert.deepEqual(snap.lines.map((line) => line.label), ['Gross monthly pay', 'Gross income limit for 3 people (130% of poverty)']);
+});
+
+test('the pay curve runs the same rules at every point and shows where SNAP ends', () => {
+  const points = payCurve(SAMPLE_HOUSEHOLD);
+  assert.equal(points[0].wagesCents, 0);
+  assert.equal(points.at(-1).wagesCents, 10000000, 'the curve runs to the $100,000 wage limit');
+  const at22k = points.find((point) => point.wagesCents === 2200000);
+  assert.equal(at22k.eitcCents, taxReturn({ ...SAMPLE_HOUSEHOLD, wagesCents: 2200000 }).eitcCents);
+  const lastWithSnap = points.filter((point) => point.snapYearCents > 0).at(-1);
+  assert.ok(lastWithSnap.wagesCents < 12 * 296000, 'SNAP ends below 12 times the $2,960 gross limit for 3');
 });

@@ -28,13 +28,11 @@ test('software inventory lists the four reviewed projects with commit-pinned sou
 });
 
 test('software copy keeps claim boundaries and avoids absolute guarantees', () => {
-  const text = JSON.stringify(BUILDS) + readFileSync(new URL('../src/components/software-demos.tsx', import.meta.url), 'utf8');
+  const text = JSON.stringify(BUILDS);
   assert.match(text, /not an IRS-authorized e-file service/);
   assert.match(text, /not eligibility determination/);
   assert.match(text, /No empirical accuracy or performance claims/);
   assert.match(text, /hand-weighted heuristic/);
-  assert.match(text, /not one verified route/);
-  assert.match(text, /not a SNAP benefit estimate/);
   assert.doesNotMatch(text, /no double transmissions|never sending|in production|live service/i);
 });
 

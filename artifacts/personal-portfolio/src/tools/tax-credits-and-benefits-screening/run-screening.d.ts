@@ -1,7 +1,20 @@
 // Types for run-screening.js, so the site's pages type-check without compiling the copied qc_platform code.
-export interface ReturnLine { label: string; cents: number; citation: string | null }
-export interface TaxReturn {
+export type FilingStatus = 'single' | 'head_of_household' | 'married_filing_jointly';
+export interface Household {
+  filingStatus: FilingStatus;
+  children: number;
   wagesCents: number;
+  withheldCents: number;
+  rentCents: number;
+  childCareCents: number;
+}
+export interface Source { label: string; url: string; detail: string | null }
+export interface Line { label: string; cents: number; sources: Source[] }
+export interface TaxReturn {
+  filingStatus: FilingStatus;
+  children: number;
+  wagesCents: number;
+  withheldCents: number;
   standardDeductionCents: number;
   taxableCents: number;
   taxCents: number;
@@ -11,21 +24,27 @@ export interface TaxReturn {
   eitcCents: number;
   taxOwedCents: number;
   refundCents: number;
-  lines: ReturnLine[];
+  lines: Line[];
 }
 export interface SnapScreen {
+  householdSize: number;
   monthlyPayCents: number;
   eligible: boolean;
+  grossFail: boolean;
+  netFail: boolean;
   ineligibleReason: string | null;
   benefitCents: number;
   maximumBenefitCents: number;
-  grossLimitCents: number | null;
-  maximumCitation: string | null;
-  grossLimitCitation: string | null;
+  grossLimitCents: number;
+  netLimitCents: number;
+  lines: Line[];
 }
-export function taxFromTable(taxableCents: number): number;
-export function earnedIncomeCredit(earnedCents: number): number;
-export function taxReturn(wagesCents: number): TaxReturn;
-export function snapScreen(wagesCents: number): SnapScreen;
-export const EIC_CURVE: { phaseInEndCents: number; plateauEndCents: number; endCents: number; maximumCents: number };
-export const CITATIONS: { refundNotCounted: string; consentToShare: string; refundNotCountedMonths: number };
+export interface PayPoint { wagesCents: number; eitcCents: number; refundableChildCreditCents: number; snapYearCents: number; totalCents: number }
+export function checkHousehold(household: Household): Household & { householdSize: number };
+export function taxFromTable(taxableCents: number, filingStatus?: FilingStatus): number;
+export function earnedIncomeCredit(earnedCents: number, children?: number, joint?: boolean): number;
+export function taxReturn(household: Household): TaxReturn;
+export function snapScreen(household: Household): SnapScreen;
+export function payCurve(household: Household, options?: { stepCents?: number; topCents?: number }): PayPoint[];
+export const LINKS: { refundNotCounted: Source; consentToShare: Source; refundNotCountedMonths: number };
+export const FILING_STATUSES: { id: FilingStatus; label: string; needsChild: boolean }[];

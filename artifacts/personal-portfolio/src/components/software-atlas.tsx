@@ -2,13 +2,11 @@ import { useState } from 'react';
 import { Link } from 'wouter';
 import { ArrowUpRight } from 'lucide-react';
 import { BUILDS, CODE_IS_PUBLIC, THREADS, type Build } from '@/data/builds';
-import { DEMOS } from '@/components/software-demos';
 
-type Lens = 'flow' | 'decisions' | 'boundary' | 'try';
+type Lens = 'flow' | 'decisions' | 'boundary';
 const LENSES: { id: Lens; label: string }[] = [
   { id: 'flow', label: 'How it works' },
   { id: 'decisions', label: 'Tradeoffs' },
-  { id: 'try', label: 'Try it' },
   { id: 'boundary', label: 'What it is not' },
 ];
 
@@ -43,7 +41,6 @@ export function SoftwareAtlas({ headingLevel = 'h3' }: { headingLevel?: 'h2' | '
   const [showThreads, setShowThreads] = useState(false);
   const b = BUILDS.find((x) => x.id === active) ?? BUILDS[0];
   const lit = thread ? THREADS.find((t) => t.id === thread)?.builds ?? [] : null;
-  const Demo = DEMOS[b.id];
   const H = headingLevel;
 
   return (
@@ -111,12 +108,6 @@ export function SoftwareAtlas({ headingLevel = 'h3' }: { headingLevel?: 'h2' | '
                 </li>
               ))}
             </ol>
-          )}
-          {lens === 'try' && Demo && (
-            <div className="demo">
-              <p className="demo-flag"><strong>Illustration.</strong> A fictional scenario that mirrors the decision logic in the linked source. It does not run the real application or produce real amounts, predictions or filings.</p>
-              <Demo key={b.id} />
-            </div>
           )}
           {lens === 'boundary' && (
             <ul className="boundary">

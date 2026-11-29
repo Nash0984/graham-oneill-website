@@ -306,7 +306,6 @@ test('the Work introduction keeps a space before its link to how I lead', async 
 // Each entry opens a page section through a fragment: by address, or by a jump link on the page.
 const FRAGMENT_ENTRIES = [
   { label: 'Tools by address', path: '/tools#software', target: 'software' },
-  { label: 'Tools by link', path: '/tools', link: 'link-tools-software', target: 'software' },
   { label: 'Work by address', path: '/work#case-yei', target: 'case-yei' },
   { label: 'Work by link', path: '/work', link: 'link-index-chop', target: 'case-chop' },
 ];
@@ -445,14 +444,40 @@ test('the tax credits and benefits screening walks the sample family at phone wi
     await page.getByTestId('text-screen-refund').filter({ hasText: '$10,271' }).waitFor();
     await page.getByText('Earned Income Tax Credit: $7,316').waitFor();
     await page.getByRole('button', { name: 'Yes, check for SNAP' }).click();
-    await page.getByText('$539', { exact: true }).waitFor();
+    await page.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
     await page.getByRole('button', { name: /\$30,000/ }).click();
     await page.getByText('Earned Income Tax Credit: $6,024').waitFor();
-    await page.getByText('$305', { exact: true }).waitFor();
+    await page.getByTestId('text-snap-estimate').filter({ hasText: '$305' }).waitFor();
     await page.getByRole('button', { name: /\$45,000/ }).click();
     await page.getByText(/over the \$2,960 gross income limit for 3 people/).waitFor();
     await page.getByRole('button', { name: 'No, thanks' }).click();
     await page.getByText('No screen is run. The return is filed the same way, on the same day.').waitFor();
+    // A household the visitor sets: married filing jointly, three children, $39,000, $1,400 rent (hand-worked in expected-results.json).
+    await page.getByTestId('button-filing-status-married_filing_jointly').click();
+    await page.getByTestId('button-children-3').click();
+    await page.getByTestId('input-wages').fill('39000');
+    await page.getByTestId('input-rent').fill('1400');
+    await page.getByTestId('text-screen-refund').filter({ hasText: '$11,675' }).waitFor();
+    await page.getByRole('button', { name: 'Yes, check for SNAP' }).click();
+    await page.getByTestId('text-snap-estimate').filter({ hasText: '$587' }).waitFor();
+    await page.getByText('See the SNAP worksheet, line by line').click();
+    assert.ok(await page.locator('a[href^="https://www.usda.gov/"]').count() > 0, 'the SNAP lines link to the USDA memo');
+    assert.ok(await page.locator('a[href^="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"]').count() > 0, 'the return lines link to Rev. Proc. 2025-32');
+    await page.getByTestId('input-wages').fill('abc');
+    await page.getByRole('alert').filter({ hasText: 'Enter whole dollars from $0 to $100,000.' }).waitFor();
+    assert.equal(await page.getByTestId('input-wages').getAttribute('aria-invalid'), 'true');
+    assert.equal(await page.getByTestId('input-wages').inputValue(), 'abc', 'the field keeps what was typed');
+    await page.getByTestId('button-children-4').click();
+    await page.getByTestId('input-wages').fill('30000');
+    await page.getByTestId('input-rent').fill('1200');
+    await page.getByTestId('text-screen-refund').filter({ hasText: '$12,356' }).waitFor();
+    assert.equal(await page.getByTestId('input-wages').getAttribute('aria-invalid'), null);
+    await page.getByTestId('input-wages').fill('100');
+    await page.getByTestId('input-withheld').fill('200');
+    await page.getByRole('alert').filter({ hasText: 'Tax withheld cannot be more than the wages.' }).waitFor();
+    await page.getByTestId('input-withheld').fill('0');
+    await page.getByTestId('button-children-0').click();
+    assert.equal(await page.getByTestId('button-filing-status-head_of_household').isDisabled(), true);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the screening overflows at 390px');
     assert.deepEqual(errors, []);
   } finally {

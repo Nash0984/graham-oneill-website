@@ -30,12 +30,12 @@ export const META = {
   tools: {
     title: 'Tools',
     description:
-      'Run software I built on the rules agencies use, on fictional sample cases, with a citation on every step.',
+      'Run my tax credits and benefits screening on a household you set, and read how I built software for benefits programs.',
   },
   taxCreditsAndBenefitsScreening: {
     title: 'Tax credits and benefits screening',
     description:
-      'Walk a fictional family through a free tax site visit: their tax credits, why the refund does not count against benefits, and a SNAP screen.',
+      'Set a household and see its 2026 tax credits, why the refund does not count against benefits, and a SNAP screen, each line linked to its source.',
   },
   writing: {
     title: 'Writing and service',
