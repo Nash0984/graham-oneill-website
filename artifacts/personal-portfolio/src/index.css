@@ -330,7 +330,7 @@ p, li { max-width: var(--measure); }
 
 /* Tools: the Tools page cards and the tax credits and benefits screening. */
 .tool-list { display: grid; gap: 1rem; margin: 1.5rem 0; padding: 0; list-style: none; }
-@media (min-width: 48em) { .tool-list { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); } }
+@media (min-width: 48em) { .tool-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .tool-card { padding: 1.4rem; background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--rust); border-radius: var(--radius); }
 .tool-card h2, .tool-card h3 { margin-top: 0; }
 .tool-table { width: 100%; margin: 1rem 0; border-collapse: collapse; }
