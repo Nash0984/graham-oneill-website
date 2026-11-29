@@ -70,8 +70,8 @@ export default function MultiProgramScreen() {
         <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
         <h1>Multi-program screen</h1>
         <p className="lede">
-          Check one household’s income against the limits for SNAP, Medicaid or CHIP, home energy help and SSI, and
-          see which programs may be worth applying for.
+          Check one household’s income against the limits for SNAP, Medicaid or CHIP, home energy help and SSI.
+          See which programs may be worth applying for.
         </p>
         <p>
           The screen is the calculator from <span translate="no">JAWN</span>, my benefits software. It says “unknown”
@@ -80,7 +80,7 @@ export default function MultiProgramScreen() {
         </p>
         <ToolNotice>
           A fictional household. My code runs in your browser on the 2026 poverty guidelines for the 48 States and
-          DC. It compares yearly income with each program’s income limit and nothing else: no assets, deductions,
+          the District of Columbia. It compares yearly income with each program’s income limit and nothing else: no assets, deductions,
           immigration rules or other tests. It is not an application or a benefits decision, and nothing you enter
           leaves this browser.
         </ToolNotice>
