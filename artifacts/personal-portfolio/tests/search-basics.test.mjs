@@ -28,10 +28,10 @@ test('every page asks browsers to keep using HTTPS for six months', () => {
 
 test('private repositories are listed without links until they are made public', async () => {
   const { BUILDS, CODE_IS_PUBLIC } = await import('../src/data/builds.ts');
-  const atlas = read('../src/components/software-atlas.tsx');
+  const software = read('../src/pages/software.tsx');
   assert.equal(CODE_IS_PUBLIC, false);
   assert.ok(BUILDS.every((build) => build.sources.length > 0));
-  assert.match(atlas, /available on request through my <Link href="\/contact">contact page<\/Link>/);
+  assert.match(software, /available on request through my <Link href="\/contact">contact page<\/Link>/);
 });
 
 test('interactive artifact stays separate from the script-free legacy site', () => {

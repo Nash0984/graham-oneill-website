@@ -30,12 +30,32 @@ export const META = {
   tools: {
     title: 'Tools',
     description:
-      'Run my tax credits and benefits screening on a household you set, and read how I built software for benefits programs.',
+      'Run my tools on a case you set: a tax credits and benefits screen, a multi-program screen, a SNAP payment accuracy check and a State cost share.',
   },
   taxCreditsAndBenefitsScreening: {
     title: 'Tax credits and benefits screening',
     description:
       'Set a household and see its 2026 tax credits, why the refund does not count against benefits, and a SNAP screen, each line linked to its source.',
+  },
+  multiProgramScreen: {
+    title: 'Multi-program screen',
+    description:
+      'Check a household’s income against the limits for SNAP, Medicaid or CHIP, home energy help and SSI, with an unknown where no limit is sourced.',
+  },
+  snapPaymentAccuracyCheck: {
+    title: 'SNAP payment accuracy check',
+    description:
+      'Work a SNAP case again from verified facts, compare it with what the agency issued, and see whether it counts as a payment error.',
+  },
+  stateCostShare: {
+    title: 'State cost share',
+    description:
+      'Enter a State’s SNAP payment error rates and a year of benefits to see the share of benefit costs it pays from fiscal year 2028.',
+  },
+  software: {
+    title: 'Software I’ve built',
+    description:
+      'Read about the four benefits and tax software projects I built, what each one is not, and which parts run on my Tools page.',
   },
   writing: {
     title: 'Writing and service',
@@ -71,6 +91,10 @@ export const PORTFOLIO_METADATA = {
     '/work': withSiteTitle(META.work),
     '/tools': withSiteTitle(META.tools),
     '/tools/tax-credits-and-benefits-screening': withSiteTitle(META.taxCreditsAndBenefitsScreening),
+    '/tools/multi-program-screen': withSiteTitle(META.multiProgramScreen),
+    '/tools/snap-payment-accuracy-check': withSiteTitle(META.snapPaymentAccuracyCheck),
+    '/tools/state-cost-share': withSiteTitle(META.stateCostShare),
+    '/software': withSiteTitle(META.software),
     '/writing': withSiteTitle(META.writing),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),

@@ -120,7 +120,7 @@ export function taxReturn(input) {
     taxOwedCents,
     refundCents,
     lines: [
-      { label: 'W-2 wages', cents: wagesCents, sources: [] },
+      { label: 'W-2 wages', cents: wagesCents, sources: [], entered: true },
       { label: `Standard deduction, ${status.label.toLowerCase()}`, cents: status.standardDeductionCents, sources: [revProc(status.standardDeductionCitation)] },
       { label: 'Taxable income', cents: taxableCents, sources: [] },
       { label: 'Income tax', cents: taxCents, sources: [revProc(status.bracketCitation), instructions(RULES.taxTable.citation)] },
@@ -128,7 +128,7 @@ export function taxReturn(input) {
       { label: 'Tax owed after credits', cents: taxOwedCents, sources: [] },
       { label: 'Child Tax Credit paid as a refund', cents: refundableChildCreditCents, sources: children ? childCreditSources : [] },
       { label: 'Earned Income Tax Credit', cents: eitcCents, sources: [revProc(eic.citation), cite(SOURCE.eitcStatute, RULES.earnedIncomeCredit.statuteCitation), instructions(RULES.earnedIncomeCredit.tableCitation)] },
-      { label: 'Federal tax withheld', cents: withheldCents, sources: [] },
+      { label: 'Federal tax withheld', cents: withheldCents, sources: [], entered: true },
       { label: refundCents >= 0 ? 'Refund' : 'Amount owed', cents: Math.abs(refundCents), sources: [] },
     ],
   };
@@ -167,7 +167,7 @@ export function snapScreen(input) {
     { label: `Standard deduction for ${people}`, cents: L[13], sources: [cite(S.cola), cite(S.standardDeduction)] },
     { label: 'Child care (dependent care deduction)', cents: L[17], sources: [cite(S.dependentCareDeduction)] },
     { label: 'Income after these deductions', cents: L[22], sources: [] },
-    { label: 'Rent, utilities included', cents: L[24], sources: [] },
+    { label: 'Rent, utilities included', cents: L[24], sources: [], entered: true },
     { label: 'Half of income after deductions', cents: L[23], sources: [cite(S.shelterDeduction)] },
     { label: `Shelter deduction: rent over that half, up to ${money(L[27])}`, cents: L[29], sources: [cite(S.cola), cite(S.shelterDeduction)] },
     { label: 'Net income', cents: L[30], sources: [cite(S.netIncomeRounding)] },

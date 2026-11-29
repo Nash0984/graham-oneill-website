@@ -48,8 +48,8 @@ export default function Resume() {
 
       <p className="summary">{resumeContent.summary}</p>
       <p>
-        Read my <Link href="/work">selected work</Link> and <Link href="/tools#software">software notes</Link> for the decisions behind these roles,
-        links to the source material and examples you can try.
+        Read my <Link href="/work">selected work</Link> for the decisions behind these roles and links to the source
+        material, try my <Link href="/tools">tools</Link>, and see the <Link href="/software">software I’ve built</Link>.
       </p>
 
       <nav className="resume-downloads" aria-label="Resume downloads">

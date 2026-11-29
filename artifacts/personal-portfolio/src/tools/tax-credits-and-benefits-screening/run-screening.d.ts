@@ -9,7 +9,7 @@ export interface Household {
   childCareCents: number;
 }
 export interface Source { label: string; url: string; detail: string | null }
-export interface Line { label: string; cents: number; sources: Source[] }
+export interface Line { label: string; cents: number; sources: Source[]; entered?: boolean }
 export interface TaxReturn {
   filingStatus: FilingStatus;
   children: number;
