@@ -212,7 +212,7 @@ for (const viewport of [
         { label: 'PDF', name: 'graham-oneill-resume.pdf', signature: '%PDF' },
         { label: 'Word', name: 'graham-oneill-resume.docx', signature: 'PK' },
       ]) {
-        const link = page.getByRole('link', { name: `Download resume (${file.label})` });
+        const link = page.getByRole('link', { name: `Download my resume (${file.label})` });
         assert.equal(await link.isVisible(), true);
         assert.equal(await link.getAttribute('download'), file.name);
 
@@ -357,6 +357,36 @@ test('older links to the software on Work and Tools open the Software page', asy
     await page.goto(`${baseURL}/tools#software`);
     await page.waitForURL(`${baseURL}/software`);
     assert.equal(await page.locator('.software-entry').count(), 4);
+  } finally {
+    await page.close();
+  }
+});
+
+// One naming scheme for every page: the eyebrow names the menu tab the page sits under, that tab is marked as
+// the current page, and the browser tab title is the H1 and the site name (the GOV.UK page title pattern).
+// Home's title is the name alone; on Resume the H1 is the name, so the title says Resume.
+test('every page names its menu tab, marks it current, and titles the browser tab with its H1', async () => {
+  const pages = [
+    ['/work', 'Work'],
+    ['/tools', 'Tools'],
+    ['/tools/tax-credits-and-benefits-screening', 'Tools'],
+    ['/tools/multi-program-screen', 'Tools'],
+    ['/tools/snap-payment-accuracy-check', 'Tools'],
+    ['/tools/state-cost-share', 'Tools'],
+    ['/software', 'Tools'],
+    ['/writing', 'Writing'],
+    ['/resume', 'Resume'],
+    ['/contact', 'Contact'],
+  ];
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  try {
+    for (const [path, tab] of pages) {
+      await page.goto(`${baseURL}${path}`);
+      const h1 = (await page.getByRole('heading', { level: 1 }).textContent())?.trim();
+      assert.equal((await page.locator('main .eyebrow').first().textContent())?.trim(), tab, `${path} eyebrow`);
+      assert.deepEqual(await page.locator('#site-nav a[aria-current="page"]').allTextContents(), [tab], `${path} current tab`);
+      assert.equal(await page.title(), `${path === '/resume' ? 'Resume' : h1} | Graham O’Neill`, `${path} title`);
+    }
   } finally {
     await page.close();
   }

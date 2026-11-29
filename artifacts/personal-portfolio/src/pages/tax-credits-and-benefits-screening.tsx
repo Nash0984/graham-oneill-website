@@ -18,7 +18,7 @@ const CENTS_PER_DOLLAR = 100;
 const FULL_WIDTH = 100;
 const MAXIMUM_WAGES_CENTS = 10_000_000;
 const CHILD_COUNTS = [0, 1, 2, 3, 4, 5];
-const STEPS = ['The family', 'The tax credits', 'The refund and benefits', 'Benefits screening'];
+const STEPS = ['The family', 'The tax credits', 'The refund and benefits', 'The SNAP screen'];
 
 const percentOf = (part: number, whole: number) => `${whole > 0 ? Math.max(0, Math.min(FULL_WIDTH, (part / whole) * FULL_WIDTH)) : 0}%`;
 
@@ -303,7 +303,7 @@ export default function TaxCreditsAndBenefitsScreening() {
       </section>
 
       <section className="screen-step" aria-labelledby="step-4">
-        <StepHeading id="step-4" number={4}>Benefits screening</StepHeading>
+        <StepHeading id="step-4" number={4}>The SNAP screen</StepHeading>
         <p>
           The preparer asks before using anything from the return for a benefits screen. Saying no never changes or
           delays the family’s tax help.

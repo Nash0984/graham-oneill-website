@@ -47,8 +47,8 @@ export default function Work() {
   return (
     <>
       <header className="page-head">
-        <p className="eyebrow">Selected work</p>
-        <h1>Work</h1>
+        <p className="eyebrow">Work</p>
+        <h1>Selected work</h1>
         <p className="lede">
           I’ve led programs, partnerships and teams in Maryland, in Philadelphia and nationally.
           Each example separates what I did from what teams and partners delivered.{' '}

@@ -3,9 +3,11 @@ import { Link, useLocation } from 'wouter';
 import { EMAIL, LINKEDIN, NAV, SITE_NAME } from '@/data/site';
 import { useFragmentScroll } from '@/hooks/use-fragment-scroll';
 
-function isCurrent(href: string, location: string) {
-  if (href === '/') return location === '/' || location === '';
-  return location === href || location.startsWith(href + '/');
+/** A tab is current on its own page, on pages under it, and on the pages listed in `also` (Software sits under Tools). */
+function isCurrent(item: (typeof NAV)[number], location: string) {
+  if (item.href === '/') return location === '/' || location === '';
+  const paths: readonly string[] = [item.href, ...('also' in item ? item.also : [])];
+  return paths.some((path) => location === path || location.startsWith(path + '/'));
 }
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -96,7 +98,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <nav id="site-nav" className={`site-nav ${open ? 'is-open' : ''}`} aria-label="Main">
             <ul>
               {NAV.map((item, i) => {
-                const cur = isCurrent(item.href, location);
+                const cur = isCurrent(item, location);
                 return (
                   <li key={item.key} style={{ ['--i' as string]: i }}>
                     <Link

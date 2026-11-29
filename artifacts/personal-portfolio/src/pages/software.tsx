@@ -9,7 +9,7 @@ export default function Software() {
         <p className="eyebrow"><Link href="/tools" data-testid="link-software-tools">Tools</Link></p>
         <h1>Software I’ve built</h1>
         <p className="lede">
-          Four projects for benefits and tax programs. Parts of <JawnName /> and my quality control review platform run
+          Four projects for benefits and tax programs. Parts of <JawnName /> and my SNAP quality control review platform run
           on my <Link href="/tools">Tools</Link> page. Each entry says what it is not, and why the other two don’t run
           here.
         </p>
