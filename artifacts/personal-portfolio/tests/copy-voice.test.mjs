@@ -103,7 +103,7 @@ test('portfolio source spells Resume without accent marks', async () => {
   }
 });
 
-test('Work lists the case studies in career order as a plain list', () => {
+test('Work lists the case studies most recent first as one plain list', () => {
   assert.deepEqual(CASES.map(({ id }) => id), [
     'tax-and-benefits',
     'sunbucks',
@@ -116,7 +116,7 @@ test('Work lists the case studies in career order as a plain list', () => {
     'virtual',
     'yei',
   ]);
-  assert.doesNotMatch(work, /filterCases|case-search|radio-filter|result-count/);
+  assert.doesNotMatch(work, /filterCases|case-search|radio-filter|result-count|CASE_GROUPS|className="jump"/);
   // How I lead has one home, on Home; Work links there.
   assert.match(home, /id="lead-title">How I lead</);
   assert.match(HOW_I_LEAD[0].body, /one named owner/);

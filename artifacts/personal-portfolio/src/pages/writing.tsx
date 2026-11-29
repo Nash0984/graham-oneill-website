@@ -1,6 +1,6 @@
-import { ArrowUpRight } from 'lucide-react';
 import { COMMITTEES, PUBLICATIONS, TALKS, type Entry } from '@/data/writing';
 import { Reveal } from '@/components/motion';
+import { LinkLabelWithArrow } from '@/components/link-label-with-arrow';
 
 function EntryList({ items, id }: { items: Entry[]; id: string }) {
   return (
@@ -9,8 +9,7 @@ function EntryList({ items, id }: { items: Entry[]; id: string }) {
         <Reveal as="li" key={e.title} delay={i * 60} data-testid={`entry-${id}-${i}`}>
           {e.href ? (
             <a className="entry-title" href={e.href}>
-              {e.title}
-              <ArrowUpRight size={16} aria-hidden="true" className="ext" />
+              <LinkLabelWithArrow label={e.title} size={16} />
             </a>
           ) : (
             <strong className="entry-title">{e.title}</strong>

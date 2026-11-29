@@ -172,7 +172,6 @@ p, li { max-width: var(--measure); }
 .cta h2 { margin: 0; }
 .cta .actions { margin-bottom: 0; }
 
-.case-list-title { margin: 2rem 0 1rem; }
 .cases { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; }
 .case { max-width: none; overflow: hidden; border: 1px solid var(--rule); border-left: 6px solid var(--case-accent, var(--accent)); border-radius: var(--radius); background: var(--surface); }
 .case article { padding: clamp(1.1rem, 3vw, 1.8rem); }
@@ -180,7 +179,7 @@ p, li { max-width: var(--measure); }
 .case-index { flex: 0 0 auto; padding-top: .2rem; color: var(--case-accent, var(--accent)); font: 600 1.1rem var(--serif); }
 .case-main { min-width: 0; flex: 1; }
 .case-kicker { margin: 0 0 .45rem; color: var(--muted); font-size: .96rem; font-weight: 700; }
-.case h3 { margin: 0 0 .85rem; font-size: clamp(1.55rem, 3.5vw, 2rem); }
+.case h2 { margin: 0 0 .85rem; font-size: clamp(1.55rem, 3.5vw, 2rem); }
 .case-figure { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .75rem; max-width: none; margin: 0 0 .8rem; padding: .85rem 1rem; border-radius: 6px; background: var(--surface-2); }
 .case-figure .num { font-size: clamp(1.8rem, 4.5vw, 2.45rem); }
 .figure-label { font-weight: 600; line-height: 1.4; }
@@ -191,12 +190,14 @@ p, li { max-width: var(--measure); }
 .case-cols { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem 2rem; }
 .case-cols section { min-width: 0; }
 .case-cols section:first-child { grid-column: 1 / -1; }
-.case-cols h4 { margin: .35rem 0 .25rem; font: 700 1rem var(--sans); letter-spacing: 0; }
+.case-cols h3 { margin: .35rem 0 .25rem; font: 700 1rem var(--sans); letter-spacing: 0; }
 .case-cols p, .case-cols ul { margin: 0; }
 .case-cols ul { padding-left: 1.3rem; }
 .case-cols li + li { margin-top: .3rem; }
+.resume-source { display: block; margin-top: .15rem; color: var(--muted); font-size: .9rem; }
+.nowrap { white-space: nowrap; }
 .case-source { max-width: none; margin: 1rem 0 0; padding-top: .85rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .96rem; }
-.ext { vertical-align: -.2em; margin-left: .15rem; }
+.ext { display: inline; vertical-align: -.2em; margin-left: .15rem; }
 .lead { margin-top: 3rem; }
 .lead h2 { margin-bottom: 1rem; }
 .lead-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; margin: 0; padding: 0; list-style: none; }
@@ -259,7 +260,6 @@ p, li { max-width: var(--measure); }
 
 /* Software atlas: ledger-ink panels evolved from the green accent */
 .builds-more { margin: 1.2rem 0 0; font-weight: 700; }
-.page-head .jump { margin: 1.2rem 0 0; }
 .tools-software { margin: 3.5rem 0 0; }
 .tools-software h2 { margin-top: .2rem; }
 .atlas { display: grid; gap: 1rem; }
