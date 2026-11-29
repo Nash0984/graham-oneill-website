@@ -23,7 +23,7 @@ export const PUBLICATIONS: Entry[] = [
   {
     title: 'Innovations to Improve Access & Build a More Equitable Tax System',
     href: 'https://www.taxequityfunders.org/wp-content/uploads/2023/09/Innovation-Briefs-FINAL-Sept-2023.pdf',
-    meta: 'Tax Equity Funders Network and Prosperity Now’s Taxpayer Opportunity Network, September 2023 · Editor and publisher of six briefs by authors from CASH Campaign of Maryland, Center for Taxpayer Rights, SaverLife, United Way Worldwide, Code for America and the Foundation for American Innovation',
+    meta: 'Tax Equity Funders Network and Prosperity Now’s Taxpayer Opportunity Network, August 2023 · Editor and publisher of six briefs by authors from CASH Campaign of Maryland, Center for Taxpayer Rights, SaverLife, United Way Worldwide, Code for America and the Foundation for American Innovation',
   },
   {
     title: 'Examining Outreach Strategies for VITA Programs',
