@@ -39,7 +39,7 @@ export default function Writing() {
   return (
     <>
       <header className="page-head">
-        <p className="eyebrow">Publications, committees and media</p>
+        <p className="eyebrow">Writing</p>
         <h1>Writing and service</h1>
         <p className="lede">
           I write and speak about how public programs reach the people they serve, from free tax preparation to benefits and tax policy.

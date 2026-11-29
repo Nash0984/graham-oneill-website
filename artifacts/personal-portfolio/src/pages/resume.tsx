@@ -60,7 +60,7 @@ export default function Resume() {
           target="_blank"
           rel="noreferrer"
         >
-          <Download size={17} aria-hidden="true" /> Download resume (PDF)
+          <Download size={17} aria-hidden="true" /> Download my resume (PDF)
         </a>
         <a
           className="button secondary"
@@ -69,7 +69,7 @@ export default function Resume() {
           target="_blank"
           rel="noreferrer"
         >
-          <Download size={17} aria-hidden="true" /> Download resume (Word)
+          <Download size={17} aria-hidden="true" /> Download my resume (Word)
         </a>
       </nav>
 

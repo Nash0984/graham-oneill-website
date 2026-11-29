@@ -56,7 +56,7 @@ export default function Tools() {
         ))}
       </ul>
       <p>
-        The tools run code from <JawnName /> and my quality control review platform. Read about those projects, and two
+        The tools run code from <JawnName /> and my SNAP quality control review platform. Read about those projects, and two
         others, on <Link href="/software" data-testid="link-tools-software">Software I’ve built</Link>.
       </p>
     </>

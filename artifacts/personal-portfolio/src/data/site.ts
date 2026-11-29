@@ -8,7 +8,7 @@ export const LINKEDIN = 'https://www.linkedin.com/in/grahamoneill1';
 export const NAV = [
   { href: '/', label: 'Home', key: 'home' },
   { href: '/work', label: 'Work', key: 'work' },
-  { href: '/tools', label: 'Tools', key: 'tools' },
+  { href: '/tools', label: 'Tools', key: 'tools', also: ['/software'] },
   { href: '/writing', label: 'Writing', key: 'writing' },
   { href: '/resume', label: 'Resume', key: 'resume' },
   { href: '/contact', label: 'Contact', key: 'contact' },
@@ -23,14 +23,14 @@ export const META = {
       'I lead public programs and the teams and partners behind them, across benefits access, tax credits, renewals, payment accuracy, AI policy and reentry.',
   },
   work: {
-    title: 'Work',
+    title: 'Selected work',
     description:
       'See selected work from programs I led in Maryland, in Philadelphia and nationally: what I did and what partners delivered.',
   },
   tools: {
-    title: 'Tools',
+    title: 'Tools you can run',
     description:
-      'Run my tools on a case you set: a tax credits and benefits screen, a multi-program screen, a SNAP payment accuracy check and a State cost share.',
+      'Run my tools on a case you set: the tax credits and benefits screening, the multi-program screen, the SNAP payment accuracy check and the State cost share.',
   },
   taxCreditsAndBenefitsScreening: {
     title: 'Tax credits and benefits screening',
@@ -68,7 +68,7 @@ export const META = {
       'See my roles leading public programs, from the benefits phones to directing a benefits office, and download my resume as a PDF or Word file.',
   },
   contact: {
-    title: 'Contact',
+    title: 'Get in touch',
     description:
       'Email me about a role, a partnership or a question about my work on public programs.',
   },
