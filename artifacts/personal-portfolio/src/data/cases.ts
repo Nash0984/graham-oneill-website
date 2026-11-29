@@ -73,6 +73,10 @@ export const CASES: CaseStudy[] = [
       'I wrote the approach for lining up SNAP, TANF and Medicaid renewals, then let a colleague in another bureau raise it first.',
     ],
     outcome: 'The Maryland Department of Health’s deputy director agreed to the approach in writing in December 2025.',
+    source: {
+      label: 'Maryland DHS budget testimony on churn and renewals work with Code for America, February 26, 2026',
+      href: 'https://dbm.maryland.gov/budget/FY2027Testimony/N00I00.pdf',
+    },
   },
   {
     id: 'payment-accuracy',
@@ -89,6 +93,10 @@ export const CASES: CaseStudy[] = [
     ],
     outcome:
       'The work was still in progress, so I can’t claim the error rate. Most of it was built to show up in later years, so we tracked measures that move sooner: list quality, call volume, form turnaround and how fast supervisors heard about errors.',
+    source: {
+      label: 'Maryland DHS on its payment accuracy partners, including Georgetown and Code for America, June 25, 2026',
+      href: 'https://dhs.maryland.gov/maryland-delivers-nation-leading-turnaround-in-snap-payment-accuracy',
+    },
   },
   {
     id: 'ai-rules',
@@ -134,6 +142,10 @@ export const CASES: CaseStudy[] = [
       'I originated and drafted a Maryland reentry bill so people leaving prison could get Medicaid, SNAP and cash assistance before release, through an agreement among the departments of Human Services, Health, and Public Safety and Correctional Services.',
     ],
     outcome: 'The Governor’s office confirmed the reentry work would move forward as an interagency partnership.',
+    source: {
+      label: 'Fiscal and policy note for the departmental reentry bill, House Bill 224 (2026)',
+      href: 'https://mgaleg.maryland.gov/2026RS/fnotes/bil_0004/hb0224.pdf',
+    },
   },
   {
     id: 'chop',
