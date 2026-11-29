@@ -266,6 +266,17 @@ for (const viewport of [
   });
 }
 
+test('the Work introduction keeps a space before its link to how I lead', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 900 }, reducedMotion: 'reduce' });
+  try {
+    await page.goto(`${baseURL}/work`);
+    // JSX drops a line break between text and a link, which once printed "delivered.See how I lead".
+    assert.match(await page.locator('.page-head .lede').innerText(), /delivered\. See how I lead\./);
+  } finally {
+    await page.close();
+  }
+});
+
 // Each entry opens a page section through a fragment: by address, or by a jump link on the page.
 const FRAGMENT_ENTRIES = [
   { label: 'Tools by address', path: '/tools#software', target: 'software' },
