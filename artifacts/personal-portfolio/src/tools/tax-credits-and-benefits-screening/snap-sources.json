@@ -1,0 +1,11 @@
+{
+  "$comment": "Links for the SNAP worksheet lines the screening shows. The figures come from the copied qc_platform rules; these are the primary sources a visitor can open. Paragraph numbers read on eCFR on 2026-11-29.",
+  "cola": { "label": "USDA, SNAP Fiscal Year 2027 Cost-of-Living Adjustments (Aug 21, 2026)", "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf" },
+  "incomeLimits": { "label": "7 CFR 273.9(a)", "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(a)" },
+  "standardDeduction": { "label": "7 CFR 273.9(d)(1)", "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(d)(1)" },
+  "earnedIncomeDeduction": { "label": "7 CFR 273.9(d)(2)", "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(d)(2)" },
+  "dependentCareDeduction": { "label": "7 CFR 273.9(d)(4)", "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(d)(4)" },
+  "shelterDeduction": { "label": "7 CFR 273.9(d)(6)(ii)", "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(d)(6)(ii)" },
+  "netIncomeRounding": { "label": "7 CFR 273.10(e)(1)(ii)", "url": "https://www.ecfr.gov/current/title-7/section-273.10#p-273.10(e)(1)(ii)" },
+  "householdShare": { "label": "7 CFR 273.10(e)(2)(ii)(A)", "url": "https://www.ecfr.gov/current/title-7/section-273.10#p-273.10(e)(2)(ii)(A)" }
+}

@@ -1,19 +1,236 @@
 {
-  "note": "Worked by hand from Rev. Proc. 2025-32 (tax year 2026), the Form 1040 Tax Table and EIC Table method (figured at each row's midpoint), Schedule 8812, and the FY2027 SNAP figures (FNS COLA memo of Aug 21, 2026: $808 maximum for 3, $217 standard deduction, $769 shelter cap, $2,960 gross limit for 3). Not produced by the code. Money in cents. Head of household, two children, rent $1,000 a month with utilities included, no tax withheld.",
+  "note": "Worked by hand from Rev. Proc. 2025-32 (tax year 2026), the Form 1040 Tax Table and EIC Table method (figured at each row's midpoint), Schedule 8812, and the FY 2027 SNAP figures in USDA's cost-of-living memo of Aug 21, 2026 (48 States and DC). Not produced by the code. Money in cents. Rent includes utilities. A filer with no children is taken to be 25 to 64.",
   "families": [
-    { "wagesCents": 2220000, "taxableCents": 0, "taxCents": 0, "eitcCents": 731600, "childCreditUsedCents": 0, "refundableChildCreditCents": 295500, "refundCents": 1027100, "snapEligible": true, "snapBenefitCents": 53900,
-      "work": "Taxable income $0 ($22,200 is under the $24,150 standard deduction). EIC row $22,200 to $22,250 sits between $18,290 and $23,890, so the full $7,316. Refundable Child Tax Credit: 15% of ($22,200 - $2,500) = $2,955, under $3,400. Refund $7,316 + $2,955 = $10,271. SNAP: $1,850 a month - 20% ($370) - $217 = $1,263; half is $631.50; rent $1,000 - $631.50 = $368.50 shelter; net $894.50, rounded to $895; 30% is $268.50, rounded up to $269; $808 - $269 = $539." },
-    { "wagesCents": 900000, "taxableCents": 0, "taxCents": 0, "eitcCents": 361000, "childCreditUsedCents": 0, "refundableChildCreditCents": 97500, "refundCents": 458500, "snapEligible": true, "snapBenefitCents": 80800,
-      "work": "Taxable income $0. EIC row $9,000 to $9,050: 40% of the $9,025 midpoint is $3,610. Refundable Child Tax Credit: 15% of $6,500 = $975. Refund $4,585. SNAP: $750 - $150 - $217 = $383; half $191.50; shelter $808.50, capped at $769; net $0; $808 - $0 = $808." },
-    { "wagesCents": 3000000, "taxableCents": 585000, "taxCents": 58800, "eitcCents": 602400, "childCreditUsedCents": 58800, "refundableChildCreditCents": 340000, "refundCents": 942400, "snapEligible": true, "snapBenefitCents": 30500,
-      "work": "Taxable income $30,000 - $24,150 = $5,850; Tax Table row $5,850 to $5,900: 10% of $5,875 = $587.50, so $588. Child Tax Credit $4,400 covers the $588. Refundable part: the smaller of $3,812 left, $3,400 (2 x $1,700) and 15% of $27,500 ($4,125), so $3,400. EIC row $30,000 to $30,050: $7,316 - 21.06% of ($30,025 - $23,890) = $7,316 - $1,292.03 = $6,023.97, so $6,024. Refund $6,024 + $3,400 = $9,424. SNAP: $2,500 - $500 - $217 = $1,783; half $891.50; shelter $108.50; net $1,674.50, rounded to $1,675; 30% $502.50, rounded up to $503; $808 - $503 = $305." },
-    { "wagesCents": 4500000, "taxableCents": 2085000, "taxCents": 215100, "eitcCents": 286500, "childCreditUsedCents": 215100, "refundableChildCreditCents": 224900, "refundCents": 511400, "snapEligible": false, "snapBenefitCents": 0,
-      "work": "Taxable income $20,850; Tax Table row $20,850 to $20,900: $1,770 + 12% of ($20,875 - $17,700) = $1,770 + $381 = $2,151. Child Tax Credit covers the $2,151; refundable part: the smaller of $2,249 left, $3,400 and $6,375, so $2,249. EIC row $45,000 to $45,050: $7,316 - 21.06% of $21,135 = $7,316 - $4,451.03 = $2,864.97, so $2,865. Refund $2,865 + $2,249 = $5,114. SNAP: $3,750 a month is over the $2,960 gross income limit for 3 people." }
+    {
+      "household": {
+        "filingStatus": "head_of_household",
+        "children": 2,
+        "withheldCents": 0,
+        "rentCents": 100000,
+        "childCareCents": 0,
+        "wagesCents": 2220000
+      },
+      "taxableCents": 0,
+      "taxCents": 0,
+      "eitcCents": 731600,
+      "childCreditUsedCents": 0,
+      "refundableChildCreditCents": 295500,
+      "refundCents": 1027100,
+      "snapEligible": true,
+      "snapBenefitCents": 53900,
+      "work": "Taxable income $0 ($22,200 is under the $24,150 standard deduction). EIC row $22,200 to $22,250 sits between $18,290 and $23,890, so the full $7,316. Refundable Child Tax Credit: 15% of ($22,200 - $2,500) = $2,955, under $3,400. Refund $7,316 + $2,955 = $10,271. SNAP: $1,850 a month - 20% ($370) - $217 = $1,263; half is $631.50; rent $1,000 - $631.50 = $368.50 shelter; net $894.50, rounded to $895; 30% is $268.50, rounded up to $269; $808 - $269 = $539."
+    },
+    {
+      "household": {
+        "filingStatus": "head_of_household",
+        "children": 2,
+        "withheldCents": 0,
+        "rentCents": 100000,
+        "childCareCents": 0,
+        "wagesCents": 900000
+      },
+      "taxableCents": 0,
+      "taxCents": 0,
+      "eitcCents": 361000,
+      "childCreditUsedCents": 0,
+      "refundableChildCreditCents": 97500,
+      "refundCents": 458500,
+      "snapEligible": true,
+      "snapBenefitCents": 80800,
+      "work": "Taxable income $0. EIC row $9,000 to $9,050: 40% of the $9,025 midpoint is $3,610. Refundable Child Tax Credit: 15% of $6,500 = $975. Refund $4,585. SNAP: $750 - $150 - $217 = $383; half $191.50; shelter $808.50, capped at $769; net $0; $808 - $0 = $808."
+    },
+    {
+      "household": {
+        "filingStatus": "head_of_household",
+        "children": 2,
+        "withheldCents": 0,
+        "rentCents": 100000,
+        "childCareCents": 0,
+        "wagesCents": 3000000
+      },
+      "taxableCents": 585000,
+      "taxCents": 58800,
+      "eitcCents": 602400,
+      "childCreditUsedCents": 58800,
+      "refundableChildCreditCents": 340000,
+      "refundCents": 942400,
+      "snapEligible": true,
+      "snapBenefitCents": 30500,
+      "work": "Taxable income $30,000 - $24,150 = $5,850; Tax Table row $5,850 to $5,900: 10% of $5,875 = $587.50, so $588. Child Tax Credit $4,400 covers the $588. Refundable part: the smaller of $3,812 left, $3,400 (2 x $1,700) and 15% of $27,500 ($4,125), so $3,400. EIC row $30,000 to $30,050: $7,316 - 21.06% of ($30,025 - $23,890) = $7,316 - $1,292.03 = $6,023.97, so $6,024. Refund $6,024 + $3,400 = $9,424. SNAP: $2,500 - $500 - $217 = $1,783; half $891.50; shelter $108.50; net $1,674.50, rounded to $1,675; 30% $502.50, rounded up to $503; $808 - $503 = $305."
+    },
+    {
+      "household": {
+        "filingStatus": "head_of_household",
+        "children": 2,
+        "withheldCents": 0,
+        "rentCents": 100000,
+        "childCareCents": 0,
+        "wagesCents": 4500000
+      },
+      "taxableCents": 2085000,
+      "taxCents": 215100,
+      "eitcCents": 286500,
+      "childCreditUsedCents": 215100,
+      "refundableChildCreditCents": 224900,
+      "refundCents": 511400,
+      "snapEligible": false,
+      "snapBenefitCents": 0,
+      "work": "Taxable income $20,850; Tax Table row $20,850 to $20,900: $1,770 + 12% of ($20,875 - $17,700) = $1,770 + $381 = $2,151. Child Tax Credit covers the $2,151; refundable part: the smaller of $2,249 left, $3,400 and $6,375, so $2,249. EIC row $45,000 to $45,050: $7,316 - 21.06% of $21,135 = $7,316 - $4,451.03 = $2,864.97, so $2,865. Refund $2,865 + $2,249 = $5,114. SNAP: $3,750 a month is over the $2,960 gross income limit for 3 people."
+    },
+    {
+      "household": {
+        "filingStatus": "single",
+        "children": 0,
+        "wagesCents": 1200000,
+        "withheldCents": 0,
+        "rentCents": 70000,
+        "childCareCents": 0
+      },
+      "taxableCents": 0,
+      "taxCents": 0,
+      "eitcCents": 57500,
+      "childCreditUsedCents": 0,
+      "refundableChildCreditCents": 0,
+      "refundCents": 57500,
+      "snapEligible": true,
+      "snapBenefitCents": 25300,
+      "work": "Single, no children, $12,000. Taxable income $0 (under the $16,100 standard deduction). EIC row $12,000 to $12,050: $664 - 7.65% of ($12,025 - $10,860) = $664 - $89.12 = $574.88, so $575. Refund $575. SNAP for 1: $1,000 - $200 - $217 = $583; half $291.50; rent $700 - $291.50 = $408.50 shelter; net $174.50, rounded to $175; 30% $52.50, rounded up to $53; $306 - $53 = $253."
+    },
+    {
+      "household": {
+        "filingStatus": "married_filing_jointly",
+        "children": 3,
+        "wagesCents": 3900000,
+        "withheldCents": 0,
+        "rentCents": 140000,
+        "childCareCents": 0
+      },
+      "taxableCents": 680000,
+      "taxCents": 68300,
+      "eitcCents": 657500,
+      "childCreditUsedCents": 68300,
+      "refundableChildCreditCents": 510000,
+      "refundCents": 1167500,
+      "snapEligible": true,
+      "snapBenefitCents": 58700,
+      "work": "Married filing jointly, three children, $39,000. Taxable income $39,000 - $32,200 = $6,800; Tax Table row $6,800 to $6,850: 10% of $6,825 = $682.50, so $683. Child Tax Credit $6,600 covers it. Refundable part: the smaller of $5,917 left, $5,100 (3 x $1,700) and 15% of $36,500 ($5,475), so $5,100. EIC row $39,000 to $39,050: $8,231 - 21.06% of ($39,025 - $31,160) = $8,231 - $1,656.37 = $6,574.63, so $6,575. Refund $6,575 + $5,100 = $11,675. SNAP for 5: $3,250 is under the $4,191 gross limit; $3,250 - $650 - $268 = $2,332; half $1,166; rent $1,400 - $1,166 = $234 shelter; net $2,098, under the $3,224 net limit; 30% $629.40, rounded up to $630; $1,217 - $630 = $587."
+    },
+    {
+      "household": {
+        "filingStatus": "head_of_household",
+        "children": 1,
+        "wagesCents": 1800000,
+        "withheldCents": 0,
+        "rentCents": 90000,
+        "childCareCents": 30000
+      },
+      "taxableCents": 0,
+      "taxCents": 0,
+      "eitcCents": 442700,
+      "childCreditUsedCents": 0,
+      "refundableChildCreditCents": 170000,
+      "refundCents": 612700,
+      "snapEligible": true,
+      "snapBenefitCents": 52400,
+      "work": "Head of household, one child, $18,000, child care $300 a month. Taxable income $0. EIC row $18,000 to $18,050 sits between $13,020 and $23,890, so the full $4,427. Refundable Child Tax Credit: the smaller of $2,200, $1,700 and 15% of $15,500 ($2,325), so $1,700. Refund $6,127. SNAP for 2: $1,500 - $300 - $217 - $300 child care = $683; half $341.50; rent $900 - $341.50 = $558.50 shelter; net $124.50, rounded to $125; 30% $37.50, rounded up to $38; $562 - $38 = $524."
+    },
+    {
+      "household": {
+        "filingStatus": "single",
+        "children": 0,
+        "wagesCents": 4800000,
+        "withheldCents": 400000,
+        "rentCents": 120000,
+        "childCareCents": 0
+      },
+      "taxableCents": 3190000,
+      "taxCents": 358300,
+      "eitcCents": 0,
+      "childCreditUsedCents": 0,
+      "refundableChildCreditCents": 0,
+      "refundCents": 41700,
+      "snapEligible": false,
+      "snapBenefitCents": 0,
+      "work": "Single, no children, $48,000, $4,000 withheld. Taxable income $48,000 - $16,100 = $31,900; Tax Table row $31,900 to $31,950: $1,240 + 12% of ($31,925 - $12,400) = $1,240 + $2,343 = $3,583. No EIC (over $19,540). Refund $4,000 - $3,583 = $417. SNAP for 1: $4,000 a month is over the $1,729 gross income limit."
+    },
+    {
+      "household": {
+        "filingStatus": "married_filing_jointly",
+        "children": 2,
+        "wagesCents": 0,
+        "withheldCents": 0,
+        "rentCents": 80000,
+        "childCareCents": 0
+      },
+      "taxableCents": 0,
+      "taxCents": 0,
+      "eitcCents": 0,
+      "childCreditUsedCents": 0,
+      "refundableChildCreditCents": 0,
+      "refundCents": 0,
+      "snapEligible": true,
+      "snapBenefitCents": 102300,
+      "work": "Married filing jointly, two children, no wages. No EIC and no refundable Child Tax Credit without earned income (15% of $0 over $2,500 is $0). Refund $0. SNAP for 4: income after the $229 standard deduction is $0; rent $800 - $0 = $800, capped at $769; net $0; $1,023 - $0 = $1,023."
+    },
+    {
+      "household": {
+        "filingStatus": "married_filing_jointly",
+        "children": 4,
+        "wagesCents": 3000000,
+        "withheldCents": 0,
+        "rentCents": 120000,
+        "childCareCents": 0
+      },
+      "taxableCents": 0,
+      "taxCents": 0,
+      "eitcCents": 823100,
+      "childCreditUsedCents": 0,
+      "refundableChildCreditCents": 412500,
+      "refundCents": 1235600,
+      "snapEligible": true,
+      "snapBenefitCents": 106100,
+      "work": "Married filing jointly, four children, $30,000. Taxable income $0 (under $32,200). Child Tax Credit $8,800; refundable part: the smaller of $8,800, $6,800 (4 x $1,700) and 15% of $27,500 ($4,125), so $4,125. EIC three or more children, joint: row $30,000 to $30,050 sits between $18,290 and $31,160, so the full $8,231. Refund $12,356. SNAP for 6: $2,500 is under the $4,806 gross limit; $2,500 - $500 - $308 = $1,692; half $846; rent $1,200 - $846 = $354 shelter; net $1,338, under the $3,697 net limit; 30% $401.40, rounded up to $402; $1,463 - $402 = $1,061."
+    },
+    {
+      "household": {
+        "filingStatus": "single",
+        "children": 0,
+        "wagesCents": 6000000,
+        "withheldCents": 0,
+        "rentCents": 100000,
+        "childCareCents": 0
+      },
+      "taxableCents": 4390000,
+      "taxCents": 502300,
+      "eitcCents": 0,
+      "childCreditUsedCents": 0,
+      "refundableChildCreditCents": 0,
+      "refundCents": -502300,
+      "snapEligible": false,
+      "snapBenefitCents": 0,
+      "work": "Single, no children, $60,000, nothing withheld. Taxable income $60,000 - $16,100 = $43,900; Tax Table row $43,900 to $43,950: $1,240 + 12% of ($43,925 - $12,400) = $1,240 + $3,783 = $5,023. No credits. Owes $5,023. SNAP for 1: $5,000 a month is over the $1,729 gross income limit."
+    }
   ],
   "irsTableChecks": [
-    { "what": "2025 Tax Table, $5,850 to $5,900", "taxableCents": 585000, "taxCents": 58800 },
-    { "what": "2025 Tax Table, $10,850 to $10,900", "taxableCents": 1085000, "taxCents": 108800 },
-    { "what": "2025 Tax Table, $5 to $15", "taxableCents": 1000, "taxCents": 100 },
-    { "what": "2025 Tax Table, $25 to $50", "taxableCents": 3000, "taxCents": 400 }
+    {
+      "what": "2025 Tax Table, $5,850 to $5,900",
+      "taxableCents": 585000,
+      "taxCents": 58800
+    },
+    {
+      "what": "2025 Tax Table, $10,850 to $10,900",
+      "taxableCents": 1085000,
+      "taxCents": 108800
+    },
+    {
+      "what": "2025 Tax Table, $5 to $15",
+      "taxableCents": 1000,
+      "taxCents": 100
+    },
+    {
+      "what": "2025 Tax Table, $25 to $50",
+      "taxableCents": 3000,
+      "taxCents": 400
+    }
   ]
 }

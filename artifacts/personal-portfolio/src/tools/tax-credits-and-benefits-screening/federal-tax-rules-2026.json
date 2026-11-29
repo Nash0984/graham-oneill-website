@@ -1,18 +1,52 @@
 {
-  "$comment": "Federal figures for a tax year 2026 return (filed in 2027) by a head of household with two qualifying children. Money in cents. Each value names the primary source it was read from on 2026-11-28.",
+  "$comment": "Federal figures for a tax year 2026 return, filed in 2027. Money in cents. Each figure names the primary source it was read from on 2026-11-29; sources lists the link for each. Rates in basis points (765 is 7.65%).",
   "taxYear": 2026,
-  "filingStatus": "head of household",
-  "standardDeduction": {
-    "cents": 2415000,
-    "citation": "Rev. Proc. 2025-32, section 4.14(1): Heads of Households $24,150"
+  "sources": {
+    "revProc": { "label": "Rev. Proc. 2025-32", "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" },
+    "form1040Instructions": { "label": "Instructions for Form 1040", "url": "https://www.irs.gov/instructions/i1040gi" },
+    "eitcStatute": { "label": "26 U.S.C. 32", "url": "https://www.law.cornell.edu/uscode/text/26/32" },
+    "childCreditStatute": { "label": "26 U.S.C. 24", "url": "https://www.law.cornell.edu/uscode/text/26/24" },
+    "refundNotCounted": { "label": "26 U.S.C. 6409", "url": "https://www.law.cornell.edu/uscode/text/26/6409" },
+    "consentToShare": { "label": "26 CFR 301.7216-3", "url": "https://www.ecfr.gov/current/title-26/section-301.7216-3" }
   },
-  "taxRates": {
-    "brackets": [
-      { "overCents": 0, "baseCents": 0, "ratePercent": 10 },
-      { "overCents": 1770000, "baseCents": 177000, "ratePercent": 12 }
-    ],
-    "upToCents": 6745000,
-    "citation": "Rev. Proc. 2025-32, section 4.01, Table 2 (Heads of Households): 10% to $17,700; $1,770 plus 12% of the excess to $67,450"
+  "filingStatuses": {
+    "single": {
+      "label": "Single",
+      "adults": 1,
+      "standardDeductionCents": 1610000,
+      "standardDeductionCitation": "section 4.14(1): unmarried individuals $16,100",
+      "brackets": [
+        { "overCents": 0, "baseCents": 0, "ratePercent": 10 },
+        { "overCents": 1240000, "baseCents": 124000, "ratePercent": 12 },
+        { "overCents": 5040000, "baseCents": 580000, "ratePercent": 22 }
+      ],
+      "bracketCitation": "section 4.01, Table 3 (unmarried individuals): 10% to $12,400; $1,240 plus 12% to $50,400; $5,800 plus 22% to $105,700"
+    },
+    "head_of_household": {
+      "label": "Head of household",
+      "adults": 1,
+      "needsChild": true,
+      "standardDeductionCents": 2415000,
+      "standardDeductionCitation": "section 4.14(1): heads of households $24,150",
+      "brackets": [
+        { "overCents": 0, "baseCents": 0, "ratePercent": 10 },
+        { "overCents": 1770000, "baseCents": 177000, "ratePercent": 12 },
+        { "overCents": 6745000, "baseCents": 774000, "ratePercent": 22 }
+      ],
+      "bracketCitation": "section 4.01, Table 2 (heads of households): 10% to $17,700; $1,770 plus 12% to $67,450; $7,740 plus 22% to $105,700"
+    },
+    "married_filing_jointly": {
+      "label": "Married filing jointly",
+      "adults": 2,
+      "standardDeductionCents": 3220000,
+      "standardDeductionCitation": "section 4.14(1): married filing jointly $32,200",
+      "brackets": [
+        { "overCents": 0, "baseCents": 0, "ratePercent": 10 },
+        { "overCents": 2480000, "baseCents": 248000, "ratePercent": 12 },
+        { "overCents": 10080000, "baseCents": 1160000, "ratePercent": 22 }
+      ],
+      "bracketCitation": "section 4.01, Table 1 (married filing jointly): 10% to $24,800; $2,480 plus 12% to $100,800; $11,600 plus 22% to $211,400"
+    }
   },
   "taxTable": {
     "rows": [
@@ -22,32 +56,44 @@
       { "fromCents": 2500, "toCents": 300000, "widthCents": 2500 },
       { "fromCents": 300000, "toCents": 10000000, "widthCents": 5000 }
     ],
-    "citation": "Instructions for Form 1040, Tax Table: the tax for each row is figured at the row's midpoint and rounded to the dollar (2025 table: $5,850 to $5,900 is $588)"
+    "citation": "Tax Table: each row's tax is figured at the row's midpoint and rounded to the dollar (2025 table: $5,850 to $5,900 is $588 for a single filer)"
   },
   "earnedIncomeCredit": {
-    "qualifyingChildren": 2,
-    "creditRatePercent": 40,
-    "earnedIncomeAmountCents": 1829000,
-    "maximumCreditCents": 731600,
-    "thresholdPhaseoutCents": 2389000,
-    "phaseoutRateBasisPoints": 2106,
-    "completedPhaseoutCents": 5862900,
     "tableRowWidthCents": 5000,
-    "citation": "Rev. Proc. 2025-32, section 4.06(1): two children, earned income amount $18,290, maximum credit $7,316, phaseout from $23,890 to $58,629 (filers other than married filing jointly); 26 U.S.C. 32(b)(1): 40% credit rate, 21.06% phaseout rate",
-    "tableCitation": "Instructions for Form 1040, EIC Table: rows $50 wide, credit figured at the row's midpoint (2025 table: $1 to $50 is $10 with two children)"
+    "tableCitation": "EIC Table: rows $50 wide, credit figured at the row's midpoint (2025 table: $1 to $50 is $10 with two children)",
+    "statuteCitation": "32(b)(1): credit and phaseout percentages by number of children; 32(c)(1)(A)(ii): a filer with no qualifying child must be 25 to 64",
+    "byChildren": [
+      { "children": 0, "creditRateBasisPoints": 765, "phaseoutRateBasisPoints": 765, "earnedIncomeAmountCents": 868000, "maximumCreditCents": 66400,
+        "thresholdPhaseoutCents": { "joint": 1814000, "other": 1086000 }, "completedPhaseoutCents": { "joint": 2682000, "other": 1954000 },
+        "citation": "section 4.06(1), no qualifying children: earned income amount $8,680, maximum credit $664, phaseout from $10,860 to $19,540 ($18,140 to $26,820 married filing jointly)" },
+      { "children": 1, "creditRateBasisPoints": 3400, "phaseoutRateBasisPoints": 1598, "earnedIncomeAmountCents": 1302000, "maximumCreditCents": 442700,
+        "thresholdPhaseoutCents": { "joint": 3116000, "other": 2389000 }, "completedPhaseoutCents": { "joint": 5886300, "other": 5159300 },
+        "citation": "section 4.06(1), one qualifying child: earned income amount $13,020, maximum credit $4,427, phaseout from $23,890 to $51,593 ($31,160 to $58,863 married filing jointly)" },
+      { "children": 2, "creditRateBasisPoints": 4000, "phaseoutRateBasisPoints": 2106, "earnedIncomeAmountCents": 1829000, "maximumCreditCents": 731600,
+        "thresholdPhaseoutCents": { "joint": 3116000, "other": 2389000 }, "completedPhaseoutCents": { "joint": 6589900, "other": 5862900 },
+        "citation": "section 4.06(1), two qualifying children: earned income amount $18,290, maximum credit $7,316, phaseout from $23,890 to $58,629 ($31,160 to $65,899 married filing jointly)" },
+      { "children": 3, "creditRateBasisPoints": 4500, "phaseoutRateBasisPoints": 2106, "earnedIncomeAmountCents": 1829000, "maximumCreditCents": 823100,
+        "thresholdPhaseoutCents": { "joint": 3116000, "other": 2389000 }, "completedPhaseoutCents": { "joint": 7024400, "other": 6297400 },
+        "citation": "section 4.06(1), three or more qualifying children: earned income amount $18,290, maximum credit $8,231, phaseout from $23,890 to $62,974 ($31,160 to $70,244 married filing jointly)" }
+    ]
   },
   "childTaxCredit": {
     "perChildCents": 220000,
     "refundablePerChildCents": 170000,
     "earnedIncomeFloorCents": 250000,
     "refundableRatePercent": 15,
-    "citation": "Rev. Proc. 2025-32, section 4.05: $2,200 a child, up to $1,700 of it refundable; 26 U.S.C. 24(d)(1)(B)(i): 15% of earned income over $2,500"
+    "citation": "section 4.05: $2,200 a child under 17, up to $1,700 of it refundable",
+    "statuteCitation": "24(d)(1)(B)(i): the refundable part is up to 15% of earned income over $2,500"
   },
   "refundNotCounted": {
     "months": 12,
-    "citation": "26 U.S.C. 6409: a refund is not counted as income, and not counted as resources for 12 months from receipt, for any federal or federally funded program"
+    "citation": "a refund is not counted as income, and not counted as resources for 12 months from receipt, for any federal or federally funded program"
   },
   "consentToShare": {
-    "citation": "26 CFR 301.7216-3: a tax return preparer needs the taxpayer's written, knowing and voluntary consent before sharing return information for another purpose"
+    "citation": "a tax return preparer needs the taxpayer's written, knowing and voluntary consent before sharing return information for another purpose"
+  },
+  "limits": {
+    "maximumWagesCents": 10000000,
+    "maximumChildren": 5
   }
 }

@@ -1,13 +1,15 @@
 # Tools on grahamoneill.com
 
-Each tool's code lives under `src/tools`; only its page sits in `src/pages`. appliedpolicysystems.com (repo `apsllccode`) keeps its own copy of the tools it shows. The tax credits and benefits screening and the copied qc_platform code here match that repo's copy, so the same wage choice gives the same figures on both sites; changes in one repo do not reach the other.
+Each tool's code lives under `src/tools`; only its page sits in `src/pages`. appliedpolicysystems.com (repo `apsllccode`) keeps its own copy of the tools it shows. The copied qc_platform code here matches that repo's copy. The screening here was rebuilt on 2026-11-29 to take a household a visitor sets. The sample family's four wage choices give the same figures as before the rebuild; the APS copy was not compared for this change. Changes in one repo do not reach the other.
 
 - `rules-engine/qc-platform`: the calculation modules and two rule files copied from `Nash0984/qc_platform` at the commit in `shared-files.json`, in the same folders. The code is unchanged; the cost-share and rule-integrity modules the screening does not use are left out. In the two rule files, the reviewer's email address in each `reviewedBy` and `verifiedBy` note is replaced by his name, because the site shows no personal email address; no rule value or quoted passage changes. Their tests run in qc_platform; this site checks the sample family's answers.
 - `rules-engine/qc-platform-rules.js`: builds qc_platform's rule set from its rule files by import, as `rules/load.ts` does from disk.
 - `rules-engine/browser-file-system.js`, `browser-crypto.js` and `z3-solver-stand-in.js`: stand-ins for `node:fs`, `node:crypto` and the Z3 solver in the browser build (Vite aliases). Each fails loudly if a tool calls it.
-- `tax-credits-and-benefits-screening`: `run-screening.js` works a tax year 2026 federal return from `federal-tax-rules-2026.json` (Rev. Proc. 2025-32 and the Form 1040 tables) and asks qc_platform's `calc()` for the SNAP screen; `expected-results.json` holds the hand-worked answers for each wage choice.
+- `tax-credits-and-benefits-screening`: `run-screening.js` works a tax year 2026 federal return for W-2 wages, for a single filer, a head of household or a married couple filing jointly with 0 to 5 children under 17, from `federal-tax-rules-2026.json` (Rev. Proc. 2025-32 and the Form 1040 tables). It asks qc_platform's `calc()` for the SNAP screen and shows its worksheet lines with the links in `snap-sources.json`. `sample-family.js` holds the household the page starts with; `expected-results.json` holds the hand-worked answers the tests check.
 
-The sample family names no State: it uses the federal figures for the 48 States and DC.
+The screening uses the federal figures for the 48 States and DC and names no State. It leaves out State utility allowances, which each jurisdiction sets, and the Child and Dependent Care Credit.
+
+The copied engine's rule `snap.param.earned_ded_pct` cites 7 CFR 273.9(d)(1) for the 20% earned income deduction; on eCFR that paragraph is the standard deduction and (d)(2) is the earned income deduction. The page cites (d)(2). The fix belongs in qc_platform, since the copy here stays unchanged.
 
 `shared-files.json` lists every file under `src/tools` with its SHA-256 hash, and names the source commit of the copied engine. After a deliberate change, rebuild its `files` list:
 
