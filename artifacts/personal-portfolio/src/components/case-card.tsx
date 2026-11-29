@@ -17,7 +17,7 @@ export function CaseCard({ c, index, defaultOpen = false }: { c: CaseStudy; inde
           <span className="case-index" aria-hidden="true">{String(index + 1).padStart(CASE_NUMBER_DIGITS, '0')}</span>
           <div className="case-main">
             <p className="case-kicker">{c.kicker}</p>
-            <h3 id={`case-${c.id}`}>{c.title}</h3>
+            <h2 id={`case-${c.id}`}>{c.title}</h2>
             {c.figure && (
               <p className="case-figure">
                 <span className="num">{c.figure.num}</span>{' '}
@@ -41,17 +41,17 @@ export function CaseCard({ c, index, defaultOpen = false }: { c: CaseStudy; inde
         <div id={panelId} className="case-details" hidden={!open}>
           <div className="case-cols">
             <section>
-              <h4>Context</h4>
+              <h3>Context</h3>
               <p>{c.context}</p>
             </section>
             <section>
-              <h4>What I did</h4>
+              <h3>What I did</h3>
               <ul>
                 {c.did.map((d) => <li key={d}>{d}</li>)}
               </ul>
             </section>
             <section className="case-outcome">
-              <h4>Outcome</h4>
+              <h3>Outcome</h3>
               <p>{c.outcome}</p>
             </section>
           </div>

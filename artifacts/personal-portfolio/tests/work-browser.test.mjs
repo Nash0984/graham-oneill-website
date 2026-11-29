@@ -235,7 +235,7 @@ for (const viewport of [
   { label: 'phone', width: 390, height: 844 },
   { label: 'desktop', width: 1280, height: 900 },
 ]) {
-  test(`case studies show in three subject groups with working details at ${viewport.label} width`, async () => {
+  test(`case studies show as one numbered list with working details at ${viewport.label} width`, async () => {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
     try {
       await page.goto(`${baseURL}/work`);
@@ -243,11 +243,14 @@ for (const viewport of [
       assert.equal(await cases.count(), 10);
       assert.equal(await page.getByRole('searchbox').count(), 0);
       assert.equal(await page.getByRole('radio').count(), 0);
-      // Nov 27, 2026: Work groups the cases by the subjects of Graham's career; each case appears once.
-      for (const name of ['Benefits access', 'Free tax help and tax credits', 'Payment accuracy and AI policy']) {
-        assert.equal(await page.getByRole('heading', { level: 2, name }).isVisible(), true);
-      }
-      assert.equal(await page.getByRole('heading', { level: 3, name: 'Tax and benefits at one table' }).isVisible(), true);
+      // Nov 29, 2026: Graham asked for one list. Topic buttons and headings made it look like three keywords covered his work.
+      assert.equal(await page.locator('ol.cases').count(), 1);
+      assert.equal(await page.locator('nav.jump').count(), 0);
+      assert.deepEqual(await page.locator('.case-index').allInnerTexts(),
+        ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10']);
+      // Each case title is the heading right under the page title, so no heading level is skipped.
+      assert.equal(await page.getByRole('heading', { level: 2 }).count(), 10);
+      assert.equal(await page.getByRole('heading', { level: 2, name: 'Tax and benefits at one table' }).isVisible(), true);
       assert.equal(await page.getByTestId('card-case-yei').isVisible(), true);
 
       const firstCaseToggle = page.getByTestId('button-toggle-case-tax-and-benefits');
@@ -281,7 +284,7 @@ test('the Work introduction keeps a space before its link to how I lead', async 
 const FRAGMENT_ENTRIES = [
   { label: 'Tools by address', path: '/tools#software', target: 'software' },
   { label: 'Tools by link', path: '/tools', link: 'link-tools-software', target: 'software' },
-  { label: 'Work by link', path: '/work', link: 'link-jump-accuracy', target: 'group-accuracy' },
+  { label: 'Work by address', path: '/work#case-yei', target: 'case-yei' },
 ];
 
 for (const width of [320, 390, 768, 1280]) {
