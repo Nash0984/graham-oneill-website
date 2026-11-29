@@ -20,6 +20,10 @@ test('portfolio narrative uses first person and keeps the approved positioning',
   // Nov 27, 2026: Graham asked that the site lead with program leadership, with software as a supporting skill.
   assert.match(home, /led public programs and the teams and partners behind them/);
   assert.ok(home.indexOf('lead-title') < home.indexOf('featured-title'), 'How I lead comes before the featured cases');
+  // Nov 29, 2026: Graham flagged "15" standing apart from "navigators" on Home. Each figure reads as one phrase.
+  const figure = home.slice(home.indexOf('stat-figure'), home.indexOf('</h3>', home.indexOf('stat-figure')));
+  assert.ok(figure.indexOf('c.figure.num') < figure.indexOf('c.figure.label') && figure.indexOf('c.figure.label') < figure.indexOf('c.title'),
+    'each Home card shows its number, then the words for it, then the title');
   assert.doesNotMatch(home, /<SoftwareAtlas \/>/);
   for (const id of FEATURED_CASE_IDS) assert.ok(CASES.some((c) => c.id === id), `featured case ${id} exists on Work`);
   assert.doesNotMatch(home, /className="actions stagger"/);

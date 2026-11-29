@@ -156,6 +156,7 @@ p, li { max-width: var(--measure); }
 .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
 .stat { display: flex; flex-direction: column; gap: .55rem; max-width: none; min-height: 14rem; padding: 1.4rem; background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--case-accent, var(--accent)); border-radius: var(--radius); }
 .num { color: var(--case-accent, var(--accent)); font: 600 2.6rem/1.05 var(--serif); }
+.stat-figure { margin: 0; }
 .stat .label { font-size: 1rem; line-height: 1.45; }
 .stat h3 { margin: 0; font-size: 1.3rem; }
 .stats-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
