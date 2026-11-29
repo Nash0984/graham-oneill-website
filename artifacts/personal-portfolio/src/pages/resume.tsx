@@ -1,10 +1,34 @@
 import { Download, ExternalLink } from "lucide-react";
+import { LinkLabelWithArrow } from "@/components/link-label-with-arrow";
 import { Link } from "wouter";
 import resume from "@/data/resume-data.json";
 import { resolveClaimReferences } from "@workspace/website-claims";
+import { resumeLineSources } from "@/data/resume-sources";
 
 const baseUrl = import.meta.env.BASE_URL;
 const resumeContent = resolveClaimReferences(resume);
+
+function ResumeLine({ rawText, text }: { rawText: string; text: string }) {
+  const sources = resumeLineSources(rawText);
+  return (
+    <li>
+      {text}
+      {sources.length > 0 && (
+        <span className="resume-source">
+          Source:{" "}
+          {sources.map((source, index) => (
+            <span key={source.url}>
+              {index > 0 && "; "}
+              <a href={source.url} target="_blank" rel="noreferrer">
+                <LinkLabelWithArrow label={source.label} size={13} />
+              </a>
+            </span>
+          ))}
+        </span>
+      )}
+    </li>
+  );
+}
 
 export default function Resume() {
   return (
@@ -52,7 +76,7 @@ export default function Resume() {
       <section className="resume-section" aria-labelledby="experience-title">
         <h2 id="experience-title">Experience</h2>
         <ol className="resume-roles">
-          {resumeContent.roles.map((role) => (
+          {resumeContent.roles.map((role, roleIndex) => (
             <li key={`${role.company}-${role.dates}`}>
               <div className="resume-role-head">
                 <h3>{role.company}</h3>
@@ -61,7 +85,9 @@ export default function Resume() {
               <p className="meta resume-role-title">{role.title}</p>
               {role.bullets.length > 0 && (
                 <ul>
-                  {role.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                  {role.bullets.map((bullet, bulletIndex) => (
+                    <ResumeLine key={bullet} rawText={resume.roles[roleIndex].bullets[bulletIndex]} text={bullet} />
+                  ))}
                 </ul>
               )}
             </li>
@@ -84,7 +110,9 @@ export default function Resume() {
         <section className="resume-section" aria-labelledby="education-title">
           <h2 id="education-title">Education, certification &amp; service</h2>
           <ul>
-            {[...resumeContent.education, ...resumeContent.service].map((item) => <li key={item}>{item}</li>)}
+            {[...resumeContent.education, ...resumeContent.service].map((item, index) => (
+              <ResumeLine key={item} rawText={[...resume.education, ...resume.service][index]} text={item} />
+            ))}
           </ul>
         </section>
       </div>

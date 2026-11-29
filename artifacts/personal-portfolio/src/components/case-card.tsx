@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
-import { ArrowUpRight, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
+import { LinkLabelWithArrow } from '@/components/link-label-with-arrow';
 import type { CaseStudy } from '@/data/cases';
 
 /** Case numbers show as two digits: 01, 02 and so on. */
@@ -57,7 +58,7 @@ export function CaseCard({ c, index, defaultOpen = false }: { c: CaseStudy; inde
         </div>
         {c.source && (
           <p className="case-source">
-            Source: <a href={c.source.href} data-testid={`link-source-${c.id}`}>{c.source.label}<ArrowUpRight size={15} aria-hidden="true" className="ext" /></a>
+            Source: <a href={c.source.href} data-testid={`link-source-${c.id}`}><LinkLabelWithArrow label={c.source.label} /></a>
           </p>
         )}
       </article>

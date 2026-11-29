@@ -23,7 +23,7 @@ export const PUBLICATIONS: Entry[] = [
   {
     title: 'Innovations to Improve Access & Build a More Equitable Tax System',
     href: 'https://www.taxequityfunders.org/wp-content/uploads/2023/09/Innovation-Briefs-FINAL-Sept-2023.pdf',
-    meta: 'Tax Equity Funders Network and Prosperity Now’s Taxpayer Opportunity Network, August 2023 · Editor and publisher of six briefs by authors from CASH Campaign of Maryland, Center for Taxpayer Rights, SaverLife, United Way Worldwide, Code for America and the Foundation for American Innovation',
+    meta: 'Tax Equity Funders Network and Prosperity Now’s Taxpayer Opportunity Network, September 2023 · Editor and publisher of six briefs by authors from CASH Campaign of Maryland, Center for Taxpayer Rights, SaverLife, United Way Worldwide, Code for America and the Foundation for American Innovation',
   },
   {
     title: 'Examining Outreach Strategies for VITA Programs',
@@ -33,12 +33,12 @@ export const PUBLICATIONS: Entry[] = [
   {
     title: 'Alternative Tax-Refund Products: A VITA Program Opportunity?',
     href: 'https://web.archive.org/web/20230307071526/https://prosperitynow.org/resources/alternative-tax-refund-products',
-    meta: 'Prosperity Now, 2022 · Author',
+    meta: 'Prosperity Now, February 2023 · Author',
   },
   {
     title: 'VITA Programs Help Us Tackle the EITC Participation Gap',
     href: 'https://web.archive.org/web/20220128145114/https://prosperitynow.org/blog/vita-programs-help-us-tackle-eitc-participation-gap',
-    meta: 'Prosperity Now blog, January 27, 2022 · Author',
+    meta: 'Prosperity Now blog, January 27, 2022 · Co-author, with Dara Duratinsky',
   },
   {
     title: 'Impacting Poverty with Medical Financial Partnerships Focused on Tax Incentives',
