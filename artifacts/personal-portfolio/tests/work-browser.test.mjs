@@ -122,7 +122,7 @@ test('mobile navigation opens, closes with Escape, and remains keyboard accessib
   }
 });
 
-test('skip link and case details work with the keyboard on desktop', async () => {
+test('skip link and the list of example titles work with the keyboard on desktop', async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   try {
     await page.goto(`${baseURL}/work`);
@@ -137,11 +137,16 @@ test('skip link and case details work with the keyboard on desktop', async () =>
     await page.keyboard.press('Enter');
     assert.equal(await page.locator('main').evaluate((element) => element === document.activeElement), true);
 
-    const toggle = page.getByTestId('button-toggle-case-renewals');
-    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
-    await toggle.focus();
+    // Nov 29, 2026: every example shows its details, and the list of titles jumps to each one by keyboard.
+    const indexLink = page.getByTestId('link-index-renewals');
+    await indexLink.focus();
     await page.keyboard.press('Enter');
-    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    await page.waitForFunction(() => location.hash === '#case-renewals');
+    await page.waitForFunction(() => {
+      const target = document.getElementById('case-renewals').getBoundingClientRect();
+      const header = document.querySelector('.site-header').getBoundingClientRect();
+      return target.top >= header.bottom && target.top < innerHeight;
+    });
     assert.equal(await page.getByText('I wrote the approach for lining up SNAP, TANF and Medicaid renewals').isVisible(), true);
   } finally {
     await page.close();
@@ -235,7 +240,7 @@ for (const viewport of [
   { label: 'phone', width: 390, height: 844 },
   { label: 'desktop', width: 1280, height: 900 },
 ]) {
-  test(`case studies show as one numbered list with working details at ${viewport.label} width`, async () => {
+  test(`case studies show as one numbered list with every detail open at ${viewport.label} width`, async () => {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
     try {
       await page.goto(`${baseURL}/work`);
@@ -249,18 +254,36 @@ for (const viewport of [
       assert.deepEqual(await page.locator('.case-index').allInnerTexts(),
         ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10']);
       // Each case title is the heading right under the page title, so no heading level is skipped.
-      assert.equal(await page.getByRole('heading', { level: 2 }).count(), 10);
+      // The 11th level-2 heading names the list of titles.
+      assert.equal(await page.getByRole('heading', { level: 2 }).count(), 11);
       assert.equal(await page.getByRole('heading', { level: 2, name: 'Tax and benefits at one table' }).isVisible(), true);
       assert.equal(await page.getByTestId('card-case-yei').isVisible(), true);
 
-      const firstCaseToggle = page.getByTestId('button-toggle-case-tax-and-benefits');
-      assert.equal(await firstCaseToggle.getAttribute('aria-expanded'), 'true');
-      await firstCaseToggle.click();
-      assert.equal(await firstCaseToggle.getAttribute('aria-expanded'), 'false');
-      await firstCaseToggle.focus();
-      await page.keyboard.press('Enter');
-      assert.equal(await firstCaseToggle.getAttribute('aria-expanded'), 'true');
+      // Nov 29, 2026: hiring readers need what Graham did in every example, so no detail sits behind a toggle.
+      assert.equal(await page.locator('.cases [aria-expanded]').count(), 0);
+      assert.equal(await page.getByRole('heading', { level: 3, name: 'What I did' }).count(), 10);
+      for (const heading of await page.getByRole('heading', { level: 3, name: 'What I did' }).all()) {
+        assert.equal(await heading.isVisible(), true);
+      }
       assert.equal(await page.getByText('Free tax sites and benefits offices served the same families, but separately and often months apart.').isVisible(), true);
+
+      // The list of titles links to all 10 examples, in page order.
+      const index = page.getByTestId('nav-work-index');
+      assert.equal(await index.getByRole('heading', { level: 2, name: 'On this page' }).isVisible(), true);
+      const hrefs = await index.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+      const ids = await page.locator('ol.cases > li').evaluateAll((cards) => cards.map((card) => `#case-${card.dataset.caseId}`));
+      assert.deepEqual(hrefs, ids);
+      const indexBox = await index.boundingBox();
+      const firstCardBox = await page.getByTestId('card-case-tax-and-benefits').boundingBox();
+      if (viewport.label === 'phone') {
+        assert.ok(indexBox.y + indexBox.height <= firstCardBox.y, 'on a phone the list sits above the first example');
+      } else {
+        assert.ok(indexBox.x > firstCardBox.x + firstCardBox.width, 'on desktop the list sits to the right of the examples');
+        await page.getByTestId('card-case-yei').scrollIntoViewIfNeeded();
+        await page.waitForFunction(() => document.querySelector('[data-testid="link-index-yei"]').getAttribute('aria-current') === 'location');
+        const stuck = await index.boundingBox();
+        assert.ok(stuck.y >= 0 && stuck.y < 200, 'on desktop the list stays in view while the reader scrolls');
+      }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
         `Work must not scroll sideways at ${viewport.width}px`);
     } finally {
@@ -285,6 +308,7 @@ const FRAGMENT_ENTRIES = [
   { label: 'Tools by address', path: '/tools#software', target: 'software' },
   { label: 'Tools by link', path: '/tools', link: 'link-tools-software', target: 'software' },
   { label: 'Work by address', path: '/work#case-yei', target: 'case-yei' },
+  { label: 'Work by link', path: '/work', link: 'link-index-chop', target: 'case-chop' },
 ];
 
 for (const width of [320, 390, 768, 1280]) {

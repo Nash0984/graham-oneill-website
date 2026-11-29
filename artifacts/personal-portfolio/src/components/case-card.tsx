@@ -1,20 +1,20 @@
-import { useId, useState } from 'react';
-import { Plus } from 'lucide-react';
 import { LinkLabelWithArrow } from '@/components/link-label-with-arrow';
 import type { CaseStudy } from '@/data/cases';
 
 /** Case numbers show as two digits: 01, 02 and so on. */
 const CASE_NUMBER_DIGITS = 2;
 
-export function CaseCard({ c, index, defaultOpen = false }: { c: CaseStudy; index: number; defaultOpen?: boolean }) {
-  const [open, setOpen] = useState(defaultOpen);
-  const panelId = useId();
+export function caseNumber(index: number) {
+  return String(index + 1).padStart(CASE_NUMBER_DIGITS, '0');
+}
 
+/** One Work example, shown whole. Every reader needs what I did, so nothing is behind a toggle. */
+export function CaseCard({ c, index }: { c: CaseStudy; index: number }) {
   return (
-    <li className={`case accent-${c.accent} ${open ? 'is-open' : ''}`} data-testid={`card-case-${c.id}`}>
+    <li className={`case accent-${c.accent}`} data-case-id={c.id} data-testid={`card-case-${c.id}`}>
       <article aria-labelledby={`case-${c.id}`}>
         <div className="case-top">
-          <span className="case-index" aria-hidden="true">{String(index + 1).padStart(CASE_NUMBER_DIGITS, '0')}</span>
+          <span className="case-index" aria-hidden="true">{caseNumber(index)}</span>
           <div className="case-main">
             <p className="case-kicker">{c.kicker}</p>
             <h2 id={`case-${c.id}`}>{c.title}</h2>
@@ -26,19 +26,7 @@ export function CaseCard({ c, index, defaultOpen = false }: { c: CaseStudy; inde
             )}
           </div>
         </div>
-        <button
-          type="button"
-          className="case-toggle"
-          aria-expanded={open}
-          aria-controls={panelId}
-          onClick={() => setOpen((v) => !v)}
-          data-testid={`button-toggle-case-${c.id}`}
-        >
-          <Plus className="case-toggle-icon" aria-hidden="true" size={18} />
-          {open ? 'Hide details' : 'Context, what I did and outcome'}
-          <span className="sr-only"> for {c.title}</span>
-        </button>
-        <div id={panelId} className="case-details" hidden={!open}>
+        <div className="case-details">
           <div className="case-cols">
             <section>
               <h3>Context</h3>
