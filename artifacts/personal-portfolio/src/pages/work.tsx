@@ -1,13 +1,23 @@
-import { Link } from 'wouter';
+import { useEffect } from 'react';
+import { Link, useLocation } from 'wouter';
 import { CASES, CASE_GROUPS } from '@/data/cases';
 import { CaseCard } from '@/components/case-card';
-import { JawnName } from '@/components/jawn-name';
-import { SoftwareAtlas } from '@/components/software-atlas';
 
 /** Cases in page order: by group, then by their order in CASES. Numbers run 1 to 10 down the page. */
 const ORDERED = CASE_GROUPS.flatMap((g) => CASES.filter((c) => c.group === g.id));
 
 export default function Work() {
+  const [, navigate] = useLocation();
+  // The software moved to the Tools page on Nov 29, 2026; older links to /work#software follow it there.
+  useEffect(() => {
+    const followSoftware = () => {
+      if (window.location.hash === '#software') navigate('/tools#software', { replace: true });
+    };
+    followSoftware();
+    window.addEventListener('hashchange', followSoftware);
+    return () => window.removeEventListener('hashchange', followSoftware);
+  }, [navigate]);
+
   return (
     <>
       <header className="page-head">
@@ -22,7 +32,6 @@ export default function Work() {
           {CASE_GROUPS.map((g) => (
             <a key={g.id} href={`#group-${g.id}`} data-testid={`link-jump-${g.id}`}>{g.title}</a>
           ))}
-          <a href="#software" data-testid="link-jump-software">Software</a>
         </nav>
       </header>
 
@@ -39,17 +48,6 @@ export default function Work() {
           </section>
         );
       })}
-
-      <section id="software" className="work-software" aria-labelledby="software-title">
-        <p className="eyebrow">Software</p>
-        <h2 id="software-title">From the policy work to the code</h2>
-        <div className="crosswalk">
-          <p><strong>Referrals from tax sites.</strong> I built consent into the tax-to-benefits screening path in <JawnName punctuation="." /> Agreeing to share information is separate from getting an estimate or enrolling.</p>
-          <p><strong>Quality control.</strong> I worked on ways to direct a reviewer’s attention without letting a score become a finding. The reviewer still checks the evidence.</p>
-          <p><strong>Explaining SNAP.</strong> I built a calculator that shows the rule and date behind a step, so a reviewer can see why an estimate changed.</p>
-        </div>
-        <SoftwareAtlas />
-      </section>
     </>
   );
 }

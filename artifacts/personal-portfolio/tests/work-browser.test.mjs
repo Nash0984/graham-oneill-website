@@ -266,9 +266,16 @@ for (const viewport of [
   });
 }
 
+// Each entry opens a page section through a fragment: by address, or by a jump link on the page.
+const FRAGMENT_ENTRIES = [
+  { label: 'Tools by address', path: '/tools#software', target: 'software' },
+  { label: 'Tools by link', path: '/tools', link: 'link-tools-software', target: 'software' },
+  { label: 'Work by link', path: '/work', link: 'link-jump-accuracy', target: 'group-accuracy' },
+];
+
 for (const width of [320, 390, 768, 1280]) {
   test(`fragment links remain below the header after delayed fonts at ${width}px`, async () => {
-    for (const entry of ['direct', 'jump']) {
+    for (const entry of FRAGMENT_ENTRIES) {
       const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
       let releaseFonts;
       const fontsAvailable = new Promise((resolveFonts) => { releaseFonts = resolveFonts; });
@@ -277,21 +284,21 @@ for (const width of [320, 390, 768, 1280]) {
           await fontsAvailable;
           await route.continue();
         });
-        await page.goto(`${baseURL}/work${entry === 'direct' ? '#software' : ''}`, { waitUntil: 'domcontentloaded' });
+        await page.goto(`${baseURL}${entry.path}`, { waitUntil: 'domcontentloaded' });
         await page.getByRole('heading', { level: 1 }).waitFor();
         await page.waitForFunction(() => document.fonts.status === 'loading');
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
-          `Work must reflow with fallback fonts at ${width}px`);
-        if (entry === 'jump') await page.getByTestId('link-jump-software').click();
+          `${entry.label} must reflow with fallback fonts at ${width}px`);
+        if (entry.link) await page.getByTestId(entry.link).click();
         releaseFonts();
         await page.evaluate(() => document.fonts.ready);
-        await page.waitForFunction(() => {
-          const target = document.getElementById('software').getBoundingClientRect();
+        await page.waitForFunction((id) => {
+          const target = document.getElementById(id).getBoundingClientRect();
           const header = document.querySelector('.site-header').getBoundingClientRect();
           return target.top >= header.bottom && target.top < window.innerHeight;
-        }, null, { timeout: 3_000 });
+        }, entry.target, { timeout: 3_000 });
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
-          `Work must reflow after fonts load at ${width}px`);
+          `${entry.label} must reflow after fonts load at ${width}px`);
       } finally {
         releaseFonts();
         await page.close();
@@ -299,6 +306,26 @@ for (const width of [320, 390, 768, 1280]) {
     }
   });
 }
+
+test('an older link to the software on Work opens it on the Tools page', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 900 }, reducedMotion: 'reduce' });
+  try {
+    await page.goto(`${baseURL}/work#software`);
+    await page.waitForURL(`${baseURL}/tools#software`);
+    assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'Tools you can run');
+    // The same link followed from inside Work changes only the fragment, so Work listens for it.
+    await page.goto(`${baseURL}/work`);
+    await page.evaluate(() => { window.location.hash = 'software'; });
+    await page.waitForURL(`${baseURL}/tools#software`);
+    await page.waitForFunction(() => {
+      const target = document.getElementById('software').getBoundingClientRect();
+      const header = document.querySelector('.site-header').getBoundingClientRect();
+      return target.top >= header.bottom && target.top < window.innerHeight;
+    }, null, { timeout: 3_000 });
+  } finally {
+    await page.close();
+  }
+});
 
 test('late fonts do not pull a visitor back after keyboard scrolling', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 900 }, reducedMotion: 'reduce' });
@@ -309,7 +336,7 @@ test('late fonts do not pull a visitor back after keyboard scrolling', async () 
       await fontsAvailable;
       await route.continue();
     });
-    await page.goto(`${baseURL}/work#software`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${baseURL}/tools#software`, { waitUntil: 'domcontentloaded' });
     await page.getByRole('heading', { level: 1 }).waitFor();
     await page.waitForFunction(() => window.scrollY > 0 && document.fonts.status === 'loading');
     await page.keyboard.press('Control+Home');
@@ -334,7 +361,7 @@ for (const width of [320, 390, 768, 1280]) {
     const page = await browser.newPage({ viewport: { width, height: 844 }, hasTouch: true, reducedMotion: 'reduce' });
     page.setDefaultTimeout(5_000);
     try {
-      await page.goto(`${baseURL}/work`);
+      await page.goto(`${baseURL}/tools`);
       const trigger = page.getByRole('button', { name: 'About JAWN', exact: true });
       await trigger.scrollIntoViewIfNeeded();
       // Late web fonts reflow the page and move the scroll position; settle before interacting.

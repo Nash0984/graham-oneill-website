@@ -24,7 +24,7 @@ export default function Resume() {
 
       <p className="summary">{resumeContent.summary}</p>
       <p>
-        Read my <Link href="/work">selected work and software notes</Link> for the decisions behind these roles,
+        Read my <Link href="/work">selected work</Link> and <Link href="/tools#software">software notes</Link> for the decisions behind these roles,
         links to the source material and examples you can try.
       </p>
 
