@@ -60,6 +60,8 @@ test('JAWN and the QC platform point to the tools that run their code', () => {
   assert.ok(byId.qc.tools.some((tool) => tool.href === '/tools/snap-payment-accuracy-check'));
   assert.equal(byId.vita.tools, undefined);
   assert.equal(byId.snap.tools, undefined);
+  // Each project with no tool here says why it does not run on the site.
+  assert.ok(BUILDS.every((build) => Boolean(build.tools) !== Boolean(build.notHereBecause)));
 });
 
 test('homepage keeps the approved headline and paths to work, resume and contact', () => {

@@ -34,12 +34,14 @@ export function checkHousehold({ householdSize, children, incomeCents, oldest, r
 const withPovertySource = (sources = []) => [...sources, AUTHORITY.povertyGuidelines.source];
 
 /** Builds the authority object JAWN's calculator reads, in whole dollars as JAWN uses them. */
-export function authorityFor(ruleSet, oldest) {
+export function authorityFor(ruleSet, oldest, householdSize = 2) {
   const programs = AUTHORITY.ruleSets[ruleSet].programs;
+  // A household of one person 65 or older has no one in the adult expansion group (ages 19 to 64).
+  const onlyOlder = householdSize === 1 && oldest === '65plus';
   const program = (entry) => (entry?.incomeLimitFplPct === undefined ? undefined : { incomeLimitFplPct: entry.incomeLimitFplPct });
   return {
     snap: oldest === 'under60' ? program(programs.snap) : { provenance: undefined },
-    medicaid: program(programs.medicaid),
+    medicaid: onlyOlder ? undefined : program(programs.medicaid),
     chip: program(programs.chip),
     ohepLiheap: program(programs.liheap),
     ssi: undefined,
@@ -47,11 +49,12 @@ export function authorityFor(ruleSet, oldest) {
 }
 
 /** The program as the site names it, and the entry in screening-authority.json behind it. */
-function describe(program, ruleSet, oldest) {
+function describe(program, ruleSet, oldest, householdSize) {
   const programs = AUTHORITY.ruleSets[ruleSet].programs;
+  const onlyOlder = householdSize === 1 && oldest === '65plus';
   if (program === 'SNAP') return { id: 'snap', name: 'SNAP', entry: oldest === 'under60' ? programs.snap : AUTHORITY.snapOlderMember };
   if (program === 'CHIP') return { id: 'chip', name: 'CHIP, children’s coverage', entry: programs.chip };
-  if (program === 'Medicaid') return { id: 'medicaid', name: 'Medicaid', entry: programs.medicaid ?? programs.chip ?? AUTHORITY.ruleSets.federal.programs.medicaid };
+  if (program === 'Medicaid') return { id: 'medicaid', name: 'Medicaid', entry: onlyOlder ? AUTHORITY.medicaidOnlyOlderMember : programs.medicaid ?? programs.chip ?? AUTHORITY.ruleSets.federal.programs.medicaid };
   if (program === 'OHEP / LIHEAP') return { id: 'liheap', name: 'LIHEAP, home energy help', entry: programs.liheap };
   return { id: 'ssi', name: 'Supplemental Security Income (SSI)', entry: AUTHORITY.ssi };
 }
@@ -70,10 +73,10 @@ export function multiProgramScreen(input) {
       adults: [{ age }],
       hasElderlyMember: oldest === '65plus',
     },
-    { ...authorityFor(ruleSet, oldest), federalPovertyLevelAnnual: povertyCents / PERCENT },
+    { ...authorityFor(ruleSet, oldest, householdSize), federalPovertyLevelAnnual: povertyCents / PERCENT },
   );
   const programs = result.opportunities.map((opportunity) => {
-    const { id, name, entry } = describe(opportunity.program, ruleSet, oldest);
+    const { id, name, entry } = describe(opportunity.program, ruleSet, oldest, householdSize);
     const limitPct = entry?.incomeLimitFplPct;
     const hasLimit = limitPct !== undefined;
     const overLimit = opportunity.unavailableReason === 'screening income exceeds the approved income limit';

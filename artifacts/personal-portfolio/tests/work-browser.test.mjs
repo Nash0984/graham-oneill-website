@@ -490,8 +490,9 @@ test('the SNAP payment accuracy check works the sample case and a visitor’s ca
   try {
     await page.goto(`${baseURL}/tools/snap-payment-accuracy-check`);
     await page.getByTestId('text-finding').filter({ hasText: 'Overissuance of $162.' }).waitFor();
-    await page.getByTestId('text-counts').filter({ hasText: 'over the $59 threshold for fiscal year 2027' }).waitFor();
+    await page.getByTestId('text-counts').filter({ hasText: 'once the budget month comparison below confirms the amount' }).waitFor();
     await page.getByTestId('button-budget-month-same').click();
+    await page.getByTestId('text-counts').filter({ hasText: 'It counts toward the payment error rate: it is over the $59 threshold for fiscal year 2027.' }).waitFor();
     await page.getByTestId('text-comparison-two').filter({ hasText: 'the amount above stands' }).waitFor();
     // $59 over the $437 correct amount is at the threshold, so it does not count.
     await page.getByTestId('input-issued').fill('496');
@@ -503,8 +504,14 @@ test('the SNAP payment accuracy check works the sample case and a visitor’s ca
     await page.getByTestId('input-earned').fill('x');
     await page.getByRole('alert').filter({ hasText: 'Enter whole dollars' }).waitFor();
     assert.equal(await page.getByTestId('input-earned').getAttribute('aria-invalid'), 'true');
+    // Medical costs entered, then the earned field left invalid, then No: the page must keep working.
     await page.getByTestId('button-elderly-or-disabled-yes').click();
-    await page.getByTestId('input-medical').waitFor();
+    await page.getByTestId('input-medical').fill('100');
+    await page.getByTestId('input-earned').fill('x');
+    await page.getByTestId('button-elderly-or-disabled-no').click();
+    await page.getByTestId('input-earned').fill('2300');
+    await page.getByTestId('text-finding').filter({ hasText: 'Underissuance of $137.' }).waitFor();
+    await page.getByTestId('button-elderly-or-disabled-yes').click();
     await page.getByTestId('button-reset-sample').click();
     await page.getByTestId('text-finding').filter({ hasText: 'Overissuance of $162.' }).waitFor();
     assert.ok(await page.locator('a[href="https://www.fns.usda.gov/snap/qc/ett"]').count() > 0, 'the threshold links to the USDA table');

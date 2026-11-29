@@ -57,7 +57,7 @@ export default function Tools() {
       </ul>
       <p>
         The tools run code from <JawnName /> and my quality control review platform. Read about those projects, and two
-        that need a server, on <Link href="/software" data-testid="link-tools-software">Software I’ve built</Link>.
+        others, on <Link href="/software" data-testid="link-tools-software">Software I’ve built</Link>.
       </p>
     </>
   );

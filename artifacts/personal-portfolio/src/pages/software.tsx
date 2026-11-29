@@ -10,8 +10,8 @@ export default function Software() {
         <h1>Software I’ve built</h1>
         <p className="lede">
           Four projects for benefits and tax programs. Parts of <JawnName /> and my quality control review platform run
-          on my <Link href="/tools">Tools</Link> page. The other two need a server and a database, so they don’t run on
-          this site.
+          on my <Link href="/tools">Tools</Link> page. Each entry says what it is not, and why the other two don’t run
+          here.
         </p>
       </header>
       <ul className="software-list">
@@ -28,7 +28,7 @@ export default function Software() {
                 ))}.
               </p>
             ) : (
-              <p className="software-runs">Doesn’t run on this site: it needs a server and a database.</p>
+              <p className="software-runs">Not on this site. {build.notHereBecause}</p>
             )}
             <h3>What it is not</h3>
             <ul className="software-boundary">

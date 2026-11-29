@@ -160,8 +160,8 @@ export default function StateCostShare() {
             {`The State share is 0% below a 6% error rate, 5% from 6%, 10% from 8% and 15% from 10%. The lines mark ${input.rate2025Percent}% for fiscal year 2025 and ${input.rate2026Percent}% for 2026.`}
           </ShareChart>
           <ul className="screen-key">
-            <li><span className="screen-swatch share-swatch-2025" aria-hidden="true" />Fiscal year 2025 rate: {input.rate2025Percent}%</li>
-            <li><span className="screen-swatch share-swatch-2026" aria-hidden="true" />Fiscal year 2026 rate: {input.rate2026Percent}%</li>
+            <li><span className="screen-swatch share-swatch-2025" aria-hidden="true" />Solid line: fiscal year 2025 rate, {input.rate2025Percent}%</li>
+            <li><span className="screen-swatch share-swatch-2026" aria-hidden="true" />Dashed line: fiscal year 2026 rate, {input.rate2026Percent}%</li>
           </ul>
         </figure>
         <p className="screen-source">Source: <SourceLink source={LINKS.statute} />, subparagraph (B)(i) and (ii); <SourceLink source={LINKS.publicLaw} />.</p>

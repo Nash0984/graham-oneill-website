@@ -25,5 +25,5 @@ export const POVERTY_SOURCE: Source | { label: string; url: string };
 export const SAMPLE_HOUSEHOLD: ScreenHousehold;
 export function povertyGuidelineCents(size: number): number;
 export function checkHousehold(household: ScreenHousehold): void;
-export function authorityFor(ruleSet: RuleSetId, oldest: AgeGroup): unknown;
+export function authorityFor(ruleSet: RuleSetId, oldest: AgeGroup, householdSize?: number): unknown;
 export function multiProgramScreen(household: ScreenHousehold): ScreenResult;

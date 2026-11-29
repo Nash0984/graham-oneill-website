@@ -438,8 +438,9 @@ p, li { max-width: var(--measure); }
 .share-mark-2025, .share-mark-2026 { stroke-width: 3; }
 .share-mark-2025 { stroke: var(--rust); stroke-dasharray: none; }
 .share-mark-2026 { stroke: var(--ink); stroke-dasharray: 4 4; }
-.share-swatch-2025 { background: var(--rust); }
-.share-swatch-2026 { background: var(--ink); }
+.share-swatch-2025, .share-swatch-2026 { width: 1.6rem; height: 0; border-radius: 0; vertical-align: .3rem; }
+.share-swatch-2025 { border-top: 3px solid var(--rust); }
+.share-swatch-2026 { border-top: 3px dashed var(--ink); }
 .program-results { display: grid; gap: 1rem; margin: 1rem 0; padding: 0; list-style: none; }
 @media (min-width: 48em) { .program-results { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .program-result { padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--rule); border-left: 6px solid var(--control-border); border-radius: var(--radius); }

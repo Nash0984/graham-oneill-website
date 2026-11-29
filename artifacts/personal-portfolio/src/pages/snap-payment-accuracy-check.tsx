@@ -46,6 +46,9 @@ function findingSentence(result: ReturnType<typeof paymentAccuracyCheck>) {
 function countsSentence(result: ReturnType<typeof paymentAccuracyCheck>) {
   if (result.findingCode === 1) return 'Nothing counts toward the payment error rate.';
   if (result.findingCode === 4) return 'An ineligible case always counts toward the payment error rate, whatever the amount.';
+  if (result.countsAsError && result.comparisonII === 'required') {
+    return `It is over the ${money(result.thresholdCents)} threshold for fiscal year ${REVIEW.fiscalYear}. It counts toward the payment error rate once the budget month comparison below confirms the amount.`;
+  }
   return result.countsAsError
     ? `It counts toward the payment error rate: it is over the ${money(result.thresholdCents)} threshold for fiscal year ${REVIEW.fiscalYear}.`
     : `It does not count toward the payment error rate: it is at or under the ${money(result.thresholdCents)} threshold for fiscal year ${REVIEW.fiscalYear}.`;
@@ -87,7 +90,8 @@ export default function SnapPaymentAccuracyCheck() {
     setTexts(nextTexts);
     setErrors(read.errors);
     if (read.review) setReview(read.review);
-    else setReview((current) => ({ ...current, ...choices }));
+    // Medical costs count only for a household with someone elderly or disabled, so No clears them here too.
+    else setReview((current) => ({ ...current, ...choices, medicalCents: choices.elderlyOrDisabled ? current.medicalCents : 0 }));
   };
   const choices = { householdSize: review.householdSize, elderlyOrDisabled: review.elderlyOrDisabled, sameInBudgetMonth: review.sameInBudgetMonth };
   const result = useMemo(() => paymentAccuracyCheck(review), [review]);
@@ -100,7 +104,7 @@ export default function SnapPaymentAccuracyCheck() {
         <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
         <h1>SNAP payment accuracy check</h1>
         <p className="lede">
-          Review a SNAP case the way a federal quality control reviewer does: work the benefit again from the
+          Review a SNAP case the way a quality control reviewer does: work the benefit again from the
           verified facts, compare it with what the agency issued, and see whether the difference counts toward
           the State’s payment error rate.
         </p>

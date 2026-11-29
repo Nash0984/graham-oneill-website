@@ -51,6 +51,10 @@
       }
     }
   },
+  "medicaidOnlyOlderMember": {
+    "unknownBecause": "The 138% adult group covers people 19 to 64. People 65 or older qualify through other Medicaid groups with their own income and resource tests.",
+    "sources": [{ "label": "42 U.S.C. 1396a(a)(10)(A)(i)(VIII)", "url": "https://www.govinfo.gov/link/uscode/42/1396a?type=usc&year=mostrecent&link-type=html" }]
+  },
   "ssi": { "unknownBecause": "SSI has its own income and resource tests, which are not a share of the poverty guideline. JAWN emits no SSI figure." },
   "snapOlderMember": { "unknownBecause": "A household with someone 60 or older skips the gross income test. Its net income decides, after deductions this screen does not ask about.", "sources": [{ "label": "7 CFR 273.9(a)", "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(a)" }] }
 }

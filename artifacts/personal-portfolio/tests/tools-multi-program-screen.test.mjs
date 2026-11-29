@@ -40,7 +40,10 @@ test('someone 65 or older adds SSI as unknown and leaves SNAP to the net income 
   assert.equal(byId.ssi.availability, 'unknown');
   assert.equal(byId.snap.availability, 'unknown');
   assert.match(byId.snap.unknownBecause, /60 or older/);
-  assert.equal(byId.medicaid.limitCents, 2202480, '138% of $15,960');
+  assert.equal(byId.medicaid.availability, 'unknown', 'the 138% adult group covers ages 19 to 64');
+  assert.match(byId.medicaid.unknownBecause, /19 to 64/);
+  const couple = multiProgramScreen({ householdSize: 2, children: 0, incomeCents: 2_000_000, oldest: '65plus', ruleSet: 'pennsylvania' });
+  assert.equal(couple.programs.find((program) => program.id === 'medicaid').limitCents, 2986320, 'a younger member can still be in the adult group: 138% of $21,640');
 });
 
 test('the screen refuses a household it cannot work', () => {

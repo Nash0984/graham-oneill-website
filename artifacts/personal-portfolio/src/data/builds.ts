@@ -16,6 +16,8 @@ export interface Build {
   boundary: string[];
   /** The tools on this site that run a piece of this project's code. */
   tools?: { label: string; href: string }[];
+  /** Why a project with no tool here does not run on this site. */
+  notHereBecause?: string;
   sources: BuildSource[];
   href?: string;
   linkLabel?: string;
@@ -71,6 +73,7 @@ export const BUILDS: Build[] = [
       { label: 'Site and volunteer operations', href: `${JAWN}/artifacts/jawn-vita-efile-diy/server/compliance/operations.routes.ts#L1-L371` },
       { label: 'Transmission client and its gaps', href: `${JAWN}/artifacts/jawn-vita-efile-diy/server/filing/mefTransmission.service.ts#L1-L627` },
     ],
+    notHereBecause: 'Its consent, signature and queue steps read and write a database, so it needs a server.',
   },
   {
     id: 'qc',
@@ -115,5 +118,6 @@ export const BUILDS: Build[] = [
       { label: 'Dated rule selection', href: `${SNAP}/src/calculation/snapRules.js#L1-L82` },
       { label: '26 calculation tests', href: `${SNAP}/tests/calculation.test.js#L1-L145` },
     ],
+    notHereBecause: 'The SNAP screen in the tax credits and benefits screening already works the same benefit, with the worksheet from my quality control review platform.',
   },
 ];
