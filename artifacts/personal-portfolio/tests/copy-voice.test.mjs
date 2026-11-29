@@ -24,6 +24,12 @@ test('portfolio narrative uses first person and keeps the approved positioning',
   const figure = home.slice(home.indexOf('stat-figure'), home.indexOf('</h3>', home.indexOf('stat-figure')));
   assert.ok(figure.indexOf('c.figure.num') < figure.indexOf('c.figure.label') && figure.indexOf('c.figure.label') < figure.indexOf('c.title'),
     'each Home card shows its number, then the words for it, then the title');
+  // Nov 29, 2026: Graham asked that the line say "tax and benefit navigators".
+  const cases = readFileSync(new URL('../src/data/cases.ts', import.meta.url), 'utf8');
+  assert.match(cases, /label: `tax and benefit navigators in /);
+  for (const file of ['../src/data/resume-data.json', '../src/data/resume-evidence.json']) {
+    assert.match(readFileSync(new URL(file, import.meta.url), 'utf8'), /\{\{claim:results\.navigator-count\}\} tax and benefit navigators/);
+  }
   assert.doesNotMatch(home, /<SoftwareAtlas \/>/);
   for (const id of FEATURED_CASE_IDS) assert.ok(CASES.some((c) => c.id === id), `featured case ${id} exists on Work`);
   assert.doesNotMatch(home, /className="actions stagger"/);

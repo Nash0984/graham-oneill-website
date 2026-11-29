@@ -27,7 +27,7 @@ export const CASES: CaseStudy[] = [
     title: 'Tax and benefits at one table',
     figure: {
       num: claimText('results.navigator-count'),
-      label: `navigators handling benefits and tax returns in ${claimText('results.navigator-jurisdictions')} Maryland jurisdictions in ${claimText('results.navigator-cohort-year')}`,
+      label: `tax and benefit navigators in ${claimText('results.navigator-jurisdictions')} Maryland jurisdictions in ${claimText('results.navigator-cohort-year')}`,
     },
     context: 'Free tax sites and benefits offices served the same families, but separately and often months apart.',
     did: [
