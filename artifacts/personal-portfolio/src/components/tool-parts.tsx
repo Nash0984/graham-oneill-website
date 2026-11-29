@@ -1,0 +1,148 @@
+// Parts the tool pages share: step headings, source links, the line-by-line table, segmented choices and
+// typed amount fields. Each tool keeps its own rules and copy; these only draw them the same way.
+import { useId, type ReactNode } from 'react';
+
+export interface Source { label: string; url: string; detail?: string | null }
+/** A worksheet line. `entered` marks an amount the visitor typed, which has no rule behind it. */
+export interface Line { label: string; cents: number; sources: Source[]; entered?: boolean }
+
+const CENTS_PER_DOLLAR = 100;
+const CENT_DIGITS = 2;
+
+/** Dollars from cents, with cents shown only when the amount has them. */
+export const money = (cents: number) =>
+  (cents / CENTS_PER_DOLLAR).toLocaleString('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: cents % CENTS_PER_DOLLAR === 0 ? 0 : CENT_DIGITS,
+  });
+
+export const peopleIn = (size: number) => `${size} ${size === 1 ? 'person' : 'people'}`;
+
+export function StepHeading({ id, number, children }: { id: string; number: number; children: string }) {
+  return (
+    <h2 id={id} className="screen-step-heading">
+      <span className="screen-number" aria-hidden="true">{number}</span>
+      <span className="sr-only">Step {number}: </span>
+      {children}
+    </h2>
+  );
+}
+
+/** A source as a link, with the part of it the line relies on. */
+export function SourceLink({ source }: { source: Source }) {
+  return (
+    <span className="screen-cite">
+      <a href={source.url}>{source.label}</a>
+      {source.detail ? `, ${source.detail}` : ''}
+    </span>
+  );
+}
+
+export function Sources({ sources, empty = 'Worked out from the lines above' }: { sources: Source[]; empty?: string }) {
+  if (sources.length === 0) return <>{empty}</>;
+  return <>{sources.map((source, index) => <span key={`${source.url}-${index}`}>{index > 0 ? '; ' : ''}<SourceLink source={source} /></span>)}</>;
+}
+
+export function LinesTable({ caption, lines }: { caption: string; lines: Line[] }) {
+  return (
+    <table className="tool-table">
+      <caption className="sr-only">{caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Line</th>
+          <th scope="col">Amount</th>
+          <th scope="col">Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        {lines.map((line) => (
+          <tr key={line.label}>
+            <td data-label="Line">{line.label}</td>
+            <td data-label="Amount">{money(line.cents)}</td>
+            <td data-label="Source">{line.entered ? 'Entered above' : <Sources sources={line.sources} />}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/** A segmented choice: one pressed button in a labeled group. */
+export function Choice<T extends string | number>({ label, options, value, onChange, testId }: {
+  label: string;
+  options: { value: T; label: string; disabled?: boolean }[];
+  value: T;
+  onChange: (value: T) => void;
+  testId: string;
+}) {
+  const id = useId();
+  return (
+    <div className="screen-field">
+      <p id={id} className="screen-field-label">{label}</p>
+      <div className="screen-segments" role="group" aria-labelledby={id}>
+        {options.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            className={`button ${value === option.value ? '' : 'secondary'}`}
+            aria-pressed={value === option.value}
+            disabled={option.disabled}
+            onClick={() => { onChange(option.value); }}
+            data-testid={`${testId}-${option.value}`}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** An amount the visitor types. The page keeps the text, so the field always shows what was typed. */
+export function AmountField({ label, hint, text, error, onChange, testId, unit = 'dollars', inputMode = 'numeric' }: {
+  label: string;
+  hint: string;
+  text: string;
+  error: string | null;
+  onChange: (text: string) => void;
+  testId: string;
+  unit?: 'dollars' | 'percent';
+  inputMode?: 'numeric' | 'decimal';
+}) {
+  const id = useId();
+  return (
+    <div className="screen-field">
+      <label htmlFor={id} className="screen-field-label">{label}</label>
+      <span className="screen-field-hint" id={`${id}-hint`}>{hint}</span>
+      <span className="screen-dollar">
+        {unit === 'dollars' && <span aria-hidden="true">$</span>}
+        <input
+          id={id}
+          inputMode={inputMode}
+          autoComplete="off"
+          aria-describedby={error ? `${id}-hint ${id}-error` : `${id}-hint`}
+          aria-invalid={error ? true : undefined}
+          value={text}
+          onChange={(event) => { onChange(event.target.value); }}
+          data-testid={testId}
+        />
+        {unit === 'percent' && <span aria-hidden="true">%</span>}
+      </span>
+      {error && <span className="screen-field-error" id={`${id}-error`} role="alert">{error}</span>}
+    </div>
+  );
+}
+
+/** Reads typed whole dollars as cents, or null when the text is not whole dollars from $0 to the maximum. */
+export function readDollars(text: string, maximumCents: number): number | null {
+  const digits = text.replace(/[$,\s]/g, '');
+  if (!/^\d{1,12}$/.test(digits)) return null;
+  const cents = Number(digits) * CENTS_PER_DOLLAR;
+  return cents <= maximumCents ? cents : null;
+}
+
+/** The page's short statement of what runs and what it leaves out. */
+export function ToolNotice({ children }: { children: ReactNode }) {
+  return <p className="screen-notice">{children}</p>;
+}

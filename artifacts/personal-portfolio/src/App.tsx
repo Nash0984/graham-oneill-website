@@ -6,15 +6,19 @@ import Home from '@/pages/home';
 import Work from '@/pages/work';
 import Writing from '@/pages/writing';
 import Tools from '@/pages/tools';
+import Software from '@/pages/software';
 import Resume from '@/pages/resume';
 import Contact from '@/pages/contact';
 import NotFound from '@/pages/not-found';
 import { usePageMeta } from '@/hooks/use-page-meta';
 import type { PORTFOLIO_METADATA } from '@/data/site';
 
-// The screening carries the copied qc_platform code and its rule files, so it loads in its own chunk when a
+// Each tool carries copied qc_platform or JAWN code and its rule files, so it loads in its own chunk when a
 // visitor opens it, and the other pages stay small.
 const TaxCreditsAndBenefitsScreening = lazy(() => import('@/pages/tax-credits-and-benefits-screening'));
+const MultiProgramScreen = lazy(() => import('@/pages/multi-program-screen'));
+const SnapPaymentAccuracyCheck = lazy(() => import('@/pages/snap-payment-accuracy-check'));
+const StateCostShare = lazy(() => import('@/pages/state-cost-share'));
 
 type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
 
@@ -23,6 +27,10 @@ const pages = {
   '/work': Work,
   '/tools': Tools,
   '/tools/tax-credits-and-benefits-screening': TaxCreditsAndBenefitsScreening,
+  '/tools/multi-program-screen': MultiProgramScreen,
+  '/tools/snap-payment-accuracy-check': SnapPaymentAccuracyCheck,
+  '/tools/state-cost-share': StateCostShare,
+  '/software': Software,
   '/writing': Writing,
   '/resume': Resume,
   '/contact': Contact,

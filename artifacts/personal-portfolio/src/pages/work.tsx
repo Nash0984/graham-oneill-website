@@ -34,10 +34,10 @@ function useCurrentCase() {
 export default function Work() {
   const [, navigate] = useLocation();
   const current = useCurrentCase();
-  // The software moved to the Tools page on Nov 29, 2026; older links to /work#software follow it there.
+  // The software moved off Work on Nov 29, 2026, and has its own page; older links to /work#software follow it there.
   useEffect(() => {
     const followSoftware = () => {
-      if (window.location.hash === '#software') navigate('/tools#software', { replace: true });
+      if (window.location.hash === '#software') navigate('/software', { replace: true });
     };
     followSoftware();
     window.addEventListener('hashchange', followSoftware);

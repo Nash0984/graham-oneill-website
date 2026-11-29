@@ -1,4 +1,4 @@
-// The tools run qc_platform's review code, copied unchanged into src/tools/rules-engine. These tests fail when a
+// The tools run qc_platform's review code and JAWN's screening calculator, copied unchanged into src/tools/rules-engine. These tests fail when a
 // file under src/tools drifts from the manifest, so a copied file cannot change without the manifest saying so.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -26,7 +26,7 @@ test('every file under src/tools matches the manifest', () => {
 test('the copied engine names its source repository and commit', () => {
   assert.deepEqual(
     Object.fromEntries(Object.entries(MANIFEST.sources).map(([folder, source]) => [folder, source.repository])),
-    { 'rules-engine/qc-platform': 'Nash0984/qc_platform' },
+    { 'rules-engine/qc-platform': 'Nash0984/qc_platform', 'rules-engine/jawn': 'Nash0984/jawnarch' },
   );
   for (const source of Object.values(MANIFEST.sources)) assert.match(source.commit, /^[0-9a-f]{40}$/);
 });

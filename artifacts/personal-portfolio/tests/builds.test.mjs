@@ -36,20 +36,30 @@ test('software copy keeps claim boundaries and avoids absolute guarantees', () =
   assert.doesNotMatch(text, /no double transmissions|never sending|in production|live service/i);
 });
 
-test('the software appears once, on Tools, and Home links to the tools', () => {
+test('the tools run on Tools and the software has its own page', () => {
   const home = readFileSync(new URL('../src/pages/home.tsx', import.meta.url), 'utf8');
   const work = readFileSync(new URL('../src/pages/work.tsx', import.meta.url), 'utf8');
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
-  // Nov 27, 2026: Graham chose a structure where each fact has one home and other pages link to it.
-  assert.doesNotMatch(home, /<SoftwareAtlas \/>/);
+  const software = readFileSync(new URL('../src/pages/software.tsx', import.meta.url), 'utf8');
   assert.match(home, /href="\/tools"/);
-  // Nov 29, 2026: Graham asked for one place for his software: the Tools page. Work stays about the programs he led.
-  assert.match(tools, /href="\/tools\/tax-credits-and-benefits-screening"/);
-  assert.match(tools, /id="software"/);
-  assert.match(tools, /<SoftwareAtlas \/>/);
-  assert.doesNotMatch(work, /SoftwareAtlas|id="software"|link-jump-software/);
-  // Older links to /work#software follow the section to the Tools page.
-  assert.match(work, /navigate\('\/tools#software', \{ replace: true \}\)/);
+  // Nov 29, 2026: Graham asked that the Tools page hold only tools a visitor can run ("Build all of it").
+  for (const path of ['tax-credits-and-benefits-screening', 'multi-program-screen', 'snap-payment-accuracy-check', 'state-cost-share']) {
+    assert.match(tools, new RegExp(`href: '/tools/${path}'`));
+  }
+  assert.match(tools, /href="\/software"/);
+  assert.match(software, /BUILDS\.map/);
+  assert.doesNotMatch(tools + work + home, /SoftwareAtlas|id="software"/);
+  // Older links to /work#software and /tools#software follow the software to its page.
+  assert.match(work, /navigate\('\/software', \{ replace: true \}\)/);
+  assert.match(tools, /navigate\('\/software', \{ replace: true \}\)/);
+});
+
+test('JAWN and the QC platform point to the tools that run their code', () => {
+  const byId = Object.fromEntries(BUILDS.map((build) => [build.id, build]));
+  assert.deepEqual(byId.jawn.tools.map((tool) => tool.href), ['/tools/multi-program-screen']);
+  assert.ok(byId.qc.tools.some((tool) => tool.href === '/tools/snap-payment-accuracy-check'));
+  assert.equal(byId.vita.tools, undefined);
+  assert.equal(byId.snap.tools, undefined);
 });
 
 test('homepage keeps the approved headline and paths to work, resume and contact', () => {

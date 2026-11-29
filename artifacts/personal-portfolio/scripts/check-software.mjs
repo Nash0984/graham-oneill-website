@@ -32,24 +32,23 @@ try {
       }
     });
     await page.goto(`${base}/tools#software`);
-    await page.locator('#software').scrollIntoViewIfNeeded();
-    await page.getByTestId('button-build-jawn').focus();
-    await page.keyboard.press('Enter');
-    assert.equal(await page.getByTestId('button-build-jawn').getAttribute('aria-pressed'), 'true');
-    for (const id of ['vita', 'qc', 'snap']) {
-      await page.getByTestId(`button-build-${id}`).click();
-      assert.equal(await page.getByTestId(`button-build-${id}`).getAttribute('aria-pressed'), 'true');
+    await page.waitForURL(`${base}/software`);
+    assert.equal(await page.locator('.software-entry').count(), 4, 'four projects on the Software page');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Software overflow ${width}`);
+    await page.screenshot({ path: `${output}/software-${width}.png`, fullPage: true });
+    await page.goto(`${base}/tools`);
+    assert.equal(await page.locator('.tool-card').count(), 4, 'four tools on the Tools page');
+    await page.screenshot({ path: `${output}/tools-${width}.png`, fullPage: true });
+    for (const [route, testId, text] of [
+      ['snap-payment-accuracy-check', 'text-finding', 'Overissuance of $162.'],
+      ['state-cost-share', 'text-share-2028', 'the State pays 15% of benefits, $150 million'],
+      ['multi-program-screen', 'result-snap', 'May be worth checking'],
+    ]) {
+      await page.goto(`${base}/tools/${route}`);
+      await page.getByTestId(testId).filter({ hasText: text }).waitFor();
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${route} overflow ${width}`);
+      await page.screenshot({ path: `${output}/${route}-${width}.png`, fullPage: true });
     }
-    assert.equal(await page.getByTestId('button-lens-try').count(), 0, 'no canned demos on the Tools page');
-    await page.getByTestId('button-lens-flow').click();
-    await page.getByTestId('button-flow-snap-rules').click();
-    await page.getByTestId('button-toggle-threads').focus();
-    await page.keyboard.press('Enter');
-    assert.equal(await page.getByTestId('button-toggle-threads').getAttribute('aria-expanded'), 'true');
-    await page.getByTestId('button-thread-workflow').click();
-    assert.equal(await page.getByTestId('button-thread-workflow').getAttribute('aria-pressed'), 'true');
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Tools overflow ${width}`);
-    await page.locator('#software').screenshot({ path: `${output}/software-${width}.png` });
     await page.goto(`${base}/`);
     await page.getByTestId('link-home-tools').waitFor();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Home overflow ${width}`);
@@ -88,7 +87,7 @@ try {
       assert.equal(await page.locator('h1').count(), 1, `${route} main heading`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${route} overflow ${width}`);
     }
-    console.log(`PASS ${width}px: build cards, keyboard selection, screening inputs, home/tools reflow`);
+    console.log(`PASS ${width}px: software page, four tools, screening inputs, home/tools reflow`);
     await page.close();
   }
   assert.deepEqual(failures, [], 'Browser errors or failed resources');

@@ -305,7 +305,7 @@ test('the Work introduction keeps a space before its link to how I lead', async 
 
 // Each entry opens a page section through a fragment: by address, or by a jump link on the page.
 const FRAGMENT_ENTRIES = [
-  { label: 'Tools by address', path: '/tools#software', target: 'software' },
+  { label: 'Software by address', path: '/software#software-snap', target: 'software-snap' },
   { label: 'Work by address', path: '/work#case-yei', target: 'case-yei' },
   { label: 'Work by link', path: '/work', link: 'link-index-chop', target: 'case-chop' },
 ];
@@ -344,21 +344,19 @@ for (const width of [320, 390, 768, 1280]) {
   });
 }
 
-test('an older link to the software on Work opens it on the Tools page', async () => {
+test('older links to the software on Work and Tools open the Software page', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 900 }, reducedMotion: 'reduce' });
   try {
     await page.goto(`${baseURL}/work#software`);
-    await page.waitForURL(`${baseURL}/tools#software`);
-    assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'Tools you can run');
+    await page.waitForURL(`${baseURL}/software`);
+    assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'Software I’ve built');
     // The same link followed from inside Work changes only the fragment, so Work listens for it.
     await page.goto(`${baseURL}/work`);
     await page.evaluate(() => { window.location.hash = 'software'; });
-    await page.waitForURL(`${baseURL}/tools#software`);
-    await page.waitForFunction(() => {
-      const target = document.getElementById('software').getBoundingClientRect();
-      const header = document.querySelector('.site-header').getBoundingClientRect();
-      return target.top >= header.bottom && target.top < window.innerHeight;
-    }, null, { timeout: 3_000 });
+    await page.waitForURL(`${baseURL}/software`);
+    await page.goto(`${baseURL}/tools#software`);
+    await page.waitForURL(`${baseURL}/software`);
+    assert.equal(await page.locator('.software-entry').count(), 4);
   } finally {
     await page.close();
   }
@@ -373,7 +371,7 @@ test('late fonts do not pull a visitor back after keyboard scrolling', async () 
       await fontsAvailable;
       await route.continue();
     });
-    await page.goto(`${baseURL}/tools#software`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${baseURL}/software#software-snap`, { waitUntil: 'domcontentloaded' });
     await page.getByRole('heading', { level: 1 }).waitFor();
     await page.waitForFunction(() => window.scrollY > 0 && document.fonts.status === 'loading');
     await page.keyboard.press('Control+Home');
@@ -479,6 +477,83 @@ test('the tax credits and benefits screening walks the sample family at phone wi
     await page.getByTestId('button-children-0').click();
     assert.equal(await page.getByTestId('button-filing-status-head_of_household').isDisabled(), true);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the screening overflows at 390px');
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
+test('the SNAP payment accuracy check works the sample case and a visitor’s case at phone width', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    await page.goto(`${baseURL}/tools/snap-payment-accuracy-check`);
+    await page.getByTestId('text-finding').filter({ hasText: 'Overissuance of $162.' }).waitFor();
+    await page.getByTestId('text-counts').filter({ hasText: 'over the $59 threshold for fiscal year 2027' }).waitFor();
+    await page.getByTestId('button-budget-month-same').click();
+    await page.getByTestId('text-comparison-two').filter({ hasText: 'the amount above stands' }).waitFor();
+    // $59 over the $437 correct amount is at the threshold, so it does not count.
+    await page.getByTestId('input-issued').fill('496');
+    await page.getByTestId('text-counts').filter({ hasText: 'does not count' }).waitFor();
+    await page.getByTestId('input-issued').fill('300');
+    await page.getByTestId('text-finding').filter({ hasText: 'Underissuance of $137.' }).waitFor();
+    await page.getByTestId('input-earned').fill('4000');
+    await page.getByTestId('text-finding').filter({ hasText: 'Ineligible.' }).waitFor();
+    await page.getByTestId('input-earned').fill('x');
+    await page.getByRole('alert').filter({ hasText: 'Enter whole dollars' }).waitFor();
+    assert.equal(await page.getByTestId('input-earned').getAttribute('aria-invalid'), 'true');
+    await page.getByTestId('button-elderly-or-disabled-yes').click();
+    await page.getByTestId('input-medical').waitFor();
+    await page.getByTestId('button-reset-sample').click();
+    await page.getByTestId('text-finding').filter({ hasText: 'Overissuance of $162.' }).waitFor();
+    assert.ok(await page.locator('a[href="https://www.fns.usda.gov/snap/qc/ett"]').count() > 0, 'the threshold links to the USDA table');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'no overflow at 390px');
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
+test('the State cost share works the national rate and a delayed start at phone width', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    await page.goto(`${baseURL}/tools/state-cost-share`);
+    await page.getByTestId('text-share-2028').filter({ hasText: 'the State pays 15% of benefits, $150 million' }).waitFor();
+    await page.getByTestId('text-start-year').filter({ hasText: 'starts in fiscal year 2028' }).waitFor();
+    await page.getByTestId('input-rate-2025').fill('14');
+    await page.getByTestId('text-start-year').filter({ hasText: 'starts in fiscal year 2029' }).waitFor();
+    await page.getByTestId('input-rate-2026').fill('7');
+    await page.getByTestId('text-share-2029').filter({ hasText: 'the State pays 5% of benefits, $50 million' }).waitFor();
+    await page.getByTestId('input-rate-2025').fill('101');
+    await page.getByRole('alert').filter({ hasText: 'fiscal year 2025 rate' }).waitFor();
+    assert.ok(await page.locator('a[href^="https://www.govinfo.gov/"]').count() > 0, 'the share links to the statute');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'no overflow at 390px');
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
+test('the multi-program screen compares federal and Pennsylvania rules at phone width', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    await page.goto(`${baseURL}/tools/multi-program-screen`);
+    await page.getByTestId('text-poverty').filter({ hasText: '132% of the $27,320 poverty guideline for 3 people' }).waitFor();
+    await page.getByTestId('result-snap').filter({ hasText: 'May be worth checking' }).waitFor();
+    await page.getByTestId('result-liheap').filter({ hasText: 'Close to the limit' }).waitFor();
+    await page.getByTestId('button-rule-set-federal').click();
+    await page.getByTestId('result-snap').filter({ hasText: 'Over the limit this screen uses' }).waitFor();
+    await page.getByTestId('result-medicaid').filter({ hasText: 'Unknown' }).waitFor();
+    await page.getByTestId('button-oldest-65plus').click();
+    await page.getByTestId('result-ssi').waitFor();
+    await page.getByTestId('button-household-size-1').click();
+    assert.equal(await page.getByTestId('button-children-0').getAttribute('aria-pressed'), 'true', 'children drop to fit the household');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'no overflow at 390px');
     assert.deepEqual(errors, []);
   } finally {
     await page.close();

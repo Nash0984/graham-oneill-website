@@ -1,5 +1,6 @@
 import { useId, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'wouter';
+import { AmountField, Choice, LinesTable, SourceLink, StepHeading, ToolNotice, money, peopleIn } from '@/components/tool-parts';
 import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY, SAMPLE_HOUSEHOLD, WAGE_CHOICES } from '@/tools/tax-credits-and-benefits-screening/sample-family.js';
 import {
   FILING_STATUSES,
@@ -10,26 +11,16 @@ import {
   taxReturn,
   type FilingStatus,
   type Household,
-  type Line,
   type PayPoint,
-  type Source,
 } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
 
 const CENTS_PER_DOLLAR = 100;
 const FULL_WIDTH = 100;
-const CENT_DIGITS = 2;
 const MAXIMUM_WAGES_CENTS = 10_000_000;
 const CHILD_COUNTS = [0, 1, 2, 3, 4, 5];
 const STEPS = ['The family', 'The tax credits', 'The refund and benefits', 'Benefits screening'];
 
-const money = (cents: number) =>
-  (cents / CENTS_PER_DOLLAR).toLocaleString('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: cents % CENTS_PER_DOLLAR === 0 ? 0 : CENT_DIGITS,
-  });
 const percentOf = (part: number, whole: number) => `${whole > 0 ? Math.max(0, Math.min(FULL_WIDTH, (part / whole) * FULL_WIDTH)) : 0}%`;
-const peopleIn = (size: number) => `${size} ${size === 1 ? 'person' : 'people'}`;
 
 /** The months after the refund arrives, as "Mar 2027" labels. */
 function monthsFrom(yearMonth: string, count: number) {
@@ -38,119 +29,14 @@ function monthsFrom(yearMonth: string, count: number) {
     .map((date) => date.toLocaleString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }));
 }
 
-function StepHeading({ id, number, children }: { id: string; number: number; children: string }) {
-  return (
-    <h2 id={id} className="screen-step-heading">
-      <span className="screen-number" aria-hidden="true">{number}</span>
-      <span className="sr-only">Step {number}: </span>
-      {children}
-    </h2>
-  );
-}
-
-/** A source as a link, with the part of it the line relies on. */
-function SourceLink({ source }: { source: Source }) {
-  return (
-    <span className="screen-cite">
-      <a href={source.url}>{source.label}</a>
-      {source.detail ? `, ${source.detail}` : ''}
-    </span>
-  );
-}
-
-function Sources({ sources }: { sources: Source[] }) {
-  if (sources.length === 0) return <>Worked out from the lines above</>;
-  return <>{sources.map((source, index) => <span key={`${source.url}-${index}`}>{index > 0 ? '; ' : ''}<SourceLink source={source} /></span>)}</>;
-}
-
-function LinesTable({ caption, lines }: { caption: string; lines: Line[] }) {
-  return (
-    <table className="tool-table">
-      <caption className="sr-only">{caption}</caption>
-      <thead>
-        <tr>
-          <th scope="col">Line</th>
-          <th scope="col">Amount</th>
-          <th scope="col">Source</th>
-        </tr>
-      </thead>
-      <tbody>
-        {lines.map((line) => (
-          <tr key={line.label}>
-            <td data-label="Line">{line.label}</td>
-            <td data-label="Amount">{money(line.cents)}</td>
-            <td data-label="Source"><Sources sources={line.sources} /></td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-/** A segmented choice: one pressed button in a labeled group. */
-function Choice<T extends string | number>({ label, options, value, onChange, testId }: {
-  label: string;
-  options: { value: T; label: string; disabled?: boolean }[];
-  value: T;
-  onChange: (value: T) => void;
-  testId: string;
-}) {
-  const id = useId();
-  return (
-    <div className="screen-field">
-      <p id={id} className="screen-field-label">{label}</p>
-      <div className="screen-segments" role="group" aria-labelledby={id}>
-        {options.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            className={`button ${value === option.value ? '' : 'secondary'}`}
-            aria-pressed={value === option.value}
-            disabled={option.disabled}
-            onClick={() => { onChange(option.value); }}
-            data-testid={`${testId}-${option.value}`}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** A whole-dollar amount the visitor types. The page keeps the text, so the field always shows what was typed. */
-function DollarField({ label, hint, text, error, onChange, testId }: { label: string; hint: string; text: string; error: string | null; onChange: (text: string) => void; testId: string }) {
-  const id = useId();
-  return (
-    <div className="screen-field">
-      <label htmlFor={id} className="screen-field-label">{label}</label>
-      <span className="screen-field-hint" id={`${id}-hint`}>{hint}</span>
-      <span className="screen-dollar">
-        <span aria-hidden="true">$</span>
-        <input
-          id={id}
-          inputMode="numeric"
-          autoComplete="off"
-          aria-describedby={error ? `${id}-hint ${id}-error` : `${id}-hint`}
-          aria-invalid={error ? true : undefined}
-          value={text}
-          onChange={(event) => { onChange(event.target.value); }}
-          data-testid={testId}
-        />
-      </span>
-      {error && <span className="screen-field-error" id={`${id}-error`} role="alert">{error}</span>}
-    </div>
-  );
-}
-
-type AmountField = 'wagesCents' | 'withheldCents' | 'rentCents' | 'childCareCents';
-const AMOUNT_FIELDS: { field: AmountField; label: string; hint: string; maximumCents: number; testId: string }[] = [
+type AmountKey = 'wagesCents' | 'withheldCents' | 'rentCents' | 'childCareCents';
+const AMOUNT_FIELDS: { field: AmountKey; label: string; hint: string; maximumCents: number; testId: string }[] = [
   { field: 'wagesCents', label: 'W-2 wages for 2026', hint: 'Box 1, all jobs, up to $100,000', maximumCents: MAXIMUM_WAGES_CENTS, testId: 'input-wages' },
   { field: 'withheldCents', label: 'Federal tax withheld', hint: 'Box 2, all jobs', maximumCents: MAXIMUM_WAGES_CENTS, testId: 'input-withheld' },
   { field: 'rentCents', label: 'Rent a month', hint: 'With utilities included', maximumCents: MAXIMUM_MONTHLY_COST_CENTS, testId: 'input-rent' },
   { field: 'childCareCents', label: 'Child care a month', hint: 'Paid so the parent can work', maximumCents: MAXIMUM_MONTHLY_COST_CENTS, testId: 'input-child-care' },
 ];
-type Texts = Record<AmountField, string>;
+type Texts = Record<AmountKey, string>;
 const textsFor = (household: Household): Texts => ({
   wagesCents: String(household.wagesCents / CENTS_PER_DOLLAR),
   withheldCents: String(household.withheldCents / CENTS_PER_DOLLAR),
@@ -160,8 +46,8 @@ const textsFor = (household: Household): Texts => ({
 
 /** Reads the typed amounts. Each field gets its own message; the household is null until every field reads. */
 function readForm(texts: Texts, choices: Pick<Household, 'filingStatus' | 'children'>) {
-  const errors: Partial<Record<AmountField, string>> = {};
-  const cents: Partial<Record<AmountField, number>> = {};
+  const errors: Partial<Record<AmountKey, string>> = {};
+  const cents: Partial<Record<AmountKey, number>> = {};
   for (const { field, maximumCents } of AMOUNT_FIELDS) {
     const digits = texts[field].replace(/[$,\s]/g, '');
     const value = /^\d{1,7}$/.test(digits) ? Number(digits) * CENTS_PER_DOLLAR : null;
@@ -172,7 +58,7 @@ function readForm(texts: Texts, choices: Pick<Household, 'filingStatus' | 'child
     errors.withheldCents = 'Tax withheld cannot be more than the wages.';
   }
   if (Object.keys(errors).length > 0) return { household: null, errors };
-  const household = { ...choices, ...(cents as Record<AmountField, number>) };
+  const household = { ...choices, ...(cents as Record<AmountKey, number>) };
   checkHousehold(household);
   return { household, errors };
 }
@@ -229,7 +115,7 @@ export default function TaxCreditsAndBenefitsScreening() {
   const sample = SAMPLE_HOUSEHOLD as Household;
   const [household, setHousehold] = useState<Household>(sample);
   const [texts, setTexts] = useState<Texts>(textsFor(sample));
-  const [errors, setErrors] = useState<Partial<Record<AmountField, string>>>({});
+  const [errors, setErrors] = useState<Partial<Record<AmountKey, string>>>({});
   const [consent, setConsent] = useState<'yes' | 'no' | null>(null);
 
   /** Applies new choices or typed amounts; the figures change only when every field reads. */
@@ -272,12 +158,12 @@ export default function TaxCreditsAndBenefitsScreening() {
           same visit, and I built the consent steps. This tool shows that visit with the rules behind each figure.
           Start with the sample family, or change the household and the figures follow.
         </p>
-        <p className="screen-notice">
+        <ToolNotice>
           A fictional family. My code runs in your browser on the federal rules for tax year {SAMPLE_FAMILY.taxYear} and
           the SNAP rules in force in {SAMPLE_FAMILY.filedMonthName}, for the 48 States and DC. It covers W-2 wages up
           to $100,000 and children under 17. It leaves out the Child and Dependent Care Credit, State taxes and State
           utility allowances. It is not a tax return or a benefits decision, and nothing you enter leaves this browser.
-        </p>
+        </ToolNotice>
       </header>
 
       <ol className="screen-path" aria-label="The four steps of the visit">
@@ -308,7 +194,7 @@ export default function TaxCreditsAndBenefitsScreening() {
               testId="button-children"
             />
             {AMOUNT_FIELDS.map(({ field, label, hint, testId }) => (
-              <DollarField
+              <AmountField
                 key={field}
                 label={label}
                 hint={hint}
