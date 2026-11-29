@@ -160,7 +160,7 @@ export default function TaxCreditsAndBenefitsScreening() {
         </p>
         <ToolNotice>
           A fictional family. My code runs in your browser on the federal rules for tax year {SAMPLE_FAMILY.taxYear} and
-          the SNAP rules in force in {SAMPLE_FAMILY.filedMonthName}, for the 48 States and DC. It covers W-2 wages up
+          the SNAP rules in force in {SAMPLE_FAMILY.filedMonthName}, for the 48 States and the District of Columbia. It covers W-2 wages up
           to $100,000 and children under 17. It leaves out the Child and Dependent Care Credit, State taxes and State
           utility allowances. It is not a tax return or a benefits decision, and nothing you enter leaves this browser.
         </ToolNotice>

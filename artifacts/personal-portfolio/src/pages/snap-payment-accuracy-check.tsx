@@ -104,9 +104,9 @@ export default function SnapPaymentAccuracyCheck() {
         <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
         <h1>SNAP payment accuracy check</h1>
         <p className="lede">
-          Review a SNAP case the way a quality control reviewer does: work the benefit again from the
-          verified facts, compare it with what the agency issued, and see whether the difference counts toward
-          the State’s payment error rate.
+          Review a SNAP case the way a quality control reviewer does. Work the benefit again from the verified
+          facts and compare it with what the agency issued. Then see whether the difference counts toward the
+          State’s payment error rate.
         </p>
         <p>
           The worksheet and the comparison are the code from my SNAP quality control review platform. Start with
@@ -115,7 +115,7 @@ export default function SnapPaymentAccuracyCheck() {
         </p>
         <ToolNotice>
           A fictional case. My code runs in your browser on the federal figures for fiscal year {REVIEW.fiscalYear}
-          {' '}({REVIEW.periodName}) for the 48 States and DC. It checks income and deductions only: it leaves out the
+          {' '}({REVIEW.periodName}) for the 48 States and the District of Columbia. It checks income and deductions only: it leaves out the
           non-financial tests, resources, a first month’s proration and State options, and it takes utilities as the
           amount you enter. It is not a quality control finding, and nothing you enter leaves this browser.
         </ToolNotice>

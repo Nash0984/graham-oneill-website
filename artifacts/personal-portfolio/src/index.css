@@ -464,3 +464,10 @@ p, li { max-width: var(--measure); }
 .software-boundary, .software-sources { margin: 0; padding-left: 1.2rem; list-style: disc; }
 .software-boundary li, .software-sources li { margin: .2rem 0; }
 .sources-note { color: var(--muted); font-size: .95rem; }
+
+/* Touch targets of at least 44 by 44 pixels (WCAG 2.5.5) without changing the layout: each small control gets a
+   larger invisible hit area around it. */
+.site-name, .jawn-context-trigger, .eyebrow a, .tool-card h2 a { position: relative; }
+.site-name::before, .jawn-context-trigger::before, .tool-card h2 a::before { content: ""; position: absolute; inset: -6px 0; }
+.jawn-context-trigger::before { inset: -6px; }
+.eyebrow a::before { content: ""; position: absolute; inset: -13px -4px; }
