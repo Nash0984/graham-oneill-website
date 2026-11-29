@@ -262,14 +262,36 @@ export const CLAIMS = {
     "career.vita-certification",
     "Current IRS VITA/TCE Advanced certification; first certified in 2016",
   ),
-  "career.ntuf-board": ownerClaim(
-    "career.ntuf-board",
-    "National Taxpayers Union Foundation, Taxpayers First advisory board (since 2023)",
-  ),
-  "career.nkcdc-board": ownerClaim(
-    "career.nkcdc-board",
-    "New Kensington Community Development Corporation, board president (since 2017)",
-  ),
+  "career.ntuf-board": {
+    ...ownerClaim(
+      "career.ntuf-board",
+      "National Taxpayers Union Foundation, Taxpayers First advisory board (since 2023)",
+    ),
+    sources: [
+      ownerSource,
+      {
+        type: "public_source",
+        label: "Taxpayers First advisory board",
+        url: "https://www.taxpayers-first.org/advisory-board",
+        scope: "Lists him on the advisory board; the 2023 start is owner-reported.",
+      },
+    ],
+  },
+  "career.nkcdc-board": {
+    ...ownerClaim(
+      "career.nkcdc-board",
+      "New Kensington Community Development Corporation, board president (since 2017)",
+    ),
+    sources: [
+      ownerSource,
+      {
+        type: "public_source",
+        label: "Generocity, Power Moves, July 14, 2017",
+        url: "https://generocity.org/philly/2017/07/14/power-moves-stacy-holland-lenfest-foundation",
+        scope: "Names him as the board president in July 2017; how long he held the role is owner-reported.",
+      },
+    ],
+  },
   "results.sunbucks-households": publicClaim(
     "results.sunbucks-households",
     "170,700",
