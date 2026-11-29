@@ -17,6 +17,7 @@ export const PUBLICATIONS: Entry[] = [
   },
   {
     title: 'From Lag to Leap',
+    href: 'https://www.ntu.org/foundation/detail/from-lag-to-leap-a-roadmap-for-successful-irs-modernization',
     meta: 'National Taxpayers Union Foundation, June 5, 2024 · Credited as a Taxpayers First advisory board member',
   },
   {
@@ -31,10 +32,12 @@ export const PUBLICATIONS: Entry[] = [
   },
   {
     title: 'Alternative Tax-Refund Products: A VITA Program Opportunity?',
+    href: 'https://web.archive.org/web/20230307071526/https://prosperitynow.org/resources/alternative-tax-refund-products',
     meta: 'Prosperity Now, 2022 · Author',
   },
   {
     title: 'VITA Programs Help Us Tackle the EITC Participation Gap',
+    href: 'https://web.archive.org/web/20220128145114/https://prosperitynow.org/blog/vita-programs-help-us-tackle-eitc-participation-gap',
     meta: 'Prosperity Now blog, January 27, 2022 · Author',
   },
   {
@@ -52,6 +55,7 @@ export const PUBLICATIONS: Entry[] = [
 export const COMMITTEES: Entry[] = [
   {
     title: 'IRS Electronic Tax Administration Advisory Committee',
+    href: 'https://www.irs.gov/tax-professionals/biographies-of-the-electronic-tax-administration-advisory-committee-etaac-members',
     meta: `Member, State/Government Subgroup · ${claimText('career.etac-start')} to present, term through ${claimText('career.etac-term-end')}`,
     extra: {
       prefix: ' · ',
@@ -59,7 +63,11 @@ export const COMMITTEES: Entry[] = [
       href: 'https://www.irs.gov/newsroom/irs-electronic-tax-administration-advisory-committee-selects-10-new-members',
     },
   },
-  { title: 'National Taxpayers Union Foundation, Taxpayers First advisory board', meta: 'Member since January 2023' },
+  {
+    title: 'National Taxpayers Union Foundation, Taxpayers First advisory board',
+    href: 'https://www.taxpayers-first.org/advisory-board',
+    meta: 'Member since January 2023',
+  },
   { title: 'IRS Direct File national stakeholder committees', meta: 'Subject matter experts and outreach committees, while at Prosperity Now' },
   {
     title: 'Taxpayer Opportunity Network',
@@ -67,6 +75,7 @@ export const COMMITTEES: Entry[] = [
   },
   {
     title: 'Free Tax Preparation Roundtable',
+    href: 'https://taxroundtable.groups.io/g/main',
     meta: `Owner and administrator of a national email list for free tax preparation practitioners, active since ${claimText('career.practitioner-network-ownership', 'listSince')}`,
   },
   { title: 'New Kensington Community Development Corporation', meta: claimText('career.nkcdc-board') },
@@ -83,20 +92,44 @@ export const TALKS: Entry[] = [
     title: 'Prosperity Now Summit, September 2022',
     meta: 'Presentation on alternative tax-refund products, with the CASH Campaign of Maryland, the Women’s Foundation of Arkansas and Baltimore County Public Library',
   },
-  { title: 'Vox, July 29, 2021', meta: 'Quoted on the Child Tax Credit sign-up portal' },
-  { title: 'Philadelphia Inquirer, July 21, 2021', meta: 'Quoted on the Child Tax Credit for people who don’t usually file a return' },
+  {
+    title: 'Vox, July 29, 2021',
+    href: 'https://www.vox.com/22588701/child-tax-credit-accessibility-irs-portal',
+    meta: 'Quoted on the Child Tax Credit sign-up portal',
+  },
+  {
+    title: 'Philadelphia Inquirer, July 21, 2021',
+    href: 'https://www.inquirer.com/life/child-tax-credit-american-rescue-plan-irs-taxpayers-childhood-poverty-20210721.html',
+    meta: 'Quoted on the Child Tax Credit for people who don’t usually file a return',
+  },
   { title: 'KYW Newsradio, July 15, 2021', meta: 'Interview on the expanded Child Tax Credit' },
   {
     title: 'Pennsylvania Capital-Star, June 28, 2021',
     href: 'https://penncapital-star.com/government-politics/with-thousands-eligible-philly-mayor-kenney-schools-chief-hite-urge-city-parents-to-claim-child-tax-credit',
     meta: 'Quoted on Child Tax Credit town halls with Rep. Dwight Evans and Sen. Vincent Hughes',
   },
-  { title: 'Philadelphia Tribune, June 2021', meta: 'Quoted on the Child Tax Credit' },
+  {
+    title: 'Philadelphia Tribune, June 2021',
+    href: 'https://www.phillytrib.com/news/local_news/residents-urged-to-claim-child-tax-credit/article_cf168b19-ebfa-5abb-8945-c3d27dfb1b54.html',
+    meta: 'Quoted on the Child Tax Credit',
+  },
   {
     title: 'Code for America’s media voice for virtual VITA, 2020 to 2021',
     meta: 'Local television interviews in five cities on filing free tax returns online',
   },
-  { title: 'Business Wire, August 4, 2020', meta: 'Quoted on stimulus payments' },
-  { title: 'The Morning Call, July 13, 2020', meta: 'Quoted on the GetYourRefund partnership: “Code for America came in big for us.”' },
-  { title: 'Senator Vincent Hughes, March 28, 2020', meta: 'Named as the contact for Campaign for Working Families’ virtual free tax filing test' },
+  {
+    title: 'Business Wire, August 4, 2020',
+    href: 'https://www.businesswire.com/news/home/20200804005723/en/There-Are-Nearly-%24337-Million-Outstanding-Stimulus-Payments-for-Pennsylvania-Residents',
+    meta: 'Quoted on stimulus payments',
+  },
+  {
+    title: 'The Morning Call, July 13, 2020',
+    href: 'https://www.mcall.com/2020/07/13/with-tax-day-approaching-new-website-helps-people-tap-billions-in-credits-that-often-go-unclaimed/',
+    meta: 'Quoted on the GetYourRefund partnership: “Code for America came in big for us.”',
+  },
+  {
+    title: 'Senator Vincent Hughes, March 28, 2020',
+    href: 'https://www.senatorhughes.com/the-coronavirus-pushes-the-tax-deadline-to-july-15',
+    meta: 'Named as the contact for Campaign for Working Families’ virtual free tax filing test',
+  },
 ];
