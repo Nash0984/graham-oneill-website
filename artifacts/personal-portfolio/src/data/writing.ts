@@ -78,7 +78,11 @@ export const COMMITTEES: Entry[] = [
     href: 'https://taxroundtable.groups.io/g/main',
     meta: `Owner and administrator of a national email list for free tax preparation practitioners, active since ${claimText('career.practitioner-network-ownership', 'listSince')}`,
   },
-  { title: 'New Kensington Community Development Corporation', meta: claimText('career.nkcdc-board') },
+  {
+    title: 'New Kensington Community Development Corporation',
+    href: 'https://generocity.org/philly/2017/07/14/power-moves-stacy-holland-lenfest-foundation',
+    meta: claimText('career.nkcdc-board'),
+  },
 ];
 
 /** Newest first. Entries without a link name the outlet and date so a reader can find them. */
