@@ -38,18 +38,20 @@ test('software copy keeps claim boundaries and avoids absolute guarantees', () =
   assert.doesNotMatch(text, /no double transmissions|never sending|in production|live service/i);
 });
 
-test('the software appears once, on Work, and Home links to the tools', () => {
+test('the software appears once, on Tools, and Home links to the tools', () => {
   const home = readFileSync(new URL('../src/pages/home.tsx', import.meta.url), 'utf8');
   const work = readFileSync(new URL('../src/pages/work.tsx', import.meta.url), 'utf8');
+  const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
   // Nov 27, 2026: Graham chose a structure where each fact has one home and other pages link to it.
   assert.doesNotMatch(home, /<SoftwareAtlas \/>/);
-  // Nov 27, 2026: Home links to the working tools; the Tools page links to the software on Work.
   assert.match(home, /href="\/tools"/);
-  const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
-  assert.match(tools, /href="\/work#software"/);
+  // Nov 29, 2026: Graham asked for one place for his software: the Tools page. Work stays about the programs he led.
   assert.match(tools, /href="\/tools\/tax-credits-and-benefits-screening"/);
-  assert.match(work, /id="software"/);
-  assert.match(work, /<SoftwareAtlas \/>/);
+  assert.match(tools, /id="software"/);
+  assert.match(tools, /<SoftwareAtlas \/>/);
+  assert.doesNotMatch(work, /SoftwareAtlas|id="software"|link-jump-software/);
+  // Older links to /work#software follow the section to the Tools page.
+  assert.match(work, /navigate\('\/tools#software', \{ replace: true \}\)/);
 });
 
 test('homepage keeps the approved headline and paths to work, resume and contact', () => {

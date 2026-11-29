@@ -36,7 +36,7 @@ try {
         failures.push(`${response.status()} ${response.url()}`);
       }
     });
-    await page.goto(`${base}/work#software`);
+    await page.goto(`${base}/tools#software`);
     await page.locator('#software').scrollIntoViewIfNeeded();
     await page.getByTestId('button-build-jawn').focus();
     await page.keyboard.press('Enter');
@@ -80,10 +80,10 @@ try {
     assert.equal(await page.getByTestId('button-toggle-threads').getAttribute('aria-expanded'), 'true');
     await page.getByTestId('button-thread-workflow').click();
     assert.equal(await page.getByTestId('button-thread-workflow').getAttribute('aria-pressed'), 'true');
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Work overflow ${width}`);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Tools overflow ${width}`);
     await page.locator('#software').screenshot({ path: `${output}/software-${width}.png` });
     await page.goto(`${base}/`);
-    await page.getByTestId('button-build-jawn').waitFor();
+    await page.getByTestId('link-home-tools').waitFor();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Home overflow ${width}`);
     await page.screenshot({ path: `${output}/home-${width}.png` });
     if (width === 1440) {
@@ -107,7 +107,7 @@ try {
       assert.equal(await page.locator('h1').count(), 1, `${route} main heading`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${route} overflow ${width}`);
     }
-    console.log(`PASS ${width}px: four demos, controls, reset, keyboard selection, home/work reflow`);
+    console.log(`PASS ${width}px: four demos, controls, reset, keyboard selection, home/tools reflow`);
     await page.close();
   }
   assert.deepEqual(failures, [], 'Browser errors or failed resources');
