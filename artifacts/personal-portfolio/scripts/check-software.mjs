@@ -31,24 +31,11 @@ try {
         failures.push(`${response.status()} ${response.url()}`);
       }
     });
-    await page.goto(`${base}/tools#software`);
-    await page.waitForURL(`${base}/software`);
-    assert.equal(await page.locator('.software-entry').count(), 4, 'four projects on the Software page');
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Software overflow ${width}`);
-    await page.screenshot({ path: `${output}/software-${width}.png`, fullPage: true });
     await page.goto(`${base}/tools`);
-    assert.equal(await page.locator('.tool-card').count(), 4, 'four tools on the Tools page');
+    assert.equal(await page.locator('.tool-feature').count(), 2, 'the screening and the review recording on Tools');
+    assert.equal(await page.getByTestId('video-qc-review').count(), 1, 'the review recording on Tools');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Tools overflow ${width}`);
     await page.screenshot({ path: `${output}/tools-${width}.png`, fullPage: true });
-    for (const [route, testId, text] of [
-      ['snap-payment-accuracy-check', 'text-finding', 'Overissuance of $162.'],
-      ['state-cost-share', 'text-share-2028', 'the State pays 15% of benefits, $150 million'],
-      ['multi-program-screen', 'result-snap', 'May be worth checking'],
-    ]) {
-      await page.goto(`${base}/tools/${route}`);
-      await page.getByTestId(testId).filter({ hasText: text }).waitFor();
-      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${route} overflow ${width}`);
-      await page.screenshot({ path: `${output}/${route}-${width}.png`, fullPage: true });
-    }
     await page.goto(`${base}/`);
     await page.getByTestId('link-home-tools').waitFor();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Home overflow ${width}`);
@@ -87,7 +74,7 @@ try {
       assert.equal(await page.locator('h1').count(), 1, `${route} main heading`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${route} overflow ${width}`);
     }
-    console.log(`PASS ${width}px: software page, four tools, screening inputs, home/tools reflow`);
+    console.log(`PASS ${width}px: Tools page, review recording, screening inputs, home/tools reflow`);
     await page.close();
   }
   assert.deepEqual(failures, [], 'Browser errors or failed resources');

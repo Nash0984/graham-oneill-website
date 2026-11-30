@@ -55,7 +55,7 @@ test('portfolio metadata keeps neutral labels and page-specific descriptions', (
 
 test('portfolio resume and contact narrative keep Graham’s first-person voice', () => {
   assert.match(resume, /Read my <Link href="\/work">selected work<\/Link> for the decisions behind these roles/);
-  assert.match(resume, /see the <Link href="\/software">software I’ve built<\/Link>/);
+  assert.match(resume, /see my <Link href="\/tools">tools<\/Link>/);
   assert.match(contact, /I’m glad to hear about program leadership roles, partnerships or questions/);
   assert.match(contact, /Please don’t send tax returns or sensitive household information/);
 });
@@ -75,7 +75,7 @@ test('public VITA references distinguish an acknowledgment from webinar hosting'
 
 test('the portfolio page list preserves distinct metadata descriptions', () => {
   const descriptions = Object.values(PORTFOLIO_METADATA.pages).map(({ description }) => description);
-  assert.deepEqual(descriptions, ['home', 'work', 'tools', 'taxCreditsAndBenefitsScreening', 'multiProgramScreen', 'snapPaymentAccuracyCheck', 'stateCostShare', 'software', 'writing', 'resume', 'contact'].map((page) => META[page].description));
+  assert.deepEqual(descriptions, ['home', 'work', 'tools', 'taxCreditsAndBenefitsScreening', 'writing', 'resume', 'contact'].map((page) => META[page].description));
   assert.equal(PORTFOLIO_METADATA.notFound.description, META.notFound.description);
 });
 

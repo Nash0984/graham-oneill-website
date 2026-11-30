@@ -1,4 +1,4 @@
-// The tax credits and benefits screening works the federal return in run-screening.js and asks qc_platform's
+// The tax credits and SNAP screening works the federal return in run-screening.js and asks qc_platform's
 // calc() for the SNAP screen. These tests check each household in expected-results.json against its
 // hand-worked answers, the Tax Table and EIC Table methods against rows of the IRS's own 2025 tables, and
 // that every line built on a published figure links to its source.

@@ -5,22 +5,12 @@
       "commit": "c78550543b2becd9c9deddbe436b5a1818afbfaf",
       "testsPassed": 163,
       "testsRun": "test/calc*.test.ts, variance, costshare, eligibility and jurisdictions tests in qc_platform at this commit"
-    },
-    "rules-engine/jawn": {
-      "repository": "Nash0984/jawnarch",
-      "commit": "09dbfa5f05ddbaca0f592a195bbfb7e6e6534947",
-      "testsPassed": 5,
-      "testsRun": "artifacts/jawn-iee/source/programs/crossEnrollment/crossEnrollmentCalculator.service.test.ts in jawnarch at this commit, run with tsx on 2026-11-29"
     }
   },
   "files": {
-    "README.md": "da41b7819248690153171d9fa7d7f6f75b1b03823c494caa437d84f9888f6514",
-    "multi-program-screen/run-screen.d.ts": "c2646055920989c4dc95828bc4d623f20c65e472f8649996cae0090e051afc63",
-    "multi-program-screen/run-screen.js": "0e4012edd8540d89a2cd2deab322b04ae8285699683fea0865a3c603cbe934c5",
-    "multi-program-screen/screening-authority.json": "e81738bcfc0e2321f1dbb52e0676e1106ad23d85952b601bd044f7306c1cae3b",
-    "rules-engine/browser-crypto.js": "ca6b6d9061c7a3723d375fde707ce367763f19b4103f83bf21e850a469e95ce8",
+    "README.md": "d83044b72b2192770d762cb0edf539e0823883c6266a1bfe79276b89413929ff",
+    "rules-engine/browser-crypto.js": "01029e325d056fb2a0795b87731a63ad06bcb70c6311db1ea188eb6d8301585c",
     "rules-engine/browser-file-system.js": "208093986c78b3dfaa29a6ffa973932437d3fbbac31baffa16ca6df3ce8bcbc5",
-    "rules-engine/jawn/artifacts/jawn-iee/source/programs/crossEnrollment/crossEnrollmentCalculator.service.ts": "58ea06de98379a1581e54ce1cde62a3a60ebb9f014394768e626075e7bc4cca2",
     "rules-engine/qc-platform-rules.d.ts": "2ddeee3db00a01e6887e73dc6aedfa54f69254915cc3ed14fbcb60369f4888bc",
     "rules-engine/qc-platform-rules.js": "676897861e399ae5c9b8f668e53377a2e003df4fd3828d4b18c027a3f928ed09",
     "rules-engine/qc-platform/reference_data/jurisdictions.json": "94d3c126671d8e8abe448c9ba4e189711aebcc32a7f3abf48f66ad2c3ab0c708",
@@ -38,19 +28,12 @@
     "rules-engine/qc-platform/server/rules/types.ts": "30abaccf2eaaf602c6d01bdcba4e03823366eb1d929c157dc3cd65a573abc8f8",
     "rules-engine/qc-platform/settings/rules/snap-qc-liability.json": "72caea7bdc7807fc640802e9132cb57649237fe49b47eeafd02f2edfd962661f",
     "rules-engine/qc-platform/settings/rules/snap.json": "2efe7f62b8251311dfee828a863f1f4e1ee6242f232042b3fcd8485afb701b57",
-    "rules-engine/z3-solver-stand-in.js": "a14fb62af899add74e70742a7b811a1399c6e3c883f26105f30e3ddedcc85a1a",
-    "snap-payment-accuracy-check/check-sources.json": "8bb021bd32441644cd217ada72c760a42254a3377f00a567d860f4c93e90d4d8",
-    "snap-payment-accuracy-check/run-check.d.ts": "826587043b6ad905687dcc46c21109cf74f0da5a290df078be8b7e6030cc6c94",
-    "snap-payment-accuracy-check/run-check.js": "0be5ac5f8b4eaa1aeb0f36dae378c49b1f571199f9c745bd3789bdf4664b36f6",
-    "snap-payment-accuracy-check/sample-case.js": "f9833cd4c4eb9a923cf2c88e1c1be391e412858f9b8813dbcb6aa5fd1cfdea23",
-    "state-cost-share/cost-share-rules.json": "e6bb00b902d559cef16990195bdc44abe9b4437bcb04b8283acec782264a6180",
-    "state-cost-share/run-cost-share.d.ts": "a42622655c8414c3ca49097800ce04207214e530425db31388f2092215957429",
-    "state-cost-share/run-cost-share.js": "ff47e39731614038c0c7e11bc7f8c1586f6ee42294d6c86c8e404f262e55d008",
+    "rules-engine/z3-solver-stand-in.js": "84adc35ee457dd10617d35fd903fe6bb4182876083b68475d7c93c187345c254",
     "tax-credits-and-benefits-screening/expected-results.json": "7dd0d15ea83ff99fdb9dad55ada4b3f00cf733c329b39faac02e768c767e9ce7",
     "tax-credits-and-benefits-screening/federal-tax-rules-2026.json": "af6a702888b143cffcb8109130e474dabe4d1ae0dedf94c314b1e58f7a1af110",
     "tax-credits-and-benefits-screening/run-screening.d.ts": "18c45af4b859fb68810a0708b1063e3cddd6a3f4d271975b7d97c0e59f8ea33d",
-    "tax-credits-and-benefits-screening/run-screening.js": "4f27ca15512155fb26bf136410b1822f0ee1886a8b890b72772fb8a77940b3ad",
-    "tax-credits-and-benefits-screening/sample-family.js": "a5706dce9eb98defd146fad901287a481e7f1c1208d909e9525ba56ab72f0751",
+    "tax-credits-and-benefits-screening/run-screening.js": "e939e1b72d3b17ead5cd3095d9cd649644171ae9abf343c3ac9365cc34842dfc",
+    "tax-credits-and-benefits-screening/sample-family.js": "6f8d56ec974e079afee89c5cb489a5ca170bb82d49c8b23a4d3d808cb916aafe",
     "tax-credits-and-benefits-screening/snap-sources.json": "9ef6790a3ad84d0b29cc22bfcbdb3a8c4b551075e791f4d7439ff566a8d97485"
   }
 }

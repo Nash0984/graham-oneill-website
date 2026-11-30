@@ -62,37 +62,6 @@
 html { scroll-behavior: smooth; scroll-padding-block-start: calc(var(--portfolio-header-height, 5rem) + 1rem); text-size-adjust: 100%; }
 body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); font: 1.125rem/1.58 var(--sans); }
 button, input { font: inherit; }
-.jawn-name { display: inline-flex; align-items: baseline; white-space: nowrap; }
-.jawn-context-trigger {
-  display: inline-flex;
-  width: 2rem;
-  height: 2rem;
-  align-items: center;
-  justify-content: center;
-  align-self: center;
-  margin-inline-start: .15rem;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: inherit;
-  cursor: help;
-  vertical-align: middle;
-}
-.jawn-context-trigger:hover { background: rgb(128 128 128 / 16%); }
-.jawn-context-trigger:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.jawn-context-note {
-  width: min(22rem, calc(100vw - 2rem));
-  padding: 1rem;
-  background: var(--ink);
-  color: var(--paper-on-ink);
-  font: 400 1rem/1.5 var(--sans);
-  text-align: start;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  animation: none;
-}
-.jawn-context-note strong { display: block; margin-block-end: .4rem; font-weight: 700; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: 2px; }
@@ -328,11 +297,12 @@ p, li { max-width: var(--measure); }
 .band, .stat { border-top-width: 1px; }
 .stat { border-top: 4px solid var(--case-accent, var(--accent)); }
 
-/* Tools: the Tools page cards and the tax credits and benefits screening. */
-.tool-list { display: grid; gap: 1rem; margin: 1.5rem 0; padding: 0; list-style: none; }
-@media (min-width: 48em) { .tool-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.tool-card { padding: 1.4rem; background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--rust); border-radius: var(--radius); }
-.tool-card h2, .tool-card h3 { margin-top: 0; }
+/* Tools: the Tools page sections, the review recording and the tax credits and SNAP screening. */
+.tool-feature { max-width: 70rem; margin: 1.5rem 0; padding: 1.4rem; background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--rust); border-radius: var(--radius); }
+.tool-feature h2 { margin-top: 0; }
+.tool-feature > p { max-width: 65ch; }
+.tool-video { display: block; width: 100%; height: auto; margin: 1rem 0 .5rem; background: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius); }
+.tool-video-note { margin: 0; color: var(--muted); font-size: .95rem; }
 .tool-table { width: 100%; margin: 1rem 0; border-collapse: collapse; }
 .tool-table th, .tool-table td { padding: .6rem .5rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
 @media (max-width: 40em) {
@@ -397,7 +367,7 @@ p, li { max-width: var(--measure); }
   .screen-curve-dot { transition: cx .25s ease, cy .25s ease; }
 }
 
-/* Tax credits and benefits screening: the household form, the pay chart's bands and linked sources. */
+/* Tax credits and SNAP screening: the household form, the pay chart's bands and linked sources. */
 .screen-form { display: grid; gap: 1rem 1.5rem; }
 @media (min-width: 40em) { .screen-form { grid-template-columns: 1fr 1fr; } }
 .screen-field { display: grid; gap: .3rem; align-content: start; }
@@ -425,49 +395,10 @@ p, li { max-width: var(--measure); }
 
 .builds-more { margin: 1.2rem 0 0; font-weight: 700; }
 
-/* The tools added on Nov 29, 2026: the payment accuracy bars, the cost share steps and the program results */
 .page-head + .screen-step { border-top: 0; }
-.check-bars { display: grid; gap: .75rem; }
-.check-track { position: relative; }
-.check-track .screen-bar-fill { position: relative; }
-.check-band { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, var(--surface) 0 6px, var(--rule) 6px 12px); opacity: .9; }
-.check-bar-issued { background: var(--rust); }
-.check-bar-correct { background: var(--green); }
-.share-years { display: grid; gap: .6rem; max-width: 62ch; margin: 1rem 0; padding-left: 1.2rem; }
-.share-step { fill: #b7d4b4; }
-.share-mark-2025, .share-mark-2026 { stroke-width: 3; }
-.share-mark-2025 { stroke: var(--rust); stroke-dasharray: none; }
-.share-mark-2026 { stroke: var(--ink); stroke-dasharray: 4 4; }
-.share-swatch-2025, .share-swatch-2026 { width: 1.6rem; height: 0; border-radius: 0; vertical-align: .3rem; }
-.share-swatch-2025 { border-top: 3px solid var(--rust); }
-.share-swatch-2026 { border-top: 3px dashed var(--ink); }
-.program-results { display: grid; gap: 1rem; margin: 1rem 0; padding: 0; list-style: none; }
-@media (min-width: 48em) { .program-results { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.program-result { padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--rule); border-left: 6px solid var(--control-border); border-radius: var(--radius); }
-.program-result.is-likely { border-left-color: var(--green); }
-.program-result.is-borderline { border-left-color: var(--ochre); }
-.program-result h3 { margin: 0 0 .25rem; font-size: 1.2rem; }
-.program-answer { margin: 0 0 .4rem; font-weight: 700; }
-.program-result > p { margin: .35rem 0 0; }
-.limit-bars { display: grid; gap: .75rem; }
-.limit-bar { grid-template-columns: 1fr 6rem; row-gap: .3rem; }
-.limit-bar .screen-bar-label { grid-column: 1 / -1; }
-.limit-over { background: var(--control-border); }
-.limit-income { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; background: var(--rust); }
-.software-list { display: grid; gap: 1.5rem; margin: 1.5rem 0; padding: 0; list-style: none; }
-.software-entry { max-width: 70ch; padding: 1.4rem; background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--case-accent, var(--accent)); border-radius: var(--radius); }
-.software-entry h2 { margin: .1rem 0 .3rem; }
-.software-entry h3 { margin: 1.1rem 0 .3rem; font-size: 1.05rem; }
-.software-kind { margin: 0; color: var(--muted); font-size: .9rem; font-weight: 700; }
-.software-purpose { margin: 0 0 .6rem; font-size: 1.1rem; font-weight: 700; }
-.software-runs { font-weight: 700; }
-.software-boundary, .software-sources { margin: 0; padding-left: 1.2rem; list-style: disc; }
-.software-boundary li, .software-sources li { margin: .2rem 0; }
-.sources-note { color: var(--muted); font-size: .95rem; }
 
 /* Touch targets of at least 44 by 44 pixels (WCAG 2.5.5) without changing the layout: each small control gets a
    larger invisible hit area around it. */
-.site-name, .jawn-context-trigger, .eyebrow a, .tool-card h2 a { position: relative; }
-.site-name::before, .jawn-context-trigger::before, .tool-card h2 a::before { content: ""; position: absolute; inset: -6px 0; }
-.jawn-context-trigger::before { inset: -6px; }
+.site-name, .eyebrow a, .tool-feature h2 a { position: relative; }
+.site-name::before, .tool-feature h2 a::before { content: ""; position: absolute; inset: -6px 0; }
 .eyebrow a::before { content: ""; position: absolute; inset: -13px -4px; }

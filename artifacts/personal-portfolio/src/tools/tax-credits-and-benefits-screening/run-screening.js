@@ -1,4 +1,4 @@
-// The tax credits and benefits screening. The federal tax return follows the IRS worksheets for W-2 wages:
+// The tax credits and SNAP screening. The federal tax return follows the IRS worksheets for W-2 wages:
 // the Tax Table, the EIC Table and Schedule 8812, for a single filer, a head of household or a married couple
 // filing jointly with 0 to 5 children under 17. The figures come from federal-tax-rules-2026.json. The SNAP
 // screen asks qc_platform's calc(), copied unchanged into ../rules-engine/qc-platform, with the federal

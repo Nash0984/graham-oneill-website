@@ -1,4 +1,4 @@
-// The fictional family the tax credits and benefits screening starts with, and the limits on what a visitor
+// The fictional family the tax credits and SNAP screening starts with, and the limits on what a visitor
 // can change. Money in cents. The family files a federal tax year 2026 return at a free tax site in
 // February 2027. The SNAP screen uses the federal figures for the 48 States and DC (scope 'US') in force
 // that month.
