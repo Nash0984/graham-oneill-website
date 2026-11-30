@@ -37,11 +37,14 @@ function normalizeCode(typed: string) {
 function statusesForCode(typed: string): Status[] {
   const wanted = normalizeCode(typed);
   if (!wanted) return [];
-  return STATUSES.filter(
-    (status) =>
-      status.codes.some((known) => normalizeCode(known) === wanted) ||
-      status.codeFamilies.some((family) => wanted.startsWith(family) && /^\d{1,2}$/.test(wanted.slice(family.length))),
-  );
+  return STATUSES.filter((status) => {
+    const codes: readonly string[] = status.codes;
+    const families: readonly string[] = status.codeFamilies;
+    return (
+      codes.some((known) => normalizeCode(known) === wanted) ||
+      families.some((family) => wanted.startsWith(family) && /^\d{1,2}$/.test(wanted.slice(family.length)))
+    );
+  });
 }
 
 const answer = (code: string) => CROSSWALK.answers[code as AnswerCode];
