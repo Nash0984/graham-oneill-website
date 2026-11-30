@@ -1,114 +1,221 @@
-/* Benefits by immigration status: a desk aid. The visitor picks a document, types its code and gets an answer
-   sheet; the full table of statuses and programs sits below. Marks pair a letter with a tint, so color is never
-   the only signal (WCAG 1.4.1). */
+/* Benefits by immigration status. One question or one answer per screen; every explanation waits behind a small tip
+   beside the thing it explains. Values follow the shared round 2 spec: Source Sans 3 inside the tool, an 8px grid,
+   48px controls, 56px option rows, a thin step bar. Marks pair a letter with a tint, so color is never the only
+   signal (WCAG 1.4.1). */
 
-.status-flow { margin: 0 0 3rem; }
-.status-flow > h2, .status-label-heading { margin: .4rem 0 .5rem; font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.2; }
-.status-flow h2[tabindex="-1"]:focus { outline: none; }
+.status-page { --status-col: 40rem; }
+.status-flow { max-width: var(--status-col); margin: 0 0 4rem; font-family: var(--sans); font-size: var(--text-base); line-height: 1.5; }
+.status-flow-table { max-width: none; }
+
+/* A step change fades in once, over 150ms. Nothing moves under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .status-flow { animation: status-fade 150ms ease-out; }
+  @keyframes status-fade { from { opacity: 0; } to { opacity: 1; } }
+}
+
+/* The start screen keeps the tool's own title. Later screens carry only the question. */
+.status-head { margin-bottom: 1.5rem; padding-bottom: 1rem; }
+.status-head .lede { margin-top: .5rem; font-size: var(--text-base); }
+.status-head .lede ~ .status-byline { margin: .5rem 0 0; color: var(--muted); font-size: 1rem; }
+
+/* Questions and answer titles: Source Sans 3, 1.5rem on a phone, 1.75rem on wider screens. */
+.status-flow h1, .status-flow legend h2 {
+  margin: 0 0 1rem;
+  font-family: var(--sans);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 40em) { .status-flow h1, .status-flow legend h2 { font-size: 1.75rem; } }
+.status-flow [tabindex="-1"]:focus { outline: none; }
 .status-label-heading label { display: block; }
-.status-flow-code, .status-flow-choose, .status-flow-list { max-width: 44rem; }
-.status-hint { max-width: var(--measure-narrow); margin: 0 0 1rem; color: var(--muted); }
+.status-flow fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.status-flow legend { padding: 0; }
+.status-hint { margin: -.5rem 0 1rem; color: var(--muted); font-size: 1rem; }
 
-/* The GOV.UK back link: a small link with a chevron, above the question. */
-.status-back { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: var(--text); font-size: var(--text-md); text-decoration: underline; text-underline-offset: .15em; }
-.status-back::before { content: ""; width: .45rem; height: .45rem; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); }
-.status-back:hover { color: var(--link); }
-.status-back:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* The GOV.UK back link. */
+.status-back { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-bottom: .5rem; color: var(--text); font-size: 1rem; text-decoration: underline; text-underline-offset: .15em; }
+.status-back::before { content: ""; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); }
+.status-back:hover { color: var(--link); text-decoration-thickness: 2px; }
 
-/* The USWDS step indicator: a bar per step, filled up to the current one, its name under it. */
-.status-steps { margin: .5rem 0 1rem; }
-.status-steps ol { display: flex; gap: .3rem; margin: 0; padding: 0; list-style: none; }
-.status-steps li { flex: 1 1 0; max-width: 14rem; padding-top: .45rem; border-top: 8px solid var(--rule); color: var(--muted); font-size: var(--text-sm); line-height: 1.3; }
-.status-steps li.is-done { border-top-color: var(--ink-2); }
-.status-steps li.is-current { border-top-color: var(--accent); color: var(--text); font-weight: 700; }
-.status-steps p { margin: .35rem 0 0; color: var(--muted); font-size: var(--text-sm); }
+/* The step bar: "Step 2 of 3", then one 4px bar split per step. Step names show on wide screens only. */
+.status-progress { margin: 0 0 1.5rem; }
+.status-progress p { margin: 0 0 .5rem; color: var(--muted); font-size: .95rem; }
+.status-progress ol { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.status-progress li { flex: 1 1 0; padding-top: .5rem; border-top: 4px solid var(--rule); color: var(--muted); font-size: .95rem; line-height: 1.3; }
+.status-progress li.is-done { border-top-color: var(--ink); }
+.status-progress li.is-current { border-top-color: var(--accent); color: var(--text); font-weight: 700; }
+@media (max-width: 39.99em) {
+  .status-progress li { padding-top: 0; }
+  .status-progress-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 
-/* Step 1: three documents, each a large button showing its own part of the USCIS sample picture. */
-.status-doc-choices { display: grid; gap: .75rem; max-width: 64rem; margin: 0; padding: 0; list-style: none; }
-@media (min-width: 48em) { .status-doc-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } }
-.status-doc-choice { display: grid; grid-template-columns: minmax(7.5rem, 40%) 1fr; align-items: center; gap: .9rem; width: 100%; min-height: 44px; padding: .6rem; font: inherit; color: var(--text); text-align: left; background: var(--surface); border: 2px solid var(--control-border); border-radius: 6px; cursor: pointer; }
-@media (min-width: 48em) { .status-doc-choice { grid-template-columns: 1fr; align-items: start; height: 100%; padding: .75rem; } }
-.status-doc-choice:hover { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.status-doc-choice:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-.status-doc-words { display: grid; gap: .15rem; }
-.status-doc-words strong { color: var(--link); font-size: var(--text-lg); text-decoration: underline; text-underline-offset: .15em; }
-.status-doc-words span { color: var(--muted); font-size: var(--text-md); }
-.status-or { margin: 1.25rem 0 .5rem; color: var(--muted); }
-.status-credit { max-width: var(--measure); margin: 1.25rem 0 0; color: var(--muted); font-size: var(--text-sm); }
+/* Option rows: 56px, 2px border, 8px radius. The picked row gets an ink border and an inset ring. */
+.status-options { display: grid; gap: .5rem; }
+.status-option {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 56px;
+  padding: .5rem 1rem;
+  background: var(--surface);
+  border: 2px solid var(--control-border);
+  border-radius: 8px;
+  font-size: var(--text-base);
+  cursor: pointer;
+}
+.status-option:hover { background: var(--surface-2); }
+.status-option:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.status-option:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.status-option input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--ink); }
+.status-option input:focus-visible { outline: none; }
+.status-option-text { display: grid; }
+.status-option-hint { color: var(--muted); font-size: 1rem; }
 
-/* One document cut out of the 1600 by 500 sample picture: each box is 480 by 310 pixels, 40 pixels from the top. */
-.status-picture { position: relative; display: block; overflow: hidden; aspect-ratio: 480 / 310; background: var(--surface); }
-.status-picture img { position: absolute; top: -12.903%; width: 333.333%; max-width: none; height: auto; }
-.status-picture-i551 img { left: -8.333%; }
-.status-picture-i766 img { left: -116.667%; }
-.status-picture-i94 img { left: -225%; }
+/* Fields: 48px tall, 2px border, 6px radius. */
+.status-input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: .5rem .75rem;
+  font: inherit;
+  font-size: var(--text-base);
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--control-border);
+  border-radius: 6px;
+}
+.status-input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.status-code-input { max-width: 12rem; letter-spacing: .04em; text-transform: uppercase; }
+.status-select { max-width: 32rem; }
 
-/* Step 2: the document large, then the code. */
-.status-code-figure { max-width: 34rem; margin: .5rem 0 1.25rem; }
-.status-code-figure .status-picture { border: 1px solid var(--rule); }
-.status-code-figure figcaption { margin-top: .5rem; color: var(--muted); font-size: var(--text-sm); }
-.status-code-row { display: flex; flex-wrap: wrap; gap: .6rem; }
-.status-code-row input, .status-code-row select { flex: 1 1 12rem; min-width: 0; min-height: 2.9rem; padding: .45rem .6rem; font: inherit; color: var(--text); background: var(--surface); border: 2px solid var(--control-border); border-radius: 6px; }
-.status-code-row input { max-width: 14rem; font-size: var(--text-lg); letter-spacing: .04em; text-transform: uppercase; }
-.status-code-row select { max-width: 30rem; }
-.status-code-row input:focus-visible, .status-code-row select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.status-list-form { margin: 1.5rem 0 0; }
-.status-list-form label { display: block; margin-bottom: .35rem; font-weight: 700; }
+/* The one primary action: 48px, 6px radius, accent fill. Other actions are underlined text links. */
+.status-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: 2.5rem 0 0;
+  padding: 0 1.5rem;
+  font: inherit;
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.status-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+.status-primary:focus-visible, .status-flow a:focus-visible, .status-tip-button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.status-question .status-primary { display: flex; }
+.status-aside { margin: 1.5rem 0 0; font-size: 1rem; }
+.status-aside a, .status-text-action { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); text-decoration: underline; text-underline-offset: .15em; }
+.status-aside a:hover, .status-text-action:hover { text-decoration-thickness: 2px; }
+
+/* The code step: the card large, then the code. */
+.status-code-figure { max-width: 30rem; margin: 0 0 1.5rem; }
+.status-code-figure .status-picture { border: 1px solid var(--rule); border-radius: 6px; }
+.status-code-figure figcaption { margin-top: .5rem; }
+
+/* One sample card, 480 by 310 pixels, scaled to the column. */
+.status-picture { display: block; width: 100%; height: auto; background: var(--surface); }
 
 /* GOV.UK errors: a summary at the top that links to the field, and the message above the field. */
-.status-error-summary { max-width: 44rem; margin: 1rem 0 1.5rem; padding: 1rem 1.25rem; border: 4px solid var(--accent); }
+.status-error-summary { margin: 0 0 2rem; padding: 1rem 1.5rem; border: 4px solid var(--accent); }
 .status-error-summary:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
-.status-error-summary h2 { margin: 0 0 .5rem; font-size: var(--text-lg); }
+.status-error-summary h2 { margin: 0 0 .5rem; font-family: var(--sans); font-size: var(--text-lg); }
 .status-error-summary ul { margin: 0; padding: 0; list-style: none; }
 .status-error-summary a { color: var(--accent); font-weight: 700; }
-.has-error .status-code-row, .has-error .status-error-message { padding-left: .9rem; border-left: 5px solid var(--accent); }
-.has-error .status-code-row { padding-bottom: .1rem; }
-.status-error-message { max-width: var(--measure-narrow); margin: 0; padding-bottom: .5rem; color: var(--accent); font-weight: 700; }
-.has-error input, .has-error select { border-color: var(--accent); }
+.has-error fieldset, .has-error .status-field { padding-left: 1rem; border-left: 4px solid var(--accent); }
+.has-error .status-input { border-color: var(--accent); }
+.status-error-message { margin-left: 0; }
+.has-error fieldset, .has-error .status-error-message ~ .status-input { border-color: var(--accent); }
+.has-error .status-input { border-color: var(--accent); }
+.has-error fieldset, .has-error > .status-error-message, .has-error > .status-input { padding-left: 1rem; border-left: 4px solid var(--accent); }
+.has-error > .status-input { padding-left: .75rem; border-left-width: 2px; box-shadow: -1rem 0 0 -12px var(--accent); }
+.status-error-message { margin: 0 0 .5rem; color: var(--accent); font-size: 1rem; font-weight: 700; }
 
-/* Several statuses share the code: one button per status, with what to look for. */
-.status-code-choices { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; }
-.status-code-choice { display: grid; gap: .2rem; width: 100%; min-height: 44px; padding: .75rem 1rem; font: inherit; color: var(--text); text-align: left; background: var(--surface); border: 2px solid var(--control-border); border-radius: 6px; cursor: pointer; }
-.status-code-choice strong { color: var(--link); text-decoration: underline; text-underline-offset: .15em; }
-.status-code-choice span { color: var(--muted); font-size: var(--text-md); }
-.status-code-choice:hover { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.status-code-choice:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* "Why?" tips: a small link-colored button with a circled i; the opened panel sits under it with a left rule. */
+.status-tip { margin: .5rem 0 0; }
+.status-tip-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--link);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.status-tip-button:hover { text-decoration: underline; text-underline-offset: .15em; }
+.status-tip-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+}
+.status-tip-button[aria-expanded="true"] .status-tip-icon { color: var(--on-accent); background: var(--link); border-color: var(--link); }
+.status-tip-panel { margin: .25rem 0 1rem; padding-left: 1rem; border-left: 4px solid var(--rule); font-size: 1rem; }
+.status-tip-panel p { margin: 0 0 .5rem; }
+.status-tip-panel p:last-child { margin-bottom: 0; }
+.status-tip-panel.is-closed { display: none; }
 
-/* The answer sheet. */
-.tool-answer.status-sheet { position: static; max-width: 72rem; margin-top: .5rem; }
-.status-sheet > h2 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.2; }
-.status-checked { margin: .35rem 0 1rem; color: var(--muted); }
-.status-summary { max-width: 52rem; margin: 0 0 1.25rem; border-top: 1px solid var(--rule); }
-.status-summary > div { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; padding: .6rem 0; border-bottom: 1px solid var(--rule); }
-@media print, (min-width: 40em) { .status-summary > div { grid-template-columns: 11rem 1fr auto; } }
-.status-summary dt { font-weight: 700; }
-.status-summary dd { margin: 0; }
-@media screen and (max-width: 39.99em) { .status-summary dd:not(.status-change) { grid-column: 1 / -1; } .status-summary dd.status-change { grid-row: 1; grid-column: 2; } }
-.status-change a { font-weight: 700; }
-.status-sheet-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.5rem; }
-.status-sheet-table { width: 100%; border-collapse: collapse; }
-.status-sheet-table thead th { padding: .4rem .6rem .4rem 0; border-bottom: 2px solid var(--text); font-size: var(--text-sm); text-align: left; }
-.status-sheet-table tbody th, .status-sheet-table td { padding: .6rem .8rem .6rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
-.status-sheet-table .status-sheet-group th { padding-top: 1.4rem; border-bottom: 2px solid var(--ink); font-family: var(--serif); font-size: var(--text-lg); font-weight: 600; }
-.status-sheet-answer { font-weight: 700; }
-.status-sheet-answer .status-mark { margin-right: .35rem; }
-.status-sheet-rule { font-size: var(--text-md); }
-@media print, (min-width: 48em) {
-  .status-sheet-table tbody th[scope="row"] { width: 22%; }
-  .status-sheet-table .status-sheet-answer { width: 15rem; }
+/* The answer: title, then one large figure, two or three short lines, the next step, then the rows. */
+.tool-answer.status-sheet { position: static; padding-top: 0; border-top: 0; }
+.status-from { margin: -.5rem 0 1rem; color: var(--muted); font-size: 1rem; }
+.status-from strong { color: var(--text); }
+.status-from a { color: var(--link); font-weight: 700; }
+.status-lead { display: grid; margin: 1rem 0 .5rem; }
+.status-figure { font-family: var(--sans); font-size: 2.25rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+@media (min-width: 40em) { .status-figure { font-size: 3rem; } }
+.status-lead-lines { margin: 0 0 1rem; padding: 0; list-style: none; }
+.status-lead-lines li { margin: 0; }
+.status-next { margin: 0; font-weight: 700; }
+.status-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin: 1.5rem 0 2rem; }
+.status-actions .status-primary { margin: 0; }
+
+/* Rows: a two-column list with hairline rules. The tip opens across the full row. */
+.status-group { margin: 0 0 2rem; }
+.status-group h2, .status-rows-title { margin: 0 0 .5rem; font-family: var(--sans); font-size: var(--text-lg); font-weight: 700; }
+.status-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.status-rows > li, .status-lead-lines li, .status-rules li, .status-key li { max-width: none; }
+.status-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 1rem;
+  padding: .25rem 0;
+  border-bottom: 1px solid var(--rule);
 }
-@media screen and (max-width: 47.99em) {
-  .status-sheet-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .status-sheet-table, .status-sheet-table tbody, .status-sheet-table tr, .status-sheet-table th, .status-sheet-table td { display: block; }
-  .status-sheet-table tr:not(.status-sheet-group) { padding: .6rem 0; border-bottom: 1px solid var(--rule); }
-  .status-sheet-table tbody th[scope="row"], .status-sheet-table td { padding: .1rem 0; border: 0; }
-  .status-sheet-table .status-sheet-answer { margin: .2rem 0; }
+.status-row-name { padding: .5rem 0; }
+.status-row-answer { grid-row: 2; padding-bottom: .25rem; font-weight: 700; }
+.status-row .status-tip-button { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+.status-row-panel { grid-column: 1 / -1; }
+@media (min-width: 40em) {
+  .status-row { grid-template-columns: minmax(0, 1fr) minmax(0, 14rem) 5rem; }
+  .status-row-answer { grid-row: auto; padding: .5rem 0; }
+  .status-row .status-tip-button { grid-row: auto; grid-column: auto; justify-self: start; }
 }
-.status-next { max-width: var(--measure); margin: 1.25rem 0 0; }
+.status-row-answer .status-mark { margin-right: .5rem; }
+.status-sources { color: var(--muted); }
+.status-sources a { color: var(--link); }
 
 /* Marks: a letter in a tinted box. */
-.status-key { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin: .8rem 0 1rem; padding: 0; list-style: none; }
-.status-mark { display: inline-grid; place-items: center; min-width: 1.7rem; height: 1.6rem; padding: 0 .3rem; border: 1px solid currentColor; border-radius: 5px; font-weight: 700; line-height: 1; vertical-align: middle; }
+.status-mark { display: inline-grid; place-items: center; min-width: 1.75rem; height: 1.5rem; padding: 0 .25rem; border: 1px solid currentColor; border-radius: 4px; font-size: .95rem; font-weight: 700; line-height: 1; vertical-align: middle; }
 .status-mark-Y { color: #2f4f2e; background: #e4ede3; }
 .status-mark-W { color: #5c4500; background: #f5ecd2; }
 .status-mark-S { color: #004c84; background: #e1ecf7; }
@@ -116,70 +223,65 @@
 .status-mark-N { color: #8a2f20; background: #f8e2db; }
 .status-mark-C, .status-mark-U { color: #46463e; background: #e6e6e2; }
 
-/* All statuses and programs: a table that scrolls inside its own frame, with sticky headers. */
-.status-all { margin-top: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
-.status-all h2, .status-rules-section h2 { margin-top: 0; }
+/* Every status and program: a table that scrolls inside its own frame, with sticky headers. */
+.status-flow-table .status-hint { margin-top: -.5rem; }
+.status-flow-table .status-actions { margin: 1rem 0 1.5rem; }
+.status-key { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 0 0 1rem; padding: 0; list-style: none; font-size: 1rem; }
 .status-grid-wrap { container-type: inline-size; max-width: 100%; max-height: min(80vh, 60rem); overflow: auto; background: var(--surface); border: 1px solid var(--rule); }
 .status-grid-wrap:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.status-grid { border-collapse: separate; border-spacing: 0; font-size: var(--text-sm); }
-.status-grid caption { padding: .6rem .8rem; text-align: left; color: var(--muted); }
+.status-grid { border-collapse: separate; border-spacing: 0; font-size: .95rem; }
+.status-grid caption { padding: .5rem 1rem; text-align: left; color: var(--muted); }
 .status-grid thead { position: sticky; inset-block-start: 0; z-index: 2; background: var(--surface); }
 .status-grid thead th, .status-grid thead td { background: var(--surface); border-bottom: 1px solid var(--rule); padding: .25rem; vertical-align: bottom; }
-.status-grid .status-group { font-size: var(--text-xs); text-align: center; border-bottom: 2px solid var(--control-border); }
+.status-grid .status-group-head { font-size: var(--text-xs); text-align: center; border-bottom: 2px solid var(--control-border); }
 .status-grid tbody th { position: sticky; inset-inline-start: 0; z-index: 1; min-width: 14rem; max-width: 19rem; background: var(--surface); text-align: left; border-bottom: 1px solid var(--rule); }
 .status-grid td { padding: .25rem; text-align: center; border-bottom: 1px solid var(--rule); }
-.status-grid button { width: 100%; min-height: 2.75rem; padding: .3rem .4rem; font: inherit; color: var(--text); text-align: left; background: none; border: 0; cursor: pointer; }
-.status-grid button:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
-.status-grid tbody th strong, .status-grid tbody th span { display: block; }
-.status-grid tbody th span { color: var(--muted); font-size: var(--text-xs); }
-.status-col button { writing-mode: vertical-rl; transform: rotate(180deg); min-height: 7.5rem; min-width: 2.45rem; font-size: var(--text-xs); font-weight: 700; text-align: left; }
-.status-grid tr.is-picked > *, .status-grid .is-picked { background: #e1ecf7; }
+.status-grid a { display: block; min-height: 44px; padding: .25rem .5rem; color: var(--text); text-decoration: none; }
+.status-grid a:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.status-grid tbody th strong { display: block; color: var(--link); text-decoration: underline; text-underline-offset: .15em; }
+.status-grid tbody th span { display: block; color: var(--muted); font-size: var(--text-xs); }
+.status-col a { writing-mode: vertical-rl; transform: rotate(180deg); min-height: 7.5rem; min-width: 2.75rem; font-size: var(--text-xs); font-weight: 700; color: var(--link); }
+.status-col a:hover { text-decoration: underline; }
 @container (width < 40rem) {
   .status-grid, .status-grid thead, .status-grid tbody, .status-grid tr, .status-grid th, .status-grid td { display: block; }
   .status-grid thead { display: none; }
-  .status-grid tbody tr { margin: 0 .6rem; padding: .4rem 0 .6rem; border-bottom: 2px solid var(--rule); }
+  .status-grid tbody tr { margin: 0 .5rem; padding: .5rem 0; border-bottom: 2px solid var(--rule); }
   .status-grid tbody th { position: static; min-width: 0; max-width: none; border: 0; }
-  .status-grid tbody th button { padding-left: 0; }
+  .status-grid tbody th a { padding-left: 0; }
   .status-grid td { display: flex; justify-content: space-between; align-items: center; padding: .25rem 0; text-align: left; }
   .status-grid td::before { content: attr(data-label); }
   .status-grid caption { display: block; max-width: none; }
 }
 @media (max-width: 40rem) { .status-grid-wrap { max-height: none; overflow: visible; border: 0; } }
-
-.status-rules-section { margin-top: 2.5rem; }
-.status-rules { max-width: var(--measure); padding-left: 1.1rem; }
-.status-rules li { margin: .45rem 0; }
+.status-rules { margin: 0; padding-left: 1rem; }
+.status-rules li { margin: .5rem 0; }
 
 @media print {
-  /* From the first page, the full table prints for a desk or an outreach table. */
-  .status-flow, .status-key, .tool-about details { display: none; }
+  .status-head, .status-back, .status-progress, .status-actions, .status-aside, .status-tip-button,
+  .status-from a, .status-key { display: none !important; }
+  .status-flow { max-width: none; margin: 0; font-size: 10pt; animation: none; }
+  .status-tip-panel.is-closed { display: block; }
+  .status-tip-panel { margin: 2pt 0 4pt; padding-left: 6pt; border-left-width: 2pt; font-size: 8.5pt; }
+  .tool-answer.status-sheet { padding-top: 4pt; border-top: 3pt solid #000; }
+  .status-flow > .status-tip { display: none; }
+  .status-flow h1 { font-size: 16pt; }
+  .status-figure { font-size: 22pt; }
+  .status-group { margin-bottom: 6pt; break-inside: auto; }
+  .status-group h2 { font-size: 11pt; }
+  .status-row { grid-template-columns: 1.7in 1.5in minmax(0, 1fr); gap: 0 10pt; padding: 0; break-inside: avoid; }
+  .status-row-answer { grid-row: auto; }
+  .status-row-panel { grid-column: 3; grid-row: 1; margin: 2pt 0; }
+  .status-row-name, .status-row-answer { padding: 2pt 0; }
+  .status-sources, .status-sources a, .status-flow a { color: #000; }
   .status-grid-wrap { max-height: none; overflow: visible; border: 0; }
   .status-grid { font-size: 7.5pt; }
   .status-grid thead, .status-grid tbody th { position: static; }
   .status-grid tbody th { min-width: 0; }
-  .status-grid button { min-height: 0; padding: 1pt; }
-  .status-col button { min-height: 0; font-size: 7pt; }
+  .status-grid a { min-height: 0; padding: 1pt; }
+  .status-col a { min-height: 0; font-size: 7pt; }
   .status-mark { min-width: 0; height: auto; padding: 0 2pt; }
-
-  /* With an answer sheet open, the sheet alone prints, under the tool's name. */
-  .has-sheet .page-head > :not(h1), .has-sheet .status-all, .has-sheet .status-rules-section, .has-sheet .tool-about,
-  .has-sheet .status-back, .has-sheet .status-steps, .status-sheet-actions, .status-change { display: none !important; }
-  .has-sheet .status-flow { display: block; margin: 0; }
-  .has-sheet .page-head { margin: 0 0 6pt; }
-  .has-sheet .page-head h1 { font-size: 12pt; }
-  .tool-answer.status-sheet { max-width: none; margin: 0; padding-top: 4pt; border-top: 3pt solid #000; }
-  .status-sheet > h2 { font-size: 16pt; }
-  .status-checked { margin: 2pt 0 6pt; color: #000; }
-  .status-summary { margin-bottom: 6pt; }
-  .status-summary > div { grid-template-columns: 1.2in 1fr; padding: 2pt 0; }
-  .status-sheet-table { font-size: 8.5pt; line-height: 1.25; }
-  .status-sheet-table thead th, .status-sheet-table tbody th, .status-sheet-table td { padding: 2pt 6pt 2pt 0; }
-  .status-sheet-table .status-sheet-group th { padding-top: 6pt; font-size: 10pt; }
-  .status-sheet-table tr { break-inside: avoid; }
-  .status-sheet-table .status-sheet-rule { font-size: 8pt; }
-  .status-sheet-table tbody th[scope="row"] { width: 1.5in; }
-  .status-sheet-table .status-sheet-answer { width: 1.6in; }
-  .status-sheet-table a { color: #000; }
-  .status-next, .status-sheet .tool-answer-note { margin-top: 6pt; font-size: 8pt; color: #000; }
   @page { size: letter; margin: .5in; }
 }
+
+/* The eyebrow link meets the 24px target size (WCAG 2.5.8). */
+.status-head .eyebrow a { display: inline-flex; align-items: center; min-height: 24px; }

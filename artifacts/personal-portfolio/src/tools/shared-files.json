@@ -8,9 +8,12 @@
     }
   },
   "files": {
-    "README.md": "9da140e49c35a45e8ce2c61a10cfc560247c09a56b9245ab584339e2f4e1c47a",
+    "README.md": "4a1ea4aa7f72cb732f5ec4f6f257f424c13351f9ef6b3c8f299d7411ad81d20a",
     "benefits-by-immigration-status/crosswalk.json": "6328e100a39616739c51a0ada6c275e3b121f4f51b7095885cde95d6df603248",
     "benefits-by-immigration-status/sample-documents.jpg": "b7a3bd11769f516230e0071c5078ea862916da254f380ed3554301d694dcbb45",
+    "benefits-by-immigration-status/sample-green-card.webp": "cbc9c309020b4d707900dafb5592e01851b965e327d3592c9f1d67ce052661e4",
+    "benefits-by-immigration-status/sample-i94.webp": "4e382b87ec2a240db1f04cc2291bc07eb0ae9680bf3def115de1cc1a48547a21",
+    "benefits-by-immigration-status/sample-work-permit.webp": "e11db6c0bea43a22926a7188bca6f84352b5f19fc09315ed36e7e5e1ded18c02",
     "rules-engine/browser-crypto.js": "01029e325d056fb2a0795b87731a63ad06bcb70c6311db1ea188eb6d8301585c",
     "rules-engine/browser-file-system.js": "208093986c78b3dfaa29a6ffa973932437d3fbbac31baffa16ca6df3ce8bcbc5",
     "rules-engine/qc-platform-rules.d.ts": "2ddeee3db00a01e6887e73dc6aedfa54f69254915cc3ed14fbcb60369f4888bc",

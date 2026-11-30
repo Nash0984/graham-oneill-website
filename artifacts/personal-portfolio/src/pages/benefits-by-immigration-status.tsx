@@ -1,9 +1,11 @@
 import './benefits-by-immigration-status.css';
-import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { Link } from 'wouter';
 import { SourceLink, ToolAbout, ToolBar, ToolFacts } from '@/components/tool-parts';
 import CROSSWALK from '@/tools/benefits-by-immigration-status/crosswalk.json' with { type: 'json' };
-import sampleDocuments from '@/tools/benefits-by-immigration-status/sample-documents.jpg';
+import sampleGreenCard from '@/tools/benefits-by-immigration-status/sample-green-card.webp';
+import sampleI94 from '@/tools/benefits-by-immigration-status/sample-i94.webp';
+import sampleWorkPermit from '@/tools/benefits-by-immigration-status/sample-work-permit.webp';
 
 type AnswerCode = keyof typeof CROSSWALK.answers;
 type Program = (typeof CROSSWALK.programs)[number];
@@ -13,9 +15,14 @@ const PROGRAMS: Program[] = CROSSWALK.programs;
 const STATUSES: Status[] = CROSSWALK.statuses;
 const ANSWER_ORDER: AnswerCode[] = ['Y', 'W', 'S', 'E', 'N', 'C', 'U'];
 const KEY_ORDER: AnswerCode[] = ['Y', 'W', 'S', 'E', 'N', 'U'];
-const AS_OF = new Date(`${CROSSWALK.asOf}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const CHECKED = `Checked against each law, rule or court order on ${AS_OF}.`;
-const M274 = 'https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/130-acceptable-documents-for-verifying-employment-authorization-and-identity/131-list-a-documents-that-establish-identity-and-employment-authorization';
+const AS_OF = new Date(`${CROSSWALK.asOf}T12:00:00Z`).toLocaleDateString('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const M274 =
+  'https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/130-acceptable-documents-for-verifying-employment-authorization-and-identity/131-list-a-documents-that-establish-identity-and-employment-authorization';
 const SAVE = 'https://www.uscis.gov/save/commonly-used-immigration-documents';
 const CODES = 'https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-274a/subpart-B/section-274a.12';
 const NEW_YORK_DESK_AID = 'https://otda.ny.gov/programs/publications/4579.pdf';
@@ -23,6 +30,11 @@ const QUALIFIED = 'https://www.law.cornell.edu/uscode/text/8/1641';
 const FIVE_YEAR = 'https://www.law.cornell.edu/uscode/text/8/1613';
 const HR1 = 'https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm';
 const STEP_TITLE = 'status-step-title';
+/** The most programs an answer names in its "No to" line before it gives a count instead. */
+const NAMED_NOES = 3;
+/** Longer than any code a card carries (CFA/FSM is 7), so a paste cannot fill the screen. */
+const CODE_MAX_LENGTH = 20;
+const TOOL_NAME = 'Benefits by immigration status';
 
 /** The three documents in USCIS's sample picture, the line on each that holds the code, and what the sample shows there. */
 const DOCUMENTS = [
@@ -32,8 +44,9 @@ const DOCUMENTS = [
     form: 'Form I-551',
     line: 'Category',
     sample: 'IR1',
-    question: 'What is the category code on the green card?',
-    hint: 'For example IR1, CR6, RE6 or SQ6. Upper or lower case both work.',
+    picture: sampleGreenCard,
+    question: 'What code is under Category on the green card?',
+    hint: 'For example IR1 or CR6.',
   },
   {
     id: 'i766',
@@ -41,17 +54,19 @@ const DOCUMENTS = [
     form: 'Form I-766',
     line: 'Category',
     sample: 'A02',
-    question: 'What is the category code on the work permit?',
-    hint: 'For example A05, C11 or C33. C11, c11 and c(11) all work.',
+    picture: sampleWorkPermit,
+    question: 'What code is under Category on the work permit?',
+    hint: 'For example A05 or C11.',
   },
   {
     id: 'i94',
-    name: 'Arrival record',
+    name: 'I-94 arrival record',
     form: 'Form I-94',
     line: 'Class of Admission',
     sample: 'B1',
+    picture: sampleI94,
     question: 'What is the Class of Admission on the I-94?',
-    hint: 'For example CFA/FSM, U1 or H1B. Upper or lower case both work.',
+    hint: 'For example U1 or CFA/FSM.',
   },
 ] as const;
 type Doc = (typeof DOCUMENTS)[number];
@@ -63,13 +78,29 @@ type View =
   | { step: 'code'; doc: DocId }
   | { step: 'choose'; doc: DocId; code: string }
   | { step: 'list' }
-  | { step: 'answers'; status?: string; program?: string; doc?: DocId | 'list'; code?: string };
+  | { step: 'program' }
+  | { step: 'table' }
+  | {
+      step: 'answers';
+      status?: string;
+      program?: string;
+      doc?: DocId | 'list' | 'program' | 'table';
+      code?: string;
+    };
 type AnswersView = Extract<View, { step: 'answers' }>;
-type StepLink = (to: View) => { href: string; onClick: (event: MouseEvent<HTMLAnchorElement>) => void };
+type OpenStep = 'list' | 'program' | 'table';
+type StepLink = (to: View) => {
+  href: string;
+  onClick: (event: MouseEvent<HTMLAnchorElement>) => void;
+};
 
 const START: View = { step: 'document' };
-const CARD_STEPS = ['Document', 'Code', 'Answers'];
-const LIST_STEPS = ['Status or program', 'Answers'];
+const CARD_STEPS = ['Papers', 'Code', 'Answer'];
+const STATUS_STEPS = ['Status', 'Answer'];
+const PROGRAM_STEPS = ['Program', 'Answer'];
+/** Steps that need nothing saved, so a shared or typed address can open them. */
+const OPEN_STEPS: readonly OpenStep[] = ['list', 'program', 'table'];
+const openStep = (step: string | null) => OPEN_STEPS.find((name) => name === step);
 
 /** Letters and digits only, upper case, with one-digit work permit codes padded (c(8) and C8 both read as C08). */
 function normalizeCode(typed: string) {
@@ -103,11 +134,20 @@ const statusById = (id: string | undefined) => STATUSES.find((status) => status.
 const programIndexById = (id: string | undefined) => PROGRAMS.findIndex((program) => program.id === id);
 const shown = (code: string) => code.trim().toUpperCase();
 const addressFor = (view: View) => `${window.location.pathname}${view.step === 'document' ? '' : `?step=${view.step}`}`;
+const plainClick = (event: MouseEvent) => !(event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0);
+
+/** "A, B and C": a list the way a person says it. */
+function spoken(items: string[]) {
+  if (items.length <= 1) return items.join('');
+  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+}
 
 /** For each step, whether a saved view of it still names a document, status or program on this page. */
 const STILL_VALID: Record<View['step'], (view: View) => boolean> = {
   document: () => true,
   list: () => true,
+  program: () => true,
+  table: () => true,
   code: (view) => 'doc' in view && Boolean(docById(view.doc)),
   choose: (view) => 'doc' in view && Boolean(docById(view.doc)),
   answers: (view) => view.step === 'answers' && (Boolean(statusById(view.status)) || programIndexById(view.program) >= 0),
@@ -121,11 +161,13 @@ function readView(saved: unknown): View | null {
   return valid ? view : null;
 }
 
-/** A reload keeps the step this tab was on. An address typed or shared with a step but no saved entry starts over. */
+/** A reload keeps the step this tab was on. A shared address opens the list, program and table steps; others start over. */
 function initialView(): View {
   const step = new URLSearchParams(window.location.search).get('step');
   const saved = readView(window.history.state);
-  return saved && saved.step === step ? saved : START;
+  if (saved && saved.step === step) return saved;
+  const open = openStep(step);
+  return open ? { step: open } : START;
 }
 
 /** The letter and tint for an answer. A mark beside the answer's words is hidden from screen readers, which read the words. */
@@ -151,44 +193,46 @@ function Sources({ program }: { program: Program }) {
   );
 }
 
-/** One document cut out of USCIS's sample picture, which shows all three side by side. */
-function DocumentPicture({ doc, alt = '', testId }: { doc: Doc; alt?: string; testId?: string }) {
-  return (
-    <span className={`status-picture status-picture-${doc.id}`}>
-      <img src={sampleDocuments} width={1600} height={500} alt={alt} data-testid={testId} />
-    </span>
-  );
+/** One document from USCIS's sample picture, cut to its own 480 by 310 pixel file so only that card loads. */
+function DocumentPicture({ doc, alt, testId }: { doc: Doc; alt: string; testId?: string }) {
+  return <img className="status-picture" src={doc.picture} width={480} height={310} alt={alt} data-testid={testId} decoding="async" />;
 }
 
-/** A step's place against the current one: its class and the words a screen reader hears after its name. */
-const STEP_PLACE = {
-  done: { className: 'is-done', words: ', done' },
-  current: { className: 'is-current', words: '' },
-  ahead: { className: undefined, words: ', not done yet' },
-};
-
-/** The USWDS step indicator: one segment per step, the current one marked, and the count in words. */
+/** The USWDS step indicator, cut to one thin bar: "Step 2 of 3" above, a segment per step, names on wide screens. */
 function StepIndicator({ steps, current }: { steps: string[]; current: number }) {
   return (
-    <div className="status-steps">
+    <div className="status-progress">
+      <p>
+        Step {current + 1} of {steps.length}
+      </p>
       <ol>
         {steps.map((label, index) => {
-          const place = STEP_PLACE[(index < current && 'done') || (index === current && 'current') || 'ahead'];
+          let place = 'is-ahead';
+          let words = ', not done yet';
+          if (index < current) [place, words] = ['is-done', ', done'];
+          if (index === current) [place, words] = ['is-current', ''];
           return (
-            <li key={label} className={place.className} aria-current={index === current ? 'step' : undefined}>
-              {label}
-              <span className="sr-only">{place.words}</span>
+            <li key={label} className={place} aria-current={index === current ? 'step' : undefined}>
+              <span className="status-progress-name">{label}</span>
+              <span className="sr-only">{words}</span>
             </li>
           );
         })}
       </ol>
-      <p>Step {current + 1} of {steps.length}</p>
     </div>
   );
 }
 
 /** The GOV.UK error summary: it names the problem and links to the field that has it. */
-function ErrorSummary({ message, fieldId, summaryRef }: { message: string; fieldId: string; summaryRef: RefObject<HTMLDivElement | null> }) {
+function ErrorSummary({
+  message,
+  fieldId,
+  summaryRef,
+}: {
+  message: string;
+  fieldId: string;
+  summaryRef: RefObject<HTMLDivElement | null>;
+}) {
   const titleId = useId();
   return (
     <div className="status-error-summary" role="alert" aria-labelledby={titleId} tabIndex={-1} ref={summaryRef} data-testid="error-summary">
@@ -210,27 +254,135 @@ function ErrorSummary({ message, fieldId, summaryRef }: { message: string; field
   );
 }
 
+/** The inline error above a field, read out with the field. */
+function FieldError({ id, message }: { id: string; message: string }) {
+  return (
+    <p className="status-error-message" id={id} data-testid="text-code-result">
+      <span className="sr-only">Error: </span>
+      {message}
+    </p>
+  );
+}
+
+/**
+ * A small tip beside the thing it explains: a button that opens its panel in place (the disclosure pattern). It is
+ * closed until asked for. Every panel prints, so a printed answer keeps its rules and sources.
+ */
+function useTip() {
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  return {
+    button: (label: string, about?: string, testId?: string) => (
+      <button
+        type="button"
+        className="status-tip-button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen(!open)}
+        data-testid={testId}
+      >
+        <span className="status-tip-icon" aria-hidden="true">
+          i
+        </span>
+        {label}
+        {about && <span className="sr-only"> {about}</span>}
+      </button>
+    ),
+    // Closed panels stay in the page (display: none) so print can show every rule and source.
+    panel: (children: ReactNode, className = '') => (
+      <div id={id} className={['status-tip-panel', className, open ? '' : 'is-closed'].filter(Boolean).join(' ')}>
+        {children}
+      </div>
+    ),
+  };
+}
+
+function Tip({ label, about, testId, children }: { label: string; about?: string; testId?: string; children: ReactNode }) {
+  const tip = useTip();
+  return (
+    <div className="status-tip">
+      {tip.button(label, about, testId)}
+      {tip.panel(children)}
+    </div>
+  );
+}
+
+/** Radio rows inside a fieldset whose legend is the question. */
+function RadioRows({
+  name,
+  options,
+  value,
+  onChange,
+  error,
+  testIdPrefix,
+  firstId,
+}: {
+  name: string;
+  options: { id: string; label: string; hint?: string }[];
+  value: string;
+  onChange: (id: string) => void;
+  error: boolean;
+  testIdPrefix: string;
+  firstId: string;
+}) {
+  return (
+    <div className="status-options">
+      {options.map((option, index) => (
+        <label key={option.id} className="status-option">
+          <input
+            type="radio"
+            id={index === 0 ? firstId : undefined}
+            name={name}
+            value={option.id}
+            checked={value === option.id}
+            aria-invalid={error || undefined}
+            onChange={() => onChange(option.id)}
+            data-testid={`${testIdPrefix}-${option.id}`}
+          />
+          <span className="status-option-text">
+            <span>{option.label}</span>
+            {option.hint && <span className="status-option-hint">{option.hint}</span>}
+          </span>
+        </label>
+      ))}
+    </div>
+  );
+}
+
 export default function BenefitsByImmigrationStatus() {
   const codeField = useId();
   const codeHint = useId();
   const codeError = useId();
+  const docField = useId();
+  const docError = useId();
+  const chooseField = useId();
+  const chooseError = useId();
   const statusPicker = useId();
   const programPicker = useId();
   const [view, setView] = useState<View>(initialView);
   const [typed, setTyped] = useState('');
-  const [problem, setProblem] = useState<null | { kind: 'empty' | 'none' | 'status' | 'program'; code?: string }>(null);
+  const [problem, setProblem] = useState<null | {
+    kind: 'document' | 'empty' | 'none' | 'choose' | 'status' | 'program';
+    code?: string;
+  }>(null);
+  const [docChoice, setDocChoice] = useState('');
+  const [codeChoice, setCodeChoice] = useState('');
   const [statusChoice, setStatusChoice] = useState('');
   const [programChoice, setProgramChoice] = useState('');
   const summaryRef = useRef<HTMLDivElement>(null);
   const firstView = useRef(true);
+  const baseTitle = useRef<string | null>(null);
 
   // Browser Back and Forward return to the step saved in history. A same-page link such as "How it works" adds an
   // entry with no saved step; that entry keeps the step on screen.
   useEffect(() => {
     const onPop = (event: PopStateEvent) => {
       const saved = readView(event.state);
+      const step = new URLSearchParams(window.location.search).get('step');
+      const open = openStep(step);
       if (saved) setView(saved);
-      else if (!new URLSearchParams(window.location.search).get('step')) setView(START);
+      else if (!step) setView(START);
+      else if (open) setView({ step: open });
       else return;
       setProblem(null);
     };
@@ -251,8 +403,24 @@ export default function BenefitsByImmigrationStatus() {
     if (problem) summaryRef.current?.focus();
   }, [problem]);
 
+  // The browser tab names the question on screen, and starts with "Error:" while one shows (GOV.UK).
+  useEffect(() => {
+    baseTitle.current ??= document.title;
+    const heading = view.step === 'document' ? '' : document.getElementById(STEP_TITLE)?.textContent?.trim();
+    document.title = heading ? `${problem ? 'Error: ' : ''}${heading} – ${baseTitle.current}` : baseTitle.current;
+  }, [view, problem]);
+
+  // Puts the tab's own title back when the visitor leaves the tool.
+  useEffect(
+    () => () => {
+      if (baseTitle.current) document.title = baseTitle.current;
+    },
+    [],
+  );
+
   const go = (next: View) => {
     window.history.pushState({ statusTool: next }, '', addressFor(next));
+    window.scrollTo({ top: 0 });
     setView(next);
     setProblem(null);
   };
@@ -261,91 +429,133 @@ export default function BenefitsByImmigrationStatus() {
   const stepLink: StepLink = (next) => ({
     href: addressFor(next),
     onClick: (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+      if (!plainClick(event)) return;
       event.preventDefault();
       go(next);
     },
   });
 
+  // The tool bar's "Every status and program" link is a plain address. Inside the page it moves the step instead.
+  const onBarClick = (event: MouseEvent<HTMLDivElement>) => {
+    const link = (event.target as HTMLElement).closest('a');
+    if (!link || !plainClick(event)) return;
+    const url = new URL(link.href);
+    const open = openStep(url.searchParams.get('step'));
+    if (url.pathname !== window.location.pathname || !open || link.closest('.status-flow')) return;
+    event.preventDefault();
+    go({ step: open });
+  };
+
   const startOver = () => {
     setTyped('');
+    setDocChoice('');
+    setCodeChoice('');
     go(START);
   };
 
-  const lookUp = (doc: DocId) => {
-    const matches = statusesForCode(typed);
-    if (typed.trim() === '') setProblem({ kind: 'empty' });
-    else if (matches.length === 0) setProblem({ kind: 'none', code: shown(typed) });
-    else if (matches.length === 1) go({ step: 'answers', status: matches[0].id, doc, code: shown(typed) });
-    else go({ step: 'choose', doc, code: shown(typed) });
+  const submit = (handler: () => void) => (event: FormEvent) => {
+    event.preventDefault();
+    handler();
   };
 
-  const backLink = (to: View) => <a className="status-back" {...stepLink(to)} data-testid="link-step-back">Back</a>;
-  const pickedStatus = view.step === 'answers' ? view.status : undefined;
-  const programIndex = view.step === 'answers' ? programIndexById(view.program) : -1;
+  const backLink = (to: View) => (
+    <a className="status-back" {...stepLink(to)} data-testid="link-step-back">
+      Back
+    </a>
+  );
+  const continueButton = (testId = 'button-continue', label = 'Continue') => (
+    <button type="submit" className="status-primary" data-testid={testId}>
+      {label}
+    </button>
+  );
 
   let step: ReactNode;
   if (view.step === 'document') {
+    const message = problem?.kind === 'document' ? 'Select the papers the person has' : null;
     step = (
       <>
         <StepIndicator steps={CARD_STEPS} current={0} />
-        <h2 id={STEP_TITLE} tabIndex={-1}>Which document does the person have?</h2>
-        <p className="status-hint">Choose the card or paper in front of you. The next page shows where its code is.</p>
-        <ul className="status-doc-choices">
-          {DOCUMENTS.map((doc) => (
-            <li key={doc.id}>
-              <button
-                type="button"
-                className="status-doc-choice"
-                onClick={() => {
-                  setTyped('');
-                  go({ step: 'code', doc: doc.id });
-                }}
-                data-testid={`button-document-${doc.id}`}
-              >
-                <DocumentPicture doc={doc} testId={`img-document-${doc.id}`} />
-                <span className="status-doc-words">
-                  <strong>{doc.name}</strong>
-                  <span>{doc.form}. The code is under {doc.line}.</span>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        <p className="status-or">or</p>
-        <button type="button" className="button secondary" onClick={() => go({ step: 'list' })} data-testid="button-document-list">
-          No card, or I know the status
-        </button>
-        <p className="status-credit">
-          The pictures are USCIS’s own samples from the <a href={M274}>Handbook for Employers (M-274), section 13.1</a>,
-          with a made-up bearer and red boxes added. Codes come from the <a href={SAVE}>USCIS SAVE list</a>,{' '}
-          <a href={CODES}>8 CFR 274a.12</a> and <a href={NEW_YORK_DESK_AID}>New York’s desk aid</a>.
+        {message && <ErrorSummary message={message} fieldId={docField} summaryRef={summaryRef} />}
+        <form
+          className={message ? 'status-question has-error' : 'status-question'}
+          noValidate
+          onSubmit={submit(() => {
+            if (docChoice === 'none') go({ step: 'list' });
+            else if (docById(docChoice)) go({ step: 'code', doc: docChoice as DocId });
+            else setProblem({ kind: 'document' });
+          })}
+        >
+          <fieldset aria-describedby={message ? docError : undefined}>
+            <legend>
+              <h2 id={STEP_TITLE} tabIndex={-1}>
+                What papers does the person have?
+              </h2>
+            </legend>
+            {message && <FieldError id={docError} message={message} />}
+            <RadioRows
+              name="papers"
+              firstId={docField}
+              options={[
+                ...DOCUMENTS.map((doc) => ({
+                  id: doc.id,
+                  label: doc.name,
+                  hint: doc.form,
+                })),
+                { id: 'none', label: 'None of these, or I know the status' },
+              ]}
+              value={docChoice}
+              onChange={(id) => {
+                setDocChoice(id);
+                // The next step shows the card's picture, so fetch it as soon as a card is picked.
+                const picked = docById(id);
+                if (picked) new Image().src = picked.picture;
+              }}
+              error={Boolean(message)}
+              testIdPrefix="radio-document"
+            />
+          </fieldset>
+          {continueButton()}
+        </form>
+        <p className="status-aside">
+          <a {...stepLink({ step: 'table' })} data-testid="link-table">
+            See every status and program in one table
+          </a>
         </p>
       </>
     );
   } else if (view.step === 'code') {
     const doc = docById(view.doc) ?? DOCUMENTS[0];
-    const messages: Partial<Record<string, string>> = {
-      empty: 'Type the code first. The picture shows where it is on the card.',
-      none: `No status on this page uses the code “${problem?.code ?? ''}.” Check it against the picture, or choose the status from a list.`,
-    };
-    const message = (problem && messages[problem.kind]) || null;
+    let message: string | null = null;
+    if (problem?.kind === 'empty') message = `Enter the code from the ${doc.name.toLowerCase()}`;
+    if (problem?.kind === 'none') message = `No status uses the code “${problem.code ?? ''}”. Check it against the picture.`;
     step = (
       <>
         {backLink(START)}
         <StepIndicator steps={CARD_STEPS} current={1} />
         {message && <ErrorSummary message={message} fieldId={codeField} summaryRef={summaryRef} />}
         <form
-          className={message ? 'status-code-form has-error' : 'status-code-form'}
+          className={message ? 'status-question has-error' : 'status-question'}
           noValidate
-          onSubmit={(event) => {
-            event.preventDefault();
-            lookUp(doc.id);
-          }}
+          onSubmit={submit(() => {
+            const matches = statusesForCode(typed);
+            if (typed.trim() === '') setProblem({ kind: 'empty' });
+            else if (matches.length === 0) setProblem({ kind: 'none', code: shown(typed) });
+            else if (matches.length === 1)
+              go({
+                step: 'answers',
+                status: matches[0].id,
+                doc: doc.id,
+                code: shown(typed),
+              });
+            else {
+              setCodeChoice('');
+              go({ step: 'choose', doc: doc.id, code: shown(typed) });
+            }
+          })}
         >
-          <h2 id={STEP_TITLE} tabIndex={-1} className="status-label-heading">
+          <h1 id={STEP_TITLE} tabIndex={-1} className="status-label-heading">
             <label htmlFor={codeField}>{doc.question}</label>
-          </h2>
+          </h1>
           <figure className="status-code-figure">
             <DocumentPicture
               doc={doc}
@@ -353,26 +563,26 @@ export default function BenefitsByImmigrationStatus() {
               testId="img-sample-documents"
             />
             <figcaption>
-              Look for <strong>{doc.line}</strong>, boxed in red. On this USCIS sample it reads {doc.sample}. The sample
-              is from the <a href={M274}>Handbook for Employers (M-274), section 13.1</a>.
+              <Tip label="Where is this picture from?" testId="button-picture-source">
+                <p>
+                  USCIS’s own sample from the <a href={M274}>Handbook for Employers (M-274), section 13.1</a>, with a made-up bearer. On it,{' '}
+                  {doc.line} reads {doc.sample}. The red box is added.
+                </p>
+                <p>
+                  The codes come from the <a href={SAVE}>USCIS SAVE list</a>, <a href={CODES}>8 CFR 274a.12</a> and{' '}
+                  <a href={NEW_YORK_DESK_AID}>New York’s desk aid</a>.
+                </p>
+              </Tip>
             </figcaption>
           </figure>
-          <p className="status-hint" id={codeHint}>{doc.hint}</p>
-          {message && (
-            <p className="status-error-message" id={codeError} data-testid="text-code-result">
-              <span className="sr-only">Error: </span>
-              {message}
-              {problem?.kind === 'none' && (
-                <>
-                  {' '}
-                  <a {...stepLink({ step: 'list' })}>Choose the status from a list</a>.
-                </>
-              )}
-            </p>
-          )}
-          <div className="status-code-row">
+          <p className="status-hint" id={codeHint}>
+            {doc.hint}
+          </p>
+          <div className="status-field">
+            {message && <FieldError id={codeError} message={message} />}
             <input
               id={codeField}
+              className="status-input status-code-input"
               aria-describedby={message ? `${codeHint} ${codeError}` : codeHint}
               aria-invalid={message ? true : undefined}
               value={typed}
@@ -380,215 +590,231 @@ export default function BenefitsByImmigrationStatus() {
               autoComplete="off"
               autoCapitalize="characters"
               spellCheck={false}
+              maxLength={CODE_MAX_LENGTH}
               data-testid="input-code"
             />
-            <button type="submit" className="button" data-testid="button-code-lookup">Look up</button>
           </div>
+          {continueButton('button-code-lookup', 'Show benefits')}
         </form>
+        <p className="status-aside">
+          <a {...stepLink({ step: 'list' })} data-testid="link-no-code">
+            I can’t find a code
+          </a>
+        </p>
       </>
     );
   } else if (view.step === 'choose') {
     const doc = docById(view.doc) ?? DOCUMENTS[0];
     const matches = statusesForCode(view.code);
+    const message = problem?.kind === 'choose' ? 'Select the status the person has' : null;
+    const hintId = `${chooseField}-hint`;
     step = (
       <>
         {backLink({ step: 'code', doc: doc.id })}
         <StepIndicator steps={CARD_STEPS} current={1} />
-        <h2 id={STEP_TITLE} tabIndex={-1}>“{view.code}” fits {matches.length} statuses</h2>
-        <p className="status-hint" data-testid="text-code-result">Check the person’s other papers, then choose one.</p>
-        <ul className="status-code-choices">
-          {matches.map((status) => (
-            <li key={status.id}>
-              <button
-                type="button"
-                className="status-code-choice"
-                onClick={() => go({ step: 'answers', status: status.id, doc: doc.id, code: view.code })}
-                data-testid={`button-code-choice-${status.id}`}
-              >
-                <strong>{status.name}</strong>
-                <span>Look for: {status.documents}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        {message && <ErrorSummary message={message} fieldId={chooseField} summaryRef={summaryRef} />}
+        <form
+          className={message ? 'status-question has-error' : 'status-question'}
+          noValidate
+          onSubmit={submit(() => {
+            if (statusById(codeChoice))
+              go({
+                step: 'answers',
+                status: codeChoice,
+                doc: doc.id,
+                code: view.code,
+              });
+            else setProblem({ kind: 'choose' });
+          })}
+        >
+          <fieldset aria-describedby={message ? `${hintId} ${chooseError}` : hintId}>
+            <legend>
+              <h1 id={STEP_TITLE} tabIndex={-1}>
+                {view.code} fits {matches.length} statuses. Which one does the person have?
+              </h1>
+            </legend>
+            <p className="status-hint" id={hintId} data-testid="text-code-choices">
+              Their other papers will show which.
+            </p>
+            {message && <FieldError id={chooseError} message={message} />}
+            <RadioRows
+              name="status"
+              firstId={chooseField}
+              options={matches.map((status) => ({
+                id: status.id,
+                label: status.name,
+                hint: `Look for: ${status.documents}`,
+              }))}
+              value={codeChoice}
+              onChange={setCodeChoice}
+              error={Boolean(message)}
+              testIdPrefix="radio-code-choice"
+            />
+          </fieldset>
+          {continueButton('button-continue', 'Show benefits')}
+        </form>
       </>
     );
-  } else if (view.step === 'list') {
-    const pickers = {
-      status: { id: statusPicker, value: statusChoice, set: setStatusChoice, label: 'Immigration status', empty: 'Choose a status', options: STATUSES },
-      program: { id: programPicker, value: programChoice, set: setProgramChoice, label: 'Federal program', empty: 'Choose a program', options: PROGRAMS },
-    };
-    const wrongPicker = problem?.kind === 'status' || problem?.kind === 'program' ? pickers[problem.kind] : null;
-    const message = wrongPicker?.empty ?? null;
-    const picker = (kind: 'status' | 'program') => {
-      const { id, value, set, label, empty, options } = pickers[kind];
-      const wrong = problem?.kind === kind;
-      return (
-        <form
-          className={wrong ? 'status-list-form has-error' : 'status-list-form'}
-          noValidate
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (!value) setProblem({ kind });
-            else go(kind === 'status' ? { step: 'answers', status: value, doc: 'list' } : { step: 'answers', program: value, doc: 'list' });
-          }}
-        >
-          <label htmlFor={id}>{label}</label>
-          {wrong && <p className="status-error-message" id={`${id}-error`}><span className="sr-only">Error: </span>{empty}</p>}
-          <div className="status-code-row">
-            <select
-              id={id}
-              value={value}
-              aria-invalid={wrong || undefined}
-              aria-describedby={wrong ? `${id}-error` : undefined}
-              onChange={(event) => set(event.target.value)}
-              data-testid={`select-${kind}`}
-            >
-              <option value="">{empty}</option>
-              {options.map((option) => <option key={option.id} value={option.id}>{option.name}</option>)}
-            </select>
-            <button type="submit" className="button" data-testid={`button-show-${kind}`}>Show answers<span className="sr-only"> for this {kind}</span></button>
-          </div>
-        </form>
-      );
-    };
+  } else if (view.step === 'list' || view.step === 'program') {
+    const kind = view.step === 'list' ? 'status' : 'program';
+    const picker =
+      kind === 'status'
+        ? {
+            id: statusPicker,
+            value: statusChoice,
+            set: setStatusChoice,
+            question: 'Which immigration status does the person have?',
+            empty: 'Choose a status',
+            error: 'Select a status',
+            options: STATUSES,
+            other: {
+              step: 'program' as const,
+              label: 'Check one program instead',
+              testId: 'link-by-program',
+            },
+          }
+        : {
+            id: programPicker,
+            value: programChoice,
+            set: setProgramChoice,
+            question: 'Which program do you want to check?',
+            empty: 'Choose a program',
+            error: 'Select a program',
+            options: PROGRAMS,
+            other: {
+              step: 'list' as const,
+              label: 'Check a status instead',
+              testId: 'link-by-status',
+            },
+          };
+    const message = problem?.kind === kind ? picker.error : null;
+    const errorId = `${picker.id}-error`;
     step = (
       <>
         {backLink(START)}
-        <StepIndicator steps={LIST_STEPS} current={0} />
-        {message && wrongPicker && <ErrorSummary message={message} fieldId={wrongPicker.id} summaryRef={summaryRef} />}
-        <h2 id={STEP_TITLE} tabIndex={-1}>Choose a status or a program</h2>
-        <p className="status-hint">A status shows every program for that person. A program shows every status for that program.</p>
-        {picker('status')}
-        {picker('program')}
+        <StepIndicator steps={kind === 'status' ? STATUS_STEPS : PROGRAM_STEPS} current={0} />
+        {message && <ErrorSummary message={message} fieldId={picker.id} summaryRef={summaryRef} />}
+        <form
+          className={message ? 'status-question has-error' : 'status-question'}
+          noValidate
+          onSubmit={submit(() => {
+            if (!picker.value) setProblem({ kind });
+            else
+              go(
+                kind === 'status'
+                  ? { step: 'answers', status: picker.value, doc: 'list' }
+                  : { step: 'answers', program: picker.value, doc: 'program' },
+              );
+          })}
+        >
+          <h1 id={STEP_TITLE} tabIndex={-1} className="status-label-heading">
+            <label htmlFor={picker.id}>{picker.question}</label>
+          </h1>
+          <div className="status-field">
+            {message && <FieldError id={errorId} message={message} />}
+            <select
+              id={picker.id}
+              className="status-input status-select"
+              value={picker.value}
+              aria-invalid={message ? true : undefined}
+              aria-describedby={message ? errorId : undefined}
+              onChange={(event) => picker.set(event.target.value)}
+              data-testid={`select-${kind}`}
+            >
+              <option value="">{picker.empty}</option>
+              {picker.options.map((option) => (
+                <option key={option.id} value={option.id}>
+                  {option.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          {continueButton(`button-show-${kind}`, kind === 'status' ? 'Show benefits' : 'Show statuses')}
+        </form>
+        <p className="status-aside">
+          <a {...stepLink({ step: picker.other.step })} data-testid={picker.other.testId}>
+            {picker.other.label}
+          </a>
+        </p>
       </>
     );
+  } else if (view.step === 'table') {
+    step = <AllStatuses backLink={backLink} stepLink={stepLink} />;
   } else {
     step = <AnswerSheet view={view} backLink={backLink} stepLink={stepLink} startOver={startOver} />;
   }
 
   return (
-    <div className={view.step === 'answers' ? 'tool-page status-page has-sheet' : 'tool-page status-page'}>
+    <div className={`tool-page status-page status-at-${view.step}`} onClickCapture={onBarClick}>
       <ToolBar
-        name="Benefits by immigration status"
+        name={TOOL_NAME}
         links={[
-          { href: `#${STEP_TITLE}`, label: 'Look up a card' },
-          { href: '#status-grid-title', label: 'All statuses and programs' },
-          { href: '#status-rules-title', label: 'What each program checks' },
+          {
+            href: `${window.location.pathname}?step=table`,
+            label: 'Every status and program',
+          },
           { href: '#tool-about-title', label: 'How it works' },
         ]}
       />
-      <header className="page-head">
-        <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
-        <h1>Benefits by immigration status</h1>
-        <p className="lede">
-          Pick the card, type its code, and see which of 18 federal benefits the person can get since H.R. 1.
-        </p>
-      </header>
+      {view.step === 'document' && (
+        <header className="page-head status-head">
+          <p className="eyebrow">
+            <Link href="/tools" data-testid="link-tool-back">
+              Tools
+            </Link>
+          </p>
+          <h1>{TOOL_NAME}</h1>
+          <p className="lede">See which of {PROGRAMS.length} federal programs a person can get, from the code on their card.</p>
+          <p className="status-byline">I built it because since 2025 one card can mean a dozen answers.</p>
+        </header>
+      )}
 
-      <section className={`status-flow status-flow-${view.step}`} aria-labelledby={STEP_TITLE}>
+      <section key={view.step} className={`status-flow status-flow-${view.step}`} aria-labelledby={STEP_TITLE}>
         {step}
-      </section>
-
-      <section className="status-all" aria-labelledby="status-grid-title">
-        <h2 id="status-grid-title">All statuses and programs</h2>
-        <ul className="status-key" aria-label="What each mark means">
-          {KEY_ORDER.map((code) => (
-            <li key={code}><Mark code={code} besideWords /> {code === 'U' ? 'Not settled or contested in court' : answer(code).word}</li>
-          ))}
-        </ul>
-        <div className="status-grid-wrap" tabIndex={0} role="region" aria-labelledby="status-grid-caption">
-          <table className="status-grid">
-            <caption id="status-grid-caption">Federal benefits by immigration status, as of {AS_OF}. Select a status or a program to open its answer sheet above.</caption>
-            <thead>
-              <tr>
-                <td />
-                {CROSSWALK.groups.map((group) => (
-                  <th key={group.name} scope="colgroup" colSpan={group.programs.length} className="status-group">{group.name}</th>
-                ))}
-              </tr>
-              <tr>
-                <th scope="col">Status and what to look for</th>
-                {PROGRAMS.map((program, index) => (
-                  <th key={program.id} scope="col" className={index === programIndex ? 'status-col is-picked' : 'status-col'}>
-                    <button
-                      type="button"
-                      aria-pressed={index === programIndex}
-                      onClick={() => go({ step: 'answers', program: program.id })}
-                      data-testid={`button-program-${program.id}`}
-                    >
-                      {program.shortName}
-                    </button>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {STATUSES.map((status) => {
-                const picked = pickedStatus === status.id;
-                return (
-                  <tr key={status.id} className={picked ? 'is-picked' : undefined}>
-                    <th scope="row">
-                      <button
-                        type="button"
-                        aria-pressed={picked}
-                        onClick={() => go({ step: 'answers', status: status.id })}
-                        data-testid={`button-status-${status.id}`}
-                      >
-                        <strong>{status.name}</strong>
-                        <span>{status.documents}</span>
-                      </button>
-                    </th>
-                    {status.answers.map((code, index) => (
-                      <td
-                        key={PROGRAMS[index].id}
-                        data-label={PROGRAMS[index].shortName}
-                        className={index === programIndex ? 'is-picked' : undefined}
-                        title={`${status.name}, ${PROGRAMS[index].name}: ${answer(code).word}`}
-                      >
-                        <Mark code={code} />
-                      </td>
-                    ))}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="status-rules-section" aria-labelledby="status-rules-title">
-        <h2 id="status-rules-title">What each program checks</h2>
-        <ul className="status-rules">
-          {PROGRAMS.map((program) => (
-            <li key={program.id}>
-              <strong>{program.name}.</strong> {program.rule} <Sources program={program} />.
-            </li>
-          ))}
-        </ul>
       </section>
 
       <ToolAbout>
         <ToolFacts
           facts={[
-            { term: 'Checked', detail: `Against each law, rule or court order on ${AS_OF}` },
-            { term: 'Covers', detail: `${STATUSES.length} statuses and ${PROGRAMS.length} federal programs` },
-            { term: 'Leaves out', detail: 'State rules for TANF and some health coverage' },
+            {
+              term: 'Checked',
+              detail: `Against each law, rule or court order on ${AS_OF}`,
+            },
+            {
+              term: 'Covers',
+              detail: `${STATUSES.length} statuses and ${PROGRAMS.length} federal programs`,
+            },
+            {
+              term: 'Leaves out',
+              detail: 'Jurisdiction rules for TANF and some health coverage',
+            },
             { term: 'Your entries', detail: 'Stay in this browser tab' },
           ]}
         />
+        <h3>Why I built it</h3>
+        <p>
+          Caseworkers, benefits navigators and volunteer tax preparers read these codes by hand. Since 2025, one card can mean a dozen
+          different answers. I checked every answer against its law, rule or court order on {AS_OF}.
+        </p>
         <h3>Use it with clients</h3>
         <ul>
           <li>Ask to see the card. The code is on the front, under Category, or on the I-94 as the Class of Admission.</li>
           <li>The agency decides after it checks status in SAVE. A card’s date alone does not settle it.</li>
           <li>Where an answer reads “Some people or some places” or “Not settled,” send the person to the agency or a legal aid office.</li>
-          <li>The Print button on an answer sheet prints that sheet alone. Printing from the first page prints the full table of statuses and programs, for an outreach table or a desk.</li>
-          <li>The address bar shows only the step. The code and the status stay in this browser tab’s history and are not sent anywhere.</li>
+          <li>Print on an answer prints that answer with every rule and source. The full table prints from its own page.</li>
+          <li>
+            The address bar shows only the step. The code and the status stay in this browser tab’s history and are not sent anywhere.
+          </li>
         </ul>
         <h3>How the answers are checked</h3>
         <ul>
-          <li>Each program’s answer comes from its statute, regulation, agency notice or court order, linked under “What each program checks.”</li>
-          <li>Tests check that every source is a government page, the Cornell law library or a court record, and that every code a status lists appears on the page.</li>
+          <li>
+            Each program’s answer comes from its statute, regulation, agency notice or court order, linked under each answer’s “Why?”.
+          </li>
+          <li>
+            Tests check that every source is a government page, the Cornell law library or a court record, and that every code a status
+            lists appears on the page.
+          </li>
           <li>When a rule changes, the answer changes only after the source is read again, with a new “checked” date.</li>
         </ul>
         <details>
@@ -597,13 +823,23 @@ export default function BenefitsByImmigrationStatus() {
             <dt>Green card holder (LPR)</dt>
             <dd>A lawful permanent resident. The category code on the green card shows how the person got it.</dd>
             <dt>Qualified alien</dt>
-            <dd>The federal law’s name for the groups that can get most federal benefits, listed in <a href={QUALIFIED}>8 U.S.C. 1641</a>.</dd>
+            <dd>
+              The federal law’s name for the groups that can get most federal benefits, listed in <a href={QUALIFIED}>8 U.S.C. 1641</a>.
+            </dd>
             <dt>Five-year wait</dt>
-            <dd>Many green card holders must wait five years from the day they got that status, under <a href={FIVE_YEAR}>8 U.S.C. 1613</a>.</dd>
+            <dd>
+              Many green card holders must wait five years from the day they got that status, under <a href={FIVE_YEAR}>8 U.S.C. 1613</a>.
+            </dd>
             <dt>SAVE</dt>
-            <dd>The <a href={SAVE}>USCIS system</a> agencies use to check a person’s immigration status. A card’s date alone does not settle it.</dd>
+            <dd>
+              The <a href={SAVE}>USCIS system</a> agencies use to check a person’s immigration status. A card’s date alone does not settle
+              it.
+            </dd>
             <dt>H.R. 1</dt>
-            <dd>The law signed July 4, 2025, <a href={HR1}>Public Law 119-21</a>. It changed who can get SNAP, Medicaid, Medicare and some tax credits.</dd>
+            <dd>
+              The law signed July 4, 2025, <a href={HR1}>Public Law 119-21</a>. It changed who can get SNAP, Medicaid, Medicare and some tax
+              credits.
+            </dd>
           </dl>
         </details>
       </ToolAbout>
@@ -611,155 +847,220 @@ export default function BenefitsByImmigrationStatus() {
   );
 }
 
-/** The answer sheet, laid out like a desk aid printout: who it is about, what was checked, then each program's answer. */
-function AnswerSheet({ view, backLink, stepLink, startOver }: {
+/** What every answer rests on: when it was checked, who decides, and what it is not. Closed until asked for. */
+function HowSure({ status }: { status?: Status }) {
+  return (
+    <Tip label="How sure is this?" testId="button-how-sure">
+      <p>Checked against each law, rule or court order on {AS_OF}.</p>
+      {status && <p>Papers that show this status: {status.documents}.</p>}
+      <p>
+        The agency makes the decision after it checks status in SAVE. Where an answer reads “Some people or some places,” “Not settled” or
+        “Contested,” ask the agency or a legal aid office about this person.
+      </p>
+      <p>
+        General information on federal rules as of {AS_OF}, not legal advice or a benefits decision.
+        Line 8 of Schedule 3-A is a proposed IRS rule, not a final one.
+        Jurisdiction rules add to TANF and some health coverage.
+      </p>
+    </Tip>
+  );
+}
+
+/** One row of an answer: a name, its answer, and a tip that opens the rule or the papers under the row. */
+function AnswerRow({
+  testId,
+  name,
+  mark,
+  tipLabel,
+  children,
+}: {
+  testId: string;
+  name: string;
+  mark: string;
+  tipLabel: string;
+  children: ReactNode;
+}) {
+  const tip = useTip();
+  return (
+    <li className="status-row" data-testid={testId}>
+      <span className="status-row-name">{name}</span>
+      <span className="status-row-answer" data-testid="text-answer">
+        <Mark code={mark} besideWords /> {answer(mark).word}
+      </span>
+      {tip.button(tipLabel, `for ${name}`)}
+      {tip.panel(children, 'status-row-panel')}
+    </li>
+  );
+}
+
+/** The answer: the one thing the person most needs first, the next step, then each program or status with its tip. */
+function AnswerSheet({
+  view,
+  backLink,
+  stepLink,
+  startOver,
+}: {
   view: AnswersView;
   backLink: (to: View) => ReactNode;
   stepLink: StepLink;
   startOver: () => void;
 }) {
   const doc = docById(view.doc);
-  const fromList = view.doc === 'list';
   const code = view.code || '';
   // Back goes to the step that led here, in this order of checks.
   const backs: [boolean, View][] = [
     [Boolean(doc) && statusesForCode(code).length > 1, { step: 'choose', doc: doc?.id ?? 'i551', code }],
     [Boolean(doc), { step: 'code', doc: doc?.id ?? 'i551' }],
-    [fromList, { step: 'list' }],
+    [view.doc === 'list', { step: 'list' }],
+    [view.doc === 'program', { step: 'program' }],
+    [view.doc === 'table', { step: 'table' }],
   ];
   const back = backs.find(([fits]) => fits)?.[1] || START;
   let steps: string[] | null = null;
-  if (fromList) steps = LIST_STEPS;
+  if (view.doc === 'list') steps = STATUS_STEPS;
+  if (view.doc === 'program') steps = PROGRAM_STEPS;
   if (doc) steps = CARD_STEPS;
   const status = statusById(view.status);
 
   const actions = (
-    <div className="status-sheet-actions">
-      <button type="button" className="button" onClick={() => window.print()} data-testid="button-print-sheet">Print this sheet</button>
-      <button type="button" className="button secondary" onClick={startOver} data-testid="button-another-card">Look up another card</button>
+    <div className="status-actions">
+      <button type="button" className="status-primary" onClick={() => window.print()} data-testid="button-print-sheet">
+        Print this answer
+      </button>
+      <a
+        className="status-text-action"
+        href={window.location.pathname}
+        onClick={(event) => {
+          if (!plainClick(event)) return;
+          event.preventDefault();
+          startOver();
+        }}
+        data-testid="button-another-card"
+      >
+        Check another card
+      </a>
     </div>
   );
-  const notes = (
-    <>
-      <p className="status-next">
-        The agency makes the decision after it checks status in SAVE. Where an answer reads “Some people or some
-        places,” “Not settled” or “Contested,” ask the agency or a legal aid office about this person.
-      </p>
-      <p className="tool-answer-note">
-        General information on federal rules as of {AS_OF}, not legal advice or a benefits decision. Line 8 of
-        Schedule 3-A is a proposed IRS rule, not a final one. State rules add to TANF and some health coverage.
-      </p>
-    </>
-  );
+  const next = <p className="status-next">Next: the agency checks their status in SAVE and decides.</p>;
 
   let sheet: ReactNode;
   if (status) {
+    const pick = (codes: string[]) => PROGRAMS.filter((_, index) => codes.includes(status.answers[index]));
+    const yes = pick(['Y', 'E']).length;
+    const no = pick(['N']).map((program) => program.shortName);
+    const wait = pick(['W']).length;
+    const some = pick(['S', 'U', 'C']).length;
+    let noLine = '';
+    if (no.length > NAMED_NOES) noLine = `No to ${no.length}, including ${spoken(no.slice(0, NAMED_NOES))}.`;
+    else if (no.length > 0) noLine = `No to ${spoken(no)}.`;
     sheet = (
       <>
-        <h2 id={STEP_TITLE} tabIndex={-1} data-testid="text-detail-title">{status.name}</h2>
-        <p className="status-checked">{CHECKED}</p>
-        <dl className="status-summary">
-          {doc && (
-            <div>
-              <dt>Document</dt>
-              <dd>{doc.name}, {doc.form}</dd>
-              <dd className="status-change"><a {...stepLink(START)}>Change<span className="sr-only"> the document</span></a></dd>
-            </div>
+        <h1 id={STEP_TITLE} tabIndex={-1} data-testid="text-detail-title">
+          {status.name}
+        </h1>
+        {doc && code && (
+          <p className="status-from">
+            From the {doc.name.toLowerCase()} code <strong data-testid="text-code-entered">{code}</strong>.{' '}
+            <a {...stepLink({ step: 'code', doc: doc.id })}>
+              Change<span className="sr-only"> the code</span>
+            </a>
+          </p>
+        )}
+        <p className="status-lead" data-testid="text-lead">
+          <span className="status-figure">
+            {yes} of {PROGRAMS.length}
+          </span>
+          <span>federal programs they can get now</span>
+        </p>
+        <ul className="status-lead-lines">
+          {noLine && <li>{noLine}</li>}
+          {wait > 0 && (
+            <li>
+              {wait} more {wait === 1 ? 'opens' : 'open'} after the five-year wait.
+            </li>
           )}
-          {doc && code && (
-            <div>
-              <dt>Code entered</dt>
-              <dd data-testid="text-code-entered">{code}</dd>
-              <dd className="status-change"><a {...stepLink({ step: 'code', doc: doc.id })}>Change<span className="sr-only"> the code</span></a></dd>
-            </div>
+          {some > 0 && (
+            <li>
+              {some} {some === 1 ? 'depends' : 'depend'} on the person or the place.
+            </li>
           )}
-          <div>
-            <dt>Look for</dt>
-            <dd>{status.documents}</dd>
-          </div>
-        </dl>
+        </ul>
+        {next}
         {actions}
-        <table className="status-sheet-table">
-          <caption className="sr-only">Federal benefits for {status.name}, by program</caption>
-          <thead>
-            <tr>
-              <th scope="col">Program</th>
-              <th scope="col">Answer</th>
-              <th scope="col">The rule and its sources</th>
-            </tr>
-          </thead>
-          {CROSSWALK.groups.map((group) => (
-            <tbody key={group.name}>
-              <tr className="status-sheet-group">
-                <th scope="rowgroup" colSpan={3}>{group.name}</th>
-              </tr>
-              {group.programs.map((programId) => {
-                const index = programIndexById(programId);
-                const program = PROGRAMS[index];
-                const mark = status.answers[index];
-                return (
-                  <tr key={programId} data-testid={`row-program-${programId}`}>
-                    <th scope="row">{program.name}</th>
-                    <td className="status-sheet-answer" data-testid="text-answer">
-                      <Mark code={mark} besideWords /> {answer(mark).word}
-                    </td>
-                    <td className="status-sheet-rule">{program.rule} <Sources program={program} />.</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          ))}
-        </table>
-        {notes}
+        {CROSSWALK.groups.map((group) => {
+          const headingId = `status-group-${group.programs[0]}`;
+          return (
+            <section key={group.name} className="status-group" aria-labelledby={headingId}>
+              <h2 id={headingId}>{group.name}</h2>
+              <ul className="status-rows">
+                {group.programs.map((programId) => {
+                  const index = programIndexById(programId);
+                  const program = PROGRAMS[index];
+                  return (
+                    <AnswerRow
+                      key={programId}
+                      testId={`row-program-${programId}`}
+                      name={program.name}
+                      mark={status.answers[index]}
+                      tipLabel="Why?"
+                    >
+                      <p>{program.rule}</p>
+                      <p className="status-sources">
+                        Sources: <Sources program={program} />.
+                      </p>
+                    </AnswerRow>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })}
+        <HowSure status={status} />
       </>
     );
   } else {
     const index = Math.max(0, programIndexById(view.program));
     const program = PROGRAMS[index];
-    const group = CROSSWALK.groups.find((entry) => entry.programs.includes(program.id));
     const rows = ANSWER_ORDER.flatMap((mark) => STATUSES.filter((entry) => entry.answers[index] === mark));
+    const count = (codes: string[]) => STATUSES.filter((entry) => codes.includes(entry.answers[index])).length;
+    const wait = count(['W']);
+    const some = count(['S', 'U', 'C']);
     sheet = (
       <>
-        <h2 id={STEP_TITLE} tabIndex={-1} data-testid="text-detail-title">{program.name}</h2>
-        <p className="status-checked">{CHECKED}</p>
-        <dl className="status-summary">
-          {group && (
-            <div>
-              <dt>Group</dt>
-              <dd>{group.name}</dd>
-            </div>
+        <h1 id={STEP_TITLE} tabIndex={-1} data-testid="text-detail-title">
+          {program.name}
+        </h1>
+        <p className="status-lead" data-testid="text-lead">
+          <span className="status-figure">
+            {count(['Y', 'E'])} of {STATUSES.length}
+          </span>
+          <span>immigration statuses can get it now</span>
+        </p>
+        <ul className="status-lead-lines">
+          {wait > 0 && <li>{wait} more can after the five-year wait.</li>}
+          {some > 0 && (
+            <li>
+              {some} {some === 1 ? 'depends' : 'depend'} on the person or the place.
+            </li>
           )}
-          <div>
-            <dt>The rule</dt>
-            <dd>{program.rule} <Sources program={program} />.</dd>
-          </div>
-        </dl>
+        </ul>
+        {next}
+        <Tip label="What is the rule?" testId="button-rule">
+          <p>{program.rule}</p>
+          <p className="status-sources">
+            Sources: <Sources program={program} />.
+          </p>
+        </Tip>
         {actions}
-        <table className="status-sheet-table">
-          <caption className="sr-only">{program.name} for each immigration status</caption>
-          <thead>
-            <tr>
-              <th scope="col">Status</th>
-              <th scope="col">Answer</th>
-              <th scope="col">What to look for</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((entry) => {
-              const mark = entry.answers[index];
-              return (
-                <tr key={entry.id} data-testid={`row-status-${entry.id}`}>
-                  <th scope="row">{entry.name}</th>
-                  <td className="status-sheet-answer" data-testid="text-answer">
-                    <Mark code={mark} besideWords /> {answer(mark).word}
-                  </td>
-                  <td className="status-sheet-rule">{entry.documents}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-        {notes}
+        <h2 className="status-rows-title">Each status</h2>
+        <ul className="status-rows">
+          {rows.map((entry) => (
+            <AnswerRow key={entry.id} testId={`row-status-${entry.id}`} name={entry.name} mark={entry.answers[index]} tipLabel="Papers">
+              <p>Look for: {entry.documents}.</p>
+            </AnswerRow>
+          ))}
+        </ul>
+        <HowSure />
       </>
     );
   }
@@ -771,6 +1072,100 @@ function AnswerSheet({ view, backLink, stepLink, startOver }: {
       <div className="tool-answer status-sheet" data-testid="panel-detail">
         {sheet}
       </div>
+    </>
+  );
+}
+
+/** Every status against every program, for a desk or an outreach table. Each name opens its answer. */
+function AllStatuses({ backLink, stepLink }: { backLink: (to: View) => ReactNode; stepLink: StepLink }) {
+  return (
+    <>
+      {backLink(START)}
+      <h1 id={STEP_TITLE} tabIndex={-1}>
+        Every status and program
+      </h1>
+      <p className="status-hint">Select a status or a program to see its answer and the rules behind it.</p>
+      <div className="status-actions">
+        <button type="button" className="status-primary" onClick={() => window.print()} data-testid="button-print-table">
+          Print the table
+        </button>
+      </div>
+      <ul className="status-key" aria-label="What each mark means">
+        {KEY_ORDER.map((code) => (
+          <li key={code}>
+            <Mark code={code} besideWords /> {code === 'U' ? 'Not settled or contested in court' : answer(code).word}
+          </li>
+        ))}
+      </ul>
+      <div className="status-grid-wrap" tabIndex={0} role="region" aria-labelledby="status-grid-caption">
+        <table className="status-grid">
+          <caption id="status-grid-caption">Federal benefits by immigration status, as of {AS_OF}</caption>
+          <thead>
+            <tr>
+              <td />
+              {CROSSWALK.groups.map((group) => (
+                <th key={group.name} scope="colgroup" colSpan={group.programs.length} className="status-group-head">
+                  {group.name}
+                </th>
+              ))}
+            </tr>
+            <tr>
+              <th scope="col">Status and what to look for</th>
+              {PROGRAMS.map((program) => (
+                <th key={program.id} scope="col" className="status-col">
+                  <a
+                    {...stepLink({
+                      step: 'answers',
+                      program: program.id,
+                      doc: 'table',
+                    })}
+                    data-testid={`button-program-${program.id}`}
+                  >
+                    {program.shortName}
+                  </a>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {STATUSES.map((status) => (
+              <tr key={status.id}>
+                <th scope="row">
+                  <a
+                    {...stepLink({
+                      step: 'answers',
+                      status: status.id,
+                      doc: 'table',
+                    })}
+                    data-testid={`button-status-${status.id}`}
+                  >
+                    <strong>{status.name}</strong>
+                    <span>{status.documents}</span>
+                  </a>
+                </th>
+                {status.answers.map((code, index) => (
+                  <td
+                    key={PROGRAMS[index].id}
+                    data-label={PROGRAMS[index].shortName}
+                    title={`${status.name}, ${PROGRAMS[index].name}: ${answer(code).word}`}
+                  >
+                    <Mark code={code} />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <Tip label="What each program checks" testId="button-rules">
+        <ul className="status-rules">
+          {PROGRAMS.map((program) => (
+            <li key={program.id}>
+              <strong>{program.name}.</strong> {program.rule} <Sources program={program} />.
+            </li>
+          ))}
+        </ul>
+      </Tip>
     </>
   );
 }
