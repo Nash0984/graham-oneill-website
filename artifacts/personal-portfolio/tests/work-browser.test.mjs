@@ -370,6 +370,8 @@ test('every page names its menu tab, marks it current, and titles the browser ta
     ['/work', 'Work'],
     ['/tools', 'Tools'],
     ['/tools/tax-credits-and-benefits-screening', 'Tools'],
+    ['/tools/benefits-by-immigration-status', 'Tools'],
+    ['/tools/snap-medical-exemption-form-checker', 'Tools'],
     ['/writing', 'Writing'],
     ['/resume', 'Resume'],
     ['/contact', 'Contact'],
@@ -528,6 +530,53 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
     await page.getByTestId('button-children-0').click();
     assert.equal(await page.getByTestId('button-filing-status-head_of_household').isDisabled(), true);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the screening overflows at 390px');
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
+test('the SNAP medical exemption form checker works by keyboard at phone width and prints the form only', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    await page.goto(`${baseURL}/tools/snap-medical-exemption-form-checker`);
+    await page.getByTestId('text-form-name').filter({ hasText: 'Texas' }).waitFor();
+    assert.equal(await page.locator('[data-testid^="card-audience-"]').count(), 4, 'four kinds of visitor each get a card');
+    await page.getByRole('link', { name: 'See a short form to ask your worker about' }).click();
+    await page.waitForURL(/#step-3$/);
+    await page.getByTestId('button-grid-wisconsin').click();
+    await page.getByTestId('text-form-name').filter({ hasText: 'Wisconsin' }).waitFor();
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'text-form-name', 'picking from the grid moves focus to the results');
+    await page.getByTestId('button-form-texas').click();
+    await page.getByTestId('text-form-summary').filter({ hasText: 'asks for more than the rule on three checks' }).waitFor();
+    await page.getByTestId('button-form-rhode-island').focus();
+    await page.keyboard.press('Enter');
+    await page.getByTestId('text-form-name').filter({ hasText: 'Rhode Island' }).waitFor();
+    assert.equal(await page.getByTestId('button-form-rhode-island').getAttribute('aria-pressed'), 'true');
+    await page.getByTestId('row-check-records-first').filter({ hasText: 'You must provide DHS this completed form' }).waitFor();
+    await page.getByTestId('button-form-vermont').click();
+    await page.getByTestId('row-check-obvious').filter({ hasText: 'Follows the rule' }).waitFor();
+    assert.ok(await page.locator('a[href^="https://www.ecfr.gov/"]').count() >= 6, 'each check links to 7 CFR 273.24');
+    await page.getByLabel('Person’s name').fill('Sample Person');
+    await page.getByRole('radio', { name: 'Yes' }).check();
+    await page.getByRole('checkbox', { name: 'Nurse', exact: true }).check();
+    await page.getByTestId('button-clear-form').click();
+    assert.equal(await page.getByLabel('Person’s name').inputValue(), '', 'Clear the form empties every field');
+    await page.getByLabel('Person’s name').fill('Sample Person');
+    assert.equal(await page.getByRole('group', { name: /keeps them from working 80 hours a month/ }).count(), 1);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the checker overflows at 390px');
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.locator('.model-form').isVisible(), true, 'the form prints');
+    assert.equal(await page.locator('.checker-overview').isVisible(), false, 'the comparison does not print');
+    assert.equal(await page.getByTestId('button-print-form').isVisible(), false);
+    const pdf = await page.pdf({ format: 'Letter' });
+    assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length, 1, 'the form prints on one Letter page');
+    await page.emulateMedia({ media: 'screen' });
+    const offline = await page.request.get(`${baseURL}/downloads/snap-medical-exemption-form-checker.html`);
+    assert.equal(offline.status(), 200);
+    assert.doesNotMatch(await offline.text(), /<script/i);
     assert.deepEqual(errors, []);
   } finally {
     await page.close();

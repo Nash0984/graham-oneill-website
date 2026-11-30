@@ -30,7 +30,7 @@ export const META = {
   tools: {
     title: 'Tools',
     description:
-      'Run the tax credits and SNAP screening on a household you set, and watch a SNAP quality control case go from review to a supervisor’s sign-off.',
+      'Run the tax credits and SNAP screening, look up benefits by immigration status, check SNAP medical exemption forms against the federal rule, and watch a quality control review.',
   },
   taxCreditsAndBenefitsScreening: {
     title: 'Tax credits and SNAP screening',
@@ -41,6 +41,11 @@ export const META = {
     title: 'Benefits by immigration status',
     description:
       'Find the code on a green card, I-94 or work permit and see which of 18 federal benefits that status opens since H.R. 1, each answer linked to its law.',
+  },
+  snapMedicalExemptionFormChecker: {
+    title: 'SNAP medical exemption form checker',
+    description:
+      'Compare six agencies’ SNAP medical exemption forms with the federal rule, field by field, and print a one-page form that follows it.',
   },
   writing: {
     title: 'Writing and service',
@@ -77,6 +82,7 @@ export const PORTFOLIO_METADATA = {
     '/tools': withSiteTitle(META.tools),
     '/tools/tax-credits-and-benefits-screening': withSiteTitle(META.taxCreditsAndBenefitsScreening),
     '/tools/benefits-by-immigration-status': withSiteTitle(META.benefitsByImmigrationStatus),
+    '/tools/snap-medical-exemption-form-checker': withSiteTitle(META.snapMedicalExemptionFormChecker),
     '/writing': withSiteTitle(META.writing),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),
