@@ -21,7 +21,7 @@
       "dates": "{{claim:career.maryland-range}}",
       "bullets": [
         "Built the new Office of Benefits Access from no staff to five and ran about 20 projects; grew the department’s VITA sites {{claim:career.vita-sites-growth}}.",
-        "Designed the benefit navigator model at VITA sites and wrote the application that won up to {{claim:results.navigator-cash-match}} in Maryland cash match; the first cohort placed {{claim:results.navigator-count}} tax and benefit navigators across {{claim:results.navigator-jurisdictions|word}} jurisdictions.",
+        "Designed the benefit navigator model at VITA sites and wrote the application that won a {{claim:results.navigator-cash-match}} Maryland cash award; the first cohort placed {{claim:results.navigator-count}} tax and benefit navigators across {{claim:results.navigator-jurisdictions|word}} jurisdictions.",
         "Replanned SUN Bucks to SNAP outreach with mRelief: texts delivered to {{claim:results.sunbucks-households}} phone numbers; {{claim:results.sunbucks-enrolled}} households enrolled in SNAP, bringing in {{claim:results.sunbucks-benefits}} in estimated federal food assistance.",
         "Drafted the AI Policy Accuracy Standard, which the department’s standing policy committee approved, and the SNAP, TANF and Medicaid renewal approach the Maryland Department of Health agreed to in writing.",
         "Set up the Benefits Access Work Group within two months; designed the Georgetown data agreement and a one-way tax data agreement; created a language access and civil rights position."
