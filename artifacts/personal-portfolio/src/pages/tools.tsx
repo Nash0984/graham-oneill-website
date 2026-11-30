@@ -31,7 +31,7 @@ const IN_BROWSER = [
     href: '/tools/snap-medical-exemption-form-checker',
     action: 'Check a form',
     testId: 'link-tool-form-checker-run',
-    answers: 'Where six agencies’ forms ask for more than the federal rule, and a one-page model form that asks only what the rule asks.',
+    answers: 'Whether the SNAP medical exemption form in front of you asks for more than the federal rule, checked one part at a time, and a one-page model form that asks only what the rule asks.',
     forWhom: 'People asked for the form, the providers who sign it, caseworkers and the agencies that write it',
   },
 ];

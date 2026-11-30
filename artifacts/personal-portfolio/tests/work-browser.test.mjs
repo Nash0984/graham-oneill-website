@@ -542,26 +542,74 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  const focusedText = () => page.evaluate(() => document.activeElement?.textContent?.trim());
+  // Ticks a box or picks a radio from the keyboard, then presses Continue with Enter.
+  const answer = async (testId) => {
+    await page.getByTestId(testId).focus();
+    await page.keyboard.press('Space');
+  };
+  const next = async () => {
+    await page.getByTestId('button-continue').focus();
+    await page.keyboard.press('Enter');
+  };
   try {
     await page.goto(`${baseURL}/tools/snap-medical-exemption-form-checker`);
-    await page.getByTestId('text-form-name').filter({ hasText: 'Texas' }).waitFor();
+    await page.getByTestId('button-start').waitFor();
     assert.equal(await page.locator('[data-testid^="card-audience-"]').count(), 4, 'four kinds of visitor each get a question');
-    await page.getByText('I get SNAP, and I was asked for this form').click();
-    await page.getByRole('link', { name: 'See a model form to ask your worker about' }).click();
-    await page.waitForURL(/#step-3$/);
-    await page.getByTestId('button-grid-wisconsin').click();
-    await page.getByTestId('text-form-name').filter({ hasText: 'Wisconsin' }).waitFor();
-    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'text-form-name', 'picking from the grid moves focus to the results');
-    await page.getByTestId('button-form-texas').click();
-    await page.getByTestId('text-form-summary').filter({ hasText: 'the Texas form asks for more than the rule on 3' }).waitFor();
-    await page.getByTestId('button-form-rhode-island').focus();
+    await page.getByTestId('button-start').focus();
     await page.keyboard.press('Enter');
-    await page.getByTestId('text-form-name').filter({ hasText: 'Rhode Island' }).waitFor();
-    assert.equal(await page.getByTestId('button-form-rhode-island').getAttribute('aria-pressed'), 'true');
-    await page.getByTestId('row-check-records-first').filter({ hasText: 'You must provide DHS this completed form' }).waitFor();
-    await page.getByTestId('button-form-vermont').click();
-    await page.getByTestId('row-check-obvious').filter({ hasText: 'Follows the rule' }).waitFor();
+    await page.waitForURL(/\?step=signers$/);
+    assert.equal(await focusedText(), 'Who does the form let sign it?', 'focus moves to the question');
+    await next();
+    await page.getByTestId('error-summary').waitFor();
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'error-summary', 'an unanswered question moves focus to the error summary');
+    assert.match(await page.title(), /^Error: /);
+    for (const signer of ['physician', 'physician-assistant', 'nurse-practitioner', 'psychologist', 'social-worker', 'others']) await answer(`answer-signers-${signer}`);
+    await next();
+    await page.waitForURL(/\?step=diagnosis$/);
+    assert.equal(await focusedText(), 'Does the form ask for a diagnosis?');
+    // The Back link returns to the last question with its answers kept.
+    await page.getByTestId('link-back').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForURL(/\?step=signers$/);
+    assert.equal(await page.getByTestId('answer-signers-physician').isChecked(), true, 'Back keeps the answers');
+    await next();
+    await page.waitForURL(/\?step=diagnosis$/);
+    await answer('answer-diagnosis-required');
+    await next();
+    await answer('answer-question-plus-more');
+    await next();
+    await answer('answer-obvious-no');
+    await next();
+    // The browser's Back button returns to the last question, and Forward comes back.
+    await page.goBack();
+    await page.waitForURL(/\?step=obvious$/);
+    await page.goForward();
+    await page.waitForURL(/\?step=records-first$/);
+    await answer('answer-records-first-no');
+    await next();
+    await answer('answer-release-unsure');
+    await next();
+    await page.waitForURL(/\?step=review$/);
+    assert.equal(await focusedText(), 'Your form compared with the rule');
+    assert.equal(
+      await page.getByTestId('text-review-summary').innerText(),
+      'Out of 6 checks, your form asks for more than the rule on 1, leaves something out on 2 and partly follows the rule on 1. Check 1 part on the form again.',
+    );
+    const flags = { signers: 'Leaves something out', diagnosis: 'Asks for more', question: 'Partly follows', obvious: 'Leaves something out', 'records-first': 'Follows the rule', release: 'Check this part' };
+    for (const [id, flag] of Object.entries(flags)) assert.match(await page.getByTestId(`row-review-${id}`).innerText(), new RegExp(flag), id);
+    assert.match(await page.getByTestId('row-review-signers').innerText(), /leaves off nurse and someone from the doctor’s office\. It adds others, which the rule allows\./);
     assert.ok(await page.locator('a[href^="https://www.ecfr.gov/"]').count() >= 6, 'each check links to 7 CFR 273.24');
+    // Change one answer from the review and come straight back to it.
+    await page.getByTestId('row-review-release').getByRole('link', { name: /Change/ }).click();
+    await page.waitForURL(/\?step=release$/);
+    await answer('answer-release-no');
+    await next();
+    await page.waitForURL(/\?step=review$/);
+    await page.getByTestId('text-review-summary').filter({ hasText: /partly follows the rule on 1\.$/ }).waitFor();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the review overflows at 390px');
+    await page.getByTestId('link-model-form').click();
+    await page.waitForURL(/\?step=model-form$/);
     await page.getByLabel('Person’s name').fill('Sample Person');
     await page.getByRole('radio', { name: 'Yes' }).check();
     await page.getByRole('radio', { name: 'Nurse', exact: true }).check();
@@ -572,7 +620,8 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the checker overflows at 390px');
     await page.emulateMedia({ media: 'print' });
     assert.equal(await page.locator('.model-form').isVisible(), true, 'the form prints');
-    assert.equal(await page.locator('.checker-overview').isVisible(), false, 'the comparison does not print');
+    assert.equal(await page.locator('.tool-about').isVisible(), false, 'the rest of the page does not print');
+    assert.equal(await page.getByRole('heading', { level: 1 }).isVisible(), false, 'the page heading does not print');
     assert.equal(await page.getByTestId('button-print-form').isVisible(), false);
     const pdf = await page.pdf({ format: 'Letter' });
     assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length, 1, 'the form prints on one Letter page');
