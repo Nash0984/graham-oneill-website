@@ -118,7 +118,7 @@ p, li { max-width: var(--measure); }
 .page-head { margin: 0 0 2.2rem; padding: 0 0 1.6rem; border-bottom: 1px solid var(--rule); }
 .page-head .lede { max-width: var(--measure-narrow); margin-bottom: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0; }
-.button { display: inline-flex; min-height: 2.9rem; align-items: center; justify-content: center; gap: .55rem; border: 2px solid var(--accent); border-radius: 999px; padding: .55rem 1.1rem; color: var(--on-accent); background: var(--accent); text-decoration: none; font-weight: 700; line-height: 1.25; cursor: pointer; transition: transform .18s ease, background-color .18s ease; }
+.button { display: inline-flex; max-width: 100%; overflow-wrap: anywhere; min-height: 2.9rem; align-items: center; justify-content: center; gap: .55rem; border: 2px solid var(--accent); border-radius: 999px; padding: .55rem 1.1rem; color: var(--on-accent); background: var(--accent); text-decoration: none; font-weight: 700; line-height: 1.25; cursor: pointer; transition: transform .18s ease, background-color .18s ease; }
 .button:hover { color: var(--on-accent); background: var(--accent-strong); transform: translateY(-2px); }
 .button.secondary { color: var(--link); background: transparent; }
 .button.secondary:hover { color: var(--link); background: var(--surface-2); }
