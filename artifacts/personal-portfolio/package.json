@@ -79,7 +79,7 @@
     "zod": "catalog:"
   },
   "dependencies": {
-    "docx": "9.15.4",
+    "docx": "9.16.1",
     "jspdf": "4.2.1"
   }
 }
