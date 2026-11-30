@@ -84,8 +84,8 @@ function Detail({ pick }: { pick: Pick }) {
           ))}
         </ul>
         <p className="status-next">
-          The agency makes the decision after it checks status in SAVE. Where an answer reads “Some” or “?”, ask the
-          agency or a legal aid office about this person.
+          The agency makes the decision after it checks status in SAVE. Where an answer reads “Some people or some
+          places,” “Not settled” or “Contested,” ask the agency or a legal aid office about this person.
         </p>
       </>
     );
@@ -215,7 +215,9 @@ export default function BenefitsByImmigrationStatus() {
           </div>
         </form>
         <div aria-live="polite" data-testid="text-code-result">
-          {codeMatches === null ? null : codeMatches.length === 0 ? (
+          {codeMatches === null ? null : code.trim() === '' ? (
+            <p className="status-code-message">Type the code first. The red boxes above show where it is on each card.</p>
+          ) : codeMatches.length === 0 ? (
             <p className="status-code-message">
               No status on this page uses the code “{code.trim()}.” Check the code against the red boxes above, or pick
               the status from the list below.
@@ -226,7 +228,7 @@ export default function BenefitsByImmigrationStatus() {
             </p>
           ) : (
             <div className="status-code-message">
-              <p>“{code.trim().toUpperCase()}” fits {codeMatches.length} statuses. Choose the one on the card:</p>
+              <p>“{code.trim().toUpperCase()}” fits {codeMatches.length} statuses. Check the person’s other papers, then choose one:</p>
               <ul className="status-code-choices">
                 {codeMatches.map((status) => (
                   <li key={status.id}>
@@ -312,7 +314,7 @@ export default function BenefitsByImmigrationStatus() {
         </ul>
         <div className="status-grid-wrap" tabIndex={0} role="region" aria-labelledby="status-grid-caption">
           <table className="status-grid">
-            <caption id="status-grid-caption">Federal benefits by immigration status, as of {AS_OF}. Select a status or a program name to see it above.</caption>
+            <caption id="status-grid-caption">Federal benefits by immigration status, as of {AS_OF}. Select a status or a program to see its answers above.</caption>
             <thead>
               <tr>
                 <td />

@@ -453,6 +453,8 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       await page.goto(`${baseURL}/tools/benefits-by-immigration-status`);
       await page.getByTestId('text-detail-title').filter({ hasText: 'The answers show here' }).waitFor();
       assert.ok(await page.getByTestId('img-sample-documents').evaluate((image) => image.complete && image.naturalWidth > 0), 'the USCIS samples load');
+      await page.getByTestId('button-code-lookup').click();
+      await page.getByTestId('text-code-result').filter({ hasText: 'Type the code first' }).waitFor();
       await page.getByTestId('input-code').fill('a5');
       await page.getByTestId('button-code-lookup').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Asylee, no green card yet' }).waitFor();
