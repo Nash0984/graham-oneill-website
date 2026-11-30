@@ -517,6 +517,8 @@ p, li { max-width: var(--measure); }
 .status-detail p { max-width: 70ch; margin: .3rem 0; }
 .status-detail-list { margin: .6rem 0 0; padding: 0; list-style: none; display: grid; gap: .45rem; }
 .status-detail-sources { color: var(--muted); }
+.status-detail-names { margin: .25rem 0 0 2.2rem; padding-left: 1rem; }
+.status-detail-names li { margin: .1rem 0; }
 .status-key { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin: .8rem 0 1rem; padding: 0; list-style: none; }
 .status-mark { display: inline-grid; place-items: center; min-width: 1.7rem; height: 1.6rem; padding: 0 .3rem; border: 1px solid currentColor; border-radius: 5px; font-weight: 700; line-height: 1; }
 .status-mark-Y { color: #2f4f2e; background: #e4ede3; }

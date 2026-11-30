@@ -37,11 +37,14 @@ function normalizeCode(typed: string) {
 function statusesForCode(typed: string): Status[] {
   const wanted = normalizeCode(typed);
   if (!wanted) return [];
-  return STATUSES.filter(
-    (status) =>
-      status.codes.some((known) => normalizeCode(known) === wanted) ||
-      status.codeFamilies.some((family) => wanted.startsWith(family) && /^\d{1,2}$/.test(wanted.slice(family.length))),
-  );
+  return STATUSES.filter((status) => {
+    const codes: readonly string[] = status.codes;
+    const families: readonly string[] = status.codeFamilies;
+    return (
+      codes.some((known) => normalizeCode(known) === wanted) ||
+      families.some((family) => wanted.startsWith(family) && /^\d{1,2}$/.test(wanted.slice(family.length)))
+    );
+  });
 }
 
 const answer = (code: string) => CROSSWALK.answers[code as AnswerCode];
@@ -72,8 +75,11 @@ function Detail({ pick }: { pick: Pick }) {
         <p>Look for: {status.documents}</p>
         <ul className="status-detail-list">
           {groups.map((group) => (
-            <li key={group.code}>
-              <Mark code={group.code} besideWords /> <strong>{answer(group.code).word}:</strong> {group.names.join('; ')}
+            <li key={group.code} data-testid={`answer-group-${group.code}`}>
+              <Mark code={group.code} besideWords /> <strong>{answer(group.code).word}</strong>
+              <ul className="status-detail-names">
+                {group.names.map((name) => <li key={name}>{name}</li>)}
+              </ul>
             </li>
           ))}
         </ul>
@@ -102,8 +108,11 @@ function Detail({ pick }: { pick: Pick }) {
       </p>
       <ul className="status-detail-list">
         {groups.map((group) => (
-          <li key={group.code}>
-            <Mark code={group.code} besideWords /> <strong>{answer(group.code).word}:</strong> {group.names.join('; ')}
+          <li key={group.code} data-testid={`answer-group-${group.code}`}>
+            <Mark code={group.code} besideWords /> <strong>{answer(group.code).word}</strong>
+              <ul className="status-detail-names">
+                {group.names.map((name) => <li key={name}>{name}</li>)}
+              </ul>
           </li>
         ))}
       </ul>
