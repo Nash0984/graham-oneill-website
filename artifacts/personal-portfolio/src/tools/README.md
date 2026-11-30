@@ -12,6 +12,8 @@ Each tool's code lives under `src/tools`; only its page sits in `src/pages`. app
 
 - `tax-credits-and-benefits-screening`: `run-screening.js` works a tax year 2026 federal return for W-2 wages, for a single filer, a head of household or a married couple filing jointly with 0 to 5 children under 17, from `federal-tax-rules-2026.json` (Rev. Proc. 2025-32 and the Form 1040 tables). It asks qc_platform's `calc()` for the SNAP screen and shows its worksheet lines with the links in `snap-sources.json`. `expected-results.json` holds the hand-worked answers the tests check. It leaves out State utility allowances and the Child and Dependent Care Credit.
 
+- `benefits-by-immigration-status`: `crosswalk.json` holds 18 federal programs, 22 immigration statuses and the answer for each pair, as checked on its `asOf` date, with each program's rule and primary sources. `sample-documents.jpg` shows USCIS's sample green card, work permit and I-94 from the M-274 handbook with the codes boxed in red. Change an answer only after reading the source again, and update `asOf`.
+
 The copied engine's rule `snap.param.earned_ded_pct` cites 7 CFR 273.9(d)(1) for the 20% earned income deduction; on eCFR that paragraph is the standard deduction and (d)(2) is the earned income deduction. The pages cite (d)(2). The fix belongs in qc_platform, since the copy here stays unchanged.
 
 `shared-files.json` lists every file under `src/tools` with its SHA-256 hash, and names the source commit of each copied folder. After a deliberate change, rebuild its `files` list:

@@ -442,6 +442,34 @@ for (const width of [390, 1280]) {
   });
 }
 
+for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900]]) {
+  test(`benefits by immigration status answers by status and by program at ${label} width`, async () => {
+    const page = await browser.newPage({ viewport: { width, height } });
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    try {
+      await page.goto(`${baseURL}/tools/benefits-by-immigration-status`);
+      await page.getByTestId('text-detail-title').filter({ hasText: 'Refugee, no green card yet' }).waitFor();
+      assert.ok(await page.getByTestId('img-sample-documents').evaluate((image) => image.complete && image.naturalWidth > 0), 'the USCIS samples load');
+      await page.getByTestId('button-status-tps').click();
+      await page.getByTestId('text-detail-title').filter({ hasText: 'Temporary Protected Status' }).waitFor();
+      assert.equal(await page.getByTestId('button-status-tps').getAttribute('aria-pressed'), 'true');
+      assert.match(await page.getByTestId('panel-detail').locator('li').filter({ hasText: 'No:' }).innerText(), /SNAP/);
+      await page.getByTestId('select-program').selectOption('l8');
+      await page.getByTestId('text-detail-title').filter({ hasText: 'Schedule 3-A line 8 (proposed)' }).waitFor();
+      assert.ok(await page.getByTestId('panel-detail').locator('a[href^="https://www.federalregister.gov/"]').count() > 0, 'line 8 links the proposed rule');
+      if (width > 640) {
+        await page.getByTestId('button-program-mcr').click();
+        await page.getByTestId('text-detail-title').filter({ hasText: 'Medicare' }).waitFor();
+      }
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `the status crosswalk overflows at ${width}px`);
+      assert.deepEqual(errors, []);
+    } finally {
+      await page.close();
+    }
+  });
+}
+
 test('the tax credits and SNAP screening walks the sample family at phone width', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];

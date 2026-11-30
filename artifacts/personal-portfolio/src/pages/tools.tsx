@@ -29,6 +29,20 @@ export default function Tools() {
         </p>
       </section>
 
+      <section className="tool-feature" aria-labelledby="tool-immigration-status">
+        <h2 id="tool-immigration-status">
+          <Link href="/tools/benefits-by-immigration-status" data-testid="link-tool-immigration-status">Benefits by immigration status</Link>
+        </h2>
+        <p>
+          Find the code on a green card, I-94 or work permit and see which of 18 federal benefits that status opens since
+          H.R. 1, from SNAP and Medicaid to housing and the tax credits. Pick a status or a program, and each answer links
+          to the law, rule or court order behind it.
+        </p>
+        <p>
+          <Link className="button" href="/tools/benefits-by-immigration-status" data-testid="link-tool-immigration-status-run">Look up a status</Link>
+        </p>
+      </section>
+
       <section className="tool-feature" aria-labelledby="tool-qc-review">
         <h2 id="tool-qc-review">SNAP quality control review</h2>
         <p>
