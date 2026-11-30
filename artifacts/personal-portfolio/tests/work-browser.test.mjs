@@ -449,36 +449,79 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
     const page = await browser.newPage({ viewport: { width, height } });
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
+    const title = page.locator('#status-step-title');
+    const focusIsOn = (selector) => page.waitForFunction((target) => document.activeElement === document.querySelector(target), selector, { timeout: 3000 });
+    const inView = (testId) => page.waitForFunction((id) => {
+      const top = document.querySelector(`[data-testid="${id}"]`).getBoundingClientRect().top;
+      return top >= 0 && top < window.innerHeight;
+    }, testId, { timeout: 3000 });
     try {
       await page.goto(`${baseURL}/tools/benefits-by-immigration-status`);
-      await page.getByTestId('text-detail-title').filter({ hasText: 'The answers show here' }).waitFor();
+      await title.filter({ hasText: 'Which document does the person have?' }).waitFor();
+      for (const doc of ['i551', 'i766', 'i94']) {
+        assert.ok(await page.getByTestId(`img-document-${doc}`).evaluate((image) => image.complete && image.naturalWidth > 0), `the USCIS ${doc} sample loads`);
+      }
+
+      // A work permit: the empty lookup shows the error summary, A05 opens the asylee sheet, and browser Back returns.
+      await page.getByTestId('button-document-i766').click();
+      await title.filter({ hasText: 'What is the category code on the work permit?' }).waitFor();
+      await focusIsOn('#status-step-title');
       assert.ok(await page.getByTestId('img-sample-documents').evaluate((image) => image.complete && image.naturalWidth > 0), 'the USCIS samples load');
       await page.getByTestId('button-code-lookup').click();
       await page.getByTestId('text-code-result').filter({ hasText: 'Type the code first' }).waitFor();
+      await focusIsOn('[data-testid="error-summary"]');
+      assert.equal(await page.getByTestId('input-code').getAttribute('aria-invalid'), 'true');
       await page.getByTestId('input-code').fill('a5');
       await page.getByTestId('button-code-lookup').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Asylee, no green card yet' }).waitFor();
+      await focusIsOn('#status-step-title');
+      assert.equal(await page.getByTestId('text-code-entered').innerText(), 'A5');
+      assert.match(page.url(), /\?step=answers$/, 'the address shows the step, not the code or the status');
+      await page.goBack();
+      await title.filter({ hasText: 'What is the category code on the work permit?' }).waitFor();
+
+      // C11 fits two statuses, so the tool asks which.
       await page.getByTestId('input-code').fill('c(11)');
       await page.getByTestId('input-code').press('Enter');
+      await page.getByTestId('text-code-result').filter({ hasText: 'Check the person’s other papers, then choose one' }).waitFor();
       await page.getByTestId('button-code-choice-hp').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Afghan or Ukrainian humanitarian parolee' }).waitFor();
+
+      // A code no status uses.
+      await page.getByTestId('button-another-card').click();
+      await title.filter({ hasText: 'Which document does the person have?' }).waitFor();
+      await page.getByTestId('button-document-i551').click();
       await page.getByTestId('input-code').fill('ZZ9');
       await page.getByTestId('button-code-lookup').click();
       await page.getByTestId('text-code-result').filter({ hasText: 'No status on this page uses the code' }).waitFor();
+
+      // The table below opens a status's sheet above it.
       await page.getByTestId('button-status-tps').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Temporary Protected Status' }).waitFor();
       assert.equal(await page.getByTestId('button-status-tps').getAttribute('aria-pressed'), 'true');
-      await page.waitForFunction(() => {
-        const top = document.querySelector('[data-testid="panel-detail"]').getBoundingClientRect().top;
-        return top >= 0 && top < window.innerHeight;
-      }, undefined, { timeout: 3000 });
-      assert.match(await page.getByTestId('panel-detail').getByTestId('answer-group-N').innerText(), /SNAP/);
+      await inView('text-detail-title');
+      assert.match(await page.getByTestId('row-program-snap').getByTestId('text-answer').innerText(), /\sNo$/, 'SNAP reads No for TPS');
+
+      // The sheet prints alone.
+      await page.emulateMedia({ media: 'print' });
+      assert.equal(await page.getByTestId('panel-detail').isVisible(), true, 'the sheet prints');
+      assert.equal(await page.locator('.status-grid-wrap').isVisible(), false, 'the full table does not print with a sheet');
+      assert.equal(await page.getByTestId('button-print-sheet').isVisible(), false);
+      await page.emulateMedia({ media: 'screen' });
+
+      // No card: pick a program from the list.
+      await page.getByTestId('button-another-card').click();
+      await page.getByTestId('button-document-list').click();
+      await page.getByTestId('button-show-program').click();
+      await page.getByTestId('error-summary').filter({ hasText: 'Choose a program' }).waitFor();
       await page.getByTestId('select-program').selectOption('l8');
+      await page.getByTestId('button-show-program').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Schedule 3-A line 8 (proposed)' }).waitFor();
       assert.ok(await page.getByTestId('panel-detail').locator('a[href^="https://www.federalregister.gov/"]').count() > 0, 'line 8 links the proposed rule');
       if (width > 640) {
         await page.getByTestId('button-program-mcr').click();
         await page.getByTestId('text-detail-title').filter({ hasText: 'Medicare' }).waitFor();
+        assert.equal(await page.getByTestId('button-program-mcr').getAttribute('aria-pressed'), 'true');
       }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `the status crosswalk overflows at ${width}px`);
       assert.deepEqual(errors, []);
@@ -492,9 +535,20 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  const heading = () => page.evaluate(() => document.activeElement?.textContent?.trim());
+  const changeAnswer = async (name) => {
+    await page.getByRole('link', { name: `Change ${name}` }).click();
+  };
+  const seeResults = async () => {
+    await page.getByRole('button', { name: 'See the results' }).click();
+  };
   try {
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
+    // The sample family's wages jump straight to the results.
+    await page.getByTestId('button-wages-2220000').click();
     await page.getByTestId('text-screen-refund').filter({ hasText: '$10,271' }).waitFor();
+    assert.match(await heading(), /They may get back\s*\$10,271/, 'focus moves to the result');
+    assert.match(page.url(), /\?step=results$/);
     await page.getByText('Earned Income Tax Credit: $7,316').waitFor();
     await page.getByRole('button', { name: 'Yes, check for SNAP' }).click();
     await page.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
@@ -505,31 +559,74 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
     await page.getByText(/over the \$2,960 gross income limit for 3 people/).waitFor();
     await page.getByRole('button', { name: 'No, thanks' }).click();
     await page.getByText('No screen is run. The return is filed the same way, on the same day.').waitFor();
-    // A household the visitor sets: married filing jointly, three children, $39,000, $1,400 rent (hand-worked in expected-results.json).
-    await page.getByTestId('button-filing-status-married_filing_jointly').click();
+
+    // A household the visitor sets, one question a screen: married filing jointly, three children, $39,000,
+    // $1,400 rent (hand-worked in expected-results.json).
+    await page.getByRole('button', { name: 'Start again' }).click();
+    await page.getByRole('button', { name: 'Start now', exact: true }).click();
+    assert.equal(await heading(), 'How many children under 17 live with them?');
+    await page.getByText('Step 1 of 5').waitFor();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('alert').filter({ hasText: 'Select how many children under 17 live with them.' }).waitFor();
     await page.getByTestId('button-children-3').click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    assert.equal(await heading(), 'How will they file their 2026 return?');
+    await page.getByTestId('button-filing-status-married_filing_jointly').click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByText('Step 3 of 5').waitFor();
     await page.getByTestId('input-wages').fill('39000');
+    await page.getByTestId('input-withheld').fill('0');
+    await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByTestId('input-rent').fill('1400');
+    await page.getByTestId('input-child-care').fill('0');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    assert.equal(await heading(), 'Check the answers');
+    // The browser's Back button returns to the last question with its answers kept.
+    await page.goBack();
+    assert.equal(await page.getByTestId('input-rent').inputValue(), '1400');
+    await page.goForward();
+    await seeResults();
     await page.getByTestId('text-screen-refund').filter({ hasText: '$11,675' }).waitFor();
     await page.getByRole('button', { name: 'Yes, check for SNAP' }).click();
     await page.getByTestId('text-snap-estimate').filter({ hasText: '$587' }).waitFor();
     await page.getByText('See the SNAP worksheet, line by line').click();
     assert.ok(await page.locator('a[href^="https://www.usda.gov/"]').count() > 0, 'the SNAP lines link to the USDA memo');
     assert.ok(await page.locator('a[href^="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"]').count() > 0, 'the return lines link to Rev. Proc. 2025-32');
+
+    // Errors show in a summary and beside the field, and the field keeps what was typed.
+    await page.getByRole('button', { name: 'Change answers' }).click();
+    await changeAnswer('w-2 wages');
     await page.getByTestId('input-wages').fill('abc');
+    await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('alert').filter({ hasText: 'Enter whole dollars from $0 to $100,000.' }).waitFor();
     assert.equal(await page.getByTestId('input-wages').getAttribute('aria-invalid'), 'true');
     assert.equal(await page.getByTestId('input-wages').inputValue(), 'abc', 'the field keeps what was typed');
-    await page.getByTestId('button-children-4').click();
+    assert.match(await page.title(), /^Error: /);
     await page.getByTestId('input-wages').fill('30000');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await changeAnswer('children under 17');
+    await page.getByTestId('button-children-4').click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await changeAnswer('rent a month');
     await page.getByTestId('input-rent').fill('1200');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await seeResults();
     await page.getByTestId('text-screen-refund').filter({ hasText: '$12,356' }).waitFor();
+
+    await page.getByRole('button', { name: 'Change answers' }).click();
+    await changeAnswer('w-2 wages');
+    assert.equal(await page.getByTestId('input-wages').inputValue(), '30000');
     assert.equal(await page.getByTestId('input-wages').getAttribute('aria-invalid'), null);
     await page.getByTestId('input-wages').fill('100');
     await page.getByTestId('input-withheld').fill('200');
+    await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('alert').filter({ hasText: 'Tax withheld cannot be more than the wages.' }).waitFor();
     await page.getByTestId('input-withheld').fill('0');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await changeAnswer('children under 17');
     await page.getByTestId('button-children-0').click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await changeAnswer('how they file');
     assert.equal(await page.getByTestId('button-filing-status-head_of_household').isDisabled(), true);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the screening overflows at 390px');
     assert.deepEqual(errors, []);
@@ -542,25 +639,74 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  const focusedText = () => page.evaluate(() => document.activeElement?.textContent?.trim());
+  // Ticks a box or picks a radio from the keyboard, then presses Continue with Enter.
+  const answer = async (testId) => {
+    await page.getByTestId(testId).focus();
+    await page.keyboard.press('Space');
+  };
+  const next = async () => {
+    await page.getByTestId('button-continue').focus();
+    await page.keyboard.press('Enter');
+  };
   try {
     await page.goto(`${baseURL}/tools/snap-medical-exemption-form-checker`);
-    await page.getByTestId('text-form-name').filter({ hasText: 'Texas' }).waitFor();
-    assert.equal(await page.locator('[data-testid^="card-audience-"]').count(), 4, 'four kinds of visitor each get a card');
-    await page.getByRole('link', { name: 'See a model form to ask your worker about' }).click();
-    await page.waitForURL(/#step-3$/);
-    await page.getByTestId('button-grid-wisconsin').click();
-    await page.getByTestId('text-form-name').filter({ hasText: 'Wisconsin' }).waitFor();
-    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'text-form-name', 'picking from the grid moves focus to the results');
-    await page.getByTestId('button-form-texas').click();
-    await page.getByTestId('text-form-summary').filter({ hasText: 'the Texas form asks for more than the rule on 3' }).waitFor();
-    await page.getByTestId('button-form-rhode-island').focus();
+    await page.getByTestId('button-start').waitFor();
+    assert.equal(await page.locator('[data-testid^="card-audience-"]').count(), 4, 'four kinds of visitor each get a question');
+    await page.getByTestId('button-start').focus();
     await page.keyboard.press('Enter');
-    await page.getByTestId('text-form-name').filter({ hasText: 'Rhode Island' }).waitFor();
-    assert.equal(await page.getByTestId('button-form-rhode-island').getAttribute('aria-pressed'), 'true');
-    await page.getByTestId('row-check-records-first').filter({ hasText: 'You must provide DHS this completed form' }).waitFor();
-    await page.getByTestId('button-form-vermont').click();
-    await page.getByTestId('row-check-obvious').filter({ hasText: 'Follows the rule' }).waitFor();
+    await page.waitForURL(/\?step=signers$/);
+    assert.equal(await focusedText(), 'Who does the form let sign it?', 'focus moves to the question');
+    await next();
+    await page.getByTestId('error-summary').waitFor();
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'error-summary', 'an unanswered question moves focus to the error summary');
+    assert.match(await page.title(), /^Error: /);
+    for (const signer of ['physician', 'physician-assistant', 'nurse-practitioner', 'psychologist', 'social-worker', 'others']) await answer(`answer-signers-${signer}`);
+    await next();
+    await page.waitForURL(/\?step=diagnosis$/);
+    assert.equal(await focusedText(), 'Does the form ask for a diagnosis?');
+    // The Back link returns to the last question with its answers kept.
+    await page.getByTestId('link-back').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForURL(/\?step=signers$/);
+    assert.equal(await page.getByTestId('answer-signers-physician').isChecked(), true, 'Back keeps the answers');
+    await next();
+    await page.waitForURL(/\?step=diagnosis$/);
+    await answer('answer-diagnosis-required');
+    await next();
+    await answer('answer-question-plus-more');
+    await next();
+    await answer('answer-obvious-no');
+    await next();
+    // The browser's Back button returns to the last question, and Forward comes back.
+    await page.goBack();
+    await page.waitForURL(/\?step=obvious$/);
+    await page.goForward();
+    await page.waitForURL(/\?step=records-first$/);
+    await answer('answer-records-first-no');
+    await next();
+    await answer('answer-release-unsure');
+    await next();
+    await page.waitForURL(/\?step=review$/);
+    assert.equal(await focusedText(), 'Your form compared with the rule');
+    assert.equal(
+      await page.getByTestId('text-review-summary').innerText(),
+      'Out of 6 checks, your form asks for more than the rule on 1, leaves something out on 2 and partly follows the rule on 1. Check 1 part on the form again.',
+    );
+    const flags = { signers: 'Leaves something out', diagnosis: 'Asks for more', question: 'Partly follows', obvious: 'Leaves something out', 'records-first': 'Follows the rule', release: 'Check this part' };
+    for (const [id, flag] of Object.entries(flags)) assert.match(await page.getByTestId(`row-review-${id}`).innerText(), new RegExp(flag), id);
+    assert.match(await page.getByTestId('row-review-signers').innerText(), /leaves off nurse and someone from the doctor’s office\. It adds others, which the rule allows\./);
     assert.ok(await page.locator('a[href^="https://www.ecfr.gov/"]').count() >= 6, 'each check links to 7 CFR 273.24');
+    // Change one answer from the review and come straight back to it.
+    await page.getByTestId('row-review-release').getByRole('link', { name: /Change/ }).click();
+    await page.waitForURL(/\?step=release$/);
+    await answer('answer-release-no');
+    await next();
+    await page.waitForURL(/\?step=review$/);
+    await page.getByTestId('text-review-summary').filter({ hasText: /partly follows the rule on 1\.$/ }).waitFor();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the review overflows at 390px');
+    await page.getByTestId('link-model-form').click();
+    await page.waitForURL(/\?step=model-form$/);
     await page.getByLabel('Person’s name').fill('Sample Person');
     await page.getByRole('radio', { name: 'Yes' }).check();
     await page.getByRole('radio', { name: 'Nurse', exact: true }).check();
@@ -571,7 +717,8 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the checker overflows at 390px');
     await page.emulateMedia({ media: 'print' });
     assert.equal(await page.locator('.model-form').isVisible(), true, 'the form prints');
-    assert.equal(await page.locator('.checker-overview').isVisible(), false, 'the comparison does not print');
+    assert.equal(await page.locator('.tool-about').isVisible(), false, 'the rest of the page does not print');
+    assert.equal(await page.getByRole('heading', { level: 1 }).isVisible(), false, 'the page heading does not print');
     assert.equal(await page.getByTestId('button-print-form').isVisible(), false);
     const pdf = await page.pdf({ format: 'Letter' });
     assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length, 1, 'the form prints on one Letter page');

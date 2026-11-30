@@ -1,6 +1,6 @@
 // Parts the tool pages share: step headings, source links, the line-by-line table, segmented choices and
 // typed amount fields. Each tool keeps its own rules and copy; these only draw them the same way.
-import { useId, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 
 export interface Source { label: string; url: string; detail?: string | null }
 /** A worksheet line. `entered` marks an amount the visitor typed, which has no rule behind it. */
@@ -142,7 +142,51 @@ export function readDollars(text: string, maximumCents: number): number | null {
   return cents <= maximumCents ? cents : null;
 }
 
-/** The page's short statement of what runs and what it leaves out. */
-export function ToolNotice({ children }: { children: ReactNode }) {
-  return <p className="screen-notice">{children}</p>;
+/** A short list of facts under a tool's title: what it covers, when its rules were checked, where the data goes. */
+export function ToolFacts({ facts }: { facts: { term: string; detail: ReactNode }[] }) {
+  return (
+    <dl className="tool-facts">
+      {facts.map((fact) => (
+        <div key={fact.term}>
+          <dt>{fact.term}</dt>
+          <dd>{fact.detail}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/**
+ * The closing section of a tool page: how it works, what it was checked against and what it leaves out. It starts
+ * closed so the tool keeps the screen, and opens when a link points at it.
+ */
+export function ToolAbout({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const openOnLink = () => { if (window.location.hash === '#tool-about-title') setOpen(true); };
+    openOnLink();
+    window.addEventListener('hashchange', openOnLink);
+    return () => window.removeEventListener('hashchange', openOnLink);
+  }, []);
+  return (
+    <details className="tool-about" open={open} onToggle={(event) => { setOpen(event.currentTarget.open); }}>
+      <summary id="tool-about-title"><h2>How this tool works</h2></summary>
+      {children}
+    </details>
+  );
+}
+
+/**
+ * The tool's own bar under the site header, after the GOV.UK service navigation pattern: the tool's name and
+ * links to its parts. It stays in view while the visitor works down the page.
+ */
+export function ToolBar({ name, links }: { name: string; links: { href: string; label: string }[] }) {
+  return (
+    <nav className="tool-bar" aria-label={name}>
+      <a className="tool-bar-name" href="#main">{name}</a>
+      <ul>
+        {links.map((link) => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+  );
 }
