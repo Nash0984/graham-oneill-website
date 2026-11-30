@@ -26,7 +26,7 @@ test('every file under src/tools matches the manifest', () => {
 test('the copied engine names its source repository and commit', () => {
   assert.deepEqual(
     Object.fromEntries(Object.entries(MANIFEST.sources).map(([folder, source]) => [folder, source.repository])),
-    { 'rules-engine/qc-platform': 'Nash0984/qc_platform', 'rules-engine/jawn': 'Nash0984/jawnarch' },
+    { 'rules-engine/qc-platform': 'Nash0984/qc_platform' },
   );
   for (const source of Object.values(MANIFEST.sources)) assert.match(source.commit, /^[0-9a-f]{40}$/);
 });

@@ -18,7 +18,7 @@ export const PUBLICATIONS: Entry[] = [
   {
     title: 'From Lag to Leap',
     href: 'https://www.ntu.org/foundation/detail/from-lag-to-leap-a-roadmap-for-successful-irs-modernization',
-    meta: 'National Taxpayers Union Foundation, June 5, 2024 · Credited as a Taxpayers First advisory board member',
+    meta: 'National Taxpayers Union Foundation, June 5, 2024 · Credited for input as Tax Policy Strategist at Prosperity Now',
   },
   {
     title: 'Innovations to Improve Access & Build a More Equitable Tax System',
@@ -66,7 +66,12 @@ export const COMMITTEES: Entry[] = [
   {
     title: 'National Taxpayers Union Foundation, Taxpayers First advisory board',
     href: 'https://www.taxpayers-first.org/advisory-board',
-    meta: 'Member since January 2023',
+    meta: 'Member since 2023',
+    extra: {
+      prefix: ' · ',
+      label: 'Launch announcement, April 24, 2023',
+      href: 'https://www.ntu.org/foundation/detail/ntuf-launches-cross-ideological-coalition-to-advise-on-irs-80-billion-budget-boost',
+    },
   },
   { title: 'IRS Direct File national stakeholder committees', meta: 'Subject matter experts and outreach committees, while at Prosperity Now' },
   {

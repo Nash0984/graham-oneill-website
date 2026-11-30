@@ -13,7 +13,7 @@ export const HOW_I_LEAD = [
   },
   {
     title: 'Working across partners',
-    body: 'I’ve spent mornings with agency officials working out a slipping deadline and afternoons with product teams explaining what the rules allow, and I’ve worked with Code for America six years running.',
+    body: 'I’ve spent mornings with agency officials working out a slipping deadline and afternoons with product teams explaining what the rules allow. I’ve worked with Code for America six years running, on GetYourRefund, the IRS Direct File briefing, and Maryland’s churn and renewals and payment accuracy projects.',
   },
   {
     title: 'Getting partners started',

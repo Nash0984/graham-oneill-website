@@ -8,11 +8,7 @@
     "**/*.test.ts",
     "src/tools/rules-engine/qc-platform",
     "src/tools/rules-engine/qc-platform-rules.js",
-    "src/tools/tax-credits-and-benefits-screening/run-screening.js",
-    "src/tools/rules-engine/jawn",
-    "src/tools/snap-payment-accuracy-check/run-check.js",
-    "src/tools/state-cost-share/run-cost-share.js",
-    "src/tools/multi-program-screen/run-screen.js"
+    "src/tools/tax-credits-and-benefits-screening/run-screening.js"
   ],
   "compilerOptions": {
     "noEmit": true,

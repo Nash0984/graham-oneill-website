@@ -5,6 +5,7 @@ import { CASES } from '../src/data/cases.ts';
 import { COMMITTEES, PUBLICATIONS, TALKS } from '../src/data/writing.ts';
 import { FEATURED_CASE_IDS, HOW_I_LEAD } from '../src/data/home.ts';
 import { EMAIL, META, PORTFOLIO_METADATA } from '../src/data/site.ts';
+import { getClaim } from '@workspace/website-claims';
 
 const home = readFileSync(new URL('../src/pages/home.tsx', import.meta.url), 'utf8');
 const work = readFileSync(new URL('../src/pages/work.tsx', import.meta.url), 'utf8');
@@ -54,7 +55,7 @@ test('portfolio metadata keeps neutral labels and page-specific descriptions', (
 
 test('portfolio resume and contact narrative keep Graham’s first-person voice', () => {
   assert.match(resume, /Read my <Link href="\/work">selected work<\/Link> for the decisions behind these roles/);
-  assert.match(resume, /see the <Link href="\/software">software I’ve built<\/Link>/);
+  assert.match(resume, /see my <Link href="\/tools">tools<\/Link>/);
   assert.match(contact, /I’m glad to hear about program leadership roles, partnerships or questions/);
   assert.match(contact, /Please don’t send tax returns or sensitive household information/);
 });
@@ -74,15 +75,19 @@ test('public VITA references distinguish an acknowledgment from webinar hosting'
 
 test('the portfolio page list preserves distinct metadata descriptions', () => {
   const descriptions = Object.values(PORTFOLIO_METADATA.pages).map(({ description }) => description);
-  assert.deepEqual(descriptions, ['home', 'work', 'tools', 'taxCreditsAndBenefitsScreening', 'multiProgramScreen', 'snapPaymentAccuracyCheck', 'stateCostShare', 'software', 'writing', 'resume', 'contact'].map((page) => META[page].description));
+  assert.deepEqual(descriptions, ['home', 'work', 'tools', 'taxCreditsAndBenefitsScreening', 'writing', 'resume', 'contact'].map((page) => META[page].description));
   assert.equal(PORTFOLIO_METADATA.notFound.description, META.notFound.description);
 });
 
 test('portfolio copy keeps public evidence and contribution limits visible', () => {
   // A case without a public record shows no source line; every source shown must be a public HTTPS link.
   assert.ok(CASES.every((study) => !study.source || study.source.href.startsWith('https://')));
+  // Nov 30, 2026: a source label is the source's name; what the source does and does not confirm stays in the claim register.
   const virtualReturns = CASES.find((study) => study.id === 'virtual');
-  assert.match(virtualReturns.source.label, /partnership only; timing and count are owner-reported/);
+  assert.equal(virtualReturns.source.label, 'GetYourRefund archived partner list');
+  assert.ok(CASES.every((study) => !study.source || !/owner-reported|partnership only/i.test(study.source.label)));
+  assert.equal(getClaim('results.virtual-return-count').status, 'user_reported');
+  assert.match(getClaim('results.virtual-return-count').sources[1].scope, /partnership only/i);
   assert.match(guide, /a partnership source does not necessarily verify a reported count/);
 });
 
@@ -157,5 +162,26 @@ test('payment accuracy is one case among many and claims no error-rate result', 
   assert.equal(CASES.filter(({ title }) => /payment accuracy/i.test(title)).length, 1);
   assert.doesNotMatch(pages, /reduced the (?:payment )?error rate|error rate (?:fell|dropped)/i);
   const payment = CASES.find(({ id }) => id === 'payment-accuracy');
-  assert.match(payment.outcome, /I can’t claim the error rate/);
+  // Nov 30, 2026: the outcome names what was measured, with no story of leaving.
+  assert.match(payment.outcome, /I set measures that move sooner/);
+  assert.doesNotMatch(pages, /can’t claim|still in progress|another bureau|same call/);
+});
+
+test('Work and Writing keep each figure in the source’s own wording', () => {
+  // Nov 30, 2026 review: one style per figure; sentences that quote a source use its figure.
+  const sunbucks = CASES.find(({ id }) => id === 'sunbucks');
+  assert.match(sunbucks.outcome, /delivered texts to 170,700 phone numbers/);
+  assert.match(sunbucks.outcome, /about \$5\.5 million in estimated federal food assistance/);
+  assert.doesNotMatch(JSON.stringify(sunbucks), /six months|same call|texted 170,700 households/);
+  const yei = CASES.find(({ id }) => id === 'yei');
+  assert.equal(yei.figure.num, '$36 million');
+  assert.doesNotMatch(JSON.stringify({ CASES, HOW_I_LEAD }), /\$36M/);
+  assert.match(CASES.find(({ id }) => id === 'reentry').outcome, /^The result is an interagency partnership/);
+  // One sentence ties the Code for America work together across cases.
+  assert.match(HOW_I_LEAD[2].body, /Code for America six years running, on GetYourRefund, the IRS Direct File briefing/);
+  const lagToLeap = PUBLICATIONS.find(({ title }) => title === 'From Lag to Leap');
+  assert.match(lagToLeap.meta, /Tax Policy Strategist at Prosperity Now/);
+  const board = COMMITTEES.find(({ title }) => /Taxpayers First/.test(title));
+  assert.equal(board.meta, 'Member since 2023');
+  assert.equal(new URL(board.extra.href).hostname, 'www.ntu.org');
 });

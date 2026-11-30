@@ -80,15 +80,15 @@
     },
     {
       "path": "roles[1].bullets[1]",
-      "value": "Designed the benefit navigator model at VITA sites and wrote the application that won up to {{claim:results.navigator-cash-match}} in Maryland cash match; the first cohort placed {{claim:results.navigator-count}} tax and benefit navigators across {{claim:results.navigator-jurisdictions|word}} jurisdictions.",
+      "value": "Designed the benefit navigator model at VITA sites and wrote the application that won a {{claim:results.navigator-cash-award}} Maryland cash award; the first cohort placed {{claim:results.navigator-count}} tax and benefit navigators across {{claim:results.navigator-jurisdictions|word}} jurisdictions.",
       "status": "user_reported",
-      "basis": "The owner confirmed that up to $400,000 was requested and awarded; Maryland DHS identifies the initial 15-navigator, four-jurisdiction cohort as 2025."
+      "basis": "The owner confirmed a $400,000 Maryland cash award (Nov 30, 2026); Maryland DHS identifies the initial 15-navigator, four-jurisdiction cohort as 2025."
     },
     {
       "path": "roles[1].bullets[2]",
-      "value": "Replanned SUN Bucks to SNAP outreach with mRelief: texted {{claim:results.sunbucks-households}} households; {{claim:results.sunbucks-enrolled}} enrolled in SNAP, bringing in {{claim:results.sunbucks-benefits}} in SNAP benefits over six months.",
+      "value": "Replanned SUN Bucks to SNAP outreach with mRelief: texts delivered to {{claim:results.sunbucks-households}} phone numbers; {{claim:results.sunbucks-enrolled}} households enrolled in SNAP, bringing in {{claim:results.sunbucks-benefits}} in estimated federal food assistance.",
       "status": "source_verified",
-      "basis": "Maryland DHS and mRelief's impact report confirms over 170,700 successful deliveries, 2,700+ new SNAP enrollments, and an estimated $5.5 million in federal SNAP benefits over six months."
+      "basis": "Maryland DHS and mRelief's impact report counts over 170,700 successful text deliveries to 194,402 unique phone numbers, 2,700+ households newly enrolled in SNAP, and $5.5 million in estimated federal food assistance, with no time period given."
     },
     {
       "path": "roles[1].bullets[3]",
@@ -244,7 +244,7 @@
       "path": "roles[6].dates",
       "value": "{{claim:career.bdt-range}}",
       "status": "user_reported",
-      "basis": "Employment dates supplied by the resume owner."
+      "basis": "Employment dates supplied by the resume owner; the owner confirmed on Oct. 1, 2026 that the Benefits Data Trust roles ran from March 2013 to August 2015."
     },
     {
       "path": "roles[6].bullets[0]",
@@ -272,33 +272,21 @@
     },
     {
       "path": "roles[7].dates",
-      "value": "2006 to 2011",
+      "value": "2006–2011",
       "status": "user_reported",
       "basis": "Owner-reported dates for earlier work."
     },
     {
-      "path": "skills[0].category",
-      "value": "Program leadership",
-      "status": "user_reported",
-      "basis": "Owner-approved summary of professional skills."
-    },
-    {
-      "path": "skills[0].items",
+      "path": "skills[0]",
       "value": "Portfolio and team leadership, partnerships across levels of government, funding and contracts, VITA/TCE, public benefits, renewals and churn",
       "status": "user_reported",
       "basis": "Owner-approved summary of professional skills, updated with the November 2026 content plan."
     },
     {
-      "path": "skills[1].category",
-      "value": "Policy and product",
+      "path": "skills[1]",
+      "value": "Policy implementation, AI guardrails for eligibility work, tax-benefit screening, software built on program rules",
       "status": "user_reported",
-      "basis": "Owner-approved summary of professional skills."
-    },
-    {
-      "path": "skills[1].items",
-      "value": "Policy implementation, AI guardrails for eligibility work, tax-benefit screening, working software built on program rules",
-      "status": "user_reported",
-      "basis": "Owner-approved summary of professional skills, updated with the November 2026 content plan; predictive analytics was removed because no measured model result supports it."
+      "basis": "Owner-approved summary of professional skills, updated with the November 2026 content plan; predictive analytics was removed because no measured model result supports it. On 2026-11-30 the line dropped \"working\" and both lines dropped their category labels."
     },
     {
       "path": "education[0]",
@@ -322,7 +310,7 @@
       "path": "service[1]",
       "value": "{{claim:career.ntuf-board}}",
       "status": "user_reported",
-      "basis": "Owner-reported service; no appointment record is stored in this repository."
+      "basis": "Owner-reported service. The Taxpayers First advisory board page lists him, and the National Taxpayers Union Foundation announced the board on April 24, 2023, which supports the 2023 start year."
     },
     {
       "path": "service[2]",

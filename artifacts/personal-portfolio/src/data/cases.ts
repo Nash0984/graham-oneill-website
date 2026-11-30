@@ -37,7 +37,7 @@ export const CASES: CaseStudy[] = [
       `I designed Maryland’s navigator model, where the same navigators handle benefits and tax returns, and we grew the department’s VITA sites ${claimText('career.vita-sites-growth')}.`,
       'I wrote the funding application and the navigators’ training.',
     ],
-    outcome: `The navigators served Baltimore City, Baltimore County, Prince George’s County and Washington County, funded with up to ${claimText('results.navigator-cash-match')} in Maryland cash match.`,
+    outcome: `The navigators served Baltimore City, Baltimore County, Prince George’s County and Washington County, funded with a ${claimText('results.navigator-cash-award')} Maryland cash award.`,
     source: { label: navigatorSource.label, href: navigatorSource.url! },
   },
   {
@@ -54,9 +54,9 @@ export const CASES: CaseStudy[] = [
     did: [
       'I monitored the contract with mRelief, the text campaign vendor.',
       'I moved the launch from May to the date SUN Bucks benefits were issued, when families were more likely to notice the message.',
-      `I used the summer to clean the list from ${claimText('results.sunbucks-list-before')} households to ${claimText('results.sunbucks-list-after')}, removing duplicates and households already on SNAP. The cost was a summer with no texts. I’d make the same call.`,
+      `I used the summer to clean the list from ${claimText('results.sunbucks-list-before')} contacts to ${claimText('results.sunbucks-list-after')} unique phone numbers, removing duplicates and households already on SNAP. Waiting meant no texts that summer; every text then went to a household not yet on SNAP.`,
     ],
-    outcome: `Maryland DHS and mRelief report that the ${claimText('results.sunbucks-campaign-period')} campaign texted ${claimText('results.sunbucks-households')} households and that the enrollments brought ${claimText('results.sunbucks-benefits')} in benefits over six months. Households contacted, completed applications and enrollments are different measures.`,
+    outcome: `Maryland DHS and mRelief report that the ${claimText('results.sunbucks-campaign-period')} campaign delivered texts to ${claimText('results.sunbucks-households')} phone numbers and that the ${claimText('results.sunbucks-enrolled')} SNAP enrollments brought in ${claimText('results.sunbucks-benefits')} in estimated federal food assistance.`,
     source: {
       label: getClaim('results.sunbucks-households').sources[0].label,
       href: getClaim('results.sunbucks-households').sources[0].url!,
@@ -70,7 +70,7 @@ export const CASES: CaseStudy[] = [
     context: 'Families lose benefits at renewal for paperwork reasons, and H.R. 1 changes the renewal rules.',
     did: [
       'I was the department’s named contact on all three parts of Code for America’s churn and renewals project: paper forms, the renewal service blueprint and the communications plan.',
-      'I wrote the approach for lining up SNAP, TANF and Medicaid renewals, then let a colleague in another bureau raise it first.',
+      'I wrote the approach for lining up SNAP, TANF and Medicaid renewals and built support for it with policy colleagues before it went to the Maryland Department of Health.',
     ],
     outcome: 'The Maryland Department of Health’s deputy director agreed to the approach in writing in December 2025.',
     source: {
@@ -92,7 +92,7 @@ export const CASES: CaseStudy[] = [
       'I wrote a request to USDA for electronic earnings verification.',
     ],
     outcome:
-      'The work was still in progress, so I can’t claim the error rate. Most of it was built to show up in later years, so we tracked measures that move sooner: list quality, call volume, form turnaround and how fast supervisors heard about errors.',
+      'USDA publishes each year’s SNAP payment error rate the following June, so I set measures that move sooner: list quality, call volume, form turnaround and how fast supervisors heard about errors.',
     source: {
       label: 'Maryland DHS on its payment accuracy partners, including Georgetown and Code for America, June 25, 2026',
       href: 'https://dhs.maryland.gov/maryland-delivers-nation-leading-turnaround-in-snap-payment-accuracy',
@@ -141,7 +141,7 @@ export const CASES: CaseStudy[] = [
       'I ran it unfunded on GetYourRefund as drop-off free tax preparation, with local low-income taxpayer clinics.',
       'I originated and drafted a Maryland reentry bill so people leaving prison could get Medicaid, SNAP and cash assistance before release, through an agreement among the departments of Human Services, Health, and Public Safety and Correctional Services.',
     ],
-    outcome: 'The Governor’s office confirmed the reentry work would move forward as an interagency partnership.',
+    outcome: 'The result is an interagency partnership among the departments of Human Services, Health, and Public Safety and Correctional Services, which the Governor’s office confirmed.',
     source: {
       label: 'Fiscal and policy note for the departmental reentry bill, House Bill 224 (2026)',
       href: 'https://mgaleg.maryland.gov/2026RS/fnotes/bil_0004/hb0224.pdf',
@@ -182,7 +182,7 @@ export const CASES: CaseStudy[] = [
     ],
     outcome: 'Campaign for Working Families became an early partner in Code for America’s GetYourRefund pilot.',
     source: {
-      label: 'GetYourRefund archived partner list (partnership only; timing and count are owner-reported)',
+      label: 'GetYourRefund archived partner list',
       href: 'https://web.archive.org/web/20201202182908/https://www.getyourrefund.org/about-us',
     },
   },
@@ -192,7 +192,7 @@ export const CASES: CaseStudy[] = [
     kicker: `City of Philadelphia, Department of Revenue · Tax year ${claimText('results.yepi-tax-year')}`,
     title: 'You Earned It Philly',
     figure: {
-      num: claimText('results.yepi-refunds', 'compact'),
+      num: claimText('results.yepi-refunds'),
       label: `in federal refunds and ${claimText('results.yepi-fees-avoided')} in prep fees saved, from ${claimText('results.yepi-returns')} returns`,
     },
     context: 'Many Philadelphians eligible for the Earned Income Tax Credit were not claiming it.',

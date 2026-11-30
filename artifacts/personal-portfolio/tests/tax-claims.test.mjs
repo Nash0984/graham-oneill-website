@@ -11,7 +11,9 @@ const cases = fs.readFileSync(path.join(artifactDir, "src/data/cases.ts"), "utf8
 
 test("GetYourRefund's partner list is distinguished from the confirmed return count", () => {
   assert.match(cases, /results\.virtual-return-count/);
-  assert.match(cases, /partnership only; timing and count are owner-reported/);
+  const count = getClaim("results.virtual-return-count");
+  assert.equal(count.status, "user_reported");
+  assert.match(count.sources.find((source) => source.type === "public_source").scope, /partnership only; the return count is owner-confirmed/);
 });
 
 test("Philadelphia case separates citywide and provider EITC results", () => {

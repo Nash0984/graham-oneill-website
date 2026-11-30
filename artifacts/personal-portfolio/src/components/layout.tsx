@@ -3,11 +3,10 @@ import { Link, useLocation } from 'wouter';
 import { EMAIL, LINKEDIN, NAV, SITE_NAME } from '@/data/site';
 import { useFragmentScroll } from '@/hooks/use-fragment-scroll';
 
-/** A tab is current on its own page, on pages under it, and on the pages listed in `also` (Software sits under Tools). */
+/** A tab is current on its own page and on pages under it. */
 function isCurrent(item: (typeof NAV)[number], location: string) {
   if (item.href === '/') return location === '/' || location === '';
-  const paths: readonly string[] = [item.href, ...('also' in item ? item.also : [])];
-  return paths.some((path) => location === path || location.startsWith(path + '/'));
+  return location === item.href || location.startsWith(item.href + '/');
 }
 
 export function Layout({ children }: { children: ReactNode }) {

@@ -26,14 +26,6 @@ test('every page asks browsers to keep using HTTPS for six months', () => {
   assert.match(read('../public/_headers'), /^\/\*\n  Strict-Transport-Security: max-age=15552000$/m);
 });
 
-test('private repositories are listed without links until they are made public', async () => {
-  const { BUILDS, CODE_IS_PUBLIC } = await import('../src/data/builds.ts');
-  const software = read('../src/pages/software.tsx');
-  assert.equal(CODE_IS_PUBLIC, false);
-  assert.ok(BUILDS.every((build) => build.sources.length > 0));
-  assert.match(software, /available on request through my <Link href="\/contact">contact page<\/Link>/);
-});
-
 test('interactive artifact stays separate from the script-free legacy site', () => {
   const appHeaders = read('../public/_headers');
   const legacyHeaders = read('../../../apps/staticGFO/static/_headers');

@@ -49,7 +49,7 @@ export default function Resume() {
       <p className="summary">{resumeContent.summary}</p>
       <p>
         Read my <Link href="/work">selected work</Link> for the decisions behind these roles and links to the source
-        material, try my <Link href="/tools">tools</Link>, and see the <Link href="/software">software I’ve built</Link>.
+        material, and see my <Link href="/tools">tools</Link>.
       </p>
 
       <nav className="resume-downloads" aria-label="Resume downloads">
@@ -100,9 +100,7 @@ export default function Resume() {
           <h2 id="focus-title">Leadership &amp; technical focus</h2>
           <ul className="resume-skills">
             {resumeContent.skills.map((skill) => (
-              <li key={skill.category}>
-                <strong>{skill.category}:</strong> {skill.items}
-              </li>
+              <li key={skill}>{skill}</li>
             ))}
           </ul>
         </section>

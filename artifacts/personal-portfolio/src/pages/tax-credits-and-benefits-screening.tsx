@@ -148,7 +148,7 @@ export default function TaxCreditsAndBenefitsScreening() {
     <>
       <header className="page-head">
         <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
-        <h1>Tax credits and benefits screening</h1>
+        <h1>Tax credits and SNAP screening</h1>
         <p className="lede">
           Walk a family through a visit to a free tax site: the credits on their return, why the refund does not
           count against their benefits, and a SNAP screen they agree to first.

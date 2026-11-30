@@ -8,7 +8,7 @@ export const LINKEDIN = 'https://www.linkedin.com/in/grahamoneill1';
 export const NAV = [
   { href: '/', label: 'Home', key: 'home' },
   { href: '/work', label: 'Work', key: 'work' },
-  { href: '/tools', label: 'Tools', key: 'tools', also: ['/software'] },
+  { href: '/tools', label: 'Tools', key: 'tools' },
   { href: '/writing', label: 'Writing', key: 'writing' },
   { href: '/resume', label: 'Resume', key: 'resume' },
   { href: '/contact', label: 'Contact', key: 'contact' },
@@ -28,34 +28,14 @@ export const META = {
       'See selected work from programs I led in Maryland, in Philadelphia and nationally: what I did and what partners delivered.',
   },
   tools: {
-    title: 'Tools you can run',
+    title: 'Tools',
     description:
-      'Run my tools on a case you set: the tax credits and benefits screening, the multi-program screen, the SNAP payment accuracy check and the State cost share.',
+      'Run the tax credits and SNAP screening on a household you set, and watch a SNAP quality control case go from review to a supervisor’s sign-off.',
   },
   taxCreditsAndBenefitsScreening: {
-    title: 'Tax credits and benefits screening',
+    title: 'Tax credits and SNAP screening',
     description:
       'Set a household and see its 2026 tax credits, why the refund does not count against benefits, and a SNAP screen, each line linked to its source.',
-  },
-  multiProgramScreen: {
-    title: 'Multi-program screen',
-    description:
-      'Check a household’s income against the limits for SNAP, Medicaid or CHIP, home energy help and SSI, with an unknown where no limit is sourced.',
-  },
-  snapPaymentAccuracyCheck: {
-    title: 'SNAP payment accuracy check',
-    description:
-      'Work a SNAP case again from verified facts, compare it with what the agency issued, and see whether it counts as a payment error.',
-  },
-  stateCostShare: {
-    title: 'State cost share',
-    description:
-      'Enter a State’s SNAP payment error rates and a year of benefits to see the share of benefit costs it pays from fiscal year 2028.',
-  },
-  software: {
-    title: 'Software I’ve built',
-    description:
-      'Read about the four benefits and tax software projects I built, what each one is not, and which parts run on my Tools page.',
   },
   writing: {
     title: 'Writing and service',
@@ -91,10 +71,6 @@ export const PORTFOLIO_METADATA = {
     '/work': withSiteTitle(META.work),
     '/tools': withSiteTitle(META.tools),
     '/tools/tax-credits-and-benefits-screening': withSiteTitle(META.taxCreditsAndBenefitsScreening),
-    '/tools/multi-program-screen': withSiteTitle(META.multiProgramScreen),
-    '/tools/snap-payment-accuracy-check': withSiteTitle(META.snapPaymentAccuracyCheck),
-    '/tools/state-cost-share': withSiteTitle(META.stateCostShare),
-    '/software': withSiteTitle(META.software),
     '/writing': withSiteTitle(META.writing),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),

@@ -34,7 +34,7 @@ interface ResumeData {
   contact: { email: string; linkedin: string };
   summary: string;
   roles: ResumeRole[];
-  skills: { category: string; items: string }[];
+  skills: string[];
   education: string[];
   service: string[];
   spacing: ResumeSpacing;
@@ -188,7 +188,7 @@ function renderPdf(
   for (const skill of data.skills) {
     y = writeWrapped(
       doc,
-      `${skill.category}: ${skill.items}`,
+      skill,
       MARGIN,
       y,
       CONTENT_W,
@@ -290,7 +290,7 @@ function makeDocx(data: Omit<ResumeData, "spacing">, spacing: ResumeSpacing) {
   children.push(heading("Leadership & technical focus"));
   for (const skill of data.skills) {
     children.push(
-      para([text(`${skill.category}: `, { bold: true }), text(skill.items)], { after: 1 }),
+      para([text(skill)], { after: 1 }),
     );
   }
   children.push(heading("Education, certification & service"));
