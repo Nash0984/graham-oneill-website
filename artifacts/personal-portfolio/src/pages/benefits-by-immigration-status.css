@@ -43,7 +43,7 @@
 .status-progress { margin: 0 0 1.5rem; }
 .status-progress p { margin: 0 0 .5rem; color: var(--muted); font-size: .95rem; }
 .status-progress ol { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
-.status-progress li { flex: 1 1 0; padding-top: .5rem; border-top: 4px solid var(--rule); color: var(--muted); font-size: .95rem; line-height: 1.3; }
+.status-progress li { flex: 1 1 0; padding-top: .5rem; border-top: 4px solid var(--control-border); color: var(--muted); font-size: .95rem; line-height: 1.3; }
 .status-progress li.is-done { border-top-color: var(--ink); }
 .status-progress li.is-current { border-top-color: var(--accent); color: var(--text); font-weight: 700; }
 @media (max-width: 39.99em) {

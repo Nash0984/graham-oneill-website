@@ -55,7 +55,7 @@
 .screener-steps { margin: 0 0 2rem; }
 .screener-steps-count { margin: 0 0 .5rem; color: var(--muted); font-size: var(--text-sm); }
 .screener-steps ol { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
-.screener-steps li { flex: 1 1 0; min-width: 0; padding-top: .5rem; border-top: 4px solid var(--rule); color: var(--muted); font-size: var(--text-sm); line-height: 1.3; }
+.screener-steps li { flex: 1 1 0; min-width: 0; padding-top: .5rem; border-top: 4px solid var(--control-border); color: var(--muted); font-size: var(--text-sm); line-height: 1.3; }
 .screener-steps li.screener-step-done { border-top-color: var(--ink); }
 .screener-steps li.screener-step-current { border-top-color: var(--accent); color: var(--text); font-weight: 700; }
 .screener-step-label { display: none; }

@@ -42,7 +42,7 @@
 .checker-steps { margin: 0 0 2rem; }
 .checker-steps-count { margin: 0 0 .5rem; color: var(--muted); font-size: .95rem; }
 .checker-steps-bar { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.checker-steps-bar li { flex: 1; max-width: none; height: 4px; background: var(--rule); }
+.checker-steps-bar li { flex: 1; max-width: none; height: 4px; background: var(--control-border); }
 .checker-steps-bar li.is-done { background: var(--ink); }
 .checker-steps-bar li.is-current { background: var(--accent); }
 
