@@ -161,7 +161,7 @@ export default function BenefitsByImmigrationStatus() {
         <h2 id="status-grid-title">All statuses and programs</h2>
         <ul className="status-key" aria-label="What each mark means">
           {KEY_ORDER.map((code) => (
-            <li key={code}><Mark code={code} besideWords /> {answer(code).word}</li>
+            <li key={code}><Mark code={code} besideWords /> {code === 'U' ? 'Not settled or contested in court' : answer(code).word}</li>
           ))}
         </ul>
         <div className="status-grid-wrap" tabIndex={0} role="region" aria-labelledby="status-grid-caption">
