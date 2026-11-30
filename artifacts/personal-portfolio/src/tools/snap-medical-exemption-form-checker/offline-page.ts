@@ -1,0 +1,173 @@
+// The offline copy of the form checker: one HTML file with its styles inside and no script, so it opens from a
+// download with no network and no browser storage. Each form opens in a <details> section, and the model form
+// is plain HTML fields a visitor can type into and print. The site build writes it to OFFLINE_FILE.
+import {
+  CHECKED_ON,
+  CHECKS,
+  FORMS,
+  MODEL_FORM,
+  SOURCES,
+  STATUS_LABELS,
+  longDate,
+  ruleCitation,
+  summarize,
+  type AgencyForm,
+  type Link,
+  type Status,
+} from './form-checker.ts';
+
+const ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+// Matches any one of the five HTML-special characters: in "Tom & <b>", it matches "&", "<" and ">";
+// plain text such as "Rule 273.24" has no match. Tester: https://regex101.com/?regex=%5B%26%3C%3E%22%27%5D&testString=Tom%20%26%20%3Cb%3E
+const escape = (text: string) => text.replace(/[&<>"']/g, (character) => ESCAPES[character]);
+const link = ({ label, url }: Link) => `<a href="${escape(url)}">${escape(label)}</a>`;
+const status = (value: Status) => `<span class="status status-${value}">${escape(STATUS_LABELS[value])}</span>`;
+
+const STYLES = `
+:root { color-scheme: light dark; --bg: #f0f0ec; --surface: #fff; --text: #2e2e2a; --muted: #5d5d52; --rule: #cac9c0; --link: #633a32; --focus: #005ea2;
+  --follows: #446443; --asks-more: #914734; --leaves-out: #6b5947; --mixed: #37493b; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1b1b18; --surface: #262622; --text: #f0f0ec; --muted: #cac9c0; --rule: #5d5d52; --link: #f7bca2; --focus: #73b3e7;
+    --follows: #b7d4b4; --asks-more: #f3966d; --leaves-out: #e6c690; --mixed: #c5d8c8; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.55 "Segoe UI", system-ui, sans-serif; }
+main { width: min(100% - 2rem, 62rem); margin: 0 auto; padding: 1.5rem 0 3rem; }
+h1, h2, h3 { line-height: 1.2; }
+a { color: var(--link); text-underline-offset: .2em; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.notice { padding: .9rem 1rem; background: var(--surface); border-left: 4px solid var(--leaves-out); }
+.status { display: inline-block; padding: .05rem .5rem; border: 2px solid currentColor; border-radius: 999px; font-weight: 700; font-size: .9rem; white-space: nowrap; }
+.status-follows { color: var(--follows); } .status-asks-more { color: var(--asks-more); } .status-leaves-out { color: var(--leaves-out); } .status-mixed { color: var(--mixed); }
+.grid-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); }
+th, td { padding: .55rem .5rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+details { margin: .75rem 0; padding: .5rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; }
+summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+@media (max-width: 40em) {
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .stack tr { display: block; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+  .stack td, .stack th { display: block; border: 0; padding: .2rem 0; }
+  .stack td::before { content: attr(data-label) ": "; font-weight: 700; }
+}
+.model { margin-top: 2rem; padding: 1.25rem; background: var(--surface); border: 2px solid var(--text); border-radius: 8px; }
+.model h2 { margin-top: 0; }
+.model fieldset { margin: .9rem 0; padding: .5rem .8rem; border: 1px solid var(--rule); }
+.model legend { font-weight: 700; padding: 0 .3rem; }
+.model label { display: block; margin: .3rem 0; }
+.model input[type="text"], .model textarea { width: 100%; min-height: 44px; padding: .4rem; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--muted); }
+.model .line { display: block; min-height: 2rem; border-bottom: 1px solid var(--text); }
+.model .two { display: grid; gap: .5rem 1rem; }
+@media (min-width: 40em) { .model .two { grid-template-columns: 1fr 1fr; } }
+.choices label { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; margin-right: 1rem; }
+@media print {
+  :root { color-scheme: light; }
+  body { background: #fff; color: #000; font-size: 9.5pt; line-height: 1.3; }
+  main > :not(.model) { display: none; }
+  main { width: 100%; padding: 0; }
+  .model { margin: 0; padding: 0; border: 0; }
+  .model fieldset { margin: .35rem 0; padding: .2rem .5rem; }
+  .model input[type="text"], .model textarea { min-height: 0; border: 0; border-bottom: 1px solid #000; background: #fff; color: #000; }
+  .choices label { min-height: 0; }
+  .no-print { display: none; }
+  @page { size: letter; margin: .5in; }
+}`;
+
+function formSection(form: AgencyForm) {
+  const rows = CHECKS.map((check) => {
+    const result = form.results[check.id];
+    return `<tr><th scope="row" data-label="Check">${escape(check.name)}</th><td data-label="The rule">${escape(check.rule)} (${link(ruleCitation(check))})</td><td data-label="This form">${escape(result.says)}</td><td data-label="Result">${status(result.status)}</td></tr>`;
+  }).join('\n');
+  const sources = [{ label: `${form.name}, ${form.revised}`, url: form.url }, ...form.also].map(link).join('; ');
+  return `<details id="${escape(form.id)}">
+<summary>${escape(form.short)}: ${escape(form.name)}</summary>
+<p>${escape(summarize(form))}</p>
+<table class="stack"><caption class="no-print">${escape(form.short)} compared with the federal rule</caption>
+<thead><tr><th scope="col">Check</th><th scope="col">The rule</th><th scope="col">This form</th><th scope="col">Result</th></tr></thead>
+<tbody>
+${rows}
+</tbody></table>
+<p>Source: ${sources}.</p>
+</details>`;
+}
+
+function overview() {
+  const head = CHECKS.map((check) => `<th scope="col">${escape(check.name)}</th>`).join('');
+  const rows = FORMS.map((form) => `<tr><th scope="row"><a href="#${escape(form.id)}">${escape(form.short)}</a></th>${CHECKS.map((check) => `<td>${status(form.results[check.id].status)}</td>`).join('')}</tr>`).join('\n');
+  return `<div class="grid-wrap" role="region" aria-labelledby="overview-title" tabindex="0">
+<table><caption id="overview-title">Six forms against six checks</caption>
+<thead><tr><th scope="col">Form</th>${head}</tr></thead>
+<tbody>
+${rows}
+</tbody></table></div>`;
+}
+
+function modelForm() {
+  const durations = MODEL_FORM.durations.map((label) => `<label><input type="radio" name="how-long" value="${escape(label)}"> ${escape(label)}</label>`).join('');
+  const frail = MODEL_FORM.frailCategories.map((label) => `<label><input type="checkbox" name="medicaid"> ${escape(label)}</label>`).join('');
+  const signers = MODEL_FORM.signers.map((label) => `<label><input type="checkbox" name="signer"> ${escape(label)}</label>`).join('');
+  return `<section class="model" aria-labelledby="model-title">
+<h2 id="model-title">${escape(MODEL_FORM.title)}</h2>
+<p><strong>${escape(MODEL_FORM.note)}</strong></p>
+<div class="two">
+<label>Person’s name <input type="text" name="person" autocomplete="off"></label>
+<label>Case number, if known <input type="text" name="case" autocomplete="off"></label>
+</div>
+<fieldset class="choices"><legend>${escape(MODEL_FORM.question)}</legend>
+<label><input type="radio" name="answer" value="yes"> Yes</label><label><input type="radio" name="answer" value="no"> No</label></fieldset>
+<fieldset class="choices"><legend>If yes, for how long?</legend>${durations}</fieldset>
+<label>Condition or limits (optional). ${escape(MODEL_FORM.conditionHint)}<textarea name="condition" rows="2"></textarea></label>
+<fieldset><legend>Medicaid (optional). ${escape(MODEL_FORM.frailQuestion)}</legend>${frail}</fieldset>
+<fieldset><legend>Who is signing</legend>${signers}
+<label>Other medical personnel the agency accepts <input type="text" name="other-signer" autocomplete="off"></label></fieldset>
+<div class="two">
+<label>Name <input type="text" name="signer-name" autocomplete="off"></label>
+<label>Title and organization <input type="text" name="signer-title" autocomplete="off"></label>
+<label>Phone <input type="text" name="signer-phone" autocomplete="off"></label>
+<label>Date <input type="text" name="signer-date" autocomplete="off"></label>
+</div>
+<p>Signature <span class="line" aria-hidden="true"></span></p>
+<p>${escape(MODEL_FORM.otherWays)} Based on ${escape(SOURCES.rule.label)}(c)(2) and (l).</p>
+</section>`;
+}
+
+/** The whole offline page, as one HTML document. */
+export function offlinePage() {
+  const why = MODEL_FORM.why.map((item) => `<li><strong>${escape(item.field)}.</strong> ${escape(item.reason)} (${link(SOURCES[item.source as keyof typeof SOURCES])}${'detail' in item ? ` ${escape(String(item.detail))}` : ''})</li>`).join('\n');
+  const leaveOff = MODEL_FORM.leaveOff.map((item) => `<li>${escape(item)}</li>`).join('\n');
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNAP medical exemption form checker | Graham O’Neill</title>
+<meta name="description" content="Six agency SNAP medical exemption forms compared with 7 CFR 273.24, and a one-page form built on the rule’s own text. Works offline.">
+<style>${STYLES}</style>
+</head>
+<body>
+<main>
+<h1>SNAP medical exemption form checker</h1>
+<p>Six agency forms that ask a provider to say someone can’t work, compared with the federal rule they carry out, ${link({ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url })}. Below them is a one-page form built on the rule’s own text, to type into and print.</p>
+<p class="notice">Each form and the rule were read on their official pages on ${escape(longDate(CHECKED_ON))}. Six forms is a sample, not every agency. This copy works offline and was saved from grahamoneill.com/tools/snap-medical-exemption-form-checker.</p>
+<h2>The six forms at a glance</h2>
+${overview()}
+<h2>Each form, check by check</h2>
+${FORMS.map(formSection).join('\n')}
+<h2>A one-page form that follows the rule</h2>
+<p>Type into the form, then print it with your browser’s Print command. Printing prints the form only. Nothing you type is saved or sent.</p>
+${modelForm()}
+<details>
+<summary>Why each field is there</summary>
+<ul>
+${why}
+</ul>
+<p>What a form should leave off:</p>
+<ul>
+${leaveOff}
+</ul>
+</details>
+</main>
+</body>
+</html>
+`;
+}

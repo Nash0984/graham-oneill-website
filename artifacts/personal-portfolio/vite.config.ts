@@ -1,10 +1,28 @@
 import path from 'path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { publicClaimsOnly } from '../../lib/website-claims/vite-public-claims.ts';
 import { staticPageMetadata } from '../../lib/website-metadata/vite-page-metadata.ts';
 import { PORTFOLIO_METADATA } from './src/data/site.ts';
+import { OFFLINE_FILE } from './src/tools/snap-medical-exemption-form-checker/form-checker.ts';
+import { offlinePage } from './src/tools/snap-medical-exemption-form-checker/offline-page.ts';
+
+/** Builds the form checker's offline copy, one HTML file, from the same data as its page. */
+function offlineFormChecker(): Plugin {
+  return {
+    name: 'offline-form-checker',
+    configureServer(server) {
+      server.middlewares.use(`/${OFFLINE_FILE}`, (_request, response) => {
+        response.setHeader('Content-Type', 'text/html; charset=utf-8');
+        response.end(offlinePage());
+      });
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: OFFLINE_FILE, source: offlinePage() });
+    },
+  };
+}
 
 const rawPort = process.env.PORT || '5174';
 const port = Number(rawPort);
@@ -22,6 +40,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     staticPageMetadata(PORTFOLIO_METADATA),
+    offlineFormChecker(),
   ],
   resolve: {
     alias: {

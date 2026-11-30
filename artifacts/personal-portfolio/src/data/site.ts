@@ -30,12 +30,17 @@ export const META = {
   tools: {
     title: 'Tools',
     description:
-      'Run the tax credits and SNAP screening on a household you set, and watch a SNAP quality control case go from review to a supervisor’s sign-off.',
+      'Run the tax credits and SNAP screening on a household you set, check SNAP medical exemption forms against the federal rule, and watch a quality control review.',
   },
   taxCreditsAndBenefitsScreening: {
     title: 'Tax credits and SNAP screening',
     description:
       'Set a household and see its 2026 tax credits, why the refund does not count against benefits, and a SNAP screen, each line linked to its source.',
+  },
+  snapMedicalExemptionFormChecker: {
+    title: 'SNAP medical exemption form checker',
+    description:
+      'Compare six agencies’ SNAP medical exemption forms with the federal rule, field by field, and print a one-page form that follows it.',
   },
   writing: {
     title: 'Writing and service',
@@ -71,6 +76,7 @@ export const PORTFOLIO_METADATA = {
     '/work': withSiteTitle(META.work),
     '/tools': withSiteTitle(META.tools),
     '/tools/tax-credits-and-benefits-screening': withSiteTitle(META.taxCreditsAndBenefitsScreening),
+    '/tools/snap-medical-exemption-form-checker': withSiteTitle(META.snapMedicalExemptionFormChecker),
     '/writing': withSiteTitle(META.writing),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),
