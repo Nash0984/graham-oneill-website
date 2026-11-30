@@ -43,6 +43,20 @@ export default function Tools() {
         </p>
       </section>
 
+      <section className="tool-feature" aria-labelledby="tool-form-checker">
+        <h2 id="tool-form-checker">
+          <Link href="/tools/snap-medical-exemption-form-checker" data-testid="link-tool-form-checker">SNAP medical exemption form checker</Link>
+        </h2>
+        <p>
+          Pick one of six agencies’ SNAP medical exemption forms and see, field by field, where it follows the federal
+          rule and where it asks for more, such as a diagnosis or a shorter list of who may sign. Then print a one-page
+          form built on the rule’s own text. It also works offline as one file.
+        </p>
+        <p>
+          <Link className="button" href="/tools/snap-medical-exemption-form-checker" data-testid="link-tool-form-checker-run">Check a form</Link>
+        </p>
+      </section>
+
       <section className="tool-feature" aria-labelledby="tool-qc-review">
         <h2 id="tool-qc-review">SNAP quality control review</h2>
         <p>

@@ -17,6 +17,7 @@ import type { PORTFOLIO_METADATA } from '@/data/site';
 const TaxCreditsAndBenefitsScreening = lazy(() => import('@/pages/tax-credits-and-benefits-screening'));
 // The status crosswalk carries its data and sample image, so it also loads in its own chunk.
 const BenefitsByImmigrationStatus = lazy(() => import('@/pages/benefits-by-immigration-status'));
+const SnapMedicalExemptionFormChecker = lazy(() => import('@/pages/snap-medical-exemption-form-checker'));
 
 type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
 
@@ -26,6 +27,7 @@ const pages = {
   '/tools': Tools,
   '/tools/tax-credits-and-benefits-screening': TaxCreditsAndBenefitsScreening,
   '/tools/benefits-by-immigration-status': BenefitsByImmigrationStatus,
+  '/tools/snap-medical-exemption-form-checker': SnapMedicalExemptionFormChecker,
   '/writing': Writing,
   '/resume': Resume,
   '/contact': Contact,

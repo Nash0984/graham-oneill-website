@@ -8,7 +8,7 @@
     }
   },
   "files": {
-    "README.md": "dddd50757cecec89aa598c78b4bc351dbb6abdbadccee8beb8304549c71ed189",
+    "README.md": "476dd11a986ce0fc72f0304db27a8c77d5ebc43a3a33cfe12694c7e55441fadf",
     "benefits-by-immigration-status/crosswalk.json": "6328e100a39616739c51a0ada6c275e3b121f4f51b7095885cde95d6df603248",
     "benefits-by-immigration-status/sample-documents.jpg": "b7a3bd11769f516230e0071c5078ea862916da254f380ed3554301d694dcbb45",
     "rules-engine/browser-crypto.js": "01029e325d056fb2a0795b87731a63ad06bcb70c6311db1ea188eb6d8301585c",
@@ -31,6 +31,9 @@
     "rules-engine/qc-platform/settings/rules/snap-qc-liability.json": "72caea7bdc7807fc640802e9132cb57649237fe49b47eeafd02f2edfd962661f",
     "rules-engine/qc-platform/settings/rules/snap.json": "2efe7f62b8251311dfee828a863f1f4e1ee6242f232042b3fcd8485afb701b57",
     "rules-engine/z3-solver-stand-in.js": "84adc35ee457dd10617d35fd903fe6bb4182876083b68475d7c93c187345c254",
+    "snap-medical-exemption-form-checker/form-checker.ts": "174c08ca4a53e7a0cad16c3a2faaed6741330fca576f391ba5f1f372a0dcd20b",
+    "snap-medical-exemption-form-checker/form-checks.json": "48aa3c2b3ac674af0212aab97af239fc6bf7165309ef5bf5fe4df4841cd3bfd1",
+    "snap-medical-exemption-form-checker/offline-page.ts": "e38fe5b4d8f3a4e8c08cfa6d0ac156fcfa3dda8e7d8232a537edf1bd4df1d305",
     "tax-credits-and-benefits-screening/expected-results.json": "7dd0d15ea83ff99fdb9dad55ada4b3f00cf733c329b39faac02e768c767e9ce7",
     "tax-credits-and-benefits-screening/federal-tax-rules-2026.json": "af6a702888b143cffcb8109130e474dabe4d1ae0dedf94c314b1e58f7a1af110",
     "tax-credits-and-benefits-screening/run-screening.d.ts": "18c45af4b859fb68810a0708b1063e3cddd6a3f4d271975b7d97c0e59f8ea33d",
