@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { Link } from 'wouter';
 import { SourceLink, ToolNotice } from '@/components/tool-parts';
 import CROSSWALK from '@/tools/benefits-by-immigration-status/crosswalk.json' with { type: 'json' };
@@ -86,6 +86,18 @@ export default function BenefitsByImmigrationStatus() {
   const statusPicker = useId();
   const programPicker = useId();
   const [pick, setPick] = useState<Pick>({ kind: 'status', id: 'ref' });
+  const detailRef = useRef<HTMLDivElement>(null);
+
+  /** A pick made in the grid brings the answer panel above into view, since on a phone it is off screen. */
+  const pickFromGrid = (next: Pick) => {
+    setPick(next);
+    const panel = detailRef.current;
+    if (!panel) return;
+    const top = panel.getBoundingClientRect().top;
+    if (top >= 0 && top < window.innerHeight / 2) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    panel.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
   const programIndex = pick.kind === 'program' ? PROGRAMS.findIndex((program) => program.id === pick.id) : -1;
 
   return (
@@ -152,7 +164,7 @@ export default function BenefitsByImmigrationStatus() {
             </select>
           </label>
         </div>
-        <div className="status-detail" aria-live="polite" data-testid="panel-detail">
+        <div className="status-detail" aria-live="polite" data-testid="panel-detail" ref={detailRef}>
           <Detail pick={pick} />
         </div>
       </section>
@@ -181,7 +193,7 @@ export default function BenefitsByImmigrationStatus() {
                     <button
                       type="button"
                       aria-pressed={index === programIndex}
-                      onClick={() => setPick({ kind: 'program', id: program.id })}
+                      onClick={() => pickFromGrid({ kind: 'program', id: program.id })}
                       data-testid={`button-program-${program.id}`}
                     >
                       {program.shortName}
@@ -199,7 +211,7 @@ export default function BenefitsByImmigrationStatus() {
                       <button
                         type="button"
                         aria-pressed={picked}
-                        onClick={() => setPick({ kind: 'status', id: status.id })}
+                        onClick={() => pickFromGrid({ kind: 'status', id: status.id })}
                         data-testid={`button-status-${status.id}`}
                       >
                         <strong>{status.name}</strong>

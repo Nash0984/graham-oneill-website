@@ -454,6 +454,10 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       await page.getByTestId('button-status-tps').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Temporary Protected Status' }).waitFor();
       assert.equal(await page.getByTestId('button-status-tps').getAttribute('aria-pressed'), 'true');
+      await page.waitForFunction(() => {
+        const top = document.querySelector('[data-testid="panel-detail"]').getBoundingClientRect().top;
+        return top >= 0 && top < window.innerHeight;
+      }, undefined, { timeout: 3000 });
       assert.match(await page.getByTestId('panel-detail').locator('li').filter({ hasText: 'No:' }).innerText(), /SNAP/);
       await page.getByTestId('select-program').selectOption('l8');
       await page.getByTestId('text-detail-title').filter({ hasText: 'Schedule 3-A line 8 (proposed)' }).waitFor();
