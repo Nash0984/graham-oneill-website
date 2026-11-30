@@ -1,0 +1,1050 @@
+{
+  "asOf": "2026-11-30",
+  "answers": {
+    "Y": {
+      "mark": "Y",
+      "word": "Yes"
+    },
+    "W": {
+      "mark": "W",
+      "word": "Yes, after the five-year wait"
+    },
+    "S": {
+      "mark": "S",
+      "word": "Some people or some places"
+    },
+    "E": {
+      "mark": "E",
+      "word": "Yes for 2026, ends in 2027"
+    },
+    "N": {
+      "mark": "N",
+      "word": "No"
+    },
+    "C": {
+      "mark": "?",
+      "word": "Contested"
+    },
+    "U": {
+      "mark": "?",
+      "word": "Not settled"
+    }
+  },
+  "groups": [
+    {
+      "name": "Food and cash",
+      "programs": [
+        "snap",
+        "tanf",
+        "ssi",
+        "rca",
+        "wic",
+        "meals",
+        "liheap"
+      ]
+    },
+    {
+      "name": "Health",
+      "programs": [
+        "mcd",
+        "emc",
+        "mcr",
+        "ptc"
+      ]
+    },
+    {
+      "name": "Home, school and work",
+      "programs": [
+        "hud",
+        "hs",
+        "fsa",
+        "ui"
+      ]
+    },
+    {
+      "name": "Tax",
+      "programs": [
+        "eitc",
+        "ctc",
+        "l8"
+      ]
+    }
+  ],
+  "programs": [
+    {
+      "id": "snap",
+      "name": "SNAP",
+      "shortName": "SNAP",
+      "rule": "Since July 4, 2025, only LPRs, Cuban and Haitian entrants and COFA citizens qualify among noncitizens. LPRs who were refugees or asylees have no five-year wait, and a federal court said the same on September 17, 2026.",
+      "sources": [
+        {
+          "label": "P.L. 119-21, sec. 10108",
+          "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm"
+        },
+        {
+          "label": "FNS memo, October 31, 2025",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf"
+        },
+        {
+          "label": "FNS Q&A #1",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf"
+        },
+        {
+          "label": "New York v. Rollins",
+          "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ord-6_25-cv-02186/pdf/USCOURTS-ord-6_25-cv-02186-0.pdf"
+        }
+      ]
+    },
+    {
+      "id": "tanf",
+      "name": "TANF",
+      "shortName": "TANF",
+      "rule": "The federal rule follows PRWORA's qualified alien list and five-year wait. Each state sets its own rules within it.",
+      "sources": [
+        {
+          "label": "8 U.S.C. 1641",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641"
+        },
+        {
+          "label": "8 U.S.C. 1613",
+          "url": "https://uscode.house.gov/us/usc/t8/s1613"
+        },
+        {
+          "label": "ACF IM-25-01",
+          "url": "https://acf.gov/ofa/policy-guidance/acf-ofa-im-25-01"
+        }
+      ]
+    },
+    {
+      "id": "ssi",
+      "name": "SSI",
+      "shortName": "SSI",
+      "rule": "Refugees and similar groups get seven years from their first status. LPRs need 40 work quarters, a military tie or 1996 residence.",
+      "sources": [
+        {
+          "label": "SSA POMS SI 00502.100",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100"
+        },
+        {
+          "label": "SSA POMS SI 00502.106",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502106"
+        }
+      ]
+    },
+    {
+      "id": "rca",
+      "name": "Refugee cash and medical help",
+      "shortName": "Refugee aid",
+      "rule": "Up to 12 months for people whose eligibility date is January 1, 2026 or later.",
+      "sources": [
+        {
+          "label": "ORR DCL 26-05",
+          "url": "https://acf.gov/orr/policy-guidance/refugees/policy-instructions/dcl-26-05"
+        },
+        {
+          "label": "45 CFR 400.43",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43"
+        }
+      ]
+    },
+    {
+      "id": "wic",
+      "name": "WIC",
+      "shortName": "WIC",
+      "rule": "No status test. USDA's July 2025 notice left WIC open.",
+      "sources": [
+        {
+          "label": "8 U.S.C. 1615",
+          "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title8-section1615&num=0&edition=prelim"
+        },
+        {
+          "label": "90 FR 30621",
+          "url": "https://www.federalregister.gov/documents/2025/07/10/2025-12691/personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-prwora-interpretation-of"
+        }
+      ]
+    },
+    {
+      "id": "meals",
+      "name": "School meals",
+      "shortName": "School meals",
+      "rule": "No status test. USDA's July 2025 notice left school meals open.",
+      "sources": [
+        {
+          "label": "8 U.S.C. 1615",
+          "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title8-section1615&num=0&edition=prelim"
+        },
+        {
+          "label": "90 FR 30621",
+          "url": "https://www.federalregister.gov/documents/2025/07/10/2025-12691/personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-prwora-interpretation-of"
+        }
+      ]
+    },
+    {
+      "id": "liheap",
+      "name": "LIHEAP",
+      "shortName": "LIHEAP",
+      "rule": "Open to qualified aliens since 1998. A VAWA self-petitioner counts once the petition is approved or found prima facie.",
+      "sources": [
+        {
+          "label": "63 FR 41658",
+          "url": "https://www.federalregister.gov/citation/63-FR-41658"
+        },
+        {
+          "label": "8 U.S.C. 1641(c)",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641"
+        }
+      ]
+    },
+    {
+      "id": "mcd",
+      "name": "Medicaid and CHIP",
+      "shortName": "Medicaid",
+      "rule": "Since October 1, 2026, full coverage is limited to LPRs, Cuban and Haitian entrants and COFA migrants. Some means children and pregnant people in states using the CHIPRA 214 option, plus refugees, asylees and parolees on SSI in Washington under a court order.",
+      "sources": [
+        {
+          "label": "CMS SHO 26-001",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf"
+        },
+        {
+          "label": "Neighborhood House v. HHS",
+          "url": "https://www.courtlistener.com/docket/74699899/neighborhood-house-v-united-states-department-of-health-and-human-services/"
+        }
+      ]
+    },
+    {
+      "id": "emc",
+      "name": "Emergency Medicaid",
+      "shortName": "Emergency Medicaid",
+      "rule": "No status test, and unchanged by H.R. 1.",
+      "sources": [
+        {
+          "label": "CMS SHO 26-001",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mcr",
+      "name": "Medicare",
+      "shortName": "Medicare",
+      "rule": "Limited to citizens, LPRs, Cuban and Haitian entrants and COFA migrants. People already enrolled outside those groups lose coverage February 1, 2027. For entrants and COFA migrants, the buy-in rules still name only citizens and LPRs.",
+      "sources": [
+        {
+          "label": "42 U.S.C. 1395mmm",
+          "url": "https://uscode.house.gov/view.xhtml?req=granuleid%3AUSC-prelim-title42-section1395mmm&num=0&edition=prelim"
+        },
+        {
+          "label": "SSA notice, November 10, 2026",
+          "url": "https://www.ssa.gov/news/en/advocates/2026-11-10.html"
+        },
+        {
+          "label": "42 CFR 406.20",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-406/subpart-B/section-406.20"
+        }
+      ]
+    },
+    {
+      "id": "ptc",
+      "name": "Marketplace tax credit",
+      "shortName": "Marketplace credit",
+      "rule": "In 2026, lawfully present people under the poverty line who are barred from Medicaid lose the credit. From 2027, only citizens, LPRs, entrants and COFA migrants qualify. DACA has been outside lawfully present since August 25, 2025.",
+      "sources": [
+        {
+          "label": "CMS section 71302 FAQ",
+          "url": "https://www.cms.gov/files/document/wftca-section-71302-faq-final.pdf"
+        },
+        {
+          "label": "CMS 2027 guidance",
+          "url": "https://www.cms.gov/files/document/guidance-noncitizen-eligibility-aptc-csr-plan-year-2027.pdf"
+        },
+        {
+          "label": "26 U.S.C. 36B",
+          "url": "https://uscode.house.gov/us/usc/t26/s36B"
+        },
+        {
+          "label": "45 CFR 155.20",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-A/section-155.20"
+        }
+      ]
+    },
+    {
+      "id": "hud",
+      "name": "Public housing and Section 8",
+      "shortName": "Housing",
+      "rule": "Section 214 lists the eligible groups. HUD's final rule takes effect December 14, 2026: every household member is verified, and prorated help for mixed families becomes temporary. Withholding and VAWA are contested between a January 2026 HUD letter and the statute and HUD's 2017 notice.",
+      "sources": [
+        {
+          "label": "42 U.S.C. 1436a",
+          "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1436a&num=0&edition=prelim"
+        },
+        {
+          "label": "91 FR 72978",
+          "url": "https://www.federalregister.gov/documents/2026/11/12/2026-23003/housing-and-community-development-act-of-1980-verification-of-eligible-status"
+        },
+        {
+          "label": "HUD owner letter, January 2026",
+          "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf"
+        },
+        {
+          "label": "PIH 2017-02",
+          "url": "https://www.hud.gov/sites/documents/17-02pihn.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hs",
+      "name": "Head Start",
+      "shortName": "Head Start",
+      "rule": "No status test. HHS's July 2025 notice was vacated September 21, 2026, and a separate order has blocked it for Head Start since September 11, 2025.",
+      "sources": [
+        {
+          "label": "New York v. DOJ",
+          "url": "https://www.govinfo.gov/content/pkg/USCOURTS-rid-1_25-cv-00345/pdf/USCOURTS-rid-1_25-cv-00345-1.pdf"
+        },
+        {
+          "label": "W.D. Wash. order",
+          "url": "https://www.courtlistener.com/docket/69962650/120/washington-state-association-of-head-start-and-early-childhood-education/"
+        }
+      ]
+    },
+    {
+      "id": "fsa",
+      "name": "Federal student aid",
+      "shortName": "Student aid",
+      "rule": "Title IV eligible noncitizen rules. Some means parole for a non-temporary purpose, and certain aid only for COFA citizens.",
+      "sources": [
+        {
+          "label": "34 CFR 668.33",
+          "url": "https://www.ecfr.gov/current/title-34/section-668.33"
+        },
+        {
+          "label": "FSA Handbook",
+          "url": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol1/ch2-us-citizenship-eligible-noncitizens"
+        }
+      ]
+    },
+    {
+      "id": "ui",
+      "name": "Unemployment insurance",
+      "shortName": "Unemployment",
+      "rule": "The worker must be authorized to work during the base period and while claiming. Automatic work permit extensions ended, so check SAVE rather than the date on the card.",
+      "sources": [
+        {
+          "label": "26 U.S.C. 3304(a)(14)",
+          "url": "https://www.law.cornell.edu/uscode/text/26/3304"
+        },
+        {
+          "label": "91 FR 65306",
+          "url": "https://www.federalregister.gov/documents/2026/10/14/2026-20955/removal-of-automatic-extensions-for-certain-employment-authorization-documents"
+        }
+      ]
+    },
+    {
+      "id": "eitc",
+      "name": "Earned Income Tax Credit",
+      "shortName": "EITC",
+      "rule": "The filer, spouse and child need a Social Security number valid for work, and the filer must be a resident alien all year.",
+      "sources": [
+        {
+          "label": "IRS: who qualifies for the EITC",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc"
+        }
+      ]
+    },
+    {
+      "id": "ctc",
+      "name": "Child Tax Credit",
+      "shortName": "Child Tax Credit",
+      "rule": "From tax year 2025, the filer or one joint spouse and each child need a Social Security number valid for work.",
+      "sources": [
+        {
+          "label": "26 U.S.C. 24",
+          "url": "https://uscode.house.gov/us/usc/t26/s24"
+        }
+      ]
+    },
+    {
+      "id": "l8",
+      "name": "Schedule 3-A line 8 (proposed)",
+      "shortName": "Line 8 (proposed)",
+      "rule": "A proposed rule, not final, would pay the refunded part of these credits only to citizens, nationals and qualified aliens. Trafficking survivors and VAWA petitioners are not settled because the proposed text cites only 1641(b).",
+      "sources": [
+        {
+          "label": "REG-119882-25, 91 FR 53812",
+          "url": "https://www.federalregister.gov/documents/2026/08/20/2026-16985/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the"
+        },
+        {
+          "label": "Draft Schedule 3-A",
+          "url": "https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf"
+        },
+        {
+          "label": "Hearing cancelled, 91 FR 64631",
+          "url": "https://www.federalregister.gov/documents/2026/10/09/2026-20790/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the"
+        }
+      ]
+    }
+  ],
+  "statuses": [
+    {
+      "id": "lpr",
+      "name": "Green card holder (family, job or lottery)",
+      "documents": "Green card IR, CR, F, E or DV codes",
+      "codes": [],
+      "codeFamilies": [
+        "IR",
+        "CR",
+        "F",
+        "E",
+        "DV"
+      ],
+      "answers": [
+        "W",
+        "W",
+        "S",
+        "N",
+        "Y",
+        "Y",
+        "Y",
+        "W",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y"
+      ]
+    },
+    {
+      "id": "lprh",
+      "name": "Green card holder who came as a refugee, asylee, Amerasian or entrant",
+      "documents": "Green card RE, AS, AM, CU, CH or HA codes",
+      "codes": [],
+      "codeFamilies": [
+        "RE",
+        "AS",
+        "AM",
+        "CU",
+        "CH",
+        "HA"
+      ],
+      "answers": [
+        "Y",
+        "Y",
+        "S",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y"
+      ]
+    },
+    {
+      "id": "ref",
+      "name": "Refugee, no green card yet",
+      "documents": "I-94 refugee admission (section 207); work permit A03",
+      "codes": [
+        "A03"
+      ],
+      "codeFamilies": [],
+      "answers": [
+        "N",
+        "Y",
+        "S",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "S",
+        "Y",
+        "N",
+        "E",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y"
+      ]
+    },
+    {
+      "id": "asy",
+      "name": "Asylee, no green card yet",
+      "documents": "I-94 asylum grant (section 208); work permit A05",
+      "codes": [
+        "A05"
+      ],
+      "codeFamilies": [],
+      "answers": [
+        "N",
+        "Y",
+        "S",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "S",
+        "Y",
+        "N",
+        "E",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y"
+      ]
+    },
+    {
+      "id": "wh",
+      "name": "Withholding of removal",
+      "documents": "Immigration judge's order; work permit A10",
+      "codes": [
+        "A10"
+      ],
+      "codeFamilies": [],
+      "answers": [
+        "N",
+        "Y",
+        "S",
+        "N",
+        "Y",
+        "Y",
+        "Y",
+        "S",
+        "Y",
+        "N",
+        "E",
+        "C",
+        "Y",
+        "N",
+        "Y",
+        "Y",
+        "Y",
+        "Y"
+      ]
+    },
+    {
+      "id": "cat",
+      "name": "Protection under the Convention Against Torture",
+      "documents": "Immigration judge's order; work permit A10 or C18",
+      "codes": [
+        "A10",
+        "C18"
+      ],
+      "codeFamilies": [],
+      "answers": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "Y",
+        "Y",
+        "N",
+        "S",
+        "Y",
+        "N",
+        "E",
+        "N",
+        "Y",
+        "N",
+        "Y",
+        "Y",
+        "Y",
+        "N"
+      ]
+    },
+    {
+      "id": "par",
+      "name": "Parolee for a year or more",
+      "documents": "I-94 parole under section 212(d)(5); work permit C11",
+      "codes": [
+        "C11"
+      ],
+      "codeFamilies": [],
+      "answers": [
+        "N",
+        "W",
+        "S",
+        "N",
+        "Y",
+        "Y",
+        "Y",
+        "S",
+        "Y",
+        "N",
+        "E",
+        "Y",
+        "Y",
+        "S",
+        "Y",
+        "Y",
+        "Y",
+        "Y"
+      ]
+    },
+    {
+      "id": "che",
+      "name": "Cuban or Haitian entrant",
+      "documents": "I-94 Cuban/Haitian Entrant; green card CU6 or CH6",
+      "codes": [
+        "CU6",
+        "CH6"
+      ],
+      "codeFamilies": [],
+      "answers": [
+        "Y",
+        "Y",
+        "S",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "S",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y"
+      ]
+    },
+    {
+      "id": "cofa",
+      "name": "COFA citizen (Micronesia, Marshall Islands or Palau)",
+      "documents": "I-94 CFA/FSM, CFA/RMI or CFA/PAL; work permit A08",
+      "codes": [
+        "CFA/FSM",
+        "CFA/RMI",
+        "CFA/PAL",
+        "A08"
+      ],
+      "codeFamilies": [],
+      "answers": [
+        "Y",
+        "Y",
+        "Y",
+        "N",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "S",
+        "Y",
+        "Y",
+        "Y",
+        "S",
+        "Y",
+        "Y",
+        "Y",
+        "Y"
+      ]
+    },
+    {
+      "id": "t",
+      "name": "Trafficking survivor (T visa or HHS letter)",
+      "documents": "HHS letter; work permit A16, C25 or C40",
+      "codes": [
+        "A16",
+        "C25",
+        "C40"
+      ],
+      "codeFamilies": [],
+      "answers": [
+        "N",
+        "Y",
+        "S",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "S",
+        "Y",
+        "N",
+        "E",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "U"
+      ]
+    },
+    {
+      "id": "vawa",
+      "name": "VAWA self-petitioner (abuse survivor)",
+      "documents": "I-797 approval or prima facie notice; work permit C31",
+      "codes": [
+        "C31"
+      ],
+      "codeFamilies": [],
+      "answers": [
+        "N",
+        "W",
+        "S",
+        "N",
+        "Y",
+        "Y",
+        "S",
+        "S",
+        "Y",
+        "N",
+        "E",
+        "C",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "U"
+      ]
+    },
+    {
+      "id": "u",
+      "name": "U visa holder (crime survivor)",
+      "documents": "I-94 U1 to U5; work permit A19 or A20",
+      "codes": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "A19",
+        "A20"
+      ],
+      "codeFamilies": [],
+      "answers": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "Y",
+        "Y",
+        "N",
+        "S",
+        "Y",
+        "N",
+        "E",
+        "N",
+        "Y",
+        "N",
+        "Y",
+        "Y",
+        "Y",
+        "N"
+      ]
+    },
+    {
+      "id": "siv",
+      "name": "Afghan or Iraqi special immigrant",
+      "documents": "Green card SQ or SI codes",
+      "codes": [],
+      "codeFamilies": [
+        "SQ",
+        "SI"
+      ],
+      "answers": [
+        "Y",
+        "Y",
+        "S",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y"
+      ]
+    },
+    {
+      "id": "hp",
+      "name": "Afghan or Ukrainian humanitarian parolee",
+      "documents": "I-94 parole notation; work permit C11",
+      "codes": [
+        "C11"
+      ],
+      "codeFamilies": [],
+      "answers": [
+        "N",
+        "Y",
+        "S",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "S",
+        "Y",
+        "N",
+        "E",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y"
+      ]
+    },
+    {
+      "id": "am",
+      "name": "Amerasian",
+      "documents": "Green card AM or AR codes",
+      "codes": [],
+      "codeFamilies": [
+        "AM",
+        "AR"
+      ],
+      "answers": [
+        "Y",
+        "Y",
+        "S",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y"
+      ]
+    },
+    {
+      "id": "ce",
+      "name": "Conditional entrant, before 1980",
+      "documents": "I-94 section 203(a)(7)",
+      "codes": [],
+      "codeFamilies": [],
+      "answers": [
+        "N",
+        "W",
+        "S",
+        "N",
+        "Y",
+        "Y",
+        "Y",
+        "N",
+        "Y",
+        "N",
+        "E",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "Y"
+      ]
+    },
+    {
+      "id": "tps",
+      "name": "Temporary Protected Status (TPS)",
+      "documents": "Work permit A12 or C19",
+      "codes": [
+        "A12",
+        "C19"
+      ],
+      "codeFamilies": [],
+      "answers": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "Y",
+        "Y",
+        "N",
+        "S",
+        "Y",
+        "N",
+        "E",
+        "N",
+        "Y",
+        "N",
+        "Y",
+        "Y",
+        "Y",
+        "N"
+      ]
+    },
+    {
+      "id": "daca",
+      "name": "DACA (Deferred Action for Childhood Arrivals)",
+      "documents": "Work permit C33",
+      "codes": [
+        "C33"
+      ],
+      "codeFamilies": [],
+      "answers": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "Y",
+        "Y",
+        "N",
+        "N",
+        "Y",
+        "N",
+        "N",
+        "N",
+        "Y",
+        "N",
+        "Y",
+        "Y",
+        "Y",
+        "N"
+      ]
+    },
+    {
+      "id": "pasy",
+      "name": "Asylum applicant, case pending",
+      "documents": "I-797C receipt for Form I-589; work permit C08",
+      "codes": [
+        "C08"
+      ],
+      "codeFamilies": [],
+      "answers": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "Y",
+        "Y",
+        "N",
+        "S",
+        "Y",
+        "N",
+        "E",
+        "N",
+        "Y",
+        "N",
+        "S",
+        "S",
+        "S",
+        "N"
+      ]
+    },
+    {
+      "id": "padj",
+      "name": "Green card applicant, case pending",
+      "documents": "I-797C receipt for Form I-485; work permit C09",
+      "codes": [
+        "C09"
+      ],
+      "codeFamilies": [],
+      "answers": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "Y",
+        "Y",
+        "N",
+        "S",
+        "Y",
+        "N",
+        "E",
+        "N",
+        "Y",
+        "N",
+        "S",
+        "S",
+        "S",
+        "N"
+      ]
+    },
+    {
+      "id": "nim",
+      "name": "Visa holder, such as H-1B or F-1",
+      "documents": "I-94 class such as H1B, F1 or J1",
+      "codes": [
+        "H1B",
+        "F1",
+        "J1"
+      ],
+      "codeFamilies": [],
+      "answers": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "Y",
+        "Y",
+        "N",
+        "S",
+        "Y",
+        "N",
+        "E",
+        "N",
+        "Y",
+        "N",
+        "S",
+        "S",
+        "S",
+        "N"
+      ]
+    },
+    {
+      "id": "none",
+      "name": "No lawful status",
+      "documents": "No status document",
+      "codes": [],
+      "codeFamilies": [],
+      "answers": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "Y",
+        "Y",
+        "N",
+        "N",
+        "Y",
+        "N",
+        "N",
+        "N",
+        "Y",
+        "N",
+        "N",
+        "N",
+        "S",
+        "N"
+      ]
+    }
+  ]
+}

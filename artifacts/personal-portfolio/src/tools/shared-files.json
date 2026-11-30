@@ -8,7 +8,9 @@
     }
   },
   "files": {
-    "README.md": "04a57b2812f922a9a70f2dd598b8db0b34316c2f84a96c0a2b51b63d21049b85",
+    "README.md": "476dd11a986ce0fc72f0304db27a8c77d5ebc43a3a33cfe12694c7e55441fadf",
+    "benefits-by-immigration-status/crosswalk.json": "6328e100a39616739c51a0ada6c275e3b121f4f51b7095885cde95d6df603248",
+    "benefits-by-immigration-status/sample-documents.jpg": "b7a3bd11769f516230e0071c5078ea862916da254f380ed3554301d694dcbb45",
     "rules-engine/browser-crypto.js": "01029e325d056fb2a0795b87731a63ad06bcb70c6311db1ea188eb6d8301585c",
     "rules-engine/browser-file-system.js": "208093986c78b3dfaa29a6ffa973932437d3fbbac31baffa16ca6df3ce8bcbc5",
     "rules-engine/qc-platform-rules.d.ts": "2ddeee3db00a01e6887e73dc6aedfa54f69254915cc3ed14fbcb60369f4888bc",

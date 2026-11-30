@@ -370,6 +370,7 @@ test('every page names its menu tab, marks it current, and titles the browser ta
     ['/work', 'Work'],
     ['/tools', 'Tools'],
     ['/tools/tax-credits-and-benefits-screening', 'Tools'],
+    ['/tools/benefits-by-immigration-status', 'Tools'],
     ['/tools/snap-medical-exemption-form-checker', 'Tools'],
     ['/writing', 'Writing'],
     ['/resume', 'Resume'],
@@ -436,6 +437,48 @@ for (const width of [390, 1280]) {
       assert.ok(box && box.x >= 0 && box.x + box.width <= width + 1, 'the video stays inside the page');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `no overflow at ${width}px`);
       assert.equal(await page.getByText(/JAWN/).count(), 0, 'no JAWN name on Tools');
+      assert.deepEqual(errors, []);
+    } finally {
+      await page.close();
+    }
+  });
+}
+
+for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900]]) {
+  test(`benefits by immigration status answers by status and by program at ${label} width`, async () => {
+    const page = await browser.newPage({ viewport: { width, height } });
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    try {
+      await page.goto(`${baseURL}/tools/benefits-by-immigration-status`);
+      await page.getByTestId('text-detail-title').filter({ hasText: 'The answers show here' }).waitFor();
+      assert.ok(await page.getByTestId('img-sample-documents').evaluate((image) => image.complete && image.naturalWidth > 0), 'the USCIS samples load');
+      await page.getByTestId('input-code').fill('a5');
+      await page.getByTestId('button-code-lookup').click();
+      await page.getByTestId('text-detail-title').filter({ hasText: 'Asylee, no green card yet' }).waitFor();
+      await page.getByTestId('input-code').fill('c(11)');
+      await page.getByTestId('input-code').press('Enter');
+      await page.getByTestId('button-code-choice-hp').click();
+      await page.getByTestId('text-detail-title').filter({ hasText: 'Afghan or Ukrainian humanitarian parolee' }).waitFor();
+      await page.getByTestId('input-code').fill('ZZ9');
+      await page.getByTestId('button-code-lookup').click();
+      await page.getByTestId('text-code-result').filter({ hasText: 'No status on this page uses the code' }).waitFor();
+      await page.getByTestId('button-status-tps').click();
+      await page.getByTestId('text-detail-title').filter({ hasText: 'Temporary Protected Status' }).waitFor();
+      assert.equal(await page.getByTestId('button-status-tps').getAttribute('aria-pressed'), 'true');
+      await page.waitForFunction(() => {
+        const top = document.querySelector('[data-testid="panel-detail"]').getBoundingClientRect().top;
+        return top >= 0 && top < window.innerHeight;
+      }, undefined, { timeout: 3000 });
+      assert.match(await page.getByTestId('panel-detail').locator('li').filter({ hasText: 'No:' }).innerText(), /SNAP/);
+      await page.getByTestId('select-program').selectOption('l8');
+      await page.getByTestId('text-detail-title').filter({ hasText: 'Schedule 3-A line 8 (proposed)' }).waitFor();
+      assert.ok(await page.getByTestId('panel-detail').locator('a[href^="https://www.federalregister.gov/"]').count() > 0, 'line 8 links the proposed rule');
+      if (width > 640) {
+        await page.getByTestId('button-program-mcr').click();
+        await page.getByTestId('text-detail-title').filter({ hasText: 'Medicare' }).waitFor();
+      }
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `the status crosswalk overflows at ${width}px`);
       assert.deepEqual(errors, []);
     } finally {
       await page.close();
