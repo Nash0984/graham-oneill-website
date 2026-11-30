@@ -19,9 +19,7 @@ export default function Tools() {
       </header>
 
       <section className="tool-feature" aria-labelledby="tool-screening">
-        <h2 id="tool-screening">
-          <Link href="/tools/tax-credits-and-benefits-screening" data-testid="link-tool-tax-credits">Tax credits and SNAP screening</Link>
-        </h2>
+        <h2 id="tool-screening">Tax credits and SNAP screening</h2>
         <p>
           Set a household’s filing status, children, wages, rent and child care. See its 2026 Earned Income and Child Tax
           Credits, why the refund does not count against benefits, and a SNAP screen the family agrees to first. It runs in your
@@ -33,9 +31,7 @@ export default function Tools() {
       </section>
 
       <section className="tool-feature" aria-labelledby="tool-immigration-status">
-        <h2 id="tool-immigration-status">
-          <Link href="/tools/benefits-by-immigration-status" data-testid="link-tool-immigration-status">Benefits by immigration status</Link>
-        </h2>
+        <h2 id="tool-immigration-status">Benefits by immigration status</h2>
         <p>
           Type the code from a green card, I-94 or work permit and see which of 18 federal benefits that person can get
           since H.R. 1, from SNAP and Medicaid to housing and the tax credits. Each answer links to the law, rule or court
@@ -47,9 +43,7 @@ export default function Tools() {
       </section>
 
       <section className="tool-feature" aria-labelledby="tool-form-checker">
-        <h2 id="tool-form-checker">
-          <Link href="/tools/snap-medical-exemption-form-checker" data-testid="link-tool-form-checker">SNAP medical exemption form checker</Link>
-        </h2>
+        <h2 id="tool-form-checker">SNAP medical exemption form checker</h2>
         <p>
           Pick one of six agencies’ SNAP medical exemption forms and see, field by field, where it follows the federal
           rule and where it asks for more, such as a diagnosis or a shorter list of who may sign. Then see a one-page
