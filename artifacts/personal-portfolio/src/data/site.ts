@@ -45,7 +45,7 @@ export const META = {
   snapMedicalExemptionFormChecker: {
     title: 'SNAP medical exemption form checker',
     description:
-      'Compare six agencies’ SNAP medical exemption forms with the federal rule, field by field, and print a one-page form that follows it.',
+      'Compare six agencies’ SNAP medical exemption forms with the federal rule, field by field, and see a one-page model form that follows it.',
   },
   writing: {
     title: 'Writing and service',

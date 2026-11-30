@@ -163,13 +163,13 @@ export function offlinePage() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SNAP medical exemption form checker | Graham O’Neill</title>
-<meta name="description" content="Six agency SNAP medical exemption forms compared with 7 CFR 273.24, and a one-page form built on the rule’s own text. Works offline.">
+<meta name="description" content="Six agency SNAP medical exemption forms compared with 7 CFR 273.24, and a one-page model form built on the rule’s own text. Works offline.">
 <style>${STYLES}</style>
 </head>
 <body>
 <main>
 <h1>SNAP medical exemption form checker</h1>
-<p>See if a SNAP medical exemption form asks for more than the federal rule, ${link({ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url })}. Then print a short form that asks only what the rule asks.</p>
+<p>See if a SNAP medical exemption form asks for more than the federal rule, ${link({ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url })}. Then see a model form that asks only what the rule asks.</p>
 <p class="notice">Each form and the rule were read on their official pages on ${escape(longDate(CHECKED_ON))}. Six forms is a sample, not every agency. This copy works offline and was saved from grahamoneill.com/tools/snap-medical-exemption-form-checker.</p>
 ${start()}
 <h2 id="step-1">Pick a form</h2>

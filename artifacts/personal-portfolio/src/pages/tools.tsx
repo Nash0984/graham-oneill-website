@@ -49,8 +49,8 @@ export default function Tools() {
         </h2>
         <p>
           Pick one of six agencies’ SNAP medical exemption forms and see, field by field, where it follows the federal
-          rule and where it asks for more, such as a diagnosis or a shorter list of who may sign. Then print a one-page
-          form built on the rule’s own text. It also works offline as one file.
+          rule and where it asks for more, such as a diagnosis or a shorter list of who may sign. Then see a one-page
+          model form an agency could use, built on the rule’s own text. It also works offline as one file.
         </p>
         <p>
           <Link className="button" href="/tools/snap-medical-exemption-form-checker" data-testid="link-tool-form-checker-run">Check a form</Link>
