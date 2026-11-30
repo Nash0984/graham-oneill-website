@@ -8,7 +8,7 @@
     }
   },
   "files": {
-    "README.md": "476dd11a986ce0fc72f0304db27a8c77d5ebc43a3a33cfe12694c7e55441fadf",
+    "README.md": "9da140e49c35a45e8ce2c61a10cfc560247c09a56b9245ab584339e2f4e1c47a",
     "benefits-by-immigration-status/crosswalk.json": "6328e100a39616739c51a0ada6c275e3b121f4f51b7095885cde95d6df603248",
     "benefits-by-immigration-status/sample-documents.jpg": "b7a3bd11769f516230e0071c5078ea862916da254f380ed3554301d694dcbb45",
     "rules-engine/browser-crypto.js": "01029e325d056fb2a0795b87731a63ad06bcb70c6311db1ea188eb6d8301585c",
@@ -31,9 +31,9 @@
     "rules-engine/qc-platform/settings/rules/snap-qc-liability.json": "72caea7bdc7807fc640802e9132cb57649237fe49b47eeafd02f2edfd962661f",
     "rules-engine/qc-platform/settings/rules/snap.json": "2efe7f62b8251311dfee828a863f1f4e1ee6242f232042b3fcd8485afb701b57",
     "rules-engine/z3-solver-stand-in.js": "84adc35ee457dd10617d35fd903fe6bb4182876083b68475d7c93c187345c254",
-    "snap-medical-exemption-form-checker/form-checker.ts": "a810eea7a78a3a62b05666ac76bcecd29adace04a5642551c48eb4fbf7e8a465",
-    "snap-medical-exemption-form-checker/form-checks.json": "bc31db8a3550739b42aadb1a9b4d4b03036447e91089a00280e536fd7553f57a",
-    "snap-medical-exemption-form-checker/offline-page.ts": "3872c2e3d9c99eee81ec7eeae3a95ef83ebd0791f646537c082b106c3fdddca1",
+    "snap-medical-exemption-form-checker/form-checker.ts": "8384b9c42abf89d17639a22404a09746d1db68f3841d99c697af27733aa85cbb",
+    "snap-medical-exemption-form-checker/form-checks.json": "903ecb93ae238c48066ded933fad1380657db1fd15373d4bf8030511be78a57f",
+    "snap-medical-exemption-form-checker/offline-page.ts": "941379e1f92ab8f479031f1dd9fe3cdcdb7f43b9a32169481591341d86fed0fa",
     "tax-credits-and-benefits-screening/expected-results.json": "7dd0d15ea83ff99fdb9dad55ada4b3f00cf733c329b39faac02e768c767e9ce7",
     "tax-credits-and-benefits-screening/federal-tax-rules-2026.json": "af6a702888b143cffcb8109130e474dabe4d1ae0dedf94c314b1e58f7a1af110",
     "tax-credits-and-benefits-screening/run-screening.d.ts": "18c45af4b859fb68810a0708b1063e3cddd6a3f4d271975b7d97c0e59f8ea33d",

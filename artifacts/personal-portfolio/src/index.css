@@ -430,72 +430,6 @@ p, li { max-width: var(--measure); }
 
 .builds-more { margin: 1.2rem 0 0; font-weight: 700; }
 
-/* SNAP medical exemption form checker: result labels, the six-form grid, the check table and the model form.
-   Each result is a word in a bordered label, so color never carries the meaning alone (WCAG 1.4.1). */
-.checker-status { display: inline-block; padding: .05rem .55rem; border: 2px solid currentColor; border-radius: 999px; background: var(--surface); font-size: var(--text-sm); font-weight: 700; line-height: 1.5; white-space: nowrap; }
-.checker-status-follows { color: var(--green); }
-.checker-status-asks-more { color: var(--rust); }
-.checker-status-leaves-out { color: var(--ochre); border-style: dashed; }
-.checker-status-mixed { color: var(--ink-2); border-style: dotted; }
-.checker-overview { max-width: 100%; margin: 2rem 0 .75rem; overflow-x: auto; border-top: 2px solid var(--text); }
-.checker-grid { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
-.checker-grid .checker-status { white-space: normal; border-radius: 8px; text-align: center; }
-@media (max-width: 48em) {
-  .checker-overview { overflow-x: visible; }
-  .checker-grid thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .checker-grid tr { display: block; padding: .5rem .75rem; border-bottom: 1px solid var(--rule); }
-  .checker-grid tbody th, .checker-grid td { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .25rem 0; border: 0; }
-  .checker-grid td::before { content: attr(data-label); }
-}
-.checker-grid caption { padding: .75rem 0 .25rem; text-align: left; font-weight: 700; }
-.checker-grid th, .checker-grid td { padding: .5rem .6rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
-.checker-grid thead th { font-size: var(--text-sm); }
-.checker-grid tbody th { white-space: nowrap; }
-.checker-grid tr.is-picked th, .checker-grid tr.is-picked td { background: var(--surface-2); }
-.checker-grid tr.is-picked th[scope="row"] { box-shadow: inset 4px 0 0 var(--rust); }
-.checker-grid-pick { min-height: 44px; padding: .25rem .1rem; font: inherit; font-weight: 700; color: var(--link); background: none; border: 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; text-align: left; }
-.checker-grid-pick[aria-current="true"] { color: var(--text); text-decoration: none; }
-.checker-rule-words { display: block; margin-top: .4rem; color: var(--muted); font-size: var(--text-sm); }
-.checker-form-name:focus { outline: none; }
-.checker-form-name:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-.model-form-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 0; }
-.checker-key { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
-.checker-form-name { margin: 0 0 .35rem; font-size: var(--text-lg); }
-.checker-form-meta { margin: 0; color: var(--muted); font-size: var(--text-sm); overflow-wrap: anywhere; }
-.checker-table th[scope="row"] { font-weight: 700; }
-@media (min-width: 40em) { .checker-table th[scope="row"] { width: 13%; } .checker-table td[data-label="Result"] { width: 11rem; } }
-.model-form { max-width: 48rem; padding: 1.5rem; background: var(--surface); border: 2px solid var(--text); border-radius: var(--radius); }
-.model-form h3 { margin: 0 0 .5rem; font-size: 1.35rem; }
-.model-form-note { margin: 0 0 1rem; padding: .75rem 1rem; background: var(--surface-2); border-left: 4px solid var(--green); font-weight: 700; }
-.model-form fieldset { margin: 1rem 0; padding: .6rem .9rem .8rem; border: 1px solid var(--rule); border-radius: 6px; }
-.model-form legend { padding: 0 .3rem; font-weight: 700; }
-.model-form-choices { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-.model-form-list { display: grid; gap: 0; }
-.model-form-choices label, .model-form-list label { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; }
-.model-form input[type="radio"], .model-form input[type="checkbox"] { width: 1.25rem; height: 1.25rem; accent-color: var(--ink); flex: none; }
-.model-form-pair { display: grid; gap: .75rem 1.25rem; }
-@media (min-width: 40em) { .model-form-pair { grid-template-columns: 1fr 1fr; } }
-.model-form-field { display: grid; gap: .3rem; margin: .75rem 0; }
-.model-form-field label { font-weight: 700; }
-.model-form input:not([type]), .model-form textarea { width: 100%; min-height: 44px; padding: .4rem .6rem; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--control-border); border-radius: 6px; }
-.model-form-signature { display: flex; align-items: flex-end; gap: .75rem; margin: 1.25rem 0 .5rem; font-weight: 700; }
-.model-form-signature span { flex: 1; min-height: 2rem; border-bottom: 1px solid var(--text); }
-.model-form-footer { margin: .75rem 0 0; color: var(--muted); font-size: var(--text-sm); }
-@media print {
-  .form-checker > :not(.model-form-step), .model-form-step > :not(.model-form) { display: none !important; }
-  .model-form-step { padding: 0; border: 0; }
-  .model-form { max-width: none; padding: 0; border: 0; font-size: 9pt; line-height: 1.25; }
-  .model-form h3 { font-size: 14pt; }
-  .model-form-note { padding: 4pt 6pt; border-left: 3pt solid #000; background: none; }
-  .model-form fieldset { margin: 5pt 0; padding: 2pt 6pt 4pt; }
-  .model-form-choices label, .model-form-list label { min-height: 0; }
-  .model-form-list { grid-template-columns: 1fr 1fr; gap: 0 1rem; }
-  .model-form input[type="radio"], .model-form input[type="checkbox"] { width: .9rem; height: .9rem; }
-  .model-form-field { margin: 4pt 0; }
-  .model-form input:not([type]), .model-form textarea { min-height: 0; padding: 2pt 0; border: 0; border-bottom: 1px solid #000; border-radius: 0; }
-  .model-form textarea { height: 2.4em; }
-  @page { size: letter; margin: .5in; }
-}
 
 
 .page-head + .screen-step { border-top: 0; }
@@ -585,19 +519,3 @@ p, li { max-width: var(--measure); }
   .status-mark { min-width: 0; height: auto; padding: 0 2pt; }
 }
 
-/* Form checker step 1: the picked form's summary beside the common questions. */
-.checker-picked { max-width: var(--measure-narrow); margin: 1.25rem 0 0; font-size: var(--text-base); }
-.checker-picked a { font-weight: 700; white-space: nowrap; }
-.checker-context { max-width: var(--measure-narrow); margin: 1.25rem 0 0; color: var(--muted); font-size: var(--text-sm); }
-.checker-questions h2 { margin: 0 0 .25rem; font-size: var(--text-lg); }
-.checker-question { border-bottom: 1px solid var(--rule); }
-.checker-question summary { display: flex; align-items: center; gap: .6rem; min-height: 44px; padding: .5rem 0; color: var(--link); font-weight: 700; cursor: pointer; list-style: none; }
-.checker-question summary::-webkit-details-marker { display: none; }
-.checker-question summary::before { content: ""; flex: none; border-style: solid; border-width: .4rem 0 .4rem .65rem; border-color: transparent transparent transparent currentColor; }
-.checker-question[open] > summary::before { border-width: .65rem .4rem 0 .4rem; border-color: currentColor transparent transparent transparent; }
-.checker-question summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.checker-question p { margin: 0 0 .5rem 1.25rem; font-size: var(--text-md); }
-.checker-question a { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 .25rem 1.25rem; font-weight: 700; }
-.checker-terms { display: grid; gap: .6rem; margin: .25rem 0 .75rem; }
-.checker-terms dt { font-weight: 700; }
-.checker-terms dd { margin: 0; }

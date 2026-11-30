@@ -12,21 +12,14 @@
     "frailCategories": {
       "label": "P.L. 119-21, sec. 71119",
       "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm"
-    },
-    "northCarolina": {
-      "label": "North Carolina FNS 260",
-      "url": "https://policies.ncdhhs.gov/wp-content/uploads/FNS-260-ABAWD_11.10.2026.pdf"
-    },
-    "newYorkCity": {
-      "label": "New York City FIA-1021w",
-      "url": "https://www.nyc.gov/assets/hra/downloads/pdf/ABAWD-Medical-Statement-FIA-1021w.pdf"
     }
   },
   "statuses": {
     "follows": "Follows the rule",
     "asks-more": "Asks for more",
     "leaves-out": "Leaves something out",
-    "mixed": "Partly follows"
+    "mixed": "Partly follows",
+    "unsure": "Check this part"
   },
   "checks": [
     {
@@ -34,273 +27,249 @@
       "name": "Who can sign",
       "paragraph": "(c)(2)(iii)",
       "rule": "A “physician, physician’s assistant, nurse, nurse practitioner, designated representative of the physician’s office, a licensed or certified psychologist, a social worker, or any other medical personnel the State agency determines appropriate.” An agency can add signers to this list.",
-      "plain": "Doctors, nurses, physician assistants, nurse practitioners and staff from the doctor’s office can sign. So can psychologists and social workers. A statement from any of them counts. An agency can add more people."
+      "plain": "Doctors, nurses, physician assistants, nurse practitioners and staff from the doctor’s office can sign. So can psychologists and social workers. A statement from any of them counts. An agency can add more people.",
+      "ask": {
+        "question": "Who does the form let sign it?",
+        "hint": "Look for a line such as “To be completed by” or a list of who can sign. Tick each one the form names.",
+        "type": "checkbox",
+        "answers": [
+          {
+            "id": "physician",
+            "label": "Physician",
+            "required": true
+          },
+          {
+            "id": "physician-assistant",
+            "label": "Physician assistant",
+            "required": true
+          },
+          {
+            "id": "nurse",
+            "label": "Nurse",
+            "required": true
+          },
+          {
+            "id": "nurse-practitioner",
+            "label": "Nurse practitioner",
+            "required": true
+          },
+          {
+            "id": "doctors-office",
+            "label": "Someone from the doctor’s office",
+            "required": true
+          },
+          {
+            "id": "psychologist",
+            "label": "Licensed or certified psychologist",
+            "required": true
+          },
+          {
+            "id": "social-worker",
+            "label": "Social worker",
+            "required": true
+          },
+          {
+            "id": "others",
+            "label": "Others too, such as counselors or therapists"
+          },
+          {
+            "id": "no-limit",
+            "label": "The form does not say who can sign",
+            "status": "follows",
+            "exclusive": true,
+            "finding": "The form does not limit who can sign."
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure",
+            "status": "unsure",
+            "exclusive": true,
+            "finding": "You were not sure what the form says here."
+          }
+        ]
+      }
     },
     {
       "id": "diagnosis",
       "name": "Diagnosis",
       "paragraph": "(c)(2)(iii)",
       "rule": "Not asked for. The statement says the person “is physically or mentally unfit for employment.”",
-      "plain": "The rule does not ask for a diagnosis. The person who signs only says the person can’t work."
+      "plain": "The rule does not ask for a diagnosis. The person who signs only says the person can’t work.",
+      "ask": {
+        "question": "Does the form ask for a diagnosis?",
+        "hint": "Look for words such as diagnosis, condition, prognosis or medical code. If the form does not say the answer is optional, choose the first answer.",
+        "type": "radio",
+        "answers": [
+          {
+            "id": "required",
+            "label": "Yes, and it must be filled in",
+            "status": "asks-more",
+            "finding": "The form requires a diagnosis or prognosis."
+          },
+          {
+            "id": "optional",
+            "label": "Yes, but it says it is optional",
+            "status": "follows",
+            "finding": "The form asks for a diagnosis but says it is optional."
+          },
+          {
+            "id": "no",
+            "label": "No",
+            "status": "follows",
+            "finding": "The form does not ask for a diagnosis."
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure",
+            "status": "unsure",
+            "exclusive": true,
+            "finding": "You were not sure what the form says here."
+          }
+        ]
+      }
     },
     {
       "id": "question",
       "name": "The question",
       "paragraph": "(c)(2)",
       "rule": "Whether the person is “physically or mentally unfit for employment.”",
-      "plain": "The rule asks one thing: is the person unfit for work?"
+      "plain": "The rule asks one thing: is the person unfit for work?",
+      "ask": {
+        "question": "What does the form ask the signer to decide?",
+        "hint": "Look for the main question the doctor, nurse or social worker answers.",
+        "type": "radio",
+        "answers": [
+          {
+            "id": "unfit",
+            "label": "Only whether the person can work. It may say 80 hours a month or 20 hours a week.",
+            "status": "follows",
+            "finding": "The form asks only whether the person can work."
+          },
+          {
+            "id": "plus-more",
+            "label": "Whether the person can work, plus more, such as how long they can sit, stand or lift",
+            "status": "mixed",
+            "finding": "The form asks whether the person can work, then asks more, such as limits on job tasks."
+          },
+          {
+            "id": "other",
+            "label": "Something else, such as whether the person is disabled",
+            "status": "asks-more",
+            "finding": "The form asks something other than whether the person can work, such as disability. Unfit for work is a lower bar than disability."
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure",
+            "status": "unsure",
+            "exclusive": true,
+            "finding": "You were not sure what the form says here."
+          }
+        ]
+      }
     },
     {
       "id": "obvious",
       "name": "No form when it’s clear",
       "paragraph": "(c)(2)(ii)",
       "rule": "A person who “is obviously mentally or physically unfit for employment as determined by the State agency” needs no statement. A statement comes in only “if the unfitness is not obvious.”",
-      "plain": "If it’s clear a person can’t work, the agency can exempt them without any form."
+      "plain": "If it’s clear a person can’t work, the agency can exempt them without any form.",
+      "ask": {
+        "question": "Does the form say a worker can grant the exemption with no form when it is clear the person can’t work?",
+        "hint": "Look near the top or in the instructions for words such as obvious, clear or no form needed.",
+        "type": "radio",
+        "answers": [
+          {
+            "id": "yes",
+            "label": "Yes",
+            "status": "follows",
+            "finding": "The form says a clear case needs no form."
+          },
+          {
+            "id": "no",
+            "label": "No, it doesn’t say that",
+            "status": "leaves-out",
+            "finding": "The form does not say a clear case needs no form."
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure",
+            "status": "unsure",
+            "exclusive": true,
+            "finding": "You were not sure what the form says here."
+          }
+        ]
+      }
     },
     {
       "id": "records-first",
       "name": "Agency records first",
       "paragraph": "(l)",
       "rule": "When an exception is questionable, the agency “must first attempt to verify exception status using information available to the State agency … before requiring individuals provide documentary evidence.”",
-      "plain": "Before it asks for papers, the agency must first check the records it already has."
+      "plain": "Before it asks for papers, the agency must first check the records it already has.",
+      "ask": {
+        "question": "Does the form tell the person to send proof before the agency checks its own records?",
+        "hint": "Look for a line such as “You must send this form and proof to get an exemption.”",
+        "type": "radio",
+        "answers": [
+          {
+            "id": "yes",
+            "label": "Yes",
+            "status": "asks-more",
+            "finding": "The form tells the person to send proof before the agency checks its own records."
+          },
+          {
+            "id": "no",
+            "label": "No",
+            "status": "follows",
+            "finding": "The form does not ask for proof before the agency checks its records."
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure",
+            "status": "unsure",
+            "exclusive": true,
+            "finding": "You were not sure what the form says here."
+          }
+        ]
+      }
     },
     {
       "id": "release",
       "name": "Medical records release",
       "paragraph": "(c)(2)",
       "rule": "Not part of the rule. It asks only for a statement that the person is unfit for employment.",
-      "plain": "The rule does not ask the person to let the agency see their medical records."
-    }
-  ],
-  "forms": [
-    {
-      "id": "texas",
-      "agency": "Texas Health and Human Services Commission",
-      "short": "Texas",
-      "name": "Form H1836-A, Medical Release and Physician’s Statement",
-      "revised": "March 2015",
-      "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/h1836-a.pdf",
-      "also": [
-        {
-          "label": "HHSC instructions for Form H1836-A",
-          "url": "https://fhb.hhs.texas.gov/forms/1000-1999/form-h1836-a-medical-release-physicians-statement"
-        }
-      ],
-      "results": {
-        "signers": {
-          "status": "leaves-out",
-          "says": "The form is “To be completed by physician.” HHSC’s instructions add a “physician’s assistant (under physician’s orders), advanced practice nurse, certified psychologist or a licensed osteopath.” Nurses, social workers and the doctor’s office representative are left off."
-        },
-        "diagnosis": {
-          "status": "asks-more",
-          "says": "Part C asks for a “Primary Disabling Diagnosis” and a “Secondary Disabling Diagnosis.” A provider who marks any limit must complete it."
-        },
-        "question": {
-          "status": "asks-more",
-          "says": "Part A asks for full-time or part-time hours. Part B asks “Maximum Hours per Workday” for sitting, standing, walking, climbing, kneeling, bending, pushing, keyboarding and lifting."
-        },
-        "obvious": {
-          "status": "leaves-out",
-          "says": "Not mentioned."
-        },
-        "records-first": {
-          "status": "follows",
-          "says": "No line telling the person to send proof before the agency checks its records."
-        },
-        "release": {
-          "status": "asks-more",
-          "says": "Section 3 is a release to HHSC and the Texas Workforce Commission. It says “you must sign this form if you want to be eligible for an exemption.”"
-        }
-      }
-    },
-    {
-      "id": "rhode-island",
-      "agency": "Rhode Island Department of Human Services",
-      "short": "Rhode Island",
-      "name": "DHS-SNAP-ABAWD-2, Request for ABAWD Work Program Exemption",
-      "revised": "March 23, 2026",
-      "url": "https://staycovered.ri.gov/media/3836/download?language=en",
-      "also": [],
-      "results": {
-        "signers": {
-          "status": "follows",
-          "says": "The person fills this form out and attaches one of: a DHS medical form, a community partner form, “a letter from a medical or mental health provider,” or proof of disability payments."
-        },
-        "diagnosis": {
-          "status": "follows",
-          "says": "Not asked for."
-        },
-        "question": {
-          "status": "follows",
-          "says": "“I am unfit for work and am physically or mentally unable to work a total of 80 hours per month.”"
-        },
-        "obvious": {
-          "status": "leaves-out",
-          "says": "Not mentioned."
-        },
-        "records-first": {
-          "status": "asks-more",
-          "says": "“You must provide DHS this completed form and verifications to be considered for an exemption.”"
-        },
-        "release": {
-          "status": "follows",
-          "says": "None. The person signs that the information is true."
-        }
-      }
-    },
-    {
-      "id": "vermont",
-      "agency": "Vermont Department for Children and Families",
-      "short": "Vermont",
-      "name": "210A, Training and Employment Medical Report",
-      "revised": "October 2026",
-      "url": "https://outside.vermont.gov/dept/DCF/Shared%20Documents/ESD/Forms/210A.pdf",
-      "also": [
-        {
-          "label": "Vermont’s community partner guide to the 210A",
-          "url": "https://outside.vermont.gov/dept/DCF/Shared%20Documents/ESD/Partners/Partner-Guide-3SVT-Work-Req.pdf"
-        }
-      ],
-      "results": {
-        "signers": {
-          "status": "follows",
-          "says": "Page 1 goes to the “physician/provider.” The department’s partner guide says page 2, for a personal obstacle or barrier, can be completed “by any Community Partner, including Health Care Providers.”"
-        },
-        "diagnosis": {
-          "status": "asks-more",
-          "says": "Page 1 asks for a “Diagnosis” and a “Prognosis.”"
-        },
-        "question": {
-          "status": "mixed",
-          "says": "Asks whether the condition “would justify exemption from training or employment requirements,” then whether the person “could … work in any other type of employment.”"
-        },
-        "obvious": {
-          "status": "follows",
-          "says": "The opening note says exemptions are allowed “when an individual has an obvious mental or physical limitation temporarily preventing participation.”"
-        },
-        "records-first": {
-          "status": "follows",
-          "says": "No line telling the person to send proof before the agency checks its records."
-        },
-        "release": {
-          "status": "follows",
-          "says": "None."
-        }
-      }
-    },
-    {
-      "id": "pennsylvania",
-      "agency": "Pennsylvania Department of Human Services",
-      "short": "Pennsylvania",
-      "name": "PA 1921, SNAP Medical Exemption Form",
-      "revised": "April 2025",
-      "url": "https://connect.alleghenycounty.us/wp-content/uploads/2025/09/SNAP-Medical-Exemptions-Guide-for-Providers-as-of-09012025.pdf",
-      "also": [],
-      "results": {
-        "signers": {
-          "status": "follows",
-          "says": "The widest list: 15 named types, from physician and social worker to podiatrist and optometrist, plus “any other medical personnel whose services may be reimbursed by Medical Assistance.”"
-        },
-        "diagnosis": {
-          "status": "asks-more",
-          "says": "After a yes, “specify condition.”"
-        },
-        "question": {
-          "status": "follows",
-          "says": "“Does this individual have a mental or physical condition or illness that reduces their ability to work?” The condition “does not need to meet the Social Security standard.”"
-        },
-        "obvious": {
-          "status": "leaves-out",
-          "says": "Not mentioned."
-        },
-        "records-first": {
-          "status": "follows",
-          "says": "No line telling the person to send proof before the agency checks its records."
-        },
-        "release": {
-          "status": "mixed",
-          "says": "The person signs a release to the Department of Human Services on the same page."
-        }
-      }
-    },
-    {
-      "id": "new-york",
-      "agency": "New York City Human Resources Administration and Erie County Department of Social Services",
-      "short": "New York City and Erie County",
-      "name": "FIA-1021w and B-6060, ABAWD Medical Statement",
-      "revised": "September 2025 (New York City) and November 2025 (Erie County)",
-      "url": "https://www.nyc.gov/assets/hra/downloads/pdf/ABAWD-Medical-Statement-FIA-1021w.pdf",
-      "also": [
-        {
-          "label": "Erie County B-6060",
-          "url": "https://www3.erie.gov/socialservices/sites/www3.erie.gov.socialservices/files/2026-03/b-6060-abawd-medical-statement-nov-25.pdf"
-        }
-      ],
-      "results": {
-        "signers": {
-          "status": "leaves-out",
-          "says": "The printed list leaves off nurses and the doctor’s office representative, and names only two kinds of licensed social worker. Erie County’s provider notes, attached to the same form, say a nurse or social worker can sign."
-        },
-        "diagnosis": {
-          "status": "follows",
-          "says": "No diagnosis field. The provider notes say the standard “does not require a specific diagnosis.”"
-        },
-        "question": {
-          "status": "follows",
-          "says": "Does the condition limit “their ability to work 20 or more hours each week (80 hours monthly)?”"
-        },
-        "obvious": {
-          "status": "leaves-out",
-          "says": "Not mentioned."
-        },
-        "records-first": {
-          "status": "follows",
-          "says": "No line telling the person to send proof before the agency checks its records."
-        },
-        "release": {
-          "status": "mixed",
-          "says": "The person signs a release to the Department of Social Services on the same page."
-        }
-      }
-    },
-    {
-      "id": "wisconsin",
-      "agency": "Wisconsin Department of Health Services",
-      "short": "Wisconsin",
-      "name": "F-01598, Medical Exemption from Work Requirement for Able-Bodied Adults Without Dependents",
-      "revised": "August 2015",
-      "url": "https://www.dhs.wisconsin.gov/forms/f01598.pdf",
-      "also": [
-        {
-          "label": "FoodShare Wisconsin Handbook 3.17.1",
-          "url": "https://www.emhandbooks.wisconsin.gov/fsh/policy_files/3/3.17.1.htm"
-        }
-      ],
-      "results": {
-        "signers": {
-          "status": "leaves-out",
-          "says": "Lists a “licensed physician, physician’s assistant, nurse practitioner, licensed or registered nurse, psychologist, social worker, or counselor.” The doctor’s office representative is left off."
-        },
-        "diagnosis": {
-          "status": "follows",
-          "says": "Not asked for. The provider certifies the person “is physically or mentally unfit for employment.”"
-        },
-        "question": {
-          "status": "follows",
-          "says": "The provider certifies the person “is physically or mentally unfit for employment.”"
-        },
-        "obvious": {
-          "status": "leaves-out",
-          "says": "Not on the form. The FoodShare handbook says verification “is not required unless deemed questionable,” and its examples show workers finding people unfit without one."
-        },
-        "records-first": {
-          "status": "follows",
-          "says": "No line telling the person to send proof before the agency checks its records."
-        },
-        "release": {
-          "status": "follows",
-          "says": "None."
-        }
+      "plain": "The rule does not ask the person to let the agency see their medical records.",
+      "ask": {
+        "question": "Does the form ask the person to sign a release of their medical records?",
+        "hint": "Look for a release, consent or authorization for the person to sign.",
+        "type": "radio",
+        "answers": [
+          {
+            "id": "required",
+            "label": "Yes, and it says they must sign it to get the exemption",
+            "status": "asks-more",
+            "finding": "The form makes a medical records release a condition of the exemption."
+          },
+          {
+            "id": "same-page",
+            "label": "Yes, on the same page, but it doesn’t say they must sign it",
+            "status": "mixed",
+            "finding": "The form puts a medical records release on the same page."
+          },
+          {
+            "id": "no",
+            "label": "No",
+            "status": "follows",
+            "finding": "The form has no medical records release."
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure",
+            "status": "unsure",
+            "exclusive": true,
+            "finding": "You were not sure what the form says here."
+          }
+        ]
       }
     }
   ],
@@ -344,18 +313,19 @@
       },
       {
         "field": "The question",
-        "reason": "The rule asks only whether the person is unfit for employment. New York City’s form already uses the 20-hours-a-week framing.",
-        "source": "newYorkCity"
+        "reason": "The rule asks only whether the person is unfit for employment. It counts 20 hours a week, averaged monthly, as 80 hours a month.",
+        "source": "rule",
+        "detail": "(c)(2) and (a)(1)(i)"
       },
       {
         "field": "How long",
-        "reason": "Lets the agency set a review date without a new form each month.",
-        "source": "newYorkCity"
+        "reason": "Lets the agency set a review date without a new form each month. The rule does not ask for it."
       },
       {
         "field": "Condition, optional",
-        "reason": "The rule doesn’t ask for a diagnosis. North Carolina’s manual says a statement “may, but need not, specify diagnosis.”",
-        "source": "northCarolina"
+        "reason": "The rule doesn’t ask for a diagnosis. It asks for a statement that the person is unfit for employment.",
+        "source": "rule",
+        "detail": "(c)(2)(iii)"
       },
       {
         "field": "Medicaid line, optional",
@@ -364,13 +334,15 @@
       },
       {
         "field": "Who is signing",
-        "reason": "The rule’s seven types, never fewer. North Carolina adds nine more, from physical therapists to community health workers.",
-        "source": "northCarolina"
+        "reason": "The rule’s seven types, never fewer. The rule lets an agency add more.",
+        "source": "rule",
+        "detail": "(c)(2)(iii)"
       },
       {
         "field": "Other ways to send it",
-        "reason": "North Carolina’s manual says “A specific form is not required” and lets workers take a statement by phone.",
-        "source": "northCarolina"
+        "reason": "The rule asks for a statement, not a set form. A letter with the same answer meets it.",
+        "source": "rule",
+        "detail": "(c)(2)(iii)"
       }
     ],
     "leaveOff": [
@@ -387,28 +359,28 @@
       "who": "I get SNAP, and I was asked for this form",
       "answer": "You may not need it. If it’s clear you can’t work, your worker can exempt you without a form, so ask first. If you do need one, the federal rule lets a doctor, nurse, physician assistant, psychologist or social worker sign it. The federal rule does not make them write your diagnosis, but your agency’s form might. Your agency decides which forms it takes.",
       "link": "See a model form to ask your worker about",
-      "target": "step-3"
+      "target": "model-form"
     },
     {
       "id": "provider",
       "who": "A patient asked me to sign this form",
-      "answer": "The federal rule asks one thing: is your patient unfit for work? Some forms ask if they can work 80 hours a month, about 20 hours a week. The rule does not ask for a diagnosis, and nurses and social workers can sign. Some agencies take a short letter in place of their form.",
-      "link": "See what each agency’s form asks",
-      "target": "step-2"
+      "answer": "The federal rule asks one thing: is your patient unfit for work? Some forms ask if they can work 80 hours a month, about 20 hours a week. The rule does not ask for a diagnosis, and nurses and social workers can sign. The rule asks for a statement, so a short letter with the same answer can meet it. Ask the agency if it takes one.",
+      "link": "Check the form you were given",
+      "target": "check"
     },
     {
       "id": "agency",
       "who": "I write or review my agency’s form",
-      "answer": "Pick a form like yours to see where it asks for more than the federal rule or leaves something out. Then compare it with the model form below, which asks only what the rule asks. North Carolina’s manual already works this way.",
-      "link": "Pick a form",
-      "target": "step-1"
+      "answer": "Check your form one part at a time. The review shows where it asks for more than the federal rule or leaves something out. Then compare it with the model form, which asks only what the rule asks.",
+      "link": "Check your form",
+      "target": "check"
     },
     {
       "id": "advocate",
       "who": "I help people keep SNAP",
-      "answer": "Use the results to show where a form asks for more than the federal rule. Each line links to the rule and to the form. You can also save the whole checker as one file and use it with no internet.",
-      "link": "See the results for each form",
-      "target": "step-2"
+      "answer": "Check the form a person was given. The review shows where it asks for more than the federal rule, with the rule’s words and a link for each part. You can print the review. You can also save the whole checker as one file and use it with no internet.",
+      "link": "Check a form",
+      "target": "check"
     }
   ],
   "glossary": [
