@@ -202,8 +202,9 @@ export const CLAIMS = {
     "career.philadelphia-mayor-title",
     "Benefits Access Coordinator",
   ),
-  "career.bdt-range": ownerClaim("career.bdt-range", "Mar 2013–2015", {
+  "career.bdt-range": ownerClaim("career.bdt-range", "Mar 2013–Aug 2015", {
     formats: { years: "2013 to 2015" },
+    reviewedAt: "2026-11-30",
   }),
   "career.bdt-company": ownerClaim("career.bdt-company", "Benefits Data Trust"),
   "career.bdt-title": ownerClaim(
@@ -273,7 +274,13 @@ export const CLAIMS = {
         type: "public_source",
         label: "Taxpayers First advisory board",
         url: "https://www.taxpayers-first.org/advisory-board",
-        scope: "Lists him on the advisory board; the 2023 start is owner-reported.",
+        scope: "Lists him on the advisory board.",
+      },
+      {
+        type: "public_source",
+        label: "National Taxpayers Union Foundation, April 24, 2023",
+        url: "https://www.ntu.org/foundation/detail/ntuf-launches-cross-ideological-coalition-to-advise-on-irs-80-billion-budget-boost",
+        scope: "Announces the Taxpayers FIRST project and its advisory board on April 24, 2023, and points to taxpayers-first.org for the member list.",
       },
     ],
   },
@@ -299,6 +306,9 @@ export const CLAIMS = {
     {
       status: "source_verified",
       numericValue: 170700,
+      sourceScope:
+        "The report counts over 170,700 successful text deliveries (170,707) to 194,402 unique phone numbers.",
+      reviewedAt: "2026-11-30",
     },
   ),
   "results.sunbucks-enrolled": publicClaim(
@@ -317,6 +327,8 @@ export const CLAIMS = {
     {
       status: "source_verified",
       numericValue: 5500000,
+      sourceScope: "The report gives $5.5 million in estimated federal food assistance and names no time period for it.",
+      reviewedAt: "2026-11-30",
     },
   ),
   "results.sunbucks-campaign-period": publicClaim(
@@ -337,14 +349,32 @@ export const CLAIMS = {
       numericValue: 24,
     },
   ),
-  "results.sunbucks-list-before": ownerClaim("results.sunbucks-list-before", "about 230,000", {
-    numericValue: 230000,
-    reviewedAt: "2026-11-27",
-  }),
-  "results.sunbucks-list-after": ownerClaim("results.sunbucks-list-after", "194,400", {
-    numericValue: 194400,
-    reviewedAt: "2026-11-27",
-  }),
+  "results.sunbucks-list-before": {
+    ...ownerClaim("results.sunbucks-list-before", "about 230,000", {
+      numericValue: 230000,
+      reviewedAt: "2026-11-30",
+    }),
+    sources: [
+      ownerSource,
+      {
+        ...mdhsSnapSource,
+        scope: "Gives the initial estimate of approximately 230,000 contacts before cleaning and de-duplication.",
+      },
+    ],
+  },
+  "results.sunbucks-list-after": {
+    ...ownerClaim("results.sunbucks-list-after", "194,400", {
+      numericValue: 194400,
+      reviewedAt: "2026-11-30",
+    }),
+    sources: [
+      ownerSource,
+      {
+        ...mdhsSnapSource,
+        scope: "Gives 194,400 unique phone numbers after cleaning and de-duplication (194,402 in the results section).",
+      },
+    ],
+  },
   "results.navigator-count": publicClaim(
     "results.navigator-count",
     "15",
@@ -403,8 +433,8 @@ export const CLAIMS = {
     {
       status: "source_verified",
       numericValue: 36,
-      formats: { compact: "$36M", exact: "$36.2 million" },
-      sourceScope: "The report gives $36.2 million in federal refunds, including $10.6 million in EITC refunds. The short formats round total federal refunds.",
+      formats: { exact: "$36.2 million" },
+      sourceScope: "The report gives $36.2 million in federal refunds, including $10.6 million in EITC refunds. The short format rounds total federal refunds.",
       reviewedAt: "2026-11-21",
     },
   ),

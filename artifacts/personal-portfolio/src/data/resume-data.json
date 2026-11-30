@@ -22,7 +22,7 @@
       "bullets": [
         "Built the new Office of Benefits Access from no staff to five and ran about 20 projects; grew the department’s VITA sites {{claim:career.vita-sites-growth}}.",
         "Designed the benefit navigator model at VITA sites and wrote the application that won up to {{claim:results.navigator-cash-match}} in Maryland cash match; the first cohort placed {{claim:results.navigator-count}} tax and benefit navigators across {{claim:results.navigator-jurisdictions|word}} jurisdictions.",
-        "Replanned SUN Bucks to SNAP outreach with mRelief: texted {{claim:results.sunbucks-households}} households; {{claim:results.sunbucks-enrolled}} enrolled in SNAP, bringing in {{claim:results.sunbucks-benefits}} in SNAP benefits over six months.",
+        "Replanned SUN Bucks to SNAP outreach with mRelief: texts delivered to {{claim:results.sunbucks-households}} phone numbers; {{claim:results.sunbucks-enrolled}} households enrolled in SNAP, bringing in {{claim:results.sunbucks-benefits}} in estimated federal food assistance.",
         "Drafted the AI Policy Accuracy Standard, which the department’s standing policy committee approved, and the SNAP, TANF and Medicaid renewal approach the Maryland Department of Health agreed to in writing.",
         "Set up the Benefits Access Work Group within two months; designed the Georgetown data agreement and a one-way tax data agreement; created a language access and civil rights position."
       ]
@@ -76,19 +76,13 @@
     {
       "company": "Earlier work",
       "title": "Educator at the National Archives at Philadelphia, litigation paralegal and conflicts researcher",
-      "dates": "2006 to 2011",
+      "dates": "2006–2011",
       "bullets": []
     }
   ],
   "skills": [
-    {
-      "category": "Program leadership",
-      "items": "Portfolio and team leadership, partnerships across levels of government, funding and contracts, VITA/TCE, public benefits, renewals and churn"
-    },
-    {
-      "category": "Policy and product",
-      "items": "Policy implementation, AI guardrails for eligibility work, tax-benefit screening, working software built on program rules"
-    }
+    "Portfolio and team leadership, partnerships across levels of government, funding and contracts, VITA/TCE, public benefits, renewals and churn",
+    "Policy implementation, AI guardrails for eligibility work, tax-benefit screening, software built on program rules"
   ],
   "education": [
     "{{claim:career.education}}",

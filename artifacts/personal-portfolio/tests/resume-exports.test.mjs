@@ -237,3 +237,21 @@ function decodeXmlEntities(value) {
     .replace(/&quot;/g, '"')
     .replace(/&apos;/g, "'");
 }
+
+test("resume exports match the source wording and list the focus areas as plain lines", async () => {
+  // Nov 30, 2026 review: the SUN Bucks report counts deliveries to phone numbers and
+  // estimated food assistance with no time period; focus lines carry no category labels.
+  const pdf = (await readPdfText(path.join(artifactDir, "public/downloads/graham-oneill-resume.pdf"))).replace(/\s+/g, " ");
+  const docx = readZipEntry(path.join(artifactDir, "public/downloads/graham-oneill-resume.docx"), "word/document.xml")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ");
+  for (const text of [pdf, docx]) {
+    assert.match(text, /texts delivered to 170,700 phone numbers/);
+    assert.match(text, /about \$5\.5 million in estimated federal food assistance/);
+    assert.match(text, /Mar 2013–Aug 2015/);
+    assert.match(text, /software built on program rules/);
+    assert.doesNotMatch(text, /working software|over six months|Program leadership:|Policy and product:/);
+  }
+  assert.ok(renderedResumeData.skills.every((line) => typeof line === "string" && !line.includes(":")));
+  assert.ok(renderedResumeData.roles.every(({ dates }) => /^(?:[A-Z][a-z]{2} \d{4}–(?:Present|[A-Z][a-z]{2} \d{4})|\d{4}–\d{4})$/.test(dates)));
+});

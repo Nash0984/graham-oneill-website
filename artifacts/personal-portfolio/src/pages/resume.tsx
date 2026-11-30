@@ -100,9 +100,7 @@ export default function Resume() {
           <h2 id="focus-title">Leadership &amp; technical focus</h2>
           <ul className="resume-skills">
             {resumeContent.skills.map((skill) => (
-              <li key={skill.category}>
-                <strong>{skill.category}:</strong> {skill.items}
-              </li>
+              <li key={skill}>{skill}</li>
             ))}
           </ul>
         </section>
