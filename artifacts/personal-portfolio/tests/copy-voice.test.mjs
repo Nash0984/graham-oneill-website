@@ -193,7 +193,7 @@ test('Tools lists the Living Policy Manual at its public address and states its 
   assert.match(tools, /data-testid="link-tool-policy-manual-run"/);
   assert.match(tools, /Results are estimates; the agency that runs each program\s+decides\./);
   assert.match(tools, /The public copy is read-only/);
-  assert.match(tools, /first visit after a quiet spell can take a moment to load/);
+  assert.match(tools, /first visit after a\s+quiet spell can take a moment to load/);
   assert.doesNotMatch(tools, /\bdemos?\b|synthetic|Maryland/i);
   assert.match(META.tools.description, /look up tax and benefit rules with their sources/);
 });

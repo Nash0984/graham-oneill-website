@@ -66,21 +66,14 @@ export default function Tools() {
           <a href={POLICY_MANUAL} data-testid="link-tool-policy-manual"><LinkLabelWithArrow label="Living Policy Manual" size={20} /></a>
         </h2>
         <p>
-          Check what a household may qualify for across up to 14 tax and benefit programs, ask a policy question, look up
-          a rule or compare it across years. It covers federal rules and 10 more jurisdictions: California, the District
-          of Columbia, New Mexico, New York, New York City, Pennsylvania, Philadelphia, Puerto Rico, Texas and Virginia.
-          Each figure shows the exact words from its primary source, a link to that source and the date the quote was
+          Check what a household may qualify for across 14 tax and benefit programs, look up a rule or compare a program
+          between two dates. It covers federal rules and 10 jurisdictions, from Pennsylvania and Philadelphia to New York
+          City and Puerto Rico. Each figure shows the exact words from its source, a link and the date the quote was
           checked.
         </p>
-        <p>
-          It is for caseworkers and benefit navigators, Volunteer Income Tax Assistance (VITA) preparers, agency policy
-          staff, advocates and technical reviewers. It also has an application programming interface (API) and a Model
-          Context Protocol (MCP) server for AI assistants. Results are estimates; the agency that runs each program
-          decides.
-        </p>
-        <p>
-          It opens on its own site. The public copy is read-only, so proposing a rule change is turned off. It runs on a
-          free host, so the first visit after a quiet spell can take a moment to load.
+        <p id="tool-policy-manual-note" className="tool-video-note">
+          Opens on its own site. The public copy is read-only, and it runs on a free host, so the first visit after a
+          quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
         </p>
         <p>
           <a className="button" href={POLICY_MANUAL} data-testid="link-tool-policy-manual-run">
