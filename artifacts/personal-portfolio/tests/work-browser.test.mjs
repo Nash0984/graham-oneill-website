@@ -544,7 +544,7 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
     await page.goto(`${baseURL}/tools/snap-medical-exemption-form-checker`);
     await page.getByTestId('text-form-name').filter({ hasText: 'Texas' }).waitFor();
     assert.equal(await page.locator('[data-testid^="card-audience-"]').count(), 4, 'four kinds of visitor each get a card');
-    await page.getByRole('link', { name: 'See a short form to ask your worker about' }).click();
+    await page.getByRole('link', { name: 'See a model form to ask your worker about' }).click();
     await page.waitForURL(/#step-3$/);
     await page.getByTestId('button-grid-wisconsin').click();
     await page.getByTestId('text-form-name').filter({ hasText: 'Wisconsin' }).waitFor();

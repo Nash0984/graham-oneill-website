@@ -50,7 +50,7 @@ export default function SnapMedicalExemptionFormChecker() {
         <p className="eyebrow"><Link href="/tools">Tools</Link></p>
         <h1>SNAP medical exemption form checker</h1>
         <p className="lede">
-          See if a SNAP medical exemption form asks for more than the federal rule does. Then print a short form that
+          See if a SNAP medical exemption form asks for more than the federal rule does. Then see a model form that
           asks only what the rule asks.
         </p>
         <ToolNotice>
