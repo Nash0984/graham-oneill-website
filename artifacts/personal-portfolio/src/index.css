@@ -303,6 +303,10 @@ p, li { max-width: var(--measure); }
 .tool-feature > p { max-width: 65ch; }
 .tool-video { display: block; width: 100%; height: auto; margin: 1rem 0 .5rem; background: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius); }
 .tool-video-note { margin: 0; color: var(--muted); font-size: .95rem; }
+/* Even spacing inside a tool card: text, button and note never touch. */
+.tool-feature > h2 + * { margin-top: .75rem; }
+.tool-feature > p + p { margin-top: 1rem; }
+.tool-feature > p + .tool-video-note { margin-top: .75rem; }
 .tool-table { width: 100%; margin: 1rem 0; border-collapse: collapse; }
 .tool-table th, .tool-table td { padding: .6rem .5rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
 @media (max-width: 40em) {

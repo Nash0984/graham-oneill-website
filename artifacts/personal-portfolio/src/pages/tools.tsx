@@ -1,6 +1,5 @@
 import { Link } from 'wouter';
 import { ArrowUpRight } from 'lucide-react';
-import { LinkLabelWithArrow } from '@/components/link-label-with-arrow';
 
 const VIDEO = `${import.meta.env.BASE_URL}videos/snap-quality-control-review.mp4`;
 const POSTER = `${import.meta.env.BASE_URL}videos/snap-quality-control-review-poster.jpg`;
@@ -62,23 +61,21 @@ export default function Tools() {
       </section>
 
       <section className="tool-feature" aria-labelledby="tool-policy-manual">
-        <h2 id="tool-policy-manual">
-          <a href={POLICY_MANUAL} data-testid="link-tool-policy-manual"><LinkLabelWithArrow label="Living Policy Manual" size={20} /></a>
-        </h2>
+        <h2 id="tool-policy-manual">Living Policy Manual</h2>
         <p>
           Check what a household may qualify for across 14 tax and benefit programs, look up a rule or compare a program
           between two dates. It covers federal rules and 10 jurisdictions, from Pennsylvania and Philadelphia to New York
           City and Puerto Rico. Each figure shows the exact words from its source, a link and the date the quote was
           checked.
         </p>
-        <p id="tool-policy-manual-note" className="tool-video-note">
-          Opens on its own site. The public copy is read-only, and it runs on a free host, so the first visit after a
-          quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
-        </p>
         <p>
           <a className="button" href={POLICY_MANUAL} data-testid="link-tool-policy-manual-run">
             Open the manual <ArrowUpRight size={18} aria-hidden="true" className="btn-arrow" />
           </a>
+        </p>
+        <p id="tool-policy-manual-note" className="tool-video-note">
+          Opens on its own site. The public copy is read-only, and it runs on a free host, so the first visit after a
+          quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
         </p>
       </section>
 
