@@ -1,5 +1,5 @@
 import './snap-medical-exemption-form-checker.css';
-import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'wouter';
 import { SourceLink, ToolAbout, ToolBar, ToolFacts } from '@/components/tool-parts';
 import {
@@ -12,27 +12,31 @@ import {
   SOURCES,
   STATUS_LABELS,
   VERDICTS,
+  countVerdicts,
   evaluate,
   longDate,
   ruleCitation,
-  summarize,
   type Check,
+  type Finding,
   type SourceKey,
   type Verdict,
 } from '@/tools/snap-medical-exemption-form-checker/form-checker.ts';
 
-// The checker is a GOV.UK question flow: a start screen, one question per screen for each check, a review of the
-// whole form and the model form. Each screen has its own address (?step=), so the browser's Back button works.
+// The checker is a GOV.UK question flow: a start screen, one question per screen, the answer, and the model form.
+// Each screen has its own address (?step=), so the browser's Back button works. A question screen shows the
+// question, its answers and Continue; the rule behind it opens from "What the rule says" under the question.
 const TOOL_NAME = 'SNAP medical exemption form checker';
 const SITE_TITLE = `${TOOL_NAME} | Graham O’Neill`;
 const OFFLINE_URL = `${import.meta.env.BASE_URL}${OFFLINE_FILE}`;
 const REVIEW = 'review';
 const MODEL = 'model-form';
 const START = '';
-const FLOW = [...CHECKS.map((check) => check.id), REVIEW];
-const SCREEN_TITLES: Record<string, string> = { [REVIEW]: 'Your form compared with the rule', [MODEL]: 'A model form that follows the rule' };
-const STEP_LABELS: Record<string, string> = { ...Object.fromEntries(CHECKS.map((check) => [check.id, check.name])), [REVIEW]: 'Review' };
+const QUESTIONS = CHECKS.map((check) => check.id);
+const FLOW = [...QUESTIONS, REVIEW];
 const AUDIENCE_STEPS: Record<string, string> = { check: CHECKS[0].id, [MODEL]: MODEL };
+// Answers describe the wording of a form, not a person. They stay in this browser tab so a reload keeps them,
+// and they clear when the tab closes. Nothing is sent.
+const STORE = 'snap-medical-exemption-form-checker';
 const STATUS_MEANINGS: Record<Verdict, string> = {
   follows: 'The form asks what the rule asks.',
   'asks-more': 'The form asks for something the rule does not.',
@@ -48,35 +52,79 @@ const readStep = () => {
   const step = new URLSearchParams(window.location.search).get('step') ?? START;
   return [...FLOW, MODEL].includes(step) ? step : START;
 };
+const readAnswers = (): Answers => {
+  try {
+    return JSON.parse(window.sessionStorage.getItem(STORE) ?? '{}') as Answers;
+  } catch {
+    return {};
+  }
+};
+const keepAnswers = (answers: Answers) => {
+  try {
+    window.sessionStorage.setItem(STORE, JSON.stringify(answers));
+  } catch {
+    // A private window can refuse storage. The checker still works; it forgets the answers on reload.
+  }
+};
+
+/** "a", "a and b", "a, b and c". */
+const listOf = (items: string[]) => (items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
+/** "1 asks" or "2 ask": the count with its verb. */
+const agree = (count: number, verb: string, plural: string) => `${count} ${count === 1 ? verb : plural}`;
+
+/**
+ * The answer: how many parts miss the rule (or need a second look) as the lead figure, the count behind it in
+ * short sentences, and what to do next.
+ */
+function headline(findings: (Finding | null)[]): { figure: string; words: string; breakdown: string; next: string } {
+  const counts = countVerdicts(findings);
+  const total = CHECKS.length;
+  const misses = counts['asks-more'] + counts['leaves-out'] + counts.mixed;
+  const open = counts.unsure + findings.filter((finding) => finding === null).length;
+  const missing = [
+    counts['asks-more'] > 0 ? `${agree(counts['asks-more'], 'asks', 'ask')} for more` : '',
+    counts['leaves-out'] > 0 ? `${agree(counts['leaves-out'], 'leaves', 'leave')} something out` : '',
+    counts.mixed > 0 ? `${agree(counts.mixed, 'partly follows', 'partly follow')}` : '',
+  ].filter(Boolean);
+  const breakdown = [
+    missing.length > 0 ? `${listOf(missing)}.` : '',
+    counts.follows > 0 ? `${counts.follows === total ? `All ${total}` : counts.follows} ${counts.follows === 1 ? 'follows' : 'follow'} the rule.` : '',
+    open > 0 ? `${agree(open, 'needs', 'need')} a second look.` : '',
+  ].filter(Boolean).join(' ');
+  if (misses > 0) {
+    return {
+      figure: `${misses} of ${total}`,
+      words: misses === 1 ? 'parts of this form doesn’t match the federal rule' : 'parts of this form don’t match the federal rule',
+      breakdown,
+      next: 'Show this to the worker. Ask if they take the model form instead.',
+    };
+  }
+  if (open > 0) return { figure: `${open} of ${total}`, words: 'parts of this form need a second look', breakdown, next: 'Look at the form again, then change your answer below.' };
+  return { figure: `${total} of ${total}`, words: 'parts of this form match the federal rule', breakdown, next: 'The form asks only what the rule asks.' };
+}
 
 function StatusLabel({ verdict }: { verdict: Verdict }) {
   return <span className={`checker-status checker-status-${verdict}`}>{STATUS_LABELS[verdict]}</span>;
 }
 
-/** The USWDS step indicator: one segment per check and the review, with the current step named in words. */
+/** The USWDS step indicator: "Step 2 of 6" over one thin bar split into a segment per question. */
 function StepIndicator({ step }: { step: string }) {
-  const current = FLOW.indexOf(step);
+  const current = QUESTIONS.indexOf(step);
   return (
     <div className="checker-steps">
-      <ol className="checker-steps-segments" aria-label="Progress">
-        {FLOW.map((id, index) => {
+      <p className="checker-steps-count" aria-hidden="true">Step {current + 1} of {QUESTIONS.length}</p>
+      <ol className="checker-steps-bar" aria-label={`Progress: step ${current + 1} of ${QUESTIONS.length}`}>
+        {CHECKS.map((entry, index) => {
           let state = 'to-do';
-          if (index < current) state = 'complete';
+          if (index < current) state = 'done';
           if (index === current) state = 'current';
           return (
-            <li key={id} className={`checker-steps-segment is-${state}`} aria-current={state === 'current' ? 'step' : undefined}>
-              <span className="checker-steps-label">
-                {STEP_LABELS[id]}
-                {state === 'complete' && <span className="sr-only"> (done)</span>}
-                {state === 'to-do' && <span className="sr-only"> (not done)</span>}
-              </span>
+            <li key={entry.id} className={`is-${state}`} aria-current={state === 'current' ? 'step' : undefined}>
+              <span className="sr-only">{entry.name}{state === 'done' ? ' (done)' : ''}{state === 'to-do' ? ' (not done)' : ''}</span>
             </li>
           );
         })}
       </ol>
-      <p className="checker-steps-count">
-        Step {current + 1} of {FLOW.length}<span className="checker-steps-name">: {STEP_LABELS[step]}</span>
-      </p>
     </div>
   );
 }
@@ -89,14 +137,17 @@ function BackLink({ to, onBack }: { to: string; onBack: () => void }) {
   );
 }
 
-/** The rule for one check: its plain words, its own words and the paragraph it comes from. */
-function RuleWords({ check }: { check: Check }) {
+/** A closed tip beside the part it explains: the rule in plain words, in its own words, and its source. */
+function RuleTip({ check }: { check: Check }) {
   return (
-    <>
-      <p>{check.plain}</p>
-      <p className="checker-quote">In the rule’s words: {check.rule}</p>
-      <p className="checker-cite"><SourceLink source={ruleCitation(check)} /></p>
-    </>
+    <details className="checker-tip">
+      <summary>What the rule says<span className="sr-only"> about {check.name.toLowerCase()}</span></summary>
+      <div className="checker-tip-panel">
+        <p>{check.plain}</p>
+        <p className="checker-quote">In the rule’s words: {check.rule}</p>
+        <p className="checker-cite"><SourceLink source={ruleCitation(check)} /></p>
+      </div>
+    </details>
   );
 }
 
@@ -137,16 +188,16 @@ function Question({ check, picked, error, headingRef, onPick, onContinue }: {
       <form onSubmit={submit} noValidate>
         <fieldset className={`checker-fieldset${error ? ' has-error' : ''}`} aria-describedby={error ? `${id}-hint ${id}-error` : `${id}-hint`}>
           <legend className="checker-legend">
-            <span className="checker-caption">{TOOL_NAME}</span>
             <h1 ref={headingRef} tabIndex={-1} data-testid="text-question">{check.ask.question}</h1>
           </legend>
           <p className="checker-hint" id={`${id}-hint`}>{check.ask.hint}</p>
+          <RuleTip check={check} />
           {error && <p className="checker-error-message" id={`${id}-error`}><span className="sr-only">Error: </span>{error}</p>}
-          <div className={`checker-options is-${check.ask.type}`}>
+          <div className="checker-options">
             {check.ask.answers.map((answer, index) => (
-              <div key={answer.id}>
+              <div key={answer.id} className="checker-option-wrap">
                 {index === firstExclusive && index > 0 && <p className="checker-or">or</p>}
-                <div className="checker-option">
+                <label className="checker-option" htmlFor={`${id}-${answer.id}`}>
                   <input
                     id={`${id}-${answer.id}`}
                     type={isBox ? 'checkbox' : 'radio'}
@@ -156,37 +207,41 @@ function Question({ check, picked, error, headingRef, onPick, onContinue }: {
                     onChange={() => { toggle(answer.id, Boolean(answer.exclusive)); }}
                     data-testid={`answer-${check.id}-${answer.id}`}
                   />
-                  <label htmlFor={`${id}-${answer.id}`}>{answer.label}</label>
-                </div>
+                  <span>{answer.label}</span>
+                </label>
               </div>
             ))}
           </div>
         </fieldset>
-        <button type="submit" className="button" data-testid="button-continue">Continue</button>
+        <button type="submit" className="button checker-primary" data-testid="button-continue">Continue</button>
       </form>
-      <details className="tool-trace checker-rule">
-        <summary>What the rule says about this</summary>
-        <div><RuleWords check={check} /></div>
-      </details>
     </>
   );
 }
 
 export default function SnapMedicalExemptionFormChecker() {
   const [step, setStep] = useState(readStep);
-  const [answers, setAnswers] = useState<Answers>({});
+  const [answers, setAnswers] = useState<Answers>(readAnswers);
   const [error, setError] = useState<string | null>(null);
   const [backToReview, setBackToReview] = useState(false);
+  const [entering, setEntering] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
   const ids = { person: useId(), caseNumber: useId(), condition: useId(), otherSigner: useId(), signerName: useId(), signerTitle: useId(), signerPhone: useId(), signerDate: useId() };
 
   const check = CHECKS.find((entry) => entry.id === step);
   const findings = CHECKS.map((entry) => evaluate(entry, answers[entry.id] ?? []));
-  const screenTitle = check ? check.ask.question : SCREEN_TITLES[step] ?? null;
+  const answer = headline(findings);
+  let screenTitle: string | null = null;
+  if (check) screenTitle = check.ask.question;
+  else if (step === REVIEW) screenTitle = `${answer.figure} ${answer.words}`;
+  else if (step === MODEL) screenTitle = 'A model form that follows the rule';
+
+  useEffect(() => { keepAnswers(answers); }, [answers]);
 
   useEffect(() => {
-    const onPop = () => { moved.current = true; setError(null); setStep(readStep()); };
+    const onPop = () => { moved.current = true; setEntering(true); setError(null); setStep(readStep()); };
     window.addEventListener('popstate', onPop);
     return () => { window.removeEventListener('popstate', onPop); };
   }, []);
@@ -202,10 +257,24 @@ export default function SnapMedicalExemptionFormChecker() {
     headingRef.current?.focus();
   }, [step]);
 
+  // The review prints with every rule open, so the worker sees the rule beside each part on paper.
+  useEffect(() => {
+    if (step !== REVIEW) return undefined;
+    const opened: HTMLDetailsElement[] = [];
+    const open = () => {
+      document.querySelectorAll<HTMLDetailsElement>('.checker-review details:not([open])').forEach((details) => { details.setAttribute('open', ''); opened.push(details); });
+    };
+    const close = () => { opened.splice(0).forEach((details) => { details.removeAttribute('open'); }); };
+    window.addEventListener('beforeprint', open);
+    window.addEventListener('afterprint', close);
+    return () => { window.removeEventListener('beforeprint', open); window.removeEventListener('afterprint', close); };
+  }, [step]);
+
   const go = (next: string) => {
     if (next === step) return;
     window.history.pushState({ formChecker: true }, '', `${window.location.pathname}${stepHref(next)}`);
     moved.current = true;
+    setEntering(true);
     setError(null);
     setStep(next);
   };
@@ -213,17 +282,23 @@ export default function SnapMedicalExemptionFormChecker() {
     if ((window.history.state as { formChecker?: boolean } | null)?.formChecker) window.history.back();
     else go(fallback);
   };
-  // Links in the tool bar, the common questions and the screens point at ?step= addresses; this keeps the
-  // answers in memory when one is followed instead of loading the page again.
-  const followStepLinks = (event: MouseEvent<HTMLDivElement>) => {
-    const anchor = (event.target as HTMLElement).closest('a');
-    const href = anchor?.getAttribute('href');
-    if (event.defaultPrevented || !anchor || !href?.startsWith('?') || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    event.preventDefault();
-    const next = new URLSearchParams(href.slice(1)).get('step') ?? START;
-    if (next === CHECKS[0].id && step !== CHECKS[0].id) { setAnswers({}); setBackToReview(false); }
-    go(next);
-  };
+
+  // Links in the tool bar, the common questions and the screens point at ?step= addresses. Following one keeps
+  // the answers instead of loading the page again. Every link stays a real link for the keyboard. The listener
+  // sits on the document so it runs after React's own click handlers, which handle Back and Change themselves.
+  useEffect(() => {
+    const follow = (event: MouseEvent) => {
+      const anchor = (event.target as HTMLElement).closest('a');
+      const href = anchor?.getAttribute('href');
+      if (event.defaultPrevented || !anchor || !pageRef.current?.contains(anchor) || !href?.startsWith('?') || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      const next = new URLSearchParams(href.slice(1)).get('step') ?? START;
+      if (next === CHECKS[0].id && readStep() !== CHECKS[0].id) { setAnswers({}); setBackToReview(false); }
+      go(next);
+    };
+    document.addEventListener('click', follow);
+    return () => { document.removeEventListener('click', follow); };
+  });
 
   const onContinue = () => {
     if (!check) return;
@@ -236,20 +311,13 @@ export default function SnapMedicalExemptionFormChecker() {
     go(next);
   };
   const change = (checkId: string) => { setBackToReview(true); go(checkId); };
-  // The step before this one in the flow; the first question and the model form go back to the start.
   const previous = FLOW.indexOf(step) > 0 ? FLOW[FLOW.indexOf(step) - 1] : START;
-
-  const caption = (children: ReactNode) => (
-    <>
-      <span className="checker-caption">{TOOL_NAME}</span>
-      <h1 ref={headingRef} tabIndex={-1}>{children}</h1>
-    </>
-  );
+  const screenClass = `checker-screen${entering ? ' is-entering' : ''}`;
 
   let screen: ReactNode;
   if (check) {
     screen = (
-      <div className="checker-screen" key={check.id}>
+      <div className={screenClass} key={check.id}>
         <BackLink to={previous} onBack={() => { goBack(previous); }} />
         <StepIndicator step={step} />
         <Question
@@ -264,54 +332,54 @@ export default function SnapMedicalExemptionFormChecker() {
     );
   } else if (step === REVIEW) {
     screen = (
-      <div className="checker-screen checker-review-screen">
+      <div className={`${screenClass} checker-review-screen`} key={REVIEW}>
         <BackLink to={previous} onBack={() => { goBack(previous); }} />
-        <StepIndicator step={step} />
-        {caption(SCREEN_TITLES[REVIEW])}
-        <p className="checker-summary" data-testid="text-review-summary">{summarize(findings)}</p>
-        <p className="checker-review-note">Each part of the form is on the left. The rule for that part is beside it, in plain words and in its own words, with a link to {SOURCES.rule.label}.</p>
-        <ul className="checker-review" aria-label="Each part of the form">
+        <h1 ref={headingRef} tabIndex={-1} className="checker-answer" data-testid="text-answer">
+          <span className="checker-figure">{answer.figure}</span> <span className="checker-figure-words">{answer.words}</span>
+        </h1>
+        <p className="checker-summary" data-testid="text-review-summary">{answer.breakdown}</p>
+        <p className="checker-next">{answer.next}</p>
+        <p className="checker-actions no-print">
+          <button type="button" className="button checker-primary" onClick={() => { window.print(); }} data-testid="button-print-review">Print the review</button>
+          <a href={stepHref(MODEL)} data-testid="link-model-form">Get the model form</a>
+          <a href={stepHref(CHECKS[0].id)} data-testid="link-check-again">Check another form</a>
+        </p>
+        <h2 className="checker-review-title">Part by part</h2>
+        <dl className="checker-review">
           {CHECKS.map((entry, index) => {
             const finding = findings[index];
             return (
-              <li key={entry.id} className="checker-review-row" data-testid={`row-review-${entry.id}`}>
-                <div className="checker-review-form">
-                  <h2>{entry.name}</h2>
+              <div key={entry.id} className="checker-review-row" data-testid={`row-review-${entry.id}`}>
+                <dt>{entry.name}</dt>
+                <dd>
                   {finding ? <StatusLabel verdict={finding.verdict} /> : <span className="checker-status checker-status-unsure">Not answered</span>}
                   <p>{finding ? finding.finding : 'You have not answered this question yet.'}</p>
-                  <a className="checker-change no-print" href={stepHref(entry.id)} onClick={(event) => { event.preventDefault(); change(entry.id); }}>
-                    {finding ? 'Change' : 'Answer'}<span className="sr-only"> {entry.name.toLowerCase()}</span>
-                  </a>
-                </div>
-                <div className="checker-review-rule">
-                  <p className="checker-review-rule-title">The rule</p>
-                  <RuleWords check={entry} />
-                </div>
-              </li>
+                  <div className="checker-row-links">
+                    <a className="checker-change no-print" href={stepHref(entry.id)} onClick={(event) => { event.preventDefault(); change(entry.id); }}>
+                      {finding ? 'Change' : 'Answer'}<span className="sr-only"> {entry.name.toLowerCase()}</span>
+                    </a>
+                    <RuleTip check={entry} />
+                  </div>
+                </dd>
+              </div>
             );
           })}
-        </ul>
-        <ul className="checker-key" aria-label="What each result means">
-          {VERDICTS.map((verdict) => <li key={verdict}><StatusLabel verdict={verdict} /> {STATUS_MEANINGS[verdict]}</li>)}
-        </ul>
-        <p className="checker-actions no-print">
-          <button type="button" className="button" onClick={() => { window.print(); }} data-testid="button-print-review">Print the review</button>
-          <a className="button secondary" href={stepHref(MODEL)} data-testid="link-model-form">See a model form</a>
-          <a className="checker-again" href={stepHref(CHECKS[0].id)} data-testid="link-check-again">Check another form</a>
-        </p>
-        <p className="checker-private no-print">Nothing you entered is saved or sent.</p>
+        </dl>
+        <details className="checker-tip no-print">
+          <summary>What the labels mean</summary>
+          <ul className="checker-tip-panel checker-key">
+            {VERDICTS.map((verdict) => <li key={verdict}><StatusLabel verdict={verdict} /> {STATUS_MEANINGS[verdict]}</li>)}
+          </ul>
+        </details>
+        <p className="checker-private no-print">Nothing is sent. Your answers clear when you close this tab.</p>
       </div>
     );
   } else if (step === MODEL) {
     screen = (
-      <div className="checker-screen model-form-step">
+      <div className={`${screenClass} model-form-step`} key={MODEL}>
         <BackLink to={START} onBack={() => { goBack(START); }} />
-        {caption(SCREEN_TITLES[MODEL])}
-        <p className="checker-intro">
-          An agency could use this form. It asks one question and lists every kind of person the rule lets sign.
-          Agencies decide which forms they take, so ask your worker before you use it. Fill it in here or by hand.
-          Printing this page prints the form only. Nothing you type is saved or sent.
-        </p>
+        <h1 ref={headingRef} tabIndex={-1}>A model form that follows the rule</h1>
+        <p className="checker-intro">Agencies decide which forms they take, so ask the worker first. Fill it in here or print it blank.</p>
         <form className="model-form" aria-labelledby="model-form-title" onSubmit={(event) => { event.preventDefault(); }}>
           <h2 id="model-form-title">{MODEL_FORM.title}</h2>
           <p className="model-form-note">{MODEL_FORM.note}</p>
@@ -334,7 +402,7 @@ export default function SnapMedicalExemptionFormChecker() {
           </fieldset>
           <div className="model-form-field">
             <label htmlFor={ids.condition}>Condition or limits (optional)</label>
-            <span className="screen-field-hint" id={`${ids.condition}-hint`}>{MODEL_FORM.conditionHint}</span>
+            <span className="model-form-hint" id={`${ids.condition}-hint`}>{MODEL_FORM.conditionHint}</span>
             <textarea id={ids.condition} rows={2} aria-describedby={`${ids.condition}-hint`} />
           </div>
           <fieldset>
@@ -362,127 +430,137 @@ export default function SnapMedicalExemptionFormChecker() {
           <p className="model-form-signature">Signature <span aria-hidden="true" /></p>
           <p className="model-form-footer">{MODEL_FORM.otherWays} Based on {SOURCES.rule.label}(c)(2) and (l).</p>
           <p className="model-form-actions no-print">
-            <button type="button" className="button" onClick={() => { window.print(); }} data-testid="button-print-form">Print the form</button>
-            <button type="reset" className="button secondary" data-testid="button-clear-form">Clear the form</button>
+            <button type="button" className="button checker-primary" onClick={() => { window.print(); }} data-testid="button-print-form">Print the form</button>
+            <button type="reset" className="checker-text-button" data-testid="button-clear-form">Clear the form</button>
           </p>
         </form>
-        <details className="tool-trace no-print">
+        <details className="checker-tip no-print">
           <summary>Why each part of the form is there</summary>
-          <table className="tool-table">
-            <caption className="sr-only">The reason and source for each part of the form</caption>
-            <thead>
-              <tr><th scope="col">Part</th><th scope="col">Why</th><th scope="col">Source</th></tr>
-            </thead>
-            <tbody>
-              {MODEL_FORM.why.map((item) => (
-                <tr key={item.field}>
-                  <td data-label="Part">{item.field}</td>
-                  <td data-label="Why">{item.reason}</td>
-                  <td data-label="Source">
-                    {'source' in item
-                      ? <SourceLink source={{ ...SOURCES[item.source as SourceKey], detail: 'detail' in item ? String(item.detail) : null }} />
-                      : 'Not in the rule'}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p>What a form should leave off:</p>
-          <ul>
-            {MODEL_FORM.leaveOff.map((item) => <li key={item}>{item}</li>)}
-          </ul>
+          <div className="checker-tip-panel">
+            <table className="tool-table">
+              <caption className="sr-only">The reason and source for each part of the form</caption>
+              <thead>
+                <tr><th scope="col">Part</th><th scope="col">Why</th><th scope="col">Source</th></tr>
+              </thead>
+              <tbody>
+                {MODEL_FORM.why.map((item) => (
+                  <tr key={item.field}>
+                    <td data-label="Part">{item.field}</td>
+                    <td data-label="Why">{item.reason}</td>
+                    <td data-label="Source">
+                      {'source' in item
+                        ? <SourceLink source={{ ...SOURCES[item.source as SourceKey], detail: 'detail' in item ? String(item.detail) : null }} />
+                        : 'Not in the rule'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p>What a form should leave off:</p>
+            <ul>
+              {MODEL_FORM.leaveOff.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </div>
         </details>
       </div>
     );
   } else {
     screen = (
-      <>
+      <div className="checker-start">
         <header className="page-head">
           <p className="eyebrow"><Link href="/tools">Tools</Link></p>
           <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
-          <p className="lede">Have a SNAP medical exemption form in front of you? Check it against the federal rule.</p>
+          <p className="lede">Check a SNAP medical exemption form against the federal rule in {CHECKS.length} questions.</p>
         </header>
-        <div className="tool-workspace">
-          <div className="checker-start">
-            <h2>Before you start</h2>
-            <p>{CHECKS.length} questions about the form, one at a time. Nothing is saved or sent.</p>
-            <p><a className="button checker-start-button" href={stepHref(CHECKS[0].id)} data-testid="button-start">Start now</a></p>
-            <p>Need a form instead? <a href={stepHref(MODEL)}>See a model form that follows the rule</a>.</p>
-          </div>
-          <aside className="tool-answer checker-questions" aria-labelledby="questions-title">
-            <h2 id="questions-title">Common questions</h2>
-            {AUDIENCES.map((audience) => (
-              <details key={audience.id} className="checker-question" data-testid={`card-audience-${audience.id}`}>
-                <summary>{audience.who}</summary>
+        <p className="checker-start-actions">
+          <a className="button checker-primary" href={stepHref(CHECKS[0].id)} data-testid="button-start">Check a form</a>
+          <a href={stepHref(MODEL)}>Get a blank model form</a>
+        </p>
+        <p className="checker-private">Nothing is sent.</p>
+        <p className="checker-byline">I built this from the rule’s own text, read on its official page on {longDate(CHECKED_ON)}.</p>
+        <section className="checker-questions" aria-labelledby="questions-title">
+          <h2 id="questions-title">Common questions</h2>
+          {AUDIENCES.map((audience) => (
+            <details key={audience.id} className="checker-tip checker-question" data-testid={`card-audience-${audience.id}`}>
+              <summary>{audience.who}</summary>
+              <div className="checker-tip-panel">
                 <p>{audience.answer}</p>
-                <a href={stepHref(AUDIENCE_STEPS[audience.target])}>{audience.link}</a>
-              </details>
-            ))}
-          </aside>
-        </div>
-      </>
+                <p><a href={stepHref(AUDIENCE_STEPS[audience.target])}>{audience.link}</a></p>
+              </div>
+            </details>
+          ))}
+        </section>
+      </div>
     );
   }
 
+  const onQuestion = Boolean(check);
   return (
-    // The click handler only routes clicks on ?step= links; every link stays a real link for the keyboard.
-    <div className="form-checker tool-page" data-screen={check ? 'question' : step || 'start'} onClick={followStepLinks}>
+    <div className="form-checker tool-page" data-screen={check ? 'question' : step || 'start'} ref={pageRef}>
       <ToolBar
         name={TOOL_NAME}
-        links={[
+        links={onQuestion ? [] : [
           { href: stepHref(CHECKS[0].id), label: 'Check a form' },
           { href: stepHref(MODEL), label: 'Model form' },
           { href: '#tool-about-title', label: 'How it works' },
         ]}
       />
       {screen}
-      <ToolAbout>
-        <ToolFacts
-          facts={[
-            { term: 'Checked against', detail: <><SourceLink source={{ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url }} />, on {longDate(CHECKED_ON)}</> },
-            { term: 'Covers', detail: 'The federal rule for people who are unfit for work' },
-            { term: 'Leaves out', detail: 'Agency rules that add to the federal rule' },
-            { term: 'No internet', detail: <a href={OFFLINE_URL} download data-testid="link-offline-copy">Save the checker as one file</a> },
-          ]}
-        />
-        <h3>Use it with clients</h3>
-        <ul>
-          <li>Ask the worker first. If it is clear the person cannot work, the rule lets the agency exempt them with no form.</li>
-          <li>Check the form the person was given, then print the review to show where it asks for more than the rule.</li>
-          <li>Print the model form for a doctor, nurse, physician assistant, psychologist or social worker to fill in. The agency decides which forms it takes.</li>
-          <li>At an outreach table with no internet, use the <a href={OFFLINE_URL} download>one-file copy</a>. It holds every question, the rule’s words and the model form.</li>
-        </ul>
-        <h3>For agency staff who write the form</h3>
-        <p>
-          Answer the questions for your own form. The review shows each part beside the rule’s own words. The model
-          form shows one way to ask only what the rule asks, with the reason and source for each part under “Why each
-          part of the form is there.”
-        </p>
-        <h3>How the results are worked out</h3>
-        <ul>
-          <li>Each answer gives one result under that part of the rule. A form that names all 7 kinds of signer the rule lists follows it, and one that drops any of them leaves something out. The rule lets an agency add signers.</li>
-          <li>I read the rule on its official page on {longDate(CHECKED_ON)}. It covers the federal rule only. An agency can have its own rules on top of it.</li>
-          <li>
-            A 2025 federal law changed the exceptions to SNAP’s 3-month time limit. People whose health keeps them from
-            working are still on the list. Homeless people, veterans and former foster youth are not (<SourceLink source={SOURCES.timeLimit} />).
-          </li>
-          <li>Tests check that every link goes to an official page and that the model form prints on one Letter page.</li>
-        </ul>
-        <details>
-          <summary>Words used on this page</summary>
-          <dl className="checker-terms">
-            {GLOSSARY.map((entry) => (
-              <div key={entry.term}>
-                <dt>{entry.term}</dt>
-                <dd>
-                  {entry.meaning}
-                  {entry.source ? <> (<SourceLink source={SOURCES[entry.source as SourceKey]} />)</> : null}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </details>
-      </ToolAbout>
+      {!onQuestion && (
+        <ToolAbout>
+          <ToolFacts
+            facts={[
+              { term: 'Checked against', detail: <><SourceLink source={{ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url }} />, on {longDate(CHECKED_ON)}</> },
+              { term: 'Covers', detail: 'The federal rule for people who are unfit for work' },
+              { term: 'Leaves out', detail: 'Agency rules that add to the federal rule' },
+              { term: 'No internet', detail: <a href={OFFLINE_URL} download data-testid="link-offline-copy">Save the checker as one file</a> },
+            ]}
+          />
+          <h3>Why I built it</h3>
+          <p>
+            Some agency forms ask for more than the federal rule, such as a required diagnosis or a shorter list of
+            people who can sign. I built this so anyone holding a form can see where, with the rule’s own words.
+          </p>
+          <h3>Use it with clients</h3>
+          <ul>
+            <li>Ask the worker first. If it is clear the person cannot work, the rule lets the agency exempt them with no form.</li>
+            <li>Check the form the person was given, then print the review to show where it asks for more than the rule.</li>
+            <li>Print the model form for a doctor, nurse, physician assistant, psychologist or social worker to fill in. The agency decides which forms it takes.</li>
+            <li>At an outreach table with no internet, use the <a href={OFFLINE_URL} download>one-file copy</a>. It holds every question, the rule’s words and the model form.</li>
+          </ul>
+          <h3>For agency staff who write the form</h3>
+          <p>
+            Answer the questions for your own form. The review shows each part with the rule’s own words one click away,
+            and prints them beside each part. The model form shows one way to ask only what the rule asks, with the
+            reason and source for each part under “Why each part of the form is there.”
+          </p>
+          <h3>How the results are worked out</h3>
+          <ul>
+            <li>Each answer gives one result under that part of the rule. A form that names all 7 kinds of signer the rule lists follows it, and one that drops any of them leaves something out. The rule lets an agency add signers.</li>
+            <li>I read the rule on its official page on {longDate(CHECKED_ON)}. It covers the federal rule only. An agency can have its own rules on top of it.</li>
+            <li>
+              A 2025 federal law changed the exceptions to SNAP’s 3-month time limit. People whose health keeps them from
+              working are still on the list. Homeless people, veterans and former foster youth are not (<SourceLink source={SOURCES.timeLimit} />).
+            </li>
+            <li>Your answers stay in this browser tab, so a reload keeps them. They clear when you close the tab. Nothing is sent.</li>
+            <li>Tests check that every link goes to an official page and that the model form prints on one Letter page.</li>
+          </ul>
+          <details>
+            <summary>Words used on this page</summary>
+            <dl className="checker-terms">
+              {GLOSSARY.map((entry) => (
+                <div key={entry.term}>
+                  <dt>{entry.term}</dt>
+                  <dd>
+                    {entry.meaning}
+                    {entry.source ? <> (<SourceLink source={SOURCES[entry.source as SourceKey]} />)</> : null}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        </ToolAbout>
+      )}
     </div>
   );
 }

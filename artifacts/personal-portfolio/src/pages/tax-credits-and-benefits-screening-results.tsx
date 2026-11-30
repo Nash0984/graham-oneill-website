@@ -1,0 +1,279 @@
+// The results screen of the tax credits and SNAP screening. It loads on its own, after the questions, because it
+// carries the tax return, the copied SNAP rules engine and the pay chart: the question screens open without them.
+import { useEffect, useMemo, useState, type ReactNode, type RefObject } from 'react';
+import { LinesTable, SourceLink, money, peopleIn } from '@/components/tool-parts';
+import { Tip } from './tax-credits-and-benefits-screening';
+import { SAMPLE_FAMILY, WAGE_CHOICES } from '@/tools/tax-credits-and-benefits-screening/sample-family.js';
+import {
+  FILING_STATUSES,
+  LINKS,
+  checkHousehold,
+  payCurve,
+  snapScreen,
+  taxReturn,
+  type FilingStatus,
+  type Household,
+  type PayPoint,
+} from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
+
+export type Consent = 'yes' | 'no' | null;
+
+const FULL_WIDTH = 100;
+const FREE_TAX_HELP = { label: 'Free tax return preparation for qualifying taxpayers', url: 'https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers' };
+const percentOf = (part: number, whole: number) => `${whole > 0 ? Math.max(0, Math.min(FULL_WIDTH, (part / whole) * FULL_WIDTH)) : 0}%`;
+const CHILDREN_WORDS: Record<number, string> = { 0: 'no children', 1: '1 child' };
+const childrenText = (count: number) => CHILDREN_WORDS[count] ?? `${count} children`;
+
+/** The months after the refund arrives, as "March 2027" labels. */
+function monthsFrom(yearMonth: string, count: number) {
+  const [year, month] = yearMonth.split('-').map(Number);
+  return Array.from({ length: count }, (_, index) => new Date(Date.UTC(year, month - 1 + index, 1)))
+    .map((date) => date.toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }));
+}
+
+/** The pay chart: tax credits and a year of SNAP at every level of pay, for this household. */
+const CHART_WIDTH = 640;
+const CHART_HEIGHT = 280;
+const CHART_SIDE = 16;
+const CHART_EDGE = 44;
+const CHART = { width: CHART_WIDTH, height: CHART_HEIGHT, left: CHART_SIDE, right: CHART_SIDE, top: CHART_EDGE, bottom: CHART_EDGE };
+const anchorFor = (index: number, count: number) => {
+  if (index === 0) return 'start';
+  return index === count - 1 ? 'end' : 'middle';
+};
+const AXIS_STEP_CENTS = 2_500_000;
+const TICK_LIFT = 8;
+const DOT_RADIUS = 7;
+const CENTS_PER_THOUSAND = 100_000;
+type Band = { key: 'eitcCents' | 'refundableChildCreditCents' | 'snapYearCents'; label: string; className: string };
+const BANDS: Band[] = [
+  { key: 'eitcCents', label: 'Earned Income Tax Credit', className: 'screener-band-eitc' },
+  { key: 'refundableChildCreditCents', label: 'Child Tax Credit paid as a refund', className: 'screener-band-ctc' },
+  { key: 'snapYearCents', label: 'SNAP for a year', className: 'screener-band-snap' },
+];
+
+function PayChart({ points, wagesCents, children }: { points: PayPoint[]; wagesCents: number; children: ReactNode }) {
+  const topWages = points.at(-1)?.wagesCents ?? 1;
+  const topTotal = Math.max(...points.map((point) => point.totalCents), 1);
+  const x = (cents: number) => CHART.left + (Math.min(cents, topWages) / topWages) * (CHART.width - CHART.left - CHART.right);
+  const y = (cents: number) => CHART.top + (1 - cents / topTotal) * (CHART.height - CHART.top - CHART.bottom);
+  const base = y(0);
+  const ticks = Array.from({ length: Math.floor(topWages / AXIS_STEP_CENTS) + 1 }, (_, index) => index * AXIS_STEP_CENTS);
+  let below = points.map(() => 0);
+  const areas = BANDS.map((band) => {
+    const above = points.map((point, index) => below[index] + point[band.key]);
+    const top = points.map((point, index) => `${x(point.wagesCents)},${y(above[index])}`);
+    const bottom = points.map((point, index) => `${x(point.wagesCents)},${y(below[index])}`).reverse();
+    below = above;
+    return { band, path: [...top, ...bottom].join(' ') };
+  });
+  const atPay = points.reduce((best, point) => (Math.abs(point.wagesCents - wagesCents) < Math.abs(best.wagesCents - wagesCents) ? point : best), points[0]);
+  return (
+    <svg className="screener-curve" viewBox={`0 0 ${CHART.width} ${CHART.height}`} role="img" aria-labelledby="pay-chart-title">
+      <title id="pay-chart-title">{children}</title>
+      <line className="screener-curve-grid" x1={x(0)} x2={x(topWages)} y1={y(topTotal)} y2={y(topTotal)} />
+      <text className="screener-curve-tick" x={x(topWages)} y={y(topTotal) - TICK_LIFT} textAnchor="end">{`Top: ${money(topTotal)} a year`}</text>
+      {areas.map(({ band, path }) => <polygon key={band.key} className={band.className} points={path} />)}
+      <line className="screener-curve-axis" x1={x(0)} x2={x(topWages)} y1={base} y2={base} />
+      {ticks.map((tick, index) => (
+        <text key={tick} className="screener-curve-tick" x={x(tick)} y={CHART.height - TICK_LIFT} textAnchor={anchorFor(index, ticks.length)}>
+          {tick === 0 ? '$0' : `$${tick / CENTS_PER_THOUSAND}k`}
+        </text>
+      ))}
+      <line className="screener-curve-marker" x1={x(wagesCents)} x2={x(wagesCents)} y1={CHART.top - DOT_RADIUS} y2={base} />
+      <circle className="screener-curve-dot" cx={x(wagesCents)} cy={y(atPay.totalCents)} r={DOT_RADIUS} />
+    </svg>
+  );
+}
+
+/** The chart is worked out only when the visitor opens it: it runs the return and the SNAP screen 101 times. */
+function PayLevels({ household, householdSize, eitcAndChildCents, snapCents }: { household: Household; householdSize: number; eitcAndChildCents: number; snapCents: number }) {
+  const { filingStatus, children, rentCents, childCareCents, wagesCents } = household;
+  const points = useMemo(
+    () => payCurve({ filingStatus, children, rentCents, childCareCents, wagesCents: 0, withheldCents: 0 }),
+    [filingStatus, children, rentCents, childCareCents],
+  );
+  const lastWithSnap = points.filter((point) => point.snapYearCents > 0).at(-1);
+  return (
+    <figure className="screener-figure">
+      <PayChart points={points} wagesCents={wagesCents}>
+        {`Tax credits and a year of SNAP from $0 to ${money(points.at(-1)?.wagesCents ?? 0)} of pay. ${lastWithSnap ? `SNAP stops after about ${money(lastWithSnap.wagesCents)}.` : 'No SNAP at any of these levels.'} At ${money(wagesCents)} the credits are ${money(eitcAndChildCents)} and SNAP is ${money(snapCents)} a month.`}
+      </PayChart>
+      <figcaption>
+        <ul className="screener-key">
+          {BANDS.map((band) => <li key={band.key}><span className={`screener-swatch ${band.className}`} aria-hidden="true" />{band.label}</li>)}
+        </ul>
+        <p>
+          The line marks {money(wagesCents)}. The Earned Income Tax Credit rises with pay, levels off, then falls.
+          {lastWithSnap ? ` SNAP stops after about ${money(lastWithSnap.wagesCents)} a year for ${peopleIn(householdSize)}.` : ''}
+        </p>
+      </figcaption>
+    </figure>
+  );
+}
+
+function snapNextStep(eligible: boolean) {
+  return eligible
+    ? 'They apply with the SNAP agency where they live. The agency decides.'
+    : 'They can still apply with the SNAP agency where they live. The agency decides.';
+}
+
+export default function Results({ household: input, headingRef, isSample, consent, onConsent, onSample, onShown, onChangeAnswers, onStartAgain }: {
+  household: Household;
+  headingRef: RefObject<HTMLHeadingElement | null>;
+  isSample: boolean;
+  consent: Consent;
+  onConsent: (answer: 'yes' | 'no') => void;
+  onSample: (cents: number) => void;
+  onShown: () => void;
+  onChangeAnswers: () => void;
+  onStartAgain: () => void;
+}) {
+  const household = useMemo(() => { checkHousehold(input); return input; }, [input]);
+  const tax = useMemo(() => taxReturn(household), [household]);
+  const snap = useMemo(() => snapScreen(household), [household]);
+  const [chartOpen, setChartOpen] = useState(false);
+  const months = monthsFrom(SAMPLE_FAMILY.refundMonth, LINKS.refundNotCountedMonths);
+  const status = FILING_STATUSES.find((entry) => entry.id === (household.filingStatus as FilingStatus));
+  const owes = tax.refundCents < 0;
+
+  // The parent moves focus to the answer once this screen has loaded.
+  useEffect(() => { onShown(); }, [onShown]);
+
+  // A printed result shows every figure and source: the tips open for the print and close again after it.
+  useEffect(() => {
+    let opened: HTMLDetailsElement[] = [];
+    const before = () => {
+      opened = [...document.querySelectorAll<HTMLDetailsElement>('.screener-results details:not([open])')];
+      opened.forEach((details) => { details.toggleAttribute('open', true); });
+    };
+    const after = () => { opened.forEach((details) => { details.toggleAttribute('open', false); }); opened = []; };
+    window.addEventListener('beforeprint', before);
+    window.addEventListener('afterprint', after);
+    return () => { window.removeEventListener('beforeprint', before); window.removeEventListener('afterprint', after); };
+  }, []);
+
+  return (
+    <div className="screener-results">
+      <section aria-labelledby="screener-result">
+        <h1 id="screener-result" className="screener-answer" ref={headingRef} tabIndex={-1}>
+          {owes ? 'They may owe about' : 'They could get back about'}{' '}
+          <span className="screener-answer-figure" data-testid="text-screen-refund">{money(Math.abs(tax.refundCents))}</span>
+        </h1>
+        <p className="screener-answer-who" data-testid="text-screen-who">
+          {isSample ? 'Example family: ' : ''}{status?.label}, {childrenText(household.children)}, {money(household.wagesCents)} in wages.
+        </p>
+        <dl className="screener-rows">
+          <div data-testid="row-eitc"><dt>Earned Income Tax Credit</dt><dd>{money(tax.eitcCents)}</dd></div>
+          <div data-testid="row-child-credit"><dt>Child Tax Credit paid as a refund</dt><dd>{money(tax.refundableChildCreditCents)}</dd></div>
+          <div data-testid="row-withheld"><dt>Tax already taken out of pay</dt><dd>{money(tax.withheldCents)}</dd></div>
+          {tax.taxOwedCents > 0 && <div data-testid="row-tax-left"><dt>Income tax still due</dt><dd>−{money(tax.taxOwedCents)}</dd></div>}
+        </dl>
+        <Tip summary="How is this worked out?" testId="tip-refund" onOpen={() => { setChartOpen(true); }}>
+          <p>
+            This follows the 2026 federal tax rules for W-2 wages. It is an estimate. The IRS decides the refund.
+            {tax.childCreditUsedCents > 0 ? ` The Child Tax Credit first covers ${money(tax.childCreditUsedCents)} of the ${money(tax.taxCents)} income tax.` : ''}
+          </p>
+          <LinesTable caption="Lines of the family’s federal return" lines={tax.lines} />
+          <h2 className="screener-tip-heading" id="pay-levels">At other levels of pay</h2>
+          {isSample && (
+            <div className="screener-samples" role="group" aria-labelledby="pay-levels">
+              {WAGE_CHOICES.map((choice) => (
+                <button
+                  key={choice.cents}
+                  type="button"
+                  className="screener-choice-button"
+                  aria-pressed={household.wagesCents === choice.cents}
+                  onClick={() => { onSample(choice.cents); }}
+                  data-testid={`button-wages-${choice.cents}`}
+                >
+                  {choice.label}
+                  <span>{choice.note}</span>
+                </button>
+              ))}
+            </div>
+          )}
+          {chartOpen && <PayLevels household={household} householdSize={snap.householdSize} eitcAndChildCents={tax.eitcCents + tax.refundableChildCreditCents} snapCents={snap.benefitCents} />}
+        </Tip>
+      </section>
+
+      <section aria-labelledby="next-steps">
+        <h2 id="next-steps">What to do next</h2>
+        <p>
+          <a href={FREE_TAX_HELP.url}>Find a free tax site</a> run by IRS-certified volunteers.
+        </p>
+        {owes ? (
+          <p>They owe {money(Math.abs(tax.refundCents))}, so no refund comes.</p>
+        ) : (
+          <>
+            <p>The refund should arrive in {months[0]}.</p>
+            <Tip summary="Will the refund affect their benefits?" testId="tip-refund-benefits">
+              <p>
+                No. Federal law says no federal or federally funded program can count a tax refund as income. It is not
+                counted as savings for 12 months either: from {months[0]} through {months.at(-1)}.
+              </p>
+              <p>Source: <SourceLink source={LINKS.refundNotCounted} />.</p>
+            </Tip>
+          </>
+        )}
+      </section>
+
+      <section aria-labelledby="snap-check">
+        <h2 id="snap-check">Check for SNAP too?</h2>
+        <p id="consent-question">This uses the same answers. Saying no does not change their tax help.</p>
+        <div className="screener-consent" role="group" aria-labelledby="snap-check">
+          <button type="button" className={consent === 'yes' ? 'screener-primary' : 'screener-secondary'} aria-pressed={consent === 'yes'} onClick={() => { onConsent('yes'); }} data-testid="button-consent-yes">
+            Yes, check for SNAP
+          </button>
+          <button type="button" className={consent === 'no' ? 'screener-primary' : 'screener-secondary'} aria-pressed={consent === 'no'} onClick={() => { onConsent('no'); }} data-testid="button-consent-no">
+            No, thanks
+          </button>
+        </div>
+        <Tip summary="Why ask first?" testId="tip-consent">
+          <p>A tax site must ask before it uses anything from a tax return for another purpose, such as a benefits check.</p>
+          <p>Source: <SourceLink source={LINKS.consentToShare} />.</p>
+        </Tip>
+        <div aria-live="polite" className="screener-snap-answer">
+          {consent === 'no' && <p className="screener-strong" data-testid="text-snap-declined">Nothing was checked for SNAP. Their tax help is the same.</p>}
+          {consent === 'yes' && (
+            <>
+              {snap.eligible ? (
+                <p className="screener-snap-lead">
+                  They could get about <span className="screener-snap-figure" data-testid="text-snap-estimate">{money(snap.benefitCents)}</span> a month in SNAP.
+                </p>
+              ) : (
+                <p className="screener-snap-lead" data-testid="text-snap-estimate">
+                  {snap.grossFail
+                    ? `Their pay, ${money(snap.monthlyPayCents)} a month, is over the ${money(snap.grossLimitCents)} monthly limit for ${peopleIn(snap.householdSize)}.`
+                    : `After costs, their income is over the ${money(snap.netLimitCents)} monthly limit for ${peopleIn(snap.householdSize)}.`}
+                </p>
+              )}
+              <p>{snapNextStep(snap.eligible)}</p>
+              <Tip summary="How is this worked out?" testId="tip-snap">
+                <p>
+                  SNAP for {peopleIn(snap.householdSize)} on {money(snap.monthlyPayCents)} of pay a month, with the federal figures for
+                  the 48 States and DC in {SAMPLE_FAMILY.filedMonthName}. The refund is not counted.
+                </p>
+                {snap.eligible && (
+                  <div className="screener-bar">
+                    <div className="screener-bar-track" aria-hidden="true">
+                      <div className="screener-bar-fill" style={{ width: percentOf(snap.benefitCents, snap.maximumBenefitCents) }} />
+                    </div>
+                    <p>{money(snap.benefitCents)} of the {money(snap.maximumBenefitCents)} most for {peopleIn(snap.householdSize)}.</p>
+                  </div>
+                )}
+                <LinesTable caption="Lines of the SNAP screen" lines={snap.lines} />
+              </Tip>
+            </>
+          )}
+        </div>
+      </section>
+
+      <div className="screener-actions">
+        <button type="button" className="screener-link-button" onClick={onChangeAnswers}>Change answers</button>
+        <button type="button" className="screener-link-button" onClick={() => { window.print(); }}>Print</button>
+        <button type="button" className="screener-link-button" onClick={onStartAgain}>Start again</button>
+      </div>
+    </div>
+  );
+}

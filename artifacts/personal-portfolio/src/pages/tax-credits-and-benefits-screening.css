@@ -1,107 +1,177 @@
-/* Tax credits and SNAP screening: a stepped screener on GOV.UK question-page patterns, with a USWDS step
-   indicator, then a results screen with the refund, the pay chart and the SNAP check. */
-.screener { --screener-error: #b50909; /* USWDS red-60v */ }
+/* Tax credits and SNAP screening: one question or one answer a screen, on GOV.UK question-page patterns with a
+   USWDS step indicator. Values follow the shared round 2 visual spec: Source Sans 3 inside the tool, an 8px
+   spacing grid (.5, 1, 1.5, 2, 3, 4rem), a 40rem step column, 48px controls and closed "Why?" tips. */
+.screener {
+  --screener-error: #b50909; /* USWDS red-60v */
+  font-family: var(--sans);
+}
+.screener-screen { max-width: 40rem; font-size: var(--text-base); line-height: 1.5; }
+.screener-screen p { margin: 0 0 1rem; }
+.screener-screen h1, .screener-screen h2 { font-family: var(--sans); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: var(--text); }
+.screener-screen h2 { margin: 3rem 0 1rem; font-size: 1.5rem; }
+.screener-screen :is(h1, h2):focus { outline: none; }
+.screener-screen :is(h1, h2):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.screener :is(a, button, summary, input):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .screener-screen-moved { animation: screener-fade 150ms ease-out; }
+}
+@keyframes screener-fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* Question screens keep the tool's name small above the question. */
-.screener-head { margin: 0 0 1.25rem; }
-.screener-head .eyebrow { margin-bottom: .35rem; }
-.screener-title { margin: 0; font-size: var(--text-lg); letter-spacing: 0; }
-.screener h2 { margin: 2.25rem 0 .75rem; font-size: clamp(1.45rem, 3vw, 1.75rem); }
-.screener h2:focus { outline: none; }
-.screener h2:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-.screener section > p, .screener section > ul { max-width: var(--measure-narrow); }
-
-/* Start screen */
-.screener-start { max-width: 44rem; }
-.screener-start:first-child h2 { margin-top: 0; }
-.screener-start ul { padding-left: 1.2rem; }
-.screener-start-button { margin-top: .5rem; padding-inline: 1.4rem; font-size: var(--text-lg); border-radius: 6px; }
+/* Start screen: the only serif on the page is its h1. */
+.screener-start h1 { margin: 0 0 1rem; font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 600; line-height: 1.13; letter-spacing: -.018em; }
+.screener-start .eyebrow { margin-bottom: .5rem; }
+.screener-lede { font-size: 1.25rem; }
+.screener-start-button { margin-top: 1.5rem; }
 .screener-start-arrow { flex: none; }
-.screener-samples { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; max-width: 44rem; }
-@media (min-width: 40em) { .screener-samples { grid-template-columns: repeat(4, 1fr); } }
-.screener-samples .button { flex-direction: column; align-items: flex-start; gap: .1rem; width: 100%; border-radius: 6px; text-align: left; }
-.screener-sample-note { font-size: var(--text-xs); font-weight: 400; }
+.screener-or { margin-top: 1rem; }
+.screener-screen .screener-byline { margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 1rem; }
 
-/* Question screens */
-.screener-question-screen { max-width: 40rem; }
-.screener-back { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; margin-bottom: .5rem; color: var(--text); }
-.screener-back::before { content: ""; width: .45rem; height: .45rem; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+/* Buttons: one primary per screen, the rest as underlined text links. */
+.screener-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 48px; padding: 0 1.5rem;
+  color: var(--on-accent); background: var(--accent); border: 2px solid var(--accent); border-radius: 6px;
+  font: inherit; font-size: 1.125rem; font-weight: 700; line-height: 1.2; cursor: pointer;
+}
+.screener-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+.screener-secondary {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 1.5rem;
+  color: var(--link); background: transparent; border: 2px solid var(--control-border); border-radius: 6px;
+  font: inherit; font-size: 1.125rem; font-weight: 700; cursor: pointer;
+}
+.screener-secondary:hover { background: var(--surface-2); }
+.screener-continue { margin-top: 2.5rem; }
+.screener-link-button {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0;
+  color: var(--link); background: none; border: 0;
+  font: inherit; font-size: 1.125rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; cursor: pointer;
+}
+.screener-link-button:hover { text-decoration-thickness: 2px; }
 
-/* USWDS step indicator: one segment per screen, labels from 40em, and "Step 2 of 5" under the segments. */
-.screener-steps { margin: 0 0 1.5rem; }
-.screener-steps ol { display: flex; gap: 3px; margin: 0; padding: 0; list-style: none; }
-.screener-steps li { flex: 1 1 0; min-width: 0; max-width: none; padding-top: .45rem; border-top: .5rem solid var(--rule); color: var(--muted); font-size: 0; line-height: 1.3; }
-.screener-steps li.screener-step-done { border-top-color: var(--ink); color: var(--text); }
-.screener-steps li.screener-step-current { border-top-color: var(--accent); color: var(--accent); font-weight: 700; }
-@media (min-width: 40em) { .screener-steps li { font-size: var(--text-sm); } }
-.screener-steps-count { margin: .6rem 0 0; font-weight: 700; }
+/* Back link and step indicator */
+.screener-back { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-bottom: 1rem; color: var(--text); font-size: 1rem; }
+.screener-back::before { content: ""; width: .5rem; height: .5rem; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.screener-steps { margin: 0 0 2rem; }
+.screener-steps-count { margin: 0 0 .5rem; color: var(--muted); font-size: var(--text-sm); }
+.screener-steps ol { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.screener-steps li { flex: 1 1 0; min-width: 0; padding-top: .5rem; border-top: 4px solid var(--control-border); color: var(--muted); font-size: var(--text-sm); line-height: 1.3; }
+.screener-steps li.screener-step-done { border-top-color: var(--ink); }
+.screener-steps li.screener-step-current { border-top-color: var(--accent); color: var(--text); font-weight: 700; }
+.screener-step-label { display: none; }
+@media (min-width: 40em) { .screener-step-label { display: inline; } }
 
-.screener-question { margin: 0 0 .6rem; font-size: clamp(1.7rem, 4.5vw, 2.25rem); line-height: 1.15; }
+/* Questions */
+.screener-screen .screener-question { margin: 0 0 .5rem; font-size: 1.5rem; }
+@media (min-width: 40em) {
+  .screener-screen .screener-question, .screener-screen h2 { font-size: 1.75rem; }
+}
 .screener fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .screener legend { padding: 0; max-width: 100%; }
-.screener legend h2 { margin-top: 0; }
-.screener-hint { margin: 0 0 .9rem; color: var(--muted); }
-.screener-group { margin: 0 0 1.75rem; }
-.screener-group-error { padding-left: 1rem; border-left: 5px solid var(--screener-error); }
-.screener-error-message { margin: 0 0 .6rem; color: var(--screener-error); font-weight: 700; }
-.screener-label { display: block; margin: 0 0 .2rem; font-weight: 700; }
-.screener-group .screener-hint { margin-bottom: .45rem; }
-.screener-money { display: flex; align-items: center; gap: .4rem; max-width: 13rem; font-weight: 700; }
-.screener-money input { width: 100%; min-height: 2.75rem; padding: .35rem .55rem; color: var(--text); background: var(--surface); border: 2px solid var(--text); border-radius: 0; font-weight: 400; font-variant-numeric: tabular-nums; }
-.screener-money input[aria-invalid="true"] { border-color: var(--screener-error); border-width: 3px; }
-.screener-money input:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
+.screener-hint { margin: 0 0 1rem; color: var(--muted); font-size: 1rem; }
+.screener-group { margin: 0; }
+.screener-field { margin: 1.5rem 0 0; }
+.screener-group-error { padding-left: 1rem; border-left: 4px solid var(--screener-error); }
+.screener-error-message { margin: 0 0 .5rem; color: var(--screener-error); font-size: 1rem; font-weight: 700; }
+.screener-label { display: block; margin: 0; font-weight: 700; }
+.screener-field .screener-hint { margin-bottom: .5rem; }
+.screener-money { display: flex; align-items: center; gap: .5rem; max-width: 14rem; font-size: 1.125rem; font-weight: 700; }
+.screener-money input {
+  width: 100%; min-height: 48px; padding: 0 .75rem;
+  color: var(--text); background: var(--surface); border: 2px solid var(--control-border); border-radius: 6px;
+  font: inherit; font-weight: 400; font-variant-numeric: tabular-nums;
+}
+.screener-money input[aria-invalid="true"] { border-color: var(--screener-error); }
 
-/* GOV.UK radios: a large circle drawn on the label, with the real input on top so a tap always lands on it. */
-.screener-radios { display: grid; gap: .6rem; }
-.screener-radios-inline { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; }
-.screener-radio { position: relative; min-height: 2.75rem; padding-left: 3.1rem; }
-.screener-radio input { position: absolute; z-index: 1; top: 0; left: 0; width: 2.75rem; height: 2.75rem; margin: 0; opacity: 0; cursor: pointer; }
-.screener-radio label { display: inline-block; padding: .55rem .25rem; cursor: pointer; }
-.screener-radio label::before { content: ""; position: absolute; top: .125rem; left: .125rem; width: 2.5rem; height: 2.5rem; border: 2px solid var(--text); border-radius: 50%; background: var(--surface); }
-.screener-radio label::after { content: ""; position: absolute; top: .75rem; left: .75rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--text); opacity: 0; }
+/* Radios as full-width rows: the real input covers the row, so a tap anywhere on it picks the answer. */
+.screener-radios { display: grid; gap: .5rem; margin-top: 1rem; }
+.screener-radio { position: relative; }
+.screener-radio input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.screener-radio label {
+  position: relative; display: flex; flex-direction: column; justify-content: center;
+  min-height: 56px; padding: .5rem 1rem .5rem 3.5rem;
+  background: var(--surface); border: 2px solid var(--control-border); border-radius: 8px;
+  font-size: 1.125rem; line-height: 1.3; cursor: pointer;
+}
+.screener-radio label::before { content: ""; position: absolute; top: 50%; left: 1rem; width: 1.5rem; height: 1.5rem; margin-top: -.75rem; border: 2px solid var(--text); border-radius: 50%; background: var(--surface); }
+.screener-radio label::after { content: ""; position: absolute; top: 50%; left: 1.375rem; width: .75rem; height: .75rem; margin-top: -.375rem; border-radius: 50%; background: var(--text); opacity: 0; }
+.screener-radio input:hover + label { background: var(--surface-2); }
+.screener-radio input:checked + label { border-color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 .screener-radio input:checked + label::after { opacity: 1; }
-.screener-radio input:focus-visible + label::before { outline: 3px solid var(--focus); outline-offset: 2px; }
-.screener-radio input:disabled, .screener-radio input:disabled + label { cursor: not-allowed; }
-.screener-radio input:disabled + label { color: var(--muted); }
-.screener-radio input:disabled + label::before { border-color: var(--control-border); border-style: dashed; }
-.screener-radio-hint { margin: -.35rem 0 0 .25rem; font-size: var(--text-sm); }
-.screener-fieldset .screener-hint:first-of-type { margin-bottom: 1.25rem; }
+.screener-radio input:focus-visible { outline: none; }
+.screener-radio input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
+.screener-radio input:disabled { cursor: not-allowed; }
+.screener-radio input:disabled + label { color: var(--muted); background: transparent; border-style: dashed; cursor: not-allowed; }
+.screener-radio-hint { color: var(--muted); font-size: 1rem; }
+
+/* "Why?" tips: closed until opened, set right after the thing they explain. */
+.screener-tip { margin: 1rem 0 0; }
+.screener-tip > summary {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px;
+  color: var(--link); font-size: 1rem; cursor: pointer; list-style: none;
+}
+.screener-tip > summary::-webkit-details-marker { display: none; }
+.screener-tip > summary::before {
+  content: "i"; display: inline-flex; flex: none; align-items: center; justify-content: center;
+  width: 16px; height: 16px; border: 1.5px solid currentColor; border-radius: 50%;
+  font-size: 11px; font-weight: 700; line-height: 1;
+}
+.screener-tip > summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.screener-tip-panel { margin: .5rem 0 0; padding-left: 1rem; border-left: 4px solid var(--rule); font-size: 1rem; }
+.screener-tip-panel > :last-child { margin-bottom: 0; }
+.screener-tip-panel .tool-table { margin-top: 1rem; font-size: 1rem; }
+.screener-screen .screener-tip-heading { margin: 2rem 0 1rem; font-size: 1.125rem; }
 
 /* GOV.UK error summary */
-.screener-error-summary { margin: 0 0 1.75rem; padding: 1rem 1.1rem; border: 4px solid var(--screener-error); }
-.screener-error-summary:focus { outline: 3px solid var(--focus); outline-offset: 0; }
-.screener .screener-error-summary h2 { margin: 0 0 .5rem; font-size: var(--text-lg); }
+.screener-error-summary { margin: 0 0 2rem; padding: 1rem; border: 4px solid var(--screener-error); }
+.screener-error-summary:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+.screener-screen .screener-error-summary h2 { margin: 0 0 .5rem; font-size: 1.25rem; }
 .screener-error-summary ul { margin: 0; padding: 0; list-style: none; }
 .screener-error-summary a { color: var(--screener-error); font-weight: 700; }
 
-.screener-continue { margin-top: .5rem; border-radius: 6px; }
-
 /* GOV.UK summary list on the check screen */
-.screener-summary { margin: 0 0 2rem; border-top: 1px solid var(--rule); }
-.screener-summary div { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
+.screener-summary { margin: 1.5rem 0 0; border-top: 1px solid var(--rule); }
+.screener-summary div { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
 .screener-summary dt { grid-column: 1 / -1; font-weight: 700; }
 .screener-summary dd { margin: 0; }
 .screener-summary dd + dd { text-align: right; }
 @media (min-width: 40em) {
-  .screener-summary div { grid-template-columns: 14rem 1fr auto; }
+  .screener-summary div { grid-template-columns: 14rem 1fr auto; align-items: center; }
   .screener-summary dt { grid-column: auto; }
 }
-.screener-summary a { display: inline-flex; align-items: center; min-height: 2.75rem; margin: -.6rem 0; }
+.screener-summary a { display: inline-flex; align-items: center; min-height: 44px; }
 
-/* Results */
-.screener-results { margin-top: .5rem; }
-@media (min-width: 64em) {
-  .screener-results .screener-answer { grid-column: 2; grid-row: 1; }
-  .screener-results .screener-results-body { grid-column: 1; grid-row: 1; }
+/* Results: the figure is the one large thing on the screen. */
+.screener-screen .screener-answer { margin: 0; font-size: 1.5rem; }
+.screener-answer-figure { display: block; margin-top: .5rem; font-size: 2.25rem; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+@media (min-width: 40em) {
+  .screener-screen .screener-answer { font-size: 1.75rem; }
+  .screener-answer-figure { font-size: 3rem; }
 }
-.screener-results-body > section:first-child h2 { margin-top: 0; }
-.screener .screener-answer h2 { margin: 0 0 .5rem; font-size: var(--text-lg); }
-.screener-answer .tool-answer-figure { display: block; margin-top: .3rem; }
+.screener-answer-who { margin: 1rem 0 0; color: var(--muted); }
+.screener-rows { margin: 1.5rem 0 0; border-top: 1px solid var(--rule); }
+.screener-rows div { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+.screener-rows dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .screener-strong { font-weight: 700; }
-.screener-note { margin: .75rem 0 0; color: var(--muted); font-size: var(--text-sm); }
-.screener-source { color: var(--muted); font-size: var(--text-sm); overflow-wrap: anywhere; }
-.screener-figure { margin: 1.25rem 0 0; }
-.screener-curve { display: block; width: 100%; max-width: 44rem; height: auto; }
+.screener-loading { color: var(--muted); }
+.screener-consent { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; }
+.screener-snap-answer:not(:empty) { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.screener-snap-lead { font-size: 1.25rem; font-weight: 700; }
+.screener-snap-figure { font-variant-numeric: tabular-nums; }
+.screener-samples { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 0 0 1.5rem; }
+.screener-choice-button {
+  display: flex; flex-direction: column; align-items: flex-start; min-height: 56px; padding: .5rem 1rem;
+  color: var(--text); background: var(--surface); border: 2px solid var(--control-border); border-radius: 8px;
+  font: inherit; font-size: 1.125rem; font-weight: 700; text-align: left; cursor: pointer;
+}
+.screener-choice-button span { color: var(--muted); font-size: 1rem; font-weight: 400; }
+.screener-choice-button:hover { background: var(--surface-2); }
+.screener-choice-button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.screener-actions { display: flex; flex-wrap: wrap; gap: 0 2rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+
+/* The pay chart and the SNAP bar, inside their tips */
+.screener-figure { margin: 0; }
+.screener-curve { display: block; width: 100%; height: auto; }
 .screener-curve-axis { stroke: var(--muted); stroke-width: 1; }
 .screener-curve-grid { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 4 4; }
 .screener-curve-tick { fill: var(--text); font-size: 26px; font-weight: 700; }
@@ -111,31 +181,16 @@
 .screener-band-eitc { fill: var(--green); background: var(--green); }
 .screener-band-ctc { fill: var(--rust); background: var(--rust); }
 .screener-band-snap { fill: var(--signal); background: var(--signal); }
-.screener-band-withheld { background: var(--control-border); }
-.screener-stack { display: flex; max-width: 44rem; height: 2rem; overflow: hidden; background: var(--surface-2); border-radius: 4px; }
-.screener-stack-part { height: 100%; }
-.screener-key { display: grid; gap: .5rem; margin: .75rem 0 0; padding: 0; list-style: none; font-weight: 700; }
-.screener-swatch { display: inline-block; width: 1rem; height: 1rem; margin-right: .5rem; border-radius: 3px; vertical-align: -.15rem; }
-.screener-months { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; max-width: 44rem; margin: 0; padding: 0; list-style: none; }
-@media (min-width: 40em) { .screener-months { grid-template-columns: repeat(6, 1fr); } }
-.screener-months li { padding: .5rem .25rem; background: var(--green-tint); color: var(--ink); border-radius: 4px; font-weight: 700; text-align: center; }
-.screener-consent-buttons { display: flex; flex-wrap: wrap; gap: .5rem; }
-.screener-snap { max-width: 44rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
-.screener-bar { display: grid; grid-template-columns: 5.5rem 1fr 4.5rem; gap: .75rem; align-items: center; }
-.screener-bar-label { font-weight: 700; }
-.screener-bar-track { height: 2rem; overflow: hidden; background: var(--surface-2); border-radius: 4px; }
+.screener-key { display: grid; gap: .5rem; margin: 1rem 0; padding: 0; list-style: none; }
+.screener-swatch { display: inline-block; width: 1rem; height: 1rem; margin-right: .5rem; border-radius: 2px; vertical-align: -.125rem; }
+.screener-bar { margin: 1rem 0 0; }
+.screener-bar-track { height: 1rem; overflow: hidden; background: var(--surface-2); border-radius: 2px; }
 .screener-bar-fill { height: 100%; background: var(--green); }
-.screener-bar-value { font-size: var(--text-base); font-weight: 700; text-align: right; }
-.screener-next { padding-left: 1.2rem; }
-.screener-next li + li { margin-top: .45rem; }
-.screener-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
-.screener-actions .button { border-radius: 6px; }
-.screener-link-button { min-height: 2.75rem; padding: 0; color: var(--link); background: none; border: 0; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
-.screener-link-button:hover { text-decoration-thickness: 2px; }
-@media (prefers-reduced-motion: no-preference) {
-  .screener-stack-part, .screener-bar-fill { transition: width .25s ease; }
-  .screener-curve-dot { transition: cx .25s ease, cy .25s ease; }
-}
+.screener-bar p { margin: .5rem 0 0; }
+
 @media print {
-  .screener-actions, .screener-samples, .screener-consent-buttons { display: none; }
+  .screener-screen { max-width: none; animation: none; }
+  .screener-actions, .screener-consent, .screener-samples, .screener-back, .screener-steps, .screener-primary { display: none; }
+  .screener-tip > summary { color: black; font-weight: 700; text-decoration: none; }
+  .screener-tip > summary::before { display: none; }
 }

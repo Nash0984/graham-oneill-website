@@ -1,0 +1,12 @@
+/* Tools list: the closed tips under a row, in the same style as the tools' own "What the rule says" tips. */
+.tools-tip { margin: .5rem 0 0; font-size: 1rem; }
+.tools-tip > summary { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--link); cursor: pointer; list-style: none; }
+.tools-tip > summary::-webkit-details-marker { display: none; }
+.tools-tip > summary::before { content: "i"; display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; border: 1.5px solid currentColor; border-radius: 50%; font-size: .7rem; font-weight: 700; line-height: 1; }
+.tools-tip > summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.tools-tip > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.tools-tip > p { margin: .5rem 0 0; padding-left: 1rem; border-left: 4px solid var(--rule); max-width: var(--measure-narrow); }
+.tools-recording .tools-tip { margin-bottom: .5rem; }
+/* The row actions match the tools' own primary button: 48px tall with a 6px radius. */
+.tools-action .button { min-height: 48px; padding: 0 1.5rem; border-radius: 6px; }
+.tools-action .button:hover { transform: none; }

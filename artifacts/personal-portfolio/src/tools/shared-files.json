@@ -8,9 +8,12 @@
     }
   },
   "files": {
-    "README.md": "9da140e49c35a45e8ce2c61a10cfc560247c09a56b9245ab584339e2f4e1c47a",
+    "README.md": "4a1ea4aa7f72cb732f5ec4f6f257f424c13351f9ef6b3c8f299d7411ad81d20a",
     "benefits-by-immigration-status/crosswalk.json": "6328e100a39616739c51a0ada6c275e3b121f4f51b7095885cde95d6df603248",
     "benefits-by-immigration-status/sample-documents.jpg": "b7a3bd11769f516230e0071c5078ea862916da254f380ed3554301d694dcbb45",
+    "benefits-by-immigration-status/sample-green-card.webp": "cbc9c309020b4d707900dafb5592e01851b965e327d3592c9f1d67ce052661e4",
+    "benefits-by-immigration-status/sample-i94.webp": "4e382b87ec2a240db1f04cc2291bc07eb0ae9680bf3def115de1cc1a48547a21",
+    "benefits-by-immigration-status/sample-work-permit.webp": "e11db6c0bea43a22926a7188bca6f84352b5f19fc09315ed36e7e5e1ded18c02",
     "rules-engine/browser-crypto.js": "01029e325d056fb2a0795b87731a63ad06bcb70c6311db1ea188eb6d8301585c",
     "rules-engine/browser-file-system.js": "208093986c78b3dfaa29a6ffa973932437d3fbbac31baffa16ca6df3ce8bcbc5",
     "rules-engine/qc-platform-rules.d.ts": "2ddeee3db00a01e6887e73dc6aedfa54f69254915cc3ed14fbcb60369f4888bc",
@@ -32,7 +35,7 @@
     "rules-engine/qc-platform/settings/rules/snap.json": "2efe7f62b8251311dfee828a863f1f4e1ee6242f232042b3fcd8485afb701b57",
     "rules-engine/z3-solver-stand-in.js": "84adc35ee457dd10617d35fd903fe6bb4182876083b68475d7c93c187345c254",
     "snap-medical-exemption-form-checker/form-checker.ts": "8384b9c42abf89d17639a22404a09746d1db68f3841d99c697af27733aa85cbb",
-    "snap-medical-exemption-form-checker/form-checks.json": "903ecb93ae238c48066ded933fad1380657db1fd15373d4bf8030511be78a57f",
+    "snap-medical-exemption-form-checker/form-checks.json": "dab76df5fe788243f30f6279900c4e172b7273497a7cbf73ef50ef8a32c49382",
     "snap-medical-exemption-form-checker/offline-page.ts": "941379e1f92ab8f479031f1dd9fe3cdcdb7f43b9a32169481591341d86fed0fa",
     "tax-credits-and-benefits-screening/expected-results.json": "7dd0d15ea83ff99fdb9dad55ada4b3f00cf733c329b39faac02e768c767e9ce7",
     "tax-credits-and-benefits-screening/federal-tax-rules-2026.json": "af6a702888b143cffcb8109130e474dabe4d1ae0dedf94c314b1e58f7a1af110",

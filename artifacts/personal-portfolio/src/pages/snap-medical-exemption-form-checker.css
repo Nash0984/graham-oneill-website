@@ -1,118 +1,160 @@
-/* SNAP medical exemption form checker: GOV.UK question screens, a USWDS step indicator, the review of the form
-   beside the rule, and the printable model form. Content sits on the page between rules, with no boxes.
-   Each result is a word in a bordered label, so color never carries the meaning alone (WCAG 1.4.1). */
+/* SNAP medical exemption form checker. One question or one answer per screen, after the GOV.UK question page,
+   set to the shared round 2 spec for all three tools: Source Sans 3 inside the tool, an 8px spacing grid, a 40rem
+   step column, full-width answer rows, one thin step bar, and closed "What the rule says" tips. No boxes around
+   content; the only borders are on controls and the hairlines between answer rows. */
 
-/* Result labels */
-.checker-status { display: inline-block; padding: .05rem .55rem; border: 2px solid currentColor; border-radius: 999px; background: var(--surface); font-size: var(--text-sm); font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.form-checker { --step-width: 40rem; }
+.form-checker .tool-bar-name { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
+
+/* Type: Source Sans 3 everywhere in the tool; Source Serif 4 stays only on the start screen's h1. */
+.checker-screen, .checker-screen h1, .checker-screen h2, .checker-start h2 { font-family: var(--sans); }
+.checker-screen { max-width: var(--step-width); font-size: 1.125rem; line-height: 1.5; }
+.checker-screen h1 { margin: 0 0 1rem; font-size: 1.75rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.checker-screen h1:focus, .page-head h1:focus { outline: none; }
+.checker-screen h1:focus-visible, .page-head h1:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 40em) { .checker-screen h1 { font-size: 1.5rem; } }
+
+/* One 150ms fade of the step region when the visitor moves between steps; none when motion is reduced. */
+@media (prefers-reduced-motion: no-preference) {
+  .checker-screen.is-entering { animation: checker-fade 150ms ease-out; }
+}
+@keyframes checker-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Every interactive element: a 3px focus outline, 2px off. */
+.form-checker a:focus-visible, .form-checker button:focus-visible, .form-checker summary:focus-visible,
+.form-checker input:focus-visible, .form-checker textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Buttons: one 48px primary action per screen; secondary actions are underlined text links. */
+.form-checker .checker-primary { min-height: 48px; padding: 0 1.5rem; border-radius: 6px; font-size: 1.125rem; font-weight: 700; }
+.form-checker .checker-primary:hover { transform: none; }
+.checker-text-button { min-height: 48px; padding: 0 .5rem; border: 0; background: none; color: var(--link); font: inherit; font-size: 1.125rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.checker-text-button:hover { text-decoration-thickness: 2px; }
+
+/* Text links read as links: underlined, and thicker on hover. */
+.checker-screen a:not(.button), .checker-start a:not(.button), .checker-tip-panel a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.checker-screen a:not(.button):hover, .checker-start a:not(.button):hover { text-decoration-thickness: 2px; }
+
+/* Back link */
+.checker-back { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin: 0 0 1rem; color: var(--text); font-size: 1rem; }
+.checker-back::before { content: ""; width: .5rem; height: .5rem; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+
+/* Step indicator: "Step 2 of 6" over one 4px bar in equal segments. */
+.checker-steps { margin: 0 0 2rem; }
+.checker-steps-count { margin: 0 0 .5rem; color: var(--muted); font-size: .95rem; }
+.checker-steps-bar { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.checker-steps-bar li { flex: 1; max-width: none; height: 4px; background: var(--control-border); }
+.checker-steps-bar li.is-done { background: var(--ink); }
+.checker-steps-bar li.is-current { background: var(--accent); }
+
+/* Question: the h1 is the legend, then the hint, the tip, the answer rows, and Continue 2.5rem below. */
+.checker-fieldset { min-width: 0; margin: 0 0 2.5rem; padding: 0; border: 0; }
+.checker-legend { display: block; max-width: 100%; margin: 0; padding: 0; }
+.checker-hint { margin: 0 0 .5rem; color: var(--muted); font-size: 1rem; }
+.checker-options { display: grid; gap: .5rem; margin-top: 1.5rem; }
+.checker-option { display: flex; align-items: center; gap: 1rem; min-height: 56px; padding: .5rem 1rem; border: 2px solid var(--control-border); border-radius: 8px; background: var(--surface); font-size: 1.125rem; line-height: 1.35; cursor: pointer; }
+.checker-option:hover { background: var(--surface-2); }
+.checker-option:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.checker-option:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.checker-option input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.form-checker .checker-option input:focus-visible { outline: none; }
+.checker-or { margin: .5rem 0; font-size: 1rem; }
+
+/* Errors: the GOV.UK error summary at the top, and the message above the answers. */
+.checker-fieldset.has-error { padding-left: 1rem; border-left: 4px solid var(--accent); }
+.checker-error-message { margin: 1rem 0 0; color: var(--accent); font-weight: 700; }
+.checker-error-summary { margin: 0 0 2rem; padding: 1rem 0 .5rem; border-top: 4px solid var(--accent); border-bottom: 1px solid var(--rule); }
+.checker-error-summary:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+.checker-error-summary h2 { margin: 0 0 .5rem; font-size: 1.3rem; font-weight: 700; }
+.checker-error-summary ul { margin: 0 0 .5rem; padding: 0; list-style: none; }
+.checker-error-summary a { color: var(--accent); font-weight: 700; }
+
+/* Tips: a closed summary in link color with a 16px circled "i"; the opened panel set in from a 4px rule. */
+.checker-tip { margin: .5rem 0 0; font-size: 1rem; }
+.checker-tip > summary { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--link); font-size: 1rem; cursor: pointer; list-style: none; }
+.checker-tip > summary::-webkit-details-marker { display: none; }
+.checker-tip > summary::before { content: "i"; display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; border: 1.5px solid currentColor; border-radius: 50%; font-size: .7rem; font-weight: 700; line-height: 1; font-style: normal; }
+.checker-tip > summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.checker-tip-panel { margin: .5rem 0 1rem; padding: 0 0 0 1rem; border-left: 4px solid var(--rule); font-size: 1rem; }
+.checker-tip-panel p { margin: 0 0 .5rem; }
+.checker-quote { color: var(--muted); }
+.checker-cite { font-size: .95rem; }
+.checker-cite a, .checker-tip-panel a { display: inline-block; min-height: 24px; }
+
+/* Start screen */
+.checker-start-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 0 0 1rem; }
+.checker-start-actions a:not(.button) { font-size: 1.125rem; }
+.checker-private { margin: 0; color: var(--muted); font-size: .95rem; }
+.checker-byline { margin: .5rem 0 0; color: var(--muted); font-size: .95rem; }
+.checker-questions { max-width: var(--step-width); margin-top: 3rem; }
+.checker-questions h2 { margin: 0 0 .5rem; font-size: 1.3rem; font-weight: 700; }
+.checker-question { margin: 0; border-bottom: 1px solid var(--rule); }
+.checker-question > summary { width: 100%; font-weight: 700; }
+.checker-question > summary::before { content: ""; width: 0; height: 0; border-style: solid; border-width: .35rem 0 .35rem .55rem; border-color: transparent transparent transparent currentColor; border-radius: 0; }
+.checker-question[open] > summary::before { border-width: .55rem .35rem 0 .35rem; border-color: currentColor transparent transparent transparent; }
+.checker-terms { display: grid; gap: .5rem; margin: .5rem 0 1rem; }
+.checker-terms dt { font-weight: 700; }
+.checker-terms dd { margin: 0; }
+
+/* Answer screen: the lead figure, the one-line breakdown, the next step, then each part as a two-column row. */
+.checker-answer { margin: 0 0 1rem; }
+.checker-figure { display: block; font-size: 3rem; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.checker-figure-words { display: block; margin-top: .5rem; font-size: 1.5rem; font-weight: 700; }
+@media (max-width: 40em) { .checker-figure { font-size: 2.25rem; } .checker-figure-words { font-size: 1.3rem; } }
+.checker-summary { margin: 0 0 1rem; }
+.checker-next { margin: 0 0 1.5rem; font-weight: 700; }
+.checker-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 0 0 3rem; }
+.checker-actions a { font-size: 1.125rem; }
+.checker-review-title { margin: 0 0 .5rem; font-size: 1.3rem; font-weight: 700; }
+.checker-review { margin: 0 0 1rem; border-top: 1px solid var(--rule); }
+.checker-review-row { display: grid; gap: 0 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+@media (min-width: 40em) { .checker-review-row { grid-template-columns: 11rem minmax(0, 1fr); } }
+.checker-review-row dt { font-weight: 700; }
+.checker-review-row dd { margin: 0; }
+.checker-review-row dd > p { margin: .5rem 0 0; }
+.checker-row-links { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0 1.5rem; margin-top: .5rem; }
+.checker-row-links .checker-tip { margin: 0; }
+.checker-change { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Result labels: a word in a bordered label, each with its own border style, so color never carries the meaning alone. */
+.checker-status { display: inline-block; padding: 0 .5rem; border: 2px solid currentColor; border-radius: 6px; background: var(--surface); font-size: .95rem; font-weight: 700; line-height: 1.6; white-space: nowrap; }
 .checker-status-follows { color: var(--green); }
 .checker-status-asks-more { color: var(--rust); }
 .checker-status-leaves-out { color: var(--ochre); border-style: dashed; }
 .checker-status-mixed { color: var(--ink-2); border-style: dotted; }
 .checker-status-unsure { color: var(--muted); border-style: double; border-width: 3px; }
-.checker-key { display: grid; gap: .45rem; margin: 1.5rem 0 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.checker-key { display: grid; gap: .5rem; padding-left: 1rem; list-style: none; }
 
-/* Start screen */
-.checker-start h2 { margin-top: 0; font-size: var(--text-lg); }
-.checker-start p { max-width: var(--measure-narrow); margin: 0 0 1rem; }
-.checker-start-button { font-size: var(--text-base); padding-inline: 1.6rem; }
-.checker-questions h2 { margin: 0 0 .25rem; font-size: var(--text-lg); }
-.checker-question { border-bottom: 1px solid var(--rule); }
-.checker-question summary { display: flex; align-items: center; gap: .6rem; min-height: 44px; padding: .5rem 0; color: var(--link); font-weight: 700; cursor: pointer; list-style: none; }
-.checker-question summary::-webkit-details-marker { display: none; }
-.checker-question summary::before { content: ""; flex: none; border-style: solid; border-width: .4rem 0 .4rem .65rem; border-color: transparent transparent transparent currentColor; }
-.checker-question[open] > summary::before { border-width: .65rem .4rem 0 .4rem; border-color: currentColor transparent transparent transparent; }
-.checker-question summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.checker-question p { margin: 0 0 .5rem 1.25rem; font-size: var(--text-md); }
-.checker-question a { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 .25rem 1.25rem; font-weight: 700; }
-.checker-terms { display: grid; gap: .6rem; margin: .25rem 0 .75rem; }
-.checker-terms dt { font-weight: 700; }
-.checker-terms dd { margin: 0; }
-
-/* Question screens, after the GOV.UK question page: Back link, progress, the question as the H1, hint, answers. */
-.checker-screen { max-width: 48rem; }
-.checker-review-screen { max-width: 72rem; }
-.checker-back { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: var(--text); font-size: var(--text-md); text-underline-offset: .2em; }
-.checker-back::before { content: ""; width: .5rem; height: .5rem; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
-.checker-caption { display: block; margin: 0 0 .35rem; color: var(--muted); font-size: var(--text-base); font-weight: 400; font-family: var(--sans); }
-.checker-screen h1, .checker-legend h1 { margin: 0 0 1rem; font-size: clamp(1.6rem, 4vw, 2.25rem); line-height: 1.2; }
-.checker-screen h1:focus, .page-head h1:focus { outline: none; }
-.checker-screen h1:focus-visible, .page-head h1:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-.checker-fieldset { min-width: 0; margin: 0 0 1.5rem; padding: 0; border: 0; }
-.checker-legend { display: block; max-width: 100%; margin: 0; padding: 0; }
-.checker-hint { max-width: var(--measure-narrow); margin: 0 0 1rem; color: var(--muted); }
-.checker-options { display: grid; gap: .5rem; }
-.checker-option { display: flex; align-items: flex-start; gap: .75rem; }
-.checker-option input { flex: none; width: 2.25rem; height: 2.25rem; margin: 0; accent-color: var(--ink); cursor: pointer; }
-.checker-option label { padding: .35rem 0; font-size: var(--text-base); cursor: pointer; }
-.checker-or { margin: .25rem 0 .25rem .75rem; font-size: var(--text-base); }
-.checker-fieldset.has-error { padding-left: 1rem; border-left: 5px solid var(--accent); }
-.checker-error-message { margin: 0 0 .75rem; color: var(--accent); font-weight: 700; }
-.checker-error-summary { max-width: var(--measure-narrow); margin: 0 0 1.5rem; padding: 1rem 0 .25rem; border-top: 5px solid var(--accent); border-bottom: 1px solid var(--rule); }
-.checker-error-summary:focus { outline: 3px solid var(--focus); outline-offset: 3px; }
-.checker-error-summary h2 { margin: 0 0 .5rem; font-size: var(--text-lg); }
-.checker-error-summary ul { margin: 0 0 .75rem; padding: 0; list-style: none; }
-.checker-error-summary a { color: var(--accent); font-weight: 700; }
-.checker-rule { max-width: 44rem; }
-.checker-quote { margin: .5rem 0; padding: 0; color: var(--muted); font-family: var(--serif); font-size: var(--text-md); }
-.checker-cite { margin: .25rem 0 0; font-size: var(--text-sm); }
-
-/* USWDS step indicator: segments that fill as the visitor moves on, and "Step 2 of 7" in words. */
-.checker-steps { margin: .75rem 0 1.5rem; }
-.checker-steps-segments { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.checker-steps-segment { flex: 1; max-width: none; padding-top: .9rem; border-top: .5rem solid var(--rule); font-size: var(--text-sm); color: var(--muted); }
-.checker-steps-segment.is-complete { border-top-color: var(--ink); color: var(--text); }
-.checker-steps-segment.is-current { border-top-color: var(--focus); color: var(--focus); font-weight: 700; }
-.checker-steps-label { display: block; padding-right: .5rem; line-height: 1.25; }
-.checker-steps-count { margin: .75rem 0 0; font-size: var(--text-md); font-weight: 700; }
-@media (max-width: 48em) {
-  .checker-steps-segment { padding-top: 0; }
-  .checker-steps-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
-@media (min-width: 48em) { .checker-steps-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
-
-/* Review: each part of the form on the left, the rule in a margin column on the right, like a marked-up draft. */
-.checker-summary { max-width: var(--measure-narrow); margin: 0 0 .75rem; font-size: var(--text-lg); font-weight: 700; }
-.checker-review-note { margin: 0 0 1.5rem; color: var(--muted); }
-.checker-review { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--text); }
-.checker-review-row { display: grid; gap: .75rem 2.5rem; max-width: none; padding: 1.1rem 0 1.25rem; border-bottom: 1px solid var(--rule); }
-@media (min-width: 48em) { .checker-review-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-.checker-review-form h2 { margin: 0 0 .4rem; font-size: var(--text-lg); }
-.checker-review-form p { margin: .5rem 0; }
-.checker-change { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
-.checker-review-rule { font-size: var(--text-md); }
-@media (min-width: 48em) { .checker-review-rule { padding-left: 1.25rem; border-left: 1px solid var(--rule); } }
-.checker-review-rule p { margin: 0 0 .4rem; }
-.checker-review-rule-title { color: var(--muted); font-size: var(--text-sm); font-weight: 700; }
-.checker-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin: 1.75rem 0 .5rem; }
-.checker-again { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
-.checker-private { color: var(--muted); font-size: var(--text-sm); }
-
-/* Model form: a sheet with a heavy top rule, printed alone on one Letter page. */
-.checker-intro { max-width: var(--measure-narrow); }
-.model-form { max-width: 48rem; margin-top: 1.5rem; padding: 1rem 0 1.25rem; border-top: 6px solid var(--ink); border-bottom: 2px solid var(--ink); }
-.model-form h2 { margin: 0 0 .5rem; font-size: 1.35rem; }
-.model-form-note { margin: 0 0 1rem; padding: .6rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-weight: 700; }
+/* Model form: the printable sheet, with 48px fields on screen. */
+.checker-intro { margin: 0 0 1.5rem; }
+.model-form { margin-top: 1rem; padding: 1rem 0 1.5rem; border-top: 4px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.model-form h2 { margin: 0 0 .5rem; font-size: 1.3rem; font-weight: 700; }
+.model-form-note { margin: 0 0 1rem; padding: .5rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-weight: 700; }
 .model-form fieldset { min-width: 0; margin: 1rem 0; padding: 0; border: 0; }
 .model-form legend { padding: 0; font-weight: 700; }
-.model-form-choices { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.model-form-choices { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .model-form-list { display: grid; gap: 0; }
 .model-form-choices label, .model-form-list label { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; }
-.model-form input[type="radio"], .model-form input[type="checkbox"] { width: 1.25rem; height: 1.25rem; accent-color: var(--ink); flex: none; }
-.model-form-pair { display: grid; gap: .75rem 1.25rem; }
+.model-form input[type="radio"], .model-form input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--ink); flex: none; }
+.model-form-pair { display: grid; gap: 0 1.5rem; }
 @media (min-width: 40em) { .model-form-pair { grid-template-columns: 1fr 1fr; } }
-.model-form-field { display: grid; gap: .3rem; margin: .75rem 0; }
+.model-form-field { display: grid; gap: .5rem; margin: 1rem 0; }
 .model-form-field label { font-weight: 700; }
-.model-form input:not([type]), .model-form textarea { width: 100%; min-height: 44px; padding: .4rem .6rem; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--control-border); border-radius: 6px; }
-.model-form-signature { display: flex; align-items: flex-end; gap: .75rem; margin: 1.25rem 0 .5rem; font-weight: 700; }
+.model-form-hint { color: var(--muted); font-size: 1rem; }
+.model-form input:not([type]), .model-form textarea { width: 100%; min-height: 48px; padding: .5rem; font: inherit; font-size: 1.125rem; color: var(--text); background: var(--surface); border: 2px solid var(--control-border); border-radius: 6px; }
+.model-form-signature { display: flex; align-items: flex-end; gap: 1rem; margin: 1.5rem 0 .5rem; font-weight: 700; }
 .model-form-signature span { flex: 1; min-height: 2rem; border-bottom: 1px solid var(--text); }
-.model-form-footer { margin: .75rem 0 0; color: var(--muted); font-size: var(--text-sm); }
-.model-form-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 0; }
+.model-form-footer { margin: 1rem 0 0; color: var(--muted); font-size: .95rem; }
+.model-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 1.5rem 0 0; }
+.model-form-step .checker-tip .tool-table { font-size: 1rem; }
 
 @media print {
-  .form-checker .tool-about, .checker-back, .checker-steps, .checker-caption, .checker-key, .checker-review-note { display: none !important; }
+  .form-checker .tool-about, .checker-back, .checker-steps, .checker-review-title, .checker-tip > summary { display: none !important; }
+  .checker-screen { max-width: none; }
+  .checker-figure { font-size: 20pt; }
+  .checker-figure-words { font-size: 13pt; }
+  .checker-review-row { grid-template-columns: 9rem 1fr; break-inside: avoid; padding: 6pt 0; }
+  .checker-tip-panel { margin: 4pt 0 0; border-left: 1px solid #000; }
   .form-checker[data-screen="model-form"] .model-form-step > :not(.model-form) { display: none !important; }
-  .checker-review-row { grid-template-columns: 1fr 1fr; break-inside: avoid; padding: 6pt 0; }
-  .checker-review-rule { padding-left: 8pt; border-left: 1px solid #000; }
   .model-form { max-width: none; margin: 0; padding: 0; border: 0; font-size: 9pt; line-height: 1.25; }
   .model-form h2 { font-size: 14pt; }
   .model-form-note { padding: 4pt 0; }
@@ -120,8 +162,8 @@
   .model-form-choices label, .model-form-list label { min-height: 0; }
   .model-form-list { grid-template-columns: 1fr 1fr; gap: 0 1rem; }
   .model-form input[type="radio"], .model-form input[type="checkbox"] { width: .9rem; height: .9rem; }
-  .model-form-field { margin: 4pt 0; }
-  .model-form input:not([type]), .model-form textarea { min-height: 0; padding: 2pt 0; border: 0; border-bottom: 1px solid #000; border-radius: 0; }
+  .model-form-field { margin: 4pt 0; gap: 2pt; }
+  .model-form input:not([type]), .model-form textarea { min-height: 0; padding: 2pt 0; border: 0; border-bottom: 1px solid #000; border-radius: 0; font-size: 9pt; }
   .model-form textarea { height: 2.4em; }
   @page { size: letter; margin: .5in; }
 }
