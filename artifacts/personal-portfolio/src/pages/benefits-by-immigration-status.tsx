@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from 'react';
 import { Link } from 'wouter';
-import { SourceLink, ToolNotice } from '@/components/tool-parts';
+import { SourceLink, ToolAbout, ToolBar, ToolFacts } from '@/components/tool-parts';
 import CROSSWALK from '@/tools/benefits-by-immigration-status/crosswalk.json' with { type: 'json' };
 import sampleDocuments from '@/tools/benefits-by-immigration-status/sample-documents.jpg';
 
@@ -144,142 +144,154 @@ export default function BenefitsByImmigrationStatus() {
   const lookUp = (typed: string) => {
     const matches = statusesForCode(typed);
     setCodeMatches(matches);
-    if (matches.length === 1) setPick({ kind: 'status', id: matches[0].id });
+    if (matches.length === 1) pickAndShow({ kind: 'status', id: matches[0].id });
   };
 
   const programIndex = pick?.kind === 'program' ? PROGRAMS.findIndex((program) => program.id === pick.id) : -1;
 
   return (
-    <>
+    <div className="tool-page">
+      <ToolBar
+        name="Benefits by immigration status"
+        links={[
+          { href: '#status-pick-title', label: 'Look up a card' },
+          { href: '#status-grid-title', label: 'All statuses and programs' },
+          { href: '#status-rules-title', label: 'What each program checks' },
+          { href: '#tool-about-title', label: 'How it works' },
+        ]}
+      />
       <header className="page-head">
         <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
         <h1>Benefits by immigration status</h1>
         <p className="lede">
-          Have a green card, I-94 or work permit in front of you? Type the code on it and see which of 18 federal
-          benefits that person can get since H.R. 1.
+          Type the code from a green card, work permit or I-94. See which of 18 federal benefits that person can get
+          since H.R. 1, and the law behind each answer.
         </p>
-        <p>
-          Caseworkers, benefits navigators and volunteer tax preparers read these codes by hand. Since 2025, one card can
-          mean a dozen different answers. I checked every answer against its law, rule or court order on {AS_OF}.
-        </p>
-        <ol className="status-steps">
-          <li>Find the code on the card. The red boxes below show where it is.</li>
-          <li>Type the code, or pick a status or a program.</li>
-          <li>Read the answers. Each program links to the law behind it.</li>
-        </ol>
-        <ToolNotice>
-          This is general information on federal rules as of {AS_OF}. It is not legal advice or a benefits decision.
-          States add their own rules for TANF and some health coverage.
-          Line 8 of Schedule 3-A is a proposed IRS rule, not a final one. Nothing you type leaves this browser.
-        </ToolNotice>
+        <ToolFacts
+          facts={[
+            { term: 'Checked', detail: `Against each law, rule or court order on ${AS_OF}` },
+            { term: 'Covers', detail: `${STATUSES.length} statuses and ${PROGRAMS.length} federal programs` },
+            { term: 'Leaves out', detail: 'State rules for TANF and some health coverage' },
+            { term: 'Your entries', detail: 'Stay in this browser' },
+          ]}
+        />
       </header>
 
-      <figure className="status-documents">
-        <img
-          src={sampleDocuments}
-          width={1600}
-          height={500}
-          alt="USCIS sample green card and work permit with the Category code boxed in red, and a sample I-94 with the Class of Admission line boxed in red"
-          data-testid="img-sample-documents"
-        />
-        <figcaption>
-          USCIS’s own samples from the <a href={M274}>Handbook for Employers (M-274), section 13.1</a>, with a made-up
-          bearer. The red boxes are added. Codes come from the <a href={SAVE}>USCIS SAVE list</a>,{' '}
-          <a href={CODES}>8 CFR 274a.12</a> and <a href={NEW_YORK_DESK_AID}>New York’s desk aid</a>.
-        </figcaption>
-      </figure>
-
-      <section className="status-pickers" aria-labelledby="status-pick-title">
-        <h2 id="status-pick-title">Look up a card</h2>
-        <form
-          className="status-code-form"
-          onSubmit={(event) => {
-            event.preventDefault();
-            lookUp(code);
-          }}
-        >
-          <label htmlFor={codeField}>Code on the card</label>
-          <p className="status-hint" id={codeHint}>For example C11, A05, CU6 or CFA/FSM. Upper or lower case both work.</p>
-          <div className="status-code-row">
-            <input
-              id={codeField}
-              aria-describedby={codeHint}
-              value={code}
-              onChange={(event) => setCode(event.target.value)}
-              autoComplete="off"
-              autoCapitalize="characters"
-              spellCheck={false}
-              data-testid="input-code"
-            />
-            <button type="submit" className="button" data-testid="button-code-lookup">Look up</button>
-          </div>
-        </form>
-        <div aria-live="polite" data-testid="text-code-result">
-          {codeMatches === null ? null : code.trim() === '' ? (
-            <p className="status-code-message">Type the code first. The red boxes above show where it is on each card.</p>
-          ) : codeMatches.length === 0 ? (
-            <p className="status-code-message">
-              No status on this page uses the code “{code.trim()}.” Check the code against the red boxes above, or pick
-              the status from the list below.
-            </p>
-          ) : codeMatches.length === 1 ? (
-            <p className="status-code-message">
-              “{code.trim().toUpperCase()}” is {codeMatches[0].name}. The answers are below.
-            </p>
-          ) : (
-            <div className="status-code-message">
-              <p>“{code.trim().toUpperCase()}” fits {codeMatches.length} statuses. Check the person’s other papers, then choose one:</p>
-              <ul className="status-code-choices">
-                {codeMatches.map((status) => (
-                  <li key={status.id}>
-                    <button type="button" className="button secondary" onClick={() => setPick({ kind: 'status', id: status.id })} data-testid={`button-code-choice-${status.id}`}>
-                      {status.name}
-                    </button>
-                  </li>
-                ))}
-              </ul>
+      <div className="tool-workspace">
+        <section className="status-pickers" aria-labelledby="status-pick-title">
+          <h2 id="status-pick-title">Look up a card</h2>
+          <form
+            className="status-code-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              lookUp(code);
+            }}
+          >
+            <label htmlFor={codeField}>Code on the card</label>
+            <p className="status-hint" id={codeHint}>For example C11, A05, CU6 or CFA/FSM. Upper or lower case both work.</p>
+            <div className="status-code-row">
+              <input
+                id={codeField}
+                aria-describedby={codeHint}
+                value={code}
+                onChange={(event) => setCode(event.target.value)}
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                data-testid="input-code"
+              />
+              <button type="submit" className="button" data-testid="button-code-lookup">Look up</button>
             </div>
-          )}
-        </div>
+          </form>
+          <div aria-live="polite" data-testid="text-code-result">
+            {codeMatches === null ? null : code.trim() === '' ? (
+              <p className="status-code-message">Type the code first. The picture below shows where it is on each card.</p>
+            ) : codeMatches.length === 0 ? (
+              <p className="status-code-message">
+                No status on this page uses the code “{code.trim()}.” Check the code against the picture below, or
+                pick the status from the list.
+              </p>
+            ) : codeMatches.length === 1 ? (
+              <p className="status-code-message">“{code.trim().toUpperCase()}” is {codeMatches[0].name}.</p>
+            ) : (
+              <div className="status-code-message">
+                <p>“{code.trim().toUpperCase()}” fits {codeMatches.length} statuses. Check the person’s other papers, then choose one:</p>
+                <ul className="status-code-choices">
+                  {codeMatches.map((status) => (
+                    <li key={status.id}>
+                      <button type="button" className="button secondary" onClick={() => pickAndShow({ kind: 'status', id: status.id })} data-testid={`button-code-choice-${status.id}`}>
+                        {status.name}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
 
-        <p className="status-or">Or pick from a list:</p>
-        <div className="status-picker-row">
-          <label htmlFor={statusPicker}>
-            Status
-            <select
-              id={statusPicker}
-              value={pick?.kind === 'status' ? pick.id : ''}
-              onChange={(event) => event.target.value && setPick({ kind: 'status', id: event.target.value })}
-              data-testid="select-status"
-            >
-              <option value="">Choose a status</option>
-              {STATUSES.map((status) => <option key={status.id} value={status.id}>{status.name}</option>)}
-            </select>
-          </label>
-          <label htmlFor={programPicker}>
-            Program
-            <select
-              id={programPicker}
-              value={pick?.kind === 'program' ? pick.id : ''}
-              onChange={(event) => event.target.value && setPick({ kind: 'program', id: event.target.value })}
-              data-testid="select-program"
-            >
-              <option value="">Choose a program</option>
-              {PROGRAMS.map((program) => <option key={program.id} value={program.id}>{program.name}</option>)}
-            </select>
-          </label>
-        </div>
-        <div className="status-detail" aria-live="polite" data-testid="panel-detail" ref={detailRef}>
+          <details className="status-where" open>
+            <summary>Where is the code on the card?</summary>
+            <figure className="status-documents">
+              <a href={sampleDocuments} className="status-documents-link">
+                <img
+                  src={sampleDocuments}
+                  width={1600}
+                  height={500}
+                  alt="USCIS sample green card and work permit with the Category code boxed in red, and a sample I-94 with the Class of Admission line boxed in red"
+                  data-testid="img-sample-documents"
+                />
+                <span className="sr-only">Open the picture full size</span>
+              </a>
+              <figcaption>
+                Green card and work permit: the code is under <strong>Category</strong>. I-94: it is the{' '}
+                <strong>Class of Admission</strong>. Select the picture to open it full size. These are USCIS’s own
+                samples from the <a href={M274}>Handbook for Employers (M-274), section 13.1</a>, with a made-up bearer
+                and red boxes added. Codes come from the <a href={SAVE}>USCIS SAVE list</a>, <a href={CODES}>8 CFR 274a.12</a>{' '}
+                and <a href={NEW_YORK_DESK_AID}>New York’s desk aid</a>.
+              </figcaption>
+            </figure>
+          </details>
+
+          <p className="status-or">No card at hand? Pick from a list.</p>
+          <div className="status-picker-row">
+            <label htmlFor={statusPicker}>
+              Status
+              <select
+                id={statusPicker}
+                value={pick?.kind === 'status' ? pick.id : ''}
+                onChange={(event) => event.target.value && pickAndShow({ kind: 'status', id: event.target.value })}
+                data-testid="select-status"
+              >
+                <option value="">Choose a status</option>
+                {STATUSES.map((status) => <option key={status.id} value={status.id}>{status.name}</option>)}
+              </select>
+            </label>
+            <label htmlFor={programPicker}>
+              Program
+              <select
+                id={programPicker}
+                value={pick?.kind === 'program' ? pick.id : ''}
+                onChange={(event) => event.target.value && pickAndShow({ kind: 'program', id: event.target.value })}
+                data-testid="select-program"
+              >
+                <option value="">Choose a program</option>
+                {PROGRAMS.map((program) => <option key={program.id} value={program.id}>{program.name}</option>)}
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <aside className="tool-answer status-detail" aria-live="polite" aria-label="Answers" tabIndex={0} data-testid="panel-detail" ref={detailRef}>
           {pick ? (
             <Detail pick={pick} />
           ) : (
             <>
               <h3 data-testid="text-detail-title">The answers show here</h3>
-              <p>Type a code or pick a status or a program above. To see how it works, try one of these:</p>
+              <p>Type a code, or pick a status or a program. To see how it works, try one of these:</p>
               <ul className="status-code-choices">
                 {EXAMPLES.map((example) => (
                   <li key={example.id}>
-                    <button type="button" className="button secondary" onClick={() => setPick({ kind: 'status', id: example.id })} data-testid={`button-example-${example.id}`}>
+                    <button type="button" className="button secondary" onClick={() => pickAndShow({ kind: 'status', id: example.id })} data-testid={`button-example-${example.id}`}>
                       {example.label}
                     </button>
                   </li>
@@ -287,24 +299,13 @@ export default function BenefitsByImmigrationStatus() {
               </ul>
             </>
           )}
-        </div>
-      </section>
+          <p className="tool-answer-note">
+            General information on federal rules as of {AS_OF}, not legal advice or a benefits decision. Line 8 of
+            Schedule 3-A is a proposed IRS rule, not a final one.
+          </p>
+        </aside>
+      </div>
 
-      <details className="status-words">
-        <summary>Words used on this page</summary>
-        <dl>
-          <dt>Green card holder (LPR)</dt>
-          <dd>A lawful permanent resident. The category code on the green card shows how the person got it.</dd>
-          <dt>Qualified alien</dt>
-          <dd>The federal law’s name for the groups that can get most federal benefits, listed in <a href={QUALIFIED}>8 U.S.C. 1641</a>.</dd>
-          <dt>Five-year wait</dt>
-          <dd>Many green card holders must wait five years from the day they got that status, under <a href={FIVE_YEAR}>8 U.S.C. 1613</a>.</dd>
-          <dt>SAVE</dt>
-          <dd>The <a href={SAVE}>USCIS system</a> agencies use to check a person’s immigration status. A card’s date alone does not settle it.</dd>
-          <dt>H.R. 1</dt>
-          <dd>The law signed July 4, 2025, <a href={HR1}>Public Law 119-21</a>. It changed who can get SNAP, Medicaid, Medicare and some tax credits.</dd>
-        </dl>
-      </details>
       <section aria-labelledby="status-grid-title">
         <h2 id="status-grid-title">All statuses and programs</h2>
         <ul className="status-key" aria-label="What each mark means">
@@ -389,6 +390,37 @@ export default function BenefitsByImmigrationStatus() {
           ))}
         </ul>
       </section>
-    </>
+
+      <ToolAbout>
+        <h3>Use it with clients</h3>
+        <ul>
+          <li>Ask to see the card. The code is on the front, under Category, or on the I-94 as the Class of Admission.</li>
+          <li>The agency decides after it checks status in SAVE. A card’s date alone does not settle it.</li>
+          <li>Where an answer reads “Some people or some places” or “Not settled,” send the person to the agency or a legal aid office.</li>
+          <li>Printing this page prints the full grid on paper, for an outreach table or a desk.</li>
+        </ul>
+        <h3>How the answers are checked</h3>
+        <ul>
+          <li>Each program’s answer comes from its statute, regulation, agency notice or court order, linked under “What each program checks.”</li>
+          <li>Tests check that every source is a government page, the Cornell law library or a court record, and that every code a status lists appears on the page.</li>
+          <li>When a rule changes, the answer changes only after the source is read again, with a new “checked” date.</li>
+        </ul>
+        <details>
+          <summary>Words used on this page</summary>
+          <dl>
+          <dt>Green card holder (LPR)</dt>
+          <dd>A lawful permanent resident. The category code on the green card shows how the person got it.</dd>
+          <dt>Qualified alien</dt>
+          <dd>The federal law’s name for the groups that can get most federal benefits, listed in <a href={QUALIFIED}>8 U.S.C. 1641</a>.</dd>
+          <dt>Five-year wait</dt>
+          <dd>Many green card holders must wait five years from the day they got that status, under <a href={FIVE_YEAR}>8 U.S.C. 1613</a>.</dd>
+          <dt>SAVE</dt>
+          <dd>The <a href={SAVE}>USCIS system</a> agencies use to check a person’s immigration status. A card’s date alone does not settle it.</dd>
+          <dt>H.R. 1</dt>
+          <dd>The law signed July 4, 2025, <a href={HR1}>Public Law 119-21</a>. It changed who can get SNAP, Medicaid, Medicare and some tax credits.</dd>
+          </dl>
+      </details>
+      </ToolAbout>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from 'react';
 import { Link } from 'wouter';
-import { Choice, SourceLink, StepHeading, ToolNotice } from '@/components/tool-parts';
+import { Choice, SourceLink, StepHeading, ToolAbout, ToolBar, ToolFacts } from '@/components/tool-parts';
 import {
   AUDIENCES,
   CHECKED_ON,
@@ -45,95 +45,61 @@ export default function SnapMedicalExemptionFormChecker() {
   };
 
   return (
-    <div className="form-checker">
+    <div className="form-checker tool-page">
+      <ToolBar
+        name="SNAP medical exemption form checker"
+        links={[...STEPS.map((step, index) => ({ href: `#step-${index + 1}`, label: `${index + 1}. ${step}` })), { href: '#compare-title', label: 'Compare all six' }, { href: '#tool-about-title', label: 'How it works' }]}
+      />
       <header className="page-head">
         <p className="eyebrow"><Link href="/tools">Tools</Link></p>
         <h1>SNAP medical exemption form checker</h1>
         <p className="lede">
-          Check whether a SNAP medical exemption form asks for more than the federal rule. Then look at a model form
-          that asks only what the rule asks.
+          Pick an agency’s SNAP medical exemption form. See where it asks for more than the federal rule, then fill in
+          a one-page model form that asks only what the rule asks.
         </p>
-        <ToolNotice>
-          I read six agency forms and the rule, <SourceLink source={{ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url }} />,
-          on their official pages on {longDate(CHECKED_ON)}. Six forms is a sample, not every agency. To use this with no
-          internet, <a href={OFFLINE_URL} download data-testid="link-offline-copy">save it as one file</a>.
-        </ToolNotice>
+        <ToolFacts
+          facts={[
+            { term: 'Checked', detail: <>Six agency forms and <SourceLink source={{ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url }} />, on {longDate(CHECKED_ON)}</> },
+            { term: 'Covers', detail: FORMS.map((entry) => entry.short).join(', ') },
+            { term: 'Leaves out', detail: 'Other agencies’ forms. Six forms is a sample.' },
+            { term: 'No internet', detail: <a href={OFFLINE_URL} download data-testid="link-offline-copy">Save the checker as one file</a> },
+          ]}
+        />
       </header>
-
-      <section className="checker-start" aria-labelledby="start-title">
-        <h2 id="start-title">What do you need?</h2>
-        <ul className="checker-audiences">
-          {AUDIENCES.map((audience) => (
-            <li key={audience.id} className="checker-audience" data-testid={`card-audience-${audience.id}`}>
-              <h3>{audience.who}</h3>
-              <p>{audience.answer}</p>
-              <a href={`#${audience.target}`}>{audience.link}</a>
-            </li>
-          ))}
-        </ul>
-        <details className="checker-glossary">
-          <summary>Words used on this page</summary>
-          <dl>
-            {GLOSSARY.map((entry) => (
-              <div key={entry.term}>
-                <dt>{entry.term}</dt>
-                <dd>
-                  {entry.meaning}
-                  {entry.source ? <> (<SourceLink source={SOURCES[entry.source as SourceKey]} />)</> : null}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </details>
-      </section>
-
-      <ol className="screen-path" aria-label="Steps">
-        {STEPS.map((step, index) => (
-          <li key={step}><span className="screen-number" aria-hidden="true">{index + 1}</span>{step}</li>
-        ))}
-      </ol>
 
       <section className="screen-step" aria-labelledby="step-1">
         <StepHeading id="step-1" number={1}>Pick a form</StepHeading>
-        <p>
-          A 2025 federal law changed the exceptions to SNAP’s 3-month time limit. People whose health keeps them from
-          working are still on the list. Homeless people, veterans and former foster youth are not (
-          <SourceLink source={SOURCES.timeLimit} />). The rule lets a worker decide a clear case with no form, but only{' '}
-          {obviousOnForm.join(' and ')} says so on its form.
-        </p>
-        <Choice<string>
-          label="Agency form"
-          options={FORMS.map((entry) => ({ value: entry.id, label: entry.short }))}
-          value={form.id}
-          onChange={setFormId}
-          testId="button-form"
-        />
-        <div className="checker-overview" role="region" aria-labelledby="overview-caption" tabIndex={0}>
-          <table className="checker-grid">
-            <caption id="overview-caption">All six forms at a glance. Pick a form’s name to see its details.</caption>
-            <thead>
-              <tr>
-                <th scope="col">Form</th>
-                {CHECKS.map((check) => <th key={check.id} scope="col">{check.name}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {FORMS.map((entry) => (
-                <tr key={entry.id} className={entry.id === form.id ? 'is-picked' : undefined}>
-                  <th scope="row">
-                    <button type="button" className="checker-grid-pick" aria-current={entry.id === form.id ? 'true' : undefined} onClick={() => { pickAndShow(entry.id); }} data-testid={`button-grid-${entry.id}`}>
-                      {entry.short}
-                    </button>
-                  </th>
-                  {CHECKS.map((check) => <td key={check.id} data-label={check.name}><StatusLabel status={entry.results[check.id].status} /></td>)}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="tool-workspace">
+          <div>
+            <Choice<string>
+              label="Agency form"
+              options={FORMS.map((entry) => ({ value: entry.id, label: entry.short }))}
+              value={form.id}
+              onChange={setFormId}
+              testId="button-form"
+            />
+            <p className="checker-picked" aria-live="polite">
+              <strong>{form.short}: {form.name}.</strong> {summarize(form)}{' '}
+              <a href="#step-2">See each check</a>
+            </p>
+            <p className="checker-context">
+              A 2025 federal law changed the exceptions to SNAP’s 3-month time limit. People whose health keeps them
+              from working are still on the list. Homeless people, veterans and former foster youth are not (
+              <SourceLink source={SOURCES.timeLimit} />). The rule lets a worker decide a clear case with no form, but
+              only {obviousOnForm.join(' and ')} says so on its form.
+            </p>
+          </div>
+          <aside className="tool-answer checker-questions" aria-labelledby="questions-title">
+            <h2 id="questions-title">Common questions</h2>
+            {AUDIENCES.map((audience) => (
+              <details key={audience.id} className="checker-question" data-testid={`card-audience-${audience.id}`}>
+                <summary>{audience.who}</summary>
+                <p>{audience.answer}</p>
+                <a href={`#${audience.target}`}>{audience.link}</a>
+              </details>
+            ))}
+          </aside>
         </div>
-        <ul className="checker-key" aria-label="What each result means">
-          {STATUSES.map((status) => <li key={status}><StatusLabel status={status} /> {STATUS_MEANINGS[status]}</li>)}
-        </ul>
       </section>
 
       <section className="screen-step" aria-labelledby="step-2">
@@ -143,7 +109,7 @@ export default function SnapMedicalExemptionFormChecker() {
           {form.agency}. Revised {form.revised}. <SourceLink source={{ label: 'Read the form', url: form.url }} />
           {form.also.map((source) => <span key={source.url}>; <SourceLink source={source} /></span>)}.
         </p>
-        <p className="screen-result" aria-live="polite" data-testid="text-form-summary">{summarize(form)}</p>
+        <p className="screen-result" data-testid="text-form-summary">{summarize(form)}</p>
         <table className="tool-table checker-table">
           <caption className="sr-only">{form.short} compared with the federal rule, one check at a time</caption>
           <thead>
@@ -171,6 +137,36 @@ export default function SnapMedicalExemptionFormChecker() {
             })}
           </tbody>
         </table>
+      </section>
+
+      <section className="screen-step" aria-labelledby="compare-title">
+        <h2 id="compare-title">Compare all six forms</h2>
+        <div className="checker-overview" role="region" aria-labelledby="overview-caption" tabIndex={0}>
+          <table className="checker-grid">
+            <caption id="overview-caption">Six forms, six checks. Pick a form’s name to see its details in step 2.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Form</th>
+                {CHECKS.map((check) => <th key={check.id} scope="col">{check.name}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {FORMS.map((entry) => (
+                <tr key={entry.id} className={entry.id === form.id ? 'is-picked' : undefined}>
+                  <th scope="row">
+                    <button type="button" className="checker-grid-pick" aria-current={entry.id === form.id ? 'true' : undefined} onClick={() => { pickAndShow(entry.id); }} data-testid={`button-grid-${entry.id}`}>
+                      {entry.short}
+                    </button>
+                  </th>
+                  {CHECKS.map((check) => <td key={check.id} data-label={check.name}><StatusLabel status={entry.results[check.id].status} /></td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ul className="checker-key" aria-label="What each result means">
+          {STATUSES.map((status) => <li key={status}><StatusLabel status={status} /> {STATUS_MEANINGS[status]}</li>)}
+        </ul>
       </section>
 
       <section className="screen-step model-form-step" aria-labelledby="step-3">
@@ -257,6 +253,40 @@ export default function SnapMedicalExemptionFormChecker() {
           </ul>
         </details>
       </section>
+
+      <ToolAbout>
+        <h3>Use it with clients</h3>
+        <ul>
+          <li>Ask the worker first. If it is clear the person cannot work, the rule lets the agency exempt them with no form.</li>
+          <li>Print the model form for a doctor, nurse, physician assistant, psychologist or social worker to fill in. The agency decides which forms it takes.</li>
+          <li>At an outreach table with no internet, use the <a href={OFFLINE_URL} download>one-file copy</a>. It holds every form, check and source.</li>
+        </ul>
+        <h3>For agency staff who write the form</h3>
+        <p>
+          Pick the form closest to yours and read each check against the rule’s own words. The model form shows one
+          way to ask only what the rule asks, with the reason and source for each part under “Why each part of the
+          form is there.”
+        </p>
+        <h3>How the results are checked</h3>
+        <ul>
+          <li>I read each form and the rule on their official pages on {longDate(CHECKED_ON)}. A result changes only after the form is read again.</li>
+          <li>Tests check that every link goes to an official page and that the model form prints on one Letter page.</li>
+        </ul>
+        <details>
+          <summary>Words used on this page</summary>
+          <dl className="checker-terms">
+            {GLOSSARY.map((entry) => (
+              <div key={entry.term}>
+                <dt>{entry.term}</dt>
+                <dd>
+                  {entry.meaning}
+                  {entry.source ? <> (<SourceLink source={SOURCES[entry.source as SourceKey]} />)</> : null}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      </ToolAbout>
     </div>
   );
 }

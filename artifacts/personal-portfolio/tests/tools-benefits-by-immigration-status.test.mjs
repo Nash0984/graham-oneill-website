@@ -53,7 +53,7 @@ test('the page labels the proposed rule, credits the USCIS samples and is listed
   assert.match(page, /proposed IRS rule, not a final/);
   assert.match(page, /Handbook for Employers \(M-274\), section 13\.1/);
   assert.match(page, /not legal advice or a benefits decision/);
-  assert.match(tools, /href="\/tools\/benefits-by-immigration-status"/);
+  assert.match(tools, /href: '\/tools\/benefits-by-immigration-status'/);
   assert.match(sitemap, /tools\/benefits-by-immigration-status/);
   assert.ok(statSync(new URL('../src/tools/benefits-by-immigration-status/sample-documents.jpg', import.meta.url)).size < 200_000);
   assert.doesNotMatch(JSON.stringify(crosswalk) + page, /Maryland|synthetic/i);

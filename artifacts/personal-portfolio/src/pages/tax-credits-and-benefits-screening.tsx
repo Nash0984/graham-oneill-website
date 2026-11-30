@@ -1,6 +1,6 @@
 import { useId, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'wouter';
-import { AmountField, Choice, LinesTable, SourceLink, StepHeading, ToolNotice, money, peopleIn } from '@/components/tool-parts';
+import { AmountField, Choice, LinesTable, SourceLink, StepHeading, ToolAbout, ToolBar, ToolFacts, money, peopleIn } from '@/components/tool-parts';
 import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY, SAMPLE_HOUSEHOLD, WAGE_CHOICES } from '@/tools/tax-credits-and-benefits-screening/sample-family.js';
 import {
   FILING_STATUSES,
@@ -145,93 +145,106 @@ export default function TaxCreditsAndBenefitsScreening() {
   const owes = tax.refundCents < 0;
 
   return (
-    <>
+    <div className="tool-page">
+      <ToolBar
+        name="Tax credits and SNAP screening"
+        links={[...STEPS.map((step, index) => ({ href: `#step-${index + 1}`, label: `${index + 1}. ${step}` })), { href: '#tool-about-title', label: 'How it works' }]}
+      />
       <header className="page-head">
         <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
         <h1>Tax credits and SNAP screening</h1>
         <p className="lede">
-          Walk a family through a visit to a free tax site: the credits on their return, why the refund does not
-          count against their benefits, and a SNAP screen they agree to first.
+          See what a family gets back at tax time, why the refund does not count against their benefits, and
+          whether to check for SNAP.
         </p>
-        <p>
-          At Campaign for Working Families I trained staff to prepare returns and enroll people in benefits in the
-          same visit, and I built the consent steps. This tool shows that visit with the rules behind each figure.
-          Start with the sample family, or change the household and the figures follow.
-        </p>
-        <ToolNotice>
-          A fictional family. My code runs in your browser on the federal rules for tax year {SAMPLE_FAMILY.taxYear} and
-          the SNAP rules in force in {SAMPLE_FAMILY.filedMonthName}, for the 48 States and the District of Columbia. It covers W-2 wages up
-          to $100,000 and children under 17. It leaves out the Child and Dependent Care Credit, State taxes and State
-          utility allowances. It is not a tax return or a benefits decision, and nothing you enter leaves this browser.
-        </ToolNotice>
+        <ToolFacts
+          facts={[
+            { term: 'Rules', detail: `Federal tax year ${SAMPLE_FAMILY.taxYear}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}.` },
+            { term: 'Covers', detail: 'W-2 wages up to $100,000 and children under 17' },
+            { term: 'Leaves out', detail: 'The child care credit, State taxes and State utility allowances' },
+            { term: 'Your entries', detail: 'Stay in this browser' },
+          ]}
+        />
       </header>
-
-      <ol className="screen-path" aria-label="The four steps of the visit">
-        {STEPS.map((step, index) => (
-          <li key={step}>
-            <span className="screen-number" aria-hidden="true">{index + 1}</span>
-            {step}
-          </li>
-        ))}
-      </ol>
 
       <section className="screen-step" aria-labelledby="step-1">
         <StepHeading id="step-1" number={1}>The family</StepHeading>
-        <div className="screen-case">
-          <div className="screen-form">
-            <Choice<FilingStatus>
-              label="Filing status"
-              options={FILING_STATUSES.map((entry) => ({ value: entry.id, label: entry.label, disabled: entry.needsChild && household.children === 0 }))}
-              value={household.filingStatus}
-              onChange={(filingStatus) => { update(texts, { filingStatus, children: household.children }); }}
-              testId="button-filing-status"
-            />
-            <Choice<number>
-              label="Children under 17"
-              options={CHILD_COUNTS.map((count) => ({ value: count, label: String(count) }))}
-              value={household.children}
-              onChange={(children) => { update(texts, { filingStatus: household.filingStatus, children }); }}
-              testId="button-children"
-            />
-            {AMOUNT_FIELDS.map(({ field, label, hint, testId }) => (
-              <AmountField
-                key={field}
-                label={label}
-                hint={hint}
-                text={texts[field]}
-                error={errors[field] ?? null}
-                onChange={(text) => { update({ ...texts, [field]: text }, household); }}
-                testId={testId}
-              />
-            ))}
+        <p>Start with the sample family, or set the household in front of you. Every figure on the page follows what you enter.</p>
+        <div className="tool-workspace">
+          <div>
+            <p id={wagesId} className="screen-field-label">The sample family: a parent and two children {SAMPLE_FAMILY.childAges}. Pick their wages.</p>
+            <div className="screen-choices" role="group" aria-labelledby={wagesId}>
+              {WAGE_CHOICES.map((choice) => {
+                const pressed = isSampleShape && household.wagesCents === choice.cents;
+                return (
+                  <button
+                    key={choice.cents}
+                    type="button"
+                    className={`button ${pressed ? '' : 'secondary'}`}
+                    aria-pressed={pressed}
+                    onClick={() => { const next = { ...sample, wagesCents: choice.cents }; setHousehold(next); setTexts(textsFor(next)); setErrors({}); }}
+                    data-testid={`button-wages-${choice.cents}`}
+                  >
+                    {choice.label}
+                    <span className="screen-choice-note">{choice.note}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="screen-case">
+              <h3 className="screen-case-title">Or set the household</h3>
+              <div className="screen-form">
+                <Choice<FilingStatus>
+                  label="Filing status"
+                  options={FILING_STATUSES.map((entry) => ({ value: entry.id, label: entry.label, disabled: entry.needsChild && household.children === 0 }))}
+                  value={household.filingStatus}
+                  onChange={(filingStatus) => { update(texts, { filingStatus, children: household.children }); }}
+                  testId="button-filing-status"
+                />
+                <Choice<number>
+                  label="Children under 17"
+                  options={CHILD_COUNTS.map((count) => ({ value: count, label: String(count) }))}
+                  value={household.children}
+                  onChange={(children) => { update(texts, { filingStatus: household.filingStatus, children }); }}
+                  testId="button-children"
+                />
+                {AMOUNT_FIELDS.map(({ field, label, hint, testId }) => (
+                  <AmountField
+                    key={field}
+                    label={label}
+                    hint={hint}
+                    text={texts[field]}
+                    error={errors[field] ?? null}
+                    onChange={(text) => { update({ ...texts, [field]: text }, household); }}
+                    testId={testId}
+                  />
+                ))}
+              </div>
+              {hasErrors && (
+                <p className="screen-problem">Fix the marked field. The figures show the last complete entry until then.</p>
+              )}
+            </div>
+            <p className="screen-refund-bar" aria-hidden="true">
+              <span>{owes ? 'They owe' : 'Their refund'}</span> <strong>{money(Math.abs(tax.refundCents))}</strong>
+            </p>
           </div>
-          {hasErrors && (
-            <p className="screen-problem">Fix the marked field. The figures below are for the last complete entry.</p>
-          )}
-          <p className="screen-result">
-            {status?.label}, {household.children === 0 ? 'no children' : household.children === 1 ? '1 child' : `${household.children} children`}.{' '}
-            {owes ? 'They owe ' : 'Their refund: '}
-            <strong data-testid="text-screen-refund">{money(Math.abs(tax.refundCents))}</strong>.
-          </p>
-        </div>
-        <p id={wagesId}>Or pick wages for the sample family, a parent and two children {SAMPLE_FAMILY.childAges}:</p>
-        <div className="screen-choices" role="group" aria-labelledby={wagesId}>
-          {WAGE_CHOICES.map((choice) => {
-            const pressed = isSampleShape && household.wagesCents === choice.cents;
-            return (
-              <button
-                key={choice.cents}
-                type="button"
-                className={`button ${pressed ? '' : 'secondary'}`}
-                aria-pressed={pressed}
-                onClick={() => { const next = { ...sample, wagesCents: choice.cents }; setHousehold(next); setTexts(textsFor(next)); setErrors({}); }}
-                data-testid={`button-wages-${choice.cents}`}
-              >
-                {choice.label}
-                <span className="screen-choice-note">{choice.note}</span>
-              </button>
-            );
-          })}
+          <aside className="tool-answer" aria-labelledby="screen-answer-title">
+            <h3 id="screen-answer-title">{owes ? 'They owe' : 'Their refund'}</h3>
+            <p className="tool-answer-figure" aria-live="polite" data-testid="text-screen-refund">{money(Math.abs(tax.refundCents))}</p>
+            <p className="tool-answer-who">
+              {status?.label}, {household.children === 0 ? 'no children' : household.children === 1 ? '1 child' : `${household.children} children`},{' '}
+              {money(household.wagesCents)} in wages.
+            </p>
+            <dl className="tool-answer-lines">
+              <div><dt>Earned Income Tax Credit</dt><dd>{money(tax.eitcCents)}</dd></div>
+              <div><dt>Child Tax Credit as a refund</dt><dd>{money(tax.refundableChildCreditCents)}</dd></div>
+              <div><dt>Tax withheld</dt><dd>{money(tax.withheldCents)}</dd></div>
+              {tax.taxOwedCents > 0 && <div><dt>Income tax left</dt><dd>{money(tax.taxOwedCents)}</dd></div>}
+            </dl>
+            <p className="tool-answer-note">
+              An estimate, not a tax return. SNAP comes last, in <a href="#step-4">step 4</a>, after the family says yes.
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -358,6 +371,26 @@ export default function TaxCreditsAndBenefitsScreening() {
           )}
         </div>
       </section>
-    </>
+
+      <ToolAbout>
+        <h3>Use it with clients</h3>
+        <ul>
+          <li>Have the W-2s and the monthly rent at hand. Box 1 is wages and Box 2 is tax withheld.</li>
+          <li>Step 4 asks before it uses anything from the return, the way a tax site must. Saying no changes nothing about the return.</li>
+          <li>Every figure is an estimate. The IRS decides the refund and the SNAP agency decides SNAP.</li>
+        </ul>
+        <h3>Why I built it and how it is checked</h3>
+        <p>
+          At Campaign for Working Families I trained staff to prepare returns and enroll people in benefits in the
+          same visit, and I built the consent steps. This tool walks that visit with the rules behind each figure.
+        </p>
+        <ul>
+          <li>The return follows Rev. Proc. 2025-32 and the Form 1040 tables for tax year {SAMPLE_FAMILY.taxYear}. Each line links to its source under “See how each amount was worked out.”</li>
+          <li>The SNAP screen runs the same calculation code as my SNAP quality control review platform, copied without changes.</li>
+          <li>Tests check the page’s figures against answers worked by hand for 11 households.</li>
+          <li>The family is fictional. Nothing you type is saved or sent.</li>
+        </ul>
+      </ToolAbout>
+    </div>
   );
 }
