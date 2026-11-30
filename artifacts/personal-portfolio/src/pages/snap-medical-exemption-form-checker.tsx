@@ -72,7 +72,7 @@ export default function SnapMedicalExemptionFormChecker() {
           ))}
         </ul>
         <details className="checker-glossary">
-          <summary>Words on this page</summary>
+          <summary>Words used on this page</summary>
           <dl>
             {GLOSSARY.map((entry) => (
               <div key={entry.term}>

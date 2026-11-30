@@ -154,7 +154,7 @@ function start() {
 <ul class="cards">
 ${cards}
 </ul>
-<details><summary>Words on this page</summary><dl>
+<details><summary>Words used on this page</summary><dl>
 ${terms}
 </dl></details>`;
 }
