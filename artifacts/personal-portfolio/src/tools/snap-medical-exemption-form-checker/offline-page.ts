@@ -43,7 +43,7 @@ a { color: var(--link); text-underline-offset: .2em; overflow-wrap: anywhere; }
 table { width: 100%; border-collapse: collapse; background: var(--surface); }
 th, td { padding: .55rem .5rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 details { margin: .75rem 0; padding: .5rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; }
-summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+summary { display: list-item; min-height: 44px; padding: .6rem 0; cursor: pointer; font-weight: 700; }
 @media (max-width: 40em) {
   .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .stack tr { display: block; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
@@ -61,14 +61,15 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 @media (min-width: 40em) { .model .two { grid-template-columns: 1fr 1fr; } }
 .choices label { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; margin-right: 1rem; }
 @media print {
-  :root { color-scheme: light; }
-  body { background: #fff; color: #000; font-size: 9.5pt; line-height: 1.3; }
+  :root { color-scheme: light; --bg: #fff; --surface: #fff; --text: #000; --muted: #000; --rule: #000; }
+  body { background: #fff; color: #000; font-size: 9pt; line-height: 1.25; }
   main > :not(.model) { display: none; }
   main { width: 100%; padding: 0; }
   .model { margin: 0; padding: 0; border: 0; }
   .model fieldset { margin: .35rem 0; padding: .2rem .5rem; }
   .model input[type="text"], .model textarea { min-height: 0; border: 0; border-bottom: 1px solid #000; background: #fff; color: #000; }
-  .choices label { min-height: 0; }
+  .choices label, .model label { min-height: 0; margin: .1rem 0; }
+  .model fieldset:nth-of-type(3) { columns: 2; }
   .no-print { display: none; }
   @page { size: letter; margin: .5in; }
 }`;
@@ -154,7 +155,7 @@ ${overview()}
 <h2>Each form, check by check</h2>
 ${FORMS.map(formSection).join('\n')}
 <h2>A one-page form that follows the rule</h2>
-<p>Type into the form, then print it with your browser’s Print command. Printing prints the form only. Nothing you type is saved or sent.</p>
+<p>Open a form above to see its checks. Type into the form below, then print it with your browser’s Print command. Printing prints the form only. Nothing you type is saved or sent.</p>
 ${modelForm()}
 <details>
 <summary>Why each field is there</summary>

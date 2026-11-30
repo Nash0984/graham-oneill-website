@@ -518,6 +518,8 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
     assert.equal(await page.locator('.model-form').isVisible(), true, 'the form prints');
     assert.equal(await page.locator('.checker-overview').isVisible(), false, 'the comparison does not print');
     assert.equal(await page.getByTestId('button-print-form').isVisible(), false);
+    const pdf = await page.pdf({ format: 'Letter' });
+    assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length, 1, 'the form prints on one Letter page');
     await page.emulateMedia({ media: 'screen' });
     const offline = await page.request.get(`${baseURL}/downloads/snap-medical-exemption-form-checker.html`);
     assert.equal(offline.status(), 200);

@@ -104,13 +104,13 @@ export default function SnapMedicalExemptionFormChecker() {
 
       <section className="screen-step" aria-labelledby="step-2">
         <StepHeading id="step-2" number={2}>Check it field by field</StepHeading>
-        <div aria-live="polite">
+        <div>
           <h3 className="checker-form-name" data-testid="text-form-name">{form.short}: {form.name}</h3>
           <p className="checker-form-meta">
             {form.agency}. Revised {form.revised}. <SourceLink source={{ label: 'Read the form', url: form.url }} />
             {form.also.map((source) => <span key={source.url}>; <SourceLink source={source} /></span>)}.
           </p>
-          <p className="screen-result" data-testid="text-form-summary">{summarize(form)}</p>
+          <p className="screen-result" aria-live="polite" data-testid="text-form-summary">{form.short}. {summarize(form)}</p>
         </div>
         <table className="tool-table checker-table">
           <caption className="sr-only">{form.short} compared with the federal rule, check by check</caption>

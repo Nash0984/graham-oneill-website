@@ -435,11 +435,13 @@ p, li { max-width: var(--measure); }
 @media print {
   .form-checker > :not(.model-form-step), .model-form-step > :not(.model-form) { display: none !important; }
   .model-form-step { padding: 0; border: 0; }
-  .model-form { max-width: none; padding: 0; border: 0; font-size: 9.5pt; }
+  .model-form { max-width: none; padding: 0; border: 0; font-size: 9pt; line-height: 1.25; }
   .model-form h3 { font-size: 14pt; }
   .model-form-note { padding: 4pt 6pt; border-left: 3pt solid #000; background: none; }
   .model-form fieldset { margin: 5pt 0; padding: 2pt 6pt 4pt; }
   .model-form-choices label, .model-form-list label { min-height: 0; }
+  .model-form-list { grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  .model-form input[type="radio"], .model-form input[type="checkbox"] { width: .9rem; height: .9rem; }
   .model-form-field { margin: 4pt 0; }
   .model-form input:not([type]), .model-form textarea { min-height: 0; padding: 2pt 0; border: 0; border-bottom: 1px solid #000; border-radius: 0; }
   .model-form textarea { height: 2.4em; }
