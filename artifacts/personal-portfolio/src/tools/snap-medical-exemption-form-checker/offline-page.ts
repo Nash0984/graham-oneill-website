@@ -115,7 +115,7 @@ ${rows}
 function modelForm() {
   const durations = MODEL_FORM.durations.map((label) => `<label><input type="radio" name="how-long" value="${escape(label)}"> ${escape(label)}</label>`).join('');
   const frail = MODEL_FORM.frailCategories.map((label) => `<label><input type="checkbox" name="medicaid"> ${escape(label)}</label>`).join('');
-  const signers = MODEL_FORM.signers.map((label) => `<label><input type="checkbox" name="signer"> ${escape(label)}</label>`).join('');
+  const signers = MODEL_FORM.signers.map((label) => `<label><input type="radio" name="signer" value="${escape(label)}"> ${escape(label)}</label>`).join('');
   return `<section class="model" aria-labelledby="model-title">
 <h2 id="model-title">${escape(MODEL_FORM.title)}</h2>
 <p><strong>${escape(MODEL_FORM.note)}</strong></p>
@@ -128,8 +128,8 @@ function modelForm() {
 <fieldset class="choices"><legend>If yes, for how long?</legend>${durations}</fieldset>
 <label>Condition or limits (optional). ${escape(MODEL_FORM.conditionHint)}<textarea name="condition" rows="2"></textarea></label>
 <fieldset><legend>Medicaid (optional). ${escape(MODEL_FORM.frailQuestion)}</legend>${frail}</fieldset>
-<fieldset><legend>Who is signing</legend>${signers}
-<label>Other medical personnel the agency accepts <input type="text" name="other-signer" autocomplete="off"></label></fieldset>
+<fieldset><legend>Who is signing? Pick one.</legend>${signers}
+<label>Other medical staff the agency accepts <input type="text" name="other-signer" autocomplete="off"></label></fieldset>
 <div class="two">
 <label>Name <input type="text" name="signer-name" autocomplete="off"></label>
 <label>Title and organization <input type="text" name="signer-title" autocomplete="off"></label>
@@ -169,7 +169,7 @@ export function offlinePage() {
 <body>
 <main>
 <h1>SNAP medical exemption form checker</h1>
-<p>See if a SNAP medical exemption form asks for more than the federal rule, ${link({ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url })}. Then see a model form that asks only what the rule asks.</p>
+<p>Check whether a SNAP medical exemption form asks for more than the federal rule, ${link({ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url })}. Then look at a model form that asks only what the rule asks.</p>
 <p class="notice">Each form and the rule were read on their official pages on ${escape(longDate(CHECKED_ON))}. Six forms is a sample, not every agency. This copy works offline and was saved from grahamoneill.com/tools/snap-medical-exemption-form-checker.</p>
 ${start()}
 <h2 id="step-1">Pick a form</h2>
