@@ -1,7 +1,9 @@
 import { Link } from 'wouter';
+import { ArrowUpRight } from 'lucide-react';
 
 const VIDEO = `${import.meta.env.BASE_URL}videos/snap-quality-control-review.mp4`;
 const POSTER = `${import.meta.env.BASE_URL}videos/snap-quality-control-review-poster.jpg`;
+const POLICY_MANUAL = 'https://tax-benefits-policy-system.onrender.com';
 
 export default function Tools() {
   return (
@@ -11,8 +13,8 @@ export default function Tools() {
         <h1>Tools</h1>
         <p className="lede">
           I build software on the rules public programs use. Some of it shows a program team what a rule does to a case
-          before it changes a notice or a screen. Some of it helps families, providers and advocates check what a rule
-          asks of them.
+          before it changes a notice or a screen. Some of it helps families, providers, caseworkers and advocates check
+          what a rule says and where it comes from.
         </p>
       </header>
 
@@ -55,6 +57,25 @@ export default function Tools() {
         </p>
         <p>
           <Link className="button" href="/tools/snap-medical-exemption-form-checker" data-testid="link-tool-form-checker-run">Check a form</Link>
+        </p>
+      </section>
+
+      <section className="tool-feature" aria-labelledby="tool-policy-manual">
+        <h2 id="tool-policy-manual">Living Policy Manual</h2>
+        <p>
+          Check what a household may qualify for across 14 tax and benefit programs, look up a rule or compare a program
+          between two dates. It covers federal rules and 10 jurisdictions, from Pennsylvania and Philadelphia to New York
+          City and Puerto Rico. Each figure shows the exact words from its source, a link and the date the quote was
+          checked.
+        </p>
+        <p>
+          <a className="button" href={POLICY_MANUAL} data-testid="link-tool-policy-manual-run">
+            Open the manual <ArrowUpRight size={18} aria-hidden="true" className="btn-arrow" />
+          </a>
+        </p>
+        <p id="tool-policy-manual-note" className="tool-video-note">
+          Opens on its own site. The public copy is read-only, and it runs on a free host, so the first visit after a
+          quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
         </p>
       </section>
 
