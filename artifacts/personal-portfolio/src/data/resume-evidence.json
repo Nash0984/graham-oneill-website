@@ -80,7 +80,7 @@
     },
     {
       "path": "roles[1].bullets[1]",
-      "value": "Designed the benefit navigator model at VITA sites and wrote the application that won a {{claim:results.navigator-cash-match}} Maryland cash award; the first cohort placed {{claim:results.navigator-count}} tax and benefit navigators across {{claim:results.navigator-jurisdictions|word}} jurisdictions.",
+      "value": "Designed the benefit navigator model at VITA sites and wrote the application that won a {{claim:results.navigator-cash-award}} Maryland cash award; the first cohort placed {{claim:results.navigator-count}} tax and benefit navigators across {{claim:results.navigator-jurisdictions|word}} jurisdictions.",
       "status": "user_reported",
       "basis": "The owner confirmed a $400,000 Maryland cash award (Nov 30, 2026); Maryland DHS identifies the initial 15-navigator, four-jurisdiction cohort as 2025."
     },

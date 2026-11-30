@@ -394,8 +394,8 @@ export const CLAIMS = {
       formats: { word: "four" },
     },
   ),
-  "results.navigator-cash-match": ownerClaim(
-    "results.navigator-cash-match",
+  "results.navigator-cash-award": ownerClaim(
+    "results.navigator-cash-award",
     "$400,000",
     {
       numericValue: 400000,

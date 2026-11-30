@@ -75,9 +75,9 @@ test("outcome figure scan catches raw metrics but ignores claim references", () 
 
 test("public result claims require a resolved status and matching provenance", () => {
   assert.deepEqual(validatePublicClaim("results.sunbucks-enrolled"), []);
-  assert.deepEqual(validatePublicClaim("results.navigator-cash-match"), []);
+  assert.deepEqual(validatePublicClaim("results.navigator-cash-award"), []);
   assert.equal(getClaim("results.navigator-count").status, "source_verified");
-  assert.equal(getClaim("results.navigator-cash-match").status, "user_reported");
+  assert.equal(getClaim("results.navigator-cash-award").status, "user_reported");
 });
 
 test("unresolved claims cannot be used in public website copy", () => {
@@ -135,13 +135,13 @@ test("explicit placeholders are allowed only in resume copy", () => {
 });
 
 test("missing sources and unknown claims fail public-copy validation", () => {
-  const claim = getClaim("results.navigator-cash-match");
+  const claim = getClaim("results.navigator-cash-award");
   const originalSources = claim.sources;
 
   try {
     claim.sources = [];
     assert.ok(
-      validatePublicClaim("results.navigator-cash-match").some((error) =>
+      validatePublicClaim("results.navigator-cash-award").some((error) =>
         error.includes("no source or owner-reported basis"),
       ),
     );

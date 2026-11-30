@@ -37,7 +37,7 @@ export const CASES: CaseStudy[] = [
       `I designed Maryland’s navigator model, where the same navigators handle benefits and tax returns, and we grew the department’s VITA sites ${claimText('career.vita-sites-growth')}.`,
       'I wrote the funding application and the navigators’ training.',
     ],
-    outcome: `The navigators served Baltimore City, Baltimore County, Prince George’s County and Washington County, funded with a ${claimText('results.navigator-cash-match')} Maryland cash award.`,
+    outcome: `The navigators served Baltimore City, Baltimore County, Prince George’s County and Washington County, funded with a ${claimText('results.navigator-cash-award')} Maryland cash award.`,
     source: { label: navigatorSource.label, href: navigatorSource.url! },
   },
   {
