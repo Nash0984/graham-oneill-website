@@ -403,7 +403,15 @@ p, li { max-width: var(--measure); }
 .checker-status-leaves-out { color: var(--ochre); border-style: dashed; }
 .checker-status-mixed { color: var(--ink-2); border-style: dotted; }
 .checker-overview { max-width: 100%; margin: 1.25rem 0 .75rem; overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); }
-.checker-grid { width: 100%; min-width: 52rem; border-collapse: collapse; font-size: .95rem; }
+.checker-grid { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.checker-grid .checker-status { white-space: normal; border-radius: 8px; text-align: center; }
+@media (max-width: 48em) {
+  .checker-overview { overflow-x: visible; }
+  .checker-grid thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .checker-grid tr { display: block; padding: .5rem .75rem; border-bottom: 1px solid var(--rule); }
+  .checker-grid tbody th, .checker-grid td { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .25rem 0; border: 0; }
+  .checker-grid td::before { content: attr(data-label); }
+}
 .checker-grid caption { padding: .75rem .75rem 0; text-align: left; font-weight: 700; }
 .checker-grid th, .checker-grid td { padding: .5rem .6rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 .checker-grid thead th { font-size: .9rem; }

@@ -21,7 +21,7 @@ import {
 } from '@/tools/snap-medical-exemption-form-checker/form-checker.ts';
 
 const OFFLINE_URL = `${import.meta.env.BASE_URL}${OFFLINE_FILE}`;
-const STEPS = ['Pick a form', 'See what it asks', 'Print a short form'];
+const STEPS = ['Pick a form', 'See what it asks', 'See a model form'];
 const STATUS_MEANINGS: Record<Status, string> = {
   follows: 'The form asks what the rule asks.',
   'asks-more': 'The form asks for something the rule does not.',
@@ -125,7 +125,7 @@ export default function SnapMedicalExemptionFormChecker() {
                       {entry.short}
                     </button>
                   </th>
-                  {CHECKS.map((check) => <td key={check.id}><StatusLabel status={entry.results[check.id].status} /></td>)}
+                  {CHECKS.map((check) => <td key={check.id} data-label={check.name}><StatusLabel status={entry.results[check.id].status} /></td>)}
                 </tr>
               ))}
             </tbody>
@@ -174,10 +174,11 @@ export default function SnapMedicalExemptionFormChecker() {
       </section>
 
       <section className="screen-step model-form-step" aria-labelledby="step-3">
-        <StepHeading id="step-3" number={3}>Print a short form</StepHeading>
+        <StepHeading id="step-3" number={3}>See a model form</StepHeading>
         <p>
-          This one-page form asks one question and lists every kind of person the rule lets sign. Fill it in here or
-          by hand. Printing this page prints the form only. Nothing you type is saved or sent.
+          This is a model form an agency could use. It asks one question and lists every kind of person the rule lets
+          sign. Agencies decide which forms they take, so ask your worker before you use it. Fill it in here or by
+          hand. Printing this page prints the form only. Nothing you type is saved or sent.
         </p>
         <form className="model-form" aria-labelledby="model-form-title" onSubmit={(event) => { event.preventDefault(); }}>
           <h3 id="model-form-title">{MODEL_FORM.title}</h3>

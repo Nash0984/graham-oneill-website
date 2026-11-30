@@ -177,8 +177,8 @@ ${overview()}
 <h2 id="step-2">See what each form asks</h2>
 <p>Open a form to see each check.</p>
 ${FORMS.map(formSection).join('\n')}
-<h2 id="step-3">Print a short form</h2>
-<p>Fill in the form here or by hand, then print it with your browser’s Print command. Printing prints the form only. Nothing you type is saved or sent.</p>
+<h2 id="step-3">See a model form</h2>
+<p>This is a model form an agency could use. Agencies decide which forms they take, so ask your worker before you use it. Fill it in here or by hand, then print it with your browser’s Print command. Printing prints the form only. Nothing you type is saved or sent.</p>
 ${modelForm()}
 <details>
 <summary>Why each field is there</summary>
