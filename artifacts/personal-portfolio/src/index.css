@@ -235,8 +235,8 @@ p, li { max-width: var(--measure); }
 .resume-details { display: grid; grid-template-columns: 1.05fr .95fr; gap: 2rem; }
 .resume-details .resume-section { margin-top: .5rem; }
 
-.contact-card { padding: var(--card-pad); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
-.contact-card .actions { margin: 0; }
+.contact-actions .actions { margin: 0 0 1rem; }
+.contact-note { margin: .4rem 0 0; color: var(--muted); font-size: var(--text-md); }
 .copy-status { margin: .75rem 0 0; color: var(--muted); }
 .nf { position: relative; min-height: 45vh; padding-top: 1rem; }
 .nf-stamp { position: absolute; top: 0; right: 0; color: var(--surface-2); font: 600 clamp(5rem, 18vw, 12rem)/.9 var(--serif); pointer-events: none; }
@@ -408,7 +408,10 @@ p, li { max-width: var(--measure); }
 .screen-path a:hover { color: var(--link); text-decoration: underline; text-underline-offset: .15em; }
 .screen-path a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
 .tool-about { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
-.tool-about h2 { margin-top: 0; }
+.tool-about > summary h2 { display: inline; margin: 0; font-size: var(--text-lg); color: inherit; }
+.tool-about[open] > summary::before { border-width: .65rem .4rem 0 .4rem; border-color: currentColor transparent transparent transparent; }
+.tool-about h3 { font-size: var(--text-lg); }
+.tool-page h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
 .tool-about > p, .tool-about li { max-width: var(--measure-narrow); }
 .tool-about ul { padding-left: 1.2rem; }
 .tool-about li + li { margin-top: .45rem; }

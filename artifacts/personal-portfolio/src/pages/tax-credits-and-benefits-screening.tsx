@@ -467,14 +467,6 @@ export default function TaxCreditsAndBenefitsScreening() {
           <p className="lede">
             Answer four questions to see what a family may get back at tax time, and whether to check for SNAP.
           </p>
-          <ToolFacts
-            facts={[
-              { term: 'Rules', detail: `Federal tax year ${SAMPLE_FAMILY.taxYear}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}.` },
-              { term: 'Covers', detail: 'W-2 wages up to $100,000 and children under 17' },
-              { term: 'Leaves out', detail: 'The child care credit, State taxes and State utility allowances' },
-              { term: 'Your entries', detail: 'Stay in this browser' },
-            ]}
-          />
         </header>
       ) : (
         <header className="screener-head">
@@ -575,6 +567,14 @@ export default function TaxCreditsAndBenefitsScreening() {
 
       {(screen === 'start' || screen === 'results') && (
         <ToolAbout>
+          <ToolFacts
+            facts={[
+              { term: 'Rules', detail: `Federal tax year ${SAMPLE_FAMILY.taxYear}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}.` },
+              { term: 'Covers', detail: 'W-2 wages up to $100,000 and children under 17' },
+              { term: 'Leaves out', detail: 'The child care credit, State taxes and State utility allowances' },
+              { term: 'Your entries', detail: 'Stay in this browser' },
+            ]}
+          />
           <h3>Use it with clients</h3>
           <ul>
             <li>Have the W-2s and the monthly rent at hand. Box 1 is wages and Box 2 is tax withheld.</li>
@@ -623,15 +623,9 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
     <>
       <section className="screener-start" aria-labelledby="before-you-start">
         <h2 id="before-you-start" ref={headingRef} tabIndex={-1}>Before you start</h2>
-        <p>Have these at hand:</p>
-        <ul>
-          <li>the W-2 forms for {SAMPLE_FAMILY.taxYear}, from every job</li>
-          <li>the rent a month, with utilities included</li>
-          <li>what child care costs a month, if they pay for it</li>
-        </ul>
-        <p>It takes about 3 minutes. Nothing you enter is saved or sent.</p>
+        <p>Have the W-2s, the rent and the child care cost at hand. About 3 minutes. Nothing is saved or sent.</p>
         <button type="button" className="button screener-start-button" onClick={onStart}>
-          Start
+          Start now
           <svg className="screener-start-arrow" aria-hidden="true" focusable="false" viewBox="0 0 33 40" width="17" height="19"><path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z" /></svg>
         </button>
       </section>

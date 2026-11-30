@@ -1,6 +1,6 @@
 // Parts the tool pages share: step headings, source links, the line-by-line table, segmented choices and
 // typed amount fields. Each tool keeps its own rules and copy; these only draw them the same way.
-import { useId, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 
 export interface Source { label: string; url: string; detail?: string | null }
 /** A worksheet line. `entered` marks an amount the visitor typed, which has no rule behind it. */
@@ -156,13 +156,23 @@ export function ToolFacts({ facts }: { facts: { term: string; detail: ReactNode 
   );
 }
 
-/** The closing section of a tool page: how it works, what it was checked against and what it leaves out. */
+/**
+ * The closing section of a tool page: how it works, what it was checked against and what it leaves out. It starts
+ * closed so the tool keeps the screen, and opens when a link points at it.
+ */
 export function ToolAbout({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const openOnLink = () => { if (window.location.hash === '#tool-about-title') setOpen(true); };
+    openOnLink();
+    window.addEventListener('hashchange', openOnLink);
+    return () => window.removeEventListener('hashchange', openOnLink);
+  }, []);
   return (
-    <section className="tool-about" aria-labelledby="tool-about-title">
-      <h2 id="tool-about-title">How this tool works</h2>
+    <details className="tool-about" open={open} onToggle={(event) => { setOpen(event.currentTarget.open); }}>
+      <summary id="tool-about-title"><h2>How this tool works</h2></summary>
       {children}
-    </section>
+    </details>
   );
 }
 

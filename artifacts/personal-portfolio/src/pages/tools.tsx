@@ -43,8 +43,7 @@ export default function Tools() {
         <p className="eyebrow">Tools</p>
         <h1>Tools</h1>
         <p className="lede">
-          Tools for the people who use public programs and the people who help them. Each answer links to the law,
-          rule or notice it comes from.
+          Tools for people who use public programs and the people who help them. Each answer links to its source.
         </p>
       </header>
 
@@ -71,10 +70,8 @@ export default function Tools() {
           <li className="tools-item">
             <h3 id="tool-policy-manual"><a href={POLICY_MANUAL}>Living Policy Manual</a></h3>
             <p>
-              Check what a household may qualify for across 14 tax and benefit programs, look up a rule, or compare a
-              program between two dates. It covers federal rules and 10 jurisdictions, from Pennsylvania and
-              Philadelphia to New York City and Puerto Rico, and shows each source’s exact words and the date they
-              were checked.
+              Check what a household may qualify for across 14 tax and benefit programs, look up a rule, or compare
+              two dates. Federal rules and 10 jurisdictions, each figure with its source’s exact words.
             </p>
             <p className="tools-for"><span>For</span> Benefits navigators, outreach groups and policy staff</p>
             <p className="tools-action">

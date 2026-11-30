@@ -520,7 +520,7 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
     // A household the visitor sets, one question a screen: married filing jointly, three children, $39,000,
     // $1,400 rent (hand-worked in expected-results.json).
     await page.getByRole('button', { name: 'Start again' }).click();
-    await page.getByRole('button', { name: 'Start', exact: true }).click();
+    await page.getByRole('button', { name: 'Start now', exact: true }).click();
     assert.equal(await heading(), 'How many children under 17 live with them?');
     await page.getByText('Step 1 of 5').waitFor();
     await page.getByRole('button', { name: 'Continue' }).click();

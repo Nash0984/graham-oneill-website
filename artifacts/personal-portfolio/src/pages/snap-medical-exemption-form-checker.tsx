@@ -401,25 +401,11 @@ export default function SnapMedicalExemptionFormChecker() {
           <p className="eyebrow"><Link href="/tools">Tools</Link></p>
           <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
           <p className="lede">Have a SNAP medical exemption form in front of you? Check it against the federal rule.</p>
-          <p>
-            It helps the person asked for the form, the provider asked to sign it, caseworkers, and outreach and
-            agency staff.
-          </p>
-          <ToolFacts
-            facts={[
-              { term: 'Checked against', detail: <><SourceLink source={{ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url }} />, on {longDate(CHECKED_ON)}</> },
-              { term: 'Covers', detail: 'The federal rule for people who are unfit for work' },
-              { term: 'Leaves out', detail: 'Agency rules that add to the federal rule' },
-              { term: 'No internet', detail: <a href={OFFLINE_URL} download data-testid="link-offline-copy">Save the checker as one file</a> },
-            ]}
-          />
         </header>
         <div className="tool-workspace">
           <div className="checker-start">
             <h2>Before you start</h2>
-            <p>You answer {CHECKS.length} questions about the form, one at a time. If you can’t tell, choose Not sure.</p>
-            <p>Then you see each part of the form beside the rule’s own words, with a link to the rule. You can print it.</p>
-            <p>Nothing you enter is saved or sent.</p>
+            <p>{CHECKS.length} questions about the form, one at a time. Nothing is saved or sent.</p>
             <p><a className="button checker-start-button" href={stepHref(CHECKS[0].id)} data-testid="button-start">Start now</a></p>
             <p>Need a form instead? <a href={stepHref(MODEL)}>See a model form that follows the rule</a>.</p>
           </div>
@@ -451,6 +437,14 @@ export default function SnapMedicalExemptionFormChecker() {
       />
       {screen}
       <ToolAbout>
+        <ToolFacts
+          facts={[
+            { term: 'Checked against', detail: <><SourceLink source={{ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url }} />, on {longDate(CHECKED_ON)}</> },
+            { term: 'Covers', detail: 'The federal rule for people who are unfit for work' },
+            { term: 'Leaves out', detail: 'Agency rules that add to the federal rule' },
+            { term: 'No internet', detail: <a href={OFFLINE_URL} download data-testid="link-offline-copy">Save the checker as one file</a> },
+          ]}
+        />
         <h3>Use it with clients</h3>
         <ul>
           <li>Ask the worker first. If it is clear the person cannot work, the rule lets the agency exempt them with no form.</li>
