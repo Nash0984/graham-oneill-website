@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, ty
 import { Link } from 'wouter';
 import { SourceLink, ToolAbout, ToolBar, ToolFacts } from '@/components/tool-parts';
 import CROSSWALK from '@/tools/benefits-by-immigration-status/crosswalk.json' with { type: 'json' };
+import JURISDICTION_RULES from '@/tools/benefits-by-immigration-status/jurisdiction-rules.json' with { type: 'json' };
 import sampleGreenCard from '@/tools/benefits-by-immigration-status/sample-green-card.webp';
 import sampleI94 from '@/tools/benefits-by-immigration-status/sample-i94.webp';
 import sampleWorkPermit from '@/tools/benefits-by-immigration-status/sample-work-permit.webp';
@@ -11,6 +12,23 @@ type AnswerCode = keyof typeof CROSSWALK.answers;
 type Program = (typeof CROSSWALK.programs)[number];
 type Status = (typeof CROSSWALK.statuses)[number];
 
+/** A source a jurisdiction's rule rests on, with its exact words and the day they were read. */
+type QuotedSource = { label: string; url: string; quote: string; read: string };
+type PlaceRule = { program: string; statuses: string[]; answer: string; word: string; rule: string; sources: QuotedSource[] };
+type Unconfirmed = { program: string; statuses: string[]; reason: string };
+type SameAsFederal = { program: string; reason: string; sources: QuotedSource[] };
+type Place =
+  | { id: string; name: string; agency: string; rules: PlaceRule[]; notConfirmed: Unconfirmed[]; matchesFederal?: SameAsFederal[] }
+  | { id: string; name: string; follows: string };
+type RuleBook = Place & { rules: PlaceRule[] };
+/** What a jurisdiction says for one status and one program: its own answer, or that its rule could not be confirmed. */
+type PlaceAnswer =
+  | { kind: 'rule'; where: string; rule: PlaceRule }
+  | { kind: 'unconfirmed'; where: string; reason: string }
+  | { kind: 'same'; where: string; same: SameAsFederal };
+
+const RULES = JURISDICTION_RULES as { asOf: string; federalOptions: QuotedSource[]; leftOut: { name: string; reason: string }[]; jurisdictions: Place[] };
+const PLACES: Place[] = RULES.jurisdictions;
 const PROGRAMS: Program[] = CROSSWALK.programs;
 const STATUSES: Status[] = CROSSWALK.statuses;
 const ANSWER_ORDER: AnswerCode[] = ['Y', 'W', 'S', 'E', 'N', 'C', 'U'];
@@ -129,6 +147,44 @@ function statusesForCode(typed: string): Status[] {
 }
 
 const answer = (code: string) => CROSSWALK.answers[code as AnswerCode];
+const placeById = (id: string | undefined) => PLACES.find((place) => place.id === id);
+/** The jurisdiction whose rules apply: a city that follows its state's rules reads them from there. */
+function ruleBook(id: string | undefined): RuleBook | undefined {
+  const place = placeById(id);
+  if (!place) return undefined;
+  if ('follows' in place) return ruleBook(place.follows);
+  return place;
+}
+
+/** The jurisdiction's own answer for this status and program, or null where federal law alone decides. */
+function placeAnswer(placeId: string, programId: string, statusId: string): PlaceAnswer | null {
+  const book = ruleBook(placeId);
+  if (!book || !('agency' in book)) return null;
+  const rule = book.rules.find((entry) => entry.program === programId && entry.statuses.includes(statusId));
+  if (rule) return { kind: 'rule', where: book.name, rule };
+  const open = book.notConfirmed.find((entry) => entry.program === programId && entry.statuses.includes(statusId));
+  if (open) return { kind: 'unconfirmed', where: book.name, reason: open.reason };
+  // A program the jurisdiction's own law or manual says it runs on the federal rule: no change, but the tip says so.
+  const same = book.matchesFederal?.find((entry) => entry.program === programId);
+  return same ? { kind: 'same', where: book.name, same } : null;
+}
+
+/** The answer mark that shows for a status and program where the person lives: the jurisdiction's, or else federal. */
+function codeFor(status: Status, index: number, placeId: string) {
+  const local = placeId ? placeAnswer(placeId, PROGRAMS[index].id, status.id) : null;
+  return local?.kind === 'rule' ? local.rule.answer : status.answers[index];
+}
+
+/** The day a jurisdiction's source was read, the way a person says a date. */
+const readOn = (date: string) =>
+  new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+/** The place a saved history entry names, if it is still on the list. */
+function savedPlace(saved: unknown) {
+  if (!saved || typeof saved !== 'object' || !('place' in saved)) return '';
+  const id = (saved as { place: unknown }).place;
+  return typeof id === 'string' && placeById(id) ? id : '';
+}
 const docById = (id: string | undefined) => DOCUMENTS.find((doc) => doc.id === id);
 const statusById = (id: string | undefined) => STATUSES.find((status) => status.id === id);
 const programIndexById = (id: string | undefined) => PROGRAMS.findIndex((program) => program.id === id);
@@ -349,6 +405,115 @@ function RadioRows({
   );
 }
 
+/** The programs a jurisdiction can change, named the way the answer rows name them. */
+const STATE_COUNT = PLACES.filter((place) => !('follows' in place)).length;
+const PLACE_PROGRAMS = spoken(['mcd', 'snap', 'tanf'].map((id) => PROGRAMS[programIndexById(id)].name));
+const FEDERAL_ONLY = spoken(['ssi', 'mcr', 'eitc', 'ctc', 'fsa', 'hud'].map((id) => PROGRAMS[programIndexById(id)].shortName));
+
+/** "Where do they live?": a select under the answer's title. Federal rules come first; a change redraws the answer. */
+function PlacePicker({ value, onChange }: { value: string; onChange: (id: string) => void }) {
+  const id = useId();
+  return (
+    <div className="status-place">
+      <label htmlFor={id}>Where do they live?</label>
+      <select
+        id={id}
+        className="status-input status-select status-place-select"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        data-testid="select-place"
+      >
+        <option value="">Federal rules only</option>
+        {PLACES.map((place) => (
+          <option key={place.id} value={place.id}>
+            {place.name}
+          </option>
+        ))}
+      </select>
+      <Tip label="Why ask?" testId="button-place-why">
+        <p>
+          Federal law lets each jurisdiction add to {PLACE_PROGRAMS}: it may cover lawfully residing children and pregnant people
+          early, cover qualified noncitizens or not, and pay for its own programs. {FEDERAL_ONLY} and the other programs here stay
+          the same everywhere.
+        </p>
+        <p>Philadelphia follows Pennsylvania’s rules and New York City follows New York’s for these programs.</p>
+        {RULES.leftOut.map((place) => (
+          <p key={place.name}>
+            {place.name} is left out. {place.reason}
+          </p>
+        ))}
+        <p className="status-sources">
+          Federal law:{' '}
+          {RULES.federalOptions.map((source, position) => (
+            <span key={source.url}>
+              {position > 0 ? '; ' : ''}
+              <SourceLink source={source} />
+            </span>
+          ))}
+          .
+        </p>
+      </Tip>
+    </div>
+  );
+}
+
+/** One source's exact words, its link and the day it was read. */
+function QuotedSources({ sources }: { sources: QuotedSource[] }) {
+  return (
+    <>
+      {sources.map((source, position) => (
+        <blockquote key={`${source.url}-${position}`} cite={source.url}>
+          <p>“{source.quote}”</p>
+          <p className="status-sources">
+            <SourceLink source={source} />, read {readOn(source.read)}.
+          </p>
+        </blockquote>
+      ))}
+    </>
+  );
+}
+
+/** The jurisdiction's part of a row's tip: its rule in plain words, then each source's exact words and the day read. */
+function PlaceNote({ local }: { local: PlaceAnswer }) {
+  if (local.kind === 'same') {
+    return (
+      <div className="status-place-note">
+        <p>
+          <strong>In {local.where}: same as the federal rule.</strong> {local.same.reason}
+        </p>
+        <QuotedSources sources={local.same.sources} />
+      </div>
+    );
+  }
+  if (local.kind === 'unconfirmed') {
+    return (
+      <div className="status-place-note">
+        <p>
+          <strong>In {local.where}: not confirmed.</strong> {local.reason} The federal answer shows until the rule is confirmed.
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div className="status-place-note">
+      <p>
+        <strong>In {local.where}:</strong> {local.rule.rule}
+      </p>
+      <QuotedSources sources={local.rule.sources} />
+    </div>
+  );
+}
+
+/** The small line under a row's answer that says the jurisdiction changed it, or could not be confirmed. */
+function placeMarker(local: PlaceAnswer | null) {
+  if (!local || local.kind === 'same') return null;
+  return (
+    <span className={local.kind === 'rule' ? 'status-place-mark' : 'status-place-mark is-open'} data-testid="text-place-mark">
+      {local.kind === 'rule' ? `Changes in ${local.where}` : `Not confirmed in ${local.where}`}
+    </span>
+  );
+}
+
 export default function BenefitsByImmigrationStatus() {
   const codeField = useId();
   const codeHint = useId();
@@ -360,6 +525,7 @@ export default function BenefitsByImmigrationStatus() {
   const statusPicker = useId();
   const programPicker = useId();
   const [view, setView] = useState<View>(initialView);
+  const [place, setPlace] = useState(() => savedPlace(window.history.state));
   const [typed, setTyped] = useState('');
   const [problem, setProblem] = useState<null | {
     kind: 'document' | 'empty' | 'none' | 'choose' | 'status' | 'program';
@@ -380,7 +546,10 @@ export default function BenefitsByImmigrationStatus() {
       const saved = readView(event.state);
       const step = new URLSearchParams(window.location.search).get('step');
       const open = openStep(step);
-      if (saved) setView(saved);
+      if (saved) {
+        setView(saved);
+        setPlace(savedPlace(event.state));
+      }
       else if (!step) setView(START);
       else if (open) setView({ step: open });
       else return;
@@ -419,7 +588,7 @@ export default function BenefitsByImmigrationStatus() {
   );
 
   const go = (next: View) => {
-    window.history.pushState({ statusTool: next }, '', addressFor(next));
+    window.history.pushState({ statusTool: next, place }, '', addressFor(next));
     window.scrollTo({ top: 0 });
     setView(next);
     setProblem(null);
@@ -444,6 +613,12 @@ export default function BenefitsByImmigrationStatus() {
     if (url.pathname !== window.location.pathname || !open || link.closest('.status-flow')) return;
     event.preventDefault();
     go({ step: open });
+  };
+
+  // The place stays with this tab's history entry, so Back, Forward and a reload keep it.
+  const choosePlace = (id: string) => {
+    setPlace(id);
+    window.history.replaceState({ ...(window.history.state ?? {}), statusTool: view, place: id }, '');
   };
 
   const startOver = () => {
@@ -739,9 +914,9 @@ export default function BenefitsByImmigrationStatus() {
       </>
     );
   } else if (view.step === 'table') {
-    step = <AllStatuses backLink={backLink} stepLink={stepLink} />;
+    step = <AllStatuses backLink={backLink} stepLink={stepLink} place={place} choosePlace={choosePlace} />;
   } else {
-    step = <AnswerSheet view={view} backLink={backLink} stepLink={stepLink} startOver={startOver} />;
+    step = <AnswerSheet view={view} backLink={backLink} stepLink={stepLink} startOver={startOver} place={place} choosePlace={choosePlace} />;
   }
 
   return (
@@ -785,8 +960,8 @@ export default function BenefitsByImmigrationStatus() {
               detail: `${STATUSES.length} statuses and ${PROGRAMS.length} federal programs`,
             },
             {
-              term: 'Leaves out',
-              detail: 'Jurisdiction rules for TANF and some health coverage',
+              term: 'Where',
+              detail: `Federal rules, or ${STATE_COUNT} jurisdictions and ${PLACES.length - STATE_COUNT} cities`,
             },
             { term: 'Your entries', detail: 'Stay in this browser tab' },
           ]}
@@ -801,6 +976,10 @@ export default function BenefitsByImmigrationStatus() {
           <li>Ask to see the card. The code is on the front, under Category, or on the I-94 as the Class of Admission.</li>
           <li>The agency decides after it checks status in SAVE. A card’s date alone does not settle it.</li>
           <li>Where an answer reads “Some people or some places” or “Not settled,” send the person to the agency or a legal aid office.</li>
+          <li>
+            Pick where the person lives on the answer. A row the jurisdiction changes says so, and its “Why?” quotes the jurisdiction’s
+            own law or agency notice.
+          </li>
           <li>Print on an answer prints that answer with every rule and source. The full table prints from its own page.</li>
           <li>
             The address bar shows only the step. The code and the status stay in this browser tab’s history and are not sent anywhere.
@@ -816,6 +995,10 @@ export default function BenefitsByImmigrationStatus() {
             lists appears on the page.
           </li>
           <li>When a rule changes, the answer changes only after the source is read again, with a new “checked” date.</li>
+          <li>
+            Each jurisdiction answer quotes its statute, regulation or agency manual or notice, with the day it was read. A rule that
+            could not be confirmed there says “Not confirmed” and keeps the federal answer.
+          </li>
         </ul>
         <details>
           <summary>Words used on this page</summary>
@@ -860,7 +1043,7 @@ function HowSure({ status }: { status?: Status }) {
       <p>
         General information on federal rules as of {AS_OF}, not legal advice or a benefits decision.
         Line 8 of Schedule 3-A is a proposed IRS rule, not a final one.
-        Jurisdiction rules add to TANF and some health coverage.
+        Where the person lives can change {PLACE_PROGRAMS}; pick it on the answer.
       </p>
     </Tip>
   );
@@ -872,20 +1055,26 @@ function AnswerRow({
   name,
   mark,
   tipLabel,
+  local = null,
   children,
 }: {
   testId: string;
   name: string;
   mark: string;
   tipLabel: string;
+  local?: PlaceAnswer | null;
   children: ReactNode;
 }) {
   const tip = useTip();
+  const word = local?.kind === 'rule' ? local.rule.word : answer(mark).word;
   return (
-    <li className="status-row" data-testid={testId}>
+    <li className={local && local.kind !== 'same' ? 'status-row has-place' : 'status-row'} data-testid={testId}>
       <span className="status-row-name">{name}</span>
-      <span className="status-row-answer" data-testid="text-answer">
-        <Mark code={mark} besideWords /> {answer(mark).word}
+      <span className="status-row-answer">
+        <span data-testid="text-answer">
+          <Mark code={mark} besideWords /> {word}
+        </span>
+        {placeMarker(local)}
       </span>
       {tip.button(tipLabel, `for ${name}`)}
       {tip.panel(children, 'status-row-panel')}
@@ -899,11 +1088,15 @@ function AnswerSheet({
   backLink,
   stepLink,
   startOver,
+  place,
+  choosePlace,
 }: {
   view: AnswersView;
   backLink: (to: View) => ReactNode;
   stepLink: StepLink;
   startOver: () => void;
+  place: string;
+  choosePlace: (id: string) => void;
 }) {
   const doc = docById(view.doc);
   const code = view.code || '';
@@ -921,6 +1114,8 @@ function AnswerSheet({
   if (view.doc === 'program') steps = PROGRAM_STEPS;
   if (doc) steps = CARD_STEPS;
   const status = statusById(view.status);
+  const where = placeById(place)?.name;
+  const picker = <PlacePicker value={place} onChange={choosePlace} />;
 
   const actions = (
     <div className="status-actions">
@@ -945,7 +1140,7 @@ function AnswerSheet({
 
   let sheet: ReactNode;
   if (status) {
-    const pick = (codes: string[]) => PROGRAMS.filter((_, index) => codes.includes(status.answers[index]));
+    const pick = (codes: string[]) => PROGRAMS.filter((_, index) => codes.includes(codeFor(status, index, place)));
     const yes = pick(['Y', 'E']).length;
     const no = pick(['N']).map((program) => program.shortName);
     const wait = pick(['W']).length;
@@ -966,11 +1161,12 @@ function AnswerSheet({
             </a>
           </p>
         )}
-        <p className="status-lead" data-testid="text-lead">
+        {picker}
+        <p className="status-lead" data-testid="text-lead" aria-live="polite">
           <span className="status-figure">
             {yes} of {PROGRAMS.length}
           </span>
-          <span>federal programs they can get now</span>
+          <span>{where ? `programs they can get now in ${where}` : 'federal programs they can get now'}</span>
         </p>
         <ul className="status-lead-lines">
           {noLine && <li>{noLine}</li>}
@@ -996,18 +1192,21 @@ function AnswerSheet({
                 {group.programs.map((programId) => {
                   const index = programIndexById(programId);
                   const program = PROGRAMS[index];
+                  const local = place ? placeAnswer(place, programId, status.id) : null;
                   return (
                     <AnswerRow
                       key={programId}
                       testId={`row-program-${programId}`}
                       name={program.name}
-                      mark={status.answers[index]}
+                      mark={codeFor(status, index, place)}
                       tipLabel="Why?"
+                      local={local}
                     >
-                      <p>{program.rule}</p>
+                      <p>{local ? `Federal rule: ${program.rule}` : program.rule}</p>
                       <p className="status-sources">
                         Sources: <Sources program={program} />.
                       </p>
+                      {local && <PlaceNote local={local} />}
                     </AnswerRow>
                   );
                 })}
@@ -1021,8 +1220,9 @@ function AnswerSheet({
   } else {
     const index = Math.max(0, programIndexById(view.program));
     const program = PROGRAMS[index];
-    const rows = ANSWER_ORDER.flatMap((mark) => STATUSES.filter((entry) => entry.answers[index] === mark));
-    const count = (codes: string[]) => STATUSES.filter((entry) => codes.includes(entry.answers[index])).length;
+    const at = (entry: Status) => codeFor(entry, index, place);
+    const rows = ANSWER_ORDER.flatMap((mark) => STATUSES.filter((entry) => at(entry) === mark));
+    const count = (codes: string[]) => STATUSES.filter((entry) => codes.includes(at(entry))).length;
     const wait = count(['W']);
     const some = count(['S', 'U', 'C']);
     sheet = (
@@ -1030,11 +1230,12 @@ function AnswerSheet({
         <h1 id={STEP_TITLE} tabIndex={-1} data-testid="text-detail-title">
           {program.name}
         </h1>
-        <p className="status-lead" data-testid="text-lead">
+        {picker}
+        <p className="status-lead" data-testid="text-lead" aria-live="polite">
           <span className="status-figure">
             {count(['Y', 'E'])} of {STATUSES.length}
           </span>
-          <span>immigration statuses can get it now</span>
+          <span>{where ? `immigration statuses can get it now in ${where}` : 'immigration statuses can get it now'}</span>
         </p>
         <ul className="status-lead-lines">
           {wait > 0 && <li>{wait} more can after the five-year wait.</li>}
@@ -1054,11 +1255,22 @@ function AnswerSheet({
         {actions}
         <h2 className="status-rows-title">Each status</h2>
         <ul className="status-rows">
-          {rows.map((entry) => (
-            <AnswerRow key={entry.id} testId={`row-status-${entry.id}`} name={entry.name} mark={entry.answers[index]} tipLabel="Papers">
-              <p>Look for: {entry.documents}.</p>
-            </AnswerRow>
-          ))}
+          {rows.map((entry) => {
+            const local = place ? placeAnswer(place, program.id, entry.id) : null;
+            return (
+              <AnswerRow
+                key={entry.id}
+                testId={`row-status-${entry.id}`}
+                name={entry.name}
+                mark={at(entry)}
+                tipLabel={local && local.kind !== 'same' ? 'Why?' : 'Papers'}
+                local={local}
+              >
+                <p>Look for: {entry.documents}.</p>
+                {local && <PlaceNote local={local} />}
+              </AnswerRow>
+            );
+          })}
         </ul>
         <HowSure />
       </>
@@ -1077,7 +1289,18 @@ function AnswerSheet({
 }
 
 /** Every status against every program, for a desk or an outreach table. Each name opens its answer. */
-function AllStatuses({ backLink, stepLink }: { backLink: (to: View) => ReactNode; stepLink: StepLink }) {
+function AllStatuses({
+  backLink,
+  stepLink,
+  place,
+  choosePlace,
+}: {
+  backLink: (to: View) => ReactNode;
+  stepLink: StepLink;
+  place: string;
+  choosePlace: (id: string) => void;
+}) {
+  const where = placeById(place)?.name;
   return (
     <>
       {backLink(START)}
@@ -1085,6 +1308,7 @@ function AllStatuses({ backLink, stepLink }: { backLink: (to: View) => ReactNode
         Every status and program
       </h1>
       <p className="status-hint">Select a status or a program to see its answer and the rules behind it.</p>
+      <PlacePicker value={place} onChange={choosePlace} />
       <div className="status-actions">
         <button type="button" className="status-primary" onClick={() => window.print()} data-testid="button-print-table">
           Print the table
@@ -1096,10 +1320,17 @@ function AllStatuses({ backLink, stepLink }: { backLink: (to: View) => ReactNode
             <Mark code={code} besideWords /> {code === 'U' ? 'Not settled or contested in court' : answer(code).word}
           </li>
         ))}
+        {where && (
+          <li>
+            <span className="status-key-place" aria-hidden="true" /> Changed by {where}
+          </li>
+        )}
       </ul>
       <div className="status-grid-wrap" tabIndex={0} role="region" aria-labelledby="status-grid-caption">
         <table className="status-grid">
-          <caption id="status-grid-caption">Federal benefits by immigration status, as of {AS_OF}</caption>
+          <caption id="status-grid-caption">
+            {where ? `Benefits by immigration status in ${where}` : 'Federal benefits by immigration status'}, as of {AS_OF}
+          </caption>
           <thead>
             <tr>
               <td />
@@ -1143,15 +1374,22 @@ function AllStatuses({ backLink, stepLink }: { backLink: (to: View) => ReactNode
                     <span>{status.documents}</span>
                   </a>
                 </th>
-                {status.answers.map((code, index) => (
-                  <td
-                    key={PROGRAMS[index].id}
-                    data-label={PROGRAMS[index].shortName}
-                    title={`${status.name}, ${PROGRAMS[index].name}: ${answer(code).word}`}
-                  >
-                    <Mark code={code} />
-                  </td>
-                ))}
+                {status.answers.map((_, index) => {
+                  const code = codeFor(status, index, place);
+                  const local = place ? placeAnswer(place, PROGRAMS[index].id, status.id) : null;
+                  const word = local?.kind === 'rule' ? local.rule.word : answer(code).word;
+                  return (
+                    <td
+                      key={PROGRAMS[index].id}
+                      data-label={PROGRAMS[index].shortName}
+                      className={local?.kind === 'rule' ? 'is-place' : undefined}
+                      title={`${status.name}, ${PROGRAMS[index].name}: ${word}${local?.kind === 'rule' ? ` (changed by ${local.where})` : ''}`}
+                    >
+                      <Mark code={code} />
+                      {local?.kind === 'rule' && <span className="sr-only"> Changed by {local.where}</span>}
+                    </td>
+                  );
+                })}
               </tr>
             ))}
           </tbody>

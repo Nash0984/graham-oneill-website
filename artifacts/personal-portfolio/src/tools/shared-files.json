@@ -8,8 +8,9 @@
     }
   },
   "files": {
-    "README.md": "4a1ea4aa7f72cb732f5ec4f6f257f424c13351f9ef6b3c8f299d7411ad81d20a",
+    "README.md": "f434b56393b9627f96a1450caf2179147eeaf0bacf605088f0d51a9fc1e48364",
     "benefits-by-immigration-status/crosswalk.json": "6328e100a39616739c51a0ada6c275e3b121f4f51b7095885cde95d6df603248",
+    "benefits-by-immigration-status/jurisdiction-rules.json": "fb1dc9efeb03407048070ceb2e9597fa87a0c023b7861fa374f0d69170f465e8",
     "benefits-by-immigration-status/sample-documents.jpg": "b7a3bd11769f516230e0071c5078ea862916da254f380ed3554301d694dcbb45",
     "benefits-by-immigration-status/sample-green-card.webp": "cbc9c309020b4d707900dafb5592e01851b965e327d3592c9f1d67ce052661e4",
     "benefits-by-immigration-status/sample-i94.webp": "4e382b87ec2a240db1f04cc2291bc07eb0ae9680bf3def115de1cc1a48547a21",

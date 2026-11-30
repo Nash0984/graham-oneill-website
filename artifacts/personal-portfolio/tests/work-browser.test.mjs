@@ -490,6 +490,23 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       await snapRow.getByRole('button', { name: 'Why? for SNAP' }).click();
       assert.equal(await snapRow.getByRole('button').getAttribute('aria-expanded'), 'true');
       assert.ok(await snapRow.locator('.status-tip-panel').getByRole('link', { name: 'P.L. 119-21, sec. 10108' }).isVisible(), 'the SNAP rule links the law');
+      // Where they live: California pays for an asylee's Medi-Cal, so the count and the Medicaid row change and quote DHCS.
+      const medicaidRow = page.getByTestId('row-program-mcd');
+      assert.match(await medicaidRow.getByTestId('text-answer').innerText(), /Some people or some places$/);
+      await page.getByTestId('select-place').selectOption('ca');
+      await page.getByTestId('text-lead').filter({ hasText: 'programs they can get now in California' }).waitFor();
+      assert.match(await page.getByTestId('text-lead').innerText(), /^15 of 18\s+programs they can get now in California$/, 'Medi-Cal adds one program in California');
+      assert.match(await medicaidRow.getByTestId('text-answer').innerText(), /Yes, paid by California until June 30, 2027$/);
+      assert.equal(await medicaidRow.getByTestId('text-place-mark').innerText(), 'Changes in California');
+      assert.equal(await snapRow.getByTestId('text-place-mark').count(), 0, 'SNAP stays federal for an asylee in California');
+      await medicaidRow.getByRole('button', { name: 'Why? for Medicaid and CHIP' }).click();
+      const medicaidTip = medicaidRow.locator('.status-tip-panel');
+      assert.ok(await medicaidTip.locator('a[href^="https://www.dhcs.ca.gov/"]').first().isVisible(), 'the tip links the DHCS notice');
+      assert.match(await medicaidTip.innerText(), /“If you are affected, you will get state-funded full-scope Medi-Cal until June 30, 2027\.”/, 'the tip quotes DHCS');
+      assert.match(await medicaidTip.innerText(), /read November 30, 2026/);
+      await page.getByTestId('select-place').selectOption('');
+      await page.getByTestId('text-lead').filter({ hasText: 'federal programs they can get now' }).waitFor();
+      assert.match(await page.getByTestId('text-lead').innerText(), /^14 of 18\s+federal programs they can get now$/, 'federal rules only puts the count back');
       await page.goBack();
       await title.filter({ hasText: 'What code is under Category on the work permit?' }).waitFor();
 
