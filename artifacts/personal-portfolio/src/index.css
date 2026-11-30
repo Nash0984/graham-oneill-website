@@ -410,6 +410,25 @@ p, li { max-width: var(--measure); }
 .checker-grid tbody th { white-space: nowrap; }
 .checker-grid tr.is-picked th, .checker-grid tr.is-picked td { background: var(--surface-2); }
 .checker-grid tr.is-picked th[scope="row"] { box-shadow: inset 4px 0 0 var(--rust); }
+.checker-start { margin: 0 0 1.5rem; }
+.checker-start h2 { margin: 0 0 .75rem; }
+.checker-audiences { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 48em) { .checker-audiences { grid-template-columns: 1fr 1fr; } }
+.checker-audience { display: flex; flex-direction: column; gap: .5rem; padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--green); border-radius: var(--radius); }
+.checker-audience h3 { margin: 0; font-size: 1.15rem; }
+.checker-audience p { margin: 0; }
+.checker-audience a { margin-top: auto; min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; }
+.checker-glossary { margin: 1rem 0 0; padding: .5rem 1.1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); }
+.checker-glossary summary { min-height: 44px; padding: .6rem 0; cursor: pointer; font-weight: 700; }
+.checker-glossary dl { display: grid; gap: .6rem; margin: .25rem 0 .75rem; }
+.checker-glossary dt { font-weight: 700; }
+.checker-glossary dd { margin: 0; }
+.checker-grid-pick { min-height: 44px; padding: .25rem .1rem; font: inherit; font-weight: 700; color: var(--link); background: none; border: 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; text-align: left; }
+.checker-grid-pick[aria-current="true"] { color: var(--text); text-decoration: none; }
+.checker-rule-words { display: block; margin-top: .4rem; color: var(--muted); font-size: .9rem; }
+.checker-form-name:focus { outline: none; }
+.checker-form-name:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.model-form-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 0; }
 .checker-key { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; font-size: .95rem; }
 .checker-form-name { margin: 0 0 .35rem; font-size: 1.3rem; }
 .checker-form-meta { margin: 0; color: var(--muted); font-size: .95rem; overflow-wrap: anywhere; }

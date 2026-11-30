@@ -2,7 +2,9 @@
 // download with no network and no browser storage. Each form opens in a <details> section, and the model form
 // is plain HTML fields a visitor can type into and print. The site build writes it to OFFLINE_FILE.
 import {
+  AUDIENCES,
   CHECKED_ON,
+  GLOSSARY,
   CHECKS,
   FORMS,
   MODEL_FORM,
@@ -36,6 +38,13 @@ main { width: min(100% - 2rem, 62rem); margin: 0 auto; padding: 1.5rem 0 3rem; }
 h1, h2, h3 { line-height: 1.2; }
 a { color: var(--link); text-underline-offset: .2em; overflow-wrap: anywhere; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.cards { display: grid; gap: .75rem; padding: 0; list-style: none; }
+@media (min-width: 48em) { .cards { grid-template-columns: 1fr 1fr; } }
+.cards li { padding: .9rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--follows); border-radius: 8px; }
+.cards h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
+.cards p { margin: .4rem 0 0; }
+small { color: var(--muted); }
+dt { font-weight: 700; } dd { margin: 0 0 .5rem; }
 .notice { padding: .9rem 1rem; background: var(--surface); border-left: 4px solid var(--leaves-out); }
 .status { display: inline-block; padding: .05rem .5rem; border: 2px solid currentColor; border-radius: 999px; font-weight: 700; font-size: .9rem; white-space: nowrap; }
 .status-follows { color: var(--follows); } .status-asks-more { color: var(--asks-more); } .status-leaves-out { color: var(--leaves-out); } .status-mixed { color: var(--mixed); }
@@ -77,14 +86,14 @@ summary { display: list-item; min-height: 44px; padding: .6rem 0; cursor: pointe
 function formSection(form: AgencyForm) {
   const rows = CHECKS.map((check) => {
     const result = form.results[check.id];
-    return `<tr><th scope="row" data-label="Check">${escape(check.name)}</th><td data-label="The rule">${escape(check.rule)} (${link(ruleCitation(check))})</td><td data-label="This form">${escape(result.says)}</td><td data-label="Result">${status(result.status)}</td></tr>`;
+    return `<tr><th scope="row" data-label="Check">${escape(check.name)}</th><td data-label="What the rule says">${escape(check.plain)}<br><small>In the rule’s words: ${escape(check.rule)} (${link(ruleCitation(check))})</small></td><td data-label="What this form says">${escape(result.says)}</td><td data-label="Result">${status(result.status)}</td></tr>`;
   }).join('\n');
   const sources = [{ label: `${form.name}, ${form.revised}`, url: form.url }, ...form.also].map(link).join('; ');
   return `<details id="${escape(form.id)}">
 <summary>${escape(form.short)}: ${escape(form.name)}</summary>
 <p>${escape(summarize(form))}</p>
 <table class="stack"><caption class="no-print">${escape(form.short)} compared with the federal rule</caption>
-<thead><tr><th scope="col">Check</th><th scope="col">The rule</th><th scope="col">This form</th><th scope="col">Result</th></tr></thead>
+<thead><tr><th scope="col">Check</th><th scope="col">What the rule says</th><th scope="col">What this form says</th><th scope="col">Result</th></tr></thead>
 <tbody>
 ${rows}
 </tbody></table>
@@ -96,7 +105,7 @@ function overview() {
   const head = CHECKS.map((check) => `<th scope="col">${escape(check.name)}</th>`).join('');
   const rows = FORMS.map((form) => `<tr><th scope="row"><a href="#${escape(form.id)}">${escape(form.short)}</a></th>${CHECKS.map((check) => `<td>${status(form.results[check.id].status)}</td>`).join('')}</tr>`).join('\n');
   return `<div class="grid-wrap" role="region" aria-labelledby="overview-title" tabindex="0">
-<table><caption id="overview-title">Six forms against six checks</caption>
+<table><caption id="overview-title">All six forms at a glance. Pick a form’s name to see its details.</caption>
 <thead><tr><th scope="col">Form</th>${head}</tr></thead>
 <tbody>
 ${rows}
@@ -132,6 +141,18 @@ function modelForm() {
 </section>`;
 }
 
+function start() {
+  const cards = AUDIENCES.map((audience) => `<li><h3>${escape(audience.who)}</h3><p>${escape(audience.answer)}</p><p><a href="#${escape(audience.target)}">${escape(audience.link)}</a></p></li>`).join('\n');
+  const terms = GLOSSARY.map((entry) => `<dt>${escape(entry.term)}</dt><dd>${escape(entry.meaning)}${entry.source ? ` (${link(SOURCES[entry.source as keyof typeof SOURCES])})` : ''}</dd>`).join('\n');
+  return `<h2>What do you need?</h2>
+<ul class="cards">
+${cards}
+</ul>
+<details><summary>Words on this page</summary><dl>
+${terms}
+</dl></details>`;
+}
+
 /** The whole offline page, as one HTML document. */
 export function offlinePage() {
   const why = MODEL_FORM.why.map((item) => `<li><strong>${escape(item.field)}.</strong> ${escape(item.reason)} (${link(SOURCES[item.source as keyof typeof SOURCES])}${'detail' in item ? ` ${escape(String(item.detail))}` : ''})</li>`).join('\n');
@@ -148,14 +169,16 @@ export function offlinePage() {
 <body>
 <main>
 <h1>SNAP medical exemption form checker</h1>
-<p>Six agency forms that ask a provider to say someone can’t work, compared with the federal rule they carry out, ${link({ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url })}. Below them is a one-page form built on the rule’s own text, to type into and print.</p>
+<p>See if a SNAP medical exemption form asks for more than the federal rule, ${link({ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url })}. Then print a short form that asks only what the rule asks.</p>
 <p class="notice">Each form and the rule were read on their official pages on ${escape(longDate(CHECKED_ON))}. Six forms is a sample, not every agency. This copy works offline and was saved from grahamoneill.com/tools/snap-medical-exemption-form-checker.</p>
-<h2>The six forms at a glance</h2>
+${start()}
+<h2 id="step-1">Pick a form</h2>
 ${overview()}
-<h2>Each form, check by check</h2>
+<h2 id="step-2">See what each form asks</h2>
+<p>Open a form to see each check.</p>
 ${FORMS.map(formSection).join('\n')}
-<h2>A one-page form that follows the rule</h2>
-<p>Open a form above to see its checks. Type into the form below, then print it with your browser’s Print command. Printing prints the form only. Nothing you type is saved or sent.</p>
+<h2 id="step-3">Print a short form</h2>
+<p>Fill in the form here or by hand, then print it with your browser’s Print command. Printing prints the form only. Nothing you type is saved or sent.</p>
 ${modelForm()}
 <details>
 <summary>Why each field is there</summary>

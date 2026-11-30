@@ -500,6 +500,13 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
   try {
     await page.goto(`${baseURL}/tools/snap-medical-exemption-form-checker`);
     await page.getByTestId('text-form-name').filter({ hasText: 'Texas' }).waitFor();
+    assert.equal(await page.locator('[data-testid^="card-audience-"]').count(), 4, 'four kinds of visitor each get a card');
+    await page.getByRole('link', { name: 'Print a short form to take to your provider' }).click();
+    await page.waitForURL(/#step-3$/);
+    await page.getByTestId('button-grid-wisconsin').click();
+    await page.getByTestId('text-form-name').filter({ hasText: 'Wisconsin' }).waitFor();
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'text-form-name', 'picking from the grid moves focus to the results');
+    await page.getByTestId('button-form-texas').click();
     await page.getByTestId('text-form-summary').filter({ hasText: 'asks for more than the rule on three checks' }).waitFor();
     await page.getByTestId('button-form-rhode-island').focus();
     await page.keyboard.press('Enter');
@@ -512,6 +519,9 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
     await page.getByLabel('Person’s name').fill('Sample Person');
     await page.getByRole('radio', { name: 'Yes' }).check();
     await page.getByRole('checkbox', { name: 'Nurse', exact: true }).check();
+    await page.getByTestId('button-clear-form').click();
+    assert.equal(await page.getByLabel('Person’s name').inputValue(), '', 'Clear the form empties every field');
+    await page.getByLabel('Person’s name').fill('Sample Person');
     assert.equal(await page.getByRole('group', { name: /keeps them from working 80 hours a month/ }).count(), 1);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the checker overflows at 390px');
     await page.emulateMedia({ media: 'print' });

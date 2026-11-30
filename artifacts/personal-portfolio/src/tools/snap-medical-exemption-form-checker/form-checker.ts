@@ -6,7 +6,9 @@ import DATA from './form-checks.json' with { type: 'json' };
 export type Status = 'follows' | 'asks-more' | 'leaves-out' | 'mixed';
 export type SourceKey = keyof typeof DATA.sources;
 export interface Link { label: string; url: string }
-export interface Check { id: string; name: string; paragraph: string; rule: string }
+export interface Check { id: string; name: string; paragraph: string; rule: string; plain: string }
+export interface Audience { id: string; who: string; answer: string; link: string; target: string }
+export interface Term { term: string; meaning: string; source?: string }
 export interface Result { status: Status; says: string }
 export interface AgencyForm {
   id: string;
@@ -25,6 +27,8 @@ export const CHECKS: Check[] = DATA.checks;
 export const FORMS = DATA.forms as AgencyForm[];
 export const SOURCES: Record<SourceKey, Link> = DATA.sources;
 export const MODEL_FORM = DATA.modelForm;
+export const AUDIENCES: Audience[] = DATA.audiences;
+export const GLOSSARY: Term[] = DATA.glossary;
 export const CHECKED_ON = DATA.checkedOn;
 export const OFFLINE_FILE = 'downloads/snap-medical-exemption-form-checker.html';
 
@@ -74,7 +78,7 @@ export function checkData() {
       })
       .map((check) => `${form.id} has no result for ${check.id}`)),
     ...FORMS.filter((form) => Object.keys(form.results).length !== CHECKS.length).map((form) => `${form.id} has a result for a check that does not exist`),
-    ...MODEL_FORM.why.filter((why) => !(why.source in SOURCES)).map((why) => `Unknown source ${why.source}`),
+    ...[...MODEL_FORM.why, ...GLOSSARY].filter((item) => item.source !== undefined && !(item.source in SOURCES)).map((item) => `Unknown source ${item.source}`),
   ];
   if (problems.length > 0) throw new RangeError(problems.join('; '));
   return true;
