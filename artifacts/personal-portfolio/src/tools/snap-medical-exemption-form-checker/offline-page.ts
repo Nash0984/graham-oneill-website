@@ -33,14 +33,15 @@ const STYLES = `
     --follows: #b7d4b4; --asks-more: #f3966d; --leaves-out: #e6c690; --mixed: #c5d8c8; }
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.55 "Segoe UI", system-ui, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.55 "Source Sans 3", "Segoe UI", system-ui, sans-serif; }
 main { width: min(100% - 2rem, 62rem); margin: 0 auto; padding: 1.5rem 0 3rem; }
-h1, h2, h3 { line-height: 1.2; }
+/* Same type families as grahamoneill.com; with no internet the file falls back to Georgia and the system sans. */
+h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; line-height: 1.2; }
 a { color: var(--link); text-underline-offset: .2em; overflow-wrap: anywhere; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .cards { display: grid; gap: .75rem; padding: 0; list-style: none; }
 @media (min-width: 48em) { .cards { grid-template-columns: 1fr 1fr; } }
-.cards li { padding: .9rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--follows); border-radius: 8px; }
+.cards li { padding: .9rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--follows); border-radius: 9px; }
 .cards h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .cards p { margin: .4rem 0 0; }
 small { color: var(--muted); }
@@ -51,7 +52,7 @@ dt { font-weight: 700; } dd { margin: 0 0 .5rem; }
 .grid-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; background: var(--surface); }
 th, td { padding: .55rem .5rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
-details { margin: .75rem 0; padding: .5rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; }
+details { margin: .75rem 0; padding: .5rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 9px; }
 summary { display: list-item; min-height: 44px; padding: .6rem 0; cursor: pointer; font-weight: 700; }
 @media (max-width: 40em) {
   .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -59,7 +60,7 @@ summary { display: list-item; min-height: 44px; padding: .6rem 0; cursor: pointe
   .stack td, .stack th { display: block; border: 0; padding: .2rem 0; }
   .stack td::before { content: attr(data-label) ": "; font-weight: 700; }
 }
-.model { margin-top: 2rem; padding: 1.25rem; background: var(--surface); border: 2px solid var(--text); border-radius: 8px; }
+.model { margin-top: 2rem; padding: 1.25rem; background: var(--surface); border: 2px solid var(--text); border-radius: 9px; }
 .model h2 { margin-top: 0; }
 .model fieldset { margin: .9rem 0; padding: .5rem .8rem; border: 1px solid var(--rule); }
 .model legend { font-weight: 700; padding: 0 .3rem; }
