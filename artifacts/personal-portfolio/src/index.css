@@ -361,49 +361,11 @@ p, li { max-width: var(--measure); }
 .screen-step { padding: 1.5rem 0; border-top: 1px solid var(--rule); }
 .screen-step > p { max-width: var(--measure-narrow); margin: 1rem 0; }
 .screen-step-heading { display: flex; align-items: center; gap: .75rem; margin-top: 0; }
-.screen-case, .screen-consent { max-width: 44rem; }
-.screen-consent { margin: 1.25rem 0 0; }
 .screen-facts { display: grid; gap: .75rem; margin: 0; }
 @media (min-width: 30em) { .screen-facts { grid-template-columns: 1fr 1fr; } }
 .screen-facts dt { color: var(--muted); font-size: var(--text-sm); }
 .screen-facts dd { margin: 0; font-size: var(--text-base); font-weight: 700; }
 .screen-result { margin: 1rem 0 0; font-size: var(--text-lg); }
-.screen-choices { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; max-width: 44rem; }
-@media (min-width: 40em) { .screen-choices { grid-template-columns: repeat(4, 1fr); } }
-.screen-choices .button { flex-direction: column; align-items: flex-start; width: 100%; border-radius: var(--radius); }
-.screen-choice-note { font-size: var(--text-xs); font-weight: 400; }
-.screen-figure { max-width: 44rem; margin: 1.75rem 0; padding: 1rem 0 0; border-top: 1px solid var(--rule); }
-.screen-caption { margin-bottom: 1rem; font-weight: 700; }
-.screen-figure-note { margin: .75rem 0 0; color: var(--muted); font-size: var(--text-sm); }
-.screen-curve { display: block; width: 100%; height: auto; }
-.screen-curve-area { fill: var(--green-tint); }
-.screen-curve-line { fill: none; stroke: var(--green); stroke-width: 3; }
-.screen-curve-axis { stroke: var(--muted); stroke-width: 1; }
-.screen-curve-tick { fill: var(--text); font-size: 26px; font-weight: 700; }
-@media (min-width: 40em) { .screen-curve-tick { font-size: 16px; } }
-.screen-curve-marker { stroke: var(--rust); stroke-width: 3; stroke-dasharray: 6 4; }
-.screen-curve-dot { fill: var(--rust); stroke: var(--surface); stroke-width: 3; }
-.screen-stack { display: flex; height: 2rem; overflow: hidden; background: var(--surface-2); border-radius: 4px; }
-.screen-stack-part { height: 100%; }
-.screen-stack-eitc { background: var(--green); }
-.screen-stack-ctc { background: var(--rust); }
-.screen-key { display: grid; gap: .5rem; margin: .75rem 0 0; padding: 0; list-style: none; font-weight: 700; }
-.screen-swatch { display: inline-block; width: 1rem; height: 1rem; margin-right: .5rem; border-radius: 3px; vertical-align: -.15rem; }
-.screen-months { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; margin: 0; padding: 0; list-style: none; }
-@media (min-width: 40em) { .screen-months { grid-template-columns: repeat(6, 1fr); } }
-.screen-months li { padding: .5rem .25rem; background: var(--green-tint); color: var(--ink); border-radius: 4px; font-weight: 700; text-align: center; }
-.screen-consent-question { margin: 0 0 1rem; font-size: var(--text-base); font-weight: 700; }
-.screen-consent-buttons { display: flex; flex-wrap: wrap; gap: .5rem; }
-.screen-bar { display: grid; grid-template-columns: 5.5rem 1fr 4.5rem; gap: .75rem; align-items: center; }
-.screen-bar-label { font-weight: 700; }
-.screen-bar-track { height: 2rem; overflow: hidden; background: var(--surface-2); border-radius: 4px; }
-.screen-bar-fill { height: 100%; background: var(--green); }
-.screen-bar-value { font-size: var(--text-base); font-weight: 700; text-align: right; }
-.screen-source { color: var(--muted); font-size: var(--text-sm); overflow-wrap: anywhere; }
-@media (prefers-reduced-motion: no-preference) {
-  .screen-stack-part, .screen-bar-fill { transition: width .25s ease; }
-  .screen-curve-dot { transition: cx .25s ease, cy .25s ease; }
-}
 
 /* Tool pages share one shape: a short head with facts, a workspace where the question sits beside its answer,
    the steps below, and a closing "How this tool works" section for reviewers. */
@@ -440,15 +402,7 @@ p, li { max-width: var(--measure); }
 .tool-answer-lines dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tool-answer-note { margin: .85rem 0 0; color: var(--muted); font-size: var(--text-sm); }
 .tool-answer-note a { font-weight: 700; }
-.tool-workspace .screen-choices { margin-bottom: 1.25rem; }
-.tool-workspace .screen-case { max-width: none; }
-.screen-case-title { margin: 0 0 1rem; font-size: var(--text-lg); }
 .tool-answer-who { margin: 0; }
-/* On a phone the refund sits below the form, so a bar at the foot of the screen keeps it in view while the family's figures change. */
-.screen-refund-bar { position: sticky; bottom: 0; z-index: 4; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 1rem 0 0; padding: .7rem 1rem; background: var(--ink); color: var(--paper-on-ink); font-weight: 700; }
-.screen-refund-bar strong { font-family: var(--serif); font-size: var(--text-lg); font-weight: 600; font-variant-numeric: tabular-nums; }
-@media (min-width: 64em) { .screen-refund-bar { display: none; } }
-@media print { .screen-refund-bar { display: none; } }
 .page-head + nav .screen-path { border-top: 0; padding-top: 0; }
 .screen-path a { display: flex; align-items: center; gap: .6rem; width: 100%; min-height: 44px; color: var(--text); text-decoration: none; }
 .screen-path a:hover { color: var(--link); text-decoration: underline; text-underline-offset: .15em; }
@@ -459,9 +413,6 @@ p, li { max-width: var(--measure); }
 .tool-about ul { padding-left: 1.2rem; }
 .tool-about li + li { margin-top: .45rem; }
 
-/* Tax credits and SNAP screening: the household form, the pay chart's bands and linked sources. */
-.screen-form { display: grid; gap: 1rem 1.5rem; }
-@media (min-width: 40em) { .screen-form { grid-template-columns: 1fr 1fr; } }
 .screen-field { display: grid; gap: .3rem; align-content: start; }
 .screen-field-label { margin: 0; font-weight: 700; }
 .screen-field-hint { color: var(--muted); font-size: var(--text-sm); }
@@ -470,15 +421,7 @@ p, li { max-width: var(--measure); }
 .screen-segments .button:disabled { opacity: .45; cursor: not-allowed; }
 .screen-dollar { display: flex; align-items: center; gap: .35rem; max-width: 14rem; font-weight: 700; }
 .screen-dollar input { width: 100%; min-height: 44px; padding: .4rem .6rem; font: inherit; font-weight: 400; color: var(--text); background: var(--surface); border: 1px solid var(--control-border); border-radius: 6px; }
-.screen-problem { min-height: 1.5rem; margin: .75rem 0 0; color: var(--accent); font-weight: 700; }
-.screen-problem:empty { min-height: 0; margin: 0; }
-.screen-band-eitc { fill: var(--green); background: var(--green); }
-.screen-band-ctc { fill: var(--rust); background: var(--rust); }
-.screen-band-snap { fill: var(--signal); background: var(--signal); }
-.screen-curve-grid { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 4 4; }
-.screen-band-withheld { background: var(--control-border); }
 .screen-cite a { font-weight: 700; }
-.screen-figure .tool-trace { margin-bottom: 0; }
 .screen-step > .tool-trace { max-width: 44rem; }
 .tool-table td[data-label="Amount"] { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (min-width: 40em) { .tool-table td[data-label="Line"] { width: 32%; } .tool-table td[data-label="Amount"] { width: 7rem; text-align: right; padding-right: 1rem; } }

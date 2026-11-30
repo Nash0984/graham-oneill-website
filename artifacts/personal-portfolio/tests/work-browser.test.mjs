@@ -492,9 +492,20 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  const heading = () => page.evaluate(() => document.activeElement?.textContent?.trim());
+  const changeAnswer = async (name) => {
+    await page.getByRole('link', { name: `Change ${name}` }).click();
+  };
+  const seeResults = async () => {
+    await page.getByRole('button', { name: 'See the results' }).click();
+  };
   try {
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
+    // The sample family's wages jump straight to the results.
+    await page.getByTestId('button-wages-2220000').click();
     await page.getByTestId('text-screen-refund').filter({ hasText: '$10,271' }).waitFor();
+    assert.match(await heading(), /They may get back\s*\$10,271/, 'focus moves to the result');
+    assert.match(page.url(), /\?step=results$/);
     await page.getByText('Earned Income Tax Credit: $7,316').waitFor();
     await page.getByRole('button', { name: 'Yes, check for SNAP' }).click();
     await page.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
@@ -505,31 +516,74 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
     await page.getByText(/over the \$2,960 gross income limit for 3 people/).waitFor();
     await page.getByRole('button', { name: 'No, thanks' }).click();
     await page.getByText('No screen is run. The return is filed the same way, on the same day.').waitFor();
-    // A household the visitor sets: married filing jointly, three children, $39,000, $1,400 rent (hand-worked in expected-results.json).
-    await page.getByTestId('button-filing-status-married_filing_jointly').click();
+
+    // A household the visitor sets, one question a screen: married filing jointly, three children, $39,000,
+    // $1,400 rent (hand-worked in expected-results.json).
+    await page.getByRole('button', { name: 'Start again' }).click();
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
+    assert.equal(await heading(), 'How many children under 17 live with them?');
+    await page.getByText('Step 1 of 5').waitFor();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('alert').filter({ hasText: 'Select how many children under 17 live with them.' }).waitFor();
     await page.getByTestId('button-children-3').click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    assert.equal(await heading(), 'How will they file their 2026 return?');
+    await page.getByTestId('button-filing-status-married_filing_jointly').click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByText('Step 3 of 5').waitFor();
     await page.getByTestId('input-wages').fill('39000');
+    await page.getByTestId('input-withheld').fill('0');
+    await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByTestId('input-rent').fill('1400');
+    await page.getByTestId('input-child-care').fill('0');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    assert.equal(await heading(), 'Check the answers');
+    // The browser's Back button returns to the last question with its answers kept.
+    await page.goBack();
+    assert.equal(await page.getByTestId('input-rent').inputValue(), '1400');
+    await page.goForward();
+    await seeResults();
     await page.getByTestId('text-screen-refund').filter({ hasText: '$11,675' }).waitFor();
     await page.getByRole('button', { name: 'Yes, check for SNAP' }).click();
     await page.getByTestId('text-snap-estimate').filter({ hasText: '$587' }).waitFor();
     await page.getByText('See the SNAP worksheet, line by line').click();
     assert.ok(await page.locator('a[href^="https://www.usda.gov/"]').count() > 0, 'the SNAP lines link to the USDA memo');
     assert.ok(await page.locator('a[href^="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"]').count() > 0, 'the return lines link to Rev. Proc. 2025-32');
+
+    // Errors show in a summary and beside the field, and the field keeps what was typed.
+    await page.getByRole('button', { name: 'Change answers' }).click();
+    await changeAnswer('w-2 wages');
     await page.getByTestId('input-wages').fill('abc');
+    await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('alert').filter({ hasText: 'Enter whole dollars from $0 to $100,000.' }).waitFor();
     assert.equal(await page.getByTestId('input-wages').getAttribute('aria-invalid'), 'true');
     assert.equal(await page.getByTestId('input-wages').inputValue(), 'abc', 'the field keeps what was typed');
-    await page.getByTestId('button-children-4').click();
+    assert.match(await page.title(), /^Error: /);
     await page.getByTestId('input-wages').fill('30000');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await changeAnswer('children under 17');
+    await page.getByTestId('button-children-4').click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await changeAnswer('rent a month');
     await page.getByTestId('input-rent').fill('1200');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await seeResults();
     await page.getByTestId('text-screen-refund').filter({ hasText: '$12,356' }).waitFor();
+
+    await page.getByRole('button', { name: 'Change answers' }).click();
+    await changeAnswer('w-2 wages');
+    assert.equal(await page.getByTestId('input-wages').inputValue(), '30000');
     assert.equal(await page.getByTestId('input-wages').getAttribute('aria-invalid'), null);
     await page.getByTestId('input-wages').fill('100');
     await page.getByTestId('input-withheld').fill('200');
+    await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('alert').filter({ hasText: 'Tax withheld cannot be more than the wages.' }).waitFor();
     await page.getByTestId('input-withheld').fill('0');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await changeAnswer('children under 17');
     await page.getByTestId('button-children-0').click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await changeAnswer('how they file');
     assert.equal(await page.getByTestId('button-filing-status-head_of_household').isDisabled(), true);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the screening overflows at 390px');
     assert.deepEqual(errors, []);
