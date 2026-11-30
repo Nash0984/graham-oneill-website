@@ -387,8 +387,16 @@
   "statuses": [
     {
       "id": "lpr",
-      "name": "LPR, family, work or diversity path",
+      "name": "Green card holder (family, job or lottery)",
       "documents": "Green card IR, CR, F, E or DV codes",
+      "codes": [],
+      "codeFamilies": [
+        "IR",
+        "CR",
+        "F",
+        "E",
+        "DV"
+      ],
       "answers": [
         "W",
         "W",
@@ -412,8 +420,17 @@
     },
     {
       "id": "lprh",
-      "name": "LPR who was a refugee, asylee, Amerasian or entrant",
+      "name": "Green card holder who came as a refugee, asylee, Amerasian or entrant",
       "documents": "Green card RE, AS, AM, CU, CH or HA codes",
+      "codes": [],
+      "codeFamilies": [
+        "RE",
+        "AS",
+        "AM",
+        "CU",
+        "CH",
+        "HA"
+      ],
       "answers": [
         "Y",
         "Y",
@@ -439,6 +456,10 @@
       "id": "ref",
       "name": "Refugee, no green card yet",
       "documents": "I-94 refugee admission (section 207); work permit A03",
+      "codes": [
+        "A03"
+      ],
+      "codeFamilies": [],
       "answers": [
         "N",
         "Y",
@@ -464,6 +485,10 @@
       "id": "asy",
       "name": "Asylee, no green card yet",
       "documents": "I-94 asylum grant (section 208); work permit A05",
+      "codes": [
+        "A05"
+      ],
+      "codeFamilies": [],
       "answers": [
         "N",
         "Y",
@@ -489,6 +514,10 @@
       "id": "wh",
       "name": "Withholding of removal",
       "documents": "Immigration judge's order; work permit A10",
+      "codes": [
+        "A10"
+      ],
+      "codeFamilies": [],
       "answers": [
         "N",
         "Y",
@@ -514,6 +543,11 @@
       "id": "cat",
       "name": "Protection under the Convention Against Torture",
       "documents": "Immigration judge's order; work permit A10 or C18",
+      "codes": [
+        "A10",
+        "C18"
+      ],
+      "codeFamilies": [],
       "answers": [
         "N",
         "N",
@@ -539,6 +573,10 @@
       "id": "par",
       "name": "Parolee for a year or more",
       "documents": "I-94 parole under section 212(d)(5); work permit C11",
+      "codes": [
+        "C11"
+      ],
+      "codeFamilies": [],
       "answers": [
         "N",
         "W",
@@ -564,6 +602,11 @@
       "id": "che",
       "name": "Cuban or Haitian entrant",
       "documents": "I-94 Cuban/Haitian Entrant; green card CU6 or CH6",
+      "codes": [
+        "CU6",
+        "CH6"
+      ],
+      "codeFamilies": [],
       "answers": [
         "Y",
         "Y",
@@ -587,8 +630,15 @@
     },
     {
       "id": "cofa",
-      "name": "COFA citizen",
+      "name": "COFA citizen (Micronesia, Marshall Islands or Palau)",
       "documents": "I-94 CFA/FSM, CFA/RMI or CFA/PAL; work permit A08",
+      "codes": [
+        "CFA/FSM",
+        "CFA/RMI",
+        "CFA/PAL",
+        "A08"
+      ],
+      "codeFamilies": [],
       "answers": [
         "Y",
         "Y",
@@ -614,6 +664,12 @@
       "id": "t",
       "name": "Trafficking survivor (T visa or HHS letter)",
       "documents": "HHS letter; work permit A16, C25 or C40",
+      "codes": [
+        "A16",
+        "C25",
+        "C40"
+      ],
+      "codeFamilies": [],
       "answers": [
         "N",
         "Y",
@@ -637,8 +693,12 @@
     },
     {
       "id": "vawa",
-      "name": "VAWA self-petitioner",
+      "name": "VAWA self-petitioner (abuse survivor)",
       "documents": "I-797 approval or prima facie notice; work permit C31",
+      "codes": [
+        "C31"
+      ],
+      "codeFamilies": [],
       "answers": [
         "N",
         "W",
@@ -662,8 +722,18 @@
     },
     {
       "id": "u",
-      "name": "U visa holder",
+      "name": "U visa holder (crime survivor)",
       "documents": "I-94 U1 to U5; work permit A19 or A20",
+      "codes": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "A19",
+        "A20"
+      ],
+      "codeFamilies": [],
       "answers": [
         "N",
         "N",
@@ -689,6 +759,11 @@
       "id": "siv",
       "name": "Afghan or Iraqi special immigrant",
       "documents": "Green card SQ or SI codes",
+      "codes": [],
+      "codeFamilies": [
+        "SQ",
+        "SI"
+      ],
       "answers": [
         "Y",
         "Y",
@@ -714,6 +789,10 @@
       "id": "hp",
       "name": "Afghan or Ukrainian humanitarian parolee",
       "documents": "I-94 parole notation; work permit C11",
+      "codes": [
+        "C11"
+      ],
+      "codeFamilies": [],
       "answers": [
         "N",
         "Y",
@@ -739,6 +818,11 @@
       "id": "am",
       "name": "Amerasian",
       "documents": "Green card AM or AR codes",
+      "codes": [],
+      "codeFamilies": [
+        "AM",
+        "AR"
+      ],
       "answers": [
         "Y",
         "Y",
@@ -764,6 +848,8 @@
       "id": "ce",
       "name": "Conditional entrant, before 1980",
       "documents": "I-94 section 203(a)(7)",
+      "codes": [],
+      "codeFamilies": [],
       "answers": [
         "N",
         "W",
@@ -787,8 +873,13 @@
     },
     {
       "id": "tps",
-      "name": "Temporary Protected Status",
+      "name": "Temporary Protected Status (TPS)",
       "documents": "Work permit A12 or C19",
+      "codes": [
+        "A12",
+        "C19"
+      ],
+      "codeFamilies": [],
       "answers": [
         "N",
         "N",
@@ -812,8 +903,12 @@
     },
     {
       "id": "daca",
-      "name": "DACA",
+      "name": "DACA (Deferred Action for Childhood Arrivals)",
       "documents": "Work permit C33",
+      "codes": [
+        "C33"
+      ],
+      "codeFamilies": [],
       "answers": [
         "N",
         "N",
@@ -839,6 +934,10 @@
       "id": "pasy",
       "name": "Asylum applicant, case pending",
       "documents": "I-797C receipt for Form I-589; work permit C08",
+      "codes": [
+        "C08"
+      ],
+      "codeFamilies": [],
       "answers": [
         "N",
         "N",
@@ -864,6 +963,10 @@
       "id": "padj",
       "name": "Green card applicant, case pending",
       "documents": "I-797C receipt for Form I-485; work permit C09",
+      "codes": [
+        "C09"
+      ],
+      "codeFamilies": [],
       "answers": [
         "N",
         "N",
@@ -889,6 +992,12 @@
       "id": "nim",
       "name": "Visa holder, such as H-1B or F-1",
       "documents": "I-94 class such as H1B, F1 or J1",
+      "codes": [
+        "H1B",
+        "F1",
+        "J1"
+      ],
+      "codeFamilies": [],
       "answers": [
         "N",
         "N",
@@ -914,6 +1023,8 @@
       "id": "none",
       "name": "No lawful status",
       "documents": "No status document",
+      "codes": [],
+      "codeFamilies": [],
       "answers": [
         "N",
         "N",

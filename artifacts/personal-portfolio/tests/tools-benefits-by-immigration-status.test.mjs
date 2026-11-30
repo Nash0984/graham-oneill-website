@@ -58,3 +58,15 @@ test('the page labels the proposed rule, credits the USCIS samples and is listed
   assert.ok(statSync(new URL('../src/tools/benefits-by-immigration-status/sample-documents.jpg', import.meta.url)).size < 200_000);
   assert.doesNotMatch(JSON.stringify(crosswalk) + page, /Maryland|synthetic/i);
 });
+
+test('the codes a visitor can type are the ones each status tells them to look for', () => {
+  for (const status of crosswalk.statuses) {
+    for (const code of [...status.codes, ...status.codeFamilies]) {
+      assert.ok(status.documents.includes(code) || (status.id === 'u' && status.documents.includes('U1 to U5')), `${status.id} lists ${code} in what to look for`);
+    }
+  }
+  const codeOwners = (code) => crosswalk.statuses.filter((status) => status.codes.includes(code)).map((status) => status.id);
+  assert.deepEqual(codeOwners('C11'), ['par', 'hp'], 'C11 fits two statuses, so the page asks which');
+  assert.deepEqual(codeOwners('A05'), ['asy']);
+  assert.ok(crosswalk.statuses.every((status) => !/^LPR\b/.test(status.name)), 'status names spell out green card holder');
+});

@@ -449,8 +449,18 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
     page.on('pageerror', (error) => errors.push(error.message));
     try {
       await page.goto(`${baseURL}/tools/benefits-by-immigration-status`);
-      await page.getByTestId('text-detail-title').filter({ hasText: 'Refugee, no green card yet' }).waitFor();
+      await page.getByTestId('text-detail-title').filter({ hasText: 'The answers show here' }).waitFor();
       assert.ok(await page.getByTestId('img-sample-documents').evaluate((image) => image.complete && image.naturalWidth > 0), 'the USCIS samples load');
+      await page.getByTestId('input-code').fill('a5');
+      await page.getByTestId('button-code-lookup').click();
+      await page.getByTestId('text-detail-title').filter({ hasText: 'Asylee, no green card yet' }).waitFor();
+      await page.getByTestId('input-code').fill('c(11)');
+      await page.getByTestId('input-code').press('Enter');
+      await page.getByTestId('button-code-choice-hp').click();
+      await page.getByTestId('text-detail-title').filter({ hasText: 'Afghan or Ukrainian humanitarian parolee' }).waitFor();
+      await page.getByTestId('input-code').fill('ZZ9');
+      await page.getByTestId('button-code-lookup').click();
+      await page.getByTestId('text-code-result').filter({ hasText: 'No status on this page uses the code' }).waitFor();
       await page.getByTestId('button-status-tps').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Temporary Protected Status' }).waitFor();
       assert.equal(await page.getByTestId('button-status-tps').getAttribute('aria-pressed'), 'true');
