@@ -385,14 +385,14 @@
     {
       "id": "applicant",
       "who": "I get SNAP, and I was asked for this form",
-      "answer": "You may not need it. If it’s clear you can’t work, your worker can exempt you without a form, so ask first. If you do need one, a doctor, nurse, physician assistant, psychologist or social worker can sign it. The federal rule does not make them write your diagnosis, but your agency’s form might. Your agency decides which forms it takes.",
+      "answer": "You may not need it. If it’s clear you can’t work, your worker can exempt you without a form, so ask first. If you do need one, the federal rule lets a doctor, nurse, physician assistant, psychologist or social worker sign it. The federal rule does not make them write your diagnosis, but your agency’s form might. Your agency decides which forms it takes.",
       "link": "See a model form to ask your worker about",
       "target": "step-3"
     },
     {
       "id": "provider",
       "who": "A patient asked me to sign this form",
-      "answer": "The federal rule asks one thing: is your patient unfit for work? Most forms ask if they can work 80 hours a month. The rule does not ask for a diagnosis, and nurses and social workers can sign. Some agencies take a short letter in place of their form.",
+      "answer": "The federal rule asks one thing: is your patient unfit for work? Some forms ask if they can work 80 hours a month, about 20 hours a week. The rule does not ask for a diagnosis, and nurses and social workers can sign. Some agencies take a short letter in place of their form.",
       "link": "See what each agency’s form asks",
       "target": "step-2"
     },
@@ -436,7 +436,7 @@
     },
     {
       "term": "Agency",
-      "meaning": "The office that runs SNAP where you live, such as a state or county department of human services."
+      "meaning": "The office that runs SNAP where you live, such as a department of human services."
     }
   ]
 }

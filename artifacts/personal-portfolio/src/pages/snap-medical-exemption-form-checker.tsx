@@ -25,7 +25,7 @@ const STEPS = ['Pick a form', 'See what it asks', 'See a model form'];
 const STATUS_MEANINGS: Record<Status, string> = {
   follows: 'The form asks what the rule asks.',
   'asks-more': 'The form asks for something the rule does not.',
-  'leaves-out': 'The form leaves off a signer or a path the rule gives.',
+  'leaves-out': 'The form leaves out a kind of signer, or a way to qualify, that the rule allows.',
   mixed: 'Part of it matches the rule, and part goes further.',
 };
 
@@ -50,8 +50,8 @@ export default function SnapMedicalExemptionFormChecker() {
         <p className="eyebrow"><Link href="/tools">Tools</Link></p>
         <h1>SNAP medical exemption form checker</h1>
         <p className="lede">
-          See if a SNAP medical exemption form asks for more than the federal rule does. Then see a model form that
-          asks only what the rule asks.
+          Check whether a SNAP medical exemption form asks for more than the federal rule. Then look at a model form
+          that asks only what the rule asks.
         </p>
         <ToolNotice>
           I read six agency forms and the rule, <SourceLink source={{ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url }} />,
@@ -143,7 +143,7 @@ export default function SnapMedicalExemptionFormChecker() {
           {form.agency}. Revised {form.revised}. <SourceLink source={{ label: 'Read the form', url: form.url }} />
           {form.also.map((source) => <span key={source.url}>; <SourceLink source={source} /></span>)}.
         </p>
-        <p className="screen-result" aria-live="polite" data-testid="text-form-summary">{form.short}. {summarize(form)}</p>
+        <p className="screen-result" aria-live="polite" data-testid="text-form-summary">{summarize(form)}</p>
         <table className="tool-table checker-table">
           <caption className="sr-only">{form.short} compared with the federal rule, one check at a time</caption>
           <thead>
@@ -212,9 +212,9 @@ export default function SnapMedicalExemptionFormChecker() {
             </div>
           </fieldset>
           <fieldset>
-            <legend>Who is signing</legend>
+            <legend>Who is signing? Pick one.</legend>
             <div className="model-form-choices">
-              {MODEL_FORM.signers.map((label) => <label key={label}><input type="checkbox" name="signer" /> {label}</label>)}
+              {MODEL_FORM.signers.map((label) => <label key={label}><input type="radio" name="signer" value={label} /> {label}</label>)}
             </div>
             <div className="model-form-field">
               <label htmlFor={ids.otherSigner}>Other medical staff the agency accepts</label>

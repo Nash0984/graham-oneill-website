@@ -47,20 +47,17 @@ export function countResults(form: AgencyForm): Record<Status, number> {
   );
 }
 
-const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
-const checksIn = (count: number) => `${NUMBER_WORDS[count] ?? count} ${count === 1 ? 'check' : 'checks'}`;
-
-/** One sentence on where a form parts from the rule, for its heading and the offline summary. */
+/** One sentence on where a form parts from the rule, in the words of the result labels, for the page and the offline copy. */
 export function summarize(form: AgencyForm): string {
   const counts = countResults(form);
   const parts = [
-    counts['asks-more'] > 0 ? `asks for more than the rule on ${checksIn(counts['asks-more'])}` : '',
-    counts['leaves-out'] > 0 ? `leaves out part of the rule on ${checksIn(counts['leaves-out'])}` : '',
-    counts.mixed > 0 ? `partly follows it on ${checksIn(counts.mixed)}` : '',
+    counts['asks-more'] > 0 ? `asks for more than the rule on ${counts['asks-more']}` : '',
+    counts['leaves-out'] > 0 ? `leaves something out on ${counts['leaves-out']}` : '',
+    counts.mixed > 0 ? `partly follows the rule on ${counts.mixed}` : '',
   ].filter(Boolean);
-  if (parts.length === 0) return `This form follows the rule on all ${checksIn(CHECKS.length)}.`;
+  if (parts.length === 0) return `The ${form.short} form follows the rule on all ${CHECKS.length} checks.`;
   const joined = parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`;
-  return `This form ${joined}.`;
+  return `Out of ${CHECKS.length} checks, the ${form.short} form ${joined}.`;
 }
 
 /** The forms that put a given check on the form itself, by short name. */

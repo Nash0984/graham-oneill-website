@@ -550,7 +550,7 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
     await page.getByTestId('text-form-name').filter({ hasText: 'Wisconsin' }).waitFor();
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'text-form-name', 'picking from the grid moves focus to the results');
     await page.getByTestId('button-form-texas').click();
-    await page.getByTestId('text-form-summary').filter({ hasText: 'asks for more than the rule on three checks' }).waitFor();
+    await page.getByTestId('text-form-summary').filter({ hasText: 'the Texas form asks for more than the rule on 3' }).waitFor();
     await page.getByTestId('button-form-rhode-island').focus();
     await page.keyboard.press('Enter');
     await page.getByTestId('text-form-name').filter({ hasText: 'Rhode Island' }).waitFor();
@@ -561,7 +561,7 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
     assert.ok(await page.locator('a[href^="https://www.ecfr.gov/"]').count() >= 6, 'each check links to 7 CFR 273.24');
     await page.getByLabel('Person’s name').fill('Sample Person');
     await page.getByRole('radio', { name: 'Yes' }).check();
-    await page.getByRole('checkbox', { name: 'Nurse', exact: true }).check();
+    await page.getByRole('radio', { name: 'Nurse', exact: true }).check();
     await page.getByTestId('button-clear-form').click();
     assert.equal(await page.getByLabel('Person’s name').inputValue(), '', 'Clear the form empties every field');
     await page.getByLabel('Person’s name').fill('Sample Person');

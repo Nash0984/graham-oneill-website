@@ -50,7 +50,7 @@ test('the results match what each form says', () => {
   assert.deepEqual(formsWhere('records-first', 'asks-more'), ['Rhode Island']);
   assert.deepEqual(formsWhere('signers', 'leaves-out'), ['Texas', 'New York City and Erie County', 'Wisconsin']);
   assert.deepEqual(countResults(FORMS.find((form) => form.id === 'texas')), { follows: 1, 'asks-more': 3, 'leaves-out': 2, mixed: 0 });
-  assert.equal(summarize(FORMS.find((form) => form.id === 'wisconsin')), 'This form leaves out part of the rule on two checks.');
+  assert.equal(summarize(FORMS.find((form) => form.id === 'wisconsin')), 'Out of 6 checks, the Wisconsin form leaves something out on 2.');
   assert.match(CHECKS.find((check) => check.id === 'signers').rule, /physician, physician’s assistant, nurse, nurse practitioner, designated representative of the physician’s office, a licensed or certified psychologist, a social worker/);
 });
 
