@@ -103,6 +103,70 @@
           ]
         },
         {
+          "program": "mcd",
+          "statuses": [
+            "daca"
+          ],
+          "answer": "Y",
+          "word": "Yes, Medi-Cal paid by California",
+          "rule": "The 2026 enrollment freeze covers adults with no status, an unverified status or some visas. DACA recipients are not in it, so they can still enroll in full Medi-Cal paid by California. From July 1, 2027, adults 19 to 59 pay a monthly premium and get dental care for emergencies only.",
+          "sources": [
+            {
+              "label": "DHCS MEDIL I 25-27, questions and answers",
+              "url": "https://www.dhcs.ca.gov/hi/wp-content/uploads/2025/12/I25-27.pdf",
+              "quote": "No. Only individuals 19 and older who are not pregnant with the following immigration statuses are impacted by this change: • No immigration status • Unverified immigration status • Certain non-immigrant visa holders",
+              "read": "2026-11-30"
+            },
+            {
+              "label": "DHCS Immigration Status Categories, July 2025 (columns: satisfactory status, freeze applies, dental removal, premium)",
+              "url": "https://www.dhcs.ca.gov/Budget/Documents/Final-Budget-Act-25-26/Immigration-Categories.pdf",
+              "quote": "Deferred Action for Childhood Arrivals (DACA) Recipients No No Yes Yes",
+              "read": "2026-11-30"
+            },
+            {
+              "label": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A)",
+              "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+              "quote": "No sooner than July 1, 2027, all individuals described in subdivision (a), except for those individuals described in subparagraph (B), shall be required to pay a monthly premium as a condition of eligibility for Medi-Cal benefits, if they are otherwise eligible for benefits under this chapter.",
+              "read": "2026-11-30"
+            }
+          ]
+        },
+        {
+          "program": "snap",
+          "statuses": [
+            "par",
+            "ce"
+          ],
+          "answer": "S",
+          "word": "Adults in the five-year wait, through CFAP",
+          "rule": "Parolees and conditional entrants who are still in the five-year wait can get CFAP, paid by California. Children under 18 in these groups cannot get CalFresh or CFAP.",
+          "sources": [
+            {
+              "label": "CDSS ACIN I-29-26 (June 30, 2026)",
+              "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+              "quote": "Parolees and conditional entrants are eligible to CFAP if they have not met the five-year waiting period or qualify for an exemption. However, parolees and conditional entrants who are children under the age of 18 are not eligible for CFAP because they meet the age exemption for CalFresh (7 CFR 273.4(a)(6)(ii)(J)).",
+              "read": "2026-11-30"
+            }
+          ]
+        },
+        {
+          "program": "snap",
+          "statuses": [
+            "u"
+          ],
+          "answer": "Y",
+          "word": "Yes, through CFAP, paid by California",
+          "rule": "People who applied for or have a U visa can get CFAP, paid by California.",
+          "sources": [
+            {
+              "label": "CDSS ACIN I-29-26 (June 30, 2026)",
+              "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+              "quote": "Noncitizens who filed an application for a U visa or have received a U visa may be eligible for CFAP if they meet all other eligibility criteria.",
+              "read": "2026-11-30"
+            }
+          ]
+        },
+        {
           "program": "snap",
           "statuses": [
             "lpr"
@@ -173,27 +237,32 @@
           ]
         }
       ],
-      "notConfirmed": [
-        {
-          "program": "mcd",
-          "statuses": [
-            "daca"
-          ],
-          "reason": "DHCS lists deferred action with PRUCOL, but no DHCS page read on this date states the coverage in words that can be quoted."
-        },
-        {
-          "program": "snap",
-          "statuses": [
-            "par"
-          ],
-          "reason": "CDSS letters say CFAP covers some parolees and also that most people who lost CalFresh under H.R. 1 do not qualify. Which parolees qualify is not settled in one source."
-        }
-      ]
+      "notConfirmed": []
     },
     {
       "id": "dc",
       "name": "District of Columbia",
-      "agency": "DC Department of Health Care Finance",
+      "agency": "DC Department of Health Care Finance and Department of Human Services",
+      "matchesFederal": [
+        {
+          "program": "tanf",
+          "reason": "DC TANF follows the federal rule: qualified immigrants who came on or after August 22, 1996 wait five years, refugees and similar groups do not, and others cannot get TANF. DC law lets qualified immigrants get benefits paid by DC whatever their date of entry, but no DC-paid TANF for the five-year wait was found.",
+          "sources": [
+            {
+              "label": "DC DHS ESA Policy Manual, chapter 7 (TANF/GC immigrant eligibility table)",
+              "url": "https://dhs.dc.gov/sites/default/files/dc/sites/dhs/page_content/attachments/ESA_Policy_Manual_Combined.pdf",
+              "quote": "entered the country on or after August 22, 1996 and has been in the U.S. in a 'qualified' status for more than 5 years",
+              "read": "2026-11-30"
+            },
+            {
+              "label": "D.C. Code 4-205.24(b)",
+              "url": "https://code.dccouncil.gov/us/dc/council/code/sections/4-205.24",
+              "quote": "Any person who is not a citizen of the United States and who is a “qualified alien”, as defined by § 431 of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996, may receive any District-funded benefit if otherwise eligible under applicable District law, regardless of the person’s date of entry into the United States.",
+              "read": "2026-11-30"
+            }
+          ]
+        }
+      ],
       "rules": [
         {
           "program": "mcd",
@@ -260,13 +329,33 @@
             {
               "label": "NM Health Care Authority: Medicaid changes",
               "url": "https://www.hca.nm.gov/medicaidchanges",
-              "quote": "New Mexico created a program to cover these Medicaid members who are enrolled as of September 30, 2026 and will lose Medicaid coverage on October 1, 2026.",
+              "quote": "New Mexico created a program to cover these Medicaid members who are enrolled as of Sept. 30, 2026 and will lose Medicaid coverage on October 1, 2026.",
               "read": "2026-11-30"
             },
             {
               "label": "8.200.410 NMAC",
               "url": "https://www.srca.nm.gov/parts/title08/08.200.0410.html",
               "quote": "Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option).",
+              "read": "2026-11-30"
+            }
+          ]
+        },
+        {
+          "program": "tanf",
+          "statuses": [
+            "lpr",
+            "par",
+            "vawa",
+            "ce"
+          ],
+          "answer": "Y",
+          "word": "Yes, New Mexico Works paid by New Mexico during the wait",
+          "rule": "Qualified noncitizens in the federal five-year wait can get state-funded New Mexico Works cash assistance.",
+          "sources": [
+            {
+              "label": "8.102.410.10(E)(8) NMAC",
+              "url": "https://srca.nm.gov/parts/title08/08.102.0410.html",
+              "quote": "a qualified non-citizen who entered the United States on or after August 22, 1996, to whom the five-year bar applies, may participate in the state-funded TANF program without regard to how long the non-citizen has been residing in the United States.",
               "read": "2026-11-30"
             }
           ]
@@ -294,18 +383,7 @@
           ]
         }
       ],
-      "notConfirmed": [
-        {
-          "program": "tanf",
-          "statuses": [
-            "lpr",
-            "par",
-            "vawa",
-            "ce"
-          ],
-          "reason": "The New Mexico Works rule read on this date (8.102.410 NMAC) lists who can get TANF-funded cash. No section read says New Mexico pays for qualified noncitizens during the five-year wait."
-        }
-      ]
+      "notConfirmed": []
     },
     {
       "id": "ny",
@@ -393,6 +471,12 @@
               "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
               "quote": "Certain categories of PRUCOL, including Deferred Action for Childhood Arrivals (DACAs), Requests for Deferred Action cases that are pending for longer than 15 business days, and Applicants for Asylum without Employment Authorization, are not eligible for federally funded Medicaid (FFP) and are ONLY eligible for State funded Medicaid, if otherwise eligible.",
               "read": "2026-11-30"
+            },
+            {
+              "label": "NY State of Health: Immigration changes under H.R. 1",
+              "url": "https://info.nystateofhealth.ny.gov/sites/default/files/Immigration%20Changes%20Under%20H.R.1.pdf",
+              "quote": "DACA recipients are eligible for state-funded Medicaid.",
+              "read": "2026-11-30"
             }
           ]
         },
@@ -442,33 +526,31 @@
         {
           "program": "tanf",
           "statuses": [
-            "tps"
+            "tps",
+            "cat",
+            "daca",
+            "u"
           ],
           "answer": "Y",
           "word": "Yes, Safety Net Assistance paid by New York",
-          "rule": "New York counts TPS as PRUCOL for Safety Net Assistance. Ended TPS designations no longer count.",
-          "sources": [
-            {
-              "label": "OTDA 26-LCM-17",
-              "url": "https://otda.ny.gov/policy/directives/2026/LCM/26-LCM-17.pdf",
-              "quote": "Per GIS 16 TA/DC053, GIS 23DC080, and 26-LCM-05, the New York State Office of Temporary and Disability Assistance (OTDA) recognizes non-citizens who have applied for or been granted TPS as Permanently Residing Under Color of Law (PRUCOL) for the purposes of Safety Net Assistance (SNA) eligibility.",
-              "read": "2026-11-30"
-            }
-          ]
-        },
-        {
-          "program": "tanf",
-          "statuses": [
-            "cat"
-          ],
-          "answer": "Y",
-          "word": "Yes, Safety Net Assistance paid by New York",
-          "rule": "New York counts people with protection under the Convention Against Torture as PRUCOL for Safety Net Assistance.",
+          "rule": "New York counts these people as PRUCOL, so they can get Safety Net Assistance, paid by New York.",
           "sources": [
             {
               "label": "OTDA GIS 23 TA/DC039",
               "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
-              "quote": "Persons granted withholding or deferral of removal under Convention Against Torture (CAT)",
+              "quote": "As a reminder, OTDA already considers the following categories as PRUCOL and eligible for SNA, if otherwise eligible.",
+              "read": "2026-11-30"
+            },
+            {
+              "label": "OTDA GIS 23 TA/DC039",
+              "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+              "quote": "• Granted Deferred Action for Childhood Arrivals (DACA) • Granted Deferred Action Status • \"U\" visa granted",
+              "read": "2026-11-30"
+            },
+            {
+              "label": "OTDA GIS 23 TA/DC039",
+              "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+              "quote": "• Granted Temporary Protected Status (TPS) • Granted Deferred Enforced Departure (DED) • Asylum Applicant with Employment Authorization • Persons granted withholding or deferral of removal under Convention Against Torture (CAT)",
               "read": "2026-11-30"
             }
           ]
@@ -478,14 +560,14 @@
           "statuses": [
             "pasy"
           ],
-          "answer": "S",
-          "word": "Yes with a work permit, Safety Net Assistance paid by New York",
-          "rule": "New York counts asylum applicants who have a work permit as PRUCOL for Safety Net Assistance.",
+          "answer": "Y",
+          "word": "Yes, Safety Net Assistance paid by New York",
+          "rule": "Asylum applicants can get Safety Net Assistance, with or without a work permit.",
           "sources": [
             {
               "label": "OTDA GIS 23 TA/DC039",
               "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
-              "quote": "Asylum Applicant with Employment Authorization",
+              "quote": "If otherwise eligible, asylum applicants with or without employment authorization may now receive SNA.",
               "read": "2026-11-30"
             }
           ]
@@ -493,23 +575,22 @@
         {
           "program": "tanf",
           "statuses": [
-            "daca",
-            "u"
+            "padj"
           ],
           "answer": "Y",
           "word": "Yes, Safety Net Assistance paid by New York",
-          "rule": "New York codes DACA recipients and U visa holders as PRUCOL for temporary assistance, and PRUCOL noncitizens can get Safety Net Assistance.",
+          "rule": "People who applied for a green card count as PRUCOL for Safety Net Assistance.",
           "sources": [
             {
-              "label": "OTDA GIS 23 TA/DC080",
-              "url": "https://otda.ny.gov/policy/gis/2023/23DC080.pdf",
-              "quote": "When assigning the appropriate WMS Citizenship Codes for TA eligibility purposes, districts must use WMS Citizenship Code “O” for the following non-citizen categories: • Parolee (for less than one year) • Subject to an Order of Supervision • Cancellation of Removal • Granted DACA • Granted Deferred Action Status • \"U\" visa granted",
+              "label": "OTDA GIS 23 TA/DC039",
+              "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+              "quote": "Effective immediately, OTDA recognizes non-citizens in any of the following categories as PRUCOL for the purposes of SNA eligibility.",
               "read": "2026-11-30"
             },
             {
-              "label": "N.Y. Social Services Law 158(1)(g)",
-              "url": "https://www.nysenate.gov/legislation/laws/SOS/158",
-              "quote": "or is a noncitizen who is permanently residing under color of law but is not a qualified alien.",
+              "label": "OTDA GIS 23 TA/DC039",
+              "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+              "quote": "Applicants for Adjustment of Status to Lawful Permanent Residence (LPR)",
               "read": "2026-11-30"
             }
           ]
@@ -682,7 +763,27 @@
     {
       "id": "va",
       "name": "Virginia",
-      "agency": "Virginia Department of Medical Assistance Services",
+      "agency": "Virginia Department of Medical Assistance Services and Department of Social Services",
+      "matchesFederal": [
+        {
+          "program": "tanf",
+          "reason": "Virginia TANF follows the federal rule: qualified immigrants who came on or after August 22, 1996 wait five years, with the federal exceptions. The manual names no TANF paid by Virginia for the wait.",
+          "sources": [
+            {
+              "label": "VDSS TANF Manual 201.7, Citizenship and Alienage",
+              "url": "https://beta.dss.virginia.gov/media/vdss/benefit-programs/documents/Chapter-200---Categorical-Eligibility-Requirements.pdf",
+              "quote": "ineligible for assistance for five years from the date of entry",
+              "read": "2026-11-30"
+            },
+            {
+              "label": "VDSS TANF Manual 201.7, Citizenship and Alienage",
+              "url": "https://beta.dss.virginia.gov/media/vdss/benefit-programs/documents/Chapter-200---Categorical-Eligibility-Requirements.pdf",
+              "quote": "The State assists qualified aliens to the full extent permitted by federal law.",
+              "read": "2026-11-30"
+            }
+          ]
+        }
+      ],
       "rules": [
         {
           "program": "mcd",

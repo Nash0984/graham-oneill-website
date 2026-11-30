@@ -16,12 +16,16 @@ type Status = (typeof CROSSWALK.statuses)[number];
 type QuotedSource = { label: string; url: string; quote: string; read: string };
 type PlaceRule = { program: string; statuses: string[]; answer: string; word: string; rule: string; sources: QuotedSource[] };
 type Unconfirmed = { program: string; statuses: string[]; reason: string };
+type SameAsFederal = { program: string; reason: string; sources: QuotedSource[] };
 type Place =
-  | { id: string; name: string; agency: string; rules: PlaceRule[]; notConfirmed: Unconfirmed[] }
+  | { id: string; name: string; agency: string; rules: PlaceRule[]; notConfirmed: Unconfirmed[]; matchesFederal?: SameAsFederal[] }
   | { id: string; name: string; follows: string };
 type RuleBook = Place & { rules: PlaceRule[] };
 /** What a jurisdiction says for one status and one program: its own answer, or that its rule could not be confirmed. */
-type PlaceAnswer = { kind: 'rule'; where: string; rule: PlaceRule } | { kind: 'unconfirmed'; where: string; reason: string };
+type PlaceAnswer =
+  | { kind: 'rule'; where: string; rule: PlaceRule }
+  | { kind: 'unconfirmed'; where: string; reason: string }
+  | { kind: 'same'; where: string; same: SameAsFederal };
 
 const RULES = JURISDICTION_RULES as { asOf: string; federalOptions: QuotedSource[]; leftOut: { name: string; reason: string }[]; jurisdictions: Place[] };
 const PLACES: Place[] = RULES.jurisdictions;
@@ -159,7 +163,10 @@ function placeAnswer(placeId: string, programId: string, statusId: string): Plac
   const rule = book.rules.find((entry) => entry.program === programId && entry.statuses.includes(statusId));
   if (rule) return { kind: 'rule', where: book.name, rule };
   const open = book.notConfirmed.find((entry) => entry.program === programId && entry.statuses.includes(statusId));
-  return open ? { kind: 'unconfirmed', where: book.name, reason: open.reason } : null;
+  if (open) return { kind: 'unconfirmed', where: book.name, reason: open.reason };
+  // A program the jurisdiction's own law or manual says it runs on the federal rule: no change, but the tip says so.
+  const same = book.matchesFederal?.find((entry) => entry.program === programId);
+  return same ? { kind: 'same', where: book.name, same } : null;
 }
 
 /** The answer mark that shows for a status and program where the person lives: the jurisdiction's, or else federal. */
@@ -450,8 +457,34 @@ function PlacePicker({ value, onChange }: { value: string; onChange: (id: string
   );
 }
 
+/** One source's exact words, its link and the day it was read. */
+function QuotedSources({ sources }: { sources: QuotedSource[] }) {
+  return (
+    <>
+      {sources.map((source, position) => (
+        <blockquote key={`${source.url}-${position}`} cite={source.url}>
+          <p>“{source.quote}”</p>
+          <p className="status-sources">
+            <SourceLink source={source} />, read {readOn(source.read)}.
+          </p>
+        </blockquote>
+      ))}
+    </>
+  );
+}
+
 /** The jurisdiction's part of a row's tip: its rule in plain words, then each source's exact words and the day read. */
 function PlaceNote({ local }: { local: PlaceAnswer }) {
+  if (local.kind === 'same') {
+    return (
+      <div className="status-place-note">
+        <p>
+          <strong>In {local.where}: same as the federal rule.</strong> {local.same.reason}
+        </p>
+        <QuotedSources sources={local.same.sources} />
+      </div>
+    );
+  }
   if (local.kind === 'unconfirmed') {
     return (
       <div className="status-place-note">
@@ -466,21 +499,14 @@ function PlaceNote({ local }: { local: PlaceAnswer }) {
       <p>
         <strong>In {local.where}:</strong> {local.rule.rule}
       </p>
-      {local.rule.sources.map((source, position) => (
-        <blockquote key={`${source.url}-${position}`} cite={source.url}>
-          <p>“{source.quote}”</p>
-          <p className="status-sources">
-            <SourceLink source={source} />, read {readOn(source.read)}.
-          </p>
-        </blockquote>
-      ))}
+      <QuotedSources sources={local.rule.sources} />
     </div>
   );
 }
 
 /** The small line under a row's answer that says the jurisdiction changed it, or could not be confirmed. */
 function placeMarker(local: PlaceAnswer | null) {
-  if (!local) return null;
+  if (!local || local.kind === 'same') return null;
   return (
     <span className={local.kind === 'rule' ? 'status-place-mark' : 'status-place-mark is-open'} data-testid="text-place-mark">
       {local.kind === 'rule' ? `Changes in ${local.where}` : `Not confirmed in ${local.where}`}
@@ -1042,7 +1068,7 @@ function AnswerRow({
   const tip = useTip();
   const word = local?.kind === 'rule' ? local.rule.word : answer(mark).word;
   return (
-    <li className={local ? 'status-row has-place' : 'status-row'} data-testid={testId}>
+    <li className={local && local.kind !== 'same' ? 'status-row has-place' : 'status-row'} data-testid={testId}>
       <span className="status-row-name">{name}</span>
       <span className="status-row-answer">
         <span data-testid="text-answer">
@@ -1237,7 +1263,7 @@ function AnswerSheet({
                 testId={`row-status-${entry.id}`}
                 name={entry.name}
                 mark={at(entry)}
-                tipLabel={local ? 'Why?' : 'Papers'}
+                tipLabel={local && local.kind !== 'same' ? 'Why?' : 'Papers'}
                 local={local}
               >
                 <p>Look for: {entry.documents}.</p>
