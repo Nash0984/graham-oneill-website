@@ -72,8 +72,11 @@ function Detail({ pick }: { pick: Pick }) {
         <p>Look for: {status.documents}</p>
         <ul className="status-detail-list">
           {groups.map((group) => (
-            <li key={group.code}>
-              <Mark code={group.code} besideWords /> <strong>{answer(group.code).word}:</strong> {group.names.join('; ')}
+            <li key={group.code} data-testid={`answer-group-${group.code}`}>
+              <Mark code={group.code} besideWords /> <strong>{answer(group.code).word}</strong>
+              <ul className="status-detail-names">
+                {group.names.map((name) => <li key={name}>{name}</li>)}
+              </ul>
             </li>
           ))}
         </ul>
@@ -102,8 +105,11 @@ function Detail({ pick }: { pick: Pick }) {
       </p>
       <ul className="status-detail-list">
         {groups.map((group) => (
-          <li key={group.code}>
-            <Mark code={group.code} besideWords /> <strong>{answer(group.code).word}:</strong> {group.names.join('; ')}
+          <li key={group.code} data-testid={`answer-group-${group.code}`}>
+            <Mark code={group.code} besideWords /> <strong>{answer(group.code).word}</strong>
+              <ul className="status-detail-names">
+                {group.names.map((name) => <li key={name}>{name}</li>)}
+              </ul>
           </li>
         ))}
       </ul>

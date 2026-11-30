@@ -468,7 +468,7 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
         const top = document.querySelector('[data-testid="panel-detail"]').getBoundingClientRect().top;
         return top >= 0 && top < window.innerHeight;
       }, undefined, { timeout: 3000 });
-      assert.match(await page.getByTestId('panel-detail').locator('li').filter({ hasText: 'No:' }).innerText(), /SNAP/);
+      assert.match(await page.getByTestId('panel-detail').getByTestId('answer-group-N').innerText(), /SNAP/);
       await page.getByTestId('select-program').selectOption('l8');
       await page.getByTestId('text-detail-title').filter({ hasText: 'Schedule 3-A line 8 (proposed)' }).waitFor();
       assert.ok(await page.getByTestId('panel-detail').locator('a[href^="https://www.federalregister.gov/"]').count() > 0, 'line 8 links the proposed rule');
