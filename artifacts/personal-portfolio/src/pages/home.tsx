@@ -1,5 +1,4 @@
 import { Link } from 'wouter';
-import { ArrowRight } from 'lucide-react';
 import { FEATURED_CASE_IDS, HOW_I_LEAD } from '@/data/home';
 import { CASES } from '@/data/cases';
 import { Reveal } from '@/components/motion';
@@ -29,7 +28,7 @@ export default function Home() {
           </p>
           <div className="actions">
             <Link className="button" href="/work" data-testid="link-hero-work">
-              See my work <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
+              See my work
             </Link>
             <Link className="button secondary" href="/resume" data-testid="link-hero-resume">View my resume</Link>
           </div>
@@ -86,7 +85,7 @@ export default function Home() {
         <p>Tell me what your team is trying to improve.</p>
         <div className="actions">
           <Link className="button" href="/contact" data-testid="link-cta-contact">
-            Get in touch <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
+            Get in touch
           </Link>
           <a className="button secondary" href={`${import.meta.env.BASE_URL}downloads/graham-oneill-resume.pdf`} data-testid="link-cta-resume-pdf">Download my resume (PDF)</a>
         </div>

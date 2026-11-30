@@ -38,7 +38,7 @@ export default function Contact() {
             Connect on LinkedIn <ArrowUpRight size={16} aria-hidden="true" />
           </a>
           {typeof navigator !== 'undefined' && navigator.clipboard && (
-            <button type="button" className="button ghost" onClick={copy} data-testid="button-copy-email">
+            <button type="button" className="button secondary" onClick={copy} data-testid="button-copy-email">
               {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
               {copied ? 'Copied' : 'Copy email address'}
             </button>

@@ -70,6 +70,9 @@ summary { display: list-item; min-height: 44px; padding: .6rem 0; cursor: pointe
 .model .two { display: grid; gap: .5rem 1rem; }
 @media (min-width: 40em) { .model .two { grid-template-columns: 1fr 1fr; } }
 .choices label { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; margin-right: 1rem; }
+/* Same check and radio size as the web page: 20px boxes in rows at least 44px tall. */
+.model input[type="radio"], .model input[type="checkbox"] { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--text); }
+.model fieldset > label:has(> input[type="radio"], > input[type="checkbox"]) { display: flex; gap: .5rem; align-items: center; min-height: 44px; margin: 0; }
 @media print {
   :root { color-scheme: light; --bg: #fff; --surface: #fff; --text: #000; --muted: #000; --rule: #000; }
   body { background: #fff; color: #000; font-size: 9pt; line-height: 1.25; }
@@ -79,6 +82,8 @@ summary { display: list-item; min-height: 44px; padding: .6rem 0; cursor: pointe
   .model fieldset { margin: .35rem 0; padding: .2rem .5rem; }
   .model input[type="text"], .model textarea { min-height: 0; border: 0; border-bottom: 1px solid #000; background: #fff; color: #000; }
   .choices label, .model label { min-height: 0; margin: .1rem 0; }
+  .model fieldset > label:has(> input[type="radio"], > input[type="checkbox"]) { min-height: 0; margin: .1rem 0; }
+  .model input[type="radio"], .model input[type="checkbox"] { width: auto; height: auto; }
   .model fieldset:nth-of-type(3) { columns: 2; }
   .no-print { display: none; }
   @page { size: letter; margin: .5in; }
@@ -149,7 +154,7 @@ function start() {
 <ul class="cards">
 ${cards}
 </ul>
-<details><summary>Words on this page</summary><dl>
+<details><summary>Words used on this page</summary><dl>
 ${terms}
 </dl></details>`;
 }
