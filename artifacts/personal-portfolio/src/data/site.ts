@@ -37,6 +37,11 @@ export const META = {
     description:
       'Set a household and see its 2026 tax credits, why the refund does not count against benefits, and a SNAP screen, each line linked to its source.',
   },
+  benefitsByImmigrationStatus: {
+    title: 'Benefits by immigration status',
+    description:
+      'Find the code on a green card, I-94 or work permit and see which of 18 federal benefits that status opens since H.R. 1, each answer linked to its law.',
+  },
   writing: {
     title: 'Writing and service',
     description:
@@ -71,6 +76,7 @@ export const PORTFOLIO_METADATA = {
     '/work': withSiteTitle(META.work),
     '/tools': withSiteTitle(META.tools),
     '/tools/tax-credits-and-benefits-screening': withSiteTitle(META.taxCreditsAndBenefitsScreening),
+    '/tools/benefits-by-immigration-status': withSiteTitle(META.benefitsByImmigrationStatus),
     '/writing': withSiteTitle(META.writing),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),
