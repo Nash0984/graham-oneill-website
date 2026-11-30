@@ -29,8 +29,8 @@
       "rule": "A “physician, physician’s assistant, nurse, nurse practitioner, designated representative of the physician’s office, a licensed or certified psychologist, a social worker, or any other medical personnel the State agency determines appropriate.” An agency can add signers to this list.",
       "plain": "Doctors, nurses, physician assistants, nurse practitioners and staff from the doctor’s office can sign. So can psychologists and social workers. A statement from any of them counts. An agency can add more people.",
       "ask": {
-        "question": "Who does the form let sign it?",
-        "hint": "Look for a line such as “To be completed by” or a list of who can sign. Tick each one the form names.",
+        "question": "Who does the form say can sign it?",
+        "hint": "Tick each one the form names. Look for a line such as “To be completed by.”",
         "type": "checkbox",
         "answers": [
           {
@@ -97,7 +97,7 @@
       "plain": "The rule does not ask for a diagnosis. The person who signs only says the person can’t work.",
       "ask": {
         "question": "Does the form ask for a diagnosis?",
-        "hint": "Look for words such as diagnosis, condition, prognosis or medical code. If the form does not say the answer is optional, choose the first answer.",
+        "hint": "Look for diagnosis, condition, prognosis or a medical code. If the form doesn’t say it’s optional, pick the first answer.",
         "type": "radio",
         "answers": [
           {
@@ -135,8 +135,8 @@
       "rule": "Whether the person is “physically or mentally unfit for employment.”",
       "plain": "The rule asks one thing: is the person unfit for work?",
       "ask": {
-        "question": "What does the form ask the signer to decide?",
-        "hint": "Look for the main question the doctor, nurse or social worker answers.",
+        "question": "What does the form ask the doctor or nurse to decide?",
+        "hint": "This is the main question the person signing answers.",
         "type": "radio",
         "answers": [
           {
@@ -174,8 +174,8 @@
       "rule": "A person who “is obviously mentally or physically unfit for employment as determined by the State agency” needs no statement. A statement comes in only “if the unfitness is not obvious.”",
       "plain": "If it’s clear a person can’t work, the agency can exempt them without any form.",
       "ask": {
-        "question": "Does the form say a worker can grant the exemption with no form when it is clear the person can’t work?",
-        "hint": "Look near the top or in the instructions for words such as obvious, clear or no form needed.",
+        "question": "Does the form say no form is needed when it’s clear the person can’t work?",
+        "hint": "Look near the top or in the instructions for words such as obvious or clear.",
         "type": "radio",
         "answers": [
           {
@@ -207,7 +207,7 @@
       "rule": "When an exception is questionable, the agency “must first attempt to verify exception status using information available to the State agency … before requiring individuals provide documentary evidence.”",
       "plain": "Before it asks for papers, the agency must first check the records it already has.",
       "ask": {
-        "question": "Does the form tell the person to send proof before the agency checks its own records?",
+        "question": "Does the form say to send proof before the agency checks its own records?",
         "hint": "Look for a line such as “You must send this form and proof to get an exemption.”",
         "type": "radio",
         "answers": [
@@ -241,7 +241,7 @@
       "plain": "The rule does not ask the person to let the agency see their medical records.",
       "ask": {
         "question": "Does the form ask the person to sign a release of their medical records?",
-        "hint": "Look for a release, consent or authorization for the person to sign.",
+        "hint": "Look for a release, consent or authorization.",
         "type": "radio",
         "answers": [
           {

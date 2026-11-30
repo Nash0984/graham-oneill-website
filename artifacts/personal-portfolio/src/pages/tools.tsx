@@ -1,11 +1,12 @@
 import { Link } from 'wouter';
 import { ArrowUpRight } from 'lucide-react';
+import './tools.css';
 
 const VIDEO = `${import.meta.env.BASE_URL}videos/snap-quality-control-review.mp4`;
 const POSTER = `${import.meta.env.BASE_URL}videos/snap-quality-control-review-poster.jpg`;
 const POLICY_MANUAL = 'https://tax-benefits-policy-system.onrender.com';
 
-/** The three tools that run on this site, each with what it answers and who it is for. */
+/** The three tools that run on this site: each row is its name, one line on what it answers, who it is for and the action. */
 const IN_BROWSER = [
   {
     id: 'tool-screening',
@@ -13,7 +14,7 @@ const IN_BROWSER = [
     href: '/tools/tax-credits-and-benefits-screening',
     action: 'Run the screening',
     testId: 'link-tool-tax-credits-run',
-    answers: 'What a family gets back at tax time, why the refund does not count against their benefits, and a SNAP estimate the family agrees to first.',
+    answers: 'What a family gets back at tax time, and what SNAP they may get.',
     forWhom: 'Families, tax site volunteers and SNAP outreach workers',
   },
   {
@@ -22,7 +23,7 @@ const IN_BROWSER = [
     href: '/tools/benefits-by-immigration-status',
     action: 'Look up a card',
     testId: 'link-tool-immigration-status-run',
-    answers: 'Which of 18 federal benefits a person can get since H.R. 1, from the code on their green card, work permit or I-94.',
+    answers: 'Which of 18 federal benefits a person can get since H.R. 1, from the code on their card.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
   },
   {
@@ -31,7 +32,7 @@ const IN_BROWSER = [
     href: '/tools/snap-medical-exemption-form-checker',
     action: 'Check a form',
     testId: 'link-tool-form-checker-run',
-    answers: 'Whether the SNAP medical exemption form in front of you asks for more than the federal rule, checked one part at a time, and a one-page model form that asks only what the rule asks.',
+    answers: 'Whether a SNAP medical exemption form asks for more than the federal rule.',
     forWhom: 'People asked for the form, the providers who sign it, caseworkers and the agencies that write it',
   },
 ];
@@ -43,13 +44,13 @@ export default function Tools() {
         <p className="eyebrow">Tools</p>
         <h1>Tools</h1>
         <p className="lede">
-          Tools for people who use public programs and the people who help them. Each answer links to its source.
+          Working tools I built for people who use public programs and the people who help them. Each answer links to its source.
         </p>
       </header>
 
       <section className="tools-group" aria-labelledby="tools-in-browser">
         <h2 id="tools-in-browser">Run them here</h2>
-        <p className="tools-group-note">They run in your browser. Nothing you type is saved or sent.</p>
+        <p className="tools-group-note">They run in your browser. Nothing you type is sent.</p>
         <ul className="tools-list">
           {IN_BROWSER.map((tool) => (
             <li key={tool.id} className="tools-item">
@@ -69,20 +70,21 @@ export default function Tools() {
         <ul className="tools-list">
           <li className="tools-item">
             <h3 id="tool-policy-manual"><a href={POLICY_MANUAL}>Living Policy Manual</a></h3>
-            <p>
-              Check what a household may qualify for across 14 tax and benefit programs, look up a rule, or compare
-              two dates. Federal rules and 10 jurisdictions, each figure with its source’s exact words.
-            </p>
+            <p>Look up tax and benefit rules across 14 programs, each with its source’s exact words.</p>
             <p className="tools-for"><span>For</span> Benefits navigators, outreach groups and policy staff</p>
             <p className="tools-action">
               <a className="button" href={POLICY_MANUAL} data-testid="link-tool-policy-manual-run">
                 Open the manual <ArrowUpRight size={18} aria-hidden="true" className="btn-arrow" />
               </a>
             </p>
-            <p id="tool-policy-manual-note" className="tool-video-note">
-              The public copy is read-only and runs on a free host, so the first visit after a
-              quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
-            </p>
+            <details className="tools-tip">
+              <summary>Before you open it</summary>
+              <p id="tool-policy-manual-note">
+                It checks what a household may qualify for, looks up a rule, or compares two dates, for federal rules
+                and 10 jurisdictions. The public copy is read-only and runs on a free host, so the first visit after a
+                quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
+              </p>
+            </details>
           </li>
         </ul>
       </section>
@@ -91,11 +93,14 @@ export default function Tools() {
         <h2 id="tool-qc-review">SNAP quality control review, recorded</h2>
         <div className="tools-recording">
           <div>
-            <p>
-              My SNAP quality control review platform takes a sampled case from the reviewer to the supervisor’s
-              sign-off. In this recording, a reviewer verifies a household’s wages, the platform recomputes the
-              benefit and finds a $162 overissuance over the $59 error threshold, and a supervisor clears the case.
-            </p>
+            <p>My SNAP quality control review platform, from a sampled case to the supervisor’s sign-off.</p>
+            <details className="tools-tip">
+              <summary>What happens in the recording</summary>
+              <p>
+                A reviewer verifies a household’s wages, the platform recomputes the benefit and finds a $162
+                overissuance over the $59 error threshold, and a supervisor clears the case.
+              </p>
+            </details>
             <p className="tools-for"><span>For</span> State quality control reviewers, supervisors and payment accuracy teams</p>
           </div>
           <figure>

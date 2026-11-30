@@ -656,7 +656,8 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
     await page.getByTestId('button-start').focus();
     await page.keyboard.press('Enter');
     await page.waitForURL(/\?step=signers$/);
-    assert.equal(await focusedText(), 'Who does the form let sign it?', 'focus moves to the question');
+    assert.equal(await focusedText(), 'Who does the form say can sign it?', 'focus moves to the question');
+    assert.equal(await page.locator('.checker-tip[open]').count(), 0, 'the rule behind the question starts closed');
     await next();
     await page.getByTestId('error-summary').waitFor();
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'error-summary', 'an unanswered question moves focus to the error summary');
@@ -685,25 +686,34 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
     await page.waitForURL(/\?step=records-first$/);
     await answer('answer-records-first-no');
     await next();
+    // A reload keeps the answers given so far in this tab.
+    await page.reload();
+    await page.getByTestId('answer-release-unsure').waitFor();
     await answer('answer-release-unsure');
     await next();
     await page.waitForURL(/\?step=review$/);
-    assert.equal(await focusedText(), 'Your form compared with the rule');
+    assert.equal(await focusedText(), '4 of 6 parts of this form don’t match the federal rule', 'the answer leads with how many parts miss the rule');
     assert.equal(
       await page.getByTestId('text-review-summary').innerText(),
-      'Out of 6 checks, your form asks for more than the rule on 1, leaves something out on 2 and partly follows the rule on 1. Check 1 part on the form again.',
+      '1 asks for more, 2 leave something out and 1 partly follows. 1 follows the rule. 1 needs a second look.',
     );
     const flags = { signers: 'Leaves something out', diagnosis: 'Asks for more', question: 'Partly follows', obvious: 'Leaves something out', 'records-first': 'Follows the rule', release: 'Check this part' };
     for (const [id, flag] of Object.entries(flags)) assert.match(await page.getByTestId(`row-review-${id}`).innerText(), new RegExp(flag), id);
     assert.match(await page.getByTestId('row-review-signers').innerText(), /leaves off nurse and someone from the doctor’s office\. It adds others, which the rule allows\./);
     assert.ok(await page.locator('a[href^="https://www.ecfr.gov/"]').count() >= 6, 'each check links to 7 CFR 273.24');
+    // The rule for each part is one click away on screen and printed open beside each part.
+    await page.getByTestId('row-review-diagnosis').getByText('What the rule says').click();
+    assert.match(await page.getByTestId('row-review-diagnosis').innerText(), /physically or mentally unfit for employment/);
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    assert.equal(await page.locator('.checker-review details[open]').count(), 6, 'printing opens the rule beside every part');
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     // Change one answer from the review and come straight back to it.
     await page.getByTestId('row-review-release').getByRole('link', { name: /Change/ }).click();
     await page.waitForURL(/\?step=release$/);
     await answer('answer-release-no');
     await next();
     await page.waitForURL(/\?step=review$/);
-    await page.getByTestId('text-review-summary').filter({ hasText: /partly follows the rule on 1\.$/ }).waitFor();
+    await page.getByTestId('text-review-summary').filter({ hasText: /and 1 partly follows\. 2 follow the rule\.$/ }).waitFor();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the review overflows at 390px');
     await page.getByTestId('link-model-form').click();
     await page.waitForURL(/\?step=model-form$/);
