@@ -457,71 +457,95 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
     }, testId, { timeout: 3000 });
     try {
       await page.goto(`${baseURL}/tools/benefits-by-immigration-status`);
-      await title.filter({ hasText: 'Which document does the person have?' }).waitFor();
-      for (const doc of ['i551', 'i766', 'i94']) {
-        assert.ok(await page.getByTestId(`img-document-${doc}`).evaluate((image) => image.complete && image.naturalWidth > 0), `the USCIS ${doc} sample loads`);
-      }
+      await title.filter({ hasText: 'What papers does the person have?' }).waitFor();
 
-      // A work permit: the empty lookup shows the error summary, A05 opens the asylee sheet, and browser Back returns.
-      await page.getByTestId('button-document-i766').click();
-      await title.filter({ hasText: 'What is the category code on the work permit?' }).waitFor();
+      // Continue with nothing picked shows the error summary.
+      await page.getByTestId('button-continue').click();
+      await page.getByTestId('error-summary').filter({ hasText: 'Select the papers the person has' }).waitFor();
+      await focusIsOn('[data-testid="error-summary"]');
+
+      // A work permit: the empty lookup shows the error summary, A05 opens the asylee answer, and browser Back returns.
+      await page.getByTestId('radio-document-i766').check();
+      await page.getByTestId('button-continue').click();
+      await title.filter({ hasText: 'What code is under Category on the work permit?' }).waitFor();
       await focusIsOn('#status-step-title');
+      await page.getByTestId('img-sample-documents').evaluate((image) => image.decode());
       assert.ok(await page.getByTestId('img-sample-documents').evaluate((image) => image.complete && image.naturalWidth > 0), 'the USCIS samples load');
+      assert.ok(await page.locator(`a[href^="https://www.uscis.gov/i-9-central/"]`).count() > 0, 'the picture credits the M-274 handbook');
       await page.getByTestId('button-code-lookup').click();
-      await page.getByTestId('text-code-result').filter({ hasText: 'Type the code first' }).waitFor();
+      await page.getByTestId('text-code-result').filter({ hasText: 'Enter the code from the work permit' }).waitFor();
       await focusIsOn('[data-testid="error-summary"]');
       assert.equal(await page.getByTestId('input-code').getAttribute('aria-invalid'), 'true');
+      assert.match(await page.title(), /^Error: /, 'the tab title says there is an error');
       await page.getByTestId('input-code').fill('a5');
       await page.getByTestId('button-code-lookup').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Asylee, no green card yet' }).waitFor();
       await focusIsOn('#status-step-title');
       assert.equal(await page.getByTestId('text-code-entered').innerText(), 'A5');
+      assert.match(await page.getByTestId('text-lead').innerText(), /^14 of 18\s+federal programs they can get now$/, 'asylees can get 14 of 18 programs now');
       assert.match(page.url(), /\?step=answers$/, 'the address shows the step, not the code or the status');
+      // The rule and its sources wait behind "Why?", one click away.
+      const snapRow = page.getByTestId('row-program-snap');
+      assert.equal(await snapRow.locator('.status-tip-panel').isVisible(), false, 'the rule starts closed');
+      await snapRow.getByRole('button', { name: 'Why? for SNAP' }).click();
+      assert.equal(await snapRow.getByRole('button').getAttribute('aria-expanded'), 'true');
+      assert.ok(await snapRow.locator('.status-tip-panel').getByRole('link', { name: 'P.L. 119-21, sec. 10108' }).isVisible(), 'the SNAP rule links the law');
       await page.goBack();
-      await title.filter({ hasText: 'What is the category code on the work permit?' }).waitFor();
+      await title.filter({ hasText: 'What code is under Category on the work permit?' }).waitFor();
 
       // C11 fits two statuses, so the tool asks which.
       await page.getByTestId('input-code').fill('c(11)');
       await page.getByTestId('input-code').press('Enter');
-      await page.getByTestId('text-code-result').filter({ hasText: 'Check the person’s other papers, then choose one' }).waitFor();
-      await page.getByTestId('button-code-choice-hp').click();
+      await page.getByTestId('text-code-choices').filter({ hasText: 'Their other papers will show which' }).waitFor();
+      await page.getByTestId('button-continue').click();
+      await page.getByTestId('error-summary').filter({ hasText: 'Select the status the person has' }).waitFor();
+      await page.getByTestId('radio-code-choice-hp').check();
+      await page.getByTestId('button-continue').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Afghan or Ukrainian humanitarian parolee' }).waitFor();
 
       // A code no status uses.
       await page.getByTestId('button-another-card').click();
-      await title.filter({ hasText: 'Which document does the person have?' }).waitFor();
-      await page.getByTestId('button-document-i551').click();
+      await title.filter({ hasText: 'What papers does the person have?' }).waitFor();
+      await page.getByTestId('radio-document-i551').check();
+      await page.getByTestId('button-continue').click();
       await page.getByTestId('input-code').fill('ZZ9');
       await page.getByTestId('button-code-lookup').click();
-      await page.getByTestId('text-code-result').filter({ hasText: 'No status on this page uses the code' }).waitFor();
+      await page.getByTestId('text-code-result').filter({ hasText: 'No status uses the code “ZZ9”' }).waitFor();
 
-      // The table below opens a status's sheet above it.
+      // The full table opens a status's answer.
+      await page.getByRole('navigation', { name: 'Benefits by immigration status' }).getByRole('link', { name: 'Every status and program' }).click();
+      await title.filter({ hasText: 'Every status and program' }).waitFor();
       await page.getByTestId('button-status-tps').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Temporary Protected Status' }).waitFor();
-      assert.equal(await page.getByTestId('button-status-tps').getAttribute('aria-pressed'), 'true');
       await inView('text-detail-title');
       assert.match(await page.getByTestId('row-program-snap').getByTestId('text-answer').innerText(), /\sNo$/, 'SNAP reads No for TPS');
 
-      // The sheet prints alone.
+      // The answer prints alone, with every rule and source opened.
       await page.emulateMedia({ media: 'print' });
-      assert.equal(await page.getByTestId('panel-detail').isVisible(), true, 'the sheet prints');
-      assert.equal(await page.locator('.status-grid-wrap').isVisible(), false, 'the full table does not print with a sheet');
+      assert.equal(await page.getByTestId('panel-detail').isVisible(), true, 'the answer prints');
+      assert.equal(await page.locator('.status-grid-wrap').isVisible(), false, 'the full table does not print with an answer');
       assert.equal(await page.getByTestId('button-print-sheet').isVisible(), false);
+      assert.ok(await page.getByTestId('row-program-snap').getByRole('link', { name: 'P.L. 119-21, sec. 10108' }).isVisible(), 'the printed answer shows the SNAP law');
       await page.emulateMedia({ media: 'screen' });
 
       // No card: pick a program from the list.
       await page.getByTestId('button-another-card').click();
-      await page.getByTestId('button-document-list').click();
+      await page.getByTestId('radio-document-none').check();
+      await page.getByTestId('button-continue').click();
+      await title.filter({ hasText: 'Which immigration status does the person have?' }).waitFor();
+      await page.getByTestId('link-by-program').click();
       await page.getByTestId('button-show-program').click();
-      await page.getByTestId('error-summary').filter({ hasText: 'Choose a program' }).waitFor();
+      await page.getByTestId('error-summary').filter({ hasText: 'Select a program' }).waitFor();
       await page.getByTestId('select-program').selectOption('l8');
       await page.getByTestId('button-show-program').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Schedule 3-A line 8 (proposed)' }).waitFor();
       assert.ok(await page.getByTestId('panel-detail').locator('a[href^="https://www.federalregister.gov/"]').count() > 0, 'line 8 links the proposed rule');
+      await page.getByTestId('button-rule').click();
+      assert.ok(await page.getByTestId('panel-detail').locator('a[href^="https://www.federalregister.gov/"]').first().isVisible(), 'the rule opens with its source');
       if (width > 640) {
+        await page.goto(`${baseURL}/tools/benefits-by-immigration-status?step=table`);
         await page.getByTestId('button-program-mcr').click();
         await page.getByTestId('text-detail-title').filter({ hasText: 'Medicare' }).waitFor();
-        assert.equal(await page.getByTestId('button-program-mcr').getAttribute('aria-pressed'), 'true');
       }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `the status crosswalk overflows at ${width}px`);
       assert.deepEqual(errors, []);
