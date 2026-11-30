@@ -10,8 +10,9 @@ export default function Tools() {
         <p className="eyebrow">Tools</p>
         <h1>Tools</h1>
         <p className="lede">
-          I build software on the rules agencies use, so a program team can see what a rule does to a case before it
-          changes a notice or a screen.
+          I build software on the rules public programs use. Some of it shows a program team what a rule does to a case
+          before it changes a notice or a screen. Some of it helps families, providers and advocates check what a rule
+          asks of them.
         </p>
       </header>
 
@@ -21,7 +22,7 @@ export default function Tools() {
         </h2>
         <p>
           Set a household’s filing status, children, wages, rent and child care. See its 2026 Earned Income and Child Tax
-          Credits, why the refund does not count against benefits, and a SNAP screen it agrees to first. It runs in your
+          Credits, why the refund does not count against benefits, and a SNAP screen the family agrees to first. It runs in your
           browser, and each figure links to the law or notice it comes from.
         </p>
         <p>
