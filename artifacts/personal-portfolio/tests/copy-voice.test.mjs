@@ -185,3 +185,15 @@ test('Work and Writing keep each figure in the source’s own wording', () => {
   assert.equal(board.meta, 'Member since 2023');
   assert.equal(new URL(board.extra.href).hostname, 'www.ntu.org');
 });
+
+test('Tools lists the Living Policy Manual at its public address and states its limits', () => {
+  // Nov 30, 2026: Graham added his live policy manual to Tools. It opens on its own free host, read-only.
+  const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
+  assert.match(tools, /const POLICY_MANUAL = 'https:\/\/tax-benefits-policy-system\.onrender\.com';/);
+  assert.match(tools, /data-testid="link-tool-policy-manual-run"/);
+  assert.match(tools, /Results are estimates; the agency that runs each program\s+decides\./);
+  assert.match(tools, /The public copy is read-only/);
+  assert.match(tools, /first visit after a quiet spell can take a moment to load/);
+  assert.doesNotMatch(tools, /\bdemos?\b|synthetic|Maryland/i);
+  assert.match(META.tools.description, /look up tax and benefit rules with their sources/);
+});

@@ -1,7 +1,10 @@
 import { Link } from 'wouter';
+import { ArrowUpRight } from 'lucide-react';
+import { LinkLabelWithArrow } from '@/components/link-label-with-arrow';
 
 const VIDEO = `${import.meta.env.BASE_URL}videos/snap-quality-control-review.mp4`;
 const POSTER = `${import.meta.env.BASE_URL}videos/snap-quality-control-review-poster.jpg`;
+const POLICY_MANUAL = 'https://tax-benefits-policy-system.onrender.com';
 
 export default function Tools() {
   return (
@@ -11,8 +14,8 @@ export default function Tools() {
         <h1>Tools</h1>
         <p className="lede">
           I build software on the rules public programs use. Some of it shows a program team what a rule does to a case
-          before it changes a notice or a screen. Some of it helps families, providers and advocates check what a rule
-          asks of them.
+          before it changes a notice or a screen. Some of it helps families, providers, caseworkers and advocates check
+          what a rule says and where it comes from.
         </p>
       </header>
 
@@ -55,6 +58,34 @@ export default function Tools() {
         </p>
         <p>
           <Link className="button" href="/tools/snap-medical-exemption-form-checker" data-testid="link-tool-form-checker-run">Check a form</Link>
+        </p>
+      </section>
+
+      <section className="tool-feature" aria-labelledby="tool-policy-manual">
+        <h2 id="tool-policy-manual">
+          <a href={POLICY_MANUAL} data-testid="link-tool-policy-manual"><LinkLabelWithArrow label="Living Policy Manual" size={20} /></a>
+        </h2>
+        <p>
+          Check what a household may qualify for across up to 14 tax and benefit programs, ask a policy question, look up
+          a rule or compare it across years. It covers federal rules and 10 more jurisdictions: California, the District
+          of Columbia, New Mexico, New York, New York City, Pennsylvania, Philadelphia, Puerto Rico, Texas and Virginia.
+          Each figure shows the exact words from its primary source, a link to that source and the date the quote was
+          checked.
+        </p>
+        <p>
+          It is for caseworkers and benefit navigators, Volunteer Income Tax Assistance (VITA) preparers, agency policy
+          staff, advocates and technical reviewers. It also has an application programming interface (API) and a Model
+          Context Protocol (MCP) server for AI assistants. Results are estimates; the agency that runs each program
+          decides.
+        </p>
+        <p>
+          It opens on its own site. The public copy is read-only, so proposing a rule change is turned off. It runs on a
+          free host, so the first visit after a quiet spell can take a moment to load.
+        </p>
+        <p>
+          <a className="button" href={POLICY_MANUAL} data-testid="link-tool-policy-manual-run">
+            Open the manual <ArrowUpRight size={18} aria-hidden="true" className="btn-arrow" />
+          </a>
         </p>
       </section>
 
