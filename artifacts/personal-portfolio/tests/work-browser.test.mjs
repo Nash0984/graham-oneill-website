@@ -449,36 +449,79 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
     const page = await browser.newPage({ viewport: { width, height } });
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
+    const title = page.locator('#status-step-title');
+    const focusIsOn = (selector) => page.waitForFunction((target) => document.activeElement === document.querySelector(target), selector, { timeout: 3000 });
+    const inView = (testId) => page.waitForFunction((id) => {
+      const top = document.querySelector(`[data-testid="${id}"]`).getBoundingClientRect().top;
+      return top >= 0 && top < window.innerHeight;
+    }, testId, { timeout: 3000 });
     try {
       await page.goto(`${baseURL}/tools/benefits-by-immigration-status`);
-      await page.getByTestId('text-detail-title').filter({ hasText: 'The answers show here' }).waitFor();
+      await title.filter({ hasText: 'Which document does the person have?' }).waitFor();
+      for (const doc of ['i551', 'i766', 'i94']) {
+        assert.ok(await page.getByTestId(`img-document-${doc}`).evaluate((image) => image.complete && image.naturalWidth > 0), `the USCIS ${doc} sample loads`);
+      }
+
+      // A work permit: the empty lookup shows the error summary, A05 opens the asylee sheet, and browser Back returns.
+      await page.getByTestId('button-document-i766').click();
+      await title.filter({ hasText: 'What is the category code on the work permit?' }).waitFor();
+      await focusIsOn('#status-step-title');
       assert.ok(await page.getByTestId('img-sample-documents').evaluate((image) => image.complete && image.naturalWidth > 0), 'the USCIS samples load');
       await page.getByTestId('button-code-lookup').click();
       await page.getByTestId('text-code-result').filter({ hasText: 'Type the code first' }).waitFor();
+      await focusIsOn('[data-testid="error-summary"]');
+      assert.equal(await page.getByTestId('input-code').getAttribute('aria-invalid'), 'true');
       await page.getByTestId('input-code').fill('a5');
       await page.getByTestId('button-code-lookup').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Asylee, no green card yet' }).waitFor();
+      await focusIsOn('#status-step-title');
+      assert.equal(await page.getByTestId('text-code-entered').innerText(), 'A5');
+      assert.match(page.url(), /\?step=answers$/, 'the address shows the step, not the code or the status');
+      await page.goBack();
+      await title.filter({ hasText: 'What is the category code on the work permit?' }).waitFor();
+
+      // C11 fits two statuses, so the tool asks which.
       await page.getByTestId('input-code').fill('c(11)');
       await page.getByTestId('input-code').press('Enter');
+      await page.getByTestId('text-code-result').filter({ hasText: 'Check the person’s other papers, then choose one' }).waitFor();
       await page.getByTestId('button-code-choice-hp').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Afghan or Ukrainian humanitarian parolee' }).waitFor();
+
+      // A code no status uses.
+      await page.getByTestId('button-another-card').click();
+      await title.filter({ hasText: 'Which document does the person have?' }).waitFor();
+      await page.getByTestId('button-document-i551').click();
       await page.getByTestId('input-code').fill('ZZ9');
       await page.getByTestId('button-code-lookup').click();
       await page.getByTestId('text-code-result').filter({ hasText: 'No status on this page uses the code' }).waitFor();
+
+      // The table below opens a status's sheet above it.
       await page.getByTestId('button-status-tps').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Temporary Protected Status' }).waitFor();
       assert.equal(await page.getByTestId('button-status-tps').getAttribute('aria-pressed'), 'true');
-      await page.waitForFunction(() => {
-        const top = document.querySelector('[data-testid="panel-detail"]').getBoundingClientRect().top;
-        return top >= 0 && top < window.innerHeight;
-      }, undefined, { timeout: 3000 });
-      assert.match(await page.getByTestId('panel-detail').getByTestId('answer-group-N').innerText(), /SNAP/);
+      await inView('text-detail-title');
+      assert.match(await page.getByTestId('row-program-snap').getByTestId('text-answer').innerText(), /\sNo$/, 'SNAP reads No for TPS');
+
+      // The sheet prints alone.
+      await page.emulateMedia({ media: 'print' });
+      assert.equal(await page.getByTestId('panel-detail').isVisible(), true, 'the sheet prints');
+      assert.equal(await page.locator('.status-grid-wrap').isVisible(), false, 'the full table does not print with a sheet');
+      assert.equal(await page.getByTestId('button-print-sheet').isVisible(), false);
+      await page.emulateMedia({ media: 'screen' });
+
+      // No card: pick a program from the list.
+      await page.getByTestId('button-another-card').click();
+      await page.getByTestId('button-document-list').click();
+      await page.getByTestId('button-show-program').click();
+      await page.getByTestId('error-summary').filter({ hasText: 'Choose a program' }).waitFor();
       await page.getByTestId('select-program').selectOption('l8');
+      await page.getByTestId('button-show-program').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Schedule 3-A line 8 (proposed)' }).waitFor();
       assert.ok(await page.getByTestId('panel-detail').locator('a[href^="https://www.federalregister.gov/"]').count() > 0, 'line 8 links the proposed rule');
       if (width > 640) {
         await page.getByTestId('button-program-mcr').click();
         await page.getByTestId('text-detail-title').filter({ hasText: 'Medicare' }).waitFor();
+        assert.equal(await page.getByTestId('button-program-mcr').getAttribute('aria-pressed'), 'true');
       }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `the status crosswalk overflows at ${width}px`);
       assert.deepEqual(errors, []);
