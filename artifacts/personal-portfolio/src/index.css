@@ -442,3 +442,4 @@ p, li { max-width: var(--measure); }
 .site-name::before { content: ""; position: absolute; inset: -6px 0; }
 .eyebrow a::before { content: ""; position: absolute; inset: -13px -4px; }
 
+.tool-walkthrough { margin: 0 0 1.5rem; max-width: 48rem; }
