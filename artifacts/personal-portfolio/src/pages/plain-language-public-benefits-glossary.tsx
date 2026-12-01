@@ -1,7 +1,8 @@
 import './plain-language-public-benefits-glossary.css';
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Link } from 'wouter';
-import { SourceLink, ToolAbout, ToolBar, ToolFacts } from '@/components/tool-parts';
+import { SourceLink, ToolAbout, ToolBar, ToolFacts, ToolWalkthrough } from '@/components/tool-parts';
+import { TOOL_VIDEOS } from '@/data/tool-videos';
 import {
   JURISDICTIONS,
   OFFLINE_FILE,
@@ -484,6 +485,7 @@ export default function PlainLanguagePublicBenefitsGlossary() {
         </section>
       </div>
       <ToolAbout>
+        <ToolWalkthrough video={TOOL_VIDEOS['plain-language-public-benefits-glossary']} />
         <ToolFacts
           facts={[
             { term: 'Covers', detail: `${TERMS.length} terms in ${programCount} programs, federal and ${placeCount} jurisdictions` },

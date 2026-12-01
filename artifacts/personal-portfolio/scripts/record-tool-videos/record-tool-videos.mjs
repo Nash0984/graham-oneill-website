@@ -1,0 +1,40 @@
+// Records one walkthrough video per tool from the built site and writes public/videos/<tool>.mp4,
+// <tool>-poster.jpg and <tool>.vtt.
+//
+//   pnpm run build && pnpm run serve      (in another terminal)
+//   pnpm run videos:record                (every tool)
+//   pnpm run videos:record -- benefits-by-immigration-status
+//
+// SITE_URL changes where the site is read from (default http://127.0.0.1:4173).
+// Video needs Playwright's ffmpeg: `pnpm exec playwright install chromium ffmpeg`.
+import { chromium } from 'playwright';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { saveVideo, startRecording } from './recording.mjs';
+import { video as screening } from './tax-credits-and-benefits-screening.mjs';
+import { video as immigration } from './benefits-by-immigration-status.mjs';
+import { video as formChecker } from './snap-medical-exemption-form-checker.mjs';
+import { video as glossary } from './plain-language-public-benefits-glossary.mjs';
+
+export const VIDEOS = [screening, immigration, formChecker, glossary];
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const outDir = path.resolve(here, '../../public/videos');
+const siteUrl = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/u, '');
+
+async function record(video) {
+  const recorder = await startRecording(chromium, path.join(os.tmpdir(), `tool-video-${video.name}`));
+  const goto = recorder.page.goto.bind(recorder.page);
+  recorder.page.goto = (url, options) => goto(url.startsWith('/') ? `${siteUrl}${url}` : url, options);
+  await video.run(recorder);
+  const saved = saveVideo(await recorder.finish(), outDir, video.name);
+  console.log(`${video.name}: ${saved.seconds.toFixed(0)} seconds, ${path.relative(process.cwd(), saved.mp4)}`);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const wanted = process.argv.slice(2).filter((arg) => arg !== '--');
+  const unknown = wanted.filter((name) => !VIDEOS.some((video) => video.name === name));
+  if (unknown.length) throw new Error(`No video named ${unknown.join(', ')}`);
+  for (const video of VIDEOS.filter((v) => !wanted.length || wanted.includes(v.name))) await record(video);
+}

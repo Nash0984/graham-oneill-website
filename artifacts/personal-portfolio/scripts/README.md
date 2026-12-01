@@ -43,3 +43,25 @@ Generation stops with a nonzero exit code if evidence validation fails or the
 output cannot be written. A failed check does not refresh an existing report:
 do not distribute a previous snapshot as current after a failed run. Generation
 time does not change evidence review dates or confirm pending claims.
+
+# Tool walkthrough videos
+
+Each tool page has a silent walkthrough video under "How this tool works", from the Tools page to the tool's
+finished answer. `scripts/record-tool-videos` holds one recording script per tool and the shared steps in
+`recording.mjs`. The captions read their figures from the page, so a re-recording shows the tool's current answers.
+
+Re-record a tool after it changes, in the same pull request:
+
+```sh
+pnpm --filter @workspace/personal-portfolio exec playwright install chromium ffmpeg
+pnpm --filter @workspace/personal-portfolio run build
+pnpm --filter @workspace/personal-portfolio run serve
+# in a second terminal:
+pnpm --filter @workspace/personal-portfolio run videos:record -- benefits-by-immigration-status
+```
+
+Leave off the tool name to record all four. Each run writes `public/videos/<tool>.mp4`, `<tool>-poster.jpg` and
+`<tool>.vtt` (the step captions, for uploading the video to LinkedIn or YouTube with captions). Then update the
+tool's `seconds` in `src/data/tool-videos.ts`, and its `shows` text if the steps changed. Recording needs `ffmpeg`
+on the path for the MP4 and poster. The SNAP quality control review video on the Tools page is recorded from the
+review platform, not by these scripts.

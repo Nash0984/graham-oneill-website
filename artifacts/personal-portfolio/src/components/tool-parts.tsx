@@ -1,6 +1,7 @@
 // Parts the tool pages share: step headings, source links, the line-by-line table, segmented choices and
 // typed amount fields. Each tool keeps its own rules and copy; these only draw them the same way.
 import { useEffect, useId, useState, type ReactNode } from 'react';
+import type { ToolVideo } from '@/data/tool-videos';
 
 export interface Source { label: string; url: string; detail?: string | null }
 /** A worksheet line. `entered` marks an amount the visitor typed, which has no rule behind it. */
@@ -188,5 +189,36 @@ export function ToolBar({ name, links }: { name: string; links: { href: string; 
         {links.map((link) => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}
       </ul>
     </nav>
+  );
+}
+
+/**
+ * A silent recording of the tool used from the Tools page to its finished answer, with a written account of what
+ * happens on screen (WCAG 2.2 success criterion 1.2.1). It loads only when played.
+ */
+export function ToolWalkthrough({ video }: { video: ToolVideo }) {
+  const id = useId();
+  const base = `${import.meta.env.BASE_URL}videos/${video.file}`;
+  const length = video.seconds < 60 ? `${video.seconds} seconds` : `${Math.round(video.seconds / 60)} minutes`;
+  return (
+    <>
+      <h3>Watch it used</h3>
+      <figure className="tool-walkthrough">
+        <video
+          className="tool-video"
+          controls
+          preload="none"
+          playsInline
+          poster={`${base}-poster.jpg`}
+          width={1280}
+          height={800}
+          aria-describedby={id}
+          data-testid={`video-${video.file}`}
+        >
+          <source src={`${base}.mp4`} type="video/mp4" />
+        </video>
+        <figcaption id={id} className="tool-video-note">{length}, no sound. {video.shows}</figcaption>
+      </figure>
+    </>
   );
 }

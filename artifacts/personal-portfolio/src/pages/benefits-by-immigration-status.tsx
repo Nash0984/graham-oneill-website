@@ -1,7 +1,8 @@
 import './benefits-by-immigration-status.css';
 import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { Link } from 'wouter';
-import { SourceLink, ToolAbout, ToolBar, ToolFacts } from '@/components/tool-parts';
+import { SourceLink, ToolAbout, ToolBar, ToolFacts, ToolWalkthrough } from '@/components/tool-parts';
+import { TOOL_VIDEOS } from '@/data/tool-videos';
 import CROSSWALK from '@/tools/benefits-by-immigration-status/crosswalk.json' with { type: 'json' };
 import JURISDICTION_RULES from '@/tools/benefits-by-immigration-status/jurisdiction-rules.json' with { type: 'json' };
 import sampleGreenCard from '@/tools/benefits-by-immigration-status/sample-green-card.webp';
@@ -949,6 +950,8 @@ export default function BenefitsByImmigrationStatus() {
       </section>
 
       <ToolAbout>
+
+        <ToolWalkthrough video={TOOL_VIDEOS['benefits-by-immigration-status']} />
         <ToolFacts
           facts={[
             {
