@@ -12,7 +12,8 @@
     "resume:generate": "node --experimental-strip-types scripts/generate-resume-files.ts",
     "resume:check-evidence": "node --experimental-strip-types scripts/check-resume-evidence.mjs",
     "resume:evidence-report": "node --experimental-strip-types scripts/check-resume-evidence.mjs --report ../../generated-artifacts/resume-evidence.html",
-    "claims:check": "node --experimental-strip-types scripts/check-website-claims.mjs"
+    "claims:check": "node --experimental-strip-types scripts/check-website-claims.mjs",
+    "video:record-qc-review": "node scripts/record-qc-review-video.mjs"
   },
   "devDependencies": {
     "@hookform/resolvers": "^7.0.9",
