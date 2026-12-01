@@ -241,7 +241,8 @@ for (const viewport of [
   { label: 'desktop', width: 1280, height: 900 },
 ]) {
   test(`case studies show as one numbered list with every detail open at ${viewport.label} width`, async () => {
-    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+    // Reduced motion turns off the page's smooth scrolling, so the sticky list is measured after the scroll ends.
+    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, reducedMotion: 'reduce' });
     try {
       await page.goto(`${baseURL}/work`);
       const cases = page.locator('ol.cases > li');
