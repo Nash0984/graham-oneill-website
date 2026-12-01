@@ -51,6 +51,13 @@ const HR1 = 'https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm';
 const STEP_TITLE = 'status-step-title';
 /** The most programs an answer names in its "No to" line before it gives a count instead. */
 const NAMED_NOES = 3;
+/** Program names that keep their capital letter inside a sentence. */
+const PROPER_FIRST_WORDS = new Set(['Medicaid', 'Medicare', 'Head', 'Child', 'Earned', 'Emergency']);
+/** A short program name as it reads mid-sentence: "refugee aid", but "Medicaid" and "SNAP" stay. */
+function inSentence(name: string): string {
+  const first = name.split(' ')[0];
+  return /^[A-Z][a-z]+$/u.test(first) && !PROPER_FIRST_WORDS.has(first) ? name[0].toLowerCase() + name.slice(1) : name;
+}
 /** Longer than any code a card carries (CFA/FSM is 7), so a paste cannot fill the screen. */
 const CODE_MAX_LENGTH = 20;
 const TOOL_NAME = 'Benefits by immigration status';
@@ -65,7 +72,7 @@ const DOCUMENTS = [
     sample: 'IR1',
     picture: sampleGreenCard,
     question: 'What code is under Category on the green card?',
-    hint: 'For example IR1 or CR6.',
+    hint: 'For example, IR1 or CR6.',
   },
   {
     id: 'i766',
@@ -1145,7 +1152,7 @@ function AnswerSheet({
   if (status) {
     const pick = (codes: string[]) => PROGRAMS.filter((_, index) => codes.includes(codeFor(status, index, place)));
     const yes = pick(['Y', 'E']).length;
-    const no = pick(['N']).map((program) => program.shortName);
+    const no = pick(['N']).map((program) => inSentence(program.shortName));
     const wait = pick(['W']).length;
     const some = pick(['S', 'U', 'C']).length;
     let noLine = '';

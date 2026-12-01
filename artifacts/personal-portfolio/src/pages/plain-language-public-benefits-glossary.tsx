@@ -255,7 +255,7 @@ function verdict(report: Report): { tone: string; text: string } {
     { when: !r.target_applies, text: 'Staff notes have no reading level target.' },
     { when: r.meets_plain_target, text: 'The reading level meets the target.' },
   ].find((entry) => entry.when);
-  const levelPart = level?.text ?? `The reading level is above ${target}.`;
+  const levelPart = level?.text ?? (r.language === 'es' ? 'The reading score is below the target of 60.' : 'The reading level is above the grade 6.0 target.');
   const explain = report.info_count ? ` ${plural(report.info_count, 'term', 'terms')} to keep and explain.` : '';
   const cases = [
     { when: report.error_count > 0, tone: 'error', text: `Fix ${plural(report.error_count, 'error', 'errors')} first, then ${plural(report.warning_count, 'warning', 'warnings')}. ${levelPart}${explain}` },

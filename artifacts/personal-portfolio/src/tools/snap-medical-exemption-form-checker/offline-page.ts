@@ -103,7 +103,7 @@ ${answers}
 </ul></fieldset>
 ${signerNote}
 <p><strong>What the rule says.</strong> ${escape(check.plain)}</p>
-<p class="rule-words">In the rule’s words: ${escape(check.rule)} (${link(ruleCitation(check))})</p>
+<p class="rule-words">From the rule: ${escape(check.rule)} (${link(ruleCitation(check))})</p>
 </section>`;
 }
 

@@ -64,14 +64,27 @@ export async function startRecording(chromium, workDir) {
   });
   await context.addInitScript(OVERLAY);
   const page = await context.newPage();
-  const startedAt = Date.now();
+  const videoStartedAt = Date.now();
+  let startedAt = videoStartedAt;
   const captions = [];
   let posterAt;
 
   const helpers = {
     page,
-    /** Shows a step caption and notes when it started, for the caption file. */
-    async say(text) {
+    /**
+     * Opens the first page after loading the tool once, so the video starts on a ready page and the
+     * tool opens without a loading screen. The video and its captions start from here.
+     */
+    async begin(url, toolLink) {
+      await page.goto(url, { waitUntil: 'networkidle' });
+      const toolUrl = await toolLink.getAttribute('href');
+      if (toolUrl) await page.goto(new URL(toolUrl, page.url()).href, { waitUntil: 'networkidle' });
+      await page.goto(url, { waitUntil: 'networkidle' });
+      startedAt = Date.now();
+    },
+    /** Shows a step caption and notes when it started, for the caption file. A closing full stop is dropped. */
+    async say(value) {
+      const text = value.replace(/\.$/u, '');
       captions.push({ at: (Date.now() - startedAt) / 1000, text });
       await page.evaluate((value) => {
         const caption = document.getElementById('walkthrough-caption');
@@ -96,7 +109,16 @@ export async function startRecording(chromium, workDir) {
       }, { x: box.x + Math.min(box.width / 2, 40), y: box.y + box.height / 2 });
       await page.waitForTimeout(700);
     },
-    async click(locator) { await helpers.pointAt(locator); await locator.click(); await page.waitForTimeout(900); },
+    /**
+     * Clicks a control. A caption given as next shows as soon as the page changes, so the old step's caption
+     * never sits over the new page. It can be a function that reads the new page.
+     */
+    async click(locator, next) {
+      await helpers.pointAt(locator);
+      await locator.click();
+      if (next) await helpers.say(typeof next === 'function' ? await next() : next);
+      await page.waitForTimeout(900);
+    },
     async check(locator) { await helpers.pointAt(locator); await locator.check(); await page.waitForTimeout(600); },
     async type(locator, text) {
       await helpers.pointAt(locator);
@@ -120,7 +142,7 @@ export async function startRecording(chromium, workDir) {
     if (!recorded) throw new Error(`No recording was saved in ${workDir}`);
     const webm = path.join(workDir, 'recording.webm');
     renameSync(path.join(workDir, recorded), webm);
-    return { webm, captions, endSeconds, posterAt };
+    return { webm, captions, endSeconds, posterAt, trimSeconds: (startedAt - videoStartedAt) / 1000 };
   }
 
   return { ...helpers, finish };
@@ -132,10 +154,10 @@ function ffmpeg(args) {
 }
 
 /** Writes the MP4 (H.264, no sound), a poster image and the caption file next to each other. */
-export function saveVideo({ webm, captions, endSeconds, posterAt }, outDir, name) {
+export function saveVideo({ webm, captions, endSeconds, posterAt, trimSeconds = 0 }, outDir, name) {
   mkdirSync(outDir, { recursive: true });
   const mp4 = path.join(outDir, `${name}.mp4`);
-  ffmpeg(['-i', webm, '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '30', '-pix_fmt', 'yuv420p',
+  ffmpeg(['-ss', trimSeconds.toFixed(3), '-i', webm, '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '30', '-pix_fmt', 'yuv420p',
     '-r', '25', '-movflags', '+faststart', mp4]);
   ffmpeg(['-ss', String(posterAt ?? Math.max(0, endSeconds - 2)), '-i', mp4, '-frames:v', '1', '-q:v', '4',
     path.join(outDir, `${name}-poster.jpg`)]);
