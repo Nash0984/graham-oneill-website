@@ -1,7 +1,8 @@
 import './tax-credits-and-benefits-screening.css';
 import { Suspense, lazy, useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode, type RefObject } from 'react';
 import { Link } from 'wouter';
-import { ToolAbout, ToolBar, ToolFacts, money } from '@/components/tool-parts';
+import { ToolAbout, ToolBar, ToolFacts, money, ToolWalkthrough } from '@/components/tool-parts';
+import { TOOL_VIDEOS } from '@/data/tool-videos';
 import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY, SAMPLE_HOUSEHOLD } from '@/tools/tax-credits-and-benefits-screening/sample-family.js';
 import type { FilingStatus, Household } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
 import { FILING_STATUSES, LIMITS } from './tax-credits-and-benefits-screening-questions.js';
@@ -557,6 +558,7 @@ export default function TaxCreditsAndBenefitsScreening() {
 
       {(screen === 'start' || screen === 'results') && (
         <ToolAbout>
+          <ToolWalkthrough video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} />
           <ToolFacts
             facts={[
               { term: 'Rules', detail: `Federal tax year ${SAMPLE_FAMILY.taxYear}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}.` },

@@ -104,8 +104,8 @@ const TOOLS: Tool[] = [
         <details className="tools-tip">
           <summary>Before you open it</summary>
           <p id="tool-qc-platform-note">
-            The cases are fictional, in Example State. Sign in as a QC reviewer, QC manager, QC director or policy
-            staff. It runs on a free host that sleeps when no one is using it, so the first load can take a minute.
+            The cases are fictional, in Example State. Sign in as a QC reviewer, QC supervisor, State QC director
+            or policy staff. It runs on a free host that sleeps when no one is using it, so the first load can take a minute.
           </p>
         </details>
         <figure className="tools-recording">
@@ -129,8 +129,9 @@ const TOOLS: Tool[] = [
         <details className="tools-tip">
           <summary>What happens in the recording</summary>
           <p>
-            A reviewer verifies a household’s wages, the platform recomputes the benefit and finds a $162
-            overissuance over the $59 error threshold, and a supervisor clears the case.
+            A QC reviewer signs in, adds a passkey and opens a case a supervisor returned for a wage check. The
+            reviewer checks the income figures, records which pay stubs were used and sends the case back. A QC
+            supervisor signs in, reads the note and clears the case.
           </p>
         </details>
       </>

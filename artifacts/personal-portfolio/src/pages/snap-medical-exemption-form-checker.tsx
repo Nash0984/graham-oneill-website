@@ -1,7 +1,8 @@
 import './snap-medical-exemption-form-checker.css';
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'wouter';
-import { SourceLink, ToolAbout, ToolBar, ToolFacts } from '@/components/tool-parts';
+import { SourceLink, ToolAbout, ToolBar, ToolFacts, ToolWalkthrough } from '@/components/tool-parts';
+import { TOOL_VIDEOS } from '@/data/tool-videos';
 import {
   AUDIENCES,
   CHECKED_ON,
@@ -508,6 +509,7 @@ export default function SnapMedicalExemptionFormChecker() {
       {screen}
       {!onQuestion && (
         <ToolAbout>
+          <ToolWalkthrough video={TOOL_VIDEOS['snap-medical-exemption-form-checker']} />
           <ToolFacts
             facts={[
               { term: 'Checked against', detail: <><SourceLink source={{ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url }} />, on {longDate(CHECKED_ON)}</> },
