@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node ../../scripts/check-node-runtime.mjs --preflight && vite --config vite.config.ts --host 0.0.0.0",
     "build": "node ../../scripts/check-node-runtime.mjs --preflight && node --experimental-strip-types scripts/check-website-claims.mjs && vite build --config vite.config.ts",
+    "videos:record-qc-review": "node scripts/record-qc-review-video.mjs",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "node ../../scripts/check-node-runtime.mjs --preflight && tsc -p tsconfig.json --noEmit",
     "test": "node ../../scripts/check-node-runtime.mjs --preflight && node --experimental-strip-types --test --test-concurrency=1 tests/*.test.mjs && node --experimental-strip-types scripts/check-website-claims.mjs",
