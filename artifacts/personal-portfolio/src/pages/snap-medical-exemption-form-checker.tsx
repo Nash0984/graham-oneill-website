@@ -372,7 +372,7 @@ export default function SnapMedicalExemptionFormChecker() {
             {VERDICTS.map((verdict) => <li key={verdict}><StatusLabel verdict={verdict} /> {STATUS_MEANINGS[verdict]}</li>)}
           </ul>
         </details>
-        <p className="checker-private no-print">Nothing is sent. Your answers clear when you close this tab.</p>
+        <p className="checker-private no-print">Nothing you type is sent. Your answers clear when you close this tab.</p>
       </div>
     );
   } else if (step === MODEL) {
@@ -477,7 +477,7 @@ export default function SnapMedicalExemptionFormChecker() {
           <a className="button checker-primary" href={stepHref(CHECKS[0].id)} data-testid="button-start">Check a form</a>
           <a href={stepHref(MODEL)}>Get a blank model form</a>
         </p>
-        <p className="checker-private">Nothing is sent.</p>
+        <p className="checker-private">Nothing you type is sent.</p>
         <p className="checker-byline">I built this from the rule’s own text, read on its official page on {longDate(CHECKED_ON)}.</p>
         <section className="checker-questions" aria-labelledby="questions-title">
           <h2 id="questions-title">Common questions</h2>
@@ -544,7 +544,7 @@ export default function SnapMedicalExemptionFormChecker() {
               A 2025 federal law changed the exceptions to SNAP’s 3-month time limit. People whose health keeps them from
               working are still on the list. Homeless people, veterans and former foster youth are not (<SourceLink source={SOURCES.timeLimit} />).
             </li>
-            <li>Your answers stay in this browser tab, so a reload keeps them. They clear when you close the tab. Nothing is sent.</li>
+            <li>Your answers stay in this browser tab, so a reload keeps them. They clear when you close the tab. Nothing you type is sent.</li>
             <li>Tests check that every link goes to an official page and that the model form prints on one Letter page.</li>
           </ul>
           <details>

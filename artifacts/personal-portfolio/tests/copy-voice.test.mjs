@@ -190,7 +190,7 @@ test('Tools lists the Living Policy Manual at its public address and states its 
   // Nov 30, 2026: Graham added his live policy manual to Tools. It opens on its own free host, read-only.
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
   assert.match(tools, /const POLICY_MANUAL = 'https:\/\/tax-benefits-policy-system\.onrender\.com';/);
-  assert.match(tools, /data-testid="link-tool-policy-manual-run"/);
+  assert.match(tools, /testId: 'link-tool-policy-manual-run'/);
   assert.match(tools, /Results are estimates; the agency that runs each program\s+decides\./);
   assert.match(tools, /The public copy is read-only/);
   assert.match(tools, /first visit after a\s+quiet spell can take a moment to load/);
@@ -202,7 +202,7 @@ test('Tools links the live SNAP quality control review platform and states its l
   // Dec 1, 2026: Graham asked for the live review platform on both sites. It runs on a free host with Example State cases.
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
   assert.match(tools, /const QC_PLATFORM = 'https:\/\/snap-review\.appliedpolicysystems\.com';/);
-  assert.match(tools, /data-testid="link-tool-qc-platform-run"/);
+  assert.match(tools, /testId: 'link-tool-qc-platform-run'/);
   assert.match(tools, /The cases are fictional, in Example State\./);
   assert.match(tools, /free host that sleeps when no one is using it/);
   assert.doesNotMatch(tools, /\bJAWN\b|synthetic|Maryland/i);

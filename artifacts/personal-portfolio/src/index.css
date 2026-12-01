@@ -317,24 +317,19 @@ p, li { max-width: var(--measure); }
 .stat { border-top: 4px solid var(--case-accent, var(--accent)); }
 
 /* Tools page: each tool is a row in a list, split by rules, with what it answers, who it is for and how to start. */
-.tools-group { padding-top: .5rem; }
-.tools-group > h2 { margin: 2.5rem 0 .4rem; font-size: clamp(1.5rem, 3vw, 1.9rem); }
-.tools-group-note { margin: 0 0 .5rem; color: var(--muted); }
 .tools-list { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--text); }
 .tools-item { max-width: none; display: grid; gap: .35rem 2.5rem; padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
-@media (min-width: 56em) { .tools-item { grid-template-columns: minmax(0, 1fr) auto; } .tools-item > :not(.tools-action) { grid-column: 1; } .tools-action { grid-column: 2; grid-row: 1 / span 3; align-self: center; } }
-.tools-item h3 { margin: 0; font-size: var(--text-lg); }
-.tools-item h3 a { color: var(--text); text-decoration-thickness: 1px; text-underline-offset: .2em; }
-.tools-item h3 a:hover { color: var(--link); }
+@media (min-width: 56em) { .tools-item { grid-template-columns: minmax(0, 1fr) auto; } .tools-item > :not(.tools-action) { grid-column: 1; } .tools-action { grid-column: 2; grid-row: 1 / span 4; align-self: center; } }
+.tools-item h2 { margin: 0; font-size: var(--text-lg); }
+.tools-item h2 a { color: var(--text); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.tools-item h2 a:hover { color: var(--link); }
 .tools-item p { margin: 0; max-width: var(--measure-narrow); }
 .tools-for { color: var(--muted); font-size: var(--text-md); }
 .tools-for span { font-weight: 700; color: var(--text); }
 .tools-item .tools-action { margin-top: .6rem; }
+.tools-more { max-width: 48rem; }
+.tools-recording { margin: 1rem 0 0; }
 .tools-item .tool-video-note { margin-top: .5rem; }
-.tools-recording { display: grid; gap: 1rem 2.5rem; padding-top: 1.2rem; border-top: 2px solid var(--text); }
-@media (min-width: 56em) { .tools-recording { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; } }
-.tools-recording p { margin: 0 0 .75rem; }
-.tools-recording figure { margin: 0; }
 .tool-video { display: block; width: 100%; height: auto; margin: 0 0 .5rem; background: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius); }
 .tool-video-note { margin: 0; color: var(--muted); font-size: var(--text-sm); }
 .tool-table { width: 100%; margin: 1rem 0; border-collapse: collapse; }
@@ -433,8 +428,7 @@ p, li { max-width: var(--measure); }
 
 
 
-.page-head + .screen-step { border-top: 0; }
-.page-head + .tools-group > h2 { margin-top: 0; }
+.page-head + .screen-step, .page-head + .tools-list { border-top: 0; }
 
 /* Touch targets of at least 44 by 44 pixels (WCAG 2.5.5) without changing the layout: each small control gets a
    larger invisible hit area around it. */

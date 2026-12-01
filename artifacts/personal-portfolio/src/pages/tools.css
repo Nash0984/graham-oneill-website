@@ -6,7 +6,6 @@
 .tools-tip > summary:hover { text-decoration: underline; text-underline-offset: .2em; }
 .tools-tip > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .tools-tip > p { margin: .5rem 0 0; padding-left: 1rem; border-left: 4px solid var(--rule); max-width: var(--measure-narrow); }
-.tools-recording .tools-tip { margin-bottom: .5rem; }
 /* The row actions match the tools' own primary button: 48px tall with a 6px radius. */
 .tools-action .button { min-height: 48px; padding: 0 1.5rem; border-radius: 6px; }
 .tools-action .button:hover { transform: none; }
