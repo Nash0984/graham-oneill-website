@@ -594,7 +594,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
       <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
       <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
       <p className="screener-lede">See what a family may get back at tax time, and whether they may get SNAP.</p>
-      <p>4 questions. Have their W-2s and rent at hand. Nothing is sent anywhere.</p>
+      <p>4 questions. Have their W-2s and rent at hand. Nothing you type is sent.</p>
       <button type="button" className="screener-primary screener-start-button" onClick={onStart}>
         Start now
         <svg className="screener-start-arrow" aria-hidden="true" focusable="false" viewBox="0 0 33 40" width="17" height="19"><path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z" /></svg>
