@@ -1,0 +1,582 @@
+[
+  {
+    "param_key": "flsa.minimum_wage_hourly",
+    "program_code": "CROSS_PROGRAM",
+    "label": "Federal minimum wage (Fair Labor Standards Act)",
+    "unit": "USD_per_hour",
+    "value_kind": "currency_cents_or_dollars",
+    "show_on_card": false,
+    "depends_on": [],
+    "render_template": "{value_currency} an hour",
+    "source_adapter": "usc_statute",
+    "api_endpoint": "",
+    "authority_citation": "29 U.S.C. 206(a)(1)(C)",
+    "authority_url": "https://www.law.cornell.edu/uscode/text/29/206#a_1_C",
+    "records": [
+      {
+        "jurisdiction_group": [
+          "US",
+          "US-DC",
+          "US-CA",
+          "US-MI",
+          "US-PA",
+          "US-UT",
+          "US-VA",
+          "US-AK",
+          "US-HI"
+        ],
+        "effective_from": "2009-07-24",
+        "effective_to": "9999-12-31",
+        "verification_status": "verified",
+        "date_label": "in effect since",
+        "value": 7.25
+      }
+    ]
+  },
+  {
+    "param_key": "hhs.poverty_guideline_annual",
+    "program_code": "CROSS_PROGRAM",
+    "label": "Annual poverty guidelines (yearly income)",
+    "unit": "USD_per_year",
+    "value_kind": "household_schedule",
+    "show_on_card": true,
+    "depends_on": [],
+    "render_template": "{scope_name} ({guideline_year} guidelines): {household_schedule}",
+    "source_adapter": "hhs_aspe_poverty_guidelines",
+    "api_endpoint": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/poverty-guidelines-api",
+    "fr_document_number": "2026-00755",
+    "authority_citation": "42 U.S.C. 9902(2); 2026 HHS Poverty Guidelines, 91 FR 1797 (Jan. 15, 2026)",
+    "authority_url": "https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines",
+    "records": [
+      {
+        "jurisdiction_group": [
+          "US",
+          "US-DC",
+          "US-CA",
+          "US-MI",
+          "US-PA",
+          "US-UT",
+          "US-VA"
+        ],
+        "effective_from": "2026-01-13",
+        "effective_to": "2027-01-31",
+        "verification_status": "verified",
+        "date_label": "in effect since",
+        "guideline_year": 2026,
+        "scope_name": "Contiguous states and DC",
+        "values_by_household_size": {
+          "1": 15960,
+          "2": 21640,
+          "3": 27320,
+          "4": 33000,
+          "5": 38680,
+          "6": 44360
+        },
+        "per_added_person": 5680
+      },
+      {
+        "jurisdiction_group": [
+          "US-AK"
+        ],
+        "effective_from": "2026-01-13",
+        "effective_to": "2027-01-31",
+        "verification_status": "verified",
+        "date_label": "in effect since",
+        "guideline_year": 2026,
+        "scope_name": "Alaska",
+        "values_by_household_size": {
+          "1": 19950,
+          "2": 27050,
+          "3": 34150,
+          "4": 41250,
+          "5": 48350,
+          "6": 55450
+        },
+        "per_added_person": 7100
+      },
+      {
+        "jurisdiction_group": [
+          "US-HI"
+        ],
+        "effective_from": "2026-01-13",
+        "effective_to": "2027-01-31",
+        "verification_status": "verified",
+        "date_label": "in effect since",
+        "guideline_year": 2026,
+        "scope_name": "Hawaii",
+        "values_by_household_size": {
+          "1": 18360,
+          "2": 24890,
+          "3": 31420,
+          "4": 37950,
+          "5": 44480,
+          "6": 51010
+        },
+        "per_added_person": 6530
+      },
+      {
+        "jurisdiction_group": [
+          "US-PR"
+        ],
+        "effective_from": "2026-01-13",
+        "effective_to": "2027-01-31",
+        "verification_status": "unverified",
+        "fail_closed_reason": "The HHS notice (91 FR 1797) says the poverty guidelines are not defined for Puerto Rico or other outlying jurisdictions; the federal office that runs each program decides what to use."
+      }
+    ],
+    "card_note_template": "HHS must update the poverty guidelines each year. These {guideline_year} values stay in effect until HHS publishes the next update in the Federal Register. The notice says the {effective_from_plain} date applies unless the office that runs a program sets a different date for that program, so a program's own limits may change on another date. This page stops showing these values after {effective_to_plain}, until the new values are added."
+  },
+  {
+    "param_key": "snap.abawd_time_limit_ages",
+    "program_code": "SNAP",
+    "label": "Ages covered by the SNAP time limit",
+    "unit": "age_range_years",
+    "value_kind": "age_range",
+    "show_on_card": true,
+    "depends_on": [],
+    "render_template": "Ages {min_age} through {max_age}",
+    "source_adapter": "manual_fns_memo",
+    "api_endpoint": "",
+    "authority_citation": "7 U.S.C. 2015(o)(3) as amended by P.L. 119-21 sec. 10102; FNA memo, revised Nov. 19, 2026",
+    "authority_url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbABAWDexceptionsImplementation-revised.pdf",
+    "records": [
+      {
+        "jurisdiction_group": [
+          "US",
+          "US-DC",
+          "US-CA",
+          "US-MI",
+          "US-PA",
+          "US-UT",
+          "US-VA",
+          "US-AK",
+          "US-HI"
+        ],
+        "effective_from": "2025-07-04",
+        "effective_to": "9999-12-31",
+        "verification_status": "verified",
+        "date_label": "in effect since",
+        "value": {
+          "min_age": 18,
+          "max_age": 64
+        }
+      }
+    ]
+  },
+  {
+    "param_key": "snap.abawd_dependent_child_age_limit",
+    "program_code": "SNAP",
+    "label": "Child age for the household-with-child exception",
+    "unit": "age_years_under",
+    "value_kind": "integer",
+    "show_on_card": true,
+    "depends_on": [],
+    "render_template": "A household member under age {value}",
+    "source_adapter": "manual_fns_memo",
+    "api_endpoint": "",
+    "authority_citation": "7 U.S.C. 2015(o)(3) as amended by P.L. 119-21 sec. 10102; FNA memo, revised Nov. 19, 2026",
+    "authority_url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbABAWDexceptionsImplementation-revised.pdf",
+    "records": [
+      {
+        "jurisdiction_group": [
+          "US",
+          "US-DC",
+          "US-CA",
+          "US-MI",
+          "US-PA",
+          "US-UT",
+          "US-VA",
+          "US-AK",
+          "US-HI"
+        ],
+        "effective_from": "2025-07-04",
+        "effective_to": "9999-12-31",
+        "verification_status": "verified",
+        "date_label": "in effect since",
+        "value": 14
+      }
+    ]
+  },
+  {
+    "param_key": "medicaid.renewal_frequency",
+    "program_code": "MEDICAID_CHIP",
+    "label": "How often Medicaid renews",
+    "unit": "months",
+    "value_kind": "renewal_schedule",
+    "show_on_card": true,
+    "depends_on": [],
+    "render_template": "{renewal_text}",
+    "render_variants": {
+      "pre_change": "Every {expansion_adults_months} months until the change. For renewals scheduled on or after {change_on_plain}, most adults in the expansion group renew every {next_expansion_months} months; other groups stay at {other_groups_months} months",
+      "post_change": "Every {expansion_adults_months} months for most adults in the expansion group; every {other_groups_months} months for other groups"
+    },
+    "source_adapter": "manual_cms_guidance",
+    "api_endpoint": "",
+    "authority_citation": "42 U.S.C. 1396a(e)(14)(L), added by P.L. 119-21 sec. 71107; CMS letter SMD 26-001 (Mar. 6, 2026)",
+    "authority_url": "https://www.medicaid.gov/federal-policy-guidance/downloads/smd26001.pdf",
+    "records": [
+      {
+        "jurisdiction_group": [
+          "US",
+          "US-DC",
+          "US-CA",
+          "US-MI",
+          "US-PA",
+          "US-UT",
+          "US-VA",
+          "US-AK",
+          "US-HI"
+        ],
+        "effective_from": "2025-07-04",
+        "effective_to": "2026-12-31",
+        "verification_status": "verified",
+        "date_label": "law that sets the change signed",
+        "variant": "pre_change",
+        "value": {
+          "expansion_adults_months": 12,
+          "other_groups_months": 12,
+          "next_expansion_months": 6,
+          "change_on": "2027-01-01"
+        }
+      },
+      {
+        "jurisdiction_group": [
+          "US",
+          "US-DC",
+          "US-CA",
+          "US-MI",
+          "US-PA",
+          "US-UT",
+          "US-VA",
+          "US-AK",
+          "US-HI"
+        ],
+        "effective_from": "2027-01-01",
+        "effective_to": "9999-12-31",
+        "verification_status": "verified",
+        "date_label": "in effect since",
+        "variant": "post_change",
+        "value": {
+          "expansion_adults_months": 6,
+          "other_groups_months": 12
+        }
+      },
+      {
+        "jurisdiction_group": [
+          "US-PR"
+        ],
+        "effective_from": "2025-07-04",
+        "effective_to": "9999-12-31",
+        "verification_status": "unverified",
+        "fail_closed_reason": "Not checked for Puerto Rico Medicaid."
+      }
+    ]
+  },
+  {
+    "param_key": "medicaid.community_engagement_start_date",
+    "program_code": "MEDICAID_CHIP",
+    "label": "Start date",
+    "unit": "date",
+    "value_kind": "date_window",
+    "show_on_card": true,
+    "depends_on": [],
+    "render_template": "Agencies must start no later than {start_no_later_than_plain}. CMS may grant a temporary good faith effort exemption, which ends no later than {exemption_ends_no_later_than_plain}",
+    "source_adapter": "federal_register_api",
+    "api_endpoint": "https://www.federalregister.gov/api/v1/documents/2026-11094.json",
+    "fr_document_number": "2026-11094",
+    "authority_citation": "42 CFR 435.559 and 435.560; CMS interim final rule, 91 FR 33348, 33351 (June 3, 2026)",
+    "authority_url": "https://www.federalregister.gov/documents/2026/06/03/2026-11094/medicaid-program-community-engagement-requirement-for-certain-individuals",
+    "records": [
+      {
+        "jurisdiction_group": [
+          "US",
+          "US-DC",
+          "US-CA",
+          "US-MI",
+          "US-PA",
+          "US-UT",
+          "US-VA",
+          "US-AK",
+          "US-HI"
+        ],
+        "effective_from": "2026-07-31",
+        "effective_to": "9999-12-31",
+        "verification_status": "verified",
+        "date_label": "in effect since",
+        "value": {
+          "start_no_later_than": "2027-01-01",
+          "exemption_ends_no_later_than": "2028-12-31"
+        }
+      },
+      {
+        "jurisdiction_group": [
+          "US-PR"
+        ],
+        "effective_from": "2026-07-31",
+        "effective_to": "9999-12-31",
+        "verification_status": "unverified",
+        "fail_closed_reason": "Section 1902(xx) of the Social Security Act does not apply to Puerto Rico or the other territories (CMS informational bulletin, December 8, 2025)."
+      }
+    ]
+  },
+  {
+    "param_key": "medicaid.community_engagement_hours",
+    "program_code": "MEDICAID_CHIP",
+    "label": "Hours needed each month",
+    "unit": "hours_per_month",
+    "value_kind": "hours_and_wage_product",
+    "show_on_card": true,
+    "depends_on": [
+      "flsa.minimum_wage_hourly"
+    ],
+    "render_template": "At least {hours} hours a month of work, community service, or a work program (or a mix), or school at least half-time, or monthly income of at least the federal minimum wage under section {flsa_section} of the Fair Labor Standards Act times {hours} hours ({min_wage_currency} an hour times {hours} is {monthly_wage_floor_currency} a month). A higher minimum wage set by a jurisdiction does not count. A seasonal worker may use average monthly income over the last {seasonal_lookback_months} months",
+    "source_adapter": "manual_cms_guidance",
+    "api_endpoint": "",
+    "authority_citation": "42 U.S.C. 1396a(xx)(2); CMS informational bulletin on section 71119 (Dec. 8, 2025), section V; CMS interim final rule, 91 FR 33348, 33354 (June 3, 2026)",
+    "authority_url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib12082025.pdf",
+    "records": [
+      {
+        "jurisdiction_group": [
+          "US",
+          "US-DC",
+          "US-CA",
+          "US-MI",
+          "US-PA",
+          "US-UT",
+          "US-VA",
+          "US-AK",
+          "US-HI"
+        ],
+        "effective_from": "2026-07-31",
+        "effective_to": "9999-12-31",
+        "verification_status": "verified",
+        "date_label": "in effect since",
+        "value": {
+          "hours": 80,
+          "seasonal_lookback_months": 6,
+          "flsa_section": 6
+        }
+      },
+      {
+        "jurisdiction_group": [
+          "US-PR"
+        ],
+        "effective_from": "2026-07-31",
+        "effective_to": "9999-12-31",
+        "verification_status": "unverified",
+        "fail_closed_reason": "Section 1902(xx) of the Social Security Act does not apply to Puerto Rico or the other territories (CMS informational bulletin, December 8, 2025)."
+      }
+    ]
+  },
+  {
+    "param_key": "medicaid.community_engagement_ages",
+    "program_code": "MEDICAID_CHIP",
+    "label": "Ages covered",
+    "unit": "age_range_years",
+    "value_kind": "age_range",
+    "show_on_card": true,
+    "depends_on": [],
+    "render_template": "Adults in the expansion group ages {min_age} through {max_age}",
+    "source_adapter": "federal_register_api",
+    "api_endpoint": "https://www.federalregister.gov/api/v1/documents/2026-11094.json",
+    "fr_document_number": "2026-11094",
+    "authority_citation": "42 U.S.C. 1396a(xx); CMS interim final rule, 91 FR 33348, 33351 (June 3, 2026)",
+    "authority_url": "https://www.federalregister.gov/documents/2026/06/03/2026-11094/medicaid-program-community-engagement-requirement-for-certain-individuals",
+    "records": [
+      {
+        "jurisdiction_group": [
+          "US",
+          "US-DC",
+          "US-CA",
+          "US-MI",
+          "US-PA",
+          "US-UT",
+          "US-VA",
+          "US-AK",
+          "US-HI"
+        ],
+        "effective_from": "2026-07-31",
+        "effective_to": "9999-12-31",
+        "verification_status": "verified",
+        "date_label": "in effect since",
+        "value": {
+          "min_age": 19,
+          "max_age": 64
+        }
+      },
+      {
+        "jurisdiction_group": [
+          "US-PR"
+        ],
+        "effective_from": "2026-07-31",
+        "effective_to": "9999-12-31",
+        "verification_status": "unverified",
+        "fail_closed_reason": "Section 1902(xx) of the Social Security Act does not apply to Puerto Rico or the other territories (CMS informational bulletin, December 8, 2025)."
+      }
+    ]
+  },
+  {
+    "param_key": "medicaid.community_engagement_caregiver_child_age",
+    "program_code": "MEDICAID_CHIP",
+    "label": "Parent or caregiver exception",
+    "unit": "age_years_and_under",
+    "value_kind": "integer",
+    "show_on_card": true,
+    "depends_on": [],
+    "render_template": "A parent, guardian, caretaker relative, or family caregiver of a child {value} or under or of a disabled person does not have to meet it",
+    "source_adapter": "federal_register_api",
+    "api_endpoint": "https://www.federalregister.gov/api/v1/documents/2026-11094.json",
+    "fr_document_number": "2026-11094",
+    "authority_citation": "42 U.S.C. 1396a(xx)(9); CMS interim final rule, 91 FR 33348, 33366 (June 3, 2026)",
+    "authority_url": "https://www.federalregister.gov/documents/2026/06/03/2026-11094/medicaid-program-community-engagement-requirement-for-certain-individuals",
+    "records": [
+      {
+        "jurisdiction_group": [
+          "US",
+          "US-DC",
+          "US-CA",
+          "US-MI",
+          "US-PA",
+          "US-UT",
+          "US-VA",
+          "US-AK",
+          "US-HI"
+        ],
+        "effective_from": "2026-07-31",
+        "effective_to": "9999-12-31",
+        "verification_status": "verified",
+        "date_label": "in effect since",
+        "value": 13
+      },
+      {
+        "jurisdiction_group": [
+          "US-PR"
+        ],
+        "effective_from": "2026-07-31",
+        "effective_to": "9999-12-31",
+        "verification_status": "unverified",
+        "fail_closed_reason": "Section 1902(xx) of the Social Security Act does not apply to Puerto Rico or the other territories (CMS informational bulletin, December 8, 2025)."
+      }
+    ]
+  },
+  {
+    "param_key": "medicaid.community_engagement_response_days",
+    "program_code": "MEDICAID_CHIP",
+    "label": "Time to answer a notice of noncompliance",
+    "unit": "calendar_days",
+    "value_kind": "response_window",
+    "show_on_card": true,
+    "depends_on": [],
+    "render_template": "{calendar_days} calendar days from the day the person gets the notice to show they meet the rule or that it does not apply. The notice counts as received {presumed_received_after_days} days after its date unless the person shows it came later, and Medicaid cannot end during those {calendar_days} days",
+    "source_adapter": "federal_register_api",
+    "api_endpoint": "https://www.federalregister.gov/api/v1/documents/C1-2026-11094.json",
+    "fr_document_number": "C1-2026-11094",
+    "authority_citation": "42 CFR 435.558(a)(2) and (c)(4); CMS interim final rule, 91 FR 33348, 33476 (June 3, 2026), as corrected at 91 FR 39028 (June 29, 2026)",
+    "authority_url": "https://www.federalregister.gov/documents/2026/06/29/C1-2026-11094/medicaid-program-community-engagement-requirement-for-certain-individuals",
+    "records": [
+      {
+        "jurisdiction_group": [
+          "US",
+          "US-DC",
+          "US-CA",
+          "US-MI",
+          "US-PA",
+          "US-UT",
+          "US-VA",
+          "US-AK",
+          "US-HI"
+        ],
+        "effective_from": "2026-07-31",
+        "effective_to": "9999-12-31",
+        "verification_status": "verified",
+        "date_label": "in effect since",
+        "value": {
+          "calendar_days": 30,
+          "presumed_received_after_days": 5
+        }
+      },
+      {
+        "jurisdiction_group": [
+          "US-PR"
+        ],
+        "effective_from": "2026-07-31",
+        "effective_to": "9999-12-31",
+        "verification_status": "unverified",
+        "fail_closed_reason": "Section 1902(xx) of the Social Security Act does not apply to Puerto Rico or the other territories (CMS informational bulletin, December 8, 2025)."
+      }
+    ]
+  },
+  {
+    "param_key": "medicaid.community_engagement_hold_harmless",
+    "program_code": "MEDICAID_CHIP",
+    "label": "Optional hold on denials",
+    "unit": "date",
+    "value_kind": "date_window",
+    "show_on_card": true,
+    "depends_on": [],
+    "render_template": "With CMS approval, an agency may hold off on denials and disenrollments for this rule for applications received and renewals started through {optional_through_plain}. The {start_date_plain} start date does not change. Ask your agency whether it uses this hold.",
+    "source_adapter": "manual_agency_guidance",
+    "api_endpoint": "",
+    "authority_citation": "CMS letter SMD 26-006 (Nov. 13, 2026)",
+    "authority_url": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf",
+    "records": [
+      {
+        "jurisdiction_group": [
+          "US",
+          "US-DC",
+          "US-CA",
+          "US-MI",
+          "US-PA",
+          "US-UT",
+          "US-VA",
+          "US-AK",
+          "US-HI"
+        ],
+        "effective_from": "2026-11-13",
+        "effective_to": "2027-06-30",
+        "verification_status": "verified",
+        "date_label": "letter dated",
+        "value": {
+          "optional_through": "2027-06-30",
+          "notify_cms_by": "2026-12-11",
+          "start_date": "2027-01-01"
+        }
+      },
+      {
+        "jurisdiction_group": [
+          "US-PR"
+        ],
+        "effective_from": "2026-11-13",
+        "effective_to": "2027-06-30",
+        "verification_status": "unverified",
+        "fail_closed_reason": "Section 1902(xx) of the Social Security Act does not apply to Puerto Rico or the other territories (CMS informational bulletin, December 8, 2025)."
+      }
+    ]
+  },
+  {
+    "param_key": "pa.working_pennsylvanians_credit_share",
+    "program_code": "TAX_CREDITS",
+    "label": "Share of your federal EITC",
+    "unit": "percent_of_federal_credit",
+    "value_kind": "percentage",
+    "show_on_card": true,
+    "depends_on": [],
+    "render_template": "{value} percent of the federal EITC you get for the same tax year",
+    "source_adapter": "manual_jurisdiction_statute",
+    "api_endpoint": "",
+    "authority_citation": "Fiscal Code sec. 1603-W.2(c), added by Act 45 of 2025",
+    "authority_url": "https://www.palegis.us/statutes/unconsolidated/law-information?sessYr=2025&sessInd=0&actNum=45",
+    "records": [
+      {
+        "jurisdiction_group": [
+          "US-PA"
+        ],
+        "effective_from": "2025-01-01",
+        "effective_to": "9999-12-31",
+        "verification_status": "verified",
+        "date_label": "for tax years starting",
+        "value": 10
+      }
+    ]
+  }
+]

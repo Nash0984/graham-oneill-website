@@ -1,0 +1,99 @@
+/* Plain language benefits glossary. Set to the shared tool spec: Source Sans 3 inside the tool, an 8px spacing
+   grid, GOV.UK tabs, and no boxes around content; terms are separated by hairlines, and the only borders are on
+   controls. */
+
+.plain-glossary { --glossary-width: 48rem; }
+.plain-glossary .tool-bar-name { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.glossary-panel, .glossary-panel h2, .glossary-panel h3 { font-family: var(--sans); }
+.glossary-panel { padding-top: 1.5rem; font-size: 1.125rem; line-height: 1.5; }
+
+.plain-glossary a:focus-visible, .plain-glossary button:focus-visible, .plain-glossary summary:focus-visible,
+.plain-glossary input:focus-visible, .plain-glossary select:focus-visible, .plain-glossary textarea:focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 2px;
+}
+
+/* GOV.UK tabs: two tabs on a rule; the selected one opens into the panel. Stacked links on a phone. */
+.glossary-tabs > ul { display: flex; gap: .25rem; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); list-style: none; }
+.glossary-tabs > ul li { margin: 0 0 -1px; }
+.glossary-tabs [role="tab"] { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.25rem; border: 1px solid transparent; border-bottom: 0; color: var(--link); font-size: 1.125rem; text-decoration: underline; text-underline-offset: .2em; }
+.glossary-tabs li.is-selected [role="tab"] { border-color: var(--rule); background: var(--bg); color: var(--text); font-weight: 700; text-decoration: none; }
+@media (max-width: 40em) {
+  .glossary-tabs > ul { flex-direction: column; gap: 0; border-bottom: 0; }
+  .glossary-tabs [role="tab"] { min-height: 44px; padding: 0; border: 0; }
+  .glossary-tabs li.is-selected [role="tab"] { border: 0; }
+  .glossary-tabs li.is-selected [role="tab"]::before { content: "\2014\00a0"; }
+}
+
+/* Controls: label over field, hint under label. */
+.glossary-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem 1.5rem; align-items: end; margin: 0 0 1rem; }
+.glossary-search { grid-column: 1 / -1; }
+.glossary-field { display: grid; gap: .25rem; min-width: 0; }
+.glossary-field label { font-weight: 700; }
+.glossary-hint { color: var(--muted); font-size: 1rem; }
+.glossary-field input, .glossary-field select, .glossary-field textarea {
+  width: 100%; min-height: 48px; padding: .5rem .75rem; border: 2px solid var(--control-border); border-radius: 4px;
+  background: var(--surface); color: var(--text); font: inherit; font-size: 1.125rem;
+}
+.glossary-field textarea { min-height: 10rem; resize: vertical; }
+.glossary-count { margin: 0 0 1rem; color: var(--muted); font-size: 1rem; }
+
+/* Program jump list: plain links in columns. */
+.glossary-jump ul { columns: 2 16rem; margin: 0 0 1.5rem; padding: 0; list-style: none; font-size: 1rem; }
+.glossary-jump li { margin: 0 0 .25rem; break-inside: avoid; }
+
+/* A term: name, program line, the plain words to say, meaning, example, rule values, sources. */
+.glossary-group-title { margin: 2.5rem 0 0; padding-bottom: .5rem; border-bottom: 3px solid var(--ink); font-size: 1.5rem; }
+.glossary-group-title:focus { outline: none; }
+.glossary-term { max-width: var(--glossary-width); padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
+.glossary-term h3 { margin: 0; font-size: 1.3rem; line-height: 1.3; }
+.glossary-term p { margin: .5rem 0 0; }
+.glossary-meta { color: var(--muted); font-size: 1rem; }
+.glossary-label { font-weight: 700; }
+.glossary-say { font-size: 1.25rem; }
+.glossary-plain { font-weight: 700; }
+.glossary-copy { display: inline-flex; align-items: center; gap: .5rem; }
+.glossary-copy-status { color: var(--muted); font-size: 1rem; }
+.glossary-example, .glossary-note { color: var(--muted); }
+.glossary-rules { margin: .75rem 0 0; padding-left: 1rem; border-left: 4px solid var(--rule); font-size: 1rem; }
+.glossary-rules div { margin: 0 0 .5rem; }
+.glossary-rules dt { font-weight: 700; }
+.glossary-rules dd { margin: 0; }
+.glossary-sources { font-size: 1rem; overflow-wrap: anywhere; }
+.glossary-staff { margin-top: .5rem; font-size: 1rem; }
+.glossary-staff > summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.glossary-staff p { margin: 0 0 .5rem; }
+.glossary-empty h2 { margin: 0 0 .5rem; font-size: 1.3rem; }
+
+/* Buttons: one primary action; the rest are underlined text buttons. */
+.glossary-primary { min-height: 48px; padding: 0 1.5rem; border-radius: 6px; font-size: 1.125rem; }
+.glossary-primary:hover { transform: none; }
+.glossary-primary:disabled { border-color: var(--control-border); background: var(--surface-2); color: var(--muted); cursor: default; }
+.glossary-text-button { min-height: 44px; padding: 0 .25rem; border: 0; background: none; color: var(--link); font: inherit; font-size: 1rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.glossary-nowrap { white-space: nowrap; }
+.glossary-inline { min-height: 0; padding: 0; font-size: inherit; color: var(--link); }
+.glossary-text-button:hover { text-decoration-thickness: 2px; }
+.glossary-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 1rem 0; }
+
+/* Checker: the text on the left, the result on the right on a wide screen; stacked on a phone. */
+.glossary-checker { display: grid; gap: 2rem; }
+@media (min-width: 62em) { .glossary-checker { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.glossary-controls-check { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+.glossary-compare > summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); font-size: 1rem; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.glossary-checker-result h2 { margin: 0 0 1rem; padding-top: .75rem; border-top: 4px solid var(--ink); font-size: 1.5rem; }
+.glossary-verdict { margin: 0 0 1rem; padding-left: 1rem; border-left: 4px solid var(--rule); font-weight: 700; }
+.glossary-verdict.is-error { border-left-color: var(--accent); }
+.glossary-verdict.is-pass { border-left-color: var(--ink); }
+.glossary-scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; margin: 0 0 1.5rem; }
+.glossary-scores dt { color: var(--muted); font-size: 1rem; }
+.glossary-scores dd { margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+.glossary-scores dd span { display: block; color: var(--muted); font-size: 1rem; font-weight: 400; }
+.glossary-findings { margin: 0; padding: 0; list-style: none; }
+.glossary-findings li { padding: 1rem 0; border-top: 1px solid var(--rule); font-size: 1rem; }
+.glossary-findings p { margin: 0 0 .25rem; }
+.glossary-severity { font-weight: 700; }
+.glossary-findings li.is-error .glossary-severity { color: var(--accent); }
+.glossary-finding-head q { font-weight: 700; }
+
+@media print {
+  .glossary-tabs > ul, .glossary-controls, .glossary-actions, .glossary-copy, .glossary-jump { display: none; }
+}

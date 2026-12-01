@@ -1,0 +1,857 @@
+{
+  "schema_version": "3.0.0",
+  "readability_targets": {
+    "en": {
+      "metric": "flesch_kincaid_grade",
+      "max_grade": 6.0,
+      "max_avg_sentence_words": 20.0,
+      "asl_weight": 0.39,
+      "asw_weight": 11.8,
+      "intercept": -15.59
+    },
+    "es": {
+      "metric": "fernandez_huerta",
+      "min_score": 60.0,
+      "max_avg_sentence_words": 20.0,
+      "intercept": 206.84,
+      "asw_weight": 60.0,
+      "asl_weight": 1.02
+    }
+  },
+  "staff_mode": {
+    "applies_grade_target": false,
+    "note": "Staff notes are scored but not held to the resident grade target."
+  },
+  "sentence_abbreviations": [
+    "U.S.C.",
+    "U.S.",
+    "P.L.",
+    "C.F.R.",
+    "I.R.C.",
+    "Dr.",
+    "Mr.",
+    "Mrs.",
+    "Ms.",
+    "Jr.",
+    "Sr.",
+    "Sra.",
+    "Dra.",
+    "St.",
+    "Inc.",
+    "Co.",
+    "vs.",
+    "e.g.",
+    "i.e.",
+    "Pub.",
+    "Sec.",
+    "Jan.",
+    "Feb.",
+    "Mar.",
+    "Apr.",
+    "Jun.",
+    "Jul.",
+    "Aug.",
+    "Sep.",
+    "Sept.",
+    "Oct.",
+    "Nov.",
+    "Dec."
+  ],
+  "syllable_overrides_en": {
+    "area": 3,
+    "areas": 3,
+    "being": 2,
+    "business": 2,
+    "businesses": 3,
+    "create": 2,
+    "created": 3,
+    "creates": 2,
+    "creating": 3,
+    "idea": 3,
+    "ideas": 3,
+    "poem": 2,
+    "poems": 2
+  },
+  "bare_acronyms": {
+    "ABAWD": {
+      "expansion": "able-bodied adult without dependents",
+      "plain": "SNAP work-hour and time-limit rule",
+      "severity": "error"
+    },
+    "NOMI": {
+      "expansion": "notice of missed interview",
+      "plain": "notice that you missed your interview",
+      "severity": "error"
+    },
+    "MAGI": {
+      "expansion": "modified adjusted gross income",
+      "plain": "tax-household income",
+      "severity": "warning"
+    },
+    "SUA": {
+      "expansion": "standard utility allowance",
+      "plain": "set monthly amount for utility bills",
+      "severity": "warning"
+    },
+    "BBCE": {
+      "expansion": "broad-based categorical eligibility",
+      "plain": "expanded SNAP income and savings rules",
+      "severity": "warning"
+    },
+    "EPSDT": {
+      "expansion": "early and periodic screening, diagnostic, and treatment",
+      "plain": "complete child and youth checkups and treatment",
+      "severity": "warning"
+    },
+    "CAPER": {
+      "expansion": "case and procedural error rate",
+      "plain": "negative-action procedural error rate",
+      "severity": "warning"
+    },
+    "EFIN": {
+      "expansion": "electronic filing identification number",
+      "plain": "IRS e-file site ID",
+      "severity": "warning"
+    },
+    "ETIN": {
+      "expansion": "electronic transmitter identification number",
+      "plain": "IRS transmitter ID",
+      "severity": "warning"
+    },
+    "APTC": {
+      "expansion": "advance premium tax credit",
+      "plain": "monthly health insurance tax credit",
+      "severity": "warning"
+    },
+    "FVO": {
+      "expansion": "family violence option",
+      "plain": "domestic violence safety waiver",
+      "severity": "warning"
+    },
+    "SGA": {
+      "expansion": "substantial gainful activity",
+      "plain": "monthly work pay level",
+      "severity": "warning"
+    },
+    "ISM": {
+      "expansion": "in-kind support and maintenance",
+      "plain": "free or low-cost shelter help",
+      "severity": "warning"
+    },
+    "CDR": {
+      "expansion": "continuing disability review",
+      "plain": "periodic medical disability review",
+      "severity": "warning"
+    },
+    "SSN": {
+      "expansion": "Social Security number",
+      "plain": "Social Security number",
+      "severity": "info"
+    },
+    "ITIN": {
+      "expansion": "Individual Taxpayer Identification Number",
+      "plain": "tax ID number from the IRS",
+      "severity": "info"
+    },
+    "EBT": {
+      "expansion": "Electronic Benefit Transfer",
+      "plain": "EBT card",
+      "severity": "info"
+    }
+  },
+  "legalese_terms": [
+    {
+      "term": "shall",
+      "suggestion": "Use 'must' for a duty or 'will' for a future act.",
+      "negative_lookahead": "\\s+(?:we|I)(?![A-Za-z])"
+    },
+    {
+      "term": "herein",
+      "suggestion": "Say 'in this letter' or 'here', or delete it."
+    },
+    {
+      "term": "hereby",
+      "suggestion": "Delete it."
+    },
+    {
+      "term": "aforementioned",
+      "suggestion": "Say 'this' or name the thing again."
+    },
+    {
+      "term": "in the event that",
+      "suggestion": "if"
+    },
+    {
+      "term": "prior to",
+      "suggestion": "before"
+    },
+    {
+      "term": "subsequent to",
+      "suggestion": "after"
+    },
+    {
+      "term": "pursuant to",
+      "suggestion": "under"
+    },
+    {
+      "term": "discontinue",
+      "suggestion": "If benefits stop, say 'stop' or 'end'. For a drug or product, say 'no longer made' or 'no longer sold'."
+    },
+    {
+      "term": "discontinued",
+      "suggestion": "If benefits stop, say 'stop' or 'end'. For a drug or product, say 'no longer made' or 'no longer sold'."
+    },
+    {
+      "term": "discontinues",
+      "suggestion": "If benefits stop, say 'stop' or 'end'. For a drug or product, say 'no longer made' or 'no longer sold'."
+    },
+    {
+      "term": "discontinuing",
+      "suggestion": "If benefits stop, say 'stop' or 'end'. For a drug or product, say 'no longer made' or 'no longer sold'."
+    },
+    {
+      "term": "discontinuance",
+      "suggestion": "If benefits stop, say 'stop' or 'end'. For a drug or product, say 'no longer made' or 'no longer sold'."
+    },
+    {
+      "term": "reimburse",
+      "suggestion": "pay back",
+      "kind": "formal"
+    },
+    {
+      "term": "reimbursed",
+      "suggestion": "paid back",
+      "kind": "formal"
+    },
+    {
+      "term": "reimburses",
+      "suggestion": "pays back",
+      "kind": "formal"
+    },
+    {
+      "term": "reimbursing",
+      "suggestion": "paying back",
+      "kind": "formal"
+    },
+    {
+      "term": "in accordance with",
+      "suggestion": "under, by, or following"
+    },
+    {
+      "term": "regarding",
+      "suggestion": "about",
+      "kind": "formal"
+    },
+    {
+      "term": "Dear Recipient",
+      "suggestion": "Use the person's name, or start with the message.",
+      "kind": "formal"
+    },
+    {
+      "term": "effective",
+      "pattern": "(?<![A-Za-z])effective(?=\\s+(?:on\\s+)?(?:(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\\.?\\s+\\d|\\d{1,2}/\\d{1,2}|\\d{4}-\\d{2}-\\d{2}|immediately|today))",
+      "suggestion": "Say 'starting' or 'on' with the date.",
+      "kind": "formal"
+    },
+    {
+      "term": "compliance",
+      "suggestion": "following the rules, or meeting the rules",
+      "kind": "formal"
+    }
+  ],
+  "legalese_terms_es": [
+    {
+      "term": "por medio de la presente",
+      "suggestion": "Say 'con esta carta', or delete it."
+    },
+    {
+      "term": "en virtud de",
+      "suggestion": "seg\u00fan",
+      "suggestion_lang": "es"
+    },
+    {
+      "term": "a efectos de",
+      "suggestion": "Say 'seg\u00fan' before a noun ('seg\u00fan la ley') or 'para' before a verb."
+    },
+    {
+      "term": "con anterioridad a",
+      "suggestion": "antes de",
+      "suggestion_lang": "es"
+    },
+    {
+      "term": "con posterioridad a",
+      "suggestion": "despu\u00e9s de",
+      "suggestion_lang": "es"
+    },
+    {
+      "term": "previo a",
+      "suggestion": "antes de",
+      "suggestion_lang": "es"
+    },
+    {
+      "term": "en el supuesto de que",
+      "suggestion": "si",
+      "suggestion_lang": "es"
+    },
+    {
+      "term": "en caso de que",
+      "suggestion": "si",
+      "suggestion_lang": "es"
+    },
+    {
+      "term": "dar cumplimiento a",
+      "suggestion": "cumplir",
+      "suggestion_lang": "es"
+    },
+    {
+      "term": "a la mayor brevedad posible",
+      "suggestion": "Say 'pronto', or give a date."
+    },
+    {
+      "term": "susodicho",
+      "suggestion": "este o esta",
+      "suggestion_lang": "es"
+    },
+    {
+      "term": "determinaci\u00f3n de elegibilidad",
+      "suggestion": "Say 'decisi\u00f3n' instead of 'determinaci\u00f3n', as in 'la decisi\u00f3n sobre su caso'. Check that the words around it still agree."
+    },
+    {
+      "term": "proceder a",
+      "suggestion": "Use the verb, for example 'revisaremos' instead of 'procederemos a revisar'."
+    },
+    {
+      "term": "con anterioridad al",
+      "suggestion": "antes del",
+      "suggestion_lang": "es"
+    },
+    {
+      "term": "con posterioridad al",
+      "suggestion": "despu\u00e9s del",
+      "suggestion_lang": "es"
+    },
+    {
+      "term": "previo al",
+      "suggestion": "antes del",
+      "suggestion_lang": "es"
+    }
+  ],
+  "nominalization_patterns": [
+    {
+      "pattern": "(?<![A-Za-z])(?:make|makes|made|making)\\s+(?:a\\s+|an\\s+|the\\s+)?(?:determination|decision)(?![A-Za-z])",
+      "suggestion": "decide"
+    },
+    {
+      "pattern": "(?<![A-Za-z])(?:provide|provides|provided|providing)\\s+(?:assistance|notification)(?![A-Za-z])",
+      "suggestion": "help or tell"
+    },
+    {
+      "pattern": "(?<![A-Za-z])(?:conduct|conducts|conducted|perform|performs|performed)\\s+(?:a\\s+|an\\s+|the\\s+)?(?:review|assessment|evaluation|investigation)(?![A-Za-z])",
+      "suggestion": "review, assess, or check"
+    },
+    {
+      "pattern": "(?<![A-Za-z])(?:submit|submits|submitted)\\s+(?:a\\s+|an\\s+|the\\s+|your\\s+)?application(?![A-Za-z])",
+      "suggestion": "apply"
+    },
+    {
+      "pattern": "(?<![A-Za-z])(?:give|gives|gave|given)\\s+consideration\\s+to(?![A-Za-z])",
+      "suggestion": "consider"
+    },
+    {
+      "pattern": "(?<![A-Za-z])(?:is|are|was|were)\\s+in\\s+receipt\\s+of(?![A-Za-z])",
+      "suggestion": "got or has"
+    },
+    {
+      "pattern": "(?<![A-Za-z])(?:make|makes|made|making)\\s+(?:a\\s+)?payment(?![A-Za-z])",
+      "suggestion": "pay"
+    },
+    {
+      "pattern": "(?<![A-Za-z])(?:the\\s+)?(?:termination|discontinuance|reduction|verification|submission|determination)\\s+of(?![A-Za-z])",
+      "suggestion": "Use the verb, for example 'we will end' instead of 'termination of'."
+    }
+  ],
+  "passive_voice_pattern": "(?<![A-Za-z])(?:(?:am|is|are)\\s+(?:[A-Za-z]+ly\\s+)?(?!(?:interested|entitled|married|located|based|concerned|pleased|worried|satisfied|excited|tired|retired|disabled|unemployed|employed|related|qualified|supposed|required|needed|closed|furnished)(?![A-Za-z]))|(?:was|were|be|been|being)\\s+(?:[A-Za-z]+ly\\s+)?(?!(?:interested|entitled|married|located|based|concerned|pleased|worried|satisfied|excited|tired|retired|disabled|unemployed|employed|related|qualified|supposed|required|needed)(?![A-Za-z])))(?:[A-Za-z]{2,}ed|given|taken|sent|paid|made|done|seen|written|known|shown|held|found|told|kept|lost|cut|brought|chosen|spent|met|built|heard)(?![A-Za-z])",
+  "sentence_rules": [
+    {
+      "rule_id": "legal_conflation",
+      "group": "legal_conflation",
+      "category": "legal_conflation",
+      "severity": "error",
+      "all_of": [
+        "(?<![A-Za-z])(?:SMS|text(?!\\s+(?:of|box|field))|push alert|push notification|push|app alert|app message|phone alert|e-?mail|online message|portal message)(?![A-Za-z])",
+        "(?<![A-Za-z])(?:official notice|legal notice|notice of adverse action)(?![A-Za-z])"
+      ],
+      "matched_label": "text, email, or app alert called a notice",
+      "message": "A text, email, or app alert is not a legal notice. Only a written notice gives notice rights and starts appeal deadlines.",
+      "suggestion": "Call the letter 'official letter about your benefits' and the text or email 'text message or alert'.",
+      "none_of_in_sentence": [
+        "(?<![A-Za-z-])(?:letter|mailed|by mail|in the mail|paper)(?![A-Za-z])"
+      ],
+      "entry_id": "fh-notification-alert"
+    },
+    {
+      "rule_id": "legal_conflation_previous_sentence",
+      "group": "legal_conflation",
+      "category": "legal_conflation",
+      "severity": "error",
+      "all_of": [
+        "(?<![A-Za-z])this\\s+(?:is|serves\\s+as)\\s+(?:your|the|an?)\\s+(?:official|legal)\\s+notice(?![A-Za-z])"
+      ],
+      "previous_any_of": [
+        "(?<![A-Za-z])(?:SMS|text|push|notification|alert|phone|app|e-?mail|online|portal)(?![A-Za-z])"
+      ],
+      "none_of": [
+        "(?<![A-Za-z-])(?:letter|mail|mailed|paper)(?![A-Za-z])"
+      ],
+      "matched_label": "text, email, or app alert called a notice",
+      "message": "A text, email, or app alert is not a legal notice. Only a written notice gives notice rights and starts appeal deadlines.",
+      "suggestion": "Call the letter 'official letter about your benefits' and the text or email 'text message or alert'.",
+      "entry_id": "fh-notification-alert"
+    },
+    {
+      "rule_id": "legal_conflation_es",
+      "group": "legal_conflation",
+      "category": "legal_conflation",
+      "severity": "error",
+      "all_of": [
+        "(?<![A-Za-z\u00c0-\u00ff])(?:SMS|mensajes? de texto|correo electr[o\u00f3]nico|e-?mail|alerta|notificaci[o\u00f3]n push|mensaje en la aplicaci[o\u00f3]n)(?![A-Za-z\u00c0-\u00ff])",
+        "(?<![A-Za-z\u00c0-\u00ff])(?:aviso oficial|aviso legal|notificaci[o\u00f3]n oficial|aviso de acci[o\u00f3]n adversa)(?![A-Za-z\u00c0-\u00ff])"
+      ],
+      "matched_label": "text, email, or app alert called a notice",
+      "message": "A text, email, or app alert is not a legal notice. Only a written notice gives notice rights and starts appeal deadlines.",
+      "suggestion": "Call the letter 'carta oficial sobre sus beneficios' and the text or email 'mensaje de texto o alerta'.",
+      "none_of_in_sentence": [
+        "(?<![A-Za-z\u00c0-\u00ff])(?:carta|correo postal|papel)(?![A-Za-z\u00c0-\u00ff])"
+      ],
+      "entry_id": "fh-notification-alert"
+    },
+    {
+      "rule_id": "legal_conflation_previous_sentence_es",
+      "group": "legal_conflation",
+      "category": "legal_conflation",
+      "severity": "error",
+      "all_of": [
+        "(?<![A-Za-z\u00c0-\u00ff])(?:este|esto|esta)\\s+(?:es|sirve\\s+como)\\s+(?:su|el|un|una)\\s+(?:aviso|notificaci[o\u00f3]n)\\s+(?:oficial|legal)(?![A-Za-z\u00c0-\u00ff])"
+      ],
+      "previous_any_of": [
+        "(?<![A-Za-z\u00c0-\u00ff])(?:SMS|mensaje|mensajes|texto|correo electr[o\u00f3]nico|e-?mail|alerta|notificaci[o\u00f3]n|aplicaci[o\u00f3]n|tel[e\u00e9]fono|celular)(?![A-Za-z\u00c0-\u00ff])"
+      ],
+      "none_of": [
+        "(?<![A-Za-z\u00c0-\u00ff])(?:carta|correo postal|papel)(?![A-Za-z\u00c0-\u00ff])"
+      ],
+      "matched_label": "text, email, or app alert called a notice",
+      "message": "A text, email, or app alert is not a legal notice. Only a written notice gives notice rights and starts appeal deadlines.",
+      "suggestion": "Call the letter 'carta oficial sobre sus beneficios' and the text or email 'mensaje de texto o alerta'.",
+      "entry_id": "fh-notification-alert"
+    },
+    {
+      "rule_id": "consent_bundling",
+      "group": "consent_bundling",
+      "category": "consent_bundling",
+      "severity": "error",
+      "all_of": [
+        "8879",
+        "7216"
+      ],
+      "matched_label": "Form 8879 with 7216 consent",
+      "message": "Do not combine the Form 8879 e-file signature with a section 7216 consent. Tax preparation cannot depend on that consent.",
+      "suggestion": "Put the 7216 consent on its own screen, after Form 8879, and make it optional.",
+      "entry_id": "vita-irc-7216-consent"
+    }
+  ],
+  "preservation_patterns": {
+    "citation": "(?:(?<![A-Za-z0-9])\\d+\\s+(?:CFR|C\\.F\\.R\\.|U\\.S\\.C\\.)\\s+(?:Part\\s+)?\\d+[A-Za-z]?(?:\\.\\d+[A-Za-z]?)*(?:\\([0-9A-Za-z]+\\))*|(?<![A-Za-z0-9])P\\.L\\.\\s*\\d+-\\d+|(?<![A-Za-z0-9])Form\\s+(?:[A-Z]{1,3}-)?\\d+[A-Za-z]*(?:-[A-Za-z]+)?|(?<![A-Za-z0-9])IRC\\s+(?:Section\\s+)?\\d+)",
+    "date": "(?:(?<![A-Za-z])(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,?\\s+\\d{4})?(?![0-9])|(?<![0-9])\\d{4}-\\d{2}-\\d{2}(?![0-9])|(?<![0-9/])(?:1[0-2]|0?[1-9])/(?:3[01]|[12][0-9]|0?[1-9])(?:/(?:\\d{4}|\\d{2}))?(?![0-9/]))",
+    "number": "(?:(?<![0-9])(?:1[-. ])?(?:\\(\\d{3}\\)\\s?|\\d{3}[-. ])\\d{3}[-. ]\\d{4}(?![0-9])|\\$\\d[\\d,]*(?:\\.\\d+)?|(?<![0-9A-Za-z.])\\d+(?:,\\d{3})*(?:\\.\\d+)?%?)"
+  },
+  "inflected_substitutions": [
+    {
+      "from": "pursuant to",
+      "to": "under"
+    },
+    {
+      "from": "subsequent to",
+      "to": "after"
+    },
+    {
+      "from": "prior to",
+      "to": "before"
+    },
+    {
+      "from": "in lieu of",
+      "to": "instead of"
+    },
+    {
+      "from": "in the event that",
+      "to": "if"
+    },
+    {
+      "from": "promissory notes",
+      "to": "written promises to pay back money",
+      "only_before": "\\s*(?:[.,;:!?)\\]]|$)|\\s+(?:of|for|to|from|that|which|showing|proving|by|and|or|with|about|in|on|at|is|are|was|were|will|must|can|may|we|you|before|after|prior|subsequent|pursuant|unless|if|when|so|because|but|as|until|within|now|today|here|there)(?![A-Za-z])"
+    },
+    {
+      "from": "promissory note",
+      "to": "written promise to pay back money",
+      "only_before": "\\s*(?:[.,;:!?)\\]]|$)|\\s+(?:of|for|to|from|that|which|showing|proving|by|and|or|with|about|in|on|at|is|are|was|were|will|must|can|may|we|you|before|after|prior|subsequent|pursuant|unless|if|when|so|because|but|as|until|within|now|today|here|there)(?![A-Za-z])"
+    },
+    {
+      "from": "utilizing",
+      "to": "using"
+    },
+    {
+      "from": "utilized",
+      "to": "used"
+    },
+    {
+      "from": "utilizes",
+      "to": "uses"
+    },
+    {
+      "from": "utilization",
+      "to": "use",
+      "negative_lookahead": "\\s+(?:review|management|control)",
+      "only_before": "\\s*(?:[.,;:!?)\\]]|$)|\\s+(?:of|for|to|from|that|which|showing|proving|by|and|or|with|about|in|on|at|is|are|was|were|will|must|can|may|we|you|before|after|prior|subsequent|pursuant|unless|if|when|so|because|but|as|until|within|now|today|here|there)(?![A-Za-z])"
+    },
+    {
+      "from": "utilize",
+      "to": "use"
+    },
+    {
+      "from": "demonstrating",
+      "to": "showing"
+    },
+    {
+      "from": "demonstrated",
+      "to": "shown",
+      "only_after": "has|have|had|is|are|was|were|be|been|being"
+    },
+    {
+      "from": "demonstrated",
+      "to": "showed",
+      "skip_after": "a|an|the|your|their|our|his|her|its|this|that"
+    },
+    {
+      "from": "demonstrates",
+      "to": "shows"
+    },
+    {
+      "from": "demonstrate",
+      "to": "show"
+    },
+    {
+      "from": "initiating",
+      "to": "starting"
+    },
+    {
+      "from": "initiated",
+      "to": "started"
+    },
+    {
+      "from": "initiates",
+      "to": "starts"
+    },
+    {
+      "from": "initiate",
+      "to": "start"
+    },
+    {
+      "from": "commencing",
+      "to": "starting"
+    },
+    {
+      "from": "commenced",
+      "to": "started"
+    },
+    {
+      "from": "commences",
+      "to": "starts"
+    },
+    {
+      "from": "commence",
+      "to": "start"
+    },
+    {
+      "from": "be terminated",
+      "to": "end",
+      "only_after": "(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)\\s+(?:will|would|shall|may|might|can|could|must|should|to)",
+      "negative_lookahead": "\\s+by(?![A-Za-z])"
+    },
+    {
+      "from": "been terminated",
+      "to": "ended",
+      "only_after": "(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)\\s+(?:(?:will|would|may|might|could|must|should)\\s+)?(?:has|have|had)",
+      "negative_lookahead": "\\s+by(?![A-Za-z])"
+    },
+    {
+      "from": "being terminated",
+      "to": "ending",
+      "only_after": "(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)\\s+(?:is|are|was|were)",
+      "negative_lookahead": "\\s+by(?![A-Za-z])"
+    },
+    {
+      "from": "was terminated",
+      "to": "ended",
+      "only_after": "(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)",
+      "negative_lookahead": "\\s+by(?![A-Za-z])"
+    },
+    {
+      "from": "were terminated",
+      "to": "ended",
+      "only_after": "(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)",
+      "negative_lookahead": "\\s+by(?![A-Za-z])"
+    },
+    {
+      "from": "terminates",
+      "to": "ends",
+      "only_after": "(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)"
+    },
+    {
+      "from": "terminated",
+      "to": "ended",
+      "only_after": "(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)",
+      "negative_lookahead": "\\s+by(?![A-Za-z])"
+    },
+    {
+      "from": "terminate",
+      "to": "end",
+      "only_after": "(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)(?:\\s+of\\s+\\S+)?\\s+(?:will|would|shall|may|might|can|could|must|should|to)"
+    },
+    {
+      "from": "terminating",
+      "to": "ending",
+      "only_before": "\\s+(?:your|the|their|his|her|our|its|this|that|these|those|all|any)\\s+(?:[A-Za-z]+\\s+){0,2}?(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)(?![A-Za-z])"
+    },
+    {
+      "from": "terminated",
+      "to": "ended",
+      "skip_after": "is|are|am|a|an|the",
+      "only_before": "\\s+(?:your|the|their|his|her|our|its|this|that|these|those|all|any)\\s+(?:[A-Za-z]+\\s+){0,2}?(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)(?![A-Za-z])"
+    },
+    {
+      "from": "terminates",
+      "to": "ends",
+      "only_before": "\\s+(?:your|the|their|his|her|our|its|this|that|these|those|all|any)\\s+(?:[A-Za-z]+\\s+){0,2}?(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)(?![A-Za-z])"
+    },
+    {
+      "from": "terminate",
+      "to": "end",
+      "only_before": "\\s+(?:your|the|their|his|her|our|its|this|that|these|those|all|any)\\s+(?:[A-Za-z]+\\s+){0,2}?(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)(?![A-Za-z])"
+    },
+    {
+      "from": "be discontinued",
+      "to": "stop",
+      "only_after": "(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)\\s+(?:will|would|shall|may|might|can|could|must|should|to)",
+      "negative_lookahead": "\\s+by(?![A-Za-z])"
+    },
+    {
+      "from": "been discontinued",
+      "to": "stopped",
+      "only_after": "(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)\\s+(?:(?:will|would|may|might|could|must|should)\\s+)?(?:has|have|had)",
+      "negative_lookahead": "\\s+by(?![A-Za-z])"
+    },
+    {
+      "from": "being discontinued",
+      "to": "stopping",
+      "only_after": "(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)\\s+(?:is|are|was|were)",
+      "negative_lookahead": "\\s+by(?![A-Za-z])"
+    },
+    {
+      "from": "was discontinued",
+      "to": "stopped",
+      "only_after": "(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)",
+      "negative_lookahead": "\\s+by(?![A-Za-z])"
+    },
+    {
+      "from": "were discontinued",
+      "to": "stopped",
+      "only_after": "(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)",
+      "negative_lookahead": "\\s+by(?![A-Za-z])"
+    },
+    {
+      "from": "discontinuing",
+      "to": "stopping",
+      "only_before": "\\s+(?:your|the|their|his|her|our|its|this|that|these|those|all|any)\\s+(?:[A-Za-z]+\\s+){0,2}?(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)(?![A-Za-z])"
+    },
+    {
+      "from": "discontinued",
+      "to": "stopped",
+      "skip_after": "is|are|am|a|an|the",
+      "only_before": "\\s+(?:your|the|their|his|her|our|its|this|that|these|those|all|any)\\s+(?:[A-Za-z]+\\s+){0,2}?(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)(?![A-Za-z])"
+    },
+    {
+      "from": "discontinues",
+      "to": "stops",
+      "only_before": "\\s+(?:your|the|their|his|her|our|its|this|that|these|those|all|any)\\s+(?:[A-Za-z]+\\s+){0,2}?(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)(?![A-Za-z])"
+    },
+    {
+      "from": "discontinue",
+      "to": "stop",
+      "only_before": "\\s+(?:your|the|their|his|her|our|its|this|that|these|those|all|any)\\s+(?:[A-Za-z]+\\s+){0,2}?(?:benefits?|assistance|aid|allotments?|cases?|coverage|eligibility|enrollment|grants?|payments?|help|services|plan|vouchers?|subsid(?:y|ies)|SNAP|Medicaid|CHIP|TANF|WIC|LIHEAP)(?![A-Za-z])"
+    },
+    {
+      "from": "furnishing",
+      "to": "sending",
+      "negative_lookahead": "\\s+(?:an?\\s+|the\\s+)?(?:apartment|unit|room|home|house|rental)",
+      "skip_before": "(?:\\s+[A-Za-z]+){0,2}\\s+with(?![A-Za-z])",
+      "only_before": "\\s+(?:(?:your|the|a|an|any|all|this|that|these|those|some|more|our|their|his|her|its|one|two|three|false|true|correct|accurate|complete|written|signed|mandatory|required|needed|missing|requested|new|other|proper|valid|current|recent|verification)\\s+){0,3}(?:proofs?|documents?|documentation|papers?|cop(?:y|ies)|records?|statements?|evidence|receipts?|pay\\s+stubs?|forms?|letters?|verifications?)(?![A-Za-z])"
+    },
+    {
+      "from": "furnishing",
+      "to": "giving",
+      "negative_lookahead": "\\s+(?:an?\\s+|the\\s+)?(?:apartment|unit|room|home|house|rental)",
+      "skip_before": "(?:\\s+[A-Za-z]+){0,2}\\s+with(?![A-Za-z])",
+      "only_before": "\\s+(?:(?:your|the|a|an|any|all|this|that|these|those|some|more|our|their|his|her|its|one|two|three|false|true|correct|accurate|complete|written|signed|mandatory|required|needed|missing|requested|new|other|proper|valid|current|recent|verification)\\s+){0,3}(?:information|info|details|facts|answers?|data|numbers?)(?![A-Za-z])"
+    },
+    {
+      "from": "furnishes",
+      "to": "sends",
+      "negative_lookahead": "\\s+(?:an?\\s+|the\\s+)?(?:apartment|unit|room|home|house|rental)",
+      "skip_before": "(?:\\s+[A-Za-z]+){0,2}\\s+with(?![A-Za-z])",
+      "only_before": "\\s+(?:(?:your|the|a|an|any|all|this|that|these|those|some|more|our|their|his|her|its|one|two|three|false|true|correct|accurate|complete|written|signed|mandatory|required|needed|missing|requested|new|other|proper|valid|current|recent|verification)\\s+){0,3}(?:proofs?|documents?|documentation|papers?|cop(?:y|ies)|records?|statements?|evidence|receipts?|pay\\s+stubs?|forms?|letters?|verifications?)(?![A-Za-z])"
+    },
+    {
+      "from": "furnishes",
+      "to": "gives",
+      "negative_lookahead": "\\s+(?:an?\\s+|the\\s+)?(?:apartment|unit|room|home|house|rental)",
+      "skip_before": "(?:\\s+[A-Za-z]+){0,2}\\s+with(?![A-Za-z])",
+      "only_before": "\\s+(?:(?:your|the|a|an|any|all|this|that|these|those|some|more|our|their|his|her|its|one|two|three|false|true|correct|accurate|complete|written|signed|mandatory|required|needed|missing|requested|new|other|proper|valid|current|recent|verification)\\s+){0,3}(?:information|info|details|facts|answers?|data|numbers?)(?![A-Za-z])"
+    },
+    {
+      "from": "furnish",
+      "to": "send",
+      "negative_lookahead": "\\s+(?:an?\\s+|the\\s+)?(?:apartment|unit|room|home|house|rental)",
+      "skip_before": "(?:\\s+[A-Za-z]+){0,2}\\s+with(?![A-Za-z])",
+      "only_before": "\\s+(?:(?:your|the|a|an|any|all|this|that|these|those|some|more|our|their|his|her|its|one|two|three|false|true|correct|accurate|complete|written|signed|mandatory|required|needed|missing|requested|new|other|proper|valid|current|recent|verification)\\s+){0,3}(?:proofs?|documents?|documentation|papers?|cop(?:y|ies)|records?|statements?|evidence|receipts?|pay\\s+stubs?|forms?|letters?|verifications?)(?![A-Za-z])"
+    },
+    {
+      "from": "furnish",
+      "to": "give",
+      "negative_lookahead": "\\s+(?:an?\\s+|the\\s+)?(?:apartment|unit|room|home|house|rental)",
+      "skip_before": "(?:\\s+[A-Za-z]+){0,2}\\s+with(?![A-Za-z])",
+      "only_before": "\\s+(?:(?:your|the|a|an|any|all|this|that|these|those|some|more|our|their|his|her|its|one|two|three|false|true|correct|accurate|complete|written|signed|mandatory|required|needed|missing|requested|new|other|proper|valid|current|recent|verification)\\s+){0,3}(?:information|info|details|facts|answers?|data|numbers?)(?![A-Za-z])"
+    },
+    {
+      "from": "furnished",
+      "to": "sent",
+      "negative_lookahead": "\\s+(?:an?\\s+|the\\s+)?(?:apartment|unit|room|home|house|rental)",
+      "skip_before": "(?:\\s+[A-Za-z]+){0,2}\\s+with(?![A-Za-z])",
+      "skip_after": "is|are|am|was|were|be|been|being|a|an|the|this|that|these|those|fully|partly|partially|newly|well",
+      "only_before": "\\s+(?:(?:your|the|a|an|any|all|this|that|these|those|some|more|our|their|his|her|its|one|two|three|false|true|correct|accurate|complete|written|signed|mandatory|required|needed|missing|requested|new|other|proper|valid|current|recent|verification)\\s+){0,3}(?:proofs?|documents?|documentation|papers?|cop(?:y|ies)|records?|statements?|evidence|receipts?|pay\\s+stubs?|forms?|letters?|verifications?)(?![A-Za-z])"
+    },
+    {
+      "from": "furnished",
+      "to": "given",
+      "only_after": "has|have|had",
+      "negative_lookahead": "\\s+(?:an?\\s+|the\\s+)?(?:apartment|unit|room|home|house|rental)",
+      "skip_before": "(?:\\s+[A-Za-z]+){0,2}\\s+with(?![A-Za-z])",
+      "only_before": "\\s+(?:(?:your|the|a|an|any|all|this|that|these|those|some|more|our|their|his|her|its|one|two|three|false|true|correct|accurate|complete|written|signed|mandatory|required|needed|missing|requested|new|other|proper|valid|current|recent|verification)\\s+){0,3}(?:information|info|details|facts|answers?|data|numbers?)(?![A-Za-z])"
+    },
+    {
+      "from": "furnished",
+      "to": "gave",
+      "negative_lookahead": "\\s+(?:an?\\s+|the\\s+)?(?:apartment|unit|room|home|house|rental)",
+      "skip_before": "(?:\\s+[A-Za-z]+){0,2}\\s+with(?![A-Za-z])",
+      "skip_after": "is|are|am|was|were|be|been|being|a|an|the|this|that|these|those|fully|partly|partially|newly|well|has|have|had",
+      "only_before": "\\s+(?:(?:your|the|a|an|any|all|this|that|these|those|some|more|our|their|his|her|its|one|two|three|false|true|correct|accurate|complete|written|signed|mandatory|required|needed|missing|requested|new|other|proper|valid|current|recent|verification)\\s+){0,3}(?:information|info|details|facts|answers?|data|numbers?)(?![A-Za-z])"
+    },
+    {
+      "from": "verification documentation",
+      "to": "proof",
+      "only_before": "\\s*(?:[.,;:!?)\\]]|$)|\\s+(?:of|for|to|from|that|which|showing|proving|by|and|or|with|about|in|on|at|is|are|was|were|will|must|can|may|we|you|before|after|prior|subsequent|pursuant|unless|if|when|so|because|but|as|until|within|now|today|here|there)(?![A-Za-z])"
+    },
+    {
+      "from": "verification documents",
+      "to": "proof",
+      "only_before": "\\s*(?:[.,;:!?)\\]]|$)|\\s+(?:of|for|to|from|that|which|showing|proving|by|and|or|with|about|in|on|at|is|are|was|were|will|must|can|may|we|you|before|after|prior|subsequent|pursuant|unless|if|when|so|because|but|as|until|within|now|today|here|there)(?![A-Za-z])"
+    },
+    {
+      "from": "documentation",
+      "to": "proof",
+      "skip_after": "user|users|technical|software|system|training|product|online|help",
+      "only_before": "\\s*(?:[.,;:!?)\\]]|$)|\\s+(?:of|for|to|from|that|which|showing|proving|by|and|or|with|about|in|on|at|is|are|was|were|will|must|can|may|we|you|before|after|prior|subsequent|pursuant|unless|if|when|so|because|but|as|until|within|now|today|here|there)(?![A-Za-z])"
+    },
+    {
+      "from": "remuneration",
+      "to": "pay",
+      "only_before": "\\s*(?:[.,;:!?)\\]]|$)|\\s+(?:of|for|to|from|that|which|showing|proving|by|and|or|with|about|in|on|at|is|are|was|were|will|must|can|may|we|you|before|after|prior|subsequent|pursuant|unless|if|when|so|because|but|as|until|within|now|today|here|there)(?![A-Za-z])"
+    },
+    {
+      "from": "commensurate with",
+      "to": "in line with"
+    }
+  ],
+  "program_contexts": {
+    "SNAP": "(?<![A-Za-z])(?:SNAP|food stamps?|food benefits?|food assistance|food help|EBT|Supplemental Nutrition Assistance|allotment)(?![A-Za-z])",
+    "MEDICAID_CHIP": "(?<![A-Za-z])(?:Medicaid|CHIP|Children's Health Insurance Program|medical assistance|health coverage)(?![A-Za-z])",
+    "TANF": "(?<![A-Za-z])(?:TANF|Temporary Assistance for Needy Families|cash assistance)(?![A-Za-z])",
+    "LIHEAP": "(?<![A-Za-z])(?:LIHEAP|energy assistance|heating assistance)(?![A-Za-z])",
+    "WIC": "(?<![A-Za-z])(?:WIC|eWIC)(?![A-Za-z])",
+    "HOUSING": "(?<![A-Za-z])(?:Section 8|housing choice voucher|public housing)(?![A-Za-z])",
+    "CHILD_CARE": "(?<![A-Za-z])(?:child care subsidy|CCDF|child care assistance|Child Care Works)(?![A-Za-z])",
+    "SSI": "(?<![A-Za-z])(?:SSI|Supplemental Security Income)(?![A-Za-z])",
+    "TAX": "(?<![A-Za-z])(?:tax return|EITC|Earned Income Tax Credit|Child Tax Credit|IRS)(?![A-Za-z])",
+    "ACA": "(?<![A-Za-z])(?:Marketplace|premium tax credit|APTC)(?![A-Za-z])"
+  },
+  "inflected_substitutions_es": [
+    {
+      "from": "por medio de la presente",
+      "to": "con esta carta",
+      "grammar": "fixed_phrase"
+    },
+    {
+      "from": "en virtud de",
+      "to": "seg\u00fan",
+      "grammar": "preposition"
+    },
+    {
+      "from": "con anterioridad al",
+      "to": "antes del",
+      "grammar": "preposition"
+    },
+    {
+      "from": "con anterioridad a",
+      "to": "antes de",
+      "grammar": "preposition"
+    },
+    {
+      "from": "con posterioridad al",
+      "to": "despu\u00e9s del",
+      "grammar": "preposition"
+    },
+    {
+      "from": "con posterioridad a",
+      "to": "despu\u00e9s de",
+      "grammar": "preposition"
+    },
+    {
+      "from": "previo al",
+      "to": "antes del",
+      "grammar": "preposition"
+    },
+    {
+      "from": "previo a",
+      "to": "antes de",
+      "grammar": "preposition"
+    },
+    {
+      "from": "dar cumplimiento a",
+      "to": "cumplir",
+      "grammar": "verb_phrase"
+    }
+  ],
+  "passive_voice_pattern_es": "(?<![A-Za-z\u00c0-\u00ff])(?:es|son|fue|fueron|ser\u00e1|ser\u00e1n|ser\u00eda|ser\u00edan|sea|sean|fuera|fueran|ha sido|han sido|hab\u00eda sido|hab\u00edan sido)\\s+(?:[A-Za-z\u00c0-\u00ff]+mente\\s+)?(?!(?:nada|cada|adecuad|privad|cuidad|complicad|delicad|pesad|ocupad|casad|cansad|preocupad|interesad)[A-Za-z\u00c0-\u00ff]*(?![A-Za-z\u00c0-\u00ff]))[A-Za-z\u00c0-\u00ff]+(?:ad|id)(?:o|a|os|as)(?![A-Za-z\u00c0-\u00ff])",
+  "terms_of_art": [
+    "termination of parental rights"
+  ],
+  "finding_sources": {
+    "legalese": {
+      "label": "Plain Language Guide Series: Familiar terms",
+      "url": "https://digital.gov/guides/writing-understanding/familiar-terms"
+    },
+    "passive_voice": {
+      "label": "Plain Language Guide Series: Writing for understanding",
+      "url": "https://digital.gov/guides/plain-language/writing"
+    }
+  }
+}

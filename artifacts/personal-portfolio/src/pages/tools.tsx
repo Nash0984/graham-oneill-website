@@ -7,7 +7,7 @@ const POSTER = `${import.meta.env.BASE_URL}videos/snap-quality-control-review-po
 const POLICY_MANUAL = 'https://tax-benefits-policy-system.onrender.com';
 const QC_PLATFORM = 'https://snap-review.appliedpolicysystems.com';
 
-/** The three tools that run on this site: each row is its name, one line on what it answers, who it is for and the action. */
+/** The four tools that run on this site: each row is its name, one line on what it answers, who it is for and the action. */
 const IN_BROWSER = [
   {
     id: 'tool-screening',
@@ -35,6 +35,15 @@ const IN_BROWSER = [
     testId: 'link-tool-form-checker-run',
     answers: 'Whether a SNAP medical exemption form asks for more than the federal rule.',
     forWhom: 'People asked for the form, the providers who sign it, caseworkers and the agencies that write it',
+  },
+  {
+    id: 'tool-plain-language-glossary',
+    name: 'Plain language benefits glossary',
+    href: '/tools/plain-language-public-benefits-glossary',
+    action: 'Look up a term',
+    testId: 'link-tool-plain-language-glossary-run',
+    answers: 'What a benefits word means in plain words and the rule behind it, and whether a notice reads plainly.',
+    forWhom: 'Residents, benefits navigators and agency staff who write notices and screens',
   },
 ];
 

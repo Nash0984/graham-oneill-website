@@ -1,0 +1,697 @@
+[
+  {
+    "vector_id": "gv-01-legalese-targets",
+    "description": "Federal Plain Language Guidelines targets are flagged, 'be discontinued' is also flagged as passive voice, and safe swaps are applied: 'be discontinued' becomes 'stop'.",
+    "text": "Benefits shall be discontinued in the event that the household fails to comply with the aforementioned requirements herein.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_rewrite": "Benefits shall stop if the household fails to comply with the aforementioned requirements herein.",
+    "expected_counts": {
+      "error": 0,
+      "warning": 6,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-02-spelled-out-acronym",
+    "description": "A spelled-out acronym is accepted; the glossary term still gets one warning.",
+    "text": "You are an Able-Bodied Adult Without Dependents (ABAWD).",
+    "lang": "en",
+    "mode": "resident",
+    "expected_counts": {
+      "error": 0,
+      "warning": 1,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-03-inflected-verb-and-quote-preservation",
+    "description": "Inflected verbs are rewritten while quoted text and citations stay untouched.",
+    "text": "Benefits were terminated after you utilized the card, even though rule \"terminate pursuant to 7 CFR 273.13\" applies prior to appeal.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_rewrite": "Benefits ended after you used the card, even though rule \"terminate pursuant to 7 CFR 273.13\" applies before appeal."
+  },
+  {
+    "vector_id": "gv-04-prior-authorization-not-corrupted",
+    "description": "'prior authorization' stays intact while 'prior to' becomes 'before'.",
+    "text": "Your doctor requested prior authorization prior to June 10, 2026.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_rewrite": "Your doctor requested prior authorization before June 10, 2026."
+  },
+  {
+    "vector_id": "gv-05-english-plain-readability",
+    "description": "Python and JS compute the same grade and counts.",
+    "text": "Send us one proof of your pay before May 15, 2026. You can upload a pay stub.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_meets_target": true,
+    "expected_sentences": 2
+  },
+  {
+    "vector_id": "gv-06-spanish-without-accents",
+    "description": "Spanish text typed without accents.",
+    "text": "Envie una prueba de su pago antes del 15 de mayo. Puede subir un recibo de sueldo.",
+    "lang": "es",
+    "mode": "resident",
+    "expected_meets_target": true
+  },
+  {
+    "vector_id": "gv-07-spanish-with-accents",
+    "description": "Accented vowels and n with tilde count as letters, so words are not split.",
+    "text": "Env\u00ede una prueba de su pago antes del 15 de mayo. El ni\u00f1o puede recibir informaci\u00f3n el d\u00eda de la cita.",
+    "lang": "es",
+    "mode": "resident",
+    "expected_words": 21
+  },
+  {
+    "vector_id": "gv-08-consent-bundling-and-alert-notice",
+    "description": "Catches Form 8879 bundled with 7216 consent and a text alert called a notice.",
+    "text": "Sign Form 8879 and the 7216 consent together. We will send your official notice by text message.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_error_categories": [
+      "consent_bundling",
+      "legal_conflation"
+    ],
+    "expected_min_errors": 2
+  },
+  {
+    "vector_id": "gv-09-keep-and-explain-fair-hearing",
+    "description": "'fair hearing' is kept and explained, never replaced.",
+    "text": "You have the right to ask for a fair hearing.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 1
+    }
+  },
+  {
+    "vector_id": "gv-10-overlap-dedupe",
+    "description": "'Adverse Action' inside 'Notice of Adverse Action' gives one finding.",
+    "text": "This Notice of Adverse Action explains the change.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 1
+    }
+  },
+  {
+    "vector_id": "gv-11-abbreviation-sentences",
+    "description": "Dr. and Mr. do not end sentences.",
+    "text": "Dr. Smith signed your form. Mr. Lee will call.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_sentences": 2
+  },
+  {
+    "vector_id": "gv-12-dollar-decimal",
+    "description": "A dollar decimal does not split a sentence.",
+    "text": "The renter owes $312.50 in rent.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_sentences": 1,
+    "expected_counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-13-past-tense-rewrite",
+    "description": "'demonstrated' becomes 'showed', or 'shown' after a helper verb.",
+    "text": "You demonstrated that you live here. You have demonstrated need.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_rewrite": "You showed that you live here. You have shown need."
+  },
+  {
+    "vector_id": "gv-14-unsafe-rewrites-dropped",
+    "description": "Rewrites that change meaning are not applied.",
+    "text": "Mandatory reporting is required. Provider reimbursement rates and tax expenditures are listed.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_rewrite": "Mandatory reporting is required. Provider reimbursement rates and tax expenditures are listed."
+  },
+  {
+    "vector_id": "gv-15-magi-spelled-out",
+    "description": "The spelled-out MAGI name gives one finding and no 'gross income' finding.",
+    "text": "Modified Adjusted Gross Income (MAGI) counts your tax household income.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_counts": {
+      "error": 0,
+      "warning": 1,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-16-staff-mode-no-grade-target",
+    "description": "Staff notes are scored but not held to grade 6.",
+    "text": "Caseworkers must document the household's circumstances comprehensively, including verification of income sources, before completing the eligibility determination for continued participation.",
+    "lang": "en",
+    "mode": "staff",
+    "expected_meets_target": true
+  },
+  {
+    "vector_id": "gv-17-preservation-citation-and-short-date",
+    "description": "A dropped citation is one finding without a trailing period, and 'Dec 1, 2026' is a date.",
+    "text": "Reply by Dec 1, 2026.",
+    "lang": "en",
+    "mode": "resident",
+    "source_text": "Under 42 U.S.C. 1396a(e)(14). Reply by Dec 1, 2026.",
+    "expected_preservation": {
+      "missing_citations": [
+        "42 U.S.C. 1396a(e)(14)"
+      ],
+      "missing_dates": [],
+      "missing_numbers": []
+    }
+  },
+  {
+    "vector_id": "gv-18-adjective-participles-not-passive",
+    "description": "'are interested' and 'are entitled' describe a state, so they are not passive voice.",
+    "text": "We are interested in your case. You are entitled to a hearing.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-19-shall-we-question",
+    "description": "'Shall we' asks a question and is not a legal duty; 'shall' as a duty is still flagged.",
+    "text": "Shall we start? The agency shall send a notice.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_counts": {
+      "error": 0,
+      "warning": 1,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-20-utilization-review-kept",
+    "description": "'utilization review' is a health plan term, so the checker does not flag it and the fixer leaves it alone.",
+    "text": "The utilization review team approved your visit.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_rewrite": "The utilization review team approved your visit.",
+    "expected_counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-21-format-only-changes-are-not-dropped",
+    "description": "A change of format alone keeps the fact: comma in a dollar amount, C.F.R. spelling, date style, and phone style.",
+    "text": "Pay $1200 under 7 C.F.R. 273.13 by June 30, 2026. Call 800-555-0100 by Dec. 1.",
+    "source_text": "Pay $1,200 under 7 CFR 273.13 by 6/30/2026. Call (800) 555-0100 by 12/1.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_preservation": {
+      "missing_citations": [],
+      "missing_dates": [],
+      "missing_numbers": []
+    }
+  },
+  {
+    "vector_id": "gv-22-real-drops-still-reported",
+    "description": "A changed amount, a dropped form, and a changed date are still reported.",
+    "text": "Pay $1,300 by June 29, 2026.",
+    "source_text": "Pay $1,200 by 6/30/2026. Attach Form W-2.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_preservation": {
+      "missing_citations": [
+        "Form W-2"
+      ],
+      "missing_dates": [
+        "6/30/2026"
+      ],
+      "missing_numbers": [
+        "$1,200"
+      ]
+    }
+  },
+  {
+    "vector_id": "gv-23-bare-ssn-itin-ebt-notes",
+    "description": "Bare SSN, ITIN, and EBT get a note; 'EBT card' is accepted.",
+    "text": "Bring your SSN or ITIN. Use your EBT card.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 2
+    }
+  },
+  {
+    "vector_id": "gv-24-spanish-formal-wording",
+    "description": "Spanish mode flags formal Spanish wording.",
+    "text": "Por medio de la presente le informamos que, en virtud de la ley, debe enviar sus papeles previo a la cita.",
+    "lang": "es",
+    "mode": "resident",
+    "expected_counts": {
+      "error": 0,
+      "warning": 3,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-25-spanish-silent-u",
+    "description": "The u in gui and que is silent, so 'gu\u00eda' and 'quiero' have two syllables each.",
+    "text": "Quiero la gu\u00eda.",
+    "lang": "es",
+    "mode": "resident",
+    "expected_words": 3,
+    "expected_syllables": 5
+  },
+  {
+    "vector_id": "gv-26-medicaid-fair-hearing-citation",
+    "description": "In a Medicaid notice, 'fair hearing' links the Medicaid hearing rules, not the SNAP rule.",
+    "text": "Your Medicaid will end. You can ask for a fair hearing.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_contexts": [
+      "MEDICAID_CHIP"
+    ],
+    "expected_citations": {
+      "fair hearing": [
+        "42 CFR Part 431, Subpart E"
+      ]
+    }
+  },
+  {
+    "vector_id": "gv-27-snap-fair-hearing-citation",
+    "description": "In a SNAP notice, 'fair hearing' links 7 CFR 273.15.",
+    "text": "Your SNAP will end. You can ask for a fair hearing.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_contexts": [
+      "SNAP"
+    ],
+    "expected_citations": {
+      "fair hearing": [
+        "7 CFR 273.15"
+      ]
+    }
+  },
+  {
+    "vector_id": "gv-28-unknown-program-shows-both",
+    "description": "With no program named, 'fair hearing' links both the SNAP and the Medicaid hearing rules.",
+    "text": "You can ask for a fair hearing.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_contexts": [],
+    "expected_citations": {
+      "fair hearing": [
+        "7 CFR 273.15",
+        "42 CFR Part 431, Subpart E"
+      ]
+    }
+  },
+  {
+    "vector_id": "gv-29-text-is-your-official-notice",
+    "description": "'This text is your official notice' calls a text a legal notice.",
+    "text": "This text is your official notice of the decision.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_error_categories": [
+      "legal_conflation"
+    ],
+    "expected_min_errors": 1
+  },
+  {
+    "vector_id": "gv-30-alert-then-this-is-notice",
+    "description": "A sentence about a phone notification, then 'This is your official notice', is caught across the two sentences.",
+    "text": "We sent a notification to your phone. This is your official notice.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_error_categories": [
+      "legal_conflation"
+    ],
+    "expected_min_errors": 1
+  },
+  {
+    "vector_id": "gv-31-letter-is-the-notice",
+    "description": "Naming the letter as the notice is correct, even when a text is also mentioned.",
+    "text": "We mailed you a letter. You may also get a text. This letter is your official notice.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-32-legal-standards-kept",
+    "description": "'reasonable accommodation' and 'medically necessary' are legal standards, so they are kept and explained.",
+    "text": "Ask for a reasonable accommodation. We cover care that is medically necessary.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 2
+    }
+  },
+  {
+    "vector_id": "gv-33-state-words-not-passive",
+    "description": "'is closed' and 'is required' describe a state, so they are not called passive; 'will be terminated' is.",
+    "text": "Your case is closed. A form is required. Your benefits will be terminated.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_categories": [
+      "passive_voice",
+      "Plain Writing Substitution"
+    ],
+    "expected_counts": {
+      "error": 0,
+      "warning": 2,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-34-commence-and-reimburse",
+    "description": "'commence' and 'reimburse' are flagged; 'commence' is swapped and 'reimburse' is left for the writer.",
+    "text": "We will commence the review and reimburse you.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_rewrite": "We will start the review and reimburse you.",
+    "expected_counts": {
+      "error": 0,
+      "warning": 2,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-35-spanish-fixes-apply",
+    "description": "Spanish mode applies the Spanish word swaps that keep the grammar.",
+    "text": "Por medio de la presente, en virtud de la ley, env\u00ede sus papeles previo al 10 de mayo.",
+    "lang": "es",
+    "mode": "resident",
+    "expected_rewrite": "Con esta carta, seg\u00fan la ley, env\u00ede sus papeles antes del 10 de mayo."
+  },
+  {
+    "vector_id": "gv-36-spanish-passive",
+    "description": "Spanish passive voice with 'ser' is flagged; 'no es nada' is not.",
+    "text": "Sus beneficios ser\u00e1n suspendidos. No es nada.",
+    "lang": "es",
+    "mode": "resident",
+    "expected_counts": {
+      "error": 0,
+      "warning": 1,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-37-subjunctive-not-swapped",
+    "description": "'en caso de que' takes the subjunctive, so it is flagged but not swapped.",
+    "text": "En caso de que necesite ayuda, llame.",
+    "lang": "es",
+    "mode": "resident",
+    "expected_rewrite": "En caso de que necesite ayuda, llame.",
+    "expected_counts": {
+      "error": 0,
+      "warning": 1,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-38-furnished-adjective-kept",
+    "description": "'furnished' as an adjective is not swapped and is not called passive voice; the verb 'furnish' still is.",
+    "text": "Please furnish proof. The apartment is furnished.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_rewrite": "Please send proof. The apartment is furnished.",
+    "expected_counts": {
+      "error": 0,
+      "warning": 1,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-39-terminated-becomes-end",
+    "description": "'will be terminated' with a benefit as the subject becomes 'will end'. With 'by' after it ('was terminated by the agency') the button leaves it alone, because 'was ended by' is not plain.",
+    "text": "Your SNAP benefits will be terminated. Your case was terminated by the agency.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_rewrite": "Your SNAP benefits will end. Your case was terminated by the agency."
+  },
+  {
+    "vector_id": "gv-40-swaps-that-would-break-meaning-are-skipped",
+    "description": "Swaps that would change the meaning or break the grammar are skipped.",
+    "text": "We will furnish you with a copy. She facilitated the meeting. You have a demonstrated need. Read the user documentation.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_rewrite": "We will furnish you with a copy. She facilitated the meeting. You have a demonstrated need. Read the user documentation."
+  },
+  {
+    "vector_id": "gv-41-email-called-a-notice",
+    "description": "An email called the official notice is an error.",
+    "text": "This email is the official notice of your hearing date.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_error_categories": [
+      "legal_conflation"
+    ],
+    "expected_min_errors": 1
+  },
+  {
+    "vector_id": "gv-42-spanish-text-called-a-notice",
+    "description": "A Spanish text message called the official notice is an error.",
+    "text": "Este mensaje de texto es su aviso oficial.",
+    "lang": "es",
+    "mode": "resident",
+    "expected_error_categories": [
+      "legal_conflation"
+    ],
+    "expected_min_errors": 1
+  },
+  {
+    "vector_id": "gv-43-term-of-art-kept",
+    "description": "'Termination of parental rights' is a legal term of art and gets no finding.",
+    "text": "Termination of parental rights is final.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_rewrite": "Termination of parental rights is final.",
+    "expected_counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-44-more-formal-words",
+    "description": "'in accordance with', 'regarding', 'effective' before a date, 'compliance', and 'Dear Recipient' are flagged.",
+    "text": "Dear Recipient, in accordance with the rules regarding your case, effective January 1, 2027, compliance is needed.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_counts": {
+      "error": 0,
+      "warning": 5,
+      "info": 0
+    },
+    "expected_categories": [
+      "legalese"
+    ]
+  },
+  {
+    "vector_id": "gv-45-terminated-person-or-job-left-alone",
+    "description": "'terminated' about a person, a job, a pregnancy, or parental rights is left alone: the swap runs only when a benefit is the subject or the object. Each still gets a finding with advice.",
+    "text": "Were you terminated from your job in the last 30 days? Your employer terminated you on March 3. If your employment was terminated, tell us the date. Your pregnancy was terminated in May. Your parental rights were terminated in 2024.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_rewrite": "Were you terminated from your job in the last 30 days? Your employer terminated you on March 3. If your employment was terminated, tell us the date. Your pregnancy was terminated in May. Your parental rights were terminated in 2024.",
+    "expected_counts": {
+      "error": 0,
+      "warning": 4,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-46-terminate-benefits-active-and-intransitive",
+    "description": "'terminate' with a benefit as the object or the subject becomes 'end' in the right form.",
+    "text": "We will terminate your SNAP benefits. Your coverage terminates May 1. Your benefits were terminated on May 1.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_rewrite": "We will end your SNAP benefits. Your coverage ends May 1. Your benefits ended on May 1.",
+    "expected_counts": {
+      "error": 0,
+      "warning": 4,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-47-discontinued-product-left-alone",
+    "description": "'discontinued' about a drug or product, as a verb or an adjective, is left alone and gets advice.",
+    "text": "The manufacturer has discontinued this drug. Your doctor prescribed a discontinued drug.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_rewrite": "The manufacturer has discontinued this drug. Your doctor prescribed a discontinued drug.",
+    "expected_counts": {
+      "error": 0,
+      "warning": 1,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-48-furnished-information-becomes-gave",
+    "description": "'furnished' with information as the object becomes 'gave' or 'given', which fit a spoken interview too; with papers it becomes 'sent'. Each swap shows as a finding.",
+    "text": "You furnished false information at your interview. You have furnished false information. You furnished your pay stubs.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_rewrite": "You gave false information at your interview. You have given false information. You sent your pay stubs.",
+    "expected_counts": {
+      "error": 0,
+      "warning": 3,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-49-noun-before-noun-left-alone",
+    "description": "A noun swap runs only when the noun ends its phrase, so 'documentation team' and 'promissory note holder' stay.",
+    "text": "The documentation team will call you. The promissory note holder must sign. Send documentation of income.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_rewrite": "The documentation team will call you. The promissory note holder must sign. Send proof of income.",
+    "expected_counts": {
+      "error": 0,
+      "warning": 3,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-50-spanish-noun-phrase-left-alone",
+    "description": "Spanish 'determinacion de elegibilidad' takes 'de su hogar', so no single swap keeps the grammar; it gets advice only.",
+    "text": "Le informamos la determinaci\u00f3n de elegibilidad de su hogar.",
+    "lang": "es",
+    "mode": "resident",
+    "expected_rewrite": "Le informamos la determinaci\u00f3n de elegibilidad de su hogar.",
+    "expected_counts": {
+      "error": 0,
+      "warning": 1,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-51-spanish-a-efectos-de-left-alone",
+    "description": "Spanish 'a efectos de' means 'for purposes of' before a noun and 'in order to' before a verb, so it gets advice only.",
+    "text": "A efectos de la ley federal, su hijo es un dependiente.",
+    "lang": "es",
+    "mode": "resident",
+    "expected_rewrite": "A efectos de la ley federal, su hijo es un dependiente.",
+    "expected_counts": {
+      "error": 0,
+      "warning": 1,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-52-facilitate-left-alone",
+    "description": "'facilitate access' would become 'help access', which breaks the grammar, so 'facilitate' gets advice only.",
+    "text": "We facilitate access to care.",
+    "lang": "en",
+    "mode": "resident",
+    "expected_rewrite": "We facilitate access to care.",
+    "expected_counts": {
+      "error": 0,
+      "warning": 1,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-53-pr-snap-jurisdiction-mismatch",
+    "description": "In Puerto Rico (US-PR), calling food help 'SNAP' triggers a jurisdiction mismatch error pointing to PAN and ADSEF.",
+    "text": "Your SNAP benefits will arrive on your card next week.",
+    "lang": "en",
+    "mode": "resident",
+    "jurisdiction_code": "US-PR",
+    "as_of_date": "2026-12-01",
+    "expected_counts": {
+      "error": 1,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-54-mainland-snap-program-name-accepted",
+    "description": "In Pennsylvania (US-PA), naming 'SNAP' in a plain sentence produces zero findings.",
+    "text": "Your SNAP money goes on your card on Tuesday.",
+    "lang": "en",
+    "mode": "resident",
+    "jurisdiction_code": "US-PA",
+    "as_of_date": "2026-12-01",
+    "expected_counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-55-pr-community-engagement-excluded",
+    "description": "In Puerto Rico (US-PR), referencing Medicaid 'community engagement' triggers a jurisdiction mismatch error because 42 U.S.C. 1396a(xx) does not apply to territories.",
+    "text": "You must meet the Medicaid community engagement rule next month.",
+    "lang": "en",
+    "mode": "resident",
+    "jurisdiction_code": "US-PR",
+    "as_of_date": "2026-12-01",
+    "expected_counts": {
+      "error": 1,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  {
+    "vector_id": "gv-56-pa-local-program-keep-and-explain",
+    "description": "In Pennsylvania (US-PA), 'Working Pennsylvanians Tax Credit' is recognized as a local keep-and-explain program linked to the PA Department of Revenue.",
+    "text": "You can claim the Working Pennsylvanians Tax Credit on your PA-40.",
+    "lang": "en",
+    "mode": "resident",
+    "jurisdiction_code": "US-PA",
+    "as_of_date": "2026-12-01",
+    "expected_counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 1
+    }
+  },
+  {
+    "vector_id": "gv-57-expired-poverty-guideline-warning",
+    "description": "Checking a MAGI notice dated after January 31, 2027 warns that the 2026 poverty guideline parameter window has ended.",
+    "text": "We check your MAGI against the poverty guidelines.",
+    "lang": "en",
+    "mode": "resident",
+    "jurisdiction_code": "US-PA",
+    "as_of_date": "2027-03-01",
+    "expected_counts": {
+      "error": 0,
+      "warning": 2,
+      "info": 1
+    }
+  },
+  {
+    "vector_id": "gv-58-pr-spanish-snap-mismatch",
+    "description": "In Spanish mode for Puerto Rico (US-PR), naming mainland 'SNAP' still triggers a jurisdiction mismatch error.",
+    "text": "Sus beneficios de SNAP llegan el martes.",
+    "lang": "es",
+    "mode": "resident",
+    "jurisdiction_code": "US-PR",
+    "as_of_date": "2026-12-01",
+    "expected_counts": {
+      "error": 1,
+      "warning": 0,
+      "info": 0
+    }
+  }
+]

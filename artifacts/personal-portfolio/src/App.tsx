@@ -18,6 +18,8 @@ const TaxCreditsAndBenefitsScreening = lazy(() => import('@/pages/tax-credits-an
 // The status crosswalk carries its data and sample image, so it also loads in its own chunk.
 const BenefitsByImmigrationStatus = lazy(() => import('@/pages/benefits-by-immigration-status'));
 const SnapMedicalExemptionFormChecker = lazy(() => import('@/pages/snap-medical-exemption-form-checker'));
+// The glossary carries its engine and 142 terms with their sources, so it also loads in its own chunk.
+const PlainLanguagePublicBenefitsGlossary = lazy(() => import('@/pages/plain-language-public-benefits-glossary'));
 
 type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
 
@@ -28,6 +30,7 @@ const pages = {
   '/tools/tax-credits-and-benefits-screening': TaxCreditsAndBenefitsScreening,
   '/tools/benefits-by-immigration-status': BenefitsByImmigrationStatus,
   '/tools/snap-medical-exemption-form-checker': SnapMedicalExemptionFormChecker,
+  '/tools/plain-language-public-benefits-glossary': PlainLanguagePublicBenefitsGlossary,
   '/writing': Writing,
   '/resume': Resume,
   '/contact': Contact,
