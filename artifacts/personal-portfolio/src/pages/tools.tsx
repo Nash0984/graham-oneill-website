@@ -5,6 +5,7 @@ import './tools.css';
 const VIDEO = `${import.meta.env.BASE_URL}videos/snap-quality-control-review.mp4`;
 const POSTER = `${import.meta.env.BASE_URL}videos/snap-quality-control-review-poster.jpg`;
 const POLICY_MANUAL = 'https://tax-benefits-policy-system.onrender.com';
+const QC_PLATFORM = 'https://snap-review.appliedpolicysystems.com';
 
 /** The three tools that run on this site: each row is its name, one line on what it answers, who it is for and the action. */
 const IN_BROWSER = [
@@ -90,10 +91,23 @@ export default function Tools() {
       </section>
 
       <section className="tools-group" aria-labelledby="tool-qc-review">
-        <h2 id="tool-qc-review">SNAP quality control review, recorded</h2>
+        <h2 id="tool-qc-review">SNAP quality control review</h2>
         <div className="tools-recording">
           <div>
             <p>My SNAP quality control review platform, from a sampled case to the supervisor’s sign-off.</p>
+            <p className="tools-for"><span>For</span> State quality control reviewers, supervisors and payment accuracy teams</p>
+            <p className="tools-action">
+              <a className="button" href={QC_PLATFORM} data-testid="link-tool-qc-platform-run">
+                Open the review platform <ArrowUpRight size={18} aria-hidden="true" className="btn-arrow" />
+              </a>
+            </p>
+            <details className="tools-tip">
+              <summary>Before you open it</summary>
+              <p id="tool-qc-platform-note">
+                The cases are fictional, in Example State. Sign in as a QC reviewer, QC manager, QC director or policy
+                staff. It runs on a free host that sleeps when no one is using it, so the first load can take a minute.
+              </p>
+            </details>
             <details className="tools-tip">
               <summary>What happens in the recording</summary>
               <p>
@@ -101,7 +115,6 @@ export default function Tools() {
                 overissuance over the $59 error threshold, and a supervisor clears the case.
               </p>
             </details>
-            <p className="tools-for"><span>For</span> State quality control reviewers, supervisors and payment accuracy teams</p>
           </div>
           <figure>
             <video
