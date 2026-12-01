@@ -9,7 +9,7 @@
 // passkey only once:
 //   1. In a qc_platform checkout: remove data/training-pgdata, then run
 //      `npm run sandbox:load && npm run training:start`.
-//   2. Here: `pnpm --filter @workspace/personal-portfolio run video:record-qc-review`.
+//   2. Here: `pnpm --filter @workspace/personal-portfolio run videos:record-qc-review`.
 //
 // Settings, all optional:
 //   QC_PLATFORM_URL  the platform address (default http://localhost:3000). Passkeys need
