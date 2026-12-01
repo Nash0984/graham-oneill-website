@@ -93,7 +93,7 @@
       "id": "diagnosis",
       "name": "Diagnosis",
       "paragraph": "(c)(2)(iii)",
-      "rule": "Not asked for. The statement says the person “is physically or mentally unfit for employment.”",
+      "rule": "The statement says only that the person “is physically or mentally unfit for employment.” It asks for no diagnosis.",
       "plain": "The rule does not ask for a diagnosis. The person who signs only says the person can’t work.",
       "ask": {
         "question": "Does the form ask for a diagnosis?",
@@ -175,7 +175,7 @@
       "plain": "If it’s clear a person can’t work, the agency can exempt them without any form.",
       "ask": {
         "question": "Does the form say no form is needed when it’s clear the person can’t work?",
-        "hint": "Look near the top or in the instructions for words such as obvious or clear.",
+        "hint": "Look near the top or in the instructions for words such as “obvious” or “clear.”",
         "type": "radio",
         "answers": [
           {
@@ -237,7 +237,7 @@
       "id": "release",
       "name": "Medical records release",
       "paragraph": "(c)(2)",
-      "rule": "Not part of the rule. It asks only for a statement that the person is unfit for employment.",
+      "rule": "The statement says only that the person “is physically or mentally unfit for employment.” It asks for no records release.",
       "plain": "The rule does not ask the person to let the agency see their medical records.",
       "ask": {
         "question": "Does the form ask the person to sign a release of their medical records?",

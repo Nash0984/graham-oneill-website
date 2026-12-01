@@ -16,6 +16,13 @@ import {
   type PayPoint,
 } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
 
+/** How much of the income tax the Child Tax Credit pays off first, said once when it is all of it. */
+function childCreditCovers(usedCents: number, taxCents: number): string {
+  return usedCents >= taxCents
+    ? ` The Child Tax Credit first covers all ${money(taxCents)} of income tax.`
+    : ` The Child Tax Credit first covers ${money(usedCents)} of the ${money(taxCents)} income tax.`;
+}
+
 export type Consent = 'yes' | 'no' | null;
 
 const FULL_WIDTH = 100;
@@ -172,7 +179,7 @@ export default function Results({ household: input, headingRef, isSample, consen
         <Tip summary="How is this worked out?" testId="tip-refund" onOpen={() => { setChartOpen(true); }}>
           <p>
             This follows the 2026 federal tax rules for W-2 wages. It is an estimate. The IRS decides the refund.
-            {tax.childCreditUsedCents > 0 ? ` The Child Tax Credit first covers ${money(tax.childCreditUsedCents)} of the ${money(tax.taxCents)} income tax.` : ''}
+            {tax.childCreditUsedCents > 0 ? childCreditCovers(tax.childCreditUsedCents, tax.taxCents) : ''}
           </p>
           <LinesTable caption="Lines of the family’s federal return" lines={tax.lines} />
           <h2 className="screener-tip-heading" id="pay-levels">At other levels of pay</h2>

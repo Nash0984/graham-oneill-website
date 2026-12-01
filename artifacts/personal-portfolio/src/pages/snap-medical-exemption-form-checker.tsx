@@ -145,7 +145,7 @@ function RuleTip({ check }: { check: Check }) {
       <summary>What the rule says<span className="sr-only"> about {check.name.toLowerCase()}</span></summary>
       <div className="checker-tip-panel">
         <p>{check.plain}</p>
-        <p className="checker-quote">In the rule’s words: {check.rule}</p>
+        <p className="checker-quote">From the rule: {check.rule}</p>
         <p className="checker-cite"><SourceLink source={ruleCitation(check)} /></p>
       </div>
     </details>

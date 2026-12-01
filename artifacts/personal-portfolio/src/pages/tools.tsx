@@ -130,8 +130,8 @@ const TOOLS: Tool[] = [
           <summary>What happens in the recording</summary>
           <p>
             A QC reviewer signs in, adds a passkey and opens a case a supervisor returned for a wage check. The
-            reviewer checks the income figures, records which pay stubs were used and sends the case back. A QC
-            supervisor signs in, reads the note and clears the case.
+            reviewer checks the income figures, records which pay stubs were used and sends the case to the
+            supervisor again. A QC supervisor signs in, adds a passkey, reads the note and clears the case.
           </p>
         </details>
       </>

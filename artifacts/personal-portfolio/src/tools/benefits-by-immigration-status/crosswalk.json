@@ -75,7 +75,7 @@
       "id": "snap",
       "name": "SNAP",
       "shortName": "SNAP",
-      "rule": "Since July 4, 2025, only LPRs, Cuban and Haitian entrants and COFA citizens qualify among noncitizens. LPRs who were refugees or asylees have no five-year wait, and a federal court said the same on September 17, 2026.",
+      "rule": "Since July 4, 2025, only green card holders, Cuban and Haitian entrants and COFA citizens qualify among noncitizens. Green card holders who were refugees or asylees have no five-year wait, and a federal court said the same on September 17, 2026.",
       "sources": [
         {
           "label": "P.L. 119-21, sec. 10108",
@@ -119,7 +119,7 @@
       "id": "ssi",
       "name": "SSI",
       "shortName": "SSI",
-      "rule": "Refugees and similar groups get seven years from their first status. LPRs need 40 work quarters, a military tie or 1996 residence.",
+      "rule": "Refugees and similar groups get seven years from their first status. Green card holders need 40 work quarters, a military tie or 1996 residence.",
       "sources": [
         {
           "label": "SSA POMS SI 00502.100",
@@ -199,7 +199,7 @@
       "id": "mcd",
       "name": "Medicaid and CHIP",
       "shortName": "Medicaid",
-      "rule": "Since October 1, 2026, full coverage is limited to LPRs, Cuban and Haitian entrants and COFA migrants. Some means children and pregnant people in states using the CHIPRA 214 option, plus refugees, asylees and parolees on SSI in Washington under a court order.",
+      "rule": "Since October 1, 2026, full coverage is limited to green card holders, Cuban and Haitian entrants and COFA citizens. Some means children and pregnant people in states using the CHIPRA 214 option, plus refugees, asylees and parolees on SSI in Washington under a court order.",
       "sources": [
         {
           "label": "CMS SHO 26-001",
@@ -227,7 +227,7 @@
       "id": "mcr",
       "name": "Medicare",
       "shortName": "Medicare",
-      "rule": "Limited to citizens, LPRs, Cuban and Haitian entrants and COFA migrants. People already enrolled outside those groups lose coverage February 1, 2027. For entrants and COFA migrants, the buy-in rules still name only citizens and LPRs.",
+      "rule": "Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. People already enrolled outside those groups lose coverage February 1, 2027. For entrants and COFA citizens, the buy-in rules still name only citizens and green card holders.",
       "sources": [
         {
           "label": "42 U.S.C. 1395mmm",
@@ -247,7 +247,7 @@
       "id": "ptc",
       "name": "Marketplace tax credit",
       "shortName": "Marketplace credit",
-      "rule": "In 2026, lawfully present people under the poverty line who are barred from Medicaid lose the credit. From 2027, only citizens, LPRs, entrants and COFA migrants qualify. DACA has been outside lawfully present since August 25, 2025.",
+      "rule": "In 2026, lawfully present people under the poverty line who are barred from Medicaid lose the credit. From 2027, only citizens, green card holders, entrants and COFA citizens qualify. DACA has been outside lawfully present since August 25, 2025.",
       "sources": [
         {
           "label": "CMS section 71302 FAQ",
