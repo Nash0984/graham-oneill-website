@@ -1,0 +1,103 @@
+[
+  {
+    "jurisdiction_code": "US",
+    "name": "Federal (US)",
+    "select_label": "Federal (US)",
+    "kind": "federal",
+    "poverty_guideline_region": "contiguous",
+    "default_languages": [
+      "en"
+    ]
+  },
+  {
+    "jurisdiction_code": "US-AK",
+    "name": "Alaska (US-AK)",
+    "select_label": "Alaska",
+    "kind": "state",
+    "poverty_guideline_region": "alaska",
+    "default_languages": [
+      "en"
+    ]
+  },
+  {
+    "jurisdiction_code": "US-CA",
+    "name": "California (US-CA)",
+    "select_label": "California",
+    "kind": "state",
+    "poverty_guideline_region": "contiguous",
+    "default_languages": [
+      "en"
+    ]
+  },
+  {
+    "jurisdiction_code": "US-DC",
+    "name": "District of Columbia (US-DC)",
+    "select_label": "District of Columbia",
+    "kind": "district",
+    "poverty_guideline_region": "contiguous",
+    "default_languages": [
+      "en"
+    ]
+  },
+  {
+    "jurisdiction_code": "US-HI",
+    "name": "Hawaii (US-HI)",
+    "select_label": "Hawaii",
+    "kind": "state",
+    "poverty_guideline_region": "hawaii",
+    "default_languages": [
+      "en"
+    ]
+  },
+  {
+    "jurisdiction_code": "US-MI",
+    "name": "Michigan (US-MI)",
+    "select_label": "Michigan",
+    "kind": "state",
+    "poverty_guideline_region": "contiguous",
+    "default_languages": [
+      "en"
+    ]
+  },
+  {
+    "jurisdiction_code": "US-PA",
+    "name": "Pennsylvania (US-PA)",
+    "select_label": "Pennsylvania",
+    "kind": "state",
+    "poverty_guideline_region": "contiguous",
+    "default_languages": [
+      "en"
+    ]
+  },
+  {
+    "jurisdiction_code": "US-PR",
+    "name": "Puerto Rico (US-PR)",
+    "select_label": "Puerto Rico",
+    "kind": "territory",
+    "poverty_guideline_region": "undefined",
+    "default_languages": [
+      "es",
+      "en"
+    ]
+  },
+  {
+    "jurisdiction_code": "US-UT",
+    "name": "Utah (US-UT)",
+    "select_label": "Utah",
+    "kind": "state",
+    "poverty_guideline_region": "contiguous",
+    "default_languages": [
+      "en"
+    ]
+  },
+  {
+    "jurisdiction_code": "US-VA",
+    "name": "Virginia (US-VA)",
+    "select_label": "Virginia",
+    "kind": "state",
+    "poverty_guideline_region": "contiguous",
+    "default_languages": [
+      "en"
+    ]
+  }
+]

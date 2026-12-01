@@ -1,0 +1,4422 @@
+[
+  {
+    "entry_id": "fh-intentional-program-violation",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Intentional Program Violation (IPV)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Fair Hearings & Due Process",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "breaking the rules on purpose",
+    "resident_definition": "Telling lies or hiding facts on purpose to get help. Selling or misusing food help on purpose also counts.",
+    "resident_example": "A hearing, a court, or a form you sign can find that you broke rules on purpose.",
+    "ui_code_rule": "Keep the legal name on hearing notices and explain it as 'breaking the rules on purpose'. Never show 'IPV' alone.",
+    "banned_ui_patterns": [
+      "IPV",
+      "intentional program violation"
+    ],
+    "match_tokens": [
+      "intentional program violation",
+      "IPV"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "fh-disqualification",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Disqualification",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Fair Hearings & Due Process",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "being stopped from getting benefits for a set time",
+    "resident_definition": "A penalty that stops a person from getting help for a set time. Some penalties stop the whole home.",
+    "resident_example": "If the head of the home does not follow a work rule, the whole home may lose food help. For other penalties, only that person loses help.",
+    "ui_code_rule": "Keep the legal name on notices and explain it as 'being stopped from getting benefits for a set time'. Say whether the penalty applies to one person or the whole household.",
+    "banned_ui_patterns": [
+      "disqualification period",
+      "disqualified individual"
+    ],
+    "match_tokens": [
+      "disqualification"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "fh-over-issuance",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Over-issuance (Overpayment Claim)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Fair Hearings & Due Process",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "extra benefits you got and must pay back",
+    "resident_definition": "Benefit money sent to your home above what the rules allow. You must pay it back even if our office made the mistake.",
+    "resident_example": "Your letter says why you got extra benefits. It tells you how to appeal, set up a payment plan, or ask us to lower it if you cannot pay.",
+    "ui_code_rule": "Say 'extra benefits you got and must pay back'. Show the claim type, how it was figured, and the rights to appeal, set up a payment plan, or ask to lower the claim on the same screen.",
+    "banned_ui_patterns": [
+      "over-issuance",
+      "overissuance"
+    ],
+    "match_tokens": [
+      "over-issuance",
+      "overissuance"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "fh-judicial-review",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Judicial Review",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Fair Hearings & Due Process",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "asking a court to check a final hearing ruling",
+    "resident_definition": "Your right to ask a judge in court to check if a final hearing ruling followed the law.",
+    "resident_example": "Disagree with the final hearing ruling? Ask a court to check it by the date on your letter.",
+    "ui_code_rule": "Keep the legal name on hearing decisions and explain it as 'asking a court to check a final hearing ruling'. Show the court filing deadline from the hearing decision letter; deadlines differ by jurisdiction.",
+    "banned_ui_patterns": [
+      "judicial review"
+    ],
+    "match_tokens": [
+      "judicial review"
+    ],
+    "search_aliases": [
+      "deadline",
+      "court appeal"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "fh-indigence",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Indigence (Fee Waiver)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Fair Hearings & Due Process",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "not having enough money to pay court fees",
+    "resident_definition": "When you cannot pay court filing fees and still pay for basic needs like food and rent.",
+    "resident_example": "If you cannot pay court filing fees, you can ask the court to waive the fees.",
+    "ui_code_rule": "Say 'not having enough money to pay court fees' instead of 'indigence' or 'in forma pauperis' on resident screens and letters.",
+    "banned_ui_patterns": [
+      "indigence",
+      "in forma pauperis"
+    ],
+    "match_tokens": [
+      "indigence",
+      "in forma pauperis"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "fh-aggrieved-party",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Aggrieved Party",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Fair Hearings & Due Process",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "person who disagrees with a case step or wait",
+    "resident_definition": "A person on a case who disagrees with a no, a cut, or a wait.",
+    "resident_example": "Disagree with our choice on your case? You or your helper can ask for a fair hearing.",
+    "ui_code_rule": "Speak to the resident as 'you'. Where a label is needed, say 'person who disagrees with a case step or wait', not 'aggrieved party' or 'appellant'.",
+    "banned_ui_patterns": [
+      "aggrieved party"
+    ],
+    "match_tokens": [
+      "aggrieved party"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "fh-reasonable-accommodation",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Reasonable Accommodation & Language Access",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Fair Hearings & Due Process",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "free help if a disability or language gets in the way",
+    "resident_definition": "Changes to how we meet, talk, or take proof. They help when a disability or language could block your help.",
+    "resident_example": "Tell us if you need a sign language helper, large print, a phone call, or free language help.",
+    "ui_code_rule": "Keep the legal name and explain it as 'free help if a disability or language gets in the way'. Offer accommodation and interpreter requests on every intake, notice, and appeal screen.",
+    "banned_ui_patterns": [
+      "auxiliary aid",
+      "LEP tagline"
+    ],
+    "match_tokens": [
+      "reasonable accommodation"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "fh-adverse-action",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Adverse Action",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Fair Hearings & Due Process",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "a decision to cut, pause, or stop your help",
+    "resident_definition": "An agency decision to cut, pause, or stop the benefits you get now. If we say no to a new form, you get a different letter.",
+    "resident_example": "We mail you a letter first before we cut or stop your help. It tells how to appeal.",
+    "ui_code_rule": "Say 'a decision to cut, pause, or stop your help' on resident screens and letters; keep 'adverse action' for staff records.",
+    "banned_ui_patterns": [
+      "adverse action"
+    ],
+    "match_tokens": [
+      "adverse action"
+    ],
+    "search_aliases": [
+      "lost benefits",
+      "benefits stopped",
+      "benefits cut",
+      "cut off",
+      "case closed"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "fh-notice-of-adverse-action",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Notice of Adverse Action (Notice vs. Notification)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Fair Hearings & Due Process",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "letter before we cut or stop your help",
+    "resident_definition": "A written letter we send before we cut or stop your help. It states why, the rule, and how to appeal.",
+    "resident_example": "Read this letter to see when the change starts. It tells how to keep your help during an appeal.",
+    "ui_code_rule": "Keep the legal name on the notice and explain it as 'letter before we cut or stop your help'. Never call a text or email alert a notice.",
+    "banned_ui_patterns": [
+      "Notice Notification",
+      "SMS notice"
+    ],
+    "match_tokens": [
+      "notice of adverse action"
+    ],
+    "search_aliases": [
+      "deadline",
+      "notice",
+      "lost benefits",
+      "benefits stopped",
+      "cut off",
+      "case closed"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "fh-notification-alert",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Notification (Automated Alert)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Fair Hearings & Due Process",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "text message or alert",
+    "resident_definition": "A text, email, or web note you can pick. It reminds you of a due date or new letter.",
+    "resident_example": "We sent a text alert to tell you a new letter is waiting in your account.",
+    "ui_code_rule": "Call automated messages 'text message or alert'; never call a text or push alert an 'official notice'.",
+    "banned_ui_patterns": [
+      "official SMS notice",
+      "legal text notification"
+    ],
+    "match_tokens": [
+      "automated notification"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "fh-due-process",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Due Process",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Fair Hearings & Due Process",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "your legal right to fair notice and a hearing",
+    "resident_definition": "Rules say we must write to you before we cut your help. You can ask for a hearing with a fair hearing officer.",
+    "resident_example": "You have the right to see your case file and bring a friend or lawyer to your hearing.",
+    "ui_code_rule": "Say 'your legal right to fair notice and a hearing', then spell out the rights: a written reason, a look at the case file, a fair hearing officer, and help kept during appeal.",
+    "banned_ui_patterns": [
+      "procedural due process"
+    ],
+    "match_tokens": [
+      "due process"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "fh-fair-hearing",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Fair Hearing",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Fair Hearings & Due Process",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "an appeal meeting to check your case",
+    "resident_definition": "A meeting or call with a hearing officer who was not part of our choice. The officer checks if we followed the rules.",
+    "resident_example": "Ask for a fair hearing by phone, mail, web, or in person if you disagree with us.",
+    "ui_code_rule": "Keep 'fair hearing' and explain it as 'an appeal meeting to check your case', so residents see both the everyday word and the formal right.",
+    "banned_ui_patterns": [
+      "administrative hearing"
+    ],
+    "match_tokens": [
+      "fair hearing"
+    ],
+    "search_aliases": [
+      "appeal",
+      "deadline",
+      "appeal deadline",
+      "lost benefits"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "fh-adjudication",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Adjudication",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "Fair Hearings & Due Process",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "making an official ruling on your case",
+    "resident_definition": "When a worker or hearing officer checks your facts against the rules. Then they write down the decision.",
+    "resident_example": "Once we finish checking your proof, we will mail you a written decision.",
+    "ui_code_rule": "Say 'making an official ruling on your case'. In status trackers, show the step as 'under review' or 'decision made', never 'adjudication'.",
+    "banned_ui_patterns": [
+      "adjudication",
+      "pending_adjudication"
+    ],
+    "match_tokens": [
+      "adjudication",
+      "adjudicate"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "fh-determination",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Determination",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Fair Hearings & Due Process",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "decision on your case",
+    "resident_definition": "Our choice on if you can get help. It also sets how much money or care you get.",
+    "resident_example": "This letter shows our decision on your case and how we counted your income.",
+    "ui_code_rule": "Say 'decision on your case' in resident headings instead of 'determination'.",
+    "banned_ui_patterns": [
+      "eligibility determination"
+    ],
+    "match_tokens": [
+      "determination"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "fh-continued-benefits",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Continued Benefits (Aid Paid Pending)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Fair Hearings & Due Process",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "keeping your same help while you appeal",
+    "resident_definition": "You can keep the same help while you wait for a hearing decision. If you lose, you may have to pay back the extra help.",
+    "resident_example": "Appeal before the change date on your letter to keep your help going. Ask us what you might owe if you lose.",
+    "ui_code_rule": "Say 'keeping your same help while you appeal' instead of bare 'aid paid pending', and explain how to ask for it or turn it down.",
+    "banned_ui_patterns": [
+      "aid paid pending"
+    ],
+    "match_tokens": [
+      "aid paid pending",
+      "continued benefits"
+    ],
+    "search_aliases": [
+      "lost benefits",
+      "keep benefits"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "qc-payment-error-rate",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Payment Error Rate (PER)",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "SNAP QC",
+    "audience": "staff",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "share of food benefit dollars paid too high or too low",
+    "resident_definition": "The share of SNAP dollars paid too high or too low in a year. Staff check a sample of cases to find it.",
+    "resident_example": "Staff check case math so families get the right food help the first time.",
+    "ui_code_rule": "Use on staff reports only; do not show error rate targets on resident screens.",
+    "banned_ui_patterns": [
+      "PER target"
+    ],
+    "match_tokens": [
+      "payment error rate"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "qc-quality-control-review",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Quality Control Review (SNAP QC)",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "SNAP QC",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "accuracy check of a picked SNAP case",
+    "resident_definition": "A close check of a picked SNAP case. It makes sure the home got the right food help.",
+    "resident_example": "If your case is picked for a check, a reviewer will tell you which facts need proof.",
+    "ui_code_rule": "Say 'accuracy check of a picked SNAP case'. Tell sampled households why a reviewer is contacting them and how to reach the reviewer.",
+    "banned_ui_patterns": [
+      "QC sample"
+    ],
+    "match_tokens": [
+      "quality control review"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "qc-agency-caused-error",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Agency-Caused Error (AE)",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "SNAP QC",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "mistake made by our office on your case",
+    "resident_definition": "A math or rule mistake made by our staff or systems. For example, we missed income you told us about.",
+    "resident_example": "You got extra help because of our mistake. We added up your rent cost the wrong way.",
+    "ui_code_rule": "Say 'mistake made by our office on your case'. When the agency caused the error, state that plainly on the notice.",
+    "banned_ui_patterns": [
+      "agency error code"
+    ],
+    "match_tokens": [
+      "agency-caused error",
+      "agency error"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "qc-over-verification",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Over-Verification",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "SNAP QC",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "asking you for extra proof the rules do not need",
+    "resident_definition": "Asking for more proof than the rules need. It can close cases just because papers are missing.",
+    "resident_example": "Your worker should ask only for the proof the rules need for your case.",
+    "ui_code_rule": "Explain it as 'asking you for extra proof the rules do not need'. Ask only for the proof 7 CFR 273.2(f) requires for this case, not a pile of papers just in case.",
+    "banned_ui_patterns": [
+      "mandatory upload all"
+    ],
+    "match_tokens": [
+      "over-verification",
+      "oververification"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "qc-data-use-agreement",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Data Use Agreement (DUA)",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "SNAP QC",
+    "audience": "staff",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "written deal with strict rules on sharing case data",
+    "resident_definition": "A signed agreement between two groups. It says who can see case files, how to keep data safe, and when to delete it.",
+    "resident_example": "Outside staff cannot see case data until both sides sign a deal to keep it safe.",
+    "ui_code_rule": "A records term for data sharing; never accept informal partner emails in place of a signed data use agreement.",
+    "banned_ui_patterns": [
+      "informal data share"
+    ],
+    "match_tokens": [
+      "data use agreement"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "qc-corrective-action-plan",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Corrective Action Plan (CAP)",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "SNAP QC",
+    "audience": "staff",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "plan to fix the main causes of case mistakes",
+    "resident_definition": "A written fix plan our office sends to federal staff. It shows how we will cut mistakes and delays.",
+    "resident_example": "The office updated staff training and rent prompts as part of its fix plan.",
+    "ui_code_rule": "Spell out 'Corrective Action Plan' on first use in staff reports.",
+    "banned_ui_patterns": [
+      "bare CAP"
+    ],
+    "match_tokens": [
+      "corrective action plan"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "qc-caper",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Case and Procedural Error Rate (CAPER)",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "SNAP QC",
+    "audience": "staff",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "score for if case cuts and denials met the rules",
+    "resident_definition": "A check of closed or denied SNAP cases. It checks if staff sent clear letters and asked for right proof.",
+    "resident_example": "Closing a case for missing proof when no clear list was sent counts as a case mistake.",
+    "ui_code_rule": "Never show bare 'CAPER' in general staff or public reports without defining negative-action procedural accuracy.",
+    "banned_ui_patterns": [
+      "CAPER"
+    ],
+    "match_tokens": [
+      "CAPER",
+      "case and procedural error rate"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "snap-program",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Supplemental Nutrition Assistance Program (SNAP)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": true,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "monthly money for food on a card",
+    "resident_definition": "SNAP gives money for food each month to homes with low income. You use a card to buy food at stores.",
+    "resident_example": "Apply for SNAP to get money on a card each month to buy food.",
+    "ui_code_rule": "The first time a resident text names the program, explain it as 'monthly money for food on a card'. Keep the program name.",
+    "banned_ui_patterns": [],
+    "match_tokens": [],
+    "search_aliases": [
+      "food stamps",
+      "food benefits",
+      "food help",
+      "SNAP benefits"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "jurisdiction_mismatch_tokens": [
+      "SNAP",
+      "Supplemental Nutrition Assistance Program"
+    ]
+  },
+  {
+    "entry_id": "snap-allotment",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Allotment",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "food help dollars each month",
+    "resident_definition": "The dollar amount of SNAP food help put on your EBT card each month.",
+    "resident_example": "Your food help each month is set by how many people are on your case and net income.",
+    "ui_code_rule": "Say 'food help dollars each month' on resident screens instead of 'allotment'.",
+    "banned_ui_patterns": [
+      "allotment"
+    ],
+    "match_tokens": [
+      "allotment"
+    ],
+    "search_aliases": [
+      "food stamps",
+      "food benefits",
+      "monthly benefit"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "snap-assistance-unit",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Assistance Unit (AU)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "people counted together on your case",
+    "resident_definition": "The people in your home whose income and needs we count together for one program.",
+    "resident_example": "Tell us who lives in your home. That helps us see who goes on your case.",
+    "ui_code_rule": "Say 'people counted together on your case'. Ask plain relationship and meal-sharing questions instead of asking the resident to name their 'assistance unit'.",
+    "banned_ui_patterns": [
+      "assistance unit",
+      "AU"
+    ],
+    "match_tokens": [
+      "assistance unit"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "snap-household",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Household (SNAP Concept)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "people in one home who buy and cook food together",
+    "resident_definition": "For SNAP, people in one home who buy and cook food together. Close family in the home count too.",
+    "resident_example": "Roommates who buy and cook their own food apart can apply on their own SNAP cases.",
+    "ui_code_rule": "Say 'people in one home who buy and cook food together'. Ask 'Who lives with you?' and 'Do you buy and make food together?' as separate questions.",
+    "banned_ui_patterns": [
+      "SNAP filing unit"
+    ],
+    "match_tokens": [
+      "SNAP household"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "snap-gross-income",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Gross Income",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "all your income before taxes or other amounts come off",
+    "resident_definition": "All counted money coming into your home each month. We count it before job taxes or any SNAP amounts come off.",
+    "resident_example": "Enter all money coming in before taxes. For a job, use the top line of your pay stub.",
+    "ui_code_rule": "Say 'all your income before taxes or other amounts come off' and show where to find job pay on a pay stub.",
+    "banned_ui_patterns": [
+      "unadjusted gross"
+    ],
+    "match_tokens": [
+      "gross income"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "snap-net-income",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Net Income",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "income left after SNAP takes off set amounts and some costs",
+    "resident_definition": "Monthly income left after SNAP takes off set amounts and some costs. These cover part of job pay, child care, health bills, and rent.",
+    "resident_example": "We use the income left after these come off to set your monthly food help.",
+    "ui_code_rule": "Say 'income left after SNAP takes off set amounts and some costs', and show each amount taken off in the benefit breakdown.",
+    "banned_ui_patterns": [
+      "adjusted net countable"
+    ],
+    "match_tokens": [
+      "net income"
+    ],
+    "search_aliases": [
+      "child support",
+      "deductions"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "countable-income",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Countable Income",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "money the program counts under its rules",
+    "resident_definition": "Money coming into your home that the rules count. We check this income to see if you can get help.",
+    "resident_example": "Job wages and jobless pay count under the rules. Most student aid and loans do not count.",
+    "ui_code_rule": "Say 'money the program counts under its rules', and list the kinds of income to include right on the question screen.",
+    "banned_ui_patterns": [
+      "countable income"
+    ],
+    "match_tokens": [
+      "countable income"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "snap-excluded-income",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Excluded Income",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "money that does not count against your help",
+    "resident_definition": "Money coming into your home that the rules leave out. Tax refunds and WIC food do not count.",
+    "resident_example": "Your tax refund does not count as income when you apply for SNAP food help.",
+    "ui_code_rule": "Say 'money that does not count against your help', and list common items that do not count so people do not stop applying out of fear that tax credits block help.",
+    "banned_ui_patterns": [
+      "exempt unearned receipt"
+    ],
+    "match_tokens": [
+      "excluded income"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "snap-standard-utility-allowance",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Standard Utility Allowance (SUA)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "set monthly amount for heat, cooling, or power bills",
+    "resident_definition": "A set monthly amount we count for utility bills. You do not have to add up each gas or power bill.",
+    "resident_example": "Tell us if you pay for heat or cooling on your own. That can give you the full set amount.",
+    "ui_code_rule": "Say 'set monthly amount for heat, cooling, or power bills'. Never show bare 'SUA'; ask plain questions about heat, cooling, power, and phone bills.",
+    "banned_ui_patterns": [
+      "SUA",
+      "HCSUA",
+      "LUA"
+    ],
+    "match_tokens": [
+      "standard utility allowance",
+      "SUA"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "snap-categorical-eligibility",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Categorical Eligibility",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "meeting SNAP income and savings rules through cash or SSI help",
+    "resident_definition": "Passing basic SNAP income and savings rules right away. This happens when all case members get TANF cash or SSI.",
+    "resident_example": "Everyone on your SNAP case gets SSI now. You do not need a bank savings check.",
+    "ui_code_rule": "Say 'meeting SNAP income and savings rules through cash or SSI help'. Decide this from reported TANF, SSI, or General Assistance; never ask a resident if they are categorically eligible.",
+    "banned_ui_patterns": [
+      "categorically eligible"
+    ],
+    "match_tokens": [
+      "categorical eligibility",
+      "categorically eligible"
+    ],
+    "search_aliases": [
+      "assets",
+      "asset limit",
+      "savings",
+      "resources"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "snap-bbce",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Broad-Based Categorical Eligibility (BBCE)",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "SNAP rule some places use to raise income and savings limits",
+    "resident_definition": "A rule some agencies use. It lets more homes get SNAP, even with higher income or more savings.",
+    "resident_example": "In many places with this rule, money you saved will not block your food help.",
+    "ui_code_rule": "Say 'SNAP rule some places use to raise income and savings limits', never 'BBCE'. Skip savings questions when the jurisdiction's rules do not count savings.",
+    "banned_ui_patterns": [
+      "BBCE"
+    ],
+    "match_tokens": [
+      "broad-based categorical eligibility",
+      "BBCE"
+    ],
+    "search_aliases": [
+      "assets",
+      "asset limit",
+      "savings",
+      "resources"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "snap-expedited-processing",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Expedited Processing (Expedited SNAP)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "fast-track review for urgent food needs",
+    "resident_definition": "Fast SNAP review when your home has very low income or cash. High rent above your income counts too.",
+    "resident_example": "Answer the first few questions on your money and rent so we can check for fast-track food help.",
+    "ui_code_rule": "Say 'fast-track review for urgent food needs' and show the exact deadline date counted from the day the person applied.",
+    "banned_ui_patterns": [
+      "expedited service tier"
+    ],
+    "match_tokens": [
+      "expedited processing",
+      "expedited service"
+    ],
+    "search_aliases": [
+      "deadline",
+      "emergency food"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "snap-certification-period",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Certification Period",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "set months you get help before you renew",
+    "resident_definition": "The set group of months you are approved to get SNAP before you must do a renewal check.",
+    "resident_example": "Your letter lists the start month and end month for your approved food help.",
+    "ui_code_rule": "Say 'set months you get help before you renew' and show the start and end months instead of 'certification period'.",
+    "banned_ui_patterns": [
+      "cert period"
+    ],
+    "match_tokens": [
+      "certification period"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "snap-recertification",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Recertification (SNAP Renewal)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "SNAP renewal to keep your food help going",
+    "resident_definition": "A planned check near the end of your SNAP months. It checks if you still get food help.",
+    "resident_example": "Send in your SNAP renewal form by the due date. Then next month's food help comes on time.",
+    "ui_code_rule": "Say 'SNAP renewal to keep your food help going' on resident screens; staff records keep 'recertification'.",
+    "banned_ui_patterns": [
+      "recert"
+    ],
+    "match_tokens": [
+      "recertification"
+    ],
+    "search_aliases": [
+      "SNAP renewal",
+      "food stamp renewal"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "snap-issuance",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Issuance",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "putting benefits on your card or in your bank",
+    "resident_definition": "The date and step when monthly help money goes on your EBT card or into your bank.",
+    "resident_example": "Check your card date chart to see what day food money goes on your EBT card.",
+    "ui_code_rule": "Say 'putting benefits on your card or in your bank' and show the deposit date instead of 'issuance'.",
+    "banned_ui_patterns": [
+      "benefit issuance cycle"
+    ],
+    "match_tokens": [
+      "issuance"
+    ],
+    "search_aliases": [
+      "EBT",
+      "benefit date"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "snap-ebt",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Electronic Benefit Transfer (EBT)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "your EBT benefit card",
+    "resident_definition": "The card like a debit card you swipe at food stores, farm stands, or web stores to buy food.",
+    "resident_example": "Keep your EBT card even if your case closes so future help can load onto the same card.",
+    "ui_code_rule": "Keep 'EBT card' and explain it as 'your EBT benefit card'; never write bare 'EBT' or 'electronic benefit transfer'.",
+    "banned_ui_patterns": [
+      "EBT instrument"
+    ],
+    "match_tokens": [
+      "electronic benefit transfer"
+    ],
+    "search_aliases": [
+      "food stamps",
+      "food stamp card",
+      "EBT card"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "snap-abawd",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Able-Bodied Adult Without Dependents (ABAWD)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "SNAP work-hour and time-limit rule for some adults",
+    "resident_definition": "A rule that limits SNAP months for some adults without young kids. Work hours, an exception, or a waiver keep help on.",
+    "resident_example": "Tell us if health keeps you from working or if a young child lives with you.",
+    "ui_code_rule": "Say 'SNAP work-hour and time-limit rule for some adults', never bare 'ABAWD', and screen for every exception before counting months.",
+    "banned_ui_patterns": [
+      "ABAWD"
+    ],
+    "match_tokens": [
+      "ABAWD",
+      "able-bodied adult without dependents"
+    ],
+    "search_aliases": [
+      "work requirement",
+      "work requirements",
+      "work rules",
+      "time limit"
+    ],
+    "parameter_refs": [
+      "snap.abawd_time_limit_ages",
+      "snap.abawd_dependent_child_age_limit"
+    ],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "snap-employment-and-training",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Employment and Training (SNAP E&T)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "SNAP job training and work support",
+    "resident_definition": "Help for people on SNAP to find work, like job search help, classes, or skills training. It can also cover bus passes or work clothes.",
+    "resident_example": "Joining SNAP job training can help pay for bus fare. It can count toward your work hours each month.",
+    "ui_code_rule": "Say 'SNAP job training and work support' instead of bare 'E&T'.",
+    "banned_ui_patterns": [
+      "E&T"
+    ],
+    "match_tokens": [
+      "E&T",
+      "employment and training"
+    ],
+    "search_aliases": [
+      "work requirement",
+      "work program"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "snap-nomi",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Notice of Missed Interview (NOMI)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "letter that says you missed your SNAP interview",
+    "resident_definition": "A letter we send if you miss your SNAP interview. It tells you to call us to set a new time.",
+    "resident_example": "Got a missed interview letter? Call us before the date on it to set a new interview.",
+    "ui_code_rule": "Say 'letter that says you missed your SNAP interview', never bare 'NOMI', and show how to set a new time.",
+    "banned_ui_patterns": [
+      "NOMI"
+    ],
+    "match_tokens": [
+      "NOMI",
+      "notice of missed interview"
+    ],
+    "search_aliases": [
+      "deadline",
+      "interview"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "snap-verification",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Verification",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SNAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "proof of the facts on your form",
+    "resident_definition": "Proof of the facts on your form, like pay stubs. If you cannot get papers, we may call someone who knows, like your boss.",
+    "resident_example": "Send one pay stub. If you cannot get it, tell us. We can ask your boss instead.",
+    "ui_code_rule": "Say 'proof of the facts on your form' and list real examples, like a pay stub or a letter from a boss. Ask only for what the rules require.",
+    "banned_ui_patterns": [
+      "furnish verification"
+    ],
+    "match_tokens": [
+      "verification"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "snap-puerto-rico-nap",
+    "jurisdiction_code": "US-PR",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Nutrition Assistance Program (NAP - Puerto Rico)",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "Nutrition Assistance (Puerto Rico)",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "Puerto Rico food help program (PAN / NAP)",
+    "resident_definition": "Puerto Rico's food grant program. It uses its own rules and income charts instead of mainland SNAP.",
+    "resident_example": "Families in Puerto Rico ask for food help through PAN, not mainland SNAP.",
+    "ui_code_rule": "Say 'Puerto Rico food help program (PAN / NAP)' and use the name 'Programa de Asistencia Nutricional (PAN)'; never call Puerto Rico benefits 'SNAP'.",
+    "banned_ui_patterns": [
+      "Puerto Rico SNAP"
+    ],
+    "match_tokens": [
+      "Nutrition Assistance Program"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "med-program",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Medicaid",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Medicaid & CHIP",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": true,
+    "not_used_in": [],
+    "resident_plain_term": "free or low-cost health care for people who qualify",
+    "resident_definition": "Medicaid pays for health care for some people with low income. Kids, parents, and people who are older or disabled may qualify.",
+    "resident_example": "Ask us if you or your kids can get Medicaid. We look at your income and who lives with you.",
+    "ui_code_rule": "The first time a resident text names the program, explain it as 'free or low-cost health care for people who qualify'. Keep the program name.",
+    "banned_ui_patterns": [],
+    "match_tokens": [],
+    "search_aliases": [
+      "health coverage",
+      "medical assistance",
+      "health insurance"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "med-magi",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Modified Adjusted Gross Income (MAGI)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Medicaid & CHIP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "income on your tax form that counts for Medicaid, CHIP, and health plan tax credits",
+    "resident_definition": "Medicaid and CHIP count the income of each person on your tax form. So do Marketplace credits. Some money that is not taxed counts too, like Social Security.",
+    "resident_example": "Tell us who goes on your tax form this year. That lets us count your income right.",
+    "ui_code_rule": "Say 'income on your tax form that counts for Medicaid, CHIP, and health plan tax credits', never bare 'MAGI', and ask plain tax-filing and income questions.",
+    "banned_ui_patterns": [
+      "MAGI"
+    ],
+    "match_tokens": [
+      "MAGI",
+      "modified adjusted gross income"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [
+      "hhs.poverty_guideline_annual"
+    ],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "med-renewal",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Renewal (Medicaid Periodic Review)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Medicaid & CHIP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "regular check that you still qualify for health care",
+    "resident_definition": "A planned check to see if you still qualify for Medicaid or CHIP. How often it happens depends on your group.",
+    "resident_example": "Watch your mail for a form. We send one if we could not renew your care from files.",
+    "ui_code_rule": "Say 'regular check that you still qualify for health care' and show the person's own renewal date. Do not write 'once a year' for every adult; take how often from the rule values. Keep 'recertification' for SNAP.",
+    "banned_ui_patterns": [
+      "Medicaid recertification"
+    ],
+    "match_tokens": [
+      "Medicaid renewal"
+    ],
+    "search_aliases": [
+      "renew Medicaid",
+      "six-month renewal",
+      "periodic review",
+      "deadline"
+    ],
+    "parameter_refs": [
+      "medicaid.renewal_frequency"
+    ],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "med-ex-parte-renewal",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Ex Parte Renewal",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Medicaid & CHIP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "renewing your health care from our records, with no form",
+    "resident_definition": "We renew your Medicaid on our own from wage and case records. You fill out no form.",
+    "resident_example": "Good news: we renewed your health care using records on file. You do not need to send a form unless facts changed.",
+    "ui_code_rule": "Say 'renewing your health care from our records, with no form'; never show the Latin 'ex parte' to residents.",
+    "banned_ui_patterns": [
+      "ex parte",
+      "ex-parte"
+    ],
+    "match_tokens": [
+      "ex parte renewal",
+      "ex parte"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "med-redetermination",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Redetermination",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "Medicaid & CHIP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "re-checking your case when your life or income changes",
+    "resident_definition": "A check of your case during the year. It runs after you report a new job, move, or new baby.",
+    "resident_example": "Since you reported a job change, we re-checked your case and mailed a letter with your updated care.",
+    "ui_code_rule": "Say 're-checking your case when your life or income changes' on resident screens; keep 'redetermination' for staff.",
+    "banned_ui_patterns": [
+      "redetermination"
+    ],
+    "match_tokens": [
+      "redetermination"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "med-community-engagement",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Community Engagement (Medicaid Work Requirement)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Medicaid & CHIP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [
+      "US-PR"
+    ],
+    "resident_plain_term": "work, school, or volunteer hours to keep Medicaid",
+    "resident_definition": "Some adults must show hours of work, school, job training, or volunteer work to get or keep Medicaid. Some people, like some parents, do not have to. Did you not get Medicaid, or lose it, due to this rule? Then you cannot get tax credits for a Marketplace plan.",
+    "resident_example": "We ask about your hours when you apply and when you renew. If we cannot tell from our records, we send a letter. You get a set number of days to show you meet the rule or do not have to. Some offices may wait a while before they deny or end Medicaid for this rule.",
+    "ui_code_rule": "Say 'work, school, or volunteer hours to keep Medicaid'. List every way to meet the rule and every reason a person does not have to. Take the hours, ages, start date, and response days from the rule values, not from fixed screen text.",
+    "banned_ui_patterns": [
+      "community engagement requirement"
+    ],
+    "match_tokens": [
+      "community engagement"
+    ],
+    "search_aliases": [
+      "Medicaid work requirement",
+      "work requirement",
+      "work requirements",
+      "work rules"
+    ],
+    "parameter_refs": [
+      "medicaid.community_engagement_start_date",
+      "medicaid.community_engagement_hours",
+      "medicaid.community_engagement_ages",
+      "medicaid.community_engagement_caregiver_child_age",
+      "medicaid.community_engagement_response_days",
+      "medicaid.community_engagement_hold_harmless"
+    ],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "med-spenddown",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Spenddown (Medically Needy)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Medicaid & CHIP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "getting health care after medical bills use up part of your income",
+    "resident_definition": "A rule in some places for people with big health bills. Medicaid starts once bills bring income down to the cap.",
+    "resident_example": "Save your doctor, drug, and hospital bills. They can help you meet your medical bill cap for Medicaid.",
+    "ui_code_rule": "Say 'getting health care after medical bills use up part of your income' instead of bare 'spenddown'.",
+    "banned_ui_patterns": [
+      "medically needy spenddown"
+    ],
+    "match_tokens": [
+      "spenddown",
+      "spend-down"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "med-prior-authorization",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Prior Authorization",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Medicaid & CHIP",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "health plan sign-off needed before a drug or care is covered",
+    "resident_definition": "Sign-off your doctor must get from your health plan first. Then the plan pays for that drug, test, or care.",
+    "resident_example": "Your doctor asked your health plan for sign-off first so the plan will pay for your scan.",
+    "ui_code_rule": "Keep 'prior authorization' and explain it as 'health plan sign-off needed before a drug or care is covered'. Show appeal deadlines on denials.",
+    "banned_ui_patterns": [
+      "PA denial"
+    ],
+    "match_tokens": [
+      "prior authorization"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "med-medically-necessary",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Medically Necessary",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Medicaid & CHIP",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "care needed to find, treat, or stop a health problem",
+    "resident_definition": "Care, drugs, or medical equipment that doctors say you need. It finds, treats, or keeps a health problem from getting worse.",
+    "resident_example": "Your doctor can send notes showing why you need this care for your health.",
+    "ui_code_rule": "Keep the legal name and explain it as 'care needed to find, treat, or stop a health problem'. Say which doctor notes help show medical need.",
+    "banned_ui_patterns": [
+      "lack of medical necessity"
+    ],
+    "match_tokens": [
+      "medically necessary",
+      "medical necessity"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "med-mco",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Managed Care Organization (MCO)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Medicaid & CHIP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "Medicaid health plan",
+    "resident_definition": "A health plan hired by our office. It sets up your doctors, clinic care, hospital stays, and drugs.",
+    "resident_example": "Once approved, pick a health plan that has the doctors your family likes to see.",
+    "ui_code_rule": "Write 'Medicaid health plan' instead of bare 'MCO'.",
+    "banned_ui_patterns": [
+      "MCO"
+    ],
+    "match_tokens": [
+      "MCO",
+      "managed care organization"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "med-epsdt",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Early and Periodic Screening, Diagnostic, and Treatment (EPSDT)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Medicaid & CHIP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "full checkups and needed care for kids and youth on Medicaid",
+    "resident_definition": "Child health care on Medicaid. It covers checkups, shots, teeth, eyes, ears, and care to help any health need.",
+    "resident_example": "Kids on Medicaid get free checkups, glasses, and dental care. Adult limits do not block kids' care.",
+    "ui_code_rule": "Say 'full checkups and needed care for kids and youth on Medicaid', never bare 'EPSDT'.",
+    "banned_ui_patterns": [
+      "EPSDT"
+    ],
+    "match_tokens": [
+      "EPSDT"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "med-chip",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Children's Health Insurance Program (CHIP)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Medicaid & CHIP",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "free or low-cost health and dental care for kids (CHIP)",
+    "resident_definition": "Free or low-cost health and dental care for kids. It helps homes with income above Medicaid limits.",
+    "resident_example": "Is your income too high for Medicaid? Your kids may still get CHIP health and dental care.",
+    "ui_code_rule": "Keep 'CHIP' and explain it as 'free or low-cost health and dental care for kids (CHIP)', next to the jurisdiction's own program name.",
+    "banned_ui_patterns": [
+      "Title XXI"
+    ],
+    "match_tokens": [
+      "Children's Health Insurance Program"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "aca-aptc",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Advance Premium Tax Credit (APTC)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "ACA & Health Tax Credits",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "monthly tax credit that lowers your health plan bill",
+    "resident_definition": "A federal tax credit you can use each month. It cuts what you pay for a Marketplace health plan.",
+    "resident_example": "Report income changes during the year. That keeps your monthly health credit in line with your tax form.",
+    "ui_code_rule": "Say 'monthly tax credit that lowers your health plan bill' instead of bare 'APTC'.",
+    "banned_ui_patterns": [
+      "APTC"
+    ],
+    "match_tokens": [
+      "APTC",
+      "advance premium tax credit",
+      "premium tax credit"
+    ],
+    "search_aliases": [
+      "Obamacare subsidy",
+      "Marketplace subsidy"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "aca-advance-payment",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Advance Payment of Premium Tax Credit",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "ACA & Health Tax Credits",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "sending your health tax credit straight to your plan each month",
+    "resident_definition": "Sending part or all of your health tax credit straight to your plan each month. You do not wait for tax time.",
+    "resident_example": "You can use all, part, or none of your credit each month to lower your monthly plan bill.",
+    "ui_code_rule": "Say 'sending your health tax credit straight to your plan each month', and show a plain choice between lower bills now and a smaller tax bill or bigger refund later.",
+    "banned_ui_patterns": [
+      "advance APTC disbursement"
+    ],
+    "match_tokens": [
+      "advance payment"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "aca-reconciliation",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Premium Tax Credit Reconciliation (Form 8962)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "ACA & Health Tax Credits",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "matching your monthly health credit with your income for the year",
+    "resident_definition": "Comparing the health credit paid to your plan all year with your final income on your tax return. This can raise your refund or mean paying part back.",
+    "resident_example": "Bring Form 1095-A at tax time. We match your monthly health credit with your income for the year.",
+    "ui_code_rule": "Say 'matching your monthly health credit with your income for the year', and remind Marketplace enrollees to bring Form 1095-A to tax help.",
+    "banned_ui_patterns": [
+      "APTC reconciliation"
+    ],
+    "match_tokens": [
+      "reconciliation"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tanf-program",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Temporary Assistance for Needy Families (TANF)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "TANF",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": true,
+    "not_used_in": [],
+    "resident_plain_term": "cash help for families with children",
+    "resident_definition": "TANF gives cash help to families with children who need it, so kids can be cared for at home. It also helps parents get ready for work.",
+    "resident_example": "Ask about TANF if your family needs cash help to pay bills.",
+    "ui_code_rule": "The first time a resident text names the program, explain it as 'cash help for families with children'. Keep the program name.",
+    "banned_ui_patterns": [],
+    "match_tokens": [],
+    "search_aliases": [
+      "cash assistance",
+      "cash help",
+      "welfare"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tanf-wpr",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Work Participation Rate (WPR)",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "TANF",
+    "audience": "staff",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "goal for the share of TANF families in work or training",
+    "resident_definition": "A federal score that tracks how many TANF cash homes meet weekly work, job search, or class hours.",
+    "resident_example": "Case staff link parents to child care and classes that count toward work plan goals.",
+    "ui_code_rule": "Staff reporting term only; show residents their own individualized activity plan rather than agency WPR jargon.",
+    "banned_ui_patterns": [
+      "WPR"
+    ],
+    "match_tokens": [
+      "work participation rate",
+      "WPR"
+    ],
+    "search_aliases": [
+      "work requirement"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tanf-sanction",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Sanction (TANF / Work Rules)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "TANF",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "cash cut or pause when plan steps are missed without good cause",
+    "resident_definition": "A cut or pause in cash help when you miss a work step with no good cause.",
+    "resident_example": "Tell your worker right away if child care fell through or you got sick. That can stop a cut.",
+    "ui_code_rule": "Say 'cash cut or pause when plan steps are missed without good cause', and always show the good-cause reasons and how to end the penalty.",
+    "banned_ui_patterns": [
+      "full-family sanction code"
+    ],
+    "match_tokens": [
+      "sanction"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tanf-countable-work-activity",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Countable Work Activity",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "TANF",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "work, training, or school hours that count for your TANF plan",
+    "resident_definition": "Steps like paid work, job search, job training, or GED classes that count toward your TANF plan.",
+    "resident_example": "Your nursing classes and study hours can count toward your weekly TANF plan.",
+    "ui_code_rule": "Say 'work, training, or school hours that count for your TANF plan', and list the activities that count in plain words.",
+    "banned_ui_patterns": [
+      "core work activity"
+    ],
+    "match_tokens": [
+      "countable work activity"
+    ],
+    "search_aliases": [
+      "work requirement",
+      "work requirements",
+      "work rules"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tanf-family-cap",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Family Cap (Child Exclusion Rule)",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "TANF",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "rule in some places that keeps cash the same when a baby is born",
+    "resident_definition": "A rule some places used to keep TANF cash the same when a new baby was born. Many places have ended it.",
+    "resident_example": "Report your new baby right away so we add your child to health care, food help, WIC, and cash help.",
+    "ui_code_rule": "Say 'rule in some places that keeps cash the same when a baby is born' only where the jurisdiction has one; use the jurisdiction's own grant rules.",
+    "banned_ui_patterns": [
+      "child exclusion cap"
+    ],
+    "match_tokens": [
+      "family cap"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tanf-time-limited-benefits",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Time-Limited Benefits (TANF Clock)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "TANF",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "lifetime month cap on federal TANF cash help",
+    "resident_definition": "The cap on how many months an adult can get federal TANF cash. Hardship waivers or child-only grants can extend help.",
+    "resident_example": "Months when only your kids get the cash grant do not use up an adult's TANF months.",
+    "ui_code_rule": "Say 'lifetime month cap on federal TANF cash help', and show months used, months left, and any reasons the count is paused.",
+    "banned_ui_patterns": [
+      "TANF clock exhaustion"
+    ],
+    "match_tokens": [
+      "time-limited benefits"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tanf-fvo",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Family Violence Option (FVO)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "TANF",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "safety rule waivers when you face harm at home",
+    "resident_definition": "Safe rule waivers when you face harm at home. They pause work steps, time caps, or support rules.",
+    "resident_example": "Ask in private for a safety waiver. Work or child-support rules will not put your home at risk.",
+    "ui_code_rule": "Say 'safety rule waivers when you face harm at home', never bare 'FVO', and include a quick-exit and privacy-safe design.",
+    "banned_ui_patterns": [
+      "FVO"
+    ],
+    "match_tokens": [
+      "FVO",
+      "family violence option"
+    ],
+    "search_aliases": [
+      "child support",
+      "domestic violence"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "liheap-heating-cooling",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Heating and Cooling Assistance (LIHEAP)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "LIHEAP",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "help paying home heat, cooling, or power bills",
+    "resident_definition": "Grants paid to your power company, fuel seller, or you. They help pay winter heat or summer cooling bills.",
+    "resident_example": "You can get help with heat or power bills if you rent, own, or pay heat in rent.",
+    "ui_code_rule": "Keep 'LIHEAP' and explain it as 'help paying home heat, cooling, or power bills', next to the jurisdiction's energy program name.",
+    "banned_ui_patterns": [
+      "LIHEAP grant matrix"
+    ],
+    "match_tokens": [
+      "heating and cooling costs",
+      "LIHEAP"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "liheap-energy-burden",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Energy Burden",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "LIHEAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "share of your income spent on home heat and power bills",
+    "resident_definition": "How much of your income goes to heat, cooling, and power bills. Agencies use this to give the most help to homes in greatest need.",
+    "resident_example": "Homes that pay a big part of their income for heat or power get more help.",
+    "ui_code_rule": "Say 'share of your income spent on home heat and power bills'. Ask for monthly income and bill or fuel type instead of asking residents their energy burden.",
+    "banned_ui_patterns": [
+      "energy burden index"
+    ],
+    "match_tokens": [
+      "energy burden"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "liheap-crisis-assistance",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Crisis Intervention / Crisis Assistance",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "LIHEAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "fast help when your heat or power is off or near out",
+    "resident_definition": "Fast grants when heat or power is shut off or near out. Broken heaters count too.",
+    "resident_example": "Send or bring your shut-off note or low-fuel slip. We check fast heat help right away.",
+    "ui_code_rule": "Say 'fast help when your heat or power is off or near out', and put a shut-off or out-of-fuel question at the top of the energy application.",
+    "banned_ui_patterns": [
+      "crisis intervention component"
+    ],
+    "match_tokens": [
+      "crisis intervention",
+      "crisis assistance"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "liheap-weatherization",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Weatherization",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "LIHEAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "free home fixes and sealing to cut heat and power bills",
+    "resident_definition": "Free home work like sealing air leaks, adding insulation, or fixing heating systems. It keeps your home safe and cuts bills.",
+    "resident_example": "Check this box if you want a free home check to seal drafts and fix your heating system.",
+    "ui_code_rule": "Say 'free home fixes and sealing to cut heat and power bills' so renters and homeowners understand the help.",
+    "banned_ui_patterns": [
+      "WAP referral"
+    ],
+    "match_tokens": [
+      "weatherization"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "liheap-vulnerable-household",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Vulnerable Household (LIHEAP Priority)",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "LIHEAP",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "home where a small child, frail elder, or disabled person lives",
+    "resident_definition": "A home put first for heat help. High heat or cold brings extra risk to young kids, frail elders, or people with disabilities.",
+    "resident_example": "Tell us if a young child, a frail elder, or someone who needs health machines lives with you.",
+    "ui_code_rule": "Say 'home where a small child, frail elder, or disabled person lives'. Ask plain household-member questions instead of asking if the home is vulnerable.",
+    "banned_ui_patterns": [
+      "vulnerable population flag"
+    ],
+    "match_tokens": [
+      "vulnerable household"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "wic-program",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Special Supplemental Nutrition Program for Women, Infants, and Children (WIC)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "WIC",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": true,
+    "not_used_in": [],
+    "resident_plain_term": "healthy food help for pregnant women, new moms, babies, and young kids",
+    "resident_definition": "WIC gives healthy food and food tips to pregnant women, new moms, babies, and young kids. They must have low income and a health need tied to food.",
+    "resident_example": "At your WIC visit, we talk about healthy food for you and your baby.",
+    "ui_code_rule": "The first time a resident text names the program, explain it as 'healthy food help for pregnant women, new moms, babies, and young kids'. Keep the program name.",
+    "banned_ui_patterns": [],
+    "match_tokens": [],
+    "search_aliases": [
+      "WIC benefits",
+      "eWIC",
+      "women infants and children"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "wic-food-instrument",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "WIC Food Instrument",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "WIC",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "WIC card (eWIC) used to buy healthy foods",
+    "resident_definition": "The card loaded each month with set healthy foods for pregnant or new parents, babies, and young kids.",
+    "resident_example": "Swipe your eWIC card at the store to buy the milk, fruit, whole grains, and baby food on your list.",
+    "ui_code_rule": "Say 'WIC card (eWIC) used to buy healthy foods' on resident screens and letters, never 'food instrument'.",
+    "banned_ui_patterns": [
+      "food instrument"
+    ],
+    "match_tokens": [
+      "food instrument"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "wic-approved-foods",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "WIC-Approved Foods (Food Package)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "WIC",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "healthy foods and formula covered on your WIC list",
+    "resident_definition": "Set sizes of fruit, milk, eggs, cheese, whole grains, beans, fish, and baby food paid by WIC.",
+    "resident_example": "Scan store bar codes in your WIC app to check if a brand and size are on your food list.",
+    "ui_code_rule": "Say 'healthy foods and formula covered on your WIC list', and link to the jurisdiction WIC food list instead of listing brands.",
+    "banned_ui_patterns": [
+      "supplemental food package III"
+    ],
+    "match_tokens": [
+      "WIC-approved foods"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "wic-nutritional-risk",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Nutritional Risk",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "WIC",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "health or diet need checked free at your WIC visit",
+    "resident_definition": "A health or food need, like low iron, checked for free by a WIC nurse or food worker.",
+    "resident_example": "You do not need a doctor note first. The WIC clinic does the free health and diet check at your visit.",
+    "ui_code_rule": "Say 'health or diet need checked free at your WIC visit', and tell families WIC does this check at the clinic so they do not wait to apply.",
+    "banned_ui_patterns": [
+      "CPA nutritional risk code"
+    ],
+    "match_tokens": [
+      "nutritional risk"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "wic-adjunctive-eligibility",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Adjunctive Eligibility (WIC)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "WIC",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "meeting WIC income rules at once if you get Medicaid, SNAP, or TANF",
+    "resident_definition": "Meeting WIC income rules right away. This happens when you get SNAP, TANF cash, or Medicaid. It also counts if your family gets TANF. It counts too if a baby or pregnant woman in your family gets Medicaid.",
+    "resident_example": "Bring proof of your Medicaid or SNAP. Then you do not need to bring proof of income to WIC.",
+    "ui_code_rule": "Say 'meeting WIC income rules at once if you get Medicaid, SNAP, or TANF'. Ask 'Does anyone in your household get Medicaid, SNAP, or TANF?' instead of using the legal term.",
+    "banned_ui_patterns": [
+      "adjunctive eligibility",
+      "adjunctively eligible"
+    ],
+    "match_tokens": [
+      "adjunctive eligibility",
+      "adjunctively eligible"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "wic-breastfeeding-support",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Breastfeeding Support (WIC)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "WIC",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "free WIC help to nurse your baby, with peer helpers, pumps, and extra food",
+    "resident_definition": "Free nursing tips, peer helpers, breast pumps, and more WIC food for parents who nurse their babies.",
+    "resident_example": "WIC gives you free peer helpers and breast pumps to back your baby feeding goals.",
+    "ui_code_rule": "Say 'free WIC help to nurse your baby, with peer helpers, pumps, and extra food', keep the wording warm and free of judgment, and cover full, partial, and formula feeding.",
+    "banned_ui_patterns": [
+      "7 CFR Part 292 WIC"
+    ],
+    "match_tokens": [
+      "breastfeeding support"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "wic-anthropometric-data",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Anthropometric Data",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "WIC",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "height, weight, and growth numbers",
+    "resident_definition": "Simple height, length, and weight checks used at WIC or doctor visits to track healthy child growth.",
+    "resident_example": "Bring recent height and weight numbers from your child's doctor, or let WIC measure them for free.",
+    "ui_code_rule": "Say 'height, weight, and growth numbers' instead of 'anthropometric data' in resident letters and screens.",
+    "banned_ui_patterns": [
+      "anthropometric data",
+      "anthropometrics"
+    ],
+    "match_tokens": [
+      "anthropometric data",
+      "anthropometric"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "sec8-hcv",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Housing Choice Voucher (Section 8)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Section 8 Housing",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "Section 8 voucher that pays part of your monthly rent",
+    "resident_definition": "Rent help from a local housing office. You pay a share based on income, and the office pays the landlord the rest.",
+    "resident_example": "With a Section 8 voucher, you can rent a home that passed a check from a private landlord.",
+    "ui_code_rule": "Keep 'Housing Choice Voucher' and explain it as 'Section 8 voucher that pays part of your monthly rent', since most residents and landlords know the name Section 8.",
+    "banned_ui_patterns": [
+      "HCVP"
+    ],
+    "match_tokens": [
+      "housing choice voucher"
+    ],
+    "search_aliases": [
+      "housing voucher"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "sec8-payment-standard",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Payment Standard (Section 8)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Section 8 Housing",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "rent and bill cap used to set your voucher help",
+    "resident_definition": "The cap set by your housing office by bedrooms or ZIP code. It sets how much rent your voucher pays.",
+    "resident_example": "Check the bedroom rent cap for your ZIP code before signing a lease so your share stays low.",
+    "ui_code_rule": "Say 'rent and bill cap used to set your voucher help', and show the housing office's dollar amounts by bedroom size and ZIP code.",
+    "banned_ui_patterns": [
+      "FMR band"
+    ],
+    "match_tokens": [
+      "payment standard"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "sec8-portability",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Portability (Voucher Move)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Section 8 Housing",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "moving with your Section 8 voucher to a new area",
+    "resident_definition": "Your right to move your Section 8 rent help to another area.",
+    "resident_example": "Talk to your worker first before you tell your landlord you plan to move.",
+    "ui_code_rule": "Say 'moving with your Section 8 voucher to a new area' in resident guides instead of 'portability'.",
+    "banned_ui_patterns": [
+      "port-out billing"
+    ],
+    "match_tokens": [
+      "portability"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "sec8-habitability-inspection",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Habitability Inspection (HQS / NSPIRE)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Section 8 Housing",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "home safety check needed before voucher rent starts",
+    "resident_definition": "A home check by the housing office. It checks for safe heat, pipes, locks, smoke alarms, and safe paint.",
+    "resident_example": "Rent help starts once the home passes the safety check and both sides sign the lease.",
+    "ui_code_rule": "Say 'home safety check needed before voucher rent starts' instead of bare 'HQS' or 'NSPIRE'.",
+    "banned_ui_patterns": [
+      "HQS",
+      "NSPIRE"
+    ],
+    "match_tokens": [
+      "habitability inspection"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "sec8-gross-rent",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Gross Rent",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Section 8 Housing",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "landlord rent plus an estimate for bills you pay",
+    "resident_definition": "Your full monthly housing cost. It adds the landlord's rent plus the housing office's estimate for heat, gas, or power bills you pay.",
+    "resident_example": "We add landlord rent plus an estimate for heat and power bills you pay.",
+    "ui_code_rule": "Say 'landlord rent plus an estimate for bills you pay', and show rent to the landlord, the bill estimate, and the total as separate lines.",
+    "banned_ui_patterns": [
+      "gross rent"
+    ],
+    "match_tokens": [
+      "gross rent"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "sec8-hap-contract",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Housing Assistance Payments (HAP) Contract",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "Section 8 Housing",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "contract for rent payments from the housing office to your landlord",
+    "resident_definition": "The signed payment contract between the housing office and the landlord. It lets the office send its rent share each month.",
+    "resident_example": "You sign your lease with the landlord. The landlord signs a separate payment contract with the housing office.",
+    "ui_code_rule": "Say 'contract for rent payments from the housing office to your landlord', and explain that the resident signs the lease while the landlord signs this contract.",
+    "banned_ui_patterns": [
+      "HAP execution"
+    ],
+    "match_tokens": [
+      "HAP contract",
+      "housing assistance payments contract"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "sec8-rent-burden",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Rent Burden (Initial Family Share Cap)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Section 8 Housing",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "cap on how much of your income can go to rent on a new lease",
+    "resident_definition": "A rule that blocks a new lease if rent and bills take too much of your income.",
+    "resident_example": "This unit's rent is too high for your income. Check units under the cap or ask to cut the rent.",
+    "ui_code_rule": "Say 'cap on how much of your income can go to rent on a new lease', and explain in dollars why a unit failed the check.",
+    "banned_ui_patterns": [
+      "maximum family share"
+    ],
+    "match_tokens": [
+      "rent burden"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "ccdf-subsidy",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Child Care Subsidy (CCDF Scholarship / Voucher)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "CCDF Child Care",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "help paying for child care while you work or go to school",
+    "resident_definition": "Money paid to a child care center, home care, or relative. You pay a low copay or zero copay.",
+    "resident_example": "Ask for child care pay help if you work, train for a job, or go to school.",
+    "ui_code_rule": "Say 'help paying for child care while you work or go to school', next to the jurisdiction's program name.",
+    "banned_ui_patterns": [
+      "CCDF certificate"
+    ],
+    "match_tokens": [
+      "child care subsidy"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "ccdf-eligible-child",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Eligible Child (CCDF)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "CCDF Child Care",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "child who qualifies for child care pay help",
+    "resident_definition": "A child under the age cap whose home meets income and work or school rules.",
+    "resident_example": "Only the child's citizenship or immigration status counts for child care help. Yours does not.",
+    "ui_code_rule": "Say 'child who qualifies for child care pay help'. On intake, say that only the child's citizenship or immigration status counts, as 45 CFR 98.20(c) says, and do not ask for the parent's status.",
+    "banned_ui_patterns": [
+      "CCDF target child"
+    ],
+    "match_tokens": [
+      "eligible child"
+    ],
+    "search_aliases": [
+      "immigrant",
+      "immigration",
+      "immigration status"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "ccdf-copayment",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Family Copayment (Sliding Fee)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "CCDF Child Care",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "your family's share of the child care bill",
+    "resident_definition": "The small part of the child care bill your family pays the provider. It is based on family size and income. Many families with low income pay zero.",
+    "resident_example": "Your letter shows your weekly or monthly copay. It also shows when your copay is zero.",
+    "ui_code_rule": "Say 'your family's share of the child care bill' and show how often it is due, weekly or monthly, as the jurisdiction sets it.",
+    "banned_ui_patterns": [
+      "sliding fee scale assessment"
+    ],
+    "match_tokens": [
+      "copayment",
+      "sliding fee"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "ccdf-tiered-reimbursement",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Tiered Reimbursement",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "CCDF Child Care",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "higher pay rates for top-rated child care providers",
+    "resident_definition": "Higher pay we send to child care sites that meet top quality steps or care for babies.",
+    "resident_example": "Picking a top-rated provider means higher pay for them. It never raises your copay.",
+    "ui_code_rule": "Say 'higher pay rates for top-rated child care providers', and tell families that higher quality tiers do not raise their copay.",
+    "banned_ui_patterns": [
+      "QRIS differential"
+    ],
+    "match_tokens": [
+      "tiered reimbursement"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "ccdf-provider-eligibility",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Provider Eligibility (CCDF)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "CCDF Child Care",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "safety steps a child care worker must finish to get paid",
+    "resident_definition": "Safety checks, CPR class, and record checks for a caregiver. They finish these so we can pay them.",
+    "resident_example": "A grandma or aunt who watches your child can get paid once she finishes the safety steps.",
+    "ui_code_rule": "Say 'safety steps a child care worker must finish to get paid', and show center steps and relative caregiver steps separately so families see every legal care choice.",
+    "banned_ui_patterns": [
+      "license-exempt enrollment compliance"
+    ],
+    "match_tokens": [
+      "provider eligibility"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "ccdf-continuity-of-care",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Continuity of Care (Minimum Eligibility Period)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "CCDF Child Care",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "keeping child care help steady all year even if work hours drop",
+    "resident_definition": "Rules that keep child care help open all year. You also get job-search time if work or school ends.",
+    "resident_example": "If your work hours drop or a job ends, you keep child care help while you look for work.",
+    "ui_code_rule": "Say 'keeping child care help steady all year even if work hours drop', and explain that a short drop in hours or a job loss does not end help right away.",
+    "banned_ui_patterns": [
+      "12-month redetermination lock"
+    ],
+    "match_tokens": [
+      "continuity of care"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "ssi-program",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Supplemental Security Income (SSI)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SSI",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "monthly cash for older adults or people who are blind or disabled",
+    "resident_definition": "Monthly checks for older adults or people who are blind or disabled. Limits on income and savings apply.",
+    "resident_example": "You can qualify for SSI even if you have never worked or paid job taxes.",
+    "ui_code_rule": "Keep 'SSI' and explain it as 'monthly cash for older adults or people who are blind or disabled'. Where people choose a program, explain that SSI is based on need and SSDI on work history.",
+    "banned_ui_patterns": [
+      "Title XVI cash"
+    ],
+    "match_tokens": [
+      "Supplemental Security Income"
+    ],
+    "search_aliases": [
+      "SSDI",
+      "disability benefits",
+      "assets",
+      "resources",
+      "savings"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "ssi-sga",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Substantial Gainful Activity (SGA)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SSI",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "monthly work pay level checked when you apply for SSI",
+    "resident_definition": "The monthly work pay level used when you apply for SSI due to a disability. We take off what you pay for work costs tied to it.",
+    "resident_example": "Tell Social Security what you pay for medical equipment you need to work. Those costs come off your counted pay.",
+    "ui_code_rule": "Say 'monthly work pay level checked when you apply for SSI', never bare 'SGA', and ask about work costs tied to a disability.",
+    "banned_ui_patterns": [
+      "SGA"
+    ],
+    "match_tokens": [
+      "SGA",
+      "substantial gainful activity"
+    ],
+    "search_aliases": [
+      "SSDI",
+      "disability"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "ssi-ism",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "In-Kind Support and Maintenance (ISM)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SSI",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "free or low-cost shelter help that can lower SSI",
+    "resident_definition": "Shelter that someone else gives you or pays for, like rent or heat. It can come from someone you live with or someone outside your home. It can lower your SSI check.",
+    "resident_example": "Food from family or friends no longer counts. It will not cut your SSI check.",
+    "ui_code_rule": "Say 'free or low-cost shelter help that can lower SSI', never bare 'ISM', and ask plain questions about who pays rent and shelter bills.",
+    "banned_ui_patterns": [
+      "ISM",
+      "VTR",
+      "PMV"
+    ],
+    "match_tokens": [
+      "ISM",
+      "in-kind support and maintenance"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "ssi-deeming",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Deeming of Income and Resources",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SSI",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "counting part of a spouse's or parent's income and savings for SSI",
+    "resident_definition": "Counting part of the income and savings of a spouse or parent you live with.",
+    "resident_example": "When a child on SSI lives with parents, part of the parents' income counts. Some of it is set aside first for the parents and other kids.",
+    "ui_code_rule": "Say 'counting part of a spouse's or parent's income and savings for SSI' instead of 'deeming' in resident headings.",
+    "banned_ui_patterns": [
+      "parent-to-child deeming"
+    ],
+    "match_tokens": [
+      "deeming"
+    ],
+    "search_aliases": [
+      "assets",
+      "resources",
+      "savings"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "ssi-cdr",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Continuing Disability Review (CDR)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "SSI",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "check to see if your disability still blocks work",
+    "resident_definition": "A planned check of new doctor notes. Social Security checks if your health got well enough for full work.",
+    "resident_example": "Reply on time if you get a medical check form. Appeal fast if checks stop so your checks stay on during appeal.",
+    "ui_code_rule": "Say 'check to see if your disability still blocks work' instead of bare 'CDR'.",
+    "banned_ui_patterns": [
+      "CDR"
+    ],
+    "match_tokens": [
+      "CDR",
+      "continuing disability review"
+    ],
+    "search_aliases": [
+      "SSDI",
+      "disability review"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tax-eitc",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Earned Income Tax Credit (EITC)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Tax Credits (EITC & CTC)",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "cash-back tax credit for people who earn low or modest pay",
+    "resident_definition": "A federal, and in many places local, tax credit for people who work. It can pay you a cash refund even if you owe zero tax.",
+    "resident_example": "File a free tax form to claim EITC even if your pay was too low to owe tax.",
+    "ui_code_rule": "Keep 'Earned Income Tax Credit (EITC)' and explain it as 'cash-back tax credit for people who earn low or modest pay'. Name any jurisdiction EITC where it applies, such as the Working Pennsylvanians Tax Credit.",
+    "banned_ui_patterns": [
+      "EIC worksheet line"
+    ],
+    "match_tokens": [
+      "Earned Income Tax Credit",
+      "EITC"
+    ],
+    "search_aliases": [
+      "earned income credit",
+      "taxes"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tax-earned-income",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Earned Income (Tax Credit Rule)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Tax Credits (EITC & CTC)",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "money you make from a job or your own work",
+    "resident_definition": "Job pay, tips, union strike pay, or net pay from gig work or your own business. It does not count jobless pay, SSI, or child support.",
+    "resident_example": "Job wages, tips, and net pay from gig work or child care count as work pay for tax credits.",
+    "ui_code_rule": "Say 'money you make from a job or your own work', and give examples of counted work pay and benefits that do not count right on the question.",
+    "banned_ui_patterns": [
+      "32(c)(2) compensation"
+    ],
+    "match_tokens": [
+      "earned income"
+    ],
+    "search_aliases": [
+      "child support"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tax-qualifying-child-eitc",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Qualifying Child (EITC)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Tax Credits (EITC & CTC)",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "child who meets family, age, home, and SSN rules for EITC",
+    "resident_definition": "A child, grandkid, sibling, niece, or nephew who lived with you over half the year. Age and SSN rules apply.",
+    "resident_example": "A grandkid or niece who lived with you for more than half the year can count for your EITC.",
+    "ui_code_rule": "Say 'child who meets family, age, home, and SSN rules for EITC'. Ask about relationship, months lived together, age or school or disability, and SSN one at a time.",
+    "banned_ui_patterns": [
+      "QC test pass"
+    ],
+    "match_tokens": [
+      "qualifying child (EITC)"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tax-investment-income-limit",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Investment Income Limit (EITC)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Tax Credits (EITC & CTC)",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "yearly cap on interest, stock gains, or rent profit for EITC",
+    "resident_definition": "The yearly cap on bank interest, stock gains, or rent gain to claim EITC.",
+    "resident_example": "Make sure your bank interest, stock gains, and rent gain stayed below the EITC cap.",
+    "ui_code_rule": "Say 'yearly cap on interest, stock gains, or rent profit for EITC'. Ask 'Did you get bank interest, stock dividends, crypto gains, or rental income?' and compare it with the limit for that tax year.",
+    "banned_ui_patterns": [
+      "disqualified income 32(i)"
+    ],
+    "match_tokens": [
+      "investment income limit"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tax-refundable-credit",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Refundable Tax Credit",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Tax Credits (EITC & CTC)",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "tax credit that pays you cash back even if you owe zero tax",
+    "resident_definition": "A tax credit that cuts any tax you owe to zero first. Then it sends you the rest as cash.",
+    "resident_example": "Even if zero tax came out of your pay, this credit sends cash in your refund.",
+    "ui_code_rule": "Say 'tax credit that pays you cash back even if you owe zero tax', and contrast it with a credit that only lowers tax owed.",
+    "banned_ui_patterns": [
+      "non-wastable credit"
+    ],
+    "match_tokens": [
+      "refundable credit"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tax-phase-out-range",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Phase-Out Range",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Tax Credits (EITC & CTC)",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "income band where a tax credit steps down bit by bit",
+    "resident_definition": "The income band where a tax credit steps down a few cents per new dollar earned. It never drops all at once.",
+    "resident_example": "Getting a pay raise in the step-down band trims your tax credit bit by bit, never all at once.",
+    "ui_code_rule": "Say 'income band where a tax credit steps down bit by bit', and show how the credit shrinks as income rises instead of quoting rates.",
+    "banned_ui_patterns": [
+      "phaseout percentage slope"
+    ],
+    "match_tokens": [
+      "phase-out range",
+      "phaseout"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tax-ctc",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Child Tax Credit (CTC)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Tax Credits (EITC & CTC)",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "tax credit for homes raising kids who meet rules",
+    "resident_definition": "A per-child tax credit that cuts tax owed. It can also send cash back in your refund when you work.",
+    "resident_example": "Each child needs a valid SSN. You, or one spouse on a joint return, need one too.",
+    "ui_code_rule": "Keep 'Child Tax Credit' and explain it as 'tax credit for homes raising kids who meet rules'. Show per-child amounts for the selected tax year; do not write fixed amounts into screen text.",
+    "banned_ui_patterns": [
+      "section 24 credit"
+    ],
+    "match_tokens": [
+      "Child Tax Credit",
+      "CTC"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tax-actc",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Additional Child Tax Credit (ACTC)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Tax Credits (EITC & CTC)",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "cash-back refund part of the Child Tax Credit",
+    "resident_definition": "The cash refund part of the Child Tax Credit. You get it when your credit beats the tax you owe.",
+    "resident_example": "Form 8812 figures out how much of your Child Tax Credit comes back to you as a cash refund.",
+    "ui_code_rule": "Keep 'Additional Child Tax Credit' and explain it as 'cash-back refund part of the Child Tax Credit', not a separate program.",
+    "banned_ui_patterns": [
+      "ACTC"
+    ],
+    "match_tokens": [
+      "ACTC",
+      "Additional Child Tax Credit"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tax-qualifying-child-ctc",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Qualifying Child (CTC)",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "Tax Credits (EITC & CTC)",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "child under the CTC age cap who meets home and SSN rules",
+    "resident_definition": "A child you claim who is under the CTC age cap and lived with you over half the year. Valid SSN rules apply.",
+    "resident_example": "Older kids in school who pass the CTC age cap may still count for other tax breaks.",
+    "ui_code_rule": "Say 'child under the CTC age cap who meets home and SSN rules', and point out when a child counts for the EITC but is too old for the CTC.",
+    "banned_ui_patterns": [
+      "24(c) dependent"
+    ],
+    "match_tokens": [
+      "qualifying child (CTC)"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tax-joint-return-threshold",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Joint Return Phase-Out Thresholds (Married Filing Rules)",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "Tax Credits (EITC & CTC)",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "how filing as one couple or apart changes tax credits",
+    "resident_definition": "Married couples get higher income caps for tax credits. They file one joint tax form.",
+    "resident_example": "Lived apart from your spouse with your child for the last half of the year? Check if you can claim EITC.",
+    "ui_code_rule": "Say 'how filing as one couple or apart changes tax credits', and ask married filers who live apart the separated-spouse questions before blocking EITC or head of household.",
+    "banned_ui_patterns": [
+      "MFS disallowance"
+    ],
+    "match_tokens": [
+      "joint return threshold",
+      "joint phase-out threshold"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tax-tin-requirement",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Taxpayer Identification Number (TIN / SSN / ITIN) Requirement",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Tax Credits (EITC & CTC)",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "rule on whether a tax credit needs an SSN or allows an ITIN",
+    "resident_definition": "Rules on who needs a work SSN and when an ITIN is enough.",
+    "resident_example": "For the Child Tax Credit, your child needs a valid SSN. You, or one spouse on a joint return, need one too.",
+    "ui_code_rule": "Say 'rule on whether a tax credit needs an SSN or allows an ITIN'. Check SSN or ITIN for each person, and check federal and jurisdiction credits one at a time.",
+    "banned_ui_patterns": [
+      "valid TIN prior to due date"
+    ],
+    "match_tokens": [
+      "TIN requirement"
+    ],
+    "search_aliases": [
+      "immigrant",
+      "immigration status"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tax-itemized-deductions",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Itemized Deductions vs. Standard Deduction",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Tax Credits (EITC & CTC)",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "picking the flat tax break or adding up listed tax breaks",
+    "resident_definition": "You can pick the flat tax break. Or add up home loan interest, local tax, health bills, and gifts.",
+    "resident_example": "Most working homes save more tax and finish faster by picking the flat tax break.",
+    "ui_code_rule": "Say 'picking the flat tax break or adding up listed tax breaks', and explain why the return uses whichever gives the lower tax.",
+    "banned_ui_patterns": [
+      "Schedule A election"
+    ],
+    "match_tokens": [
+      "itemized deductions"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "tax-dependent-exemption",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Dependent Exemption (Historical / Suspended Status)",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "Tax Credits (EITC & CTC)",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "zeroed per-person tax break (kids still unlock tax credits)",
+    "resident_definition": "An old tax break whose dollar amount is now zero. Still list your kids on your form to claim tax credits.",
+    "resident_example": "That old tax break is zero now. Still list your kids on your tax form to claim credits.",
+    "ui_code_rule": "Say 'zeroed per-person tax break (kids still unlock tax credits)'. Never promise a federal deduction for a dependent exemption on current-year screens.",
+    "banned_ui_patterns": [
+      "federal personal exemption deduction"
+    ],
+    "match_tokens": [
+      "dependent exemption"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "vita-program",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Volunteer Income Tax Assistance (VITA)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "VITA & Tax Filing",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "free tax help from IRS-trained helpers (VITA)",
+    "resident_definition": "Free help from IRS-tested helpers to do and send your taxes. It is for people with low or middle income. It also helps people with a disability and people still learning English.",
+    "resident_example": "You keep each dollar of your tax refund when you file for free at a VITA site.",
+    "ui_code_rule": "Keep 'VITA' and explain it as 'free tax help from IRS-trained helpers (VITA)', with zero fees and no cut taken from refunds.",
+    "banned_ui_patterns": [
+      "VITA/TCE grant clinic"
+    ],
+    "match_tokens": [
+      "free tax preparation",
+      "VITA"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "vita-certified-preparer",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Certified Volunteer Tax Preparer",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "VITA & Tax Filing",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "IRS-tested helper who prepares or checks your free tax return",
+    "resident_definition": "A trained helper who passed this year's IRS tax and ethics tests to prepare or check returns.",
+    "resident_example": "One IRS-tested helper types your free return. A second tested helper checks each line with you.",
+    "ui_code_rule": "Say 'IRS-tested helper who prepares or checks your free tax return'. Show site coordinators which returns each volunteer may prepare, so a return outside that scope goes to someone who can do it.",
+    "banned_ui_patterns": [
+      "Link & Learn VSC holder"
+    ],
+    "match_tokens": [
+      "volunteer tax preparer"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "vita-separation-of-duties",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Separation of Duties (VITA Quality Review / SoD)",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "VITA & Tax Filing",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "rule that a second helper checks each free tax form",
+    "resident_definition": "A free tax rule: the helper who checks your done form cannot be the one who typed it.",
+    "resident_example": "A second tested helper checks each line of your tax form with you before you sign to send it.",
+    "ui_code_rule": "Say 'rule that a second helper checks each free tax form', and make sure the quality reviewer is a different person from the preparer.",
+    "banned_ui_patterns": [
+      "self-review override",
+      "bare SoD"
+    ],
+    "match_tokens": [
+      "separation of duties",
+      "SoD"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "vita-efin",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Electronic Filing Identification Number (EFIN)",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "VITA & Tax Filing",
+    "audience": "staff",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "IRS site code that lets a tax clinic e-file returns",
+    "resident_definition": "The six-digit code the IRS gives a tax site after checks so it can e-file forms.",
+    "resident_example": "Our tax site's IRS code links your return to our approved free clinic.",
+    "ui_code_rule": "For staff only; never ask a resident taxpayer for an 'EFIN'.",
+    "banned_ui_patterns": [
+      "taxpayer EFIN"
+    ],
+    "match_tokens": [
+      "EFIN",
+      "electronic filing identification number"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "vita-etin",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Electronic Transmitter Identification Number (ETIN)",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "VITA & Tax Filing",
+    "audience": "staff",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "IRS tech code for sending e-file batches",
+    "resident_definition": "The IRS number given to companies that send e-filed tax forms to the IRS.",
+    "resident_example": "Each e-file company has its own IRS sending number for test and live use.",
+    "ui_code_rule": "For e-file administration only; never show it on resident or volunteer intake forms.",
+    "banned_ui_patterns": [
+      "ETIN"
+    ],
+    "match_tokens": [
+      "ETIN",
+      "electronic transmitter identification number"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "vita-mef",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Modernized e-File (MeF)",
+    "term_lang": "en",
+    "primary_layer": "Staff, QC & Operations",
+    "canonical_domain": "VITA & Tax Filing",
+    "audience": "staff",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "IRS e-file system that takes tax returns",
+    "resident_definition": "The IRS e-file system that takes e-filed tax forms and sends back an OK or an error code.",
+    "resident_example": "Soon after we send your tax form, the IRS e-file system tells us if it went through.",
+    "ui_code_rule": "Turn IRS e-file reject codes into plain steps for the resident, for example a birth date that does not match the SSN or a missing Form 1095-A.",
+    "banned_ui_patterns": [
+      "MeF XML reject"
+    ],
+    "match_tokens": [
+      "Modernized e-File",
+      "MeF"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "vita-irc-7216-consent",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "IRC Section 7216 Consent (Use vs. Disclosure)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "VITA & Tax Filing",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "choice to let a tax site use or share tax info for other help",
+    "resident_definition": "Optional forms asking if a tax site may use or share your tax data to check benefits like SNAP. Saying no never blocks free tax filing.",
+    "resident_example": "You can file your taxes for free whether you sign or skip the choice to check food or health help.",
+    "ui_code_rule": "Say 'choice to let a tax site use or share tax info for other help'. Never put 7216 consent boxes on the same page or button as the Form 8879 e-file signature or the terms of service.",
+    "banned_ui_patterns": [
+      "bundled 7216 checkbox",
+      "mandatory 7216"
+    ],
+    "match_tokens": [
+      "7216 consent",
+      "Section 7216"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "vita-form-8879",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "IRS Form 8879 (e-File Signature Authorization)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "VITA & Tax Filing",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "form you sign to let the site e-file your finished return",
+    "resident_definition": "The IRS form you sign after you check your income, tax, and refund lines. It lets the site e-file your form.",
+    "resident_example": "Check your income and refund lines first. Then sign Form 8879 so we can send your tax form.",
+    "ui_code_rule": "Keep 'Form 8879' and explain it as 'form you sign to let the site e-file your finished return'. Show it on its own step after quality review, with the exact AGI, total tax, and refund or amount owed.",
+    "banned_ui_patterns": [
+      "pre-signed 8879",
+      "combined 8879 and 7216"
+    ],
+    "match_tokens": [
+      "Form 8879"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "vita-ip-pin",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Identity Protection PIN (IP PIN)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "VITA & Tax Filing",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "six-digit IRS safety code that blocks tax ID theft",
+    "resident_definition": "A six-digit code from the IRS. If you have one, it must go on your tax form.",
+    "resident_example": "Have a six-digit IRS safety PIN? Bring it so your tax form goes through.",
+    "ui_code_rule": "Keep 'IP PIN' and explain it as 'six-digit IRS safety code that blocks tax ID theft'. Tell it apart from the five-digit e-file signature PIN.",
+    "banned_ui_patterns": [
+      "confuse IP PIN with signature PIN"
+    ],
+    "match_tokens": [
+      "Identity Protection PIN",
+      "IP PIN"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "vita-refund-anticipation",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Refund Anticipation Loan / Check (RAL / RAC)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "VITA & Tax Filing",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "high-fee tax store loan or check that takes part of your refund",
+    "resident_definition": "Paid tax-store loans or checks that take fees from your refund instead of sending it all to you.",
+    "resident_example": "Free VITA sites never sell fee loans. Pick free direct deposit to keep every dollar of your refund.",
+    "ui_code_rule": "Say 'high-fee tax store loan or check that takes part of your refund', and point unbanked filers to low-cost bank accounts or split refunds.",
+    "banned_ui_patterns": [
+      "instant refund advance"
+    ],
+    "match_tokens": [
+      "refund anticipation"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "vita-direct-deposit",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Direct Deposit",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "VITA & Tax Filing",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "sending your refund or help straight to your bank",
+    "resident_definition": "Sending all your refund or benefit cash straight to your bank or card with your bank numbers. It beats mail.",
+    "resident_example": "Check your nine-digit bank code and account number twice so your money lands in your bank.",
+    "ui_code_rule": "Keep 'direct deposit' and explain it as 'sending your refund or help straight to your bank'. Show a check picture that marks the routing and account numbers, and warn people not to enter a debit card number.",
+    "banned_ui_patterns": [
+      "ACH disbursement routing"
+    ],
+    "match_tokens": [
+      "direct deposit"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "style-promissory-note",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Promissory Note",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "written promise to pay back money",
+    "resident_definition": "Write 'written promise to pay back money' on forms and letters.",
+    "resident_example": "Sign a written promise to pay back the loan over time.",
+    "ui_code_rule": "Write 'written promise to pay back money' instead of 'promissory note' in letters and on screens.",
+    "banned_ui_patterns": [
+      "promissory note"
+    ],
+    "match_tokens": [
+      "promissory note"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "written promise to pay back money"
+  },
+  {
+    "entry_id": "style-utilize",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Utilize",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "use",
+    "resident_definition": "Write the short word 'use' in all letters and forms.",
+    "resident_example": "Use your EBT card at food stores and farm stands.",
+    "ui_code_rule": "Write 'use' instead of 'utilize' or 'utilization'. Keep 'utilization review', a health plan term.",
+    "banned_ui_patterns": [
+      "utilize",
+      "utilization",
+      "utilizing"
+    ],
+    "match_tokens": [
+      "utilize",
+      "utilization",
+      "utilizing"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "use"
+  },
+  {
+    "entry_id": "style-facilitate",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Facilitate",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "help or make easier",
+    "resident_definition": "Write clear verbs like 'help', 'guide', or 'speed up' instead of 'facilitate'.",
+    "resident_example": "Wage data checks help us renew your case faster.",
+    "ui_code_rule": "Write 'help' instead of 'facilitate'. 'Guide' or 'speed up' also work.",
+    "banned_ui_patterns": [
+      "facilitate",
+      "facilitates",
+      "facilitating"
+    ],
+    "match_tokens": [
+      "facilitate",
+      "facilitates",
+      "facilitating"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "help",
+    "checker_advice": "Say 'help' with a person ('help you apply') or 'make easier' with a thing ('make it easier to get care')."
+  },
+  {
+    "entry_id": "style-demonstrate",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Demonstrate",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "show or prove",
+    "resident_definition": "Write 'show' or 'prove' instead of long words in letters.",
+    "resident_example": "Send one utility bill to show where you live.",
+    "ui_code_rule": "Write 'show' instead of 'demonstrate'. 'Prove' also works when proof is needed.",
+    "banned_ui_patterns": [
+      "demonstrate",
+      "demonstrates"
+    ],
+    "match_tokens": [
+      "demonstrate",
+      "demonstrates"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "show"
+  },
+  {
+    "entry_id": "style-assistance",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Assistance (General Prose)",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "help or benefits",
+    "resident_definition": "Outside program names, write 'help' or 'benefits' in plain text.",
+    "resident_example": "Apply online to get help paying your winter heat bill.",
+    "ui_code_rule": "Write 'help' in buttons and sentences, but keep official program names as they are.",
+    "banned_ui_patterns": [
+      "obtain assistance",
+      "render assistance"
+    ],
+    "match_tokens": [
+      "render assistance",
+      "obtain assistance"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "help"
+  },
+  {
+    "entry_id": "style-eligible",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Eligible / Eligibility (Resident Copy)",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "qualify or can get",
+    "resident_definition": "Write active words like 'you qualify' or 'you can get' in plain copy.",
+    "resident_example": "Answer five quick questions to see what benefits you can get.",
+    "ui_code_rule": "Write 'qualify' or 'can get', as in 'See what you qualify for', instead of 'eligible'.",
+    "banned_ui_patterns": [
+      "assess eligibility",
+      "establish eligibility"
+    ],
+    "match_tokens": [
+      "assess eligibility",
+      "establish eligibility"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "qualify"
+  },
+  {
+    "entry_id": "style-documentation",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Documentation",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "proof or papers",
+    "resident_definition": "Write 'proof' or name the exact papers accepted, like a pay stub or ID.",
+    "resident_example": "Send proof of last month's pay, such as one pay stub.",
+    "ui_code_rule": "Write 'proof' or name the exact papers instead of 'documentation'.",
+    "banned_ui_patterns": [
+      "documentation"
+    ],
+    "match_tokens": [
+      "documentation"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "proof",
+    "checker_advice": "Say 'proof' or name the papers, such as a pay stub. Before another noun, as in 'documentation team', reword the phrase."
+  },
+  {
+    "entry_id": "style-pursuant-to",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Pursuant to",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "under the rule",
+    "resident_definition": "Write 'under' when you name a law or rule.",
+    "resident_example": "Under SNAP rule 7 CFR 273.13, we sent this letter before changing your case.",
+    "ui_code_rule": "Write 'under' instead of 'pursuant to', and keep the citation exactly as it is.",
+    "banned_ui_patterns": [
+      "pursuant to"
+    ],
+    "match_tokens": [
+      "pursuant to"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "under"
+  },
+  {
+    "entry_id": "style-subsequent-to",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Subsequent / Subsequent to",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "next or after",
+    "resident_definition": "Write 'next', 'later', or 'after' in letters and forms.",
+    "resident_example": "Report any new job pay you get after your phone call.",
+    "ui_code_rule": "Write 'after' instead of 'subsequent to'. 'Later' or 'next' also work.",
+    "banned_ui_patterns": [
+      "subsequent to",
+      "subsequent"
+    ],
+    "match_tokens": [
+      "subsequent to",
+      "subsequent"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "after"
+  },
+  {
+    "entry_id": "style-prior-to",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Prior to",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "before a date or step",
+    "resident_definition": "Write 'before' for dates and steps, but keep the health plan phrase 'prior authorization'.",
+    "resident_example": "Send your renewal form before May 15.",
+    "ui_code_rule": "Write 'before' instead of 'prior to' in letters and on screens. The checker suggests this swap.",
+    "banned_ui_patterns": [
+      "prior to"
+    ],
+    "match_tokens": [
+      "prior to"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "before"
+  },
+  {
+    "entry_id": "style-in-lieu-of",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "In lieu of",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "instead of",
+    "resident_definition": "Write 'instead of' in every letter and form.",
+    "resident_example": "You can send a signed boss note instead of pay stubs.",
+    "ui_code_rule": "Write 'instead of' in place of 'in lieu of'.",
+    "banned_ui_patterns": [
+      "in lieu of"
+    ],
+    "match_tokens": [
+      "in lieu of"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "instead of"
+  },
+  {
+    "entry_id": "style-remuneration",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Remuneration",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "pay or wages",
+    "resident_definition": "Write 'pay' or 'wages' so every worker knows what to report.",
+    "resident_example": "Report cash pay, tips, and job wages.",
+    "ui_code_rule": "Write 'pay' instead of 'remuneration'. 'Wages' also works.",
+    "banned_ui_patterns": [
+      "remuneration"
+    ],
+    "match_tokens": [
+      "remuneration"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "pay"
+  },
+  {
+    "entry_id": "style-expenditure",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Expenditure",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "cost or bills",
+    "resident_definition": "Write 'cost', 'bill', or 'spending' on forms and screens.",
+    "resident_example": "List the monthly medical bills you pay out of pocket.",
+    "ui_code_rule": "Write 'cost' instead of 'expenditure'. 'Bill' or 'spending' also work. Keep 'tax expenditure' when that is the exact term.",
+    "banned_ui_patterns": [
+      "expenditure",
+      "expenditures"
+    ],
+    "match_tokens": [
+      "expenditure",
+      "expenditures"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "cost"
+  },
+  {
+    "entry_id": "style-initiate",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Initiate",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "start or begin",
+    "resident_definition": "Write 'start' or 'begin' on buttons and letters.",
+    "resident_example": "Start your form today to lock in your start date.",
+    "ui_code_rule": "Write 'start' instead of 'initiate' or 'commence'. 'Begin' also works.",
+    "banned_ui_patterns": [
+      "initiate",
+      "initiates",
+      "initiating",
+      "commence",
+      "commences",
+      "commencing"
+    ],
+    "match_tokens": [
+      "initiate",
+      "initiates",
+      "initiating",
+      "commence",
+      "commences",
+      "commencing"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "start"
+  },
+  {
+    "entry_id": "style-terminate",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Terminate / Termination",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "end or stop",
+    "resident_definition": "Write 'end' or 'stop' so letters stay clear and direct.",
+    "resident_example": "Your food benefits will stop on June 30 unless you renew.",
+    "ui_code_rule": "Write 'end' instead of 'terminate' or 'termination' in resident letters. 'Stop' also works.",
+    "banned_ui_patterns": [
+      "terminate",
+      "termination",
+      "terminated"
+    ],
+    "match_tokens": [
+      "terminate",
+      "termination",
+      "terminated"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "end",
+    "checker_advice": "If help stops, say 'end' or 'stop'. For a job, say 'fired' or 'let go' only if that is what happened. For a pregnancy or a court order, keep the legal word."
+  },
+  {
+    "entry_id": "style-furnish",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Furnish",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "send or give",
+    "resident_definition": "Write 'send' or 'give' when asking people for papers.",
+    "resident_example": "Send us one rent receipt or lease page.",
+    "ui_code_rule": "Write 'send' instead of 'furnish', except in housing phrases like 'furnished apartment'. 'Give' also works.",
+    "banned_ui_patterns": [
+      "furnish"
+    ],
+    "match_tokens": [
+      "furnish"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "send",
+    "checker_advice": "Say 'send' for papers and 'give' for facts or answers. Keep 'furnished' for a home that comes with furniture."
+  },
+  {
+    "entry_id": "style-promulgate",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Promulgate",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "issue or publish",
+    "resident_definition": "Write 'issue' or 'put out' when talking about new rules.",
+    "resident_example": "Read the new food help rules put out by our office.",
+    "ui_code_rule": "Write 'issue' instead of 'promulgate'. 'Publish' also works.",
+    "banned_ui_patterns": [
+      "promulgate",
+      "promulgated"
+    ],
+    "match_tokens": [
+      "promulgate",
+      "promulgated"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "issue"
+  },
+  {
+    "entry_id": "style-commensurate",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Commensurate",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "matching or equal to",
+    "resident_definition": "Write 'matching' or 'equal to' in plain sentences.",
+    "resident_example": "You pay a small child care copay matching your family income.",
+    "ui_code_rule": "Write 'matching' instead of 'commensurate'. 'Equal to' also works.",
+    "banned_ui_patterns": [
+      "commensurate"
+    ],
+    "match_tokens": [
+      "commensurate"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "matching"
+  },
+  {
+    "entry_id": "style-mandatory",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Mandatory",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "required or must",
+    "resident_definition": "Write 'required' or 'you must' for steps the law requires.",
+    "resident_example": "You must finish a phone or in-person call to complete your SNAP case.",
+    "ui_code_rule": "Write 'required' or 'you must' instead of 'mandatory', and 'must' instead of 'shall'.",
+    "banned_ui_patterns": [
+      "mandatory",
+      "shall"
+    ],
+    "match_tokens": [
+      "mandatory"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "required"
+  },
+  {
+    "entry_id": "style-optionally",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Optionally",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "if you choose",
+    "resident_definition": "Write 'if you choose' or 'if you want' for optional fields.",
+    "resident_example": "Add your cell number if you choose to get text alerts.",
+    "ui_code_rule": "Write 'if you choose' instead of 'optionally'.",
+    "banned_ui_patterns": [
+      "optionally"
+    ],
+    "match_tokens": [
+      "optionally"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "if you choose"
+  },
+  {
+    "entry_id": "style-reimbursement",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Reimbursement",
+    "term_lang": "en",
+    "primary_layer": "Plain Writing Substitution",
+    "canonical_domain": "Plain Writing Style",
+    "audience": "resident",
+    "checker_action": "replace_or_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "money paid back to you",
+    "resident_definition": "Write 'money paid back to you' when a program pays back costs.",
+    "resident_example": "Save bus receipts to get money paid back to you for class travel.",
+    "ui_code_rule": "Write 'money paid back to you' when a program pays back a person's costs, but keep terms like 'reimbursement rate'.",
+    "banned_ui_patterns": [
+      "reimbursement"
+    ],
+    "match_tokens": [
+      "reimbursement"
+    ],
+    "search_aliases": [],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01",
+    "checker_suggestion": "money paid back to you"
+  },
+  {
+    "entry_id": "cross-poverty-guidelines",
+    "jurisdiction_code": "US",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Poverty Guidelines (Federal Poverty Level, FPL)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Poverty Guidelines (All Programs)",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "yearly income line set by the U.S. government",
+    "resident_definition": "A yearly income amount that HHS sets by household size. Many programs use a share of it to set their income limits.",
+    "resident_example": "Your program checks your yearly income against this line for a home your size.",
+    "ui_code_rule": "Keep the program's name for the line and explain it as 'yearly income line set by the U.S. government'. Take dollar amounts from the rule values and name the program's own share of the line.",
+    "banned_ui_patterns": [
+      "FPL"
+    ],
+    "match_tokens": [
+      "poverty guidelines",
+      "federal poverty level",
+      "FPL"
+    ],
+    "search_aliases": [
+      "poverty",
+      "poverty line",
+      "poverty level",
+      "income limit",
+      "income limits",
+      "FPL"
+    ],
+    "parameter_refs": [
+      "hhs.poverty_guideline_annual"
+    ],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "pr-pan-benefit",
+    "jurisdiction_code": "US-PR",
+    "replaces_entry_id": "snap-allotment",
+    "verification_status": "verified",
+    "term": "Programa de Asistencia Nutricional (PAN)",
+    "term_lang": "es",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Nutrition Assistance (Puerto Rico)",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "PAN food money each month",
+    "resident_definition": "Puerto Rico's food help program. Money goes on your Family Card each month to buy food.",
+    "resident_example": "Use your Family Card at stores that take it. You can also use it at Family Markets for fresh local food.",
+    "ui_code_rule": "Say 'PAN food money each month' and use the name 'Programa de Asistencia Nutricional (PAN)'; never call Puerto Rico benefits 'SNAP'.",
+    "banned_ui_patterns": [],
+    "match_tokens": [
+      "Programa de Asistencia Nutricional",
+      "Tarjeta de la Familia"
+    ],
+    "search_aliases": [
+      "PAN",
+      "Family Card",
+      "Tarjeta de la Familia",
+      "food stamps",
+      "cupones"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "pa-liheap",
+    "jurisdiction_code": "US-PA",
+    "replaces_entry_id": "liheap-heating-cooling",
+    "verification_status": "verified",
+    "term": "Pennsylvania LIHEAP Cash and Crisis Grants",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "LIHEAP",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "PA grant to help pay heat bills",
+    "resident_definition": "A one-time grant sent to your heat company or fuel seller. Crisis grants help if your heat is off or about to be.",
+    "resident_example": "Apply on COMPASS or at your county assistance office. Have a shut-off notice? Ask about a crisis grant.",
+    "ui_code_rule": "Say 'PA grant to help pay heat bills'. Name both the cash grant and the crisis grant, and say the cash grant is paid to the utility or fuel company.",
+    "banned_ui_patterns": [],
+    "match_tokens": [
+      "LIHEAP Cash Grant",
+      "LIHEAP Crisis Grant"
+    ],
+    "search_aliases": [
+      "COMPASS",
+      "county assistance office",
+      "crisis grant",
+      "cash grant"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "ca-liheap-heap",
+    "jurisdiction_code": "US-CA",
+    "replaces_entry_id": "liheap-heating-cooling",
+    "verification_status": "verified",
+    "term": "California Home Energy Assistance Program (HEAP)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "LIHEAP",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "California help with power and heat bills (HEAP)",
+    "resident_definition": "A one-time payment on your power or gas bill. A local energy office runs it near you.",
+    "resident_example": "Got a shut-off notice? Ask your local energy office about crisis help (ECIP).",
+    "ui_code_rule": "Say 'California help with power and heat bills (HEAP)'. Point people to their local energy agency and name ECIP for shut-off notices.",
+    "banned_ui_patterns": [],
+    "match_tokens": [
+      "Home Energy Assistance Program",
+      "ECIP"
+    ],
+    "search_aliases": [
+      "HEAP",
+      "ECIP",
+      "CSD",
+      "weatherization"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "va-liheap-eap",
+    "jurisdiction_code": "US-VA",
+    "replaces_entry_id": "liheap-heating-cooling",
+    "verification_status": "verified",
+    "term": "Virginia Energy Assistance Program (EAP)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "LIHEAP",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "Virginia heat, cooling, and crisis help (EAP)",
+    "resident_definition": "Help with heat bills, heat crises, and summer cooling bills or AC units.",
+    "resident_example": "Apply on CommonHelp, by phone, or on paper. Each part has its own sign-up dates.",
+    "ui_code_rule": "Say 'Virginia heat, cooling, and crisis help (EAP)'. List Fuel, Crisis, and Cooling Assistance as separate parts with their own dates.",
+    "banned_ui_patterns": [],
+    "match_tokens": [
+      "Virginia Energy Assistance Program",
+      "Cooling Assistance",
+      "Fuel Assistance"
+    ],
+    "search_aliases": [
+      "CommonHelp",
+      "EAP",
+      "fuel assistance",
+      "cooling assistance"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "ut-liheap-heat",
+    "jurisdiction_code": "US-UT",
+    "replaces_entry_id": "liheap-heating-cooling",
+    "verification_status": "verified",
+    "term": "Utah Home Energy Assistance Target (HEAT)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "LIHEAP",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "Utah home heat and power bill help (HEAT)",
+    "resident_definition": "Help with home power and gas bills all year. Local HEAT offices take applications.",
+    "resident_example": "Facing a shut-off? Ask your local HEAT office about crisis help.",
+    "ui_code_rule": "Say 'Utah home heat and power bill help (HEAT)'. Send people to their local HEAT office and list the bills and income proof to bring.",
+    "banned_ui_patterns": [],
+    "match_tokens": [
+      "Home Energy Assistance Target"
+    ],
+    "search_aliases": [
+      "HEAT",
+      "Utah HEAT"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "mi-ser-energy",
+    "jurisdiction_code": "US-MI",
+    "replaces_entry_id": "liheap-crisis-assistance",
+    "verification_status": "verified",
+    "term": "Michigan State Emergency Relief (SER) Energy Services",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "LIHEAP",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "Michigan crisis heat and power help (SER)",
+    "resident_definition": "Help when heat or power is shut off, about to be, or your fuel tank is low. We pay your energy company.",
+    "resident_example": "Have a shut-off notice or past-due bill? Apply for SER right away.",
+    "ui_code_rule": "Say 'Michigan crisis heat and power help (SER)'. Say payment goes to the energy company, not to the household or landlord.",
+    "banned_ui_patterns": [],
+    "match_tokens": [
+      "State Emergency Relief"
+    ],
+    "search_aliases": [
+      "SER",
+      "ERM 301",
+      "MI Bridges"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "pa-ccw",
+    "jurisdiction_code": "US-PA",
+    "replaces_entry_id": "ccdf-subsidy",
+    "verification_status": "verified",
+    "term": "Pennsylvania Child Care Works (CCW)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "CCDF Child Care",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "Pennsylvania Child Care Works pay help",
+    "resident_definition": "Pays all or part of your child care bill while you work or go to school. You may pay a copay.",
+    "resident_example": "Apply on COMPASS or at your county child care help office (ELRC).",
+    "ui_code_rule": "Say 'Pennsylvania Child Care Works pay help'. Name the county Early Learning Resource Center as the office that handles the case.",
+    "banned_ui_patterns": [],
+    "match_tokens": [
+      "Child Care Works",
+      "Early Learning Resource Center"
+    ],
+    "search_aliases": [
+      "CCW",
+      "ELRC",
+      "COMPASS",
+      "daycare help"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "pa-wptc",
+    "jurisdiction_code": "US-PA",
+    "replaces_entry_id": "tax-eitc",
+    "verification_status": "verified",
+    "term": "Working Pennsylvanians Tax Credit (Pennsylvania EITC)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Tax Credits (EITC & CTC)",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "PA cash-back credit added to your federal EITC",
+    "resident_definition": "A Pennsylvania tax credit for people who get the federal EITC. It is a set share of your federal credit. You get it even if you owe no PA tax.",
+    "resident_example": "Claim the EITC on your federal return. Then file a PA-40 with a copy of your federal Form 1040 to get the PA credit too.",
+    "ui_code_rule": "Say 'PA cash-back credit added to your federal EITC'. Tell filers to claim the federal EITC and file a PA-40 with a copy of the federal Form 1040, or upload it on myPATH, and take the share from the rule values.",
+    "banned_ui_patterns": [],
+    "match_tokens": [
+      "Working Pennsylvanians Tax Credit"
+    ],
+    "search_aliases": [
+      "WPTC",
+      "PA EITC",
+      "Pennsylvania EITC",
+      "myPATH",
+      "PA-40"
+    ],
+    "parameter_refs": [
+      "pa.working_pennsylvanians_credit_share"
+    ],
+    "last_verified_date": "2026-12-01"
+  },
+  {
+    "entry_id": "pa-tax-forgiveness",
+    "jurisdiction_code": "US-PA",
+    "replaces_entry_id": null,
+    "verification_status": "verified",
+    "term": "Pennsylvania Tax Forgiveness (PA Schedule SP)",
+    "term_lang": "en",
+    "primary_layer": "Resident & Notice Copy",
+    "canonical_domain": "Tax Credits (EITC & CTC)",
+    "audience": "resident",
+    "checker_action": "keep_and_explain",
+    "program_overview": false,
+    "not_used_in": [],
+    "resident_plain_term": "PA tax help when income is low (Tax Forgiveness)",
+    "resident_definition": "It can lower or wipe out your Pennsylvania income tax if your income is low. It is not an EITC. You claim it on Schedule SP.",
+    "resident_example": "File a PA tax return with Schedule SP. You may also get the federal EITC and the PA EITC.",
+    "ui_code_rule": "Say 'PA tax help when income is low (Tax Forgiveness)', say it is not automatic and is claimed on PA-40 Schedule SP, and do not call it an EITC.",
+    "banned_ui_patterns": [],
+    "match_tokens": [
+      "Tax Forgiveness",
+      "Schedule SP"
+    ],
+    "search_aliases": [
+      "PA Schedule SP",
+      "Schedule SP",
+      "PA-40",
+      "state tax help",
+      "EITC"
+    ],
+    "parameter_refs": [],
+    "last_verified_date": "2026-12-01"
+  }
+]

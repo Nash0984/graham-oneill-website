@@ -8,7 +8,8 @@
     "**/*.test.ts",
     "src/tools/rules-engine/qc-platform",
     "src/tools/rules-engine/qc-platform-rules.js",
-    "src/tools/tax-credits-and-benefits-screening/run-screening.js"
+    "src/tools/tax-credits-and-benefits-screening/run-screening.js",
+    "src/tools/plain-language-public-benefits-glossary/lint_engine.js"
   ],
   "compilerOptions": {
     "noEmit": true,

@@ -372,6 +372,7 @@ test('every page names its menu tab, marks it current, and titles the browser ta
     ['/tools/tax-credits-and-benefits-screening', 'Tools'],
     ['/tools/benefits-by-immigration-status', 'Tools'],
     ['/tools/snap-medical-exemption-form-checker', 'Tools'],
+    ['/tools/plain-language-public-benefits-glossary', 'Tools'],
     ['/writing', 'Writing'],
     ['/resume', 'Resume'],
     ['/contact', 'Contact'],
@@ -797,6 +798,41 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
     const offline = await page.request.get(`${baseURL}/downloads/snap-medical-exemption-form-checker.html`);
     assert.equal(offline.status(), 200);
     assert.doesNotMatch(await offline.text(), /<script/i);
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
+test('the plain language benefits glossary looks up a term and checks a notice by keyboard at phone width', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    await page.goto(`${baseURL}/tools/plain-language-public-benefits-glossary`);
+    await page.getByTestId('input-lookup-search').fill('food stamps');
+    await page.getByTestId('term-snap-program').waitFor();
+    assert.equal(await page.locator('article.glossary-term').first().getAttribute('data-testid'), 'term-snap-program', 'SNAP comes first for food stamps');
+    await page.getByTestId('select-lookup-jurisdiction').selectOption('US-PA');
+    await page.getByTestId('input-lookup-search').fill('eitc');
+    assert.equal(await page.locator('article.glossary-term').first().getAttribute('data-testid'), 'term-pa-wptc', 'Pennsylvania’s credit comes first in Pennsylvania');
+    await page.getByTestId('tab-lookup').focus();
+    await page.keyboard.press('ArrowRight');
+    await page.waitForURL(/\?view=check$/);
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'tab-check', 'the arrow key moves to the next tab');
+    await page.getByTestId('button-sample-notice').focus();
+    await page.keyboard.press('Enter');
+    await page.getByTestId('list-check-findings').waitFor();
+    assert.match(await page.getByTestId('text-check-verdict').textContent(), /Review \d+ warnings/);
+    await page.getByTestId('button-apply-fixes').focus();
+    await page.keyboard.press('Enter');
+    assert.match(await page.getByTestId('input-check-text').inputValue(), /^Under 7 CFR 273\.13/);
+    await page.getByTestId('button-undo-fixes').click();
+    assert.match(await page.getByTestId('input-check-text').inputValue(), /^Pursuant to 7 CFR 273\.13/);
+    await page.goBack();
+    await page.getByTestId('input-lookup-search').waitFor();
+    const offline = await page.request.get(`${baseURL}/downloads/plain-language-public-benefits-glossary.html`);
+    assert.equal(offline.status(), 200);
     assert.deepEqual(errors, []);
   } finally {
     await page.close();

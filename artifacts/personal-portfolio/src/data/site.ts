@@ -30,7 +30,7 @@ export const META = {
   tools: {
     title: 'Tools',
     description:
-      'Run the tax credits and SNAP screening, look up benefits by immigration status, check SNAP medical exemption forms against the federal rule, look up tax and benefit rules with their sources, and watch a quality control review.',
+      'Run the tax credits and SNAP screening, look up benefits by immigration status, check SNAP medical exemption forms against the federal rule, find plain words for benefits terms, look up tax and benefit rules with their sources, and watch a quality control review.',
   },
   taxCreditsAndBenefitsScreening: {
     title: 'Tax credits and SNAP screening',
@@ -46,6 +46,11 @@ export const META = {
     title: 'SNAP medical exemption form checker',
     description:
       'Check a SNAP medical exemption form against the federal rule, one part at a time, and see a one-page model form that follows it.',
+  },
+  plainLanguagePublicBenefitsGlossary: {
+    title: 'Plain language benefits glossary',
+    description:
+      'Find the plain words for a public benefits term and the rule behind it, or check a notice or screen for plain language, each term linked to its source.',
   },
   writing: {
     title: 'Writing and service',
@@ -83,6 +88,7 @@ export const PORTFOLIO_METADATA = {
     '/tools/tax-credits-and-benefits-screening': withSiteTitle(META.taxCreditsAndBenefitsScreening),
     '/tools/benefits-by-immigration-status': withSiteTitle(META.benefitsByImmigrationStatus),
     '/tools/snap-medical-exemption-form-checker': withSiteTitle(META.snapMedicalExemptionFormChecker),
+    '/tools/plain-language-public-benefits-glossary': withSiteTitle(META.plainLanguagePublicBenefitsGlossary),
     '/writing': withSiteTitle(META.writing),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),
