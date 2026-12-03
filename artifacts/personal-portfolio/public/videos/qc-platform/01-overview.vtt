@@ -1,41 +1,45 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:13.633
+00:00:00.000 --> 00:00:16.121
 One connected staff workspace
 Demonstration records; the software-owner view is shown.
 
-00:00:13.633 --> 00:00:22.237
-Start with the casework
-Assigned reviews stay connected to their records and current stage.
+00:00:16.121 --> 00:00:24.677
+Open casework from the side menu
+The pointer follows the menu selection into the real case list.
 
-00:00:22.237 --> 00:00:31.635
-Review the calculation and its evidence
-Agency figures and independent review figures remain distinct.
+00:00:24.677 --> 00:00:36.018
+Scroll through the case list
+A visible mouse-wheel movement reviews the remaining example cases.
 
-00:00:31.635 --> 00:00:40.324
+00:00:36.018 --> 00:00:46.771
+Open a case and its calculation tab
+The case is selected from the list; the calculation tab is opened on screen.
+
+00:00:46.771 --> 00:00:57.291
 Explain the determination
 The reviewer records the reasoning before supervisory review.
 
-00:00:40.324 --> 00:00:50.908
+00:00:57.291 --> 00:01:09.786
 Keep policy and sources close to the work
 The displayed procedure is an example, not an authoritative policy statement.
 
-00:00:50.908 --> 00:00:59.467
+00:01:09.786 --> 00:01:20.203
 Separate review from clearance
 Supervisors receive submitted cases; an empty queue means no case is awaiting clearance yet.
 
-00:00:59.467 --> 00:01:08.112
+00:01:20.203 --> 00:01:30.646
 See quality and performance together
 These are isolated example records, not agency performance statistics.
 
-00:01:08.112 --> 00:01:16.714
+00:01:30.646 --> 00:01:39.703
 Govern AI-assisted work
 Governance is distinct from a human eligibility decision.
 
-00:01:16.714 --> 00:01:25.288
+00:01:39.703 --> 00:01:50.151
 Configure the deployment for the agency
 The actual application is recorded; no alternate mockup is used.
 
-00:01:25.288 --> 00:01:33.800
+00:01:50.151 --> 00:01:58.760
 Keep the activity record
 Recorded fixture activity demonstrates the audit view.

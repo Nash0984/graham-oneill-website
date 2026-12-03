@@ -45,6 +45,7 @@ export function QcPlatformVideos() {
     <section aria-label="QC Platform video walkthroughs">
       <Recording id="01-overview" title="Start here: QC Platform overview" overview />
       <p>Recorded in the current application with isolated example records, not real household information.</p>
+      <p>The overview shows a visible pointer navigating the menus and scrolling through casework.</p>
       <details className="tools-tip">
         <summary>Watch a focused walkthrough</summary>
         <p>

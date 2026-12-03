@@ -3,11 +3,14 @@ QC Platform — overview
 One connected staff workspace
 Demonstration records; the software-owner view is shown.
 
-Start with the casework
-Assigned reviews stay connected to their records and current stage.
+Open casework from the side menu
+The pointer follows the menu selection into the real case list.
 
-Review the calculation and its evidence
-Agency figures and independent review figures remain distinct.
+Scroll through the case list
+A visible mouse-wheel movement reviews the remaining example cases.
+
+Open a case and its calculation tab
+The case is selected from the list; the calculation tab is opened on screen.
 
 Explain the determination
 The reviewer records the reasoning before supervisory review.

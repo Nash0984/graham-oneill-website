@@ -1,13 +1,13 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:10.435
+00:00:00.000 --> 00:00:12.219
 Open the supervisory queue
 This case was submitted by a different reviewer.
 
-00:00:10.435 --> 00:00:17.985
+00:00:12.219 --> 00:00:20.930
 Inspect the submitted work
 The supervisor can return the case with a reason or clear it.
 
-00:00:17.985 --> 00:00:29.680
+00:00:20.930 --> 00:00:32.160
 Freeze the cleared result
 The cleared result is saved under this supervisor, not the reviewer.
