@@ -1,0 +1,31 @@
+QC Platform — overview
+
+One connected staff workspace
+Demonstration records; the software-owner view is shown.
+
+Start with the casework
+Assigned reviews stay connected to their records and current stage.
+
+Review the calculation and its evidence
+Agency figures and independent review figures remain distinct.
+
+Explain the determination
+The reviewer records the reasoning before supervisory review.
+
+Keep policy and sources close to the work
+The displayed procedure is an example, not an authoritative policy statement.
+
+Separate review from clearance
+Supervisors receive submitted cases; an empty queue means no case is awaiting clearance yet.
+
+See quality and performance together
+These are isolated example records, not agency performance statistics.
+
+Govern AI-assisted work
+Governance is distinct from a human eligibility decision.
+
+Configure the deployment for the agency
+The actual application is recorded; no alternate mockup is used.
+
+Keep the activity record
+Recorded fixture activity demonstrates the audit view.

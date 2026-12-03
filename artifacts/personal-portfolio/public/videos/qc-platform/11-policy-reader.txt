@@ -1,0 +1,7 @@
+Policy manual — open and read a source
+
+Open the policy workspace
+The manual and assistant share the same workspace.
+
+Read a source alongside the work
+The loaded review procedure is clearly marked as an example, not program policy.

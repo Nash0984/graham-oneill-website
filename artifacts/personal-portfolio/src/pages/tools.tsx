@@ -1,10 +1,9 @@
 import type { ReactNode } from 'react';
 import { Link } from 'wouter';
 import { ArrowUpRight } from 'lucide-react';
+import { QcPlatformVideos } from './qc-platform-videos';
 import './tools.css';
 
-const VIDEO = `${import.meta.env.BASE_URL}videos/snap-quality-control-review.mp4`;
-const POSTER = `${import.meta.env.BASE_URL}videos/snap-quality-control-review-poster.jpg`;
 const POLICY_MANUAL = 'https://tax-benefits-policy-system.onrender.com';
 const QC_PLATFORM = 'https://qc.appliedpolicysystems.com';
 
@@ -91,12 +90,12 @@ const TOOLS: Tool[] = [
   },
   {
     id: 'tool-qc-review',
-    name: 'SNAP quality control review',
+    name: 'QC Platform',
     href: QC_PLATFORM,
     external: true,
     action: 'Open the review platform',
     testId: 'link-tool-qc-platform-run',
-    answers: 'My SNAP quality control review platform, from a sampled case to the supervisor’s sign-off.',
+    answers: 'Connected case review, policy guidance, quality assurance and agency oversight.',
     forWhom: 'State quality control reviewers, supervisors and payment accuracy teams',
     where: OWN_SITE,
     more: (
@@ -104,36 +103,11 @@ const TOOLS: Tool[] = [
         <details className="tools-tip">
           <summary>Before you open it</summary>
           <p id="tool-qc-platform-note">
-            The cases are fictional, in Example State. Sign in as a QC reviewer, QC supervisor or policy
-            staff. It runs on a free host that sleeps when no one is using it, so the first load can take a minute.
+            This is the actual QC Platform with demonstration records. Staff access requires an authorized
+            account. The first load after a quiet spell may take a minute.
           </p>
         </details>
-        <figure className="tools-recording">
-          <video
-            className="tool-video"
-            controls
-            preload="metadata"
-            playsInline
-            poster={POSTER}
-            width={1280}
-            height={800}
-            aria-describedby="tool-qc-review-recording"
-            data-testid="video-qc-review"
-          >
-            <source src={VIDEO} type="video/mp4" />
-          </video>
-          <figcaption id="tool-qc-review-recording" className="tool-video-note">
-            About 2 minutes, no sound. A fictional Example State case, recorded in a training copy of the platform.
-          </figcaption>
-        </figure>
-        <details className="tools-tip">
-          <summary>What happens in the recording</summary>
-          <p>
-            A QC reviewer signs in, adds a passkey and opens a case a supervisor returned for a wage check. The
-            reviewer checks the income figures, records which pay stubs were used and sends the case to the
-            supervisor again. A QC supervisor signs in, adds a passkey, reads the note and clears the case.
-          </p>
-        </details>
+        <QcPlatformVideos />
       </>
     ),
   },
