@@ -6,7 +6,7 @@ import './tools.css';
 const VIDEO = `${import.meta.env.BASE_URL}videos/snap-quality-control-review.mp4`;
 const POSTER = `${import.meta.env.BASE_URL}videos/snap-quality-control-review-poster.jpg`;
 const POLICY_MANUAL = 'https://tax-benefits-policy-system.onrender.com';
-const QC_PLATFORM = 'https://snap-review.appliedpolicysystems.com';
+const QC_PLATFORM = 'https://qc.appliedpolicysystems.com';
 
 const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
 const OWN_SITE = 'Opens on its own site, on a free host.';
