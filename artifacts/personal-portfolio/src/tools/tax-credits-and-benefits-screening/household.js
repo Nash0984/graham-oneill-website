@@ -29,7 +29,7 @@ export const NUMBER_TYPES = [
 
 export const LIMITS = { maximumPeople: 5, maximumMonths: 12 };
 
-const OVER_HALF_YEAR_MONTHS = 7;
+const MONTHS_IN_YEAR = 12;
 const CHILD_TAX_CREDIT_UNDER_AGE = 17;
 const NO_CHILD_EITC_MINIMUM_AGE = 25;
 const NO_CHILD_EITC_AGE_LIMIT = 65;
@@ -54,24 +54,36 @@ export function checkHouseholdPeople(input) {
     if (!relationship(person.relationship)) throw new RangeError('Choose how each person is related to the filer.');
     if (!Number.isInteger(person.age) || person.age < 0 || person.age > 120) throw new RangeError('Enter each person’s age on December 31, 2026, from 0 to 120.');
     if (!Number.isInteger(person.monthsInHome) || person.monthsInHome < 0 || person.monthsInHome > LIMITS.maximumMonths) throw new RangeError('Enter the months each person lived with the filer, from 0 to 12.');
+    if (person.bornOrDied) {
+      if (!Number.isInteger(person.monthsAlive) || person.monthsAlive < 1 || person.monthsAlive > LIMITS.maximumMonths) throw new RangeError('Enter how many months each person born or who died in 2026 was alive that year, from 1 to 12.');
+      if (person.monthsInHome > person.monthsAlive) throw new RangeError('Months living with the filer cannot be more than the months the person was alive in 2026.');
+    }
     if (!NUMBER_TYPES.some((entry) => entry.id === person.number)) throw new RangeError('Choose which number each person has.');
   }
   return input;
 }
 
 /** The qualifying child tests of 26 U.S.C. 152(c), plus the support test the Earned Income Credit leaves out. */
-function childTests(person, filerAge) {
+function childTests(person, filerAges) {
   const kin = relationship(person.relationship);
-  const ageLimitMet = person.age < filerAge && (person.age < QUALIFYING_CHILD_UNDER_AGE || (person.student && person.age < STUDENT_UNDER_AGE) || person.disabled);
+  // 152(c)(3)(B) treats every age requirement, including "younger than the taxpayer", as met for a disabled person.
+  // Publication 501: on a joint return the child must be younger than either spouse, not both.
+  const youngerThanFiler = person.age < Math.max(...filerAges);
+  const ageLimitMet = person.disabled || (youngerThanFiler && (person.age < QUALIFYING_CHILD_UNDER_AGE || (person.student && person.age < STUDENT_UNDER_AGE)));
+  // Publication 501: a child born or who died during the year counts as living with the filer for more than half
+  // the year when the home was the child's for more than half the time the child was alive.
+  const monthsAlive = person.bornOrDied ? person.monthsAlive : MONTHS_IN_YEAR;
+  const homeMet = person.monthsInHome * 2 > monthsAlive;
   const source = SOURCE.dependentStatute;
   return {
     relationship: test('relationship', 'Is the filer’s child, brother, sister or a descendant of one', kin.child,
       kin.child ? kin.label : `${kin.label}: not a relationship the child test accepts`, cite(source, '152(c)(2)')),
-    home: test('home', 'Lived with the filer in the United States for more than half the year', person.monthsInHome >= OVER_HALF_YEAR_MONTHS,
-      `${person.monthsInHome} of 12 months; more than half means 7 or more`, cite(source, '152(c)(1)(B); 32(c)(3)(C)')),
+    home: test('home', 'Lived with the filer in the United States for more than half the year', homeMet,
+      person.bornOrDied ? `${person.monthsInHome} of the ${monthsAlive} months alive in 2026; more than half the months alive counts for a child born or who died during the year`
+        : `${person.monthsInHome} of 12 months; more than half means 7 or more`, cite(source, '152(c)(1)(B); 32(c)(3)(C); Publication 501, death or birth of child')),
     age: test('age', 'Is younger than the filer, and under 19, or a student under 24, or permanently and totally disabled', ageLimitMet,
-      `Age ${person.age} on December 31, 2026${person.student ? ', full-time student' : ''}${person.disabled ? ', permanently and totally disabled' : ''}; the filer is ${filerAge}`,
-      cite(source, '152(c)(3)')),
+      `Age ${person.age} on December 31, 2026${person.student ? ', full-time student' : ''}${person.disabled ? ', permanently and totally disabled' : ''}; the filer is ${filerAges.join(' and the spouse is ')}`,
+      cite(source, '152(c)(3); Publication 501, age test')),
     support: test('support', 'Did not pay for more than half of their own support', !person.paysOwnSupport,
       person.paysOwnSupport ? 'Paid more than half of their own support' : 'Did not pay more than half of their own support', cite(source, '152(c)(1)(D)')),
     jointReturn: test('jointReturn', 'Is not filing a joint return, other than only to claim a refund', !person.filesJoint,
@@ -92,7 +104,7 @@ export function evaluateHousehold(input) {
   const filerNumberForChildCredit = tinWorks(taxpayer.number) || (married && tinWorks(spouse.number));
 
   const evaluated = people.map((person, index) => {
-    const tests = childTests(person, taxpayer.age);
+    const tests = childTests(person, married ? [taxpayer.age, spouse.age] : [taxpayer.age]);
     const kinAndHome = tests.relationship.pass && tests.home.pass && tests.age.pass && tests.jointReturn.pass;
     const qualifyingChild = kinAndHome && tests.support.pass;
     const livesInNeighbor = Boolean(person.citizenOrResident);
@@ -165,7 +177,7 @@ export function evaluateHousehold(input) {
     eicChildren,
     ctcChildren,
     otherDependents,
-    householdChildren: evaluated.filter((entry) => people[entry.index].monthsInHome >= OVER_HALF_YEAR_MONTHS).length,
+    householdChildren: evaluated.filter((entry) => entry.tests.home.pass).length,
     earnedCreditOpen,
     childCreditOpen: ctcChildren > 0 || otherDependents > 0,
     notes,
