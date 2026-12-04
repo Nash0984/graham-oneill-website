@@ -1,29 +1,33 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:14.574
+00:00:00.000 --> 00:00:02.350
+Quality assurance and follow-up workspaces
+Fictional cases in a test copy, seen as the software owner.
+
+00:00:02.350 --> 00:00:12.150
 QA reviews
-Workspace tour • software-owner access • example data only
+Checks of cases outside the QC sample, kept apart from QC counts.
 
-00:00:14.574 --> 00:00:24.158
+00:00:12.150 --> 00:00:21.774
 QA follow-up
-Workspace tour • software-owner access • example data only
+Errors that quality assurance found, who must fix them and how often.
 
-00:00:24.158 --> 00:00:33.734
+00:00:21.774 --> 00:00:31.358
 Document checks
-Workspace tour • software-owner access • example data only
+Measure document checks and set income verification rules.
 
-00:00:33.734 --> 00:00:43.306
+00:00:31.358 --> 00:00:40.934
 Post-QA audits
-Workspace tour • software-owner access • example data only
+A second check of finished QC reviews, with a score and a result.
 
-00:00:43.306 --> 00:00:52.867
+00:00:40.934 --> 00:00:50.506
 Independent assurance
-Workspace tour • software-owner access • example data only
+Rule sources and recorded evidence, without case records.
 
-00:00:52.867 --> 00:01:03.778
+00:00:50.506 --> 00:01:00.067
 Flagged cases
-Workspace tour • software-owner access • example data only
+Cases likely to have an error, listed before they reach QC.
 
-00:01:03.778 --> 00:01:12.080
+00:01:00.067 --> 00:01:12.080
 Corrective actions
-Workspace tour • software-owner access • example data only
+Plans that come from final results. They cannot change a finding.

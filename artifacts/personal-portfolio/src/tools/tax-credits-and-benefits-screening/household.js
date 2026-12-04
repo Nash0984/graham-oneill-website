@@ -85,7 +85,7 @@ function childTests(person, filerAges) {
       `Age ${person.age} on December 31, 2026${person.student ? ', full-time student' : ''}${person.disabled ? ', permanently and totally disabled' : ''}; the filer is ${filerAges.join(' and the spouse is ')}`,
       cite(source, '152(c)(3); Publication 501, age test')),
     support: test('support', 'Did not pay for more than half of their own support', !person.paysOwnSupport,
-      person.paysOwnSupport ? 'Paid more than half of their own support' : 'Did not pay more than half of their own support', cite(source, '152(c)(1)(D)')),
+      person.paysOwnSupport ? 'They paid more than half of their own support' : 'The filer or others paid at least half of it', cite(source, '152(c)(1)(D)')),
     jointReturn: test('jointReturn', 'Is not filing a joint return, other than only to claim a refund', !person.filesJoint,
       person.filesJoint ? 'Files a joint return to do more than claim a refund' : 'No joint return', cite(source, '152(c)(1)(E)')),
   };
@@ -135,10 +135,10 @@ export function evaluateHousehold(input) {
     const otherDependent = dependentChild && !ctcChild;
 
     let outcome;
-    if (ctcChild) outcome = `Child Tax Credit: $2,200. ${eicChild ? 'Counts for the Earned Income Credit.' : 'Does not count for the Earned Income Credit; see the tests.'}`;
-    else if (otherDependent) outcome = `Credit for other dependents: $500. ${eicChild ? 'Counts for the Earned Income Credit.' : 'Does not count for the Earned Income Credit; see the tests.'}`;
-    else if (!qualifyingChild) outcome = 'Not a qualifying child. May be a qualifying relative, which this screen does not work out';
-    else outcome = 'No credit from this person';
+    if (ctcChild) outcome = `Child Tax Credit: $2,200. ${eicChild ? 'Counts for the Earned Income Tax Credit.' : 'Does not count for the Earned Income Tax Credit; see the tests.'}`;
+    else if (otherDependent) outcome = `Credit for other dependents: $500. ${eicChild ? 'Counts for the Earned Income Tax Credit.' : 'Does not count for the Earned Income Tax Credit; see the tests.'}`;
+    else if (!qualifyingChild) outcome = 'Not a qualifying child. May be a qualifying relative, which this screen does not work out.';
+    else outcome = 'No credit from this person.';
     if (!qualifyingChild && relationship(person.relationship).child === false) notes.push(`Person ${index + 1}: a qualifying relative needs their income and the support the filer gave, which this screen does not ask.`);
     if (!qualifyingChild && relationship(person.relationship).child === true && tests.age.pass === false) notes.push(`Person ${index + 1}: too old or not younger than the filer for the qualifying child test. They may still be a qualifying relative, which this screen does not work out.`);
 
@@ -155,7 +155,7 @@ export function evaluateHousehold(input) {
   const childlessAgeOk = filerAgeInRange(taxpayer) || (married && filerAgeInRange(spouse));
   const earnedCreditOpen = filerNumbersWork && (hasEicStatutoryChild ? eicChildren > 0 : childlessAgeOk);
   if (hasEicStatutoryChild && eicChildren === 0) {
-    notes.push('A child who passes the qualifying child tests but has no Social Security number valid for work cannot be counted for the Earned Income Credit. The no-child credit is only for a filer with no qualifying child (26 U.S.C. 32(c)(1)(A)(ii)), so no Earned Income Credit is shown.');
+    notes.push('A child who passes the qualifying child tests but has no Social Security number valid for work cannot be counted for the Earned Income Tax Credit. The no-child credit is only for a filer with no qualifying child (26 U.S.C. 32(c)(1)(A)(ii)), so no Earned Income Tax Credit is shown.');
   }
 
   const filingStatuses = [

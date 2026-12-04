@@ -1,33 +1,37 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:14.535
+00:00:00.000 --> 00:00:02.303
+Performance and reporting workspaces
+Fictional cases in a test copy, seen as the software owner.
+
+00:00:02.303 --> 00:00:12.103
 QC summary
-Workspace tour • software-owner access • example data only
+Review progress, near deadlines and where errors occur.
 
-00:00:14.535 --> 00:00:24.113
+00:00:12.103 --> 00:00:21.735
 Timeliness
-Workspace tour • software-owner access • example data only
+Each case is due 115 days after its sample month ends.
 
-00:00:24.113 --> 00:00:33.679
+00:00:21.735 --> 00:00:31.313
 Payment error rate
-Workspace tour • software-owner access • example data only
+The jurisdiction’s own error rate from its QC sample.
 
-00:00:33.679 --> 00:00:44.590
+00:00:31.313 --> 00:00:40.879
 Error results
-Workspace tour • software-owner access • example data only
+Results appear here after the first review is cleared.
 
-00:00:44.590 --> 00:00:54.148
-Findings for my work
-Workspace tour • software-owner access • example data only
+00:00:40.879 --> 00:00:51.790
+Agency findings
+QC findings across this agency.
 
-00:00:54.148 --> 00:01:03.729
+00:00:51.790 --> 00:01:01.348
 Reviewer reports
-Workspace tour • software-owner access • example data only
+Reviewer work for the dates you choose.
 
-00:01:03.729 --> 00:01:14.641
+00:01:01.348 --> 00:01:10.929
 Unit workload
-Workspace tour • software-owner access • example data only
+Workload only, so no one is rewarded for finding fewer errors.
 
-00:01:14.641 --> 00:01:23.040
+00:01:10.929 --> 00:01:23.040
 Federal upload file
-Workspace tour • software-owner access • example data only
+Builds the file of cleared cases sent to the federal QC system.

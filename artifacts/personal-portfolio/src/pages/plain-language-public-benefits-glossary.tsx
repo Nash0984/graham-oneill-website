@@ -209,7 +209,7 @@ function Lookup({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
           <nav className="glossary-jump" aria-labelledby="glossary-jump-title">
             <h2 id="glossary-jump-title" className="sr-only">Programs</h2>
             <ul>
-              {groups.map((group) => <li key={group.name}><a href={`#program-${PROGRAMS.indexOf(group.name)}`}>{programLabel(group.name)} ({group.terms.length})</a></li>)}
+              {groups.map((group) => <li key={group.name}><a href={`#program-${PROGRAMS.indexOf(group.name)}`}>{programLabel(group.name)}</a>, {plural(group.terms.length, 'term', 'terms')}</li>)}
             </ul>
           </nav>
         )}

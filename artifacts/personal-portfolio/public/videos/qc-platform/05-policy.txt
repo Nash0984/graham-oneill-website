@@ -1,13 +1,16 @@
 Policy, guidance and training workspaces
 
-Policy manual
-Workspace tour • software-owner access • example data only
+Policy, guidance and training workspaces
+Fictional cases in a test copy, seen as the software owner.
+
+Living policy manual
+Read policy, ask questions and see the rules QC uses.
 
 Rules and sources
-Workspace tour • software-owner access • example data only
+Every rule the review uses, its source and how far it has been checked.
 
 Training
-Workspace tour • software-owner access • example data only
+Lessons on reviewing cases correctly.
 
 How it works
-Workspace tour • software-owner access • example data only
+Who decides what, and the public rule behind each duty.

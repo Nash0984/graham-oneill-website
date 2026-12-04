@@ -40,7 +40,7 @@ export const META = {
   benefitsByImmigrationStatus: {
     title: 'Benefits by immigration status',
     description:
-      'Find the code on a green card, I-94 or work permit and see which of 18 federal benefits that status opens since H.R. 1, each answer linked to its law.',
+      'Find the code on a green card, I-94 or work permit and see which of 18 federal programs that status opens since H.R. 1, each answer linked to its law.',
   },
   snapMedicalExemptionFormChecker: {
     title: 'SNAP medical exemption form checker',

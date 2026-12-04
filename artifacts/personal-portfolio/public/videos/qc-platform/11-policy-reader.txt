@@ -1,7 +1,7 @@
-Policy manual — open and read a source
+Policy manual: open and read a source
 
-Open the policy workspace
-The manual and assistant share the same workspace.
+Open the policy manual
+Ask about policy or open the policy reader.
 
-Read a source alongside the work
-The loaded review procedure is clearly marked as an example, not program policy.
+Read a source
+Each rule stays linked to the manual section it came from.

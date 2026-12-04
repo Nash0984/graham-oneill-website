@@ -1,17 +1,17 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:15.093
-Review the prepared case
-Example field investigation and calculations were prepared before recording.
+00:00:00.000 --> 00:00:13.063
+Open an assigned case
+Signed in as a QC reviewer, who sees only their own cases.
 
-00:00:15.093 --> 00:00:23.825
-Document the review
-Record a clear explanation of the evidence and determination.
+00:00:13.063 --> 00:00:21.793
+Open the narrative
+The reviewer explains the evidence and the result.
 
-00:00:23.825 --> 00:00:32.682
-Save the reasoning with the case
-The browser edit has persisted in the case record.
+00:00:21.793 --> 00:00:30.525
+Write the narrative
+It saves when the reviewer leaves the box.
 
-00:00:32.682 --> 00:00:43.840
-Send the case for supervisory review
-The saved stage is now Supervisory review; clearance has not yet occurred.
+00:00:30.525 --> 00:00:43.840
+Send the case to a supervisor
+The case is locked until a supervisor clears it or returns it.

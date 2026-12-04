@@ -98,7 +98,7 @@
       "name": "Diagnosis",
       "paragraph": "(c)(2)(iii)",
       "rule": "The statement says only that the person “is physically or mentally unfit for employment.” It asks for no diagnosis.",
-      "plain": "The rule does not ask for a diagnosis. The person who signs only says the person can’t work.",
+      "plain": "The doctor or other signer only says the person can’t work.",
       "ask": {
         "question": "Does the form ask for a diagnosis?",
         "hint": "Look for diagnosis, condition, prognosis or a medical code. If the form doesn’t say it’s optional, pick the first answer.",
