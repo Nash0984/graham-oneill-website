@@ -8,6 +8,9 @@ export interface PersonInput {
   relationship: RelationshipId;
   age: number;
   monthsInHome: number;
+  /** Born or died during the year: the home counts for more than half the months the person was alive. */
+  bornOrDied?: boolean;
+  monthsAlive?: number;
   number: NumberTypeId;
   citizenOrResident: boolean;
   student: boolean;

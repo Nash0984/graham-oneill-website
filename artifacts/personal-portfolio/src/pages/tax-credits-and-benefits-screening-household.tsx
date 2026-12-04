@@ -23,6 +23,8 @@ export interface PersonAnswers {
   relationship: RelationshipId | '';
   age: string;
   monthsInHome: string;
+  bornOrDied: boolean;
+  monthsAlive: string;
   number: NumberTypeId | '';
   citizenOrResident: boolean;
   student: boolean;
@@ -44,7 +46,7 @@ export interface HouseholdAnswers {
 export type HouseholdErrors = Partial<Record<string, string>>;
 
 export const BLANK_PERSON: PersonAnswers = {
-  relationship: '', age: '', monthsInHome: '12', number: '', citizenOrResident: true,
+  relationship: '', age: '', monthsInHome: '12', bornOrDied: false, monthsAlive: '', number: '', citizenOrResident: true,
   student: false, disabled: false, paysOwnSupport: false, filesJoint: false, marriedAtYearEnd: false,
 };
 export const BLANK_HOUSEHOLD: HouseholdAnswers = {
@@ -83,6 +85,13 @@ export function householdProblems(answers: HouseholdAnswers): HouseholdErrors {
     if (!MONTHS_TEXT.test(person.monthsInHome) || Number(person.monthsInHome) > HOUSEHOLD_LIMITS.maximumMonths) {
       errors[`person-${index}-monthsInHome`] = `Person ${index + 1}: enter the months they lived with the filer, from 0 to 12.`;
     }
+    if (person.bornOrDied) {
+      if (!MONTHS_TEXT.test(person.monthsAlive) || Number(person.monthsAlive) < 1 || Number(person.monthsAlive) > HOUSEHOLD_LIMITS.maximumMonths) {
+        errors[`person-${index}-monthsAlive`] = `Person ${index + 1}: enter the months they were alive in ${TAX_YEAR}, from 1 to 12.`;
+      } else if (Number(person.monthsInHome) > Number(person.monthsAlive)) {
+        errors[`person-${index}-monthsInHome`] = `Person ${index + 1}: months with the filer cannot be more than the ${person.monthsAlive} months they were alive.`;
+      }
+    }
     if (person.number === '') errors[`person-${index}-number`] = `Person ${index + 1}: choose which number they have.`;
   });
   return errors;
@@ -102,6 +111,7 @@ export function householdInput(answers: HouseholdAnswers): HouseholdInput | null
       relationship: person.relationship as RelationshipId,
       age: readAge(person.age, MAXIMUM_AGE) ?? 0,
       monthsInHome: Number(person.monthsInHome),
+      ...(person.bornOrDied ? { bornOrDied: true, monthsAlive: Number(person.monthsAlive) } : {}),
       number: person.number as NumberTypeId,
       citizenOrResident: person.citizenOrResident,
       student: person.student,
@@ -275,6 +285,14 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
               <Field id={key('monthsInHome')} label="Months they lived with the filer in 2026" hint="From 0 to 12. More than half the year means 7 or more." error={errors[`person-${index}-monthsInHome`]}>
                 <NumberInput id={key('monthsInHome')} hint value={person.monthsInHome} error={errors[`person-${index}-monthsInHome`]} onChange={(monthsInHome) => { setPerson(index, { monthsInHome }); }} />
               </Field>
+              <div className="screener-checks">
+                <Check id={key('bornOrDied')} label={`Was born or died in ${TAX_YEAR}`} checked={person.bornOrDied} onChange={(bornOrDied) => { setPerson(index, { bornOrDied }); }} />
+              </div>
+              {person.bornOrDied ? (
+                <Field id={key('monthsAlive')} label={`Months they were alive in ${TAX_YEAR}`} hint="From 1 to 12. Their home counts as more than half the year if it was the filer’s home for more than half of these months." error={errors[`person-${index}-monthsAlive`]}>
+                  <NumberInput id={key('monthsAlive')} hint value={person.monthsAlive} error={errors[`person-${index}-monthsAlive`]} onChange={(monthsAlive) => { setPerson(index, { monthsAlive }); }} />
+                </Field>
+              ) : null}
               <Field id={key('number')} label="Their number" hint="A child needs a Social Security number valid for work to count for the Earned Income Credit and the Child Tax Credit." error={errors[`person-${index}-number`]}>
                 <NumberSelect id={key('number')} value={person.number} error={errors[`person-${index}-number`]} onChange={(number) => { setPerson(index, { number }); }} />
               </Field>

@@ -167,3 +167,33 @@ test('a household table with 2 children under 17 gives the same return as a plai
   const fromCount = taxReturn({ filingStatus: 'head_of_household', children: 2, wagesCents: 2_220_000, withheldCents: 0, rentCents: 0, childCareCents: 0 });
   for (const key of ['taxableCents', 'taxCents', 'eitcCents', 'childCreditUsedCents', 'refundableChildCreditCents', 'refundCents']) assert.equal(fromTable[key], fromCount[key], key);
 });
+
+// Source check, 2026-12-04. 26 U.S.C. 152(c)(3)(B) treats the age requirements, including "younger than the
+// taxpayer", as met for a permanently and totally disabled individual. IRS Publication 501 says a child who is
+// not disabled must be younger than the filer, or younger than either spouse on a joint return, and that a child
+// born or who died during the year lived with the filer more than half the year if the filer's home was the
+// child's home more than half the time the child was alive.
+test('152(c)(3)(B): a permanently and totally disabled child qualifies even when older than the filer', () => {
+  const older = evaluateHousehold(household([child({ age: 40, disabled: true })], { taxpayer: filer({ age: 34 }) }));
+  assert.equal(older.people[0].qualifyingChild, true);
+  assert.equal(older.people[0].tests.age.pass, true);
+  assert.equal(evaluateHousehold(household([child({ age: 40, disabled: false })], { taxpayer: filer({ age: 34 }) })).people[0].qualifyingChild, false);
+});
+
+test('Publication 501: on a joint return the child must be younger than either spouse, not both', () => {
+  const sibling = child({ relationship: 'sibling', age: 22, student: true });
+  const joint = (spouseAge) => household([sibling], { maritalStatus: 'married', taxpayer: filer({ age: 20 }), spouse: filer({ age: spouseAge }) });
+  assert.equal(evaluateHousehold(joint(40)).people[0].qualifyingChild, true, 'younger than the spouse');
+  assert.equal(evaluateHousehold(joint(21)).people[0].qualifyingChild, false, 'older than both spouses');
+});
+
+test('Publication 501: a child born during the year lived with the filer more than half the year if the home was theirs more than half the time alive', () => {
+  const baby = (overrides) => child({ age: 0, ...overrides });
+  const qualifies = (person) => evaluateHousehold(household([person])).people[0].qualifyingChild;
+  assert.equal(qualifies(baby({ monthsInHome: 2 })), false, 'without the birth rule, 2 months is not more than half of 12');
+  assert.equal(qualifies(baby({ monthsInHome: 2, bornOrDied: true, monthsAlive: 2 })), true, 'home the whole 2 months alive');
+  assert.equal(qualifies(baby({ monthsInHome: 1, bornOrDied: true, monthsAlive: 2 })), false, 'exactly half is not more than half');
+  assert.equal(qualifies(baby({ monthsInHome: 3, bornOrDied: true, monthsAlive: 5 })), true, '3 of 5 months alive');
+  assert.throws(() => checkHouseholdPeople(household([baby({ monthsInHome: 1, bornOrDied: true })])), /months/u);
+  assert.throws(() => checkHouseholdPeople(household([baby({ monthsInHome: 3, bornOrDied: true, monthsAlive: 2 })])), /months/u);
+});
