@@ -10,6 +10,7 @@ Written 2026-12-04. The tool is at `/tools/tax-credits-and-benefits-screening` (
 ## Decisions made
 
 - **Tax scope:** aligned with VITA. The tool covers what VITA preparers can prepare (Pub. 4012 lists the scope). Anything outside it gets a clear referral, not a guess.
+- **Jurisdictions:** all of them, not a short list of States. That means the federal level, the 50 States, DC, the territories, tribal nations, counties, cities and special districts, wherever a rule differs. Every one is selectable from the first release. Build order follows verified depth, but no jurisdiction is left out of the list.
 - **Experience:** a guided interview like TurboTax: one plain question per screen, a section list with progress, a running estimate, a review page where each answer can be changed, and a "why we ask" note on every question.
 - **Inspiration:** two public code bases, read on 2026-12-04. Both are inspiration for design and structure; no code has been copied.
 
@@ -60,7 +61,24 @@ How the layers work together:
 - **One source per number:** every figure carries the rule, its jurisdiction and the date it was read, as the immigration tool does.
 - **Sync, don't fork:** copy rules from the source repositories with a pinned commit and a file hash manifest, as `src/tools/shared-files.json` does for `qc_platform` today.
 
-Depth is uneven (full regulations for 9 States, a single rule file for most others). The plan is to add jurisdictions in order of verified depth, not to claim 50-State coverage.
+Depth is uneven (full regulations for 9 States, a single rule file for most others). Every jurisdiction is listed from the start, and each one shows how deep its coverage is. Nothing claims complete coverage until the rules for that jurisdiction reach the verified step.
+
+### Jurisdiction model
+
+Rules sit in a tree, and a household can touch several levels at once:
+
+| Level | Examples | Why it matters |
+| --- | --- | --- |
+| Federal | 26 U.S.C., 7 CFR 273, 42 CFR 435 | Sets the base rules and the floor. |
+| State | The 50 States and DC | State options, utility allowances, categorical eligibility, State credits. |
+| Territory | Puerto Rico, Guam, the U.S. Virgin Islands, American Samoa, the Northern Mariana Islands | Different tax systems and, for some programs, a different program entirely. Puerto Rico, American Samoa and the Northern Mariana Islands run nutrition block grants in place of SNAP, which must be confirmed with USDA before the tool states it. |
+| Tribal | Federally recognized nations | Tribal programs and food distribution in place of SNAP, tribal TANF, tribal taxes. |
+| County | County-run SNAP and Medicaid offices, county property tax relief | In some States the county, not the State, administers the program or sets a rule. |
+| City and district | New York City, Philadelphia, Cook County exemptions, school and transit districts | Local credits, exemptions and rules the corpus already holds in places. |
+
+- A household picks its place once, and the tool finds every level that applies, from the address down.
+- Each level's rules are layered over the one above and show their own source and date.
+- A jurisdiction with no rules loaded shows "federal rules only here, no local rules loaded", with the official agency link, and never silently falls back to the federal answer.
 
 ## What the tool does today
 
@@ -131,5 +149,5 @@ Each phase is its own pull request, built and checked by hand-worked examples be
 
 ## Decisions still needed from the owner
 
-- **State coverage:** SNAP rules vary by State. Pick the first States to add, as the immigration tool did (California, DC, New Mexico, New York, Pennsylvania, Texas, Virginia).
+- **Order of work:** every jurisdiction is in scope. Decide the order to verify them in. Depth in `qc_platform` suggests starting with the 9 States that already have full regulations (CA, DE, IL, MD, ME, NJ, NY, PA, VA).
 - **Sources to confirm before building:** the current Form 13614-C, Pub. 4012, Form 2441 and Form 8867 instructions, and the 2026 SNAP figures, since this plan names them from general knowledge and only 26 U.S.C. 21 and 24 were read for this document.
