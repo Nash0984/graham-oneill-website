@@ -45,7 +45,8 @@ export const longDate = (isoDate: string) =>
 export const ruleCitation = (check: Check): Link => ({ label: `${SOURCES.rule.label}${check.paragraph}`, url: SOURCES.rule.url });
 
 /** "a", "a and b", "a, b and c". */
-const listOf = (items: string[]) => (items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
+/** Joins a list with a comma before the last "and" when there are three or more, so no two items read as one. */
+const listOf = (items: string[]) => (items.length <= 1 ? items.join('') : items.length === 2 ? `${items[0]} and ${items[1]}` : `${items.slice(0, -1).join(', ')}, and ${items.at(-1)}`);
 
 /**
  * The result for one check from the answers picked. A radio answer carries its own result. For who can sign,

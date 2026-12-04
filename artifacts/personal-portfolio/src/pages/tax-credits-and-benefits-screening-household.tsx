@@ -107,7 +107,7 @@ export function householdInput(answers: HouseholdAnswers): HouseholdInput | null
     spouse: answers.maritalStatus === 'married' ? { age: readAge(answers.spouseAge, MAXIMUM_AGE, MINIMUM_ADULT_AGE) ?? 0, number: answers.spouseNumber as NumberTypeId } : undefined,
     keepsUpHome: answers.keepsUpHome,
     people: answers.people.map((person, index) => ({
-      label: `Person ${index + 1}`,
+      label: `Person ${index + 1}, age ${readAge(person.age, MAXIMUM_AGE) ?? 0}`,
       relationship: person.relationship as RelationshipId,
       age: readAge(person.age, MAXIMUM_AGE) ?? 0,
       monthsInHome: Number(person.monthsInHome),
@@ -228,7 +228,7 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
         <Field id={fieldId('filerAge')} label="The filer’s age" error={errors.filerAge}>
           <NumberInput id={fieldId('filerAge')} value={answers.filerAge} error={errors.filerAge} onChange={(filerAge) => { set({ filerAge }); }} />
         </Field>
-        <Field id={fieldId('filerNumber')} label="The filer’s number" hint="Only a Social Security number that is valid for work counts for the Earned Income Credit." error={errors.filerNumber}>
+        <Field id={fieldId('filerNumber')} label="The filer’s number" hint="Only a Social Security number that is valid for work counts for the Earned Income Tax Credit." error={errors.filerNumber}>
           <NumberSelect id={fieldId('filerNumber')} value={answers.filerNumber} error={errors.filerNumber} onChange={(filerNumber) => { set({ filerNumber }); }} />
         </Field>
         {!married && (
@@ -293,7 +293,7 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
                   <NumberInput id={key('monthsAlive')} hint value={person.monthsAlive} error={errors[`person-${index}-monthsAlive`]} onChange={(monthsAlive) => { setPerson(index, { monthsAlive }); }} />
                 </Field>
               ) : null}
-              <Field id={key('number')} label="Their number" hint="A child needs a Social Security number valid for work to count for the Earned Income Credit and the Child Tax Credit." error={errors[`person-${index}-number`]}>
+              <Field id={key('number')} label="Their number" hint="A child needs a Social Security number valid for work to count for the Earned Income Tax Credit and the Child Tax Credit." error={errors[`person-${index}-number`]}>
                 <NumberSelect id={key('number')} value={person.number} error={errors[`person-${index}-number`]} onChange={(number) => { setPerson(index, { number }); }} />
               </Field>
               <div className="screener-checks">
@@ -322,12 +322,19 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
   );
 }
 
+/** A citation as one reference: "26 U.S.C. 152(c)(2)", not "26 U.S.C. 152, 152(c)(2)". */
+export function citationText(source: { label: string; detail?: string | null }): string {
+  if (!source.detail) return source.label;
+  const section = source.label.split(' ').at(-1) ?? '';
+  return source.detail.startsWith(`${section}(`) ? `${source.label.slice(0, -section.length)}${source.detail}` : `${source.label}, ${source.detail}`;
+}
+
 /** The results section: what each person means for the credits, each test with its statute. */
 export function WhoCounts({ evaluation }: { evaluation: HouseholdEvaluation }) {
   if (evaluation.people.length === 0 && evaluation.notes.length === 0) return null;
   const tests = (person: HouseholdEvaluation['people'][number]) => [
     { title: 'Qualifying child (26 U.S.C. 152(c))', rows: Object.values(person.tests) },
-    { title: 'Earned Income Credit', rows: person.eicChildTests },
+    { title: 'Earned Income Tax Credit', rows: person.eicChildTests },
     { title: 'Child Tax Credit', rows: person.ctcTests },
   ];
   return (
@@ -347,7 +354,7 @@ export function WhoCounts({ evaluation }: { evaluation: HouseholdEvaluation }) {
                       {group.rows.map((row) => (
                         <li key={row.id}>
                           <strong>{row.pass ? 'Met' : 'Not met'}:</strong> {row.label}. {row.detail}.{' '}
-                          <a href={row.source.url} target="_blank" rel="noreferrer">{row.source.label}{row.source.detail ? `, ${row.source.detail}` : ''}</a>
+                          <a href={row.source.url} target="_blank" rel="noreferrer">{citationText(row.source)}</a>
                         </li>
                       ))}
                     </ul>

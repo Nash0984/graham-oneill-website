@@ -69,7 +69,7 @@ const keepAnswers = (answers: Answers) => {
 };
 
 /** "a", "a and b", "a, b and c". */
-const listOf = (items: string[]) => (items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
+const listOf = (items: string[]) => (items.length <= 1 ? items.join('') : items.length === 2 ? `${items[0]} and ${items[1]}` : `${items.slice(0, -1).join(', ')}, and ${items.at(-1)}`);
 /** "1 asks" or "2 ask": the count with its verb. */
 const agree = (count: number, verb: string, plural: string) => `${count} ${count === 1 ? verb : plural}`;
 
@@ -95,7 +95,7 @@ function headline(findings: (Finding | null)[]): { figure: string; words: string
   if (misses > 0) {
     return {
       figure: `${misses} of ${total}`,
-      words: misses === 1 ? 'parts of this form doesn’t match the federal rule' : 'parts of this form don’t match the federal rule',
+      words: misses === 1 ? 'parts of this form doesn’t fully match the federal rule' : 'parts of this form don’t fully match the federal rule',
       breakdown,
       next: 'Show this to the worker. Ask if they take the model form instead.',
     };

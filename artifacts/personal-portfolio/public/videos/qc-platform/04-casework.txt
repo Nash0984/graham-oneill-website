@@ -1,25 +1,28 @@
 Casework and client-support workspaces
 
+Casework and client-support workspaces
+Fictional cases in a test copy, seen as the software owner.
+
 Cases
-Workspace tour • software-owner access • example data only
+Find a review, check its due date and open the case.
 
 Case board
-Workspace tour • software-owner access • example data only
+Every open case by stage. Move a case when its work is done.
 
 Extra checks before approval
-Workspace tour • software-owner access • example data only
+Cases where one part may need checking before a worker approves.
 
 Letters
-Workspace tour • software-owner access • example data only
+Letters to households in the sample. A supervisor approves each template.
 
 Fair hearings
-Workspace tour • software-owner access • example data only
+A household can ask for a hearing when it disagrees with a change.
 
 Language access
-Workspace tour • software-owner access • example data only
+Required wording for each language, and help with interpreters.
 
 Benefits mailroom
-Workspace tour • software-owner access • example data only
+Receive scans, sort them by urgency and pass case evidence on.
 
 Disputes and arbitration
-Workspace tour • software-owner access • example data only
+Disagreements with the Regional Office about a QC finding.

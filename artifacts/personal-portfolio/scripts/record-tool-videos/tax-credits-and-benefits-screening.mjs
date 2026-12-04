@@ -8,9 +8,9 @@ export const video = {
     await r.begin('/tools', tool);
     await r.say('The Tools page on grahamoneill.com');
     await r.pause(1500);
-    await r.click(tool, 'A family with 2 children, filing as head of household');
+    await r.click(tool, '5 questions, and nothing typed is sent');
     await r.pause(1500);
-    await r.click(page.getByRole('button', { name: 'Start now' }), 'The filer, and each child with an age and a number');
+    await r.click(page.getByRole('button', { name: 'Start now' }), 'A parent and 2 children, ages 4 and 7, each with a Social Security number');
     await r.check(page.getByTestId('button-marital-single'));
     await r.type(page.getByRole('textbox', { name: 'The filer’s age' }), '34');
     await r.choose(page.getByRole('combobox', { name: 'The filer’s number' }), 'Social Security number that is valid for work');
@@ -21,7 +21,7 @@ export const video = {
       await r.type(page.getByRole('textbox', { name: 'Age', exact: true }).nth(index), age);
       await r.choose(page.getByRole('combobox', { name: 'Their number' }).nth(index), 'Social Security number that is valid for work');
     }
-    await r.click(continueButton, 'Head of household is open, because a child lived here and the filer pays for the home');
+    await r.click(continueButton, 'Head of household is open, because a child lived there and the parent paid over half the cost of the home');
     await r.check(page.getByRole('radio', { name: /^Head of household/ }));
     await r.click(continueButton, 'Wages and tax taken out, from the W-2');
     await r.type(page.getByRole('textbox', { name: 'Wages' }), '28000');

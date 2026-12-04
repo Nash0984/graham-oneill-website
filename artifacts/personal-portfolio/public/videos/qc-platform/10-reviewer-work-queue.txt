@@ -1,13 +1,13 @@
-Reviewer — work queue and case evidence
+Reviewer: work queue and case evidence
 
 Start with assigned work
-This is a QC reviewer session, not the owner account.
+Signed in as a QC reviewer. My tasks lists each next step and due date.
 
-Inspect the investigation record
-The example case is assigned to this reviewer.
+Open the field investigation
+Review tasks and the contact log for the case.
 
-Compare the budget figures
-The agency budget and independent QC figures are shown separately.
+Compare the agency and QC figures
+The agency’s figures sit beside the reviewer’s own.
 
-Keep evidence with the case
-Requested evidence is not represented as a document already received.
+Add evidence to the case
+Upload a document and link it to a checklist item.

@@ -1,45 +1,45 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:16.121
-One connected staff workspace
-Demonstration records; the software-owner view is shown.
+00:00:00.000 --> 00:00:12.316
+One workspace for SNAP quality control
+Fictional cases in a test copy, seen as the software owner.
 
-00:00:16.121 --> 00:00:24.677
-Open casework from the side menu
-The pointer follows the menu selection into the real case list.
+00:00:12.316 --> 00:00:22.821
+Open the case list
+Casework is in the side menu.
 
-00:00:24.677 --> 00:00:36.018
-Scroll through the case list
-A visible mouse-wheel movement reviews the remaining example cases.
+00:00:22.821 --> 00:00:29.677
+Scroll through the cases
+Each case shows its stage, its reviewer and the days left.
 
-00:00:36.018 --> 00:00:46.771
-Open a case and its calculation tab
-The case is selected from the list; the calculation tab is opened on screen.
+00:00:29.677 --> 00:00:44.718
+Open a case
+The case shows its 7 review steps and a tab for each part of the work.
 
-00:00:46.771 --> 00:00:57.291
-Explain the determination
-The reviewer records the reasoning before supervisory review.
+00:00:44.718 --> 00:00:53.471
+Read the case narrative
+Only the assigned reviewer can change it.
 
-00:00:57.291 --> 00:01:09.786
-Keep policy and sources close to the work
-The displayed procedure is an example, not an authoritative policy statement.
+00:00:53.471 --> 00:01:05.991
+Keep policy close to the work
+Answers cite policy. A person makes every eligibility decision.
 
-00:01:09.786 --> 00:01:20.203
-Separate review from clearance
-Supervisors receive submitted cases; an empty queue means no case is awaiting clearance yet.
+00:01:05.991 --> 00:01:16.486
+Clear cases in a separate step
+A supervisor clears each case. None is waiting yet.
 
-00:01:20.203 --> 00:01:30.646
+00:01:16.486 --> 00:01:26.903
 See quality and performance together
-These are isolated example records, not agency performance statistics.
+Review progress, near deadlines and where errors occur.
 
-00:01:30.646 --> 00:01:39.703
-Govern AI-assisted work
-Governance is distinct from a human eligibility decision.
+00:01:26.903 --> 00:01:37.346
+Govern the use of AI
+A record of each use, its evidence and the human decisions.
 
-00:01:39.703 --> 00:01:50.151
-Configure the deployment for the agency
-The actual application is recorded; no alternate mockup is used.
+00:01:37.346 --> 00:01:46.403
+Set up the platform for an agency
+The choices an agency makes before go-live.
 
-00:01:50.151 --> 00:01:58.760
+00:01:46.403 --> 00:01:58.760
 Keep the activity record
-Recorded fixture activity demonstrates the audit view.
+Each entry is linked to the one before it, so any change would show.

@@ -34,7 +34,7 @@ function Recording({ id, title, overview = false }: { id: string; title: string;
         <track kind="descriptions" src={`${ROOT}${id}.vtt`} srcLang="en" label="Scene descriptions" />
         <a href={`${ROOT}${id}.mp4`}>Download {title}</a>
       </video>
-      <figcaption id={caption} className="tool-video-note">{title}. No sound; explanatory captions appear in the video.</figcaption>
+      <figcaption id={caption} className="tool-video-note">{title}. No sound. The captions in the video say what each step does.</figcaption>
       <p><a href={`${ROOT}${id}.txt`}>Read the scene descriptions</a></p>
     </figure>
   );
@@ -44,13 +44,12 @@ export function QcPlatformVideos() {
   return (
     <section aria-label="QC Platform video walkthroughs">
       <Recording id="01-overview" title="Start here: QC Platform overview" overview />
-      <p>Recorded in the current application with isolated example records, not real household information.</p>
-      <p>The overview shows a visible pointer navigating the menus and scrolling through casework.</p>
+      <p>Recorded in QC Platform with fictional cases.</p>
       <details className="tools-tip">
         <summary>Watch a focused walkthrough</summary>
         <p>
-          The reviewer and supervisor videos show saved actions by different staff accounts.
-          The other videos tour the available workspaces using the software-owner view.
+          The reviewer and supervisor videos are signed in as those staff members, and their work is saved.
+          The other videos tour each workspace as the software owner.
         </p>
         {WALKTHROUGHS.map(([id, title]) => (
           <details className="tools-tip" key={id}>

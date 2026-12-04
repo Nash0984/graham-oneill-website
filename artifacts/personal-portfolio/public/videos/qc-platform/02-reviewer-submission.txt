@@ -1,13 +1,13 @@
-Reviewer — document and submit a case
+Reviewer: document and submit a case
 
-Review the prepared case
-Example field investigation and calculations were prepared before recording.
+Open an assigned case
+Signed in as a QC reviewer, who sees only their own cases.
 
-Document the review
-Record a clear explanation of the evidence and determination.
+Open the narrative
+The reviewer explains the evidence and the result.
 
-Save the reasoning with the case
-The browser edit has persisted in the case record.
+Write the narrative
+It saves when the reviewer leaves the box.
 
-Send the case for supervisory review
-The saved stage is now Supervisory review; clearance has not yet occurred.
+Send the case to a supervisor
+The case is locked until a supervisor clears it or returns it.

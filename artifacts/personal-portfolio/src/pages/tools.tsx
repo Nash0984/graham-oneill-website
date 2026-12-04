@@ -43,7 +43,7 @@ const TOOLS: Tool[] = [
     href: '/tools/benefits-by-immigration-status',
     action: 'Look up a card',
     testId: 'link-tool-immigration-status-run',
-    answers: 'Which of 18 federal benefits a person can get since H.R. 1, from the code on their card.',
+    answers: 'Which of 18 federal programs a person can get since H.R. 1, from the code on their card.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
     where: IN_BROWSER,
   },

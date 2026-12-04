@@ -124,7 +124,12 @@ const ISO_DATE_LENGTH = 'YYYY-MM-DD'.length;
 export const todayIso = () => new Date().toISOString().slice(0, ISO_DATE_LENGTH);
 
 const JURISDICTION_NAMES: Record<string, string> = Object.fromEntries(JURISDICTIONS.map((j) => [j.jurisdiction_code, j.name]));
-export const jurisdictionName = (code: string) => JURISDICTION_NAMES[code] ?? code;
+/** The place's name as a reader says it: "Pennsylvania", without the "(US-PA)" code the data carries. */
+export const jurisdictionName = (code: string) => {
+  const name = JURISDICTION_NAMES[code] ?? code;
+  const suffix = ` (${code})`;
+  return name.endsWith(suffix) ? name.slice(0, -suffix.length) : name;
+};
 
 // Program names in the words a resident uses, from the v3 page.
 const DOMAIN_LABELS: Record<string, string> = {

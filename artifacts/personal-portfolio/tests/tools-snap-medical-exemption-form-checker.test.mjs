@@ -51,7 +51,7 @@ test('each answer gives the result the rule calls for', () => {
   assert.equal(signers.length, 7, 'the rule names seven kinds of signer');
   assert.equal(pick('signers', ...signers).verdict, 'follows');
   assert.equal(pick('signers', ...signers, 'others').finding, 'The form names all 7 kinds of signer the rule lists. It adds others, which the rule allows.');
-  assert.deepEqual(pick('signers', 'physician', 'physician-assistant', 'psychologist'), { verdict: 'leaves-out', finding: 'The form leaves off nurse, nurse practitioner, someone from the doctor’s office and social worker.' });
+  assert.deepEqual(pick('signers', 'physician', 'physician-assistant', 'psychologist'), { verdict: 'leaves-out', finding: 'The form leaves off nurse, nurse practitioner, someone from the doctor’s office, and social worker.' });
   assert.equal(pick('signers', 'no-limit').verdict, 'follows');
   assert.equal(pick('signers', 'unsure').verdict, 'unsure');
   assert.equal(pick('signers'), null, 'no answer, no result');
