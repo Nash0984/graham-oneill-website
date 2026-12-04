@@ -15,7 +15,7 @@ export const video = {
     await r.show(page.getByRole('region', { name: 'Best matches first' }));
     await r.markPoster();
     await r.pause(4500);
-    await r.page.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    await r.toTop();
     await r.pause(800);
     await r.click(page.getByRole('tab', { name: 'Check text' }), 'Check a notice before it goes out');
     await r.click(page.getByRole('button', { name: 'sample notice' }));
