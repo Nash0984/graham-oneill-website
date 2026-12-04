@@ -5,7 +5,11 @@ import { ToolAbout, ToolBar, ToolFacts, money, ToolWalkthrough } from '@/compone
 import { TOOL_VIDEOS } from '@/data/tool-videos';
 import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY, SAMPLE_HOUSEHOLD } from '@/tools/tax-credits-and-benefits-screening/sample-family.js';
 import type { FilingStatus, Household } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
-import { FILING_STATUSES, LIMITS } from './tax-credits-and-benefits-screening-questions.js';
+import {
+  BLANK_HOUSEHOLD, HouseholdScreen, SAMPLE_HOUSEHOLD_ANSWERS, evaluationFrom, householdProblems, householdSummary,
+  type HouseholdAnswers,
+} from './tax-credits-and-benefits-screening-household';
+import { LIMITS } from './tax-credits-and-benefits-screening-questions.js';
 import type { Consent } from './tax-credits-and-benefits-screening-results';
 
 // The results screen carries the tax return, the copied SNAP rules engine and the pay chart. It loads in the
@@ -16,22 +20,21 @@ const Results = lazy(loadResults);
 const TOOL_NAME = 'Tax credits and SNAP screening';
 const CENTS_PER_DOLLAR = 100;
 const MAXIMUM_WAGES_CENTS = LIMITS.maximumWagesCents;
-const CHILD_COUNTS = Array.from({ length: LIMITS.maximumChildren + 1 }, (_, count) => count);
 
 /** What each way of filing means, in the words a caseworker uses at the desk. */
-const FILING_HINTS: Record<FilingStatus, string> = {
-  single: 'Not married',
-  head_of_household: 'Not married, with a child, and pays most of the cost of the home',
-  married_filing_jointly: 'Married, and filing one return together',
+const FILING_NAMES: Record<FilingStatus, string> = {
+  single: 'Single',
+  head_of_household: 'Head of household',
+  married_filing_jointly: 'Married filing jointly',
 };
 
 // The screener's screens, in order. Each question screen asks one thing; the step indicator counts the four
 // questions and the check of the answers. The screen is kept in the address (?step=pay), so the browser's Back
 // button walks back through the screens.
-type Question = 'children' | 'filing' | 'pay' | 'costs' | 'check';
+type Question = 'household' | 'filing' | 'pay' | 'costs' | 'check';
 type Screen = 'start' | Question | 'results';
 const QUESTIONS: { id: Question; label: string; title: string }[] = [
-  { id: 'children', label: 'Children', title: 'How many children under 17 live with them?' },
+  { id: 'household', label: 'Household', title: 'Who is in the household?' },
   { id: 'filing', label: 'Filing', title: `How will they file their ${SAMPLE_FAMILY.taxYear} taxes?` },
   { id: 'pay', label: 'Pay', title: `How much did they earn from jobs in ${SAMPLE_FAMILY.taxYear}?` },
   { id: 'costs', label: 'Costs', title: 'What do they pay each month?' },
@@ -40,10 +43,9 @@ const QUESTIONS: { id: Question; label: string; title: string }[] = [
 const SCREENS: Screen[] = ['start', ...QUESTIONS.map((question) => question.id), 'results'];
 
 type AmountKey = 'wagesCents' | 'withheldCents' | 'rentCents' | 'childCareCents';
-type FieldKey = 'children' | 'filingStatus' | AmountKey;
-type Errors = Partial<Record<FieldKey, string>>;
+type Errors = Partial<Record<string, string>>;
 type Texts = Record<AmountKey, string>;
-interface Answers { children: number | null; filingStatus: FilingStatus | null; texts: Texts }
+interface Answers { household: HouseholdAnswers; filingStatus: FilingStatus | null; texts: Texts }
 
 /** The typed amounts. A blank optional amount counts as $0, so "none" needs no typing. */
 const AMOUNT_FIELDS: Record<AmountKey, { label: string; summary: string; hint: string; maximumCents: number; optional: boolean; testId: string }> = {
@@ -56,10 +58,10 @@ const FIELDS_ON: Partial<Record<Question, AmountKey[]>> = {
   pay: ['wagesCents', 'withheldCents'],
   costs: ['rentCents', 'childCareCents'],
 };
-const BLANK: Answers = { children: null, filingStatus: null, texts: { wagesCents: '', withheldCents: '', rentCents: '', childCareCents: '' } };
+const BLANK: Answers = { household: BLANK_HOUSEHOLD, filingStatus: null, texts: { wagesCents: '', withheldCents: '', rentCents: '', childCareCents: '' } };
 
 const answersFor = (household: Household): Answers => ({
-  children: household.children,
+  household: SAMPLE_HOUSEHOLD_ANSWERS,
   filingStatus: household.filingStatus,
   texts: {
     wagesCents: String(household.wagesCents / CENTS_PER_DOLLAR),
@@ -88,8 +90,11 @@ function readAmount(field: AmountKey, text: string) {
 /** The problems on one question screen, each with the message the screen shows. */
 function problemsOn(question: Question, answers: Answers): Errors {
   const errors: Errors = {};
-  if (question === 'children' && answers.children === null) errors.children = 'Select how many children under 17 live with them.';
-  if (question === 'filing' && answers.filingStatus === null) errors.filingStatus = 'Select how they will file.';
+  if (question === 'household') Object.assign(errors, householdProblems(answers.household));
+  if (question === 'filing') {
+    const open = evaluationFrom(answers.household)?.filingStatuses.find((entry) => entry.id === answers.filingStatus);
+    if (answers.filingStatus === null || !open?.allowed) errors.filingStatus = 'Select how they will file.';
+  }
   (FIELDS_ON[question] ?? [])
     .filter((field) => readAmount(field, answers.texts[field]) === null)
     .forEach((field) => { errors[field] = `Enter whole dollars from $0 to ${money(AMOUNT_FIELDS[field].maximumCents)}.`; });
@@ -105,11 +110,17 @@ function problemsOn(question: Question, answers: Answers): Errors {
 const firstGap = (answers: Answers) => QUESTIONS.find(({ id }) => id !== 'check' && Object.keys(problemsOn(id, answers)).length > 0)?.id ?? null;
 
 function householdFrom(answers: Answers): Household | null {
-  if (firstGap(answers) !== null || answers.children === null || answers.filingStatus === null) return null;
+  const evaluation = evaluationFrom(answers.household);
+  if (firstGap(answers) !== null || evaluation === null || answers.filingStatus === null) return null;
   const amount = (field: AmountKey) => readAmount(field, answers.texts[field]) ?? 0;
   return {
     filingStatus: answers.filingStatus,
-    children: answers.children,
+    // The children in the home count toward SNAP household size. The credits use the counts the rules worked out.
+    children: evaluation.householdChildren,
+    eicChildren: evaluation.eicChildren,
+    ctcChildren: evaluation.ctcChildren,
+    otherDependents: evaluation.otherDependents,
+    earnedCreditOpen: evaluation.earnedCreditOpen,
     wagesCents: amount('wagesCents'),
     withheldCents: amount('withheldCents'),
     rentCents: amount('rentCents'),
@@ -194,8 +205,8 @@ function StepIndicator({ current }: { current: Question }) {
 }
 
 /** The GOV.UK error summary: every problem on the screen, each linked to its field. */
-function ErrorSummary({ errors, fieldIds, summaryRef }: { errors: Errors; fieldIds: Record<FieldKey, string>; summaryRef: RefObject<HTMLDivElement | null> }) {
-  const entries = Object.entries(errors) as [FieldKey, string][];
+function ErrorSummary({ errors, fieldId, summaryRef }: { errors: Errors; fieldId: (field: string) => string; summaryRef: RefObject<HTMLDivElement | null> }) {
+  const entries = Object.entries(errors).filter((entry): entry is [string, string] => entry[1] !== undefined);
   if (entries.length === 0) return null;
   return (
     <div className="screener-error-summary" role="alert" tabIndex={-1} ref={summaryRef} aria-labelledby="screener-error-title">
@@ -203,7 +214,7 @@ function ErrorSummary({ errors, fieldIds, summaryRef }: { errors: Errors; fieldI
       <ul>
         {entries.map(([field, message]) => (
           <li key={field}>
-            <a href={`#${fieldIds[field]}`} onClick={(event) => { event.preventDefault(); document.getElementById(fieldIds[field])?.focus(); }}>
+            <a href={`#${fieldId(field)}`} onClick={(event) => { event.preventDefault(); document.getElementById(fieldId(field))?.focus(); }}>
               {field in AMOUNT_FIELDS ? `${AMOUNT_FIELDS[field as AmountKey].label}: ` : ''}{message}
             </a>
           </li>
@@ -321,14 +332,7 @@ function backFrom(question: Question, change: boolean): Screen {
 export default function TaxCreditsAndBenefitsScreening() {
   const sample = SAMPLE_HOUSEHOLD as Household;
   const idBase = useId();
-  const fieldIds: Record<FieldKey, string> = {
-    children: `${idBase}-children`,
-    filingStatus: `${idBase}-filing`,
-    wagesCents: `${idBase}-wages`,
-    withheldCents: `${idBase}-withheld`,
-    rentCents: `${idBase}-rent`,
-    childCareCents: `${idBase}-child-care`,
-  };
+  const fieldId = (key: string) => `${idBase}-${key}`;
   const [answers, setAnswers] = useState<Answers>(() => saved()?.answers ?? BLANK);
   const [results, setResults] = useState<Household | null>(() => saved()?.results ?? null);
   const [place, setPlace] = useState<Place>(readPlace);
@@ -415,13 +419,16 @@ export default function TaxCreditsAndBenefitsScreening() {
       setErrorRound((round) => round + 1);
       return;
     }
-    if (from === 'children') setStatusCleared(false);
-    // Head of household needs a child, so a change to no children sends the visitor back to pick another status.
-    if (from === 'children' && answers.children === 0 && answers.filingStatus === 'head_of_household') {
-      setAnswers((current) => ({ ...current, filingStatus: null }));
-      setStatusCleared(true);
-      go({ screen: 'filing', change: place.change });
-      return;
+    if (from === 'household') setStatusCleared(false);
+    // A change to the household can close the way they chose to file, so the visitor picks again.
+    if (from === 'household' && answers.filingStatus !== null) {
+      const open = evaluationFrom(answers.household)?.filingStatuses.find((entry) => entry.id === answers.filingStatus);
+      if (!open?.allowed) {
+        setAnswers((current) => ({ ...current, filingStatus: null }));
+        setStatusCleared(true);
+        go({ screen: 'filing', change: place.change });
+        return;
+      }
     }
     if (from === 'check') {
       setResults(householdFrom(answers));
@@ -455,7 +462,7 @@ export default function TaxCreditsAndBenefitsScreening() {
 
       <div id="screener" key={screen} className={`screener-screen${moved ? ' screener-screen-moved' : ''}`}>
         {screen === 'start' && (
-          <StartScreen headingRef={headingRef} onStart={() => { go({ screen: 'children', change: false }); }} onSample={() => { showSample(sample.wagesCents); }} />
+          <StartScreen headingRef={headingRef} onStart={() => { go({ screen: 'household', change: false }); }} onSample={() => { showSample(sample.wagesCents); }} />
         )}
 
         {question && (
@@ -470,39 +477,34 @@ export default function TaxCreditsAndBenefitsScreening() {
               </a>
             )}
             <StepIndicator current={question.id} />
-            <ErrorSummary errors={errors} fieldIds={fieldIds} summaryRef={summaryRef} />
+            <ErrorSummary errors={errors} fieldId={fieldId} summaryRef={summaryRef} />
             <form noValidate onSubmit={(event) => { continueFrom(event, question.id); }}>
-              {question.id === 'children' && (
-                <Radios<number>
-                  title={question.title}
-                  headingRef={headingRef}
-                  hint={`Count children who will be under 17 at the end of ${SAMPLE_FAMILY.taxYear}.`}
-                  name="children"
-                  options={CHILD_COUNTS.map((count) => ({ value: count, label: count === 0 ? 'None' : String(count) }))}
-                  value={answers.children}
-                  error={errors.children}
-                  onChange={(children) => { setAnswers((current) => ({ ...current, children })); }}
-                  testId="button-children"
-                  firstId={fieldIds.children}
+              {question.id === 'household' && (
+                <HouseholdScreen
+                  heading={<QuestionHeading headingRef={headingRef}>{question.title}</QuestionHeading>}
+                  answers={answers.household}
+                  errors={errors}
+                  fieldId={fieldId}
+                  onChange={(household) => { setAnswers((current) => ({ ...current, household })); }}
                 />
               )}
               {question.id === 'filing' && (
                 <Radios<FilingStatus>
                   title={question.title}
                   headingRef={headingRef}
-                  hint={statusCleared ? 'Head of household needs a child. Pick another way to file.' : undefined}
+                  hint={statusCleared ? 'The household changed, so pick how they will file again.' : undefined}
                   name="filing-status"
-                  options={FILING_STATUSES.map((entry) => ({
+                  options={(evaluationFrom(answers.household)?.filingStatuses ?? []).map((entry) => ({
                     value: entry.id,
-                    label: entry.label,
-                    disabled: entry.needsChild && answers.children === 0,
-                    hint: entry.needsChild && answers.children === 0 ? 'Needs at least one child' : FILING_HINTS[entry.id],
+                    label: FILING_NAMES[entry.id],
+                    disabled: !entry.allowed,
+                    hint: entry.reason,
                   }))}
                   value={answers.filingStatus}
                   error={errors.filingStatus}
                   onChange={(filingStatus) => { setAnswers((current) => ({ ...current, filingStatus })); }}
                   testId="button-filing-status"
-                  firstId={fieldIds.filingStatus}
+                  firstId={fieldId('filingStatus')}
                   tip={(
                     <Tip summary="Not sure which?">
                       <p>
@@ -519,7 +521,7 @@ export default function TaxCreditsAndBenefitsScreening() {
                     <legend><QuestionHeading headingRef={headingRef}>{question.title}</QuestionHeading></legend>
                     <p className="screener-hint">Whole dollars{question.id === 'costs' ? ' a month' : ''}.</p>
                     {(FIELDS_ON[question.id] ?? []).map((field) => (
-                      <MoneyField key={field} id={fieldIds[field]} field={field} text={answers.texts[field]} error={errors[field]} onChange={(text) => { setText(field, text); }} />
+                      <MoneyField key={field} id={fieldId(field)} field={field} text={answers.texts[field]} error={errors[field]} onChange={(text) => { setText(field, text); }} />
                     ))}
                   </fieldset>
                   <Tip summary={MONEY_TIPS[question.id]?.summary ?? ''}><p>{MONEY_TIPS[question.id]?.text}</p></Tip>
@@ -543,6 +545,7 @@ export default function TaxCreditsAndBenefitsScreening() {
           <Suspense fallback={<p className="screener-loading" role="status">Working out the result…</p>}>
             <Results
               household={results}
+              who={evaluationFrom(answers.household)}
               headingRef={headingRef}
               isSample={(['filingStatus', 'children', 'withheldCents', 'rentCents', 'childCareCents'] as const).every((key) => results[key] === sample[key])}
               consent={consent}
@@ -562,8 +565,8 @@ export default function TaxCreditsAndBenefitsScreening() {
           <ToolFacts
             facts={[
               { term: 'Rules', detail: `Federal tax year ${SAMPLE_FAMILY.taxYear}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}.` },
-              { term: 'Covers', detail: 'W-2 wages up to $100,000 and children under 17' },
-              { term: 'Leaves out', detail: 'The child care credit, State taxes and State utility allowances' },
+              { term: 'Covers', detail: 'W-2 wages up to $100,000, the filer, a spouse and up to 5 other people' },
+              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, other income, State taxes and State utility allowances' },
               { term: 'Your entries', detail: 'Stay in this browser tab' },
             ]}
           />
@@ -596,7 +599,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
       <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
       <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
       <p className="screener-lede">See what a family may get back at tax time, and whether they may get SNAP.</p>
-      <p>4 questions. Have their W-2s and rent at hand. Nothing you type is sent.</p>
+      <p>5 questions. Have their W-2s, rent and each person’s age at hand. Nothing you type is sent.</p>
       <button type="button" className="screener-primary screener-start-button" onClick={onStart}>
         Start now
         <svg className="screener-start-arrow" aria-hidden="true" focusable="false" viewBox="0 0 33 40" width="17" height="19"><path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z" /></svg>
@@ -612,10 +615,9 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
 }
 
 function CheckAnswers({ headingRef, answers, onChange }: { headingRef: RefObject<HTMLHeadingElement | null>; answers: Answers; onChange: (screen: Question) => void }) {
-  const status = FILING_STATUSES.find((entry) => entry.id === answers.filingStatus);
   const rows: { key: string; value: string; screen: Question }[] = [
-    { key: 'Children under 17', value: answers.children === 0 ? 'None' : String(answers.children ?? ''), screen: 'children' },
-    { key: 'How they file', value: status?.label ?? '', screen: 'filing' },
+    ...householdSummary(answers.household).map((row) => ({ ...row, screen: 'household' as Question })),
+    { key: 'How they file', value: answers.filingStatus ? FILING_NAMES[answers.filingStatus] : '', screen: 'filing' },
     ...(['wagesCents', 'withheldCents', 'rentCents', 'childCareCents'] as AmountKey[]).map((field) => ({
       key: AMOUNT_FIELDS[field].summary,
       value: money(readAmount(field, answers.texts[field]) ?? 0),

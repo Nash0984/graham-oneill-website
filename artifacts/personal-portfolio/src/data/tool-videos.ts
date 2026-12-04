@@ -7,9 +7,9 @@ export interface ToolVideo { file: string; seconds: number; shows: string }
 export const TOOL_VIDEOS = {
   'tax-credits-and-benefits-screening': {
     file: 'tax-credits-and-benefits-screening',
-    seconds: 46,
+    seconds: 73,
     shows:
-      'From the Tools page, a fictional family with 2 children, filing as head of household, enters wages, tax taken out, rent and child care. They check the answers, see what they could get back credit by credit, open how each line is worked out, and then say yes to a SNAP check and see the monthly estimate.',
+      'From the Tools page, a fictional parent and two children, ages 4 and 7, are entered with their ages and Social Security numbers. Head of household opens up because a child lived in the home and the parent pays for it. Wages, tax taken out, rent and child care follow, then the answers are checked. The results show what the family could get back credit by credit, who counts for each credit with the law behind each test, how each line is worked out, and then a SNAP check with the monthly estimate.',
   },
   'benefits-by-immigration-status': {
     file: 'benefits-by-immigration-status',

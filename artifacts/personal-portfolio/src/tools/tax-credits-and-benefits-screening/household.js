@@ -123,8 +123,8 @@ export function evaluateHousehold(input) {
     const otherDependent = dependentChild && !ctcChild;
 
     let outcome;
-    if (ctcChild) outcome = 'Child Tax Credit: $2,200, and counts toward the Earned Income Credit if its tests are met';
-    else if (otherDependent) outcome = 'Credit for other dependents: $500';
+    if (ctcChild) outcome = `Child Tax Credit: $2,200. ${eicChild ? 'Counts for the Earned Income Credit.' : 'Does not count for the Earned Income Credit; see the tests.'}`;
+    else if (otherDependent) outcome = `Credit for other dependents: $500. ${eicChild ? 'Counts for the Earned Income Credit.' : 'Does not count for the Earned Income Credit; see the tests.'}`;
     else if (!qualifyingChild) outcome = 'Not a qualifying child. May be a qualifying relative, which this screen does not work out';
     else outcome = 'No credit from this person';
     if (!qualifyingChild && relationship(person.relationship).child === false) notes.push(`Person ${index + 1}: a qualifying relative needs their income and the support the filer gave, which this screen does not ask.`);
@@ -147,7 +147,7 @@ export function evaluateHousehold(input) {
   }
 
   const filingStatuses = [
-    { id: 'single', label: 'Single', allowed: !married, reason: married ? 'Married at the end of the year' : 'Not married', source: cite(SOURCE.maritalStatusStatute, '7703(a): married at the end of the year') },
+    { id: 'single', label: 'Single', allowed: !married, reason: married ? 'Not open: the filer was married at the end of the year' : 'Not married at the end of the year', source: cite(SOURCE.maritalStatusStatute, '7703(a): married at the end of the year') },
     {
       id: 'head_of_household', label: 'Head of household',
       allowed: !married && Boolean(keepsUpHome) && qualifyingChildLivedHere,
@@ -156,7 +156,7 @@ export function evaluateHousehold(input) {
           : !keepsUpHome ? 'The filer must pay more than half the cost of keeping up the home' : 'Qualifying child lived here for more than half the year and the filer paid over half the cost of the home',
       source: cite(sources.hoh, '2(b)(1)(A)(i)'),
     },
-    { id: 'married_filing_jointly', label: 'Married filing jointly', allowed: married, reason: married ? 'Married at the end of the year' : 'Not married', source: cite(SOURCE.jointReturnStatute, '6013(a)') },
+    { id: 'married_filing_jointly', label: 'Married filing jointly', allowed: married, reason: married ? 'Married at the end of the year, so one return with the spouse' : 'Not open: only for a filer who was married at the end of the year', source: cite(SOURCE.jointReturnStatute, '6013(a)') },
   ];
 
   return {
