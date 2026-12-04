@@ -8,7 +8,7 @@
     }
   },
   "files": {
-    "README.md": "c88de2b1200441f6a1192ce90b7f14e2e5b5d8e67c1887ce8f7c5190ae8e8986",
+    "README.md": "f394b6df636db3d33eda24e7f336165d6ccac9f5338df005eb59fd27e8800f4c",
     "benefits-by-immigration-status/crosswalk.json": "54bbe75377d9c4594ae82db3bc9d9dd741747fad363cfd44a04a0b1b0c465050",
     "benefits-by-immigration-status/jurisdiction-rules.json": "fb1dc9efeb03407048070ceb2e9597fa87a0c023b7861fa374f0d69170f465e8",
     "benefits-by-immigration-status/sample-documents.jpg": "b7a3bd11769f516230e0071c5078ea862916da254f380ed3554301d694dcbb45",
@@ -45,9 +45,9 @@
     "rules-engine/qc-platform/settings/rules/snap-qc-liability.json": "72caea7bdc7807fc640802e9132cb57649237fe49b47eeafd02f2edfd962661f",
     "rules-engine/qc-platform/settings/rules/snap.json": "2efe7f62b8251311dfee828a863f1f4e1ee6242f232042b3fcd8485afb701b57",
     "rules-engine/z3-solver-stand-in.js": "84adc35ee457dd10617d35fd903fe6bb4182876083b68475d7c93c187345c254",
-    "snap-medical-exemption-form-checker/form-checker.ts": "42772290aadc5aa474389cef681a8a1667e6042602ef1e92b4afd489ac555ffc",
-    "snap-medical-exemption-form-checker/form-checks.json": "b3223ffe8268bb315e8b871f76da8f6a9b4b286ee7a8530a432a9556f491460f",
-    "snap-medical-exemption-form-checker/offline-page.ts": "5ce17f7269f672cc10e15e899a974f07f15be82c325cb0610c9379513821c95b",
+    "snap-medical-exemption-form-checker/form-checker.ts": "7d242b7875c8776b6c988443ec01fa1468910bd1da2eabbf3269511602244633",
+    "snap-medical-exemption-form-checker/form-checks.json": "12e2e6420a355128d3e2878120b486b9af560e3cc50a830c4192840c2745527f",
+    "snap-medical-exemption-form-checker/offline-page.ts": "1528376a750111308a81599c9d04b161f1ebbe7d90088988b5ba1b9021073e3a",
     "tax-credits-and-benefits-screening/expected-results.json": "7dd0d15ea83ff99fdb9dad55ada4b3f00cf733c329b39faac02e768c767e9ce7",
     "tax-credits-and-benefits-screening/federal-tax-rules-2026.json": "5b4f508538c02c2c7b3380b4c1a24ecf262800d62e54e9a64797802be469c29d",
     "tax-credits-and-benefits-screening/household.d.ts": "fec1b7aab265b6da28a97e94810314bc7b658b8863af4c9041df62f8290c7fc2",
