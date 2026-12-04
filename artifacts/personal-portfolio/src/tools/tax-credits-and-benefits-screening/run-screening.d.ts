@@ -7,6 +7,11 @@ export interface Household {
   withheldCents: number;
   rentCents: number;
   childCareCents: number;
+  /** Counts from the household table. Left out, each credit uses `children`. */
+  eicChildren?: number;
+  ctcChildren?: number;
+  otherDependents?: number;
+  earnedCreditOpen?: boolean;
 }
 export interface Source { label: string; url: string; detail: string | null }
 export interface Line { label: string; cents: number; sources: Source[]; entered?: boolean }
@@ -21,6 +26,9 @@ export interface TaxReturn {
   childCreditCents: number;
   childCreditUsedCents: number;
   refundableChildCreditCents: number;
+  eicChildren: number;
+  ctcChildren: number;
+  otherDependents: number;
   eitcCents: number;
   taxOwedCents: number;
   refundCents: number;
