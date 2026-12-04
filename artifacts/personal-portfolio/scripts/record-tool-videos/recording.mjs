@@ -40,12 +40,20 @@ const OVERLAY = () => {
       #walkthrough-pointer { position: fixed; width: 22px; height: 22px; margin: -11px 0 0 -11px;
         border-radius: 50%; background: rgba(37, 99, 235, 0.35); border: 3px solid #2563eb;
         z-index: 2147483646; pointer-events: none; left: 640px; top: 400px;
-        transition: left 600ms ease, top 600ms ease; }`;
+        transition: transform 120ms ease, background 120ms ease; }
+      #walkthrough-pointer.pressed { transform: scale(0.7); background: rgba(37, 99, 235, 0.7); }`;
     const caption = document.createElement('div');
     caption.id = 'walkthrough-caption';
     const pointer = document.createElement('div');
     pointer.id = 'walkthrough-pointer';
     document.documentElement.append(style, caption, pointer);
+    // The dot follows the real mouse, so it travels to a control the way a hand would.
+    addEventListener('mousemove', (event) => {
+      pointer.style.left = `${event.clientX}px`;
+      pointer.style.top = `${event.clientY}px`;
+    }, true);
+    addEventListener('mousedown', () => pointer.classList.add('pressed'), true);
+    addEventListener('mouseup', () => pointer.classList.remove('pressed'), true);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install);
   else install();
@@ -98,16 +106,13 @@ export async function startRecording(chromium, workDir) {
     async textOf(locator) { return (await locator.first().innerText()).replace(/\s+/gu, ' ').trim(); },
     /** Marks this moment as the frame for the poster image. */
     markPoster() { posterAt = (Date.now() - startedAt) / 1000 + 0.5; },
-    /** Moves the pointer dot to a control and waits for the viewer to see it. */
+    /** Moves the real mouse to a control in small steps, as a hand would, and waits for the viewer to see it. */
     async pointAt(locator) {
       await locator.scrollIntoViewIfNeeded();
       const box = await locator.boundingBox();
       if (!box) return;
-      await page.evaluate(({ x, y }) => {
-        const pointer = document.getElementById('walkthrough-pointer');
-        if (pointer) { pointer.style.left = `${x}px`; pointer.style.top = `${y}px`; }
-      }, { x: box.x + Math.min(box.width / 2, 40), y: box.y + box.height / 2 });
-      await page.waitForTimeout(700);
+      await page.mouse.move(box.x + Math.min(box.width / 2, 40), box.y + box.height / 2, { steps: 24 });
+      await page.waitForTimeout(250);
     },
     /**
      * Clicks a control. A caption given as next shows as soon as the page changes, so the old step's caption
@@ -115,7 +120,12 @@ export async function startRecording(chromium, workDir) {
      */
     async click(locator, next) {
       await helpers.pointAt(locator);
-      await locator.click();
+      const box = await locator.boundingBox();
+      if (box) {
+        await page.mouse.down();
+        await page.waitForTimeout(90);
+        await page.mouse.up();
+      } else await locator.click();
       if (next) await helpers.say(typeof next === 'function' ? await next() : next);
       await page.waitForTimeout(900);
     },
@@ -127,10 +137,32 @@ export async function startRecording(chromium, workDir) {
       await page.waitForTimeout(500);
     },
     async choose(locator, label) { await helpers.pointAt(locator); await locator.selectOption({ label }); await page.waitForTimeout(900); },
-    /** Scrolls a part of the page into the top of the frame. */
+    /**
+     * Scrolls the page with the mouse wheel, in small ticks, the way a visitor does. The mouse moves over the
+     * page first, so the wheel acts on the content under it.
+     */
+    async wheel(distance) {
+      await page.mouse.move(VIEWPORT.width - 140, VIEWPORT.height / 2, { steps: 20 });
+      await page.waitForTimeout(180);
+      const tick = 110;
+      let left = Math.abs(distance);
+      while (left > 0) {
+        const step = Math.min(tick, left);
+        await page.mouse.wheel(0, Math.sign(distance) * step);
+        left -= step;
+        await page.waitForTimeout(45);
+      }
+      await page.waitForTimeout(700);
+    },
+    /** Scrolls a part of the page toward the top of the frame with the wheel. */
     async show(locator) {
-      await locator.evaluate((element) => element.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-      await page.waitForTimeout(1200);
+      const distance = await locator.evaluate((element) => Math.round(element.getBoundingClientRect().top - 24));
+      if (Math.abs(distance) > 8) await helpers.wheel(distance);
+    },
+    /** Scrolls back to the top of the page with the wheel. */
+    async toTop() {
+      const distance = await page.evaluate(() => window.scrollY);
+      if (distance > 8) await helpers.wheel(-distance);
     },
   };
 
