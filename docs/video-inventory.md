@@ -37,7 +37,7 @@ Each has `.jpg` (poster), `.vtt` and `.txt` files. These pages load the `.vtt` a
 
 ## What each QC video shows
 
-Scene counts come from each video's `.vtt` file. "Tour" means the video clicks through menu items and shows each page; "task" means it works one case from start to finish. The kinds are read from the scene descriptions and sampled frames, not from watching every video.
+Scene counts come from each video's `.vtt` file. "Tour" means the video clicks through menu items and shows each page; "task" means it works one case from start to finish. The kinds are read from the scene descriptions and from four sampled frames of every video, not from watching each one end to end.
 
 | File | Kind | Scenes | Pages or steps shown |
 | --- | --- | --- | --- |
@@ -65,8 +65,9 @@ The Tools page also links two tools hosted elsewhere, the Living Policy Manual a
 | --- | --- | --- |
 | Tool videos, scene descriptions | `ToolWalkthrough` loads no `<track>`, so the `.vtt` files are never used. The QC videos load theirs. | read |
 | Tool videos, file names | Posters are `<name>-poster.jpg` here and `<id>.jpg` for QC; only QC has `.txt` files. | read |
-| QC videos, scrolling and typing | The six tours (`04` to `09`) only click menu items and show static pages: no wheel scrolling and no typing in the sampled frames. Only `01-overview` says it scrolls, and the `qc_platform` recorder also scrolls in the work-queue video. Frames of `02`, `03`, `05`, `06`, `08`, `09`, `10` and `11` were not sampled. | read, sampled frames |
-| QC videos, empty pages | At about 62 seconds, `07-performance` shows a blank "Loading..." page for Unit workload. Other videos were not scanned for loading or empty states. | sampled frame |
+| QC videos, scrolling and typing | The six tours (`04` to `09`) only click menu items and show static pages: no wheel scrolling and no typing in any sampled frame. Typing appears only in the task videos, such as the case narrative in `02`. Only `01-overview` says it scrolls, and the `qc_platform` recorder also scrolls in the work-queue video. | sampled frames |
+| QC videos, empty pages | Many tour pages are empty states: "No requests are waiting" (Security notices), "No run yet" (Extra check list), "You have no notifications", "No list yet" (Flagged cases), "QA errors appear here after a QA review". At about 62 seconds, `07-performance` shows a blank "Loading..." page for Unit workload. | sampled frames |
+| QC videos, pacing | In `11-policy-reader` (22 seconds, 2 scenes) the first two sampled frames, at 20% and 40%, show the same page before the reader opens. | sampled frames |
 | QC videos, freshness | The `qc_platform` recorder last changed on 2026-12-04, a day after the copy here. Whether that changes the output was not checked. | read |
 | QC videos, resolution | 1440 by 1024, while the tool videos are 1280 by 800. | ran |
 | QC recorder script | `package.json` lists `videos:record-qc-review`, but `scripts/record-qc-review-video.mjs` no longer exists. | read |
