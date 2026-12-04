@@ -1,45 +1,45 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.439
+00:00:00.000 --> 00:00:04.539
 Agency administration and security workspaces
 Fictional cases in a test copy, seen as the software owner.
 
-00:00:02.439 --> 00:00:12.239
+00:00:04.539 --> 00:00:11.939
 Jurisdiction configuration
 The choices an agency makes before go-live.
 
-00:00:12.239 --> 00:00:23.199
+00:00:11.939 --> 00:00:20.499
 Accounts
 Administrators manage accounts and roles, with no access to cases.
 
-00:00:23.199 --> 00:00:34.230
+00:00:20.499 --> 00:00:29.130
 Staff
 Reviewer grades, workload and who can use the system.
 
-00:00:34.230 --> 00:00:45.159
+00:00:29.130 --> 00:00:37.659
 Audit log
-Entries can be added but never changed or deleted.
+Staff can add entries but never change or delete them.
 
-00:00:45.159 --> 00:00:54.729
+00:00:37.659 --> 00:00:44.829
 Access settings
 What each role may do, and who signed off each change.
 
-00:00:54.729 --> 00:01:04.299
+00:00:44.829 --> 00:00:51.999
 Security notices
 Account changes and unusual use of admin accounts.
 
-00:01:04.299 --> 00:01:13.842
+00:00:51.999 --> 00:00:59.142
 Access reviews
 Check that each account still needs its access.
 
-00:01:13.842 --> 00:01:23.391
+00:00:59.142 --> 00:01:06.291
 Emergency access
-For when normal sign-in fails. Every use is recorded.
+For when normal sign-in fails. The log records every use.
 
-00:01:23.391 --> 00:01:32.943
+00:01:06.291 --> 00:01:13.443
 System health
 Checks measured against the agency’s own targets.
 
-00:01:32.943 --> 00:01:43.680
+00:01:13.443 --> 00:01:21.790
 My account
 Owner access, roles and security keys for this account.

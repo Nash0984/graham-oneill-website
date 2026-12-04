@@ -1,7 +1,7 @@
 Reviewer: work queue and case evidence
 
 Start with assigned work
-Signed in as a QC reviewer. My tasks lists each next step and due date.
+A quality control (QC) reviewer’s tasks, each with its next step and due date.
 
 Open the field investigation
 Review tasks and the contact log for the case.

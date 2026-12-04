@@ -1,7 +1,7 @@
 Reviewer: document and submit a case
 
 Open an assigned case
-Signed in as a QC reviewer, who sees only their own cases.
+Signed in as a quality control reviewer, who sees only their own cases.
 
 Open the narrative
 The reviewer explains the evidence and the result.
@@ -10,4 +10,4 @@ Write the narrative
 It saves when the reviewer leaves the box.
 
 Send the case to a supervisor
-The case is locked until a supervisor clears it or returns it.
+No one can change the case until a supervisor clears or returns it.

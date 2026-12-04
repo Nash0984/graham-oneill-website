@@ -13,7 +13,7 @@ Staff
 Reviewer grades, workload and who can use the system.
 
 Audit log
-Entries can be added but never changed or deleted.
+Staff can add entries but never change or delete them.
 
 Access settings
 What each role may do, and who signed off each change.
@@ -25,7 +25,7 @@ Access reviews
 Check that each account still needs its access.
 
 Emergency access
-For when normal sign-in fails. Every use is recorded.
+For when normal sign-in fails. The log records every use.
 
 System health
 Checks measured against the agency’s own targets.

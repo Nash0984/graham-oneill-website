@@ -1,17 +1,17 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:13.063
+00:00:00.000 --> 00:00:10.363
 Open an assigned case
-Signed in as a QC reviewer, who sees only their own cases.
+Signed in as a quality control reviewer, who sees only their own cases.
 
-00:00:13.063 --> 00:00:21.793
+00:00:10.363 --> 00:00:17.193
 Open the narrative
 The reviewer explains the evidence and the result.
 
-00:00:21.793 --> 00:00:30.525
+00:00:17.193 --> 00:00:24.025
 Write the narrative
 It saves when the reviewer leaves the box.
 
-00:00:30.525 --> 00:00:43.840
+00:00:24.025 --> 00:00:33.440
 Send the case to a supervisor
-The case is locked until a supervisor clears it or returns it.
+No one can change the case until a supervisor clears or returns it.
