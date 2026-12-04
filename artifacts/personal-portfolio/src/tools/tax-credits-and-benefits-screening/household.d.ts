@@ -1,0 +1,58 @@
+// Types for household.js, so the site's pages type-check against the household rules.
+import type { FilingStatus, Source } from './run-screening.js';
+
+export type NumberTypeId = 'ssn_work' | 'ssn_no_work' | 'itin' | 'none';
+export type RelationshipId = 'child' | 'descendant' | 'sibling' | 'sibling_descendant' | 'parent' | 'other_relative' | 'not_related';
+export interface PersonInput {
+  label?: string;
+  relationship: RelationshipId;
+  age: number;
+  monthsInHome: number;
+  number: NumberTypeId;
+  citizenOrResident: boolean;
+  student: boolean;
+  disabled: boolean;
+  paysOwnSupport: boolean;
+  filesJoint: boolean;
+  marriedAtYearEnd: boolean;
+}
+export interface AdultInput { age: number; number: NumberTypeId }
+export interface HouseholdInput {
+  maritalStatus: 'single' | 'married';
+  taxpayer: AdultInput;
+  spouse?: AdultInput;
+  keepsUpHome: boolean;
+  people: PersonInput[];
+}
+export interface RuleTest { id: string; label: string; pass: boolean; detail: string; source: Source }
+export interface PersonResult {
+  index: number;
+  label: string;
+  tests: Record<'relationship' | 'home' | 'age' | 'support' | 'jointReturn', RuleTest>;
+  qualifyingChild: boolean;
+  eicChildTests: RuleTest[];
+  eicStatutoryChild: boolean;
+  eicChild: boolean;
+  ctcTests: RuleTest[];
+  ctcChild: boolean;
+  dependentChild: boolean;
+  otherDependent: boolean;
+  outcome: string;
+}
+export interface FilingStatusResult { id: FilingStatus; label: string; allowed: boolean; reason: string; source: Source }
+export interface HouseholdEvaluation {
+  people: PersonResult[];
+  filingStatuses: FilingStatusResult[];
+  eicChildren: number;
+  ctcChildren: number;
+  otherDependents: number;
+  householdChildren: number;
+  earnedCreditOpen: boolean;
+  childCreditOpen: boolean;
+  notes: string[];
+}
+export const RELATIONSHIPS: { id: RelationshipId; label: string; child: boolean }[];
+export const NUMBER_TYPES: { id: NumberTypeId; label: string }[];
+export const LIMITS: { maximumPeople: number; maximumMonths: number };
+export function checkHouseholdPeople(input: HouseholdInput): HouseholdInput;
+export function evaluateHousehold(input: HouseholdInput): HouseholdEvaluation;

@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState, type ReactNode, type RefObject } from 'react';
 import { LinesTable, SourceLink, money, peopleIn } from '@/components/tool-parts';
 import { Tip } from './tax-credits-and-benefits-screening';
+import { WhoCounts } from './tax-credits-and-benefits-screening-household';
+import type { HouseholdEvaluation } from '@/tools/tax-credits-and-benefits-screening/household.js';
 import { SAMPLE_FAMILY, WAGE_CHOICES } from '@/tools/tax-credits-and-benefits-screening/sample-family.js';
 import {
   FILING_STATUSES,
@@ -95,10 +97,10 @@ function PayChart({ points, wagesCents, children }: { points: PayPoint[]; wagesC
 
 /** The chart is worked out only when the visitor opens it: it runs the return and the SNAP screen 101 times. */
 function PayLevels({ household, householdSize, eitcAndChildCents, snapCents }: { household: Household; householdSize: number; eitcAndChildCents: number; snapCents: number }) {
-  const { filingStatus, children, rentCents, childCareCents, wagesCents } = household;
+  const { filingStatus, children, rentCents, childCareCents, wagesCents, eicChildren, ctcChildren, otherDependents, earnedCreditOpen } = household;
   const points = useMemo(
-    () => payCurve({ filingStatus, children, rentCents, childCareCents, wagesCents: 0, withheldCents: 0 }),
-    [filingStatus, children, rentCents, childCareCents],
+    () => payCurve({ filingStatus, children, rentCents, childCareCents, eicChildren, ctcChildren, otherDependents, earnedCreditOpen, wagesCents: 0, withheldCents: 0 }),
+    [filingStatus, children, rentCents, childCareCents, eicChildren, ctcChildren, otherDependents, earnedCreditOpen],
   );
   const lastWithSnap = points.filter((point) => point.snapYearCents > 0).at(-1);
   return (
@@ -125,8 +127,10 @@ function snapNextStep(eligible: boolean) {
     : 'They can still apply with the SNAP agency where they live. The agency decides.';
 }
 
-export default function Results({ household: input, headingRef, isSample, consent, onConsent, onSample, onShown, onChangeAnswers, onStartAgain }: {
+export default function Results({ household: input, who, headingRef, isSample, consent, onConsent, onSample, onShown, onChangeAnswers, onStartAgain }: {
   household: Household;
+  /** What each person in the household means for the credits, or null when there is no household table. */
+  who: HouseholdEvaluation | null;
   headingRef: RefObject<HTMLHeadingElement | null>;
   isSample: boolean;
   consent: Consent;
@@ -203,6 +207,8 @@ export default function Results({ household: input, headingRef, isSample, consen
           {chartOpen && <PayLevels household={household} householdSize={snap.householdSize} eitcAndChildCents={tax.eitcCents + tax.refundableChildCreditCents} snapCents={snap.benefitCents} />}
         </Tip>
       </section>
+
+      {who && <WhoCounts evaluation={who} />}
 
       <section aria-labelledby="next-steps">
         <h2 id="next-steps">What to do next</h2>

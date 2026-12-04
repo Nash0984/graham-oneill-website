@@ -601,6 +601,14 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
     await page.getByTestId(testId).locator('summary').click();
   };
   const row = (testId) => page.getByTestId(testId).innerText();
+  // Adds a child under 17 with a Social Security number valid for work, who lives in the home all year.
+  const addChild = async (age) => {
+    await page.getByTestId('button-add-person').click();
+    const index = (await page.getByLabel('How they are related to the filer').count()) - 1;
+    await page.getByLabel('How they are related to the filer').nth(index).selectOption('child');
+    await page.getByLabel('Age', { exact: true }).nth(index).fill(age);
+    await page.getByLabel('Their number').nth(index).selectOption('ssn_work');
+  };
   try {
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
     // The example family jumps straight to the results.
@@ -633,12 +641,17 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
     // $1,400 rent (hand-worked in expected-results.json). Blank optional amounts count as $0.
     await page.getByRole('button', { name: 'Start again' }).click();
     await page.getByRole('button', { name: 'Start now', exact: true }).click();
-    assert.equal(await heading(), 'How many children under 17 live with them?');
-    assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'How many children under 17 live with them?', 'the question is the page heading');
+    assert.equal(await heading(), 'Who is in the household?');
+    assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'Who is in the household?', 'the question is the page heading');
     await page.getByText('Step 1 of 5').waitFor();
     await page.getByRole('button', { name: 'Continue' }).click();
-    await page.getByRole('alert').filter({ hasText: 'Select how many children under 17 live with them.' }).waitFor();
-    await page.getByTestId('button-children-3').check();
+    await page.getByRole('alert').filter({ hasText: 'Select whether the filer was married on December 31, 2026.' }).waitFor();
+    await page.getByTestId('button-marital-married').check();
+    await page.getByLabel('The filer’s age').fill('35');
+    await page.getByLabel('The filer’s number').selectOption('ssn_work');
+    await page.getByLabel('The spouse’s age').fill('34');
+    await page.getByLabel('The spouse’s number').selectOption('ssn_work');
+    for (const age of ['4', '7', '10']) await addChild(age);
     await page.getByRole('button', { name: 'Continue' }).click();
     assert.equal(await heading(), 'How will they file their 2026 taxes?');
     await page.getByTestId('button-filing-status-married_filing_jointly').check();
@@ -678,8 +691,8 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
     assert.match(await page.title(), /^Error: /);
     await page.getByTestId('input-wages').fill('30000');
     await page.getByRole('button', { name: 'Continue' }).click();
-    await changeAnswer('children under 17');
-    await page.getByTestId('button-children-4').check();
+    await changeAnswer('other people in the home');
+    await addChild('12');
     await page.getByRole('button', { name: 'Continue' }).click();
     await changeAnswer('rent a month');
     await page.getByTestId('input-rent').fill('1200');
@@ -697,11 +710,16 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
     await page.getByRole('alert').filter({ hasText: 'Tax taken out cannot be more than the wages.' }).waitFor();
     await page.getByTestId('input-withheld').fill('0');
     await page.getByRole('button', { name: 'Continue' }).click();
-    await changeAnswer('children under 17');
-    await page.getByTestId('button-children-0').check();
+    // With no one else in the home and no spouse, head of household has no qualifying child and stays closed.
+    await changeAnswer('other people in the home');
+    for (let remaining = 4; remaining > 0; remaining -= 1) await page.getByRole('button', { name: `Remove person ${remaining}` }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
-    await changeAnswer('how they file');
+    await changeAnswer('filer');
+    await page.getByTestId('button-marital-single').check();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    assert.equal(await heading(), 'How will they file their 2026 taxes?', 'a household change that closes the chosen status asks again');
     assert.equal(await page.getByTestId('button-filing-status-head_of_household').isDisabled(), true);
+    assert.equal(await page.getByTestId('button-filing-status-married_filing_jointly').isDisabled(), true);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the screening overflows at 390px');
     assert.deepEqual(errors, []);
   } finally {

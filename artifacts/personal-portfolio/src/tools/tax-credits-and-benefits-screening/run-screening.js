@@ -34,6 +34,10 @@ export function checkHousehold(household) {
     throw new RangeError(`Choose 0 to ${RULES.limits.maximumChildren} children.`);
   }
   if (status.needsChild && household.children === 0) throw new RangeError('Head of household needs a qualifying child.');
+  for (const field of ['eicChildren', 'ctcChildren', 'otherDependents']) {
+    const value = household[field];
+    if (value !== undefined && (!Number.isInteger(value) || value < 0 || value > RULES.limits.maximumChildren)) throw new RangeError(`Choose 0 to ${RULES.limits.maximumChildren} for ${field}.`);
+  }
   if (!isWholeCents(household.wagesCents, RULES.limits.maximumWagesCents)) throw new RangeError('Enter wages from $0 to $100,000.');
   if (!isWholeCents(household.withheldCents, household.wagesCents)) throw new RangeError('Tax withheld cannot be more than the wages.');
   for (const [field, name] of [['rentCents', 'Rent'], ['childCareCents', 'Child care']]) {
@@ -88,23 +92,31 @@ export function taxReturn(input) {
   const { status, children, wagesCents, withheldCents } = household;
   const joint = household.filingStatus === 'married_filing_jointly';
   const ctc = RULES.childTaxCredit;
-  const eic = eicFor(children);
+  // A household table gives the counts the credits use. A plain child count gives the same number to each.
+  const eicChildren = household.eicChildren ?? children;
+  const ctcChildren = household.ctcChildren ?? children;
+  const otherDependents = household.otherDependents ?? 0;
+  const eic = eicFor(eicChildren);
   const taxableCents = Math.max(0, wagesCents - status.standardDeductionCents);
   const taxCents = taxFromTable(taxableCents, household.filingStatus);
-  const childCreditCents = ctc.perChildCents * children;
+  const childCreditCents = ctc.perChildCents * ctcChildren + ctc.otherDependentCents * otherDependents;
   const childCreditUsedCents = Math.min(childCreditCents, taxCents);
   const earnedOverFloorCents = Math.max(0, wagesCents - ctc.earnedIncomeFloorCents);
   const refundableChildCreditCents = Math.min(
     childCreditCents - childCreditUsedCents,
-    ctc.refundablePerChildCents * children,
+    ctc.refundablePerChildCents * ctcChildren,
     toDollars(earnedOverFloorCents * ctc.refundableRatePercent, PERCENT),
   );
-  const eitcCents = earnedIncomeCredit(wagesCents, children, joint);
+  const eitcCents = household.earnedCreditOpen === false ? 0 : earnedIncomeCredit(wagesCents, eicChildren, joint);
   const taxOwedCents = taxCents - childCreditUsedCents;
   const refundCents = eitcCents + refundableChildCreditCents + withheldCents - taxOwedCents;
   const revProc = (detail) => cite(SOURCE.revProc, detail);
   const instructions = (detail) => cite(SOURCE.form1040Instructions, detail);
-  const childCreditSources = [revProc(ctc.citation), cite(SOURCE.childCreditStatute, ctc.statuteCitation)];
+  const childCreditSources = [
+    ...(ctcChildren ? [revProc(ctc.citation), cite(SOURCE.childCreditStatute, ctc.statuteCitation)] : []),
+    ...(otherDependents ? [cite(SOURCE.childCreditStatute, ctc.otherDependentCitation)] : []),
+  ];
+  const creditName = otherDependents ? 'Child Tax Credit and credit for other dependents' : 'Child Tax Credit';
   return {
     filingStatus: household.filingStatus,
     children,
@@ -116,6 +128,9 @@ export function taxReturn(input) {
     childCreditCents,
     childCreditUsedCents,
     refundableChildCreditCents,
+    eicChildren,
+    ctcChildren,
+    otherDependents,
     eitcCents,
     taxOwedCents,
     refundCents,
@@ -124,9 +139,9 @@ export function taxReturn(input) {
       { label: `Standard deduction, ${status.label.toLowerCase()}`, cents: status.standardDeductionCents, sources: [revProc(status.standardDeductionCitation)] },
       { label: 'Taxable income', cents: taxableCents, sources: [] },
       { label: 'Income tax', cents: taxCents, sources: [revProc(status.bracketCitation), instructions(RULES.taxTable.citation)] },
-      { label: 'Child Tax Credit used against the tax', cents: childCreditUsedCents, sources: children ? childCreditSources : [] },
+      { label: `${creditName} used against the tax`, cents: childCreditUsedCents, sources: childCreditSources },
       { label: 'Tax owed after credits', cents: taxOwedCents, sources: [] },
-      { label: 'Child Tax Credit paid as a refund', cents: refundableChildCreditCents, sources: children ? childCreditSources : [] },
+      { label: 'Child Tax Credit paid as a refund', cents: refundableChildCreditCents, sources: ctcChildren ? childCreditSources : [] },
       { label: 'Earned Income Tax Credit', cents: eitcCents, sources: [revProc(eic.citation), cite(SOURCE.eitcStatute, RULES.earnedIncomeCredit.statuteCitation), instructions(RULES.earnedIncomeCredit.tableCitation)] },
       { label: 'Federal tax withheld', cents: withheldCents, sources: [], entered: true },
       { label: refundCents >= 0 ? 'Refund' : 'Amount owed', cents: Math.abs(refundCents), sources: [] },

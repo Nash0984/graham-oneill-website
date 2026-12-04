@@ -83,6 +83,33 @@
 }
 .screener-money input[aria-invalid="true"] { border-color: var(--screener-error); }
 
+/* The household screen: sections, selects, checkboxes and one card for each person. */
+.screener-household-section { margin: 2rem 0 0; padding: 0; border: 0; }
+.screener-household-section > legend, .screener-section-title { margin: 0 0 .5rem; font-size: 1.25rem; font-weight: 700; }
+.screener-select, .screener-small-input {
+  display: block; width: 100%; max-width: 28rem; min-height: 48px; padding: 0 .75rem;
+  color: var(--text); background: var(--surface); border: 2px solid var(--control-border); border-radius: 6px; font: inherit;
+}
+.screener-small-input { max-width: 8rem; font-variant-numeric: tabular-nums; }
+.screener-select[aria-invalid="true"], .screener-small-input[aria-invalid="true"] { border-color: var(--screener-error); }
+.screener-check { position: relative; margin: 1.25rem 0 0; padding-left: 2.25rem; }
+.screener-check input { position: absolute; top: .25rem; left: 0; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--ink); }
+.screener-check label { display: block; font-weight: 400; cursor: pointer; }
+.screener-check .screener-hint { margin: .25rem 0 0; font-size: var(--text-sm); }
+.screener-checks { margin-top: .5rem; }
+.screener-person { margin: 1.5rem 0 0; padding: 1rem; border: 2px solid var(--rule); border-radius: 6px; }
+.screener-person > legend { padding: 0 .5rem; font-weight: 700; }
+.screener-person .screener-link-button { margin-top: 1rem; }
+.screener-household .screener-secondary { margin-top: 1.5rem; }
+
+/* Who counts for each credit */
+.screener-who { margin: 2rem 0 0; }
+.screener-who-list { margin: 0; padding: 0; list-style: none; }
+.screener-who-list > li { margin: 0 0 1rem; padding: 0 0 1rem; border-bottom: 1px solid var(--rule); }
+.screener-who-list p { margin: 0; }
+.screener-who .screener-tip-panel h3 { margin: 1rem 0 .25rem; font-size: 1rem; }
+.screener-who .screener-tip-panel ul { margin: 0; padding-left: 1.25rem; }
+
 /* Radios as full-width rows: the real input covers the row, so a tap anywhere on it picks the answer. */
 .screener-radios { display: grid; gap: .5rem; margin-top: 1rem; }
 .screener-radio { position: relative; }
