@@ -25,4 +25,4 @@ Benefits mailroom
 Receive scans, sort them by urgency and pass case evidence on.
 
 Disputes and arbitration
-Disagreements with the Regional Office about a QC finding.
+Disagreements with the Regional Office about a quality control finding.

@@ -1,37 +1,37 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.303
+00:00:00.000 --> 00:00:04.503
 Performance and reporting workspaces
 Fictional cases in a test copy, seen as the software owner.
 
-00:00:02.303 --> 00:00:12.103
+00:00:04.503 --> 00:00:11.903
 QC summary
-Review progress, near deadlines and where errors occur.
+Quality control (QC) progress, near deadlines and where errors occur.
 
-00:00:12.103 --> 00:00:21.735
+00:00:11.903 --> 00:00:19.135
 Timeliness
 Each case is due 115 days after its sample month ends.
 
-00:00:21.735 --> 00:00:31.313
+00:00:19.135 --> 00:00:26.313
 Payment error rate
 The jurisdiction’s own error rate from its QC sample.
 
-00:00:31.313 --> 00:00:40.879
+00:00:26.313 --> 00:00:33.479
 Error results
 Results appear here after the first review is cleared.
 
-00:00:40.879 --> 00:00:51.790
+00:00:33.479 --> 00:00:41.990
 Agency findings
 QC findings across this agency.
 
-00:00:51.790 --> 00:01:01.348
+00:00:41.990 --> 00:00:49.148
 Reviewer reports
 Reviewer work for the dates you choose.
 
-00:01:01.348 --> 00:01:10.929
+00:00:49.148 --> 00:00:56.329
 Unit workload
 Workload only, so no one is rewarded for finding fewer errors.
 
-00:01:10.929 --> 00:01:23.040
+00:00:56.329 --> 00:01:06.041
 Federal upload file
 Builds the file of cleared cases sent to the federal QC system.
