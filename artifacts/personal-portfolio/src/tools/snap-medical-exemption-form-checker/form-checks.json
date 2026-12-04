@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-11-30",
+  "checkedOn": "2026-12-04",
   "sources": {
     "rule": {
       "label": "7 CFR 273.24",
@@ -8,6 +8,10 @@
     "timeLimit": {
       "label": "P.L. 119-21, sec. 10102",
       "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm"
+    },
+    "frailRule": {
+      "label": "42 CFR 435.554(c)(5)",
+      "url": "https://www.ecfr.gov/current/title-42/section-435.554"
     },
     "frailCategories": {
       "label": "P.L. 119-21, sec. 71119",
@@ -286,10 +290,10 @@
       "Not sure"
     ],
     "conditionHint": "You may describe the condition or limits. A diagnosis is not required.",
-    "frailQuestion": "Only if the person also needs a Medicaid answer. Does the person have any of these?",
+    "frailQuestion": "Only if the person also needs a Medicaid answer. Does the person have any of these, and does it make it hard to meet Medicaid’s work rule?",
     "frailCategories": [
       "Blind or disabled (as defined in section 1614 of the Social Security Act)",
-      "A substance use disorder",
+      "A substance use disorder, unless the person has been in recovery for 5 or more years",
       "A disabling mental disorder",
       "A physical, intellectual or developmental disability that significantly impairs their ability to perform 1 or more activities of daily living",
       "A serious or complex medical condition"
@@ -307,9 +311,9 @@
     "why": [
       {
         "field": "Note at the top",
-        "reason": "The rule puts obvious unfitness and the agency’s own records ahead of any form.",
+        "reason": "The rule puts obvious unfitness, disability benefits and the agency’s own records ahead of any form.",
         "source": "rule",
-        "detail": "(c)(2)(ii) and (l)"
+        "detail": "(c)(2)(i), (c)(2)(ii) and (l)"
       },
       {
         "field": "The question",
@@ -329,8 +333,9 @@
       },
       {
         "field": "Medicaid line, optional",
-        "reason": "One visit can answer both programs. The five categories are the statute’s own list of people who are medically frail.",
-        "source": "frailCategories"
+        "reason": "One visit can answer both programs. The five categories come from the statute, which says \u201cincluding,\u201d so its list is not complete. Medicaid’s rule also asks that the condition significantly limits the person’s ability to meet the work rule.",
+        "source": "frailRule",
+        "detail": "(c)(5)"
       },
       {
         "field": "Who is signing",
