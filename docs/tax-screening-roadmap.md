@@ -20,6 +20,25 @@ Written 2026-12-04. The tool is at `/tools/tax-credits-and-benefits-screening` (
 
 If any code from `vita-min` is reused, keep its MIT notice. The Direct File repository is archived and says it should not be used in production, so only its ideas and public-domain material apply.
 
+## Coverage we already have
+
+The owner wants the tool to use the federal and jurisdiction-level coverage the other repositories already hold. Counts below were read from the files on 2026-12-04.
+
+| Source | What it holds | How the tool can use it |
+| --- | --- | --- |
+| `Nash0984/qc_platform`, `settings/rules/` | Rule files tagged by jurisdiction: 48 tags, which are the federal level plus 47 States, territories, DC and New York City. Federal SNAP rules fill most of it (for example 165 in `snap.json`, 124 in `snap-eligibility.json`). State depth varies: full State regulation files for 9 States (CA, DE, IL, MD, ME, NJ, NY, PA, VA), State options and broad-based categorical eligibility for about a dozen, and State utility allowances for AZ, NY, NYC, MD and CA. | The tool already copies `calc()` from here at a pinned commit. Keep that route, and add State layers as they are verified. |
+| `Nash0984/tax-benefits-policy-system` (Living Policy Manual and rules engine) | Rules as code across 11 hierarchical jurisdictions. Its screener splits one household roster into three units: the SNAP household (7 CFR 273.1), the IRS tax unit (26 U.S.C. 152) and the Medicaid MAGI household (42 CFR 435.603). It keeps verbatim eCFR, IRS Revenue Procedure and USDA cost-of-living sources by effective period. | The three-way split is exactly what a real intake needs and what this tool lacks today. Use its household logic and sourced parameters as the reference for Phases 1 and 3. |
+| This repository, `benefits-by-immigration-status` | 18 programs by 22 immigration statuses, with rules for 9 places (CA, DC, NM, NY, NYC, PA, Philadelphia, TX, VA). | Feed the immigration answer into the household table, so each person's status limits the programs shown for them. |
+
+How the layers work together:
+
+- **Federal first, then the jurisdiction:** the tool asks where the household lives at the start, runs the federal rules, then applies that jurisdiction's overlay.
+- **Say what is covered:** each screen shows whether the jurisdiction has "federal screen only", "State options loaded" or "full State rules", so a preparer knows what the answer rests on.
+- **One source per number:** every figure carries the rule, its jurisdiction and the date it was read, as the immigration tool does.
+- **Sync, don't fork:** copy rules from the source repositories with a pinned commit and a file hash manifest, as `src/tools/shared-files.json` does for `qc_platform` today.
+
+Depth is uneven (full regulations for 9 States, a single rule file for most others). The plan is to add jurisdictions in order of verified depth, not to claim 50-State coverage.
+
 ## What the tool does today
 
 Read from the code and tested in a browser on 2026-12-04.
