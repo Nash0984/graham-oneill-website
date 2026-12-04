@@ -15,10 +15,18 @@ export const video = {
     await r.type(page.getByRole('textbox', { name: 'The filer’s age' }), '34');
     await r.choose(page.getByRole('combobox', { name: 'The filer’s number' }), 'Social Security number that is valid for work');
     await r.check(page.getByRole('checkbox', { name: /pays more than half the cost/ }));
-    for (const [index, age] of ['4', '7'].entries()) {
+    for (const [index, age] of ['0', '7'].entries()) {
       await r.click(page.getByTestId('button-add-person'));
       await r.choose(page.getByRole('combobox', { name: 'How they are related to the filer' }).nth(index), 'Son or daughter, including adopted, step and eligible foster children');
       await r.type(page.getByRole('textbox', { name: 'Age', exact: true }).nth(index), age);
+      if (index === 0) {
+        // The baby was born this year, so the home counts for more than half the months the baby was alive.
+        await r.type(page.getByRole('textbox', { name: /^Months they lived with the filer/ }).nth(index), '3');
+        await r.check(page.getByRole('checkbox', { name: 'Was born or died in 2026' }).nth(index));
+        await r.type(page.getByRole('textbox', { name: /^Months they were alive/ }), '3');
+        await r.say('A baby born this year counts when the home was theirs for over half the months alive');
+        await r.pause(1800);
+      }
       await r.choose(page.getByRole('combobox', { name: 'Their number' }).nth(index), 'Social Security number that is valid for work');
     }
     await r.click(continueButton, 'Head of household is open, because a child lived there and the parent paid over half the cost of the home');
