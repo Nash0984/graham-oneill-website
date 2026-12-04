@@ -8,18 +8,23 @@ import {
   CHECKED_ON,
   CHECKS,
   GLOSSARY,
+  LETTER,
   MODEL_FORM,
+  NEED_FORM,
   OFFLINE_FILE,
   PROGRAMS,
   PROGRAM_QUESTION,
   SOURCES,
   STATUS_LABELS,
   VERDICTS,
+  buildLetter,
   checksFor,
   countVerdicts,
   evaluate,
   longDate,
   medicaidCitation,
+  needCitation,
+  needMatches,
   ruleCitation,
   type Check,
   type Finding,
@@ -39,8 +44,11 @@ const MODEL = 'model-form';
 const START = '';
 // The first question picks the program, so the questions that follow are the ones that program's rule has.
 const PROGRAM_STEP = 'program';
-const ALL_STEPS = [PROGRAM_STEP, ...CHECKS.map((check) => check.id), REVIEW, MODEL];
-const AUDIENCE_STEPS: Record<string, string> = { check: PROGRAM_STEP, [MODEL]: MODEL };
+// Two more ways in, apart from the checks: a list of ways to skip the form, and a short letter to print.
+const NEED = 'need';
+const LETTER_STEP = 'letter';
+const ALL_STEPS = [PROGRAM_STEP, ...CHECKS.map((check) => check.id), REVIEW, MODEL, NEED, LETTER_STEP];
+const AUDIENCE_STEPS: Record<string, string> = { check: PROGRAM_STEP, [MODEL]: MODEL, [NEED]: NEED, [LETTER_STEP]: LETTER_STEP };
 // Answers describe the wording of a form, not a person. They stay in this browser tab so a reload keeps them,
 // and they clear when the tab closes. Nothing is sent.
 const STORE = 'snap-medical-exemption-form-checker';
@@ -259,6 +267,9 @@ export default function SnapMedicalExemptionFormChecker() {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
+  const [letter, setLetter] = useState({ name: '', programs: ['snap'] as Program[], groups: [] as number[], duration: '', note: '', signer: '', title: '', phone: '', date: '' });
+  const setLetterField = (change: Partial<typeof letter>) => { setLetter((current) => ({ ...current, ...change })); };
+  const letterId = useId();
   const ids = { person: useId(), caseNumber: useId(), condition: useId(), otherSigner: useId(), signerName: useId(), signerTitle: useId(), signerPhone: useId(), signerDate: useId() };
 
   const program = (answers[PROGRAM_STEP] ?? [])[0] ?? '';
@@ -271,6 +282,8 @@ export default function SnapMedicalExemptionFormChecker() {
   if (check) screenTitle = check.ask.question;
   else if (step === REVIEW) screenTitle = `${answer.figure} ${answer.words}`;
   else if (step === MODEL) screenTitle = 'A model form that follows the rules';
+  else if (step === NEED) screenTitle = NEED_FORM.title;
+  else if (step === LETTER_STEP) screenTitle = LETTER.title;
 
   useEffect(() => { keepAnswers(answers); }, [answers]);
 
@@ -409,6 +422,113 @@ export default function SnapMedicalExemptionFormChecker() {
         <p className="checker-private no-print">Nothing you type is sent. Your answers clear when you close this tab.</p>
       </div>
     );
+  } else if (step === NEED) {
+    const ticked = answers[NEED] ?? [];
+    const matches = needMatches(ticked);
+    screen = (
+      <div className={`${screenClass} need-step`} key={NEED}>
+        <BackLink to={START} onBack={() => { goBack(START); }} />
+        <h1 ref={headingRef} tabIndex={-1}>{NEED_FORM.title}</h1>
+        <p className="checker-intro">{NEED_FORM.intro}</p>
+        <fieldset className="need-list">
+          <legend className="sr-only">Ways to skip a medical form</legend>
+          {NEED_FORM.items.map((item) => (
+            <label key={item.id} className="need-item">
+              <input
+                type="checkbox"
+                data-testid={`need-${item.id}`}
+                checked={ticked.includes(item.id)}
+                onChange={(event) => { setAnswers((current) => ({ ...current, [NEED]: event.target.checked ? [...(current[NEED] ?? []), item.id] : (current[NEED] ?? []).filter((value) => value !== item.id) })); }}
+              />
+              <span>{item.label} <span className="need-programs">({item.programs.map((program) => PROGRAMS[program].name).join(' and ')})</span></span>
+            </label>
+          ))}
+        </fieldset>
+        <div className="need-result" role="status" aria-live="polite" data-testid="need-result">
+          <p>{matches.length > 0 ? NEED_FORM.some : NEED_FORM.none}</p>
+          {matches.length > 0 ? (
+            <ul>
+              {matches.map((item) => (
+                <li key={item.id}>
+                  {item.note} (
+                  {item.cites.map((cite, index) => <span key={cite.detail + cite.source}>{index > 0 ? ', ' : ''}<SourceLink source={needCitation(cite)} /></span>)}
+                  )
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <p>{NEED_FORM.ask}</p>
+        </div>
+        <p className="checker-actions no-print">
+          <a className="button checker-primary" href={stepHref(PROGRAM_STEP)}>Check a form</a>
+          <a href={stepHref(LETTER_STEP)}>Make a short letter</a>
+          <a href={stepHref(MODEL)}>Get the model form</a>
+        </p>
+      </div>
+    );
+  } else if (step === LETTER_STEP) {
+    const lines = buildLetter({ name: letter.name, programs: letter.programs, groups: letter.groups, duration: letter.duration, note: letter.note });
+    const toggleProgram = (program: Program, on: boolean) => { setLetterField({ programs: on ? [...letter.programs, program] : letter.programs.filter((value) => value !== program) }); };
+    screen = (
+      <div className={`${screenClass} letter-step`} key={LETTER_STEP}>
+        <BackLink to={START} onBack={() => { goBack(START); }} />
+        <h1 ref={headingRef} tabIndex={-1}>{LETTER.title}</h1>
+        <p className="checker-intro">{LETTER.intro}</p>
+        <form className="letter-form model-form no-print" aria-label="Fill in the letter" onSubmit={(event) => { event.preventDefault(); }}>
+          <div className="model-form-field"><label htmlFor={`${letterId}-name`}>Person’s name</label><input id={`${letterId}-name`} autoComplete="off" value={letter.name} onChange={(event) => { setLetterField({ name: event.target.value }); }} /></div>
+          <fieldset>
+            <legend>Which rule is the letter for?</legend>
+            <div className="model-form-choices">
+              <label><input type="checkbox" data-testid="letter-program-snap" checked={letter.programs.includes('snap')} onChange={(event) => { toggleProgram('snap', event.target.checked); }} /> SNAP</label>
+              <label><input type="checkbox" data-testid="letter-program-medicaid" checked={letter.programs.includes('medicaid')} onChange={(event) => { toggleProgram('medicaid', event.target.checked); }} /> Medicaid</label>
+            </div>
+          </fieldset>
+          {letter.programs.includes('medicaid') ? (
+            <fieldset>
+              <legend>Which Medicaid group is the person in? Tick each one that applies.</legend>
+              <div className="model-form-list">
+                {MODEL_FORM.frailCategories.map((label, index) => (
+                  <label key={label}><input type="checkbox" checked={letter.groups.includes(index)} onChange={(event) => { setLetterField({ groups: event.target.checked ? [...letter.groups, index] : letter.groups.filter((value) => value !== index) }); }} /> {label}</label>
+                ))}
+              </div>
+            </fieldset>
+          ) : null}
+          <fieldset>
+            <legend>How long is this expected to last?</legend>
+            <div className="model-form-choices">
+              {MODEL_FORM.durations.map((label) => <label key={label}><input type="radio" name="letter-duration" checked={letter.duration === label} onChange={() => { setLetterField({ duration: label }); }} /> {label}</label>)}
+            </div>
+          </fieldset>
+          <div className="model-form-field">
+            <label htmlFor={`${letterId}-note`}>Condition or limits (optional)</label>
+            <span className="model-form-hint" id={`${letterId}-note-hint`}>{MODEL_FORM.conditionHint}</span>
+            <textarea id={`${letterId}-note`} rows={2} aria-describedby={`${letterId}-note-hint`} value={letter.note} onChange={(event) => { setLetterField({ note: event.target.value }); }} />
+          </div>
+          <div className="model-form-pair">
+            <div className="model-form-field"><label htmlFor={`${letterId}-signer`}>Your name</label><input id={`${letterId}-signer`} autoComplete="off" value={letter.signer} onChange={(event) => { setLetterField({ signer: event.target.value }); }} /></div>
+            <div className="model-form-field"><label htmlFor={`${letterId}-title`}>Your title</label><input id={`${letterId}-title`} autoComplete="off" value={letter.title} onChange={(event) => { setLetterField({ title: event.target.value }); }} /></div>
+          </div>
+          <div className="model-form-pair">
+            <div className="model-form-field"><label htmlFor={`${letterId}-phone`}>Phone</label><input id={`${letterId}-phone`} autoComplete="off" value={letter.phone} onChange={(event) => { setLetterField({ phone: event.target.value }); }} /></div>
+            <div className="model-form-field"><label htmlFor={`${letterId}-date`}>Date</label><input id={`${letterId}-date`} autoComplete="off" value={letter.date} onChange={(event) => { setLetterField({ date: event.target.value }); }} /></div>
+          </div>
+        </form>
+        <article className="letter" aria-label="The letter" data-testid="letter">
+          {lines.map((line) => <p key={line}>{line}</p>)}
+          <p className="letter-sign">
+            {letter.signer || '______________________'}<br />
+            {letter.title || '______________________'}<br />
+            {letter.phone || '______________________'}<br />
+            Date: {letter.date || '____________'}
+          </p>
+        </article>
+        <p className="checker-actions no-print">
+          <button type="button" className="button checker-primary" onClick={() => { window.print(); }} data-testid="button-print-letter">Print the letter</button>
+          <a href={stepHref(NEED)}>Do I need a form?</a>
+          <a href={stepHref(MODEL)}>Get the model form</a>
+        </p>
+      </div>
+    );
   } else if (step === MODEL) {
     screen = (
       <div className={`${screenClass} model-form-step`} key={MODEL}>
@@ -509,6 +629,8 @@ export default function SnapMedicalExemptionFormChecker() {
         </header>
         <p className="checker-start-actions">
           <a className="button checker-primary" href={stepHref(PROGRAM_STEP)} data-testid="button-start">Check a form</a>
+          <a href={stepHref(NEED)}>Do I need a form?</a>
+          <a href={stepHref(LETTER_STEP)}>Make a short letter</a>
           <a href={stepHref(MODEL)}>Get a blank model form</a>
         </p>
         <p className="checker-private">Nothing you type is sent.</p>
@@ -536,6 +658,8 @@ export default function SnapMedicalExemptionFormChecker() {
         name={TOOL_NAME}
         links={onQuestion ? [] : [
           { href: stepHref(PROGRAM_STEP), label: 'Check a form' },
+          { href: stepHref(NEED), label: 'Need a form?' },
+          { href: stepHref(LETTER_STEP), label: 'Letter' },
           { href: stepHref(MODEL), label: 'Model form' },
           { href: '#tool-about-title', label: 'How it works' },
         ]}

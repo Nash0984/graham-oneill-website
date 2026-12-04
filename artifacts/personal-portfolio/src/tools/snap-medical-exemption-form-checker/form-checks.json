@@ -20,6 +20,10 @@
     "medicaidVerify": {
       "label": "42 CFR 435.557(f)",
       "url": "https://www.ecfr.gov/current/title-42/section-435.557"
+    },
+    "excludedRule": {
+      "label": "42 CFR 435.554",
+      "url": "https://www.ecfr.gov/current/title-42/section-435.554"
     }
   },
   "statuses": {
@@ -484,15 +488,15 @@
       "id": "applicant",
       "who": "I get SNAP or Medicaid, and I was asked for this form",
       "answer": "You may not need it. If it’s clear you can’t work, or the agency’s records already show it, you may not need one. Ask your worker first. If you do need one, the SNAP rule lets a doctor, nurse, physician assistant, psychologist or social worker sign it. The federal rules do not make them write your diagnosis, but your agency’s form might. Your agency decides which forms it takes.",
-      "link": "See a model form to ask your worker about",
-      "target": "model-form"
+      "link": "Find out if you need a form",
+      "target": "need"
     },
     {
       "id": "provider",
       "who": "A patient asked me to sign this form",
       "answer": "The federal rule asks one thing: is your patient unfit for work? Some forms ask about hours of work, such as 80 hours a month. The rule sets no hour count for this, so ask the agency which one it means. The rule does not ask for a diagnosis, and nurses and social workers can sign. The rule asks for a statement, so a short letter with the same answer can meet it. Ask the agency if it takes one. For Medicaid, the State decides what proof is enough, so ask the agency what it needs.",
-      "link": "Check the form you were given",
-      "target": "check"
+      "link": "Make a short letter",
+      "target": "letter"
     },
     {
       "id": "agency",
@@ -590,5 +594,156 @@
     "medicaid": {
       "name": "Medicaid"
     }
+  },
+  "needForm": {
+    "title": "Do I need a form?",
+    "intro": "Some people do not need a medical form. Tick anything that applies to the person. The federal rules point to these ways to skip a form.",
+    "none": "Nothing is ticked. If the agency’s records do not show it, the federal rules point to a statement from a provider, or other proof the agency accepts.",
+    "some": "The federal rules point to these ways to skip a medical form:",
+    "ask": "Ask the worker whether one applies. This is not a decision about anyone’s case.",
+    "items": [
+      {
+        "id": "snap-benefits",
+        "programs": [
+          "snap"
+        ],
+        "label": "The person gets disability benefits from a government or private source",
+        "note": "SNAP counts this as medical certification, so no statement is needed.",
+        "cites": [
+          {
+            "source": "rule",
+            "detail": "(c)(2)(i)"
+          }
+        ]
+      },
+      {
+        "id": "snap-obvious",
+        "programs": [
+          "snap"
+        ],
+        "label": "It is obvious the person cannot work",
+        "note": "SNAP needs no statement when the State agency decides the person is obviously unfit for employment.",
+        "cites": [
+          {
+            "source": "rule",
+            "detail": "(c)(2)(ii)"
+          }
+        ]
+      },
+      {
+        "id": "records",
+        "programs": [
+          "snap",
+          "medicaid"
+        ],
+        "label": "The agency’s own records may already show the condition",
+        "note": "Both programs say the agency must first try its own records, such as data from other programs, before asking for papers.",
+        "cites": [
+          {
+            "source": "rule",
+            "detail": "(l)"
+          },
+          {
+            "source": "medicaidVerify",
+            "detail": "(1)"
+          }
+        ]
+      },
+      {
+        "id": "mc-parent",
+        "programs": [
+          "medicaid"
+        ],
+        "label": "The person is a parent, guardian, caretaker relative or family caregiver of a child 13 or younger, or of a person with a disability",
+        "note": "Medicaid leaves these people out of its work rule, so no medical form is needed. The rule defines each of these words.",
+        "cites": [
+          {
+            "source": "excludedRule",
+            "detail": "(c)(3)"
+          }
+        ]
+      },
+      {
+        "id": "mc-veteran",
+        "programs": [
+          "medicaid"
+        ],
+        "label": "The person is a veteran with a disability rated 100 percent (total) by the Department of Veterans Affairs",
+        "note": "Medicaid leaves this person out of its work rule.",
+        "cites": [
+          {
+            "source": "excludedRule",
+            "detail": "(c)(4)"
+          }
+        ]
+      },
+      {
+        "id": "mc-indian",
+        "programs": [
+          "medicaid"
+        ],
+        "label": "The person is an Indian, as 42 CFR 447.51 defines the word",
+        "note": "Medicaid leaves this person out of its work rule.",
+        "cites": [
+          {
+            "source": "excludedRule",
+            "detail": "(c)(2)"
+          }
+        ]
+      },
+      {
+        "id": "mc-foster",
+        "programs": [
+          "medicaid"
+        ],
+        "label": "The person is in the Medicaid group for former foster care children",
+        "note": "Medicaid leaves this group out of its work rule.",
+        "cites": [
+          {
+            "source": "excludedRule",
+            "detail": "(c)(1)"
+          }
+        ]
+      },
+      {
+        "id": "mc-pregnant",
+        "programs": [
+          "medicaid"
+        ],
+        "label": "The person is pregnant or gets postpartum Medicaid",
+        "note": "Medicaid leaves this person out of its work rule.",
+        "cites": [
+          {
+            "source": "excludedRule",
+            "detail": "(c)(10)"
+          }
+        ]
+      },
+      {
+        "id": "mc-treatment",
+        "programs": [
+          "medicaid"
+        ],
+        "label": "The person is in a drug addiction or alcoholic treatment and rehabilitation program",
+        "note": "Medicaid leaves this person out of its work rule. A State may set a minimum time in the program.",
+        "cites": [
+          {
+            "source": "excludedRule",
+            "detail": "(c)(8)"
+          }
+        ]
+      }
+    ]
+  },
+  "letter": {
+    "title": "A short letter for a provider to sign",
+    "intro": "A letter with the same answer can meet the rules. Fill it in here, then print it. Nothing you type is sent. Ask the agency whether it takes a letter.",
+    "greeting": "To the agency:",
+    "snap": "In my professional judgment, {name} is physically or mentally unfit for employment.",
+    "medicaid": "In my professional judgment, {name} is medically frail or otherwise has special medical needs. The condition significantly impairs the person’s ability to meet the Medicaid work rule. The person is in {groups}.",
+    "duration": "I expect this to last: {duration}.",
+    "note": "Condition or limits (a diagnosis is not required): {note}",
+    "closing": "Signed,",
+    "blankName": "the person named above"
   }
 }

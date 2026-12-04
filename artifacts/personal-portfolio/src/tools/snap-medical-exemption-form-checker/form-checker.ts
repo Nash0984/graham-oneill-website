@@ -136,3 +136,38 @@ export function checkData() {
   if (problems.length > 0) throw new RangeError(problems.join('; '));
   return true;
 }
+
+export interface NeedCite { source: SourceKey; detail: string }
+export interface NeedItem { id: string; programs: Program[]; label: string; note: string; cites: NeedCite[] }
+export const NEED_FORM = DATA.needForm as unknown as { title: string; intro: string; none: string; some: string; ask: string; items: NeedItem[] };
+/** The ways to skip a form that match the boxes ticked, in the order the data lists them. */
+export const needMatches = (ticked: string[]): NeedItem[] => NEED_FORM.items.filter((item) => ticked.includes(item.id));
+/** An item's link and paragraph, such as "7 CFR 273.24(c)(2)(i)". */
+export const needCitation = (cite: NeedCite): Link => ({ label: `${SOURCES[cite.source].label}${cite.detail}`, url: SOURCES[cite.source].url });
+
+export const LETTER = DATA.letter;
+export interface LetterInput {
+  name: string;
+  programs: Program[];
+  /** Index numbers into MODEL_FORM.frailCategories. */
+  groups: number[];
+  duration: string;
+  note: string;
+}
+/** "a", "a or b", "a, b or c". */
+const orList = (items: string[]) => (items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} or ${items.at(-1)}`);
+/** The statements of the letter, one paragraph each, from the programs and answers given. Nothing is invented. */
+export function buildLetter(input: LetterInput): string[] {
+  const name = input.name.trim() || LETTER.blankName;
+  const lines: string[] = [LETTER.greeting];
+  if (input.programs.includes('snap')) lines.push(LETTER.snap.replace('{name}', name));
+  if (input.programs.includes('medicaid')) {
+    const groups = input.groups.map((index) => MODEL_FORM.frailCategories[index]).filter(Boolean);
+    const where = groups.length > 0 ? `one of these groups: ${orList(groups.map((group) => (group.charAt(0).toLowerCase() + group.slice(1)).replace(', unless the person has been in recovery for 5 or more years', ' (not counting 5 or more years of recovery)')))}` : 'one of the five groups in the Medicaid rule';
+    lines.push(LETTER.medicaid.replace('{name}', name).replace('{groups}', where));
+  }
+  if (input.duration && input.duration !== 'Not sure') lines.push(LETTER.duration.replace('{duration}', input.duration.charAt(0).toLowerCase() + input.duration.slice(1)));
+  if (input.note.trim()) lines.push(LETTER.note.replace('{note}', input.note.trim()));
+  lines.push(LETTER.closing);
+  return lines;
+}

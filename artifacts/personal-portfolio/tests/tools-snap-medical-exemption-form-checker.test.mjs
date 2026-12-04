@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 
 const checker = await import('../src/tools/snap-medical-exemption-form-checker/form-checker.ts');
 const { offlinePage } = await import('../src/tools/snap-medical-exemption-form-checker/offline-page.ts');
-const { AUDIENCES, CHECKS, GLOSSARY, MODEL_FORM, PROGRAM_QUESTION, SOURCES, checkData, checksFor, countVerdicts, evaluate, ruleCitation, summarize } = checker;
+const { AUDIENCES, CHECKS, GLOSSARY, MODEL_FORM, NEED_FORM, PROGRAM_QUESTION, SOURCES, buildLetter, checkData, checksFor, countVerdicts, evaluate, needCitation, needMatches, ruleCitation, summarize } = checker;
 
 // Flesch-Kincaid grade level: 0.39 x words per sentence + 11.8 x syllables per word - 15.59. Syllables are
 // counted as vowel groups, less a silent final e, which is the usual approximation for English.
@@ -118,12 +118,12 @@ test('the plain-language copy reads at a 6th to 8th grade level', () => {
 
 test('each kind of visitor gets an answer and a way in', () => {
   assert.deepEqual(AUDIENCES.map((audience) => audience.id), ['applicant', 'provider', 'agency', 'paperwork']);
-  AUDIENCES.forEach((audience) => assert.match(audience.target, /^(check|model-form)$/, audience.id));
+  AUDIENCES.forEach((audience) => assert.match(audience.target, /^(check|model-form|need|letter)$/, audience.id));
   assert.match(AUDIENCES[0].answer, /You may not need it/);
   assert.match(AUDIENCES[1].answer, /does not ask for a diagnosis/);
   const html = offlinePage();
   AUDIENCES.forEach((audience) => assert.ok(html.includes(audience.who.replace(/’/g, '&#39;')) || html.includes(audience.who), audience.id));
-  ['check', 'model-form'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
+  ['check', 'model-form', 'need-form', 'letter'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
 });
 
 // Source check, 2026-12-04. 42 CFR 435.554(c)(5) (eCFR, up to date as of 2026-12-02) defines "medically frail or
@@ -222,4 +222,49 @@ test('the front-facing copy says SNAP and Medicaid, not SNAP alone', () => {
   assert.match(MODEL_FORM.title, /SNAP and Medicaid/);
   assert.ok(GLOSSARY.some((entry) => entry.term === 'Medicaid work rule'));
   assert.ok(GLOSSARY.some((entry) => entry.term === 'Specified excluded individual'));
+});
+
+// "Do I need a form?" and the letter, 2026-12-04. 7 CFR 273.24(c)(2)(i) and (ii) let SNAP skip the statement; 273.24(l)
+// and 42 CFR 435.557(f)(1) send both programs to the agency's own records first; 42 CFR 435.554(c) lists the people
+// Medicaid leaves out of its work rule. The letter gives the statement each rule asks for and invents nothing.
+test('"Do I need a form?" lists the ways to skip a form, each with its source paragraph', () => {
+  const ids = NEED_FORM.items.map((item) => item.id);
+  assert.deepEqual(ids, ['snap-benefits', 'snap-obvious', 'records', 'mc-parent', 'mc-veteran', 'mc-indian', 'mc-foster', 'mc-pregnant', 'mc-treatment']);
+  NEED_FORM.items.forEach((item) => {
+    assert.ok(item.programs.length > 0 && item.programs.every((program) => ['snap', 'medicaid'].includes(program)), item.id);
+    assert.ok(item.cites.length > 0 && item.cites.every((cite) => cite.source in SOURCES && /^\(/.test(cite.detail)), item.id);
+    item.cites.forEach((cite) => assert.match(needCitation(cite).url, OFFICIAL, item.id));
+  });
+  assert.equal(needCitation(NEED_FORM.items[0].cites[0]).label, '7 CFR 273.24(c)(2)(i)');
+  assert.deepEqual(NEED_FORM.items.find((item) => item.id === 'records').cites.map((cite) => needCitation(cite).label), ['7 CFR 273.24(l)', '42 CFR 435.557(f)(1)']);
+  assert.deepEqual(needMatches(['mc-veteran', 'snap-obvious', 'nothing']).map((item) => item.id), ['snap-obvious', 'mc-veteran'], 'the data order, and unknown boxes dropped');
+  assert.deepEqual(needMatches([]), []);
+  assert.equal(needCitation(NEED_FORM.items.find((item) => item.id === 'mc-veteran').cites[0]).label, '42 CFR 435.554(c)(4)');
+  assert.match(NEED_FORM.ask, /not a decision about anyone’s case/);
+});
+
+test('the letter gives the statement each rule asks for and leaves out what was not picked', () => {
+  const base = { name: 'Sample Person', programs: ['snap'], groups: [], duration: '', note: '' };
+  const snap = buildLetter(base);
+  assert.deepEqual(snap, ['To the agency:', 'In my professional judgment, Sample Person is physically or mentally unfit for employment.', 'Signed,']);
+  const medicaid = buildLetter({ ...base, programs: ['medicaid'], groups: [2, 4], duration: '7 to 12 months', note: 'Limits lifting.' });
+  assert.equal(medicaid.some((line) => /physically or mentally unfit for employment/.test(line)), false, 'no SNAP sentence for a Medicaid letter');
+  assert.match(medicaid[1], /medically frail or otherwise has special medical needs\. The condition significantly impairs the person’s ability to meet the Medicaid work rule\./);
+  assert.match(medicaid[1], /one of these groups: a disabling mental disorder or a serious or complex medical condition\./);
+  assert.ok(medicaid.includes('I expect this to last: 7 to 12 months.'));
+  assert.match(buildLetter({ ...base, programs: ['medicaid'], groups: [1, 2] })[1], /a substance use disorder \(not counting 5 or more years of recovery\) or a disabling mental disorder\./, 'the 5-year limit reads as part of the group');
+  assert.ok(medicaid.includes('Condition or limits (a diagnosis is not required): Limits lifting.'));
+  const both = buildLetter({ ...base, programs: ['snap', 'medicaid'], name: '  ' });
+  assert.match(both[1], /the person named above is physically or mentally unfit/);
+  assert.match(both[2], /one of the five groups in the Medicaid rule/, 'no group ticked names the rule, not a made-up group');
+  assert.equal(buildLetter({ ...base, duration: 'Not sure' }).some((line) => /expect this to last/.test(line)), false);
+  assert.equal(buildLetter({ ...base, programs: [] }).length, 2, 'no program picked gives no statement');
+});
+
+test('the offline copy carries the Do I need a form list and a blank letter, and the visitors reach them', () => {
+  const html = offlinePage();
+  assert.match(html, /id="need-form"/);
+  assert.match(html, /id="letter"/);
+  NEED_FORM.items.forEach((item) => assert.ok(html.includes(item.label.replace(/'/g, '&#39;')), item.id));
+  assert.deepEqual(AUDIENCES.map((audience) => audience.target), ['need', 'letter', 'check', 'check']);
 });
