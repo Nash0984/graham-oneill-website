@@ -1,0 +1,34 @@
+QC Platform — overview
+
+One connected staff workspace
+Demonstration records; the software-owner view is shown.
+
+Open casework from the side menu
+The pointer follows the menu selection into the real case list.
+
+Scroll through the case list
+A visible mouse-wheel movement reviews the remaining example cases.
+
+Open a case and its calculation tab
+The case is selected from the list; the calculation tab is opened on screen.
+
+Explain the determination
+The reviewer records the reasoning before supervisory review.
+
+Keep policy and sources close to the work
+The displayed procedure is an example, not an authoritative policy statement.
+
+Separate review from clearance
+Supervisors receive submitted cases; an empty queue means no case is awaiting clearance yet.
+
+See quality and performance together
+These are isolated example records, not agency performance statistics.
+
+Govern AI-assisted work
+Governance is distinct from a human eligibility decision.
+
+Configure the deployment for the agency
+The actual application is recorded; no alternate mockup is used.
+
+Keep the activity record
+Recorded fixture activity demonstrates the audit view.

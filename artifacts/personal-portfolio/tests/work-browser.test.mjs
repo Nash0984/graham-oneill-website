@@ -419,7 +419,7 @@ test('late fonts do not pull a visitor back after keyboard scrolling', async () 
 });
 
 for (const width of [390, 1280]) {
-  test(`the quality control review recording plays and fits the page at ${width}px`, async () => {
+  test(`the QC Platform overview plays and fits the page at ${width}px`, async () => {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -428,13 +428,24 @@ for (const width of [390, 1280]) {
       const video = page.getByTestId('video-qc-review');
       await video.scrollIntoViewIfNeeded();
       assert.equal(await video.getAttribute('controls'), '');
-      assert.match(await video.getAttribute('poster'), /snap-quality-control-review-poster\.jpg$/);
+      assert.match(await video.getAttribute('poster'), /videos\/qc-platform\/01-overview\.jpg$/);
       assert.equal(await page.locator('#site-nav a', { hasText: 'Software' }).count(), 0);
       const duration = await video.evaluate((element) => new Promise((resolve) => {
         if (element.readyState >= 1) resolve(element.duration);
         else element.addEventListener('loadedmetadata', () => resolve(element.duration), { once: true });
       }));
-      assert.ok(duration > 100 && duration < 180, `about 2 minutes long, got ${duration}`);
+      const manifestResponse = await page.request.get(`${baseURL}/videos/qc-platform/videos.json`);
+      assert.ok(manifestResponse.ok(), 'the video manifest is served');
+      const manifest = await manifestResponse.json();
+      const overview = manifest.find((clip) => clip.id === '01-overview');
+      assert.ok(overview && duration > 0 && Math.abs(duration - overview.duration) < 1, 'overview duration matches the exported recording');
+      assert.equal(await page.getByRole('region', { name: 'QC Platform video walkthroughs' }).locator('video').count(), manifest.length);
+      await video.evaluate(async (element) => {
+        element.muted = true;
+        await element.play();
+      });
+      await page.waitForFunction(() => document.querySelector('[data-testid="video-qc-review"]').currentTime > 0);
+      await video.evaluate((element) => element.pause());
       const box = await video.boundingBox();
       assert.ok(box && box.x >= 0 && box.x + box.width <= width + 1, 'the video stays inside the page');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `no overflow at ${width}px`);

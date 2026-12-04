@@ -198,12 +198,14 @@ test('Tools lists the Living Policy Manual at its public address and states its 
   assert.match(META.tools.description, /look up tax and benefit rules with their sources/);
 });
 
-test('Tools links the live SNAP quality control review platform and states its limits', () => {
-  // Dec 1, 2026: Graham asked for the live review platform on both sites. It runs on a free host with Example State cases.
+test('Tools links QC Platform and describes example records and authorized sign-in', () => {
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
   assert.match(tools, /const QC_PLATFORM = 'https:\/\/qc\.appliedpolicysystems\.com';/);
   assert.match(tools, /testId: 'link-tool-qc-platform-run'/);
-  assert.match(tools, /The cases are fictional, in Example State\./);
-  assert.match(tools, /free host that sleeps when no one is using it/);
+  assert.match(tools, /name: 'QC Platform'/);
+  assert.match(tools, /actual QC Platform with demonstration records/);
+  assert.match(tools, /Staff access requires an authorized\s+account/);
+  assert.match(tools, /first load after a quiet spell may take a minute/);
+  assert.doesNotMatch(tools, /Sign in as a QC reviewer|Example State/);
   assert.doesNotMatch(tools, /\bJAWN\b|synthetic|Maryland/i);
 });

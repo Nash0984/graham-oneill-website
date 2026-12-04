@@ -1,0 +1,13 @@
+Reviewer — work queue and case evidence
+
+Start with assigned work
+This is a QC reviewer session, not the owner account.
+
+Inspect the investigation record
+The example case is assigned to this reviewer.
+
+Compare the budget figures
+The agency budget and independent QC figures are shown separately.
+
+Keep evidence with the case
+Requested evidence is not represented as a document already received.

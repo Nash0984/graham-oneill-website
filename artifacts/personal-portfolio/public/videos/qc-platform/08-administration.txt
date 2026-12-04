@@ -1,0 +1,31 @@
+Agency administration and security workspaces
+
+Jurisdiction configuration
+Workspace tour • software-owner access • example data only
+
+Accounts
+Workspace tour • software-owner access • example data only
+
+Staff
+Workspace tour • software-owner access • example data only
+
+Audit log
+Workspace tour • software-owner access • example data only
+
+Access settings
+Workspace tour • software-owner access • example data only
+
+Security notices
+Workspace tour • software-owner access • example data only
+
+Access reviews
+Workspace tour • software-owner access • example data only
+
+Emergency access
+Workspace tour • software-owner access • example data only
+
+System health
+Workspace tour • software-owner access • example data only
+
+My account
+Workspace tour • software-owner access • example data only

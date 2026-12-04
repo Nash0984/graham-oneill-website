@@ -1,0 +1,22 @@
+Quality assurance and follow-up workspaces
+
+QA reviews
+Workspace tour • software-owner access • example data only
+
+QA follow-up
+Workspace tour • software-owner access • example data only
+
+Document checks
+Workspace tour • software-owner access • example data only
+
+Post-QA audits
+Workspace tour • software-owner access • example data only
+
+Independent assurance
+Workspace tour • software-owner access • example data only
+
+Flagged cases
+Workspace tour • software-owner access • example data only
+
+Corrective actions
+Workspace tour • software-owner access • example data only

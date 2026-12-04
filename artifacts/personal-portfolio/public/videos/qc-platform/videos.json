@@ -1,0 +1,453 @@
+[
+  {
+    "id": "01-overview",
+    "title": "QC Platform \u2014 overview",
+    "role": "software_owner",
+    "file": "01-overview.mp4",
+    "poster": "01-overview.jpg",
+    "duration": 118.76,
+    "bytes": 2112527,
+    "chapters": [
+      {
+        "at": 3.616,
+        "title": "One connected staff workspace",
+        "detail": "Demonstration records; the software-owner view is shown."
+      },
+      {
+        "at": 16.121,
+        "title": "Open casework from the side menu",
+        "detail": "The pointer follows the menu selection into the real case list."
+      },
+      {
+        "at": 24.677,
+        "title": "Scroll through the case list",
+        "detail": "A visible mouse-wheel movement reviews the remaining example cases."
+      },
+      {
+        "at": 36.018,
+        "title": "Open a case and its calculation tab",
+        "detail": "The case is selected from the list; the calculation tab is opened on screen."
+      },
+      {
+        "at": 46.771,
+        "title": "Explain the determination",
+        "detail": "The reviewer records the reasoning before supervisory review."
+      },
+      {
+        "at": 57.291,
+        "title": "Keep policy and sources close to the work",
+        "detail": "The displayed procedure is an example, not an authoritative policy statement."
+      },
+      {
+        "at": 69.786,
+        "title": "Separate review from clearance",
+        "detail": "Supervisors receive submitted cases; an empty queue means no case is awaiting clearance yet."
+      },
+      {
+        "at": 80.203,
+        "title": "See quality and performance together",
+        "detail": "These are isolated example records, not agency performance statistics."
+      },
+      {
+        "at": 90.646,
+        "title": "Govern AI-assisted work",
+        "detail": "Governance is distinct from a human eligibility decision."
+      },
+      {
+        "at": 99.703,
+        "title": "Configure the deployment for the agency",
+        "detail": "The actual application is recorded; no alternate mockup is used."
+      },
+      {
+        "at": 110.151,
+        "title": "Keep the activity record",
+        "detail": "Recorded fixture activity demonstrates the audit view."
+      }
+    ]
+  },
+  {
+    "id": "02-reviewer-submission",
+    "title": "Reviewer \u2014 document and submit a case",
+    "role": "qc_reviewer",
+    "file": "02-reviewer-submission.mp4",
+    "poster": "02-reviewer-submission.jpg",
+    "duration": 43.84,
+    "bytes": 694533,
+    "chapters": [
+      {
+        "at": 6.363,
+        "title": "Review the prepared case",
+        "detail": "Example field investigation and calculations were prepared before recording."
+      },
+      {
+        "at": 15.093,
+        "title": "Document the review",
+        "detail": "Record a clear explanation of the evidence and determination."
+      },
+      {
+        "at": 23.825,
+        "title": "Save the reasoning with the case",
+        "detail": "The browser edit has persisted in the case record."
+      },
+      {
+        "at": 32.682,
+        "title": "Send the case for supervisory review",
+        "detail": "The saved stage is now Supervisory review; clearance has not yet occurred."
+      }
+    ]
+  },
+  {
+    "id": "03-supervisory-clearance",
+    "title": "Supervisor \u2014 inspect and clear the review",
+    "role": "qc_supervisor",
+    "file": "03-supervisory-clearance.mp4",
+    "poster": "03-supervisory-clearance.jpg",
+    "duration": 32.16,
+    "bytes": 506670,
+    "chapters": [
+      {
+        "at": 3.521,
+        "title": "Open the supervisory queue",
+        "detail": "This case was submitted by a different reviewer."
+      },
+      {
+        "at": 12.219,
+        "title": "Inspect the submitted work",
+        "detail": "The supervisor can return the case with a reason or clear it."
+      },
+      {
+        "at": 20.93,
+        "title": "Freeze the cleared result",
+        "detail": "The cleared result is saved under this supervisor, not the reviewer."
+      }
+    ]
+  },
+  {
+    "id": "04-casework",
+    "title": "Casework and client-support workspaces",
+    "role": "software_owner",
+    "file": "04-casework.mp4",
+    "poster": "04-casework.jpg",
+    "duration": 78.92,
+    "bytes": 1287115,
+    "chapters": [
+      {
+        "at": 4.902,
+        "title": "Cases",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 14.469,
+        "title": "Case board",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 24.05,
+        "title": "Extra checks before approval",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 33.672,
+        "title": "Letters",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 43.248,
+        "title": "Fair hearings",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 52.798,
+        "title": "Language access",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 62.346,
+        "title": "Benefits mailroom",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 71.916,
+        "title": "Disputes and arbitration",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      }
+    ]
+  },
+  {
+    "id": "05-policy",
+    "title": "Policy, guidance and training workspaces",
+    "role": "software_owner",
+    "file": "05-policy.mp4",
+    "poster": "05-policy.jpg",
+    "duration": 42.04,
+    "bytes": 767288,
+    "chapters": [
+      {
+        "at": 4.986,
+        "title": "Policy manual",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 14.547,
+        "title": "Rules and sources",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 24.112,
+        "title": "Training",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 33.684,
+        "title": "How it works",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      }
+    ]
+  },
+  {
+    "id": "06-quality",
+    "title": "Quality assurance and follow-up workspaces",
+    "role": "software_owner",
+    "file": "06-quality.mp4",
+    "poster": "06-quality.jpg",
+    "duration": 72.08,
+    "bytes": 1094783,
+    "chapters": [
+      {
+        "at": 4.95,
+        "title": "QA reviews",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 14.574,
+        "title": "QA follow-up",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 24.158,
+        "title": "Document checks",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 33.734,
+        "title": "Post-QA audits",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 43.306,
+        "title": "Independent assurance",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 52.867,
+        "title": "Flagged cases",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 63.778,
+        "title": "Corrective actions",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      }
+    ]
+  },
+  {
+    "id": "07-performance",
+    "title": "Performance and reporting workspaces",
+    "role": "software_owner",
+    "file": "07-performance.mp4",
+    "poster": "07-performance.jpg",
+    "duration": 83.04,
+    "bytes": 1442934,
+    "chapters": [
+      {
+        "at": 4.903,
+        "title": "QC summary",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 14.535,
+        "title": "Timeliness",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 24.113,
+        "title": "Payment error rate",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 33.679,
+        "title": "Error results",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 44.59,
+        "title": "Findings for my work",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 54.148,
+        "title": "Reviewer reports",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 63.729,
+        "title": "Unit workload",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 74.641,
+        "title": "Federal upload file",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      }
+    ]
+  },
+  {
+    "id": "08-administration",
+    "title": "Agency administration and security workspaces",
+    "role": "software_owner",
+    "file": "08-administration.mp4",
+    "poster": "08-administration.jpg",
+    "duration": 103.68,
+    "bytes": 1874446,
+    "chapters": [
+      {
+        "at": 5.039,
+        "title": "Jurisdiction configuration",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 15.999,
+        "title": "Accounts",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 27.03,
+        "title": "Staff",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 37.959,
+        "title": "Audit log",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 47.529,
+        "title": "Access settings",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 57.099,
+        "title": "Security notices",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 66.642,
+        "title": "Access reviews",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 76.191,
+        "title": "Emergency access",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 85.743,
+        "title": "System health",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 95.29,
+        "title": "My account",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      }
+    ]
+  },
+  {
+    "id": "09-integrations-ai",
+    "title": "Eligibility connections and AI governance workspaces",
+    "role": "software_owner",
+    "file": "09-integrations-ai.mp4",
+    "poster": "09-integrations-ai.jpg",
+    "duration": 53.04,
+    "bytes": 935796,
+    "chapters": [
+      {
+        "at": 4.979,
+        "title": "Eligibility system",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 14.557,
+        "title": "Extra check list",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 24.124,
+        "title": "AI governance",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 35.137,
+        "title": "Alerts",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      },
+      {
+        "at": 44.685,
+        "title": "Notifications",
+        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+      }
+    ]
+  },
+  {
+    "id": "10-reviewer-work-queue",
+    "title": "Reviewer \u2014 work queue and case evidence",
+    "role": "qc_reviewer",
+    "file": "10-reviewer-work-queue.mp4",
+    "poster": "10-reviewer-work-queue.jpg",
+    "duration": 41.4,
+    "bytes": 705598,
+    "chapters": [
+      {
+        "at": 3.532,
+        "title": "Start with assigned work",
+        "detail": "This is a QC reviewer session, not the owner account."
+      },
+      {
+        "at": 15.326,
+        "title": "Inspect the investigation record",
+        "detail": "The example case is assigned to this reviewer."
+      },
+      {
+        "at": 24.091,
+        "title": "Compare the budget figures",
+        "detail": "The agency budget and independent QC figures are shown separately."
+      },
+      {
+        "at": 34.904,
+        "title": "Keep evidence with the case",
+        "detail": "Requested evidence is not represented as a document already received."
+      }
+    ]
+  },
+  {
+    "id": "11-policy-reader",
+    "title": "Policy manual \u2014 open and read a source",
+    "role": "software_owner",
+    "file": "11-policy-reader.mp4",
+    "poster": "11-policy-reader.jpg",
+    "duration": 22.16,
+    "bytes": 456443,
+    "chapters": [
+      {
+        "at": 4.911,
+        "title": "Open the policy workspace",
+        "detail": "The manual and assistant share the same workspace."
+      },
+      {
+        "at": 13.65,
+        "title": "Read a source alongside the work",
+        "detail": "The loaded review procedure is clearly marked as an example, not program policy."
+      }
+    ]
+  }
+]
