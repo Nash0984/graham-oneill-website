@@ -13,7 +13,7 @@ Run from the repository root. Node 26 and pnpm 10.26.1 are required; every packa
 - `pnpm run ci` is the full gate: typecheck, lint, tests, build. `pnpm run ci:cloudflare` adds the dependency audit and Trivy scan that Cloudflare Pages runs on every pull request.
 - `pnpm run lint` is `tsc` plus ESLint with `--max-warnings=0` on `artifacts/personal-portfolio/src`.
 - `pnpm test` first runs `check-workspace-tests.mjs` and `check-test-coverage.mjs`, which fail when a package has tests that no `test` script runs. A new test file must be reachable from its package's `test` script.
-- One test file: `cd artifacts/personal-portfolio && node --experimental-strip-types --test tests/<name>.test.mjs`. Root-level guards live in `scripts/*.test.mjs` and run the same way from the root.
+- One test file: `cd artifacts/personal-portfolio && node --experimental-strip-types --test tests/<name>.test.mjs`. Repo-wide guards live in `scripts/*.test.mjs` and run the same way from `scripts/`.
 - `pnpm run claims:check` validates the shared claim register. `pnpm run check:agent-memory`, `check:licenses` and `check:dependencies` are separate gates (see `docs/getting-started.md`).
 
 ## Architecture
