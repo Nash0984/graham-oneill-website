@@ -25,8 +25,7 @@ pnpm install --frozen-lockfile
 
 Run `nvm use` in each new terminal, or set `nvm alias default 26` once.
 Sign in to GitHub with the GitHub CLI (`gh auth login`) or Git Credential
-Manager. Sign in to Cloudflare with `pnpm --filter @workspace/applied-policy-systems
-exec wrangler login` only when you run the local API gateway with email enabled.
+Manager.
 
 References: [Node.js on WSL](https://learn.microsoft.com/windows/dev-environment/javascript/nodejs-on-wsl),
 [nvm](https://github.com/nvm-sh/nvm), [Corepack](https://nodejs.org/api/corepack.html).
