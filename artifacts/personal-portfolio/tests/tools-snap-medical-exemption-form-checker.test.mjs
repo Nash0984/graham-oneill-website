@@ -125,3 +125,25 @@ test('each kind of visitor gets an answer and a way in', () => {
   AUDIENCES.forEach((audience) => assert.ok(html.includes(audience.who.replace(/’/g, '&#39;')) || html.includes(audience.who), audience.id));
   ['check', 'model-form'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
 });
+
+// Source check, 2026-12-04. 42 CFR 435.554(c)(5) (eCFR, up to date as of 2026-12-02) defines "medically frail or
+// otherwise has special medical needs" for the Medicaid community engagement exclusion: the five categories of
+// P.L. 119-21 sec. 71119 (whose list says "including"), a condition that significantly impairs the person's ability
+// to comply, and a substance use disorder that does not count after 5 or more years of recovery.
+// 7 CFR 273.24(c)(2)(i) also medically certifies a person who receives disability benefits.
+test('the Medicaid line cites the CMS rule, says the statute list is not complete, and keeps the 5-year recovery limit', () => {
+  const why = MODEL_FORM.why.find((row) => row.field === 'Medicaid line, optional');
+  assert.equal(why.source, 'frailRule');
+  assert.match(SOURCES.frailRule.label, /42 CFR 435\.554\(c\)\(5\)/);
+  assert.match(SOURCES.frailRule.url, /ecfr\.gov\/current\/title-42\/section-435\.554/);
+  assert.match(why.reason, /including/);
+  assert.match(why.reason, /significantly/);
+  assert.match(MODEL_FORM.frailCategories[1], /substance use disorder.*5 or more years/);
+  assert.match(MODEL_FORM.frailQuestion, /Medicaid.*work rule/);
+});
+
+test('the note at the top names disability benefits as a way to skip the statement', () => {
+  const note = MODEL_FORM.why.find((row) => row.field === 'Note at the top');
+  assert.match(note.reason, /disability benefits/);
+  assert.match(note.detail, /\(c\)\(2\)\(i\)/);
+});
