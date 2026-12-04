@@ -147,3 +147,19 @@ test('the note at the top names disability benefits as a way to skip the stateme
   assert.match(note.reason, /disability benefits/);
   assert.match(note.detail, /\(c\)\(2\)\(i\)/);
 });
+
+// Source check, 2026-12-04. 7 CFR 273.24(c)(2) tests whether a person is "physically or mentally unfit for employment".
+// 273.24(a)(1)(i) counts 80 hours a month as fulfilling the work requirement. That is the work rule, not the test of
+// unfitness, so the model form asks the rule's question and a form that asks about hours is flagged.
+test('the unfit question uses the rule’s words and not an hour count', () => {
+  assert.match(MODEL_FORM.question, /physically or mentally unfit for employment/);
+  assert.doesNotMatch(MODEL_FORM.question, /80 hours|20 hours/);
+  const question = CHECKS.find((check) => check.id === 'question');
+  assert.doesNotMatch(question.ask.answers.find((answer) => answer.id === 'unfit').label, /80 hours|20 hours/);
+  assert.equal(pick('question', 'unfit').verdict, 'follows');
+  assert.equal(pick('question', 'hours').verdict, 'mixed');
+  assert.match(pick('question', 'hours').finding, /not an hour count/);
+  const why = MODEL_FORM.why.find((row) => row.field === 'The question');
+  assert.equal(why.detail, '(c)(2)');
+  assert.doesNotMatch(why.reason, /counts 20 hours/);
+});

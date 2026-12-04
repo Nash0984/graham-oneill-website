@@ -145,9 +145,15 @@
         "answers": [
           {
             "id": "unfit",
-            "label": "Only whether the person can work. It may say 80 hours a month or 20 hours a week.",
+            "label": "Only whether the person is unfit for work",
             "status": "follows",
-            "finding": "The form asks only whether the person can work."
+            "finding": "The form asks only whether the person is unfit for work."
+          },
+          {
+            "id": "hours",
+            "label": "Whether the person can work a set number of hours, such as 80 hours a month or 20 hours a week",
+            "status": "mixed",
+            "finding": "The form asks about hours of work. The rule asks whether the person is unfit for employment, which is not an hour count. Ask the agency which one it means."
           },
           {
             "id": "plus-more",
@@ -280,7 +286,7 @@
   "modelForm": {
     "title": "Statement for the SNAP work rule",
     "note": "You may not need this form. If it’s clear you can’t work, or our records already show it, we can exempt you without it. Ask your worker first.",
-    "question": "Does this person have a health problem that keeps them from working 80 hours a month (about 20 hours a week)? It can be physical or mental, short or long term.",
+    "question": "Is this person physically or mentally unfit for employment? This means a health problem keeps them from working. It can be short or long term.",
     "durations": [
       "Less than 1 month",
       "1 to 3 months",
@@ -317,9 +323,9 @@
       },
       {
         "field": "The question",
-        "reason": "The rule asks only whether the person is unfit for employment. It counts 20 hours a week, averaged monthly, as 80 hours a month.",
+        "reason": "The rule asks only whether the person is unfit for employment. It sets no hour count for this. The 80 hours a month is how the work rule counts work.",
         "source": "rule",
-        "detail": "(c)(2) and (a)(1)(i)"
+        "detail": "(c)(2)"
       },
       {
         "field": "How long",
@@ -369,7 +375,7 @@
     {
       "id": "provider",
       "who": "A patient asked me to sign this form",
-      "answer": "The federal rule asks one thing: is your patient unfit for work? Some forms ask if they can work 80 hours a month, about 20 hours a week. The rule does not ask for a diagnosis, and nurses and social workers can sign. The rule asks for a statement, so a short letter with the same answer can meet it. Ask the agency if it takes one.",
+      "answer": "The federal rule asks one thing: is your patient unfit for work? Some forms ask about hours of work, such as 80 hours a month. The rule sets no hour count for this, so ask the agency which one it means. The rule does not ask for a diagnosis, and nurses and social workers can sign. The rule asks for a statement, so a short letter with the same answer can meet it. Ask the agency if it takes one.",
       "link": "Check the form you were given",
       "target": "check"
     },
