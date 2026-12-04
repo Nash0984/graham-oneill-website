@@ -787,7 +787,7 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
     assert.equal(await focusedText(), '4 of 6 parts of this form don’t fully match the federal rule', 'the answer leads with how many parts miss the rule');
     assert.equal(
       await page.getByTestId('text-review-summary').innerText(),
-      '1 asks for more, 2 leave something out and 1 partly follows. 1 follows the rule. 1 needs a second look.',
+      '1 asks for more, 2 leave something out, and 1 partly follows. 1 follows the rule. 1 needs a second look.',
     );
     const flags = { signers: 'Leaves something out', diagnosis: 'Asks for more', question: 'Partly follows', obvious: 'Leaves something out', 'records-first': 'Follows the rule', release: 'Check this part' };
     for (const [id, flag] of Object.entries(flags)) assert.match(await page.getByTestId(`row-review-${id}`).innerText(), new RegExp(flag), id);
