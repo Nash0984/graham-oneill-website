@@ -1,0 +1,173 @@
+// Who is in the household, and what each person means for the tax credits. The tests follow the statutes as read
+// on 2026-12-04: 26 U.S.C. 152(c) (qualifying child), 32(c) and (m) (Earned Income Credit), 24(c) and (h)
+// (Child Tax Credit and the credit for other dependents) and 2(b) (head of household). Each test names its
+// source. A qualifying relative (152(d)) needs the person's income and support, so this screen says when it
+// cannot work one out and does not guess.
+import RULES from './federal-tax-rules-2026.json' with { type: 'json' };
+
+const SOURCE = RULES.sources;
+const cite = (source, detail) => ({ label: source.label, url: source.url, detail });
+
+/** How a person is related, as the qualifying child test words it (26 U.S.C. 152(c)(2)). */
+export const RELATIONSHIPS = [
+  { id: 'child', label: 'Son or daughter, including adopted, step and eligible foster children', child: true },
+  { id: 'descendant', label: 'Grandchild or another descendant of a child', child: true },
+  { id: 'sibling', label: 'Brother, sister, stepbrother or stepsister', child: true },
+  { id: 'sibling_descendant', label: 'Niece, nephew or another descendant of a brother or sister', child: true },
+  { id: 'parent', label: 'Parent or grandparent', child: false },
+  { id: 'other_relative', label: 'Another relative, such as an aunt, uncle or in-law', child: false },
+  { id: 'not_related', label: 'Not related', child: false },
+];
+
+/** The number a person has, as the credits word it. Only a Social Security number valid for work counts. */
+export const NUMBER_TYPES = [
+  { id: 'ssn_work', label: 'Social Security number that is valid for work' },
+  { id: 'ssn_no_work', label: 'Social Security number marked “not valid for employment”' },
+  { id: 'itin', label: 'ITIN only' },
+  { id: 'none', label: 'No number yet' },
+];
+
+export const LIMITS = { maximumPeople: 5, maximumMonths: 12 };
+
+const OVER_HALF_YEAR_MONTHS = 7;
+const CHILD_TAX_CREDIT_UNDER_AGE = 17;
+const NO_CHILD_EITC_MINIMUM_AGE = 25;
+const NO_CHILD_EITC_AGE_LIMIT = 65;
+const QUALIFYING_CHILD_UNDER_AGE = 19;
+const STUDENT_UNDER_AGE = 24;
+
+const test = (id, label, pass, detail, source) => ({ id, label, pass, detail, source });
+const relationship = (id) => RELATIONSHIPS.find((entry) => entry.id === id);
+
+/** Checks the household a visitor entered and throws a RangeError that says what is wrong. */
+export function checkHouseholdPeople(input) {
+  const { maritalStatus, taxpayer, spouse, people } = input;
+  if (maritalStatus !== 'single' && maritalStatus !== 'married') throw new RangeError('Say whether the filer was married at the end of 2026.');
+  const checkAdult = (adult, who) => {
+    if (!adult || !Number.isInteger(adult.age) || adult.age < 16 || adult.age > 120) throw new RangeError(`Enter ${who} age on December 31, 2026, from 16 to 120.`);
+    if (!NUMBER_TYPES.some((entry) => entry.id === adult.number)) throw new RangeError(`Choose which number ${who} has.`);
+  };
+  checkAdult(taxpayer, 'the filer’s');
+  if (maritalStatus === 'married') checkAdult(spouse, 'the spouse’s');
+  if (!Array.isArray(people) || people.length > LIMITS.maximumPeople) throw new RangeError(`List up to ${LIMITS.maximumPeople} other people.`);
+  for (const person of people) {
+    if (!relationship(person.relationship)) throw new RangeError('Choose how each person is related to the filer.');
+    if (!Number.isInteger(person.age) || person.age < 0 || person.age > 120) throw new RangeError('Enter each person’s age on December 31, 2026, from 0 to 120.');
+    if (!Number.isInteger(person.monthsInHome) || person.monthsInHome < 0 || person.monthsInHome > LIMITS.maximumMonths) throw new RangeError('Enter the months each person lived with the filer, from 0 to 12.');
+    if (!NUMBER_TYPES.some((entry) => entry.id === person.number)) throw new RangeError('Choose which number each person has.');
+  }
+  return input;
+}
+
+/** The qualifying child tests of 26 U.S.C. 152(c), plus the support test the Earned Income Credit leaves out. */
+function childTests(person, filerAge) {
+  const kin = relationship(person.relationship);
+  const ageLimitMet = person.age < filerAge && (person.age < QUALIFYING_CHILD_UNDER_AGE || (person.student && person.age < STUDENT_UNDER_AGE) || person.disabled);
+  const source = SOURCE.dependentStatute;
+  return {
+    relationship: test('relationship', 'Is the filer’s child, brother, sister or a descendant of one', kin.child,
+      kin.child ? kin.label : `${kin.label}: not a relationship the child test accepts`, cite(source, '152(c)(2)')),
+    home: test('home', 'Lived with the filer in the United States for more than half the year', person.monthsInHome >= OVER_HALF_YEAR_MONTHS,
+      `${person.monthsInHome} of 12 months; more than half means 7 or more`, cite(source, '152(c)(1)(B); 32(c)(3)(C)')),
+    age: test('age', 'Is younger than the filer, and under 19, or a student under 24, or permanently and totally disabled', ageLimitMet,
+      `Age ${person.age} on December 31, 2026${person.student ? ', full-time student' : ''}${person.disabled ? ', permanently and totally disabled' : ''}; the filer is ${filerAge}`,
+      cite(source, '152(c)(3)')),
+    support: test('support', 'Did not pay for more than half of their own support', !person.paysOwnSupport,
+      person.paysOwnSupport ? 'Paid more than half of their own support' : 'Did not pay more than half of their own support', cite(source, '152(c)(1)(D)')),
+    jointReturn: test('jointReturn', 'Is not filing a joint return, other than only to claim a refund', !person.filesJoint,
+      person.filesJoint ? 'Files a joint return to do more than claim a refund' : 'No joint return', cite(source, '152(c)(1)(E)')),
+  };
+}
+
+const tinWorks = (number) => number === 'ssn_work';
+
+/** What each person means for the credits, and the filing statuses open to the filer. */
+export function evaluateHousehold(input) {
+  const { maritalStatus, taxpayer, spouse, people, keepsUpHome } = checkHouseholdPeople(input);
+  const married = maritalStatus === 'married';
+  const notes = [];
+  const sources = { eitc: SOURCE.eitcStatute, ctc: SOURCE.childCreditStatute, dependent: SOURCE.dependentStatute, hoh: SOURCE.headOfHouseholdStatute };
+
+  const filerNumbersWork = tinWorks(taxpayer.number) && (!married || tinWorks(spouse.number));
+  const filerNumberForChildCredit = tinWorks(taxpayer.number) || (married && tinWorks(spouse.number));
+
+  const evaluated = people.map((person, index) => {
+    const tests = childTests(person, taxpayer.age);
+    const kinAndHome = tests.relationship.pass && tests.home.pass && tests.age.pass && tests.jointReturn.pass;
+    const qualifyingChild = kinAndHome && tests.support.pass;
+    const livesInNeighbor = Boolean(person.citizenOrResident);
+    const marriedChild = Boolean(person.marriedAtYearEnd);
+
+    const eicChildTests = [
+      tests.relationship, tests.home, tests.age, tests.jointReturn,
+      test('marriedChild', 'Was not married at the end of the year, unless the filer can claim them as a dependent', !marriedChild,
+        marriedChild ? 'Married at the end of the year; this screen does not count them' : 'Not married', cite(sources.eitc, '32(c)(3)(B)')),
+      test('childNumber', 'Has a Social Security number that is valid for work', tinWorks(person.number),
+        NUMBER_TYPES.find((entry) => entry.id === person.number).label, cite(sources.eitc, '32(c)(3)(D) and (m)')),
+    ];
+    const eicStatutoryChild = kinAndHome && !marriedChild;
+    const eicChild = eicStatutoryChild && tinWorks(person.number);
+
+    const ctcTests = [
+      test('qualifyingChild', 'Passes every qualifying child test', qualifyingChild, qualifyingChild ? 'All five tests met' : 'At least one qualifying child test is not met', cite(sources.ctc, '24(c)(1); 152(c)')),
+      test('under17', 'Is under 17 at the end of the year', person.age < CHILD_TAX_CREDIT_UNDER_AGE, `Age ${person.age} on December 31, 2026`, cite(sources.ctc, '24(c)(1)')),
+      test('childNumber', 'Has a Social Security number that is valid for work', tinWorks(person.number),
+        NUMBER_TYPES.find((entry) => entry.id === person.number).label, cite(sources.ctc, '24(h)(7)')),
+      test('filerNumber', 'The filer, or one spouse on a joint return, has a Social Security number valid for work', filerNumberForChildCredit,
+        filerNumberForChildCredit ? 'Met' : 'Neither has one', cite(sources.ctc, '24(h)(7)(A)(i)')),
+      test('residency', 'Is a U.S. citizen or national, or lives in the United States, Canada or Mexico', livesInNeighbor,
+        livesInNeighbor ? 'Met' : 'Not met', cite(sources.dependent, '152(b)(3)')),
+    ];
+    const ctcChild = ctcTests.every((entry) => entry.pass);
+    const dependentChild = qualifyingChild && livesInNeighbor;
+    const otherDependent = dependentChild && !ctcChild;
+
+    let outcome;
+    if (ctcChild) outcome = 'Child Tax Credit: $2,200, and counts toward the Earned Income Credit if its tests are met';
+    else if (otherDependent) outcome = 'Credit for other dependents: $500';
+    else if (!qualifyingChild) outcome = 'Not a qualifying child. May be a qualifying relative, which this screen does not work out';
+    else outcome = 'No credit from this person';
+    if (!qualifyingChild && relationship(person.relationship).child === false) notes.push(`Person ${index + 1}: a qualifying relative needs their income and the support the filer gave, which this screen does not ask.`);
+    if (!qualifyingChild && relationship(person.relationship).child === true && tests.age.pass === false) notes.push(`Person ${index + 1}: too old or not younger than the filer for the qualifying child test. They may still be a qualifying relative, which this screen does not work out.`);
+
+    return { index, label: person.label || `Person ${index + 1}`, tests, qualifyingChild, eicChildTests, eicStatutoryChild, eicChild, ctcTests, ctcChild, dependentChild, otherDependent, outcome };
+  });
+
+  const eicChildren = evaluated.filter((entry) => entry.eicChild).length;
+  const hasEicStatutoryChild = evaluated.some((entry) => entry.eicStatutoryChild);
+  const qualifyingChildLivedHere = evaluated.some((entry) => entry.qualifyingChild);
+  const ctcChildren = evaluated.filter((entry) => entry.ctcChild).length;
+  const otherDependents = evaluated.filter((entry) => entry.otherDependent).length;
+
+  const filerAgeInRange = (adult) => adult.age >= NO_CHILD_EITC_MINIMUM_AGE && adult.age < NO_CHILD_EITC_AGE_LIMIT;
+  const childlessAgeOk = filerAgeInRange(taxpayer) || (married && filerAgeInRange(spouse));
+  const earnedCreditOpen = filerNumbersWork && (hasEicStatutoryChild ? eicChildren > 0 : childlessAgeOk);
+  if (hasEicStatutoryChild && eicChildren === 0) {
+    notes.push('A child who passes the qualifying child tests but has no Social Security number valid for work cannot be counted for the Earned Income Credit. The no-child credit is only for a filer with no qualifying child (26 U.S.C. 32(c)(1)(A)(ii)), so no Earned Income Credit is shown.');
+  }
+
+  const filingStatuses = [
+    { id: 'single', label: 'Single', allowed: !married, reason: married ? 'Married at the end of the year' : 'Not married', source: cite(SOURCE.maritalStatusStatute, '7703(a): married at the end of the year') },
+    {
+      id: 'head_of_household', label: 'Head of household',
+      allowed: !married && Boolean(keepsUpHome) && qualifyingChildLivedHere,
+      reason: married ? 'Married at the end of the year. A spouse who lived apart for the last 6 months may count as unmarried; this screen does not work that out'
+        : !qualifyingChildLivedHere ? 'Needs a qualifying child who lived with the filer for more than half the year'
+          : !keepsUpHome ? 'The filer must pay more than half the cost of keeping up the home' : 'Qualifying child lived here for more than half the year and the filer paid over half the cost of the home',
+      source: cite(sources.hoh, '2(b)(1)(A)(i)'),
+    },
+    { id: 'married_filing_jointly', label: 'Married filing jointly', allowed: married, reason: married ? 'Married at the end of the year' : 'Not married', source: cite(SOURCE.jointReturnStatute, '6013(a)') },
+  ];
+
+  return {
+    people: evaluated,
+    filingStatuses,
+    eicChildren,
+    ctcChildren,
+    otherDependents,
+    householdChildren: evaluated.filter((entry) => people[entry.index].monthsInHome >= OVER_HALF_YEAR_MONTHS).length,
+    earnedCreditOpen,
+    childCreditOpen: ctcChildren > 0 || otherDependents > 0,
+    notes,
+  };
+}
