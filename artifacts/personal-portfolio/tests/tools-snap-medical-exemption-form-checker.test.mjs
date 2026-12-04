@@ -117,7 +117,7 @@ test('the plain-language copy reads at a 6th to 8th grade level', () => {
 });
 
 test('each kind of visitor gets an answer and a way in', () => {
-  assert.deepEqual(AUDIENCES.map((audience) => audience.id), ['applicant', 'provider', 'agency', 'advocate']);
+  assert.deepEqual(AUDIENCES.map((audience) => audience.id), ['applicant', 'provider', 'agency', 'paperwork']);
   AUDIENCES.forEach((audience) => assert.match(audience.target, /^(check|model-form)$/, audience.id));
   assert.match(AUDIENCES[0].answer, /You may not need it/);
   assert.match(AUDIENCES[1].answer, /does not ask for a diagnosis/);
@@ -146,4 +146,36 @@ test('the note at the top names disability benefits as a way to skip the stateme
   const note = MODEL_FORM.why.find((row) => row.field === 'Note at the top');
   assert.match(note.reason, /disability benefits/);
   assert.match(note.detail, /\(c\)\(2\)\(i\)/);
+});
+
+// Source check, 2026-12-04. 7 CFR 273.24(c)(2) tests whether a person is "physically or mentally unfit for employment".
+// 273.24(a)(1)(i) counts 80 hours a month as fulfilling the work requirement. That is the work rule, not the test of
+// unfitness, so the model form asks the rule's question and a form that asks about hours is flagged.
+test('the unfit question uses the rule’s words and not an hour count', () => {
+  assert.match(MODEL_FORM.question, /physically or mentally unfit for employment/);
+  assert.doesNotMatch(MODEL_FORM.question, /80 hours|20 hours/);
+  const question = CHECKS.find((check) => check.id === 'question');
+  assert.doesNotMatch(question.ask.answers.find((answer) => answer.id === 'unfit').label, /80 hours|20 hours/);
+  assert.equal(pick('question', 'unfit').verdict, 'follows');
+  assert.equal(pick('question', 'hours').verdict, 'mixed');
+  assert.match(pick('question', 'hours').finding, /not an hour count/);
+  const why = MODEL_FORM.why.find((row) => row.field === 'The question');
+  assert.equal(why.detail, '(c)(2)');
+  assert.doesNotMatch(why.reason, /counts 20 hours/);
+});
+
+// Direction from the owner, 2026-12-04: the tool also serves anyone working to cut the paperwork H.R. 1 brought,
+// and it shows the federal minimum neutrally. The word "advocate" stays out of the tool's own copy, and a result
+// names the federal minimum instead of telling the reader to confront the worker.
+test('the copy shows the federal minimum neutrally and does not use the word advocate', () => {
+  const page = readFileSync(new URL('../src/pages/snap-medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
+  const data = readFileSync(new URL('../src/tools/snap-medical-exemption-form-checker/form-checks.json', import.meta.url), 'utf8');
+  for (const [name, text] of [['page', page], ['data', data], ['offline copy', offlinePage()]]) assert.doesNotMatch(text, /advocat/i, name);
+  const paperwork = AUDIENCES.find((audience) => audience.id === 'paperwork');
+  assert.match(paperwork.who, /cut paperwork under H\.R\. 1/);
+  assert.match(paperwork.answer, /federal minimum/);
+  assert.match(paperwork.answer, /A State may choose to ask for more/);
+  assert.match(page, /This is the federal minimum for each part\. A State or agency may ask for more\./);
+  assert.doesNotMatch(page, /Show this to the worker/);
+  assert.match(page, /H\.R\. 1 changed the SNAP work rules/);
 });

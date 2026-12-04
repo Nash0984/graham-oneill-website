@@ -815,7 +815,7 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
     await page.getByTestId('button-clear-form').click();
     assert.equal(await page.getByLabel('Person’s name').inputValue(), '', 'Clear the form empties every field');
     await page.getByLabel('Person’s name').fill('Sample Person');
-    assert.equal(await page.getByRole('group', { name: /keeps them from working 80 hours a month/ }).count(), 1);
+    assert.equal(await page.getByRole('group', { name: /physically or mentally unfit for employment/ }).count(), 1);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the checker overflows at 390px');
     await page.emulateMedia({ media: 'print' });
     assert.equal(await page.locator('.model-form').isVisible(), true, 'the form prints');

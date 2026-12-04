@@ -97,7 +97,7 @@ function headline(findings: (Finding | null)[]): { figure: string; words: string
       figure: `${misses} of ${total}`,
       words: misses === 1 ? 'parts of this form doesn’t fully match the federal rule' : 'parts of this form don’t fully match the federal rule',
       breakdown,
-      next: 'Show this to the worker. Ask if they take the model form instead.',
+      next: 'This is the federal minimum for each part. A State or agency may ask for more. Ask what the agency needs, and whether it takes the model form.',
     };
   }
   if (open > 0) return { figure: `${open} of ${total}`, words: 'parts of this form need a second look', breakdown, next: 'Look at the form again, then change your answer below.' };
@@ -522,6 +522,8 @@ export default function SnapMedicalExemptionFormChecker() {
           <p>
             Some agency forms ask for more than the federal rule, such as a required diagnosis or a shorter list of
             people who can sign. I built this so anyone holding a form can see where, with the rule’s own words.
+            H.R. 1 changed the SNAP work rules. This shows the least the federal rule requires, so anyone working to cut
+            paperwork can start from the same bar.
           </p>
           <h3>Use it with clients</h3>
           <ul>
