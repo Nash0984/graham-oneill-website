@@ -134,8 +134,9 @@ test('the organization-functions extension is additive, verified, sourced and in
   });
   extension.bindings.forEach((binding) => assert.ok(ids.has(binding.entry_id), `${binding.binding_id} has no entry`));
   const areas = new Set(extension.entries.map((entry) => entry.canonical_domain));
-  ['Government Technology & Systems', 'Procurement & Contracts', 'Budget, Cost & Audit', 'Data Matching & Verification'].forEach((area) => assert.ok(areas.has(area), area));
+  ['Government Technology & Systems', 'State Benefit Systems', 'Procurement & Contracts', 'Budget, Cost & Audit', 'Data Matching & Verification'].forEach((area) => assert.ok(areas.has(area), area));
   assert.ok(extension.entries.some((entry) => entry.jurisdiction_code === 'US-MD'), 'Maryland system term');
+  assert.ok(extension.entries.filter((entry) => entry.canonical_domain === 'State Benefit Systems').every((entry) => entry.entry_id.startsWith('org-system-')), 'only the state system terms sit in their own group');
 });
 
 test('a federal term and a state system term are found by everyday words', () => {
