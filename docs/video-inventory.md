@@ -35,13 +35,39 @@ Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-vi
 
 Each has `.jpg` (poster), `.vtt` and `.txt` files. These pages load the `.vtt` as a scene-description track and link the `.txt`.
 
+## What each QC video shows
+
+Scene counts come from each video's `.vtt` file. "Tour" means the video clicks through menu items and shows each page; "task" means it works one case from start to finish. The kinds are read from the scene descriptions and from four sampled frames of every video, not from watching each one end to end.
+
+| File | Kind | Scenes | Pages or steps shown |
+| --- | --- | --- | --- |
+| `01-overview` | Overview | 11 | One connected workspace, open casework from the menu, scroll the case list |
+| `02-reviewer-submission` | Task | 4 | Review the prepared case, document the review, submit |
+| `03-supervisory-clearance` | Task | 3 | Open the supervisory queue, inspect the submitted work, return or clear it |
+| `04-casework` | Tour | 8 | Cases, Case board, Extra checks, Letters, Fair hearings, Language access, Benefits mailroom, Disputes and arbitration |
+| `05-policy` | Tour | 4 | Policy manual, Rules and sources, Training, How it works |
+| `06-quality` | Tour | 7 | QA reviews, QA follow-up, Document checks, Post-QA audits, Independent assurance, Flagged cases, Corrective actions |
+| `07-performance` | Tour | 8 | QC summary, Timeliness, Payment error rate, Error results, Findings for my work, Reviewer reports, Unit workload, Federal upload file |
+| `08-administration` | Tour | 10 | Jurisdiction configuration, Accounts, Staff, Audit log, Access settings, Security notices, Access reviews, Emergency access, System health, My account |
+| `09-integrations-ai` | Tour | 5 | Eligibility system, Extra check list, AI governance, Alerts, Notifications |
+| `10-reviewer-work-queue` | Task | 4 | Assigned work, the investigation record, compare the budget figures |
+| `11-policy-reader` | Task | 2 | Open the policy workspace, read a source beside the work |
+
+## Live site check
+
+All 10 routes in the sitemap and the 404 page were opened in a browser on grahamoneill.com with every `<details>` section expanded. Fifteen `<video>` elements were found and nothing else: 11 on `/tools` (each with one scene-description track) and one on each of the four tool pages (no tracks). Home, Work, Writing, Resume and Contact have no videos. The only video link is the 2023 webinar on YouTube from `/writing`. Every file in `public/videos` is used by a page, so there are no unused videos.
+
+The Tools page also links two tools hosted elsewhere, the Living Policy Manual and the QC Platform itself. This site holds no videos for the Living Policy Manual.
+
 ## What could change
 
 | Item | Finding | Evidence |
 | --- | --- | --- |
 | Tool videos, scene descriptions | `ToolWalkthrough` loads no `<track>`, so the `.vtt` files are never used. The QC videos load theirs. | read |
 | Tool videos, file names | Posters are `<name>-poster.jpg` here and `<id>.jpg` for QC; only QC has `.txt` files. | read |
-| QC videos, scrolling | Only `01-overview.vtt` mentions scrolling ("Scroll through the case list"). Frames of the other ten were not checked. | read |
+| QC videos, scrolling and typing | The six tours (`04` to `09`) only click menu items and show static pages: no wheel scrolling and no typing in any sampled frame. Typing appears only in the task videos, such as the case narrative in `02`. Only `01-overview` says it scrolls, and the `qc_platform` recorder also scrolls in the work-queue video. | sampled frames |
+| QC videos, empty pages | Many tour pages are empty states: "No requests are waiting" (Security notices), "No run yet" (Extra check list), "You have no notifications", "No list yet" (Flagged cases), "QA errors appear here after a QA review". At about 62 seconds, `07-performance` shows a blank "Loading..." page for Unit workload. | sampled frames |
+| QC videos, pacing | In `11-policy-reader` (22 seconds, 2 scenes) the first two sampled frames, at 20% and 40%, show the same page before the reader opens. | sampled frames |
 | QC videos, freshness | The `qc_platform` recorder last changed on 2026-12-04, a day after the copy here. Whether that changes the output was not checked. | read |
 | QC videos, resolution | 1440 by 1024, while the tool videos are 1280 by 800. | ran |
 | QC recorder script | `package.json` lists `videos:record-qc-review`, but `scripts/record-qc-review-video.mjs` no longer exists. | read |
