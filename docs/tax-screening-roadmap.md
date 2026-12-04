@@ -7,6 +7,19 @@ Written 2026-12-04. The tool is at `/tools/tax-credits-and-benefits-screening` (
 - **Goal:** make the tool match the real SNAP application and the real tax filing applications, cover more families, be more accurate, be easier to use and be easier to trust.
 - **Users:** navigators, outreach workers, VITA preparers, community legal services and low income taxpayer clinics (LITCs). These are professionals, so the tool should read like an intake sheet and show a source for every line.
 
+## Decisions made
+
+- **Tax scope:** aligned with VITA. The tool covers what VITA preparers can prepare (Pub. 4012 lists the scope). Anything outside it gets a clear referral, not a guess.
+- **Experience:** a guided interview like TurboTax: one plain question per screen, a section list with progress, a running estimate, a review page where each answer can be changed, and a "why we ask" note on every question.
+- **Inspiration:** two public code bases, read on 2026-12-04. Both are inspiration for design and structure; no code has been copied.
+
+| Source | License | What to borrow |
+| --- | --- | --- |
+| [`codeforamerica/vita-min`](https://github.com/codeforamerica/vita-min) (GetYourRefund and the VITA Hub) | MIT | The real VITA intake order. `app/lib/navigation/gyr_question_navigation.rb` lists it: eligibility checks, personal information, SSN or ITIN, life situations, marital status, dependents, dependent care, student and loan interest, jobs, interest, asset sales, Social Security and retirement, other income, health insurance, itemizing, credits, then refund and bank details. Its README also separates the intake from the code that works out each filing value, so every number can be explained. |
+| [`IRS-Public/direct-file`](https://github.com/IRS-Public/direct-file) (IRS Direct File, archived) | Public domain in the United States | The Fact Graph: a declarative graph of tax facts that reasons about incomplete information, such as a half-finished return. The questions are plain-language readings of the Internal Revenue Code. It fits a screening tool, which must give a useful answer before every fact is known. |
+
+If any code from `vita-min` is reused, keep its MIT notice. The Direct File repository is archived and says it should not be used in production, so only its ideas and public-domain material apply.
+
 ## What the tool does today
 
 Read from the code and tested in a browser on 2026-12-04.
@@ -44,6 +57,8 @@ Each phase is its own pull request, built and checked by hand-worked examples be
 
 ### Phase 1: a household that works like an intake
 
+- Build the interview shell first: one question per screen, a section list, a running estimate, a review page and "why we ask" notes, in the VITA intake order above.
+- Move the rules into a fact graph, so the tool shows a partial answer as facts arrive and says which missing fact would change it.
 - Replace "number of children" with a household table: each person's relationship, date of birth, months in the home, Social Security number or ITIN status, student and disability status.
 - Work out filing status options, qualifying child tests and dependent status from those facts, and say which test each person passes or fails, with the source.
 - Add the child care credit (26 U.S.C. 21, as amended by Pub. L. 119-21, section 70405, for tax years beginning after 2025) and the credit for other dependents. Child care needs the number of children under 13 and, for married couples, each spouse's earned income.
@@ -72,8 +87,7 @@ Each phase is its own pull request, built and checked by hand-worked examples be
 - Each rule carries its source, the date it was read and a review date, like the claims register, with a yearly update checklist for inflation adjustments.
 - Browser checks for every state of every screen: axe, keyboard-only, 200% zoom, phone and A4/Letter print.
 
-## Decisions needed from the owner
+## Decisions still needed from the owner
 
-- **Scope of a "tax filing application":** match the VITA scope (Pub. 4012 lists what VITA preparers can and cannot prepare), or go beyond it.
 - **State coverage:** SNAP rules vary by State. Pick the first States to add, as the immigration tool did (California, DC, New Mexico, New York, Pennsylvania, Texas, Virginia).
 - **Sources to confirm before building:** the current Form 13614-C, Pub. 4012, Form 2441 and Form 8867 instructions, and the 2026 SNAP figures, since this plan names them from general knowledge and only 26 U.S.C. 21 and 24 were read for this document.
