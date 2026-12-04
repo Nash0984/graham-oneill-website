@@ -9,6 +9,7 @@ import BINDINGS_DATA from './schema/bindings.json' with { type: 'json' };
 import PARAMETERS_DATA from './schema/parameters.json' with { type: 'json' };
 import LINT_SPEC from './schema/lint_spec.json' with { type: 'json' };
 import MANIFEST from './schema/manifest.json' with { type: 'json' };
+import EXTENSION from './schema-extensions/organization-functions.json' with { type: 'json' };
 
 export interface Jurisdiction { jurisdiction_code: string; name: string; select_label: string }
 export interface Entry {
@@ -98,10 +99,16 @@ const BUILD_ONLY = ['source_adapter', 'api_endpoint', 'banned_ui_patterns', 'fr_
 const withoutBuildOnly = <T extends object>(rows: T[]) =>
   rows.map((row) => Object.fromEntries(Object.entries(row).filter(([key]) => !BUILD_ONLY.includes(key))) as T);
 
+// The additive organization-functions terms (schema-extensions/) join the six v3 data files here. The v3 files and
+// their SHA-256 fingerprints in schema/manifest.json stay unchanged; the extension carries its own entries, bindings
+// and jurisdictions and sets no match words, so the text checker and its 58 test cases see no new entries.
+const ALL_JURISDICTIONS = [...JURISDICTIONS_DATA, ...EXTENSION.jurisdictions].sort((a, b) =>
+  a.jurisdiction_code === 'US' ? -1 : b.jurisdiction_code === 'US' ? 1 : a.jurisdiction_code.localeCompare(b.jurisdiction_code));
+
 export const REPO = ENGINE.createRepository({
-  jurisdictions: JURISDICTIONS_DATA,
-  entries: withoutBuildOnly(ENTRIES_DATA),
-  bindings: BINDINGS_DATA,
+  jurisdictions: ALL_JURISDICTIONS,
+  entries: withoutBuildOnly([...ENTRIES_DATA, ...EXTENSION.entries]),
+  bindings: [...BINDINGS_DATA, ...EXTENSION.bindings],
   parameters: withoutBuildOnly(PARAMETERS_DATA),
   lint_spec: LINT_SPEC,
   manifest: MANIFEST,
