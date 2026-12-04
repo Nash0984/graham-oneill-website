@@ -11,6 +11,8 @@ import {
   STATUS_LABELS,
   VERDICTS,
   longDate,
+  PROGRAMS,
+  medicaidCitation,
   ruleCitation,
   type Check,
   type Link,
@@ -103,8 +105,15 @@ ${answers}
 </ul></fieldset>
 ${signerNote}
 <p><strong>What the rule says.</strong> ${escape(check.plain)}</p>
-<p class="rule-words">From the rule: ${escape(check.rule)} (${link(ruleCitation(check))})</p>
+<p class="rule-words">From the ${escape(PROGRAMS[check.programs[0]].name)} rule: ${escape(check.rule)} (${link(ruleCitation(check))})</p>${medicaidRule(check)}
 </section>`;
+}
+
+/** The Medicaid wording of a check that serves both programs. */
+function medicaidRule(check: Check) {
+  const citation = medicaidCitation(check);
+  if (!check.medicaid || !citation) return '';
+  return `\n<p>${escape(check.medicaid.plain)}</p>\n<p class="rule-words">From the Medicaid rule: ${escape(check.medicaid.rule)} (${link(citation)})</p>`;
 }
 
 function modelForm() {
@@ -164,15 +173,15 @@ export function offlinePage() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SNAP medical exemption form checker | Graham O’Neill</title>
-<meta name="description" content="Check a SNAP medical exemption form against 7 CFR 273.24, one part at a time, and see a one-page model form built on the rule’s own text. Works offline.">
+<title>Medical exemption form checker | Graham O’Neill</title>
+<meta name="description" content="Check a SNAP or Medicaid medical exemption form against the federal work rules, one part at a time, and see a one-page model form built on the rules’ own text. Works offline.">
 <style>${STYLES}</style>
 </head>
 <body>
 <main>
-<h1>SNAP medical exemption form checker</h1>
-<p>Have a SNAP medical exemption form in front of you? Check it against the federal rule, ${link({ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url })}. It helps the person asked for the form, the provider asked to sign it, caseworkers, and outreach and agency staff.</p>
-<p class="notice">The rule was read on its official page on ${escape(longDate(CHECKED_ON))}. This checks the federal rule only, not agency rules that add to it. This copy works offline and was saved from grahamoneill.com/tools/snap-medical-exemption-form-checker.</p>
+<h1>Medical exemption form checker</h1>
+<p>Have a SNAP or Medicaid medical exemption form in front of you? Check it against the federal rules: ${link({ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url })} for SNAP, and ${link({ label: SOURCES.frailRule.label, url: SOURCES.frailRule.url })} and ${link({ label: SOURCES.medicaidVerify.label, url: SOURCES.medicaidVerify.url })} for Medicaid. It helps the person asked for the form, the provider asked to sign it, caseworkers, and outreach and agency staff.</p>
+<p class="notice">The rules were read on their official pages on ${escape(longDate(CHECKED_ON))}. This checks the federal rules only, not State or agency rules that add to them. This copy works offline and was saved from grahamoneill.com/tools/snap-medical-exemption-form-checker.</p>
 ${start()}
 <h2 id="check">Check your form</h2>
 <p>Answer each question about the form in front of you. Tick the answer that matches it. Each answer shows its result.</p>

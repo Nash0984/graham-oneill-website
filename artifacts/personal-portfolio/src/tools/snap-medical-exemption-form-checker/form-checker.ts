@@ -21,7 +21,22 @@ export interface Answer {
   exclusive?: boolean;
 }
 export interface Ask { question: string; hint: string; type: 'radio' | 'checkbox'; answers: Answer[] }
-export interface Check { id: string; name: string; paragraph: string; rule: string; plain: string; ask: Ask }
+export type Program = 'snap' | 'medicaid';
+/** What the same part says for Medicaid, when a check serves both programs. */
+export interface MedicaidRule { paragraph: string; source: SourceKey; rule: string; plain: string }
+export interface Check {
+  id: string;
+  name: string;
+  paragraph: string;
+  rule: string;
+  plain: string;
+  ask: Ask;
+  /** The programs whose rules this part checks. */
+  programs: Program[];
+  /** The source the rule text comes from. SNAP's rule when left out. */
+  source?: SourceKey;
+  medicaid?: MedicaidRule;
+}
 export interface Audience { id: string; who: string; answer: string; link: string; target: string }
 export interface Term { term: string; meaning: string; source?: string }
 export interface Finding { verdict: Verdict; finding: string }
@@ -29,7 +44,13 @@ export interface Finding { verdict: Verdict; finding: string }
 export const STATUSES: Status[] = ['follows', 'asks-more', 'leaves-out', 'mixed'];
 export const VERDICTS: Verdict[] = [...STATUSES, 'unsure'];
 export const STATUS_LABELS = DATA.statuses as Record<Verdict, string>;
-export const CHECKS = DATA.checks as Check[];
+export const CHECKS = DATA.checks as unknown as Check[];
+/** The first question: which program's rule to check against. It is not a check of the form. */
+export const PROGRAM_QUESTION = DATA.programQuestion as unknown as Check;
+export const PROGRAMS = DATA.programs as Record<Program, { name: string }>;
+export type ProgramChoice = Program | 'both';
+/** The checks for the program picked. With no choice yet, a visitor who came by a link gets every check. */
+export const checksFor = (choice: string): Check[] => CHECKS.filter((check) => choice !== 'snap' && choice !== 'medicaid' ? true : check.programs.includes(choice));
 export const SOURCES: Record<SourceKey, Link> = DATA.sources;
 export const MODEL_FORM = DATA.modelForm;
 export const AUDIENCES: Audience[] = DATA.audiences;
@@ -42,7 +63,16 @@ export const longDate = (isoDate: string) =>
   new Date(`${isoDate}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 /** The rule's link with the paragraph a check relies on, as "7 CFR 273.24(c)(2)(iii)". */
-export const ruleCitation = (check: Check): Link => ({ label: `${SOURCES.rule.label}${check.paragraph}`, url: SOURCES.rule.url });
+export const ruleCitation = (check: Check): Link => {
+  const source = SOURCES[check.source ?? 'rule'];
+  return { label: `${source.label}${check.paragraph}`, url: source.url };
+};
+/** The Medicaid rule's link with its paragraph, for a check that serves both programs. */
+export const medicaidCitation = (check: Check): Link | null => {
+  if (!check.medicaid) return null;
+  const source = SOURCES[check.medicaid.source];
+  return { label: `${source.label}${check.medicaid.paragraph}`, url: source.url };
+};
 
 /** "a", "a and b", "a, b and c". */
 /** Joins a list with a comma before the last "and" when there are three or more, so no two items read as one. */
@@ -80,7 +110,7 @@ export function summarize(findings: (Finding | null)[]): string {
     counts['leaves-out'] > 0 ? `leaves something out on ${counts['leaves-out']}` : '',
     counts.mixed > 0 ? `partly follows the rule on ${counts.mixed}` : '',
   ].filter(Boolean);
-  const total = CHECKS.length;
+  const total = findings.length;
   const open = counts.unsure + findings.filter((finding) => finding === null).length;
   let main = `Out of ${total} checks, your form ${listOf(parts)}.`;
   if (parts.length === 0) main = counts.follows === total ? `Your form follows the rule on all ${total} checks.` : `Your form follows the rule on ${counts.follows} of ${total} checks.`;

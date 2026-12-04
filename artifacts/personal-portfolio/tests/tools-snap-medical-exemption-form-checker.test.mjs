@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 
 const checker = await import('../src/tools/snap-medical-exemption-form-checker/form-checker.ts');
 const { offlinePage } = await import('../src/tools/snap-medical-exemption-form-checker/offline-page.ts');
-const { AUDIENCES, CHECKS, GLOSSARY, MODEL_FORM, SOURCES, checkData, countVerdicts, evaluate, summarize } = checker;
+const { AUDIENCES, CHECKS, GLOSSARY, MODEL_FORM, PROGRAM_QUESTION, SOURCES, checkData, checksFor, countVerdicts, evaluate, ruleCitation, summarize } = checker;
 
 // Flesch-Kincaid grade level: 0.39 x words per sentence + 11.8 x syllables per word - 15.59. Syllables are
 // counted as vowel groups, less a silent final e, which is the usual approximation for English.
@@ -38,7 +38,7 @@ const pick = (id, ...answers) => evaluate(CHECKS.find((check) => check.id === id
 
 test('every check has a question, a Not sure answer and a result for each answer', () => {
   assert.equal(checkData(), true);
-  assert.deepEqual(CHECKS.map((check) => check.id), ['signers', 'diagnosis', 'question', 'obvious', 'records-first', 'release']);
+  assert.deepEqual(CHECKS.map((check) => check.id), ['signers', 'diagnosis', 'question', 'obvious', 'records-first', 'release', 'frailty', 'request-route']);
 });
 
 test('every link goes to the official page', () => {
@@ -68,7 +68,7 @@ test('the review sums up the form in one line', () => {
   const findings = [pick('signers', 'physician'), pick('diagnosis', 'required'), pick('question', 'unfit'), pick('obvious', 'yes'), pick('records-first', 'yes'), pick('release', 'no')];
   assert.deepEqual(countVerdicts(findings), { follows: 3, 'asks-more': 2, 'leaves-out': 1, mixed: 0, unsure: 0 });
   assert.equal(summarize(findings), 'Out of 6 checks, your form asks for more than the rule on 2 and leaves something out on 1.');
-  assert.equal(summarize(CHECKS.map((check) => pick(check.id, check.ask.type === 'radio' ? check.ask.answers.find((answer) => answer.status === 'follows').id : 'no-limit'))), 'Your form follows the rule on all 6 checks.');
+  assert.equal(summarize(checksFor('snap').map((check) => pick(check.id, check.ask.type === 'radio' ? check.ask.answers.find((answer) => answer.status === 'follows').id : 'no-limit'))), 'Your form follows the rule on all 6 checks.');
   assert.equal(summarize([...findings.slice(0, 5), pick('release', 'unsure')]), 'Out of 6 checks, your form asks for more than the rule on 2 and leaves something out on 1. Check 1 part on the form again.');
 });
 
@@ -177,5 +177,49 @@ test('the copy shows the federal minimum neutrally and does not use the word adv
   assert.match(paperwork.answer, /A State may choose to ask for more/);
   assert.match(page, /This is the federal minimum for each part\. A State or agency may ask for more\./);
   assert.doesNotMatch(page, /Show this to the worker/);
-  assert.match(page, /H\.R\. 1 changed the SNAP work rules/);
+  assert.match(page, /H\.R\. 1 changed the work rules for SNAP and Medicaid/);
+});
+
+// Direction from the owner, 2026-12-04: the tool is not only about SNAP. It checks a form against the federal work
+// rules for SNAP (7 CFR 273.24) and for Medicaid (42 CFR 435.554(c)(5) and 435.557(f)), and every front-facing line
+// says so. The Medicaid checks use only what that text settles.
+test('each check names the programs it applies to, and Medicaid has its own checks', () => {
+  CHECKS.forEach((check) => assert.ok(check.programs.length > 0 && check.programs.every((program) => ['snap', 'medicaid'].includes(program)), check.id));
+  assert.equal(checksFor('snap').length, 6);
+  assert.deepEqual(checksFor('medicaid').map((check) => check.id), ['records-first', 'frailty', 'request-route']);
+  assert.equal(checksFor('both').length, 8);
+  assert.equal(checksFor('').length, 8, 'a deep link with no program chosen checks everything');
+  assert.match(ruleCitation(CHECKS.find((check) => check.id === 'frailty')).label, /^42 CFR 435\.554\(c\)\(5\)/);
+  assert.match(ruleCitation(CHECKS.find((check) => check.id === 'request-route')).label, /^42 CFR 435\.554\(c\)\(5\)\(ii\)\(C\)/);
+  assert.match(CHECKS.find((check) => check.id === 'records-first').medicaid.rule, /must attempt to verify/);
+  assert.match(CHECKS.find((check) => check.id === 'request-route').rule, /must have reasonable processes and criteria in place/);
+  assert.deepEqual(PROGRAM_QUESTION.ask.answers.map((answer) => answer.id), ['snap', 'medicaid', 'both']);
+});
+
+test('the Medicaid checks give each answer the result the rule calls for', () => {
+  assert.equal(pick('frailty', 'groups').verdict, 'follows');
+  assert.equal(pick('frailty', 'list').verdict, 'mixed');
+  assert.equal(pick('frailty', 'tasks').verdict, 'mixed');
+  assert.equal(pick('request-route', 'no-way').verdict, 'leaves-out');
+  assert.equal(pick('request-route', 'way').verdict, 'follows');
+  assert.equal(pick('request-route', 'no-list').verdict, 'follows');
+  assert.equal(pick('frailty', 'unsure').verdict, 'unsure');
+});
+
+test('the front-facing copy says SNAP and Medicaid, not SNAP alone', () => {
+  const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+  const page = read('../src/pages/snap-medical-exemption-form-checker.tsx');
+  const site = read('../src/data/site.ts');
+  const tools = read('../src/pages/tools.tsx');
+  const offline = offlinePage();
+  assert.match(page, /const TOOL_NAME = 'Medical exemption form checker'/);
+  assert.match(page, /federal work rules for SNAP and Medicaid/);
+  for (const [name, text] of [['page', page], ['site metadata', site], ['Tools page', tools], ['offline copy', offline]]) assert.doesNotMatch(text, /SNAP medical exemption form checker/, name);
+  assert.match(site, /title: 'Medical exemption form checker'/);
+  assert.match(site, /SNAP or Medicaid medical exemption form/);
+  assert.match(tools, /name: 'Medical exemption form checker'/);
+  assert.match(offline, /<h1>Medical exemption form checker<\/h1>/);
+  assert.match(MODEL_FORM.title, /SNAP and Medicaid/);
+  assert.ok(GLOSSARY.some((entry) => entry.term === 'Medicaid work rule'));
+  assert.ok(GLOSSARY.some((entry) => entry.term === 'Specified excluded individual'));
 });
