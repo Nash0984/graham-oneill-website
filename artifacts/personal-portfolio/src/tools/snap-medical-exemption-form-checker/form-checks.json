@@ -387,9 +387,9 @@
       "target": "check"
     },
     {
-      "id": "advocate",
-      "who": "I help people keep SNAP",
-      "answer": "Check the form a person was given. The review shows where it asks for more than the federal rule, with the rule’s words and a link for each part. You can print the review. You can also save the whole checker as one file and use it with no internet.",
+      "id": "paperwork",
+      "who": "I work to cut paperwork under H.R. 1",
+      "answer": "This shows the federal minimum for a medical exemption, with the rule’s words and a link for each part. Check a form against it to see where the form asks for more than that minimum. A State may choose to ask for more. You can print the review. You can also save the whole checker as one file and use it with no internet.",
       "link": "Check a form",
       "target": "check"
     }
