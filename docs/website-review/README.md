@@ -140,6 +140,7 @@ The rows below reflect both ordered site inspections and controlled browser evid
 | PORT-05 | Contact | Full copy, audiences, privacy and controls reviewed | Clipboard failure and purpose/handoff proposals; none applied | Stubbed clipboard success/failure; no actual message sent | Awaiting consolidated review |
 | PORT-06 | Portfolio routing/recovery and final site review | Routes, metadata, recovery, visual language and site argument reviewed | Preview route/reflow/assurance observations consolidated | 390/768/1440 reflow, history/menu/skip observed; 320 and AT/zoom/production limits recorded | Awaiting consolidated review |
 | BOTH-01 | Cross-site review and delivery | Audience, voice, attribution, software and page-pair stress test recorded | Positioning/demo/handoff decisions remain proposals | Shared-fact infrastructure and two site reviews compared; post-edit reread pending implementation | Awaiting consolidated review |
+| TOOL-01 | Medical exemption form checker (SNAP and Medicaid) | Sources read 2026-12-04: 7 CFR 273.24, P.L. 119-21 sec. 10102 and 71119, 42 CFR 435.554 and 435.557 | Wording, disability benefits route and Medicaid checks scoped; see [source recheck](exemption-checker-source-recheck-2026-12-04.md) | Source text only; no browser walk recorded here | Rework in progress |
 
 ## Documentation and external copies
 
