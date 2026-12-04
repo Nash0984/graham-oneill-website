@@ -10,6 +10,7 @@ const TOOL_DIR = new URL('../src/tools/plain-language-public-benefits-glossary/'
 const glossary = await import('../src/tools/plain-language-public-benefits-glossary/glossary.ts');
 const { REPO, TERMS, JURISDICTIONS, BUNDLE_FINGERPRINT, OFFLINE_FILE, SAMPLES, checkText, lookUp, notCoveredHint, plainWordFixes, ruleValues } = glossary;
 
+const extension = JSON.parse(readFileSync(new URL('schema-extensions/organization-functions.json', TOOL_DIR), 'utf8'));
 const manifest = JSON.parse(readFileSync(new URL('schema/manifest.json', TOOL_DIR), 'utf8'));
 const vectors = JSON.parse(readFileSync(new URL('schema/golden_lint_vectors.json', TOOL_DIR), 'utf8'));
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -56,10 +57,11 @@ test('the engine here gives every result in the 58 v3 test cases', () => {
   });
 });
 
-test('the lookup shows the 142 terms written for residents, each with an https source', () => {
-  assert.equal(REPO.entries.length, 150);
-  assert.equal(TERMS.length, 142);
-  assert.equal(JURISDICTIONS.length, 10);
+test('the lookup shows every term written for residents, each with an https source', () => {
+  // The 150 v3 entries (142 written for residents) plus the additive organization-functions entries.
+  assert.equal(REPO.entries.length, 150 + extension.entries.length);
+  assert.equal(TERMS.length, 142 + extension.entries.length);
+  assert.equal(JURISDICTIONS.length, 10 + extension.jurisdictions.length);
   TERMS.forEach((term) => {
     const links = [...term.citations, ...term.statuteCitations, ...term.federalCitations];
     assert.ok(links.length > 0, term.id);
@@ -83,7 +85,7 @@ test('search finds terms by everyday words, short forms and citations, local pro
   assert.equal(names('eitc', 'US')[0], 'tax-eitc');
   assert.deepEqual(names('medicare'), []);
   assert.match(notCoveredHint('medicare'), /Medicaid and CHIP, not Medicare/);
-  assert.equal(lookUp('').terms.length, 142);
+  assert.equal(lookUp('').terms.length, 142 + extension.entries.length);
 });
 
 test('the Medicaid work hours card works out $580 a month from the federal minimum wage', () => {
@@ -113,4 +115,31 @@ test('the offline copy is Graham’s v3 page, with the same data fingerprint', (
   assert.ok(page.includes(manifest.bundle_sha256));
   assert.doesNotMatch(page, /<script[^>]+src=/i, 'loads no outside script');
   assert.doesNotMatch(page, /<link[^>]+stylesheet/i, 'loads no outside stylesheet');
+});
+
+test('the organization-functions extension is additive, verified, sourced and invisible to the text checker', () => {
+  const ids = new Set(extension.entries.map((entry) => entry.entry_id));
+  assert.equal(ids.size, extension.entries.length);
+  const base = JSON.parse(readFileSync(new URL('schema/entries.json', TOOL_DIR), 'utf8'));
+  base.forEach((entry) => assert.equal(ids.has(entry.entry_id), false, `${entry.entry_id} clashes with a v3 entry`));
+  const codes = new Set(JURISDICTIONS.map((place) => place.jurisdiction_code));
+  extension.entries.forEach((entry) => {
+    assert.equal(entry.verification_status, 'verified', entry.entry_id);
+    assert.equal(entry.audience, 'resident', entry.entry_id);
+    assert.deepEqual(entry.match_tokens, [], `${entry.entry_id} would change what the text checker finds`);
+    assert.ok(codes.has(entry.jurisdiction_code), `${entry.entry_id} names an unknown jurisdiction`);
+    const bindings = extension.bindings.filter((binding) => binding.entry_id === entry.entry_id);
+    assert.ok(bindings.length > 0, entry.entry_id);
+    bindings.forEach((binding) => assert.match(binding.authority_url, /^https:\/\//, binding.binding_id));
+  });
+  extension.bindings.forEach((binding) => assert.ok(ids.has(binding.entry_id), `${binding.binding_id} has no entry`));
+  const areas = new Set(extension.entries.map((entry) => entry.canonical_domain));
+  ['Government Technology & Systems', 'Procurement & Contracts', 'Budget, Cost & Audit', 'Data Matching & Verification'].forEach((area) => assert.ok(areas.has(area), area));
+  assert.ok(extension.entries.some((entry) => entry.jurisdiction_code === 'US-MD'), 'Maryland system term');
+});
+
+test('a federal term and a state system term are found by everyday words', () => {
+  assert.ok(names('advance planning document', 'ALL').includes('org-apd'));
+  assert.ok(names('sole source', 'ALL').includes('org-noncompetitive-procurement'));
+  assert.ok(names('MD THINK', 'US-MD').includes('org-system-md'));
 });
