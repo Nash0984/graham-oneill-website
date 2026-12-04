@@ -30,6 +30,29 @@ The owner wants the tool to use the federal and jurisdiction-level coverage the 
 | `Nash0984/tax-benefits-policy-system` (Living Policy Manual and rules engine) | Rules as code across 11 hierarchical jurisdictions. Its screener splits one household roster into three units: the SNAP household (7 CFR 273.1), the IRS tax unit (26 U.S.C. 152) and the Medicaid MAGI household (42 CFR 435.603). It keeps verbatim eCFR, IRS Revenue Procedure and USDA cost-of-living sources by effective period. | The three-way split is exactly what a real intake needs and what this tool lacks today. Use its household logic and sourced parameters as the reference for Phases 1 and 3. |
 | This repository, `benefits-by-immigration-status` | 18 programs by 22 immigration statuses, with rules for 9 places (CA, DC, NM, NY, NYC, PA, Philadelphia, TX, VA). | Feed the immigration answer into the household table, so each person's status limits the programs shown for them. |
 
+### Total rules coverage across all repositories
+
+`qc_platform/research/rules-inventory/` holds the cross-repository rules corpus, built from 8 owned repositories (`apsllccode`, `income-verification-screens`, `jawnarch`, `JAWNmono1`, `og2`, `ogqc1`, `qc_platform`, `qc_platform_ag`). Its README states the scope as all United States tax and benefit programs at every federal, state, DC, territorial, tribal, county, city and district level. Figures below are copied from its README and `PORTFOLIO-COVERAGE.md` (November 2026), not recounted.
+
+| Measure | Count |
+| --- | ---: |
+| Evidence occurrences | 1,205,224 |
+| Distinct content nodes (exact payloads, not unique laws) | 714,508 |
+| Source snapshots | 36,489 |
+| Native source bodies | 23,758 |
+| Shared definition entries | 38,927 |
+| Canonical-candidate rule occurrences (one normalized subset) | 3,123 |
+| Unique legal rules | Not established |
+
+The 3,123 occurrences split by program as: Medicaid 169, CHIP 12, TANF 295, WIC 16, LIHEAP 43, child care assistance 11, Earned Income Tax Credit 5, Child Tax Credit 2 and a Cook County exemption 3, among others, with raw jurisdiction labels from 6 to 52 per group. The corpus itself says these counts are of labels and occurrences, not of distinct legal regimes or approved rule editions. Its own status ladder is the one this tool should use: a captured body, then a wired path, then an installed rule, then an executed result, and only then a legally verified rule. "Installed" is recorded as unknown, not zero.
+
+What this means for the tool:
+
+- The corpus is the source index. It is not a ready rule set, and national completeness is not established, so the tool must not claim 50-State coverage.
+- Only rules that reach the verified step may change a number the tool shows. A rule that is only captured appears as "found in the corpus, not yet checked" with its source, so a preparer can follow it up.
+- Each jurisdiction and program on a screen shows its coverage step in these same words.
+- The corpus records its own open findings (for example F001, a Philadelphia LOOP threshold that reads $35,000 in code and $350,000 in prose). The tool should surface known findings next to any rule they touch.
+
 How the layers work together:
 
 - **Federal first, then the jurisdiction:** the tool asks where the household lives at the start, runs the federal rules, then applies that jurisdiction's overlay.
