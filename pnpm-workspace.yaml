@@ -42,12 +42,9 @@ catalog:
   '@vitejs/plugin-react': ^5.0.4
   class-variance-authority: ^0.7.1
   clsx: ^2.1.1
-  drizzle-orm: ^0.45.2
   framer-motion: ^12.23.24
   lucide-react: ^0.545.0
-  # Must be this exact version because expo requires it
   react: 19.3.1
-  # Must be this exact version because expo requires it
   react-dom: 19.3.1
   tailwind-merge: ^3.7.1
   tailwindcss: ^4.3.5
@@ -79,7 +76,6 @@ overrides:
   "minimatch@^10": "^11.0.1"
   "proxy-addr@^2": "^2.0.8"
   "source-map-js@^1": "^1.2.2"
-  "body-parser": "2.4.0"
   "fast-uri@^3": "3.1.9"
   "postcss-selector-parser@^6": "6.1.5"
   "qs": "6.16.1"
