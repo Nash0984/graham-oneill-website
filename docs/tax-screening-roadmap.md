@@ -1,0 +1,79 @@
+# Tax credits and SNAP screening: improvement roadmap
+
+Written 2026-12-04. The tool is at `/tools/tax-credits-and-benefits-screening` (page `src/pages/tax-credits-and-benefits-screening.tsx`, engine `src/tools/tax-credits-and-benefits-screening/run-screening.js`). This is a plan, not a record of work done. Nothing in it has been built.
+
+## Direction from the owner
+
+- **Goal:** make the tool match the real SNAP application and the real tax filing applications, cover more families, be more accurate, be easier to use and be easier to trust.
+- **Users:** navigators, outreach workers, VITA preparers, community legal services and low income taxpayer clinics (LITCs). These are professionals, so the tool should read like an intake sheet and show a source for every line.
+
+## What the tool does today
+
+Read from the code and tested in a browser on 2026-12-04.
+
+| Area | Today |
+| --- | --- |
+| Household | A number of children under 17 (0 to 5) and one of three filing statuses: single, head of household, married filing jointly. Household size for SNAP is the tax household size. |
+| Income | W-2 wages from $0 to $100,000, and tax withheld. Nothing else. |
+| Tax | Standard deduction, Tax Table, Child Tax Credit, refundable Child Tax Credit, Earned Income Credit. Federal only. |
+| SNAP | One federal screen through `qc_platform`'s `calc()` for the 48 States and DC. Rent and child care are the only costs. |
+| Left out, stated on the page | The child care credit, State taxes, State utility allowances. |
+| Not asked | Social Security numbers, each person's age and relationship, residency months, student or disability status, other income, other dependents. |
+| Inputs | Whole dollars only: `28000.55` is rejected. |
+| Privacy | Nothing typed is sent. This must stay. |
+
+## How the real forms differ
+
+The real intake works person by person, and the tool works from counts. Using the VITA intake sheet (Form 13614-C) and the Form 1040 flow as the model:
+
+- A real intake lists each person with date of birth, relationship, months lived with the taxpayer, Social Security number or ITIN status, student and disability status. Credits turn on these facts, so a count of children cannot decide them.
+- A real return has income beyond W-2: unemployment, Social Security, self-employment, interest, retirement and more. It also has Schedules 1 to 3, Form 8812, Form 2441, the education credits, the saver's credit and the premium tax credit.
+- A paid preparer who claims the Earned Income Credit, the Child Tax Credit, the Additional Child Tax Credit, the credit for other dependents, the American Opportunity credit or head of household must complete due diligence (Form 8867).
+- A real SNAP application builds a food household from who buys and prepares food together, which can differ from the tax household. It collects every income type, and the deductions come from 7 CFR 273.9: standard, earned income, dependent care, child support, medical for people who are elderly or disabled, and the excess shelter cost with the State's utility allowance.
+
+## Phases
+
+Each phase is its own pull request, built and checked by hand-worked examples before the next starts.
+
+### Phase 0: quick fixes and honest limits
+
+- Accept cents and round to the nearest dollar, as W-2 amounts include cents.
+- Give each entry error its own message (letters, negative, over the limit, more than wages).
+- Show what the tool cannot judge, at the top, in the same order as the intake.
+- Update `src/tools/README.md` and the "Leaves out" line together.
+
+### Phase 1: a household that works like an intake
+
+- Replace "number of children" with a household table: each person's relationship, date of birth, months in the home, Social Security number or ITIN status, student and disability status.
+- Work out filing status options, qualifying child tests and dependent status from those facts, and say which test each person passes or fails, with the source.
+- Add the child care credit (26 U.S.C. 21, as amended by Pub. L. 119-21, section 70405, for tax years beginning after 2025) and the credit for other dependents. Child care needs the number of children under 13 and, for married couples, each spouse's earned income.
+- Keep a due diligence view for preparers: the questions Form 8867 asks, answered from the table.
+
+### Phase 2: income and the real return flow
+
+- Add income types: unemployment, Social Security and SSI, self-employment, interest and dividends, retirement income, other income.
+- Compute the return through the same lines as Form 1040 and Schedules 1 to 3 and 8812, and remove the $100,000 ceiling by using the tax computation worksheet above the Tax Table.
+- Add married filing separately and qualifying surviving spouse, and the education, saver's and premium tax credits as separate steps.
+
+### Phase 3: SNAP the way the application builds it
+
+- Build the food household separately from the tax household.
+- Take every income type, and apply the 7 CFR 273.9 deductions with the State's standard utility allowance.
+- Add the elderly or disabled household rules, resources, immigrant eligibility from the other tool, and work requirements, with each rule's source and the date it was read.
+
+### Phase 4: output for professionals
+
+- A summary in intake order that prints and downloads, with every line's source and a checklist of documents to bring.
+- Clear "refer to" prompts: a free tax site for filing, a LITC for notices and audits, legal services for benefit denials.
+
+### Phase 5: proof
+
+- A hand-worked examples set checked against IRS worksheets and example returns, run in the tests.
+- Each rule carries its source, the date it was read and a review date, like the claims register, with a yearly update checklist for inflation adjustments.
+- Browser checks for every state of every screen: axe, keyboard-only, 200% zoom, phone and A4/Letter print.
+
+## Decisions needed from the owner
+
+- **Scope of a "tax filing application":** match the VITA scope (Pub. 4012 lists what VITA preparers can and cannot prepare), or go beyond it.
+- **State coverage:** SNAP rules vary by State. Pick the first States to add, as the immigration tool did (California, DC, New Mexico, New York, Pennsylvania, Texas, Virginia).
+- **Sources to confirm before building:** the current Form 13614-C, Pub. 4012, Form 2441 and Form 8867 instructions, and the 2026 SNAP figures, since this plan names them from general knowledge and only 26 U.S.C. 21 and 24 were read for this document.
