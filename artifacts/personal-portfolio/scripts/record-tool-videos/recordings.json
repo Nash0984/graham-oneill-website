@@ -1,0 +1,21 @@
+{
+  "note": "Written by pnpm run videos:record. recordedFrom is the commit the video was recorded from.",
+  "videos": {
+    "tax-credits-and-benefits-screening": {
+      "recordedFrom": "b51a5b336c0a848ab24f15d1a30d841cd3cbcb0d",
+      "recordedOn": "2026-12-05"
+    },
+    "benefits-by-immigration-status": {
+      "recordedFrom": "b51a5b336c0a848ab24f15d1a30d841cd3cbcb0d",
+      "recordedOn": "2026-12-05"
+    },
+    "snap-medical-exemption-form-checker": {
+      "recordedFrom": "b51a5b336c0a848ab24f15d1a30d841cd3cbcb0d",
+      "recordedOn": "2026-12-05"
+    },
+    "plain-language-public-benefits-glossary": {
+      "recordedFrom": "b51a5b336c0a848ab24f15d1a30d841cd3cbcb0d",
+      "recordedOn": "2026-12-05"
+    }
+  }
+}

@@ -8,6 +8,8 @@
 // SITE_URL changes where the site is read from (default http://127.0.0.1:4173).
 // Video needs Playwright's ffmpeg: `pnpm exec playwright install chromium ffmpeg`.
 import { chromium } from 'playwright';
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,6 +25,15 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.resolve(here, '../../public/videos');
 const siteUrl = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/u, '');
 
+/** Notes the commit and day a video was recorded, for scripts/check-video-freshness.mjs. */
+function noteRecording(name) {
+  const file = path.join(here, 'recordings.json');
+  const record = JSON.parse(readFileSync(file, 'utf8'));
+  const recordedFrom = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  record.videos[name] = { recordedFrom, recordedOn: new Date().toISOString().slice(0, 10) };
+  writeFileSync(file, `${JSON.stringify(record, null, 2)}\n`);
+}
+
 async function record(video) {
   const recorder = await startRecording(chromium, path.join(os.tmpdir(), `tool-video-${video.name}`));
   const goto = recorder.page.goto.bind(recorder.page);
@@ -30,6 +41,7 @@ async function record(video) {
   await video.run(recorder);
   const saved = saveVideo(await recorder.finish(), outDir, video.name);
   console.log(`${video.name}: ${saved.seconds.toFixed(0)} seconds, ${path.relative(process.cwd(), saved.mp4)}`);
+  noteRecording(video.name);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
