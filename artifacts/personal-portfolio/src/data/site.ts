@@ -30,22 +30,22 @@ export const META = {
   tools: {
     title: 'Tools',
     description:
-      'Run the tax credits and SNAP screening, look up benefits by immigration status, check SNAP medical exemption forms against the federal rule, find plain words for benefits terms, look up tax and benefit rules with their sources, and watch a quality control review.',
+      'Run the tax credits and SNAP screening, look up benefits by immigration status, check SNAP and Medicaid medical exemption forms against the federal rules, find plain words for benefits terms, look up tax and benefit rules with their sources, and watch a quality control review.',
   },
   taxCreditsAndBenefitsScreening: {
     title: 'Tax credits and SNAP screening',
     description:
-      'Set a household and see its 2026 tax credits, why the refund does not count against benefits, and a SNAP screen, each line linked to its source.',
+      'Set a household and see who counts for each 2026 tax credit, why the refund does not count against benefits, and a SNAP screen, each line linked to its source.',
   },
   benefitsByImmigrationStatus: {
     title: 'Benefits by immigration status',
     description:
-      'Find the code on a green card, I-94 or work permit and see which of 18 federal programs that status opens since H.R. 1, each answer linked to its law.',
+      'Find the code on a green card, I-94 or work permit and see which of 18 federal programs that status opens since H.R. 1 and how where the person lives changes it, each answer linked to its law.',
   },
   snapMedicalExemptionFormChecker: {
     title: 'Medical exemption form checker',
     description:
-      'Check a SNAP or Medicaid medical exemption form against the federal work rules, one part at a time, and see a one-page model form that follows them.',
+      'See whether a person needs a SNAP or Medicaid medical exemption form, check a form against the federal work rules, and print a model form or short letter that asks only what they ask.',
   },
   plainLanguagePublicBenefitsGlossary: {
     title: 'Plain language benefits glossary',

@@ -198,6 +198,18 @@ test('Tools lists the Living Policy Manual at its public address and states its 
   assert.match(META.tools.description, /look up tax and benefit rules with their sources/);
 });
 
+test('Tools gives every tool a plain purpose line, and the form checker centers on the least paperwork', () => {
+  // Dec 5, 2026: Graham asked that each tool on Tools say what problem it solves and how it lowers the burden,
+  // starting with the medical exemption form checker.
+  const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
+  const rows = tools.match(/^ {4}id: 'tool-/gm) ?? [];
+  const purposes = tools.match(/^ {4}purpose: '[^']+',$/gm) ?? [];
+  assert.equal(purposes.length, rows.length, 'one purpose line for each tool');
+  assert.match(tools, /<p className="tools-purpose">\{tool\.purpose\}<\/p>/);
+  assert.match(tools, /This shows the least paperwork the federal rules require, with a model form and a short letter/);
+  assert.match(META.snapMedicalExemptionFormChecker.description, /needs a SNAP or Medicaid medical exemption form/);
+});
+
 test('Tools links QC Platform and describes example records and authorized sign-in', () => {
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
   assert.match(tools, /const QC_PLATFORM = 'https:\/\/qc\.appliedpolicysystems\.com';/);

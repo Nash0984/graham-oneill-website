@@ -510,6 +510,7 @@ export default function PlainLanguagePublicBenefitsGlossary() {
           <li>Paste a draft into Check text. It flags hard words, passive voice and terms not used in the jurisdiction picked, and gives a plain fix with its source.</li>
           <li>Paste the text you are rewriting under Compare to catch a number, date or citation the new text drops.</li>
           <li>Pick the date the text takes effect. A rule value that is not verified for that date is flagged, and no value is shown for it.</li>
+          <li>Look up a jurisdiction’s benefit system by name, such as Pennsylvania’s eCIS, in the State Benefit Systems group. Terms for technology, procurement, budget and audit, and data matching sit beside them.</li>
         </ul>
         <h3>How the results are worked out</h3>
         <ul>
