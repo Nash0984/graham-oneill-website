@@ -713,7 +713,7 @@ export default function MedicalExemptionFormChecker() {
             <li>
               Medicaid's work rule starts by January 1, 2027, or sooner if the State chooses. CMS can give a State more
               time, up to December 31, 2028, if the State shows a good faith effort to start it
-              (<SourceLink source={{ ...SOURCES.goodFaith, detail: '(c)' }} />). People who are medically frail are left out of
+              (<SourceLink source={{ label: `${SOURCES.goodFaith.label}(c)`, url: SOURCES.goodFaith.url }} />). People who are medically frail are left out of
               it (<SourceLink source={SOURCES.frailCategories} />).
             </li>
             <li>Your answers stay in this browser tab, so a reload keeps them. They clear when you close the tab. Nothing you type is sent.</li>
