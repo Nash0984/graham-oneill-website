@@ -13,7 +13,7 @@ export default function Articles() {
         <h1>Articles</h1>
         <p className="lede">
           I write here about using AI in SNAP and Medicaid casework without costing eligible people their benefits.
-          Each article grows out of earlier work of mine, dated below, and links to the rules it relies on.
+          Each article grows out of earlier work, dated below, and links to the rules it relies on.
         </p>
       </header>
       <ul className="plain-list entries articles-list" aria-label="Articles">

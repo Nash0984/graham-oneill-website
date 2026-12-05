@@ -5,7 +5,7 @@
     "email": "contact@grahamoneill.com",
     "linkedin": "linkedin.com/in/grahamoneill1"
   },
-  "summary": "I lead public programs and the teams and partners behind them. Over {{claim:career.experience-years}} I’ve gone from the benefits phones to directing Maryland’s Office of Benefits Access, running portfolios, building partnerships across levels of government and working with product teams on what the rules require.",
+  "summary": "Leader of public programs and the teams and partners behind them. Over {{claim:career.experience-years}}, went from the benefits phones to directing Maryland’s Office of Benefits Access, running portfolios, building partnerships across levels of government and working with product teams on what the rules require.",
   "roles": [
     {
       "company": "{{claim:career.aps-company}}",

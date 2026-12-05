@@ -36,7 +36,8 @@ test('portfolio narrative uses first person and keeps the approved positioning',
   assert.doesNotMatch(home, /className="actions stagger"/);
   assert.match(work, /Each example separates what I did from what teams and partners delivered/);
   assert.match(writing, /Each entry identifies my role/);
-  assert.ok(CASES.every((study) => study.did.every((action) => action.startsWith('I '))));
+  // Dec 5, 2026: Graham said "I" was used way too many times. "What I did" heads each list, so its lines start with a verb, the resume convention.
+  assert.ok(CASES.every((study) => study.did.every((action) => /^[A-Z][a-z]+ /.test(action) && !/^I /.test(action))));
   for (const page of ['home', 'work', 'writing', 'resume', 'contact']) {
     assert.match(META[page].description, /\b(?:I|me|my)\b/i, `${page} metadata should describe Graham's work in first person`);
   }
@@ -54,8 +55,8 @@ test('portfolio metadata keeps neutral labels and page-specific descriptions', (
 });
 
 test('portfolio resume and contact narrative keep Graham’s first-person voice', () => {
-  assert.match(resume, /Read my <Link href="\/work">selected work<\/Link> for the decisions behind these roles/);
-  assert.match(resume, /see my <Link href="\/tools">tools<\/Link>/);
+  assert.match(resume, /<Link href="\/work">Selected work<\/Link> covers the decisions behind these roles/);
+  assert.match(resume, /the <Link href="\/tools">tools<\/Link> are ready to try/);
   assert.match(contact, /I’m glad to hear about program leadership roles, partnerships or questions/);
   assert.match(contact, /Please don’t send tax returns or sensitive household information/);
 });

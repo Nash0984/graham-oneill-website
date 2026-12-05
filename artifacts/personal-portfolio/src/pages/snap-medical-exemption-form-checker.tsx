@@ -634,7 +634,7 @@ export default function SnapMedicalExemptionFormChecker() {
           <a href={stepHref(MODEL)}>Get a blank model form</a>
         </p>
         <p className="checker-private">Nothing you type is sent.</p>
-        <p className="checker-byline">I built this from the rules’ own text, read on their official pages on {longDate(CHECKED_ON)}.</p>
+        <p className="checker-byline">Built from the rules’ own text, read on their official pages on {longDate(CHECKED_ON)}.</p>
         <section className="checker-questions" aria-labelledby="questions-title">
           <h2 id="questions-title">Common questions</h2>
           {AUDIENCES.map((audience) => (
@@ -679,7 +679,7 @@ export default function SnapMedicalExemptionFormChecker() {
           <h3>Why I built it</h3>
           <p>
             Some agency forms ask for more than the federal rules, such as a required diagnosis or a shorter list of
-            people who can sign. I built this so anyone holding a form can see where, with the rules’ own words.
+            people who can sign. This lets anyone holding a form see where, with the rules’ own words.
             H.R. 1 changed the work rules for SNAP and Medicaid. This shows the least the federal rules require, so anyone
             working to cut paperwork can start from the same bar.
           </p>
@@ -700,7 +700,7 @@ export default function SnapMedicalExemptionFormChecker() {
           <ul>
             <li>Each answer gives one result under that part of the rule. For SNAP, a form that names all 7 kinds of signer the rule lists follows it, and one that drops any of them leaves something out. The rule lets an agency add signers.</li>
             <li>For Medicaid, a form that asks about the five groups and how the condition limits meeting the work rule follows the rule. The rule says a State keeps a list of conditions and a way to ask when one is missing.</li>
-            <li>I read the rules on their official pages on {longDate(CHECKED_ON)}. They cover the federal rules only. A State or agency can have its own rules on top of them.</li>
+            <li>The rules were read on their official pages on {longDate(CHECKED_ON)}. They cover the federal rules only. A State or agency can have its own rules on top of them.</li>
             <li>
               A 2025 federal law changed the exceptions to SNAP’s 3-month time limit. People whose health keeps them from
               working are still on the list. Homeless people, veterans and former foster youth are not (<SourceLink source={SOURCES.timeLimit} />).

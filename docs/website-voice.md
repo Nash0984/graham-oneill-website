@@ -39,6 +39,8 @@ Stress-test the result with a prospective client, hiring executive, technical re
 
 Write as Graham: use “I” for his actions, judgments and experience. Keep the tone practical and grounded. State what he did, his role, what changed and where a reader can check the evidence. Distinguish his contribution from a team's shared work.
 
+On December 5, 2026, Graham said “I” was used way too many times across the portfolio. Keep “I” where it carries a claim about his own action or judgment, and let the work, the result or the program be the subject elsewhere. Lines under a “What I did” heading start with a verb, and the resume summary uses no pronouns, as resumes usually do. Keep every fact, figure, date, name and source link when cutting a pronoun.
+
 Use first person in portfolio page descriptions as well as visible narrative where it reads naturally. APS page descriptions use the firm's voice. Headings, navigation labels, dates, publication titles and compact result labels do not need to be full sentences.
 
 ### Applied Policy Systems
@@ -87,7 +89,6 @@ The NEJM Catalyst article on the Medical Financial Partnership is co-authored; i
 These are useful working defaults inferred from the samples and site content, not decisions Graham has explicitly confirmed:
 
 - Keep paragraphs short and put the main point before qualifications.
-- Let the portfolio sound personal without making every sentence begin with “I.”
 - Let APS sound capable but measured; prefer “we can map,” “we can test,” or “we prototype” over broad promises.
 - Use “people,” “families,” “caseworkers,” “program teams” or a specific audience instead of vague references to “users” when the audience is known.
 

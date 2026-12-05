@@ -42,7 +42,7 @@ test('the articles have their own page in the menu, Writing is unchanged, and ea
   assert.deepEqual(NAV.map(({ href }) => href), ['/', '/work', '/tools', '/articles', '/writing', '/resume', '/contact']);
   const articlesPage = read('../src/pages/articles.tsx');
   assert.match(articlesPage, /<h1>Articles<\/h1>/);
-  assert.match(articlesPage, /Each article grows out of earlier work of mine, dated below/);
+  assert.match(articlesPage, /Each article grows out of earlier work, dated below/);
   const writing = read('../src/pages/writing.tsx');
   assert.doesNotMatch(writing, /AI and benefits|ai-and-benefits|articles/i);
   assert.ok([...PUBLICATIONS, ...COMMITTEES, ...TALKS].every(({ href }) => !href?.startsWith('/articles')));

@@ -48,8 +48,8 @@ export default function Resume() {
 
       <p className="summary">{resumeContent.summary}</p>
       <p>
-        Read my <Link href="/work">selected work</Link> for the decisions behind these roles and links to the source
-        material, and see my <Link href="/tools">tools</Link>.
+        <Link href="/work">Selected work</Link> covers the decisions behind these roles, with links to the source
+        material, and the <Link href="/tools">tools</Link> are ready to try.
       </p>
 
       <nav className="resume-downloads" aria-label="Resume downloads">
@@ -58,14 +58,14 @@ export default function Resume() {
           href={`${baseUrl}downloads/graham-oneill-resume.pdf`}
           download="graham-oneill-resume.pdf"
         >
-          <Download size={17} aria-hidden="true" /> Download my resume (PDF)
+          <Download size={17} aria-hidden="true" /> Download resume (PDF)
         </a>
         <a
           className="button secondary"
           href={`${baseUrl}downloads/graham-oneill-resume.docx`}
           download="graham-oneill-resume.docx"
         >
-          <Download size={17} aria-hidden="true" /> Download my resume (Word)
+          <Download size={17} aria-hidden="true" /> Download resume (Word)
         </a>
       </nav>
 
