@@ -199,7 +199,10 @@ export function ToolBar({ name, links }: { name: string; links: { href: string; 
 export function ToolWalkthrough({ video }: { video: ToolVideo }) {
   const id = useId();
   const base = `${import.meta.env.BASE_URL}videos/${video.file}`;
-  const length = video.seconds < 60 ? `${video.seconds} seconds` : `${Math.round(video.seconds / 60)} minutes`;
+  const minutes = Math.floor(video.seconds / 60);
+  const seconds = video.seconds % 60;
+  const unit = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
+  const length = [minutes > 0 && unit(minutes, 'minute'), (seconds > 0 || minutes === 0) && unit(seconds, 'second')].filter(Boolean).join(' ');
   return (
     <>
       <h3>Watch it used</h3>
@@ -212,6 +215,7 @@ export function ToolWalkthrough({ video }: { video: ToolVideo }) {
           poster={`${base}-poster.jpg`}
           width={1280}
           height={800}
+          aria-label="Walkthrough of this tool"
           aria-describedby={id}
           data-testid={`video-${video.file}`}
         >

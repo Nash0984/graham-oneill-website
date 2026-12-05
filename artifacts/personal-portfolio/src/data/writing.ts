@@ -49,6 +49,11 @@ export const PUBLICATIONS: Entry[] = [
     title: 'Earned Income Tax Credit implementation reports',
     href: 'https://www.phila.gov/media/20181128100255/2018-EITC-implementation-report.pdf',
     meta: 'City of Philadelphia, tax years 2015, 2016 and 2017 · Writer and editor',
+    extra: {
+      prefix: ' · Earlier years: ',
+      label: 'Department of Revenue reports',
+      href: 'https://www.phila.gov/departments/department-of-revenue/reports',
+    },
   },
 ];
 
@@ -76,6 +81,7 @@ export const COMMITTEES: Entry[] = [
   { title: 'IRS Direct File national stakeholder committees', meta: 'Subject matter experts and outreach committees, while at Prosperity Now' },
   {
     title: 'Taxpayer Opportunity Network',
+    href: 'https://web.archive.org/web/20221111220606/https://prosperitynow.org/get-involved/taxpayer-opportunity-network',
     meta: `Steering committee, January 2021 to January 2022 · Director at Prosperity Now, ${claimText('career.prosperity-range', 'years')} · Owner and operator since Prosperity Now stepped back from it`,
   },
   {
@@ -100,6 +106,11 @@ export const TALKS: Entry[] = [
   {
     title: 'Prosperity Now Summit, September 2022',
     meta: 'Presentation on alternative tax-refund products, with the CASH Campaign of Maryland, the Women’s Foundation of Arkansas and Baltimore County Public Library',
+    extra: {
+      prefix: ' · Also see ',
+      label: 'my Prosperity Now report on these products',
+      href: 'https://web.archive.org/web/20230307071526/https://prosperitynow.org/resources/alternative-tax-refund-products',
+    },
   },
   {
     title: 'Vox, July 29, 2021',

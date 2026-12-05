@@ -566,13 +566,13 @@ export default function TaxCreditsAndBenefitsScreening() {
             facts={[
               { term: 'Rules', detail: `Federal tax year ${SAMPLE_FAMILY.taxYear}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}.` },
               { term: 'Covers', detail: 'W-2 wages up to $100,000, the filer, a spouse and up to 5 other people' },
-              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, other income, State taxes and State utility allowances' },
+              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, other income, income taxes other than federal, and SNAP standard utility allowances' },
               { term: 'Your entries', detail: 'Stay in this browser tab' },
             ]}
           />
           <h3>Use it with clients</h3>
           <ul>
-            <li>Have the W-2s and the monthly rent at hand. Box 1 is wages and Box 2 is tax withheld.</li>
+            <li>Have the W-2s and the monthly rent at hand. Box 1 is wages and Box 2 is federal tax taken out.</li>
             <li>The results ask before they use anything from the return for SNAP, the way a tax site must. Saying no changes nothing about the return.</li>
             <li>Every figure is an estimate. The IRS decides the refund and the SNAP agency decides SNAP.</li>
           </ul>

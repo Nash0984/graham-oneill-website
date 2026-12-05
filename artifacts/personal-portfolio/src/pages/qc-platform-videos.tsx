@@ -49,10 +49,10 @@ export function QcPlatformVideos() {
         <summary>Watch a focused walkthrough</summary>
         <p>
           The reviewer and supervisor videos are signed in as those staff members, and their work is saved.
-          The other videos tour each workspace as the software owner.
+          The other videos tour each workspace, signed in with access to all of them.
         </p>
         {WALKTHROUGHS.map(([id, title]) => (
-          <details className="tools-tip" key={id}>
+          <details className="tools-video" key={id}>
             <summary>{title}</summary>
             <Recording id={id} title={title} />
           </details>
@@ -65,7 +65,7 @@ export function QcPlatformVideos() {
           performance reporting, agency configuration and audit history. A reviewer documents and submits
           work; a different supervisor inspects and clears it. Policy guidance remains advisory, and a
           person makes eligibility decisions. Workspace availability depends on the staff member’s assigned
-          role. Service identities connect systems and do not use a human sign-in screen.
+          role. Other systems connect to it with their own accounts, not a staff sign-in.
         </p>
       </details>
     </section>
