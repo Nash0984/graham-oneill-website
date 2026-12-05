@@ -78,7 +78,15 @@ export const COMMITTEES: Entry[] = [
       href: 'https://www.ntu.org/foundation/detail/ntuf-launches-cross-ideological-coalition-to-advise-on-irs-80-billion-budget-boost',
     },
   },
-  { title: 'IRS Direct File national stakeholder committees', meta: 'Subject matter experts and outreach committees, while at Prosperity Now' },
+  {
+    title: 'IRS Direct File national stakeholder committees',
+    meta: 'Subject matter experts and outreach committees, while at Prosperity Now',
+    extra: {
+      prefix: ' · See ',
+      label: 'my August 2023 Direct File note to free tax sites',
+      href: 'https://politicalemails.org/messages/1136282',
+    },
+  },
   {
     title: 'Taxpayer Opportunity Network',
     href: 'https://web.archive.org/web/20221111220606/https://prosperitynow.org/get-involved/taxpayer-opportunity-network',
