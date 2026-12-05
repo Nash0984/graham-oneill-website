@@ -10,10 +10,10 @@
   },
   {
     "name": "axe-core",
-    "versions": ["4.14.0"],
+    "versions": ["4.14.1"],
     "reportedLicense": "MPL-2.0",
     "decision": "owner_approved",
-    "reviewedAt": "2026-11-12",
+    "reviewedAt": "2026-12-05",
     "reviewedBy": "project owner",
     "basis": "Project owner explicitly reviewed and approved this package's current use under the reported license."
   },
@@ -28,19 +28,19 @@
   },
   {
     "name": "lightningcss",
-    "versions": ["1.32.0"],
+    "versions": ["1.33.0"],
     "reportedLicense": "MPL-2.0",
     "decision": "owner_approved",
-    "reviewedAt": "2026-11-12",
+    "reviewedAt": "2026-12-05",
     "reviewedBy": "project owner",
     "basis": "Project owner explicitly reviewed and approved this package's current use under the reported license."
   },
   {
     "name": "lightningcss-linux-x64-gnu",
-    "versions": ["1.32.0"],
+    "versions": ["1.33.0"],
     "reportedLicense": "MPL-2.0",
     "decision": "owner_approved",
-    "reviewedAt": "2026-11-12",
+    "reviewedAt": "2026-12-05",
     "reviewedBy": "project owner",
     "basis": "Project owner explicitly reviewed and approved this package's current use under the reported license."
   }
