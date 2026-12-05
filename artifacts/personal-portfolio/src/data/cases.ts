@@ -1,5 +1,6 @@
 import type { Accent } from './site';
 import { claimText, getClaim } from '@workspace/website-claims';
+import { APS_GUIDE, readingFor, type Reading } from './ai-and-benefits-pieces.ts';
 
 export interface CaseStudy {
   id: string;
@@ -13,6 +14,8 @@ export interface CaseStudy {
   outcome: string;
   /** A public source, shown only when one exists. */
   source?: { label: string; href: string };
+  /** My pieces, or the firm's guides, that go further on what the example is about. */
+  reading?: Reading[];
 }
 
 const navigatorSource = getClaim('results.navigator-count').sources[0];
@@ -97,6 +100,7 @@ export const CASES: CaseStudy[] = [
       label: 'Maryland DHS on its payment accuracy partners, including Georgetown and Code for America, June 25, 2026',
       href: 'https://dhs.maryland.gov/maryland-delivers-nation-leading-turnaround-in-snap-payment-accuracy',
     },
+    reading: [readingFor('did-the-error-rate-move-or-did-the-ruler')],
   },
   {
     id: 'ai-rules',
@@ -110,6 +114,11 @@ export const CASES: CaseStudy[] = [
     ],
     outcome:
       'The tools on this site follow the same three rules. Each result cites its rule, and a tool answers “I can’t confirm that” when no rule covers the question.',
+    reading: [
+      readingFor('where-ai-touches-a-benefits-case'),
+      readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'),
+      readingFor('missing-is-not-no'),
+    ],
   },
   {
     id: 'national',
@@ -206,5 +215,6 @@ export const CASES: CaseStudy[] = [
       label: getClaim('results.yepi-refunds').sources[0].label,
       href: getClaim('results.yepi-refunds').sources[0].url!,
     },
+    reading: [APS_GUIDE.vendorQuestions],
   },
 ];

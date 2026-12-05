@@ -75,7 +75,7 @@ test('public VITA references distinguish an acknowledgment from webinar hosting'
 
 test('the portfolio page list preserves distinct metadata descriptions', () => {
   const descriptions = Object.values(PORTFOLIO_METADATA.pages).map(({ description }) => description);
-  assert.deepEqual(descriptions, ['home', 'work', 'tools', 'taxCreditsAndBenefitsScreening', 'benefitsByImmigrationStatus', 'snapMedicalExemptionFormChecker', 'plainLanguagePublicBenefitsGlossary', 'writing', 'resume', 'contact'].map((page) => META[page].description));
+  assert.deepEqual(descriptions, ['home', 'work', 'tools', 'taxCreditsAndBenefitsScreening', 'benefitsByImmigrationStatus', 'snapMedicalExemptionFormChecker', 'plainLanguagePublicBenefitsGlossary', 'writing', 'whereAiTouchesABenefitsCase', 'fiveQuestionsBeforeAnAiTool', 'missingIsNotNo', 'didTheErrorRateMove', 'resume', 'contact'].map((page) => META[page].description));
   assert.equal(PORTFOLIO_METADATA.notFound.description, META.notFound.description);
 });
 

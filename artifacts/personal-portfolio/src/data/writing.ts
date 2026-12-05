@@ -1,4 +1,5 @@
 import { claimText, getClaim } from '@workspace/website-claims';
+import { PIECES, piecePath } from './ai-and-benefits-pieces.ts';
 
 export interface Entry {
   title: string;
@@ -6,6 +7,13 @@ export interface Entry {
   meta: string;
   extra?: { label: string; href: string; prefix: string };
 }
+
+/** My pieces on AI and benefits, which open on their own pages under Writing. */
+export const AI_AND_BENEFITS: Entry[] = PIECES.map((item) => ({
+  title: item.title,
+  href: piecePath(item.slug),
+  meta: `${item.kind}, December 2026 · Author. ${item.summary}`,
+}));
 
 /** Newest first. */
 export const PUBLICATIONS: Entry[] = [

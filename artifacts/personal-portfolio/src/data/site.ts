@@ -1,4 +1,5 @@
 import { claimText } from '@workspace/website-claims';
+import { piece } from './ai-and-benefits-pieces.ts';
 import type { SiteMetadata } from '../../../../lib/website-metadata/page-metadata.ts';
 
 export const SITE_NAME = claimText('identity.founder-name');
@@ -55,7 +56,27 @@ export const META = {
   writing: {
     title: 'Writing and service',
     description:
-      'Find reports I wrote, edited or contributed to, alongside my advisory service, talks and interviews on public programs and tax policy.',
+      'Read my pieces on AI and benefits, and find reports I wrote, edited or contributed to, alongside my advisory service, talks and interviews.',
+  },
+  whereAiTouchesABenefitsCase: {
+    title: piece('where-ai-touches-a-benefits-case').title,
+    description:
+      'Follow one SNAP or Medicaid case from application to quality control and see where AI can help at each stage, with the rule that protects access.',
+  },
+  fiveQuestionsBeforeAnAiTool: {
+    title: piece('five-questions-before-an-ai-tool-touches-a-benefits-case').title,
+    description:
+      'The five questions I ask about any AI tool before it goes near an eligibility decision, each tied to the rule behind it.',
+  },
+  missingIsNotNo: {
+    title: piece('missing-is-not-no').title,
+    description:
+      'Why a missing record says nothing about whether someone qualifies for Medicaid or SNAP, and the design rule I build eligibility systems to.',
+  },
+  didTheErrorRateMove: {
+    title: piece('did-the-error-rate-move-or-did-the-ruler').title,
+    description:
+      'Why SNAP payment error rates are hard to compare across years, and how I read them now, with every rate linked to its FNS source.',
   },
   resume: {
     title: 'Resume',
@@ -90,6 +111,10 @@ export const PORTFOLIO_METADATA = {
     '/tools/snap-medical-exemption-form-checker': withSiteTitle(META.snapMedicalExemptionFormChecker),
     '/tools/plain-language-public-benefits-glossary': withSiteTitle(META.plainLanguagePublicBenefitsGlossary),
     '/writing': withSiteTitle(META.writing),
+    '/writing/where-ai-touches-a-benefits-case': withSiteTitle(META.whereAiTouchesABenefitsCase),
+    '/writing/five-questions-before-an-ai-tool-touches-a-benefits-case': withSiteTitle(META.fiveQuestionsBeforeAnAiTool),
+    '/writing/missing-is-not-no': withSiteTitle(META.missingIsNotNo),
+    '/writing/did-the-error-rate-move-or-did-the-ruler': withSiteTitle(META.didTheErrorRateMove),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),
   },
