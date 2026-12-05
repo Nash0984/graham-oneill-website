@@ -51,6 +51,20 @@ test('hashes come from the files on disk, with no git history needed', () => {
   }
 });
 
+test('files on the ignore list are left out, so a manifest or download page never makes a video stale', () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), 'video-fresh-'));
+  try {
+    mkdirSync(path.join(root, 'src'));
+    writeFileSync(path.join(root, 'src', 'a.css'), 'one');
+    writeFileSync(path.join(root, 'src', 'manifest.json'), 'one');
+    const sources = { shared: [], ignore: ['src/manifest.json'], videos: { tool: ['src/*'] } };
+    const hashes = sourceHashes({ root, tracked: ['src/a.css', 'src/manifest.json'], sources, video: 'tool' });
+    assert.deepEqual(Object.keys(hashes), ['src/a.css']);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('the source list, the recording record and the site name the same tool videos', () => {
   const names = Object.keys(TOOL_VIDEOS).sort();
   assert.deepEqual(Object.keys(readJson('video-sources.json').videos).sort(), names);
