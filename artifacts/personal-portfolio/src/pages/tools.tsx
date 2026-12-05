@@ -49,11 +49,11 @@ const TOOLS: Tool[] = [
   },
   {
     id: 'tool-form-checker',
-    name: 'SNAP medical exemption form checker',
+    name: 'Medical exemption form checker',
     href: '/tools/snap-medical-exemption-form-checker',
     action: 'Check a form',
     testId: 'link-tool-form-checker-run',
-    answers: 'Whether a SNAP medical exemption form asks for more than the federal rule.',
+    answers: 'Whether a SNAP or Medicaid medical exemption form asks for more than the federal rules.',
     forWhom: 'People asked for the form, the providers who sign it, caseworkers and the agencies that write it',
     where: IN_BROWSER,
   },

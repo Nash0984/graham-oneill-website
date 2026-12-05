@@ -43,9 +43,9 @@ export const META = {
       'Find the code on a green card, I-94 or work permit and see which of 18 federal programs that status opens since H.R. 1, each answer linked to its law.',
   },
   snapMedicalExemptionFormChecker: {
-    title: 'SNAP medical exemption form checker',
+    title: 'Medical exemption form checker',
     description:
-      'Check a SNAP medical exemption form against the federal rule, one part at a time, and see a one-page model form that follows it.',
+      'Check a SNAP or Medicaid medical exemption form against the federal work rules, one part at a time, and see a one-page model form that follows them.',
   },
   plainLanguagePublicBenefitsGlossary: {
     title: 'Plain language benefits glossary',

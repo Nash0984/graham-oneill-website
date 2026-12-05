@@ -8,17 +8,27 @@ import {
   CHECKED_ON,
   CHECKS,
   GLOSSARY,
+  LETTER,
   MODEL_FORM,
+  NEED_FORM,
   OFFLINE_FILE,
+  PROGRAMS,
+  PROGRAM_QUESTION,
   SOURCES,
   STATUS_LABELS,
   VERDICTS,
+  buildLetter,
+  checksFor,
   countVerdicts,
   evaluate,
   longDate,
+  medicaidCitation,
+  needCitation,
+  needMatches,
   ruleCitation,
   type Check,
   type Finding,
+  type Program,
   type SourceKey,
   type Verdict,
 } from '@/tools/snap-medical-exemption-form-checker/form-checker.ts';
@@ -26,15 +36,19 @@ import {
 // The checker is a GOV.UK question flow: a start screen, one question per screen, the answer, and the model form.
 // Each screen has its own address (?step=), so the browser's Back button works. A question screen shows the
 // question, its answers and Continue; the rule behind it opens from "What the rule says" under the question.
-const TOOL_NAME = 'SNAP medical exemption form checker';
+const TOOL_NAME = 'Medical exemption form checker';
 const SITE_TITLE = `${TOOL_NAME} | Graham O’Neill`;
 const OFFLINE_URL = `${import.meta.env.BASE_URL}${OFFLINE_FILE}`;
 const REVIEW = 'review';
 const MODEL = 'model-form';
 const START = '';
-const QUESTIONS = CHECKS.map((check) => check.id);
-const FLOW = [...QUESTIONS, REVIEW];
-const AUDIENCE_STEPS: Record<string, string> = { check: CHECKS[0].id, [MODEL]: MODEL };
+// The first question picks the program, so the questions that follow are the ones that program's rule has.
+const PROGRAM_STEP = 'program';
+// Two more ways in, apart from the checks: a list of ways to skip the form, and a short letter to print.
+const NEED = 'need';
+const LETTER_STEP = 'letter';
+const ALL_STEPS = [PROGRAM_STEP, ...CHECKS.map((check) => check.id), REVIEW, MODEL, NEED, LETTER_STEP];
+const AUDIENCE_STEPS: Record<string, string> = { check: PROGRAM_STEP, [MODEL]: MODEL, [NEED]: NEED, [LETTER_STEP]: LETTER_STEP };
 // Answers describe the wording of a form, not a person. They stay in this browser tab so a reload keeps them,
 // and they clear when the tab closes. Nothing is sent.
 const STORE = 'snap-medical-exemption-form-checker';
@@ -51,7 +65,7 @@ type Answers = Record<string, string[]>;
 const stepHref = (step: string) => (step === START ? '?' : `?step=${step}`);
 const readStep = () => {
   const step = new URLSearchParams(window.location.search).get('step') ?? START;
-  return [...FLOW, MODEL].includes(step) ? step : START;
+  return ALL_STEPS.includes(step) ? step : START;
 };
 const readAnswers = (): Answers => {
   try {
@@ -77,9 +91,8 @@ const agree = (count: number, verb: string, plural: string) => `${count} ${count
  * The answer: how many parts miss the rule (or need a second look) as the lead figure, the count behind it in
  * short sentences, and what to do next.
  */
-function headline(findings: (Finding | null)[]): { figure: string; words: string; breakdown: string; next: string } {
+function headline(findings: (Finding | null)[], total: number): { figure: string; words: string; breakdown: string; next: string } {
   const counts = countVerdicts(findings);
-  const total = CHECKS.length;
   const misses = counts['asks-more'] + counts['leaves-out'] + counts.mixed;
   const open = counts.unsure + findings.filter((finding) => finding === null).length;
   const missing = [
@@ -97,7 +110,7 @@ function headline(findings: (Finding | null)[]): { figure: string; words: string
       figure: `${misses} of ${total}`,
       words: misses === 1 ? 'parts of this form doesn’t fully match the federal rule' : 'parts of this form don’t fully match the federal rule',
       breakdown,
-      next: 'Show this to the worker. Ask if they take the model form instead.',
+      next: 'This is the federal minimum for each part. A State or agency may ask for more. Ask what the agency needs, and whether it takes the model form.',
     };
   }
   if (open > 0) return { figure: `${open} of ${total}`, words: 'parts of this form need a second look', breakdown, next: 'Look at the form again, then change your answer below.' };
@@ -109,13 +122,14 @@ function StatusLabel({ verdict }: { verdict: Verdict }) {
 }
 
 /** The USWDS step indicator: "Step 2 of 6" over one thin bar split into a segment per question. */
-function StepIndicator({ step }: { step: string }) {
-  const current = QUESTIONS.indexOf(step);
+function StepIndicator({ step, checks }: { step: string; checks: Check[] }) {
+  const questions = [PROGRAM_QUESTION, ...checks];
+  const current = questions.findIndex((entry) => entry.id === step);
   return (
     <div className="checker-steps">
-      <p className="checker-steps-count" aria-hidden="true">Step {current + 1} of {QUESTIONS.length}</p>
-      <ol className="checker-steps-bar" aria-label={`Progress: step ${current + 1} of ${QUESTIONS.length}`}>
-        {CHECKS.map((entry, index) => {
+      <p className="checker-steps-count" aria-hidden="true">Step {current + 1} of {questions.length}</p>
+      <ol className="checker-steps-bar" aria-label={`Progress: step ${current + 1} of ${questions.length}`}>
+        {questions.map((entry, index) => {
           let state = 'to-do';
           if (index < current) state = 'done';
           if (index === current) state = 'current';
@@ -140,16 +154,40 @@ function BackLink({ to, onBack }: { to: string; onBack: () => void }) {
 
 /** A closed tip beside the part it explains: the rule in plain words, in its own words, and its source. */
 function RuleTip({ check }: { check: Check }) {
+  if (!check.rule) return null;
+  const medicaid = medicaidCitation(check);
   return (
     <details className="checker-tip">
       <summary>What the rule says<span className="sr-only"> about {check.name.toLowerCase()}</span></summary>
       <div className="checker-tip-panel">
         <p>{check.plain}</p>
-        <p className="checker-quote">From the rule: {check.rule}</p>
+        <p className="checker-quote">From the {PROGRAMS[check.programs[0]].name} rule: {check.rule}</p>
         <p className="checker-cite"><SourceLink source={ruleCitation(check)} /></p>
+        {check.medicaid && medicaid ? (
+          <>
+            <p>{check.medicaid.plain}</p>
+            <p className="checker-quote">From the Medicaid rule: {check.medicaid.rule}</p>
+            <p className="checker-cite"><SourceLink source={medicaid} /></p>
+          </>
+        ) : null}
       </div>
     </details>
   );
+}
+
+/** One line a program: how many of its parts differ from the federal rule, for a form checked against both. */
+function programLines(checks: Check[], findings: (Finding | null)[]): string[] {
+  return (['snap', 'medicaid'] as Program[]).flatMap((program) => {
+    const list = checks.map((entry, index) => (entry.programs.includes(program) ? findings[index] : undefined)).filter((entry) => entry !== undefined);
+    if (list.length === 0) return [];
+    const counts = countVerdicts(list);
+    const misses = counts['asks-more'] + counts['leaves-out'] + counts.mixed;
+    const open = counts.unsure + list.filter((finding) => finding === null).length;
+    const name = PROGRAMS[program].name;
+    if (misses > 0) return [`${name}: ${misses} of ${list.length} parts don’t fully match the federal rule.`];
+    if (open > 0) return [`${name}: ${open} of ${list.length} parts need a second look.`];
+    return [`${name}: all ${list.length} parts match the federal rule.`];
+  });
 }
 
 function Question({ check, picked, error, headingRef, onPick, onContinue }: {
@@ -229,15 +267,23 @@ export default function SnapMedicalExemptionFormChecker() {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
+  const [letter, setLetter] = useState({ name: '', programs: ['snap'] as Program[], groups: [] as number[], duration: '', note: '', signer: '', title: '', phone: '', date: '' });
+  const setLetterField = (change: Partial<typeof letter>) => { setLetter((current) => ({ ...current, ...change })); };
+  const letterId = useId();
   const ids = { person: useId(), caseNumber: useId(), condition: useId(), otherSigner: useId(), signerName: useId(), signerTitle: useId(), signerPhone: useId(), signerDate: useId() };
 
-  const check = CHECKS.find((entry) => entry.id === step);
-  const findings = CHECKS.map((entry) => evaluate(entry, answers[entry.id] ?? []));
-  const answer = headline(findings);
+  const program = (answers[PROGRAM_STEP] ?? [])[0] ?? '';
+  const checks = checksFor(program);
+  const flow = [PROGRAM_STEP, ...checks.map((entry) => entry.id), REVIEW];
+  const check = step === PROGRAM_STEP ? PROGRAM_QUESTION : CHECKS.find((entry) => entry.id === step);
+  const findings = checks.map((entry) => evaluate(entry, answers[entry.id] ?? []));
+  const answer = headline(findings, checks.length);
   let screenTitle: string | null = null;
   if (check) screenTitle = check.ask.question;
   else if (step === REVIEW) screenTitle = `${answer.figure} ${answer.words}`;
-  else if (step === MODEL) screenTitle = 'A model form that follows the rule';
+  else if (step === MODEL) screenTitle = 'A model form that follows the rules';
+  else if (step === NEED) screenTitle = NEED_FORM.title;
+  else if (step === LETTER_STEP) screenTitle = LETTER.title;
 
   useEffect(() => { keepAnswers(answers); }, [answers]);
 
@@ -294,7 +340,7 @@ export default function SnapMedicalExemptionFormChecker() {
       if (event.defaultPrevented || !anchor || !pageRef.current?.contains(anchor) || !href?.startsWith('?') || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       const next = new URLSearchParams(href.slice(1)).get('step') ?? START;
-      if (next === CHECKS[0].id && readStep() !== CHECKS[0].id) { setAnswers({}); setBackToReview(false); }
+      if (next === PROGRAM_STEP && readStep() !== PROGRAM_STEP) { setAnswers({}); setBackToReview(false); }
       go(next);
     };
     document.addEventListener('click', follow);
@@ -304,15 +350,15 @@ export default function SnapMedicalExemptionFormChecker() {
   const onContinue = () => {
     if (!check) return;
     if (!evaluate(check, answers[check.id] ?? [])) {
-      setError(check.ask.type === 'checkbox' ? 'Select each kind of signer the form names, or select Not sure' : 'Select the answer that matches the form, or select Not sure');
+      setError(check.id === PROGRAM_STEP ? 'Select the rule to check the form against' : check.ask.type === 'checkbox' ? 'Select each kind of signer the form names, or select Not sure' : 'Select the answer that matches the form, or select Not sure');
       return;
     }
-    const next = backToReview ? REVIEW : FLOW[FLOW.indexOf(check.id) + 1];
+    const next = backToReview ? REVIEW : flow[flow.indexOf(check.id) + 1];
     if (next === REVIEW) setBackToReview(false);
     go(next);
   };
   const change = (checkId: string) => { setBackToReview(true); go(checkId); };
-  const previous = FLOW.indexOf(step) > 0 ? FLOW[FLOW.indexOf(step) - 1] : START;
+  const previous = flow.indexOf(step) > 0 ? flow[flow.indexOf(step) - 1] : START;
   const screenClass = `checker-screen${entering ? ' is-entering' : ''}`;
 
   let screen: ReactNode;
@@ -320,7 +366,7 @@ export default function SnapMedicalExemptionFormChecker() {
     screen = (
       <div className={screenClass} key={check.id}>
         <BackLink to={previous} onBack={() => { goBack(previous); }} />
-        <StepIndicator step={step} />
+        <StepIndicator step={step} checks={checks} />
         <Question
           check={check}
           picked={answers[check.id] ?? []}
@@ -339,19 +385,20 @@ export default function SnapMedicalExemptionFormChecker() {
           <span className="checker-figure">{answer.figure}</span> <span className="checker-figure-words">{answer.words}</span>
         </h1>
         <p className="checker-summary" data-testid="text-review-summary">{answer.breakdown}</p>
+        {program === 'snap' || program === 'medicaid' ? null : programLines(checks, findings).map((line) => <p key={line} className="checker-summary">{line}</p>)}
         <p className="checker-next">{answer.next}</p>
         <p className="checker-actions no-print">
           <button type="button" className="button checker-primary" onClick={() => { window.print(); }} data-testid="button-print-review">Print the review</button>
           <a href={stepHref(MODEL)} data-testid="link-model-form">Get the model form</a>
-          <a href={stepHref(CHECKS[0].id)} data-testid="link-check-again">Check another form</a>
+          <a href={stepHref(PROGRAM_STEP)} data-testid="link-check-again">Check another form</a>
         </p>
         <h2 className="checker-review-title">Part by part</h2>
         <dl className="checker-review">
-          {CHECKS.map((entry, index) => {
+          {checks.map((entry, index) => {
             const finding = findings[index];
             return (
               <div key={entry.id} className="checker-review-row" data-testid={`row-review-${entry.id}`}>
-                <dt>{entry.name}</dt>
+                <dt>{entry.name}<span className="checker-program-tags"> ({entry.programs.map((entry) => PROGRAMS[entry].name).join(' and ')})</span></dt>
                 <dd>
                   {finding ? <StatusLabel verdict={finding.verdict} /> : <span className="checker-status checker-status-unsure">Not answered</span>}
                   <p>{finding ? finding.finding : 'You have not answered this question yet.'}</p>
@@ -373,6 +420,113 @@ export default function SnapMedicalExemptionFormChecker() {
           </ul>
         </details>
         <p className="checker-private no-print">Nothing you type is sent. Your answers clear when you close this tab.</p>
+      </div>
+    );
+  } else if (step === NEED) {
+    const ticked = answers[NEED] ?? [];
+    const matches = needMatches(ticked);
+    screen = (
+      <div className={`${screenClass} need-step`} key={NEED}>
+        <BackLink to={START} onBack={() => { goBack(START); }} />
+        <h1 ref={headingRef} tabIndex={-1}>{NEED_FORM.title}</h1>
+        <p className="checker-intro">{NEED_FORM.intro}</p>
+        <fieldset className="need-list">
+          <legend className="sr-only">Ways to skip a medical form</legend>
+          {NEED_FORM.items.map((item) => (
+            <label key={item.id} className="need-item">
+              <input
+                type="checkbox"
+                data-testid={`need-${item.id}`}
+                checked={ticked.includes(item.id)}
+                onChange={(event) => { setAnswers((current) => ({ ...current, [NEED]: event.target.checked ? [...(current[NEED] ?? []), item.id] : (current[NEED] ?? []).filter((value) => value !== item.id) })); }}
+              />
+              <span>{item.label} <span className="need-programs">({item.programs.map((program) => PROGRAMS[program].name).join(' and ')})</span></span>
+            </label>
+          ))}
+        </fieldset>
+        <div className="need-result" role="status" aria-live="polite" data-testid="need-result">
+          <p>{matches.length > 0 ? NEED_FORM.some : NEED_FORM.none}</p>
+          {matches.length > 0 ? (
+            <ul>
+              {matches.map((item) => (
+                <li key={item.id}>
+                  {item.note} (
+                  {item.cites.map((cite, index) => <span key={cite.detail + cite.source}>{index > 0 ? ', ' : ''}<SourceLink source={needCitation(cite)} /></span>)}
+                  )
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <p>{NEED_FORM.ask}</p>
+        </div>
+        <p className="checker-actions no-print">
+          <a className="button checker-primary" href={stepHref(PROGRAM_STEP)}>Check a form</a>
+          <a href={stepHref(LETTER_STEP)}>Make a short letter</a>
+          <a href={stepHref(MODEL)}>Get the model form</a>
+        </p>
+      </div>
+    );
+  } else if (step === LETTER_STEP) {
+    const lines = buildLetter({ name: letter.name, programs: letter.programs, groups: letter.groups, duration: letter.duration, note: letter.note });
+    const toggleProgram = (program: Program, on: boolean) => { setLetterField({ programs: on ? [...letter.programs, program] : letter.programs.filter((value) => value !== program) }); };
+    screen = (
+      <div className={`${screenClass} letter-step`} key={LETTER_STEP}>
+        <BackLink to={START} onBack={() => { goBack(START); }} />
+        <h1 ref={headingRef} tabIndex={-1}>{LETTER.title}</h1>
+        <p className="checker-intro">{LETTER.intro}</p>
+        <form className="letter-form model-form no-print" aria-label="Fill in the letter" onSubmit={(event) => { event.preventDefault(); }}>
+          <div className="model-form-field"><label htmlFor={`${letterId}-name`}>Person’s name</label><input id={`${letterId}-name`} autoComplete="off" value={letter.name} onChange={(event) => { setLetterField({ name: event.target.value }); }} /></div>
+          <fieldset>
+            <legend>Which rule is the letter for?</legend>
+            <div className="model-form-choices">
+              <label><input type="checkbox" data-testid="letter-program-snap" checked={letter.programs.includes('snap')} onChange={(event) => { toggleProgram('snap', event.target.checked); }} /> SNAP</label>
+              <label><input type="checkbox" data-testid="letter-program-medicaid" checked={letter.programs.includes('medicaid')} onChange={(event) => { toggleProgram('medicaid', event.target.checked); }} /> Medicaid</label>
+            </div>
+          </fieldset>
+          {letter.programs.includes('medicaid') ? (
+            <fieldset>
+              <legend>Which Medicaid group is the person in? Tick each one that applies.</legend>
+              <div className="model-form-list">
+                {MODEL_FORM.frailCategories.map((label, index) => (
+                  <label key={label}><input type="checkbox" checked={letter.groups.includes(index)} onChange={(event) => { setLetterField({ groups: event.target.checked ? [...letter.groups, index] : letter.groups.filter((value) => value !== index) }); }} /> {label}</label>
+                ))}
+              </div>
+            </fieldset>
+          ) : null}
+          <fieldset>
+            <legend>How long is this expected to last?</legend>
+            <div className="model-form-choices">
+              {MODEL_FORM.durations.map((label) => <label key={label}><input type="radio" name="letter-duration" checked={letter.duration === label} onChange={() => { setLetterField({ duration: label }); }} /> {label}</label>)}
+            </div>
+          </fieldset>
+          <div className="model-form-field">
+            <label htmlFor={`${letterId}-note`}>Condition or limits (optional)</label>
+            <span className="model-form-hint" id={`${letterId}-note-hint`}>{MODEL_FORM.conditionHint}</span>
+            <textarea id={`${letterId}-note`} rows={2} aria-describedby={`${letterId}-note-hint`} value={letter.note} onChange={(event) => { setLetterField({ note: event.target.value }); }} />
+          </div>
+          <div className="model-form-pair">
+            <div className="model-form-field"><label htmlFor={`${letterId}-signer`}>Your name</label><input id={`${letterId}-signer`} autoComplete="off" value={letter.signer} onChange={(event) => { setLetterField({ signer: event.target.value }); }} /></div>
+            <div className="model-form-field"><label htmlFor={`${letterId}-title`}>Your title</label><input id={`${letterId}-title`} autoComplete="off" value={letter.title} onChange={(event) => { setLetterField({ title: event.target.value }); }} /></div>
+          </div>
+          <div className="model-form-pair">
+            <div className="model-form-field"><label htmlFor={`${letterId}-phone`}>Phone</label><input id={`${letterId}-phone`} autoComplete="off" value={letter.phone} onChange={(event) => { setLetterField({ phone: event.target.value }); }} /></div>
+            <div className="model-form-field"><label htmlFor={`${letterId}-date`}>Date</label><input id={`${letterId}-date`} autoComplete="off" value={letter.date} onChange={(event) => { setLetterField({ date: event.target.value }); }} /></div>
+          </div>
+        </form>
+        <article className="letter" aria-label="The letter" data-testid="letter">
+          {lines.map((line) => <p key={line}>{line}</p>)}
+          <p className="letter-sign">
+            {letter.signer || '______________________'}<br />
+            {letter.title || '______________________'}<br />
+            {letter.phone || '______________________'}<br />
+            Date: {letter.date || '____________'}
+          </p>
+        </article>
+        <p className="checker-actions no-print">
+          <button type="button" className="button checker-primary" onClick={() => { window.print(); }} data-testid="button-print-letter">Print the letter</button>
+          <a href={stepHref(NEED)}>Do I need a form?</a>
+          <a href={stepHref(MODEL)}>Get the model form</a>
+        </p>
       </div>
     );
   } else if (step === MODEL) {
@@ -471,14 +625,16 @@ export default function SnapMedicalExemptionFormChecker() {
         <header className="page-head">
           <p className="eyebrow"><Link href="/tools">Tools</Link></p>
           <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
-          <p className="lede">Check a SNAP medical exemption form against the federal rule in {CHECKS.length} questions.</p>
+          <p className="lede">Check a medical exemption form against the federal work rules for SNAP and Medicaid, one part at a time.</p>
         </header>
         <p className="checker-start-actions">
-          <a className="button checker-primary" href={stepHref(CHECKS[0].id)} data-testid="button-start">Check a form</a>
+          <a className="button checker-primary" href={stepHref(PROGRAM_STEP)} data-testid="button-start">Check a form</a>
+          <a href={stepHref(NEED)}>Do I need a form?</a>
+          <a href={stepHref(LETTER_STEP)}>Make a short letter</a>
           <a href={stepHref(MODEL)}>Get a blank model form</a>
         </p>
         <p className="checker-private">Nothing you type is sent.</p>
-        <p className="checker-byline">I built this from the rule’s own text, read on its official page on {longDate(CHECKED_ON)}.</p>
+        <p className="checker-byline">I built this from the rules’ own text, read on their official pages on {longDate(CHECKED_ON)}.</p>
         <section className="checker-questions" aria-labelledby="questions-title">
           <h2 id="questions-title">Common questions</h2>
           {AUDIENCES.map((audience) => (
@@ -501,7 +657,9 @@ export default function SnapMedicalExemptionFormChecker() {
       <ToolBar
         name={TOOL_NAME}
         links={onQuestion ? [] : [
-          { href: stepHref(CHECKS[0].id), label: 'Check a form' },
+          { href: stepHref(PROGRAM_STEP), label: 'Check a form' },
+          { href: stepHref(NEED), label: 'Need a form?' },
+          { href: stepHref(LETTER_STEP), label: 'Letter' },
           { href: stepHref(MODEL), label: 'Model form' },
           { href: '#tool-about-title', label: 'How it works' },
         ]}
@@ -512,37 +670,44 @@ export default function SnapMedicalExemptionFormChecker() {
           <ToolWalkthrough video={TOOL_VIDEOS['snap-medical-exemption-form-checker']} />
           <ToolFacts
             facts={[
-              { term: 'Checked against', detail: <><SourceLink source={{ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url }} />, on {longDate(CHECKED_ON)}</> },
-              { term: 'Covers', detail: 'The federal rule for people who are unfit for work' },
-              { term: 'Leaves out', detail: 'Agency rules that add to the federal rule' },
+              { term: 'Checked against', detail: <><SourceLink source={{ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url }} />, <SourceLink source={{ label: `${SOURCES.frailRule.label}`, url: SOURCES.frailRule.url }} /> and <SourceLink source={{ label: `${SOURCES.medicaidVerify.label}`, url: SOURCES.medicaidVerify.url }} />, on {longDate(CHECKED_ON)}</> },
+              { term: 'Covers', detail: 'The federal rules for people who are unfit for work (SNAP) or medically frail (Medicaid)' },
+              { term: 'Leaves out', detail: 'State and agency rules that add to the federal rules' },
               { term: 'No internet', detail: <a href={OFFLINE_URL} download data-testid="link-offline-copy">Save the checker as one file</a> },
             ]}
           />
           <h3>Why I built it</h3>
           <p>
-            Some agency forms ask for more than the federal rule, such as a required diagnosis or a shorter list of
-            people who can sign. I built this so anyone holding a form can see where, with the rule’s own words.
+            Some agency forms ask for more than the federal rules, such as a required diagnosis or a shorter list of
+            people who can sign. I built this so anyone holding a form can see where, with the rules’ own words.
+            H.R. 1 changed the work rules for SNAP and Medicaid. This shows the least the federal rules require, so anyone
+            working to cut paperwork can start from the same bar.
           </p>
           <h3>Use it with clients</h3>
           <ul>
-            <li>Ask the worker first. If it is clear the person cannot work, the rule lets the agency exempt them with no form.</li>
+            <li>Ask the worker first. SNAP needs no statement when it is clear the person cannot work, and for Medicaid the State checks its own records first.</li>
             <li>Check the form the person was given, then print the review to show where it asks for more than the rule.</li>
-            <li>Print the model form for a doctor, nurse, social worker or anyone else the rule lists to fill in. The agency decides which forms it takes.</li>
+            <li>Print the model form for a doctor, nurse, social worker or anyone else the rule lists to fill in. It covers SNAP and Medicaid. The agency decides which forms it takes.</li>
             <li>At an outreach table with no internet, use the <a href={OFFLINE_URL} download>one-file copy</a>. It holds every question, the rule’s words and the model form.</li>
           </ul>
           <h3>For agency staff who write the form</h3>
           <p>
-            Answer the questions for your own form. The review shows each part with the rule’s own words one click away,
-            and prints them beside each part. The model form shows one way to ask only what the rule asks, with the
+            Answer the questions for your own form. The review shows each part with the rules’ own words one click away,
+            and prints them beside each part. The model form shows one way to ask only what the rules ask, with the
             reason and source for each part under “Why each part of the form is there.”
           </p>
           <h3>How the results are worked out</h3>
           <ul>
-            <li>Each answer gives one result under that part of the rule. A form that names all 7 kinds of signer the rule lists follows it, and one that drops any of them leaves something out. The rule lets an agency add signers.</li>
-            <li>I read the rule on its official page on {longDate(CHECKED_ON)}. It covers the federal rule only. An agency can have its own rules on top of it.</li>
+            <li>Each answer gives one result under that part of the rule. For SNAP, a form that names all 7 kinds of signer the rule lists follows it, and one that drops any of them leaves something out. The rule lets an agency add signers.</li>
+            <li>For Medicaid, a form that asks about the five groups and how the condition limits meeting the work rule follows the rule. The rule says a State keeps a list of conditions and a way to ask when one is missing.</li>
+            <li>I read the rules on their official pages on {longDate(CHECKED_ON)}. They cover the federal rules only. A State or agency can have its own rules on top of them.</li>
             <li>
               A 2025 federal law changed the exceptions to SNAP’s 3-month time limit. People whose health keeps them from
               working are still on the list. Homeless people, veterans and former foster youth are not (<SourceLink source={SOURCES.timeLimit} />).
+            </li>
+            <li>
+              Medicaid’s work rule starts by January 1, 2027, or sooner if the State chooses. People who are medically
+              frail are left out of it (<SourceLink source={SOURCES.frailCategories} />).
             </li>
             <li>Your answers stay in this browser tab, so a reload keeps them. They clear when you close the tab. Nothing you type is sent.</li>
             <li>Tests check that every link goes to an official page and that the model form prints on one Letter page.</li>
