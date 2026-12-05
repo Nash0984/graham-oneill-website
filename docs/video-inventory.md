@@ -10,7 +10,7 @@ Shown on each tool's own page through `ToolWalkthrough` (`src/components/tool-pa
 
 | Video | Page | Seconds | Size | Files beside it |
 | --- | --- | --- | --- | --- |
-| `tax-credits-and-benefits-screening` | `/tools/tax-credits-and-benefits-screening` | 78 | 1308 KB | `-poster.jpg`, `.vtt` |
+| `tax-credits-and-benefits-screening` | `/tools/tax-credits-and-benefits-screening` | 78 | 1349 KB | `-poster.jpg`, `.vtt` |
 | `benefits-by-immigration-status` | `/tools/benefits-by-immigration-status` | 34 | 580 KB | `-poster.jpg`, `.vtt` |
 | `snap-medical-exemption-form-checker` | `/tools/snap-medical-exemption-form-checker` | 82 | 1523 KB | `-poster.jpg`, `.vtt` |
 | `plain-language-public-benefits-glossary` | `/tools/plain-language-public-benefits-glossary` | 43 | 790 KB | `-poster.jpg`, `.vtt` |

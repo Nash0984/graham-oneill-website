@@ -331,7 +331,7 @@
       },
       "source": {
         "citation": "7 CFR 275.23(b)(2)(i)(A)",
-        "snippet": "y 1 ′ = y 1 + b 1 ( X 1 − x 1 )",
+        "snippet": "y 1 ' = y 1 + b 1 ( X 1 - x 1 )",
         "snippetHash": "90812d5e5a536224bcf0686ddd88eaf88574cc644482292247a8baf2f6a82bda",
         "tier": 0,
         "governing": [
@@ -398,7 +398,7 @@
       },
       "source": {
         "citation": "7 CFR 275.23(b)(2)(i)(B)",
-        "snippet": "y 2 ′ = y 2 + b 2 ( X 2 − x 2",
+        "snippet": "y 2 ' = y 2 + b 2 ( X 2 - x 2",
         "snippetHash": "17dd34358feb8ecc57769d58c4623ca0813901ea86cb27018de79ea674ffd48c",
         "tier": 0,
         "governing": [
@@ -573,7 +573,7 @@
       },
       "source": {
         "citation": "7 CFR 275.23(b)(2)(iii)(A)",
-        "snippet": "r 1 ″ = r 1 ′ + 2(1− C ) S 1",
+        "snippet": "r 1 '' = r 1 ' + 2(1- C ) S 1",
         "snippetHash": "859844043950ef378323ccd882beb255c9d53a4b57ef66cfa7f64e04dd135ff4",
         "tier": 0,
         "governing": [
@@ -664,7 +664,7 @@
       },
       "source": {
         "citation": "7 CFR 275.23(b)(2)(iii)(B)",
-        "snippet": "r 2 ″ = r 2 ′ + 2(1− C ) S 2",
+        "snippet": "r 2 '' = r 2 ' + 2(1- C ) S 2",
         "snippetHash": "c8931d720813128be1e45002a4d447e887e33058656de08e15eccf79ed210d96",
         "tier": 0,
         "governing": [
@@ -713,7 +713,7 @@
       },
       "source": {
         "citation": "7 CFR 275.23(b)(2)(i)(D)",
-        "snippet": "The adjusted regressed payment error rate is given by r 1 ″ + r 2 ″.",
+        "snippet": "The adjusted regressed payment error rate is given by r 1 '' + r 2 ''.",
         "snippetHash": "c9a35dcb287a880799cc3e0a0de2c2136bd194ea4f3ae85958abc3c510d0e5a0",
         "tier": 0,
         "governing": [
@@ -1199,7 +1199,7 @@
       },
       "source": {
         "citation": "7 CFR 275.23(e)(1)(ii)",
-        "snippet": "Designate up to 50 percent of the liability as “at-risk” for repayment",
+        "snippet": "Designate up to 50 percent of the liability as \"at-risk\" for repayment",
         "snippetHash": "919a990c07b3ccc61257ace41c09035f72999554d11ae9d37f586bb324c1869f",
         "tier": 0,
         "governing": [
@@ -1426,7 +1426,7 @@
       },
       "source": {
         "citation": "7 CFR 275.23(f)(1)(iii)",
-        "snippet": "W = Ia/Ib × [M/12 or Mp/18] × L",
+        "snippet": "W = Ia/Ib x [M/12 or Mp/18] x L",
         "snippetHash": "b8db4c13535f7d11e3e93eb9559ac59e899c7fb0a613da523113b8bcb28117b2",
         "tier": 0,
         "governing": [
