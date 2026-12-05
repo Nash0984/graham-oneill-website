@@ -6,14 +6,14 @@ The site has 15 videos, about 13.8 MB, all silent MP4 at 25 frames per second. I
 
 ## Tool walkthroughs (4)
 
-Shown on each tool's own page through `ToolWalkthrough` (`src/components/tool-parts.tsx`). Recorded here by `scripts/record-tool-videos` from the built site, 1280 by 800.
+Shown on each tool's own page through `ToolWalkthrough` (`src/components/tool-parts.tsx`). Recorded here by `scripts/record-tool-videos` from the built site, 1280 by 800. Re-recorded on 2026-12-05 from `main` at b51a5b3. `pnpm run videos:check-fresh`, also run by `pnpm test`, fails when a file a video shows changed after its recording commit (`scripts/record-tool-videos/recordings.json`) or the video is over 90 days old (`video-sources.json`). Captions on these four videos last 1.6 to 10.6 seconds and do not follow the 4 second rule used for the QC clips.
 
 | Video | Page | Seconds | Size | Files beside it |
 | --- | --- | --- | --- | --- |
-| `tax-credits-and-benefits-screening` | `/tools/tax-credits-and-benefits-screening` | 46 | 672 KB | `-poster.jpg`, `.vtt` |
-| `benefits-by-immigration-status` | `/tools/benefits-by-immigration-status` | 31 | 516 KB | `-poster.jpg`, `.vtt` |
-| `snap-medical-exemption-form-checker` | `/tools/snap-medical-exemption-form-checker` | 43 | 720 KB | `-poster.jpg`, `.vtt` |
-| `plain-language-public-benefits-glossary` | `/tools/plain-language-public-benefits-glossary` | 36 | 608 KB | `-poster.jpg`, `.vtt` |
+| `tax-credits-and-benefits-screening` | `/tools/tax-credits-and-benefits-screening` | 78 | 1325 KB | `-poster.jpg`, `.vtt` |
+| `benefits-by-immigration-status` | `/tools/benefits-by-immigration-status` | 34 | 607 KB | `-poster.jpg`, `.vtt` |
+| `snap-medical-exemption-form-checker` | `/tools/snap-medical-exemption-form-checker` | 82 | 1524 KB | `-poster.jpg`, `.vtt` |
+| `plain-language-public-benefits-glossary` | `/tools/plain-language-public-benefits-glossary` | 43 | 768 KB | `-poster.jpg`, `.vtt` |
 
 ## QC Platform walkthroughs (11)
 
