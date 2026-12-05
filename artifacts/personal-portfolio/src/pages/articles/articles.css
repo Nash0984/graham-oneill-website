@@ -1,7 +1,7 @@
 /* The articles: one readable column, tables that stack on a phone. */
 .article .page-head .eyebrow a { color: inherit; text-decoration: none; }
 .article .page-head .eyebrow a:hover { text-decoration: underline; }
-.article-meta { max-width: none; margin-top: 1rem; font-size: var(--text-sm); }
+.page-head .article-meta { max-width: none; margin-top: 1rem; font-size: var(--text-sm); }
 .article-body { max-width: none; }
 .article-body h2 { margin: 2.4rem 0 .8rem; font-size: clamp(1.4rem, 3vw, 1.75rem); }
 .article-body > p, .article-body > ol, .article-body > ul { margin: 0 0 1rem; }

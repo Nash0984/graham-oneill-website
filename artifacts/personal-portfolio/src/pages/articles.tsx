@@ -16,7 +16,7 @@ export default function Articles() {
           Each article grows out of earlier work of mine, dated below, and links to the rules it relies on.
         </p>
       </header>
-      <ul className="plain-list entries" aria-label="Articles">
+      <ul className="plain-list entries articles-list" aria-label="Articles">
         {ARTICLES.map((item) => (
           <li key={item.slug} data-testid={`entry-article-${item.slug}`}>
             <Link className="entry-title" href={articlePath(item.slug)}>{item.title}</Link>
