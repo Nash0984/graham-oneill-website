@@ -71,6 +71,7 @@ export const ARITY: Record<string, [number, number]> = {
   add: [1, Infinity],
   sub: [1, Infinity],
   mul: [1, Infinity],
+  div: [2, 2],
   min: [1, Infinity],
   max: [1, Infinity],
   and: [1, Infinity],
@@ -125,6 +126,30 @@ export function evalExpr(e: Expr, env: Env): unknown {
         (a, x) => a * num(evalExpr(x, env), 'mul operand'),
         1,
       );
+    case 'div': {
+      const dividend = num(evalExpr(e.args[0], env), 'div dividend');
+      const divisor = num(evalExpr(e.args[1], env), 'div divisor');
+      if (!Number.isSafeInteger(dividend) || !Number.isSafeInteger(divisor))
+        throw new RuleError(
+          'bad_type',
+          'div operands must be safe whole numbers',
+        );
+      if (divisor === 0)
+        throw new RuleError('bad_type', 'div divisor must not be zero');
+      const n = BigInt(dividend);
+      const d = BigInt(divisor);
+      const positiveDivisor = d < 0n ? -d : d;
+      let quotient = n / positiveDivisor;
+      if (n < 0n && n % positiveDivisor !== 0n) quotient -= 1n;
+      if (d < 0n) quotient = -quotient;
+      const result = Number(quotient);
+      if (!Number.isSafeInteger(result))
+        throw new RuleError(
+          'bad_type',
+          'div result exceeds safe whole numbers',
+        );
+      return result;
+    }
     case 'min':
       return Math.min(...e.args.map(x => num(evalExpr(x, env), 'min operand')));
     case 'max':

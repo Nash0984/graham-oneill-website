@@ -1,0 +1,476 @@
+{
+  "rules": [
+    {
+      "jurisdiction": "PA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.pa.monthly_reporting_cert_months",
+      "kind": "parameter",
+      "title": "Pennsylvania: certification period for households required to monthly report",
+      "unit": "months",
+      "value": 12,
+      "effective": {
+        "from": "1994-12-10"
+      },
+      "source": {
+        "citation": "55 Pa. Code section 501.9(g)",
+        "snippet": "shall be assigned a 12-month certification period",
+        "snippetHash": "56522cf76a7e8ea6d11eeb8d51fa20f00ba4be759c957f272f9bd81ad3c72795",
+        "tier": 0,
+        "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+        "governing": [
+          {
+            "identity": "pa-55-501",
+            "citation": "55 Pa. Code ch. 501",
+            "documentType": "regulation",
+            "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+            "sha256": "sha256:74b1c04cfa7f5c6f149666b120a73d0eb8fcd22c4da661024b6c346063c0f498",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "Pennsylvania chooses a 12-month certification period for monthly-reporting households"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Reapplication is required in the 12th month by the monthly reporting form due date."
+    },
+    {
+      "jurisdiction": "PA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.pa.recert_verification_days",
+      "kind": "parameter",
+      "title": "Pennsylvania: days to submit verification requested at the recertification interview",
+      "unit": "days",
+      "value": 30,
+      "effective": {
+        "from": "1994-12-10"
+      },
+      "source": {
+        "citation": "55 Pa. Code section 501.9(i)",
+        "snippet": "within 30 calendar days from the date of the CAO",
+        "snippetHash": "3541549b13b011bec463ba67e1dc497f787cae1c7cb8422aa06eaff0b3f46804",
+        "tier": 0,
+        "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+        "governing": [
+          {
+            "identity": "pa-55-501",
+            "citation": "55 Pa. Code ch. 501",
+            "documentType": "regulation",
+            "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+            "sha256": "sha256:74b1c04cfa7f5c6f149666b120a73d0eb8fcd22c4da661024b6c346063c0f498",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The chapter sets the period the household has to supply missing verification at recertification, counted from the first request"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Counted from the county assistance office's initial request for that verification."
+    },
+    {
+      "jurisdiction": "PA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.pa.claim_collection_min",
+      "kind": "parameter",
+      "title": "Pennsylvania: smallest claim against a household that is collected (inadvertent household or administrative error)",
+      "unit": "cents",
+      "value": 3500,
+      "effective": {
+        "from": "1992-01-04"
+      },
+      "source": {
+        "citation": "55 Pa. Code section 501.12(c)",
+        "snippet": "or the total amount is less than $35",
+        "snippetHash": "448f70f3f41a92739822139bf22ab2a0e1d1f66087bf6143d5cb60b8819abd40",
+        "tier": 0,
+        "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+        "governing": [
+          {
+            "identity": "pa-55-501",
+            "citation": "55 Pa. Code ch. 501",
+            "documentType": "regulation",
+            "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+            "sha256": "sha256:74b1c04cfa7f5c6f149666b120a73d0eb8fcd22c4da661024b6c346063c0f498",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The chapter states the dollar floor below which these claims are not collected by action against the household"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Applies when the claim is not collected by offset and cannot be recovered by reducing the allotment."
+    },
+    {
+      "jurisdiction": "PA",
+      "program": "SNAP",
+      "status": "draft",
+      "id": "snap.state.pa.claim_lookback_months",
+      "kind": "parameter",
+      "title": "Pennsylvania: claim lookback months, inadvertent household error and administrative error",
+      "unit": "json",
+      "value": {
+        "inadvertent_household": 24,
+        "administrative": 12
+      },
+      "effective": {
+        "from": "1992-01-04"
+      },
+      "source": {
+        "citation": "55 Pa. Code section 501.12(b)",
+        "snippet": "during the 24 and 12 months, respectively, preceding the date the overissuance was discovered",
+        "snippetHash": "6ad22f56c900afce15e36aa9cebb39b7b228d20909ed2ebd3ae2aedd119473d8",
+        "tier": 0,
+        "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+        "governing": [
+          {
+            "identity": "pa-55-501",
+            "citation": "55 Pa. Code ch. 501",
+            "documentType": "regulation",
+            "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+            "sha256": "sha256:74b1c04cfa7f5c6f149666b120a73d0eb8fcd22c4da661024b6c346063c0f498",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The chapter ties the claim amount to months before discovery of the overissuance"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Not a true conflict. 7 CFR 273.18(c)(1)(i) calculates back at least twelve months (for an intentional program violation, back to the month it began, not beyond six years); the chapter's 24 months (inadvertent household error) and 12 (administrative error) are at or above that floor. The chapter says nothing on intentional program violations. The chapter has not been amended since 1992. Kept inert as a record."
+    },
+    {
+      "jurisdiction": "PA",
+      "program": "SNAP",
+      "status": "retired",
+      "id": "snap.state.pa.sua_heating",
+      "kind": "parameter",
+      "title": "Pennsylvania heating standard utility allowance as printed in the chapter",
+      "unit": "cents",
+      "value": 33300,
+      "effective": {
+        "from": "2001-10-01"
+      },
+      "source": {
+        "citation": "55 Pa. Code section 501.7(a)(2)",
+        "snippet": "The nonheating SUA amount is $181 and the heating SUA amount is $333 per month effective October 1, 2001",
+        "snippetHash": "5e106daeb88ecc1459fb7e6739f10a18a2014bfdb2dcc5d4b86f471b76f80cea",
+        "tier": 0,
+        "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+        "governing": [
+          {
+            "identity": "pa-55-501",
+            "citation": "55 Pa. Code ch. 501",
+            "documentType": "regulation",
+            "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+            "sha256": "sha256:74b1c04cfa7f5c6f149666b120a73d0eb8fcd22c4da661024b6c346063c0f498",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "The chapter prints the 2001 allowance amounts and says later amounts are published as notices"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Retired 2026-10-14: same figure now held under the shared id snap.state.hcsua, which the utility standard resolver reads. Not used by the engine (status draft): the figure is the one printed in the chapter and later annual notices in the Pennsylvania Bulletin changed it without amending the chapter text. Current Pennsylvania allowances have not been located yet."
+    },
+    {
+      "jurisdiction": "PA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.hcsua",
+      "kind": "parameter",
+      "title": "Pennsylvania heating/cooling utility standard as printed in 55 Pa. Code 501.7 (Oct 1, 2001 figure; current Bulletin notice not yet held)",
+      "unit": "cents",
+      "value": 33300,
+      "effective": {
+        "from": "2001-10-01"
+      },
+      "source": {
+        "citation": "55 Pa. Code section 501.7(a)(2)",
+        "snippet": "The nonheating SUA amount is $181 and the heating SUA amount is $333 per month effective October 1, 2001",
+        "snippetHash": "5e106daeb88ecc1459fb7e6739f10a18a2014bfdb2dcc5d4b86f471b76f80cea",
+        "tier": 0,
+        "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+        "governing": [
+          {
+            "identity": "pa-55-501",
+            "citation": "55 Pa. Code ch. 501",
+            "documentType": "regulation",
+            "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+            "sha256": "sha256:74b1c04cfa7f5c6f149666b120a73d0eb8fcd22c4da661024b6c346063c0f498",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "The chapter prints the 2001 allowance amounts and says later amounts are published as notices"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "This is the only Pennsylvania primary source we hold. 55 Pa. Code 501.7 prints this figure effective 2001-10-01 and says later adjustments are issued by notice in the Pennsylvania Bulletin; those notices have not been found, so the figure is probably out of date. Made active on instruction so the utility standard resolves for Pennsylvania; replace it with a later-dated rule when the current notice is stored. Approved by Graham O'Neill 2026-10-14 (rule-change approval given in session)."
+    },
+    {
+      "jurisdiction": "PA",
+      "program": "SNAP",
+      "status": "retired",
+      "id": "snap.state.pa.sua_nonheating",
+      "kind": "parameter",
+      "title": "Pennsylvania non-heating standard utility allowance as printed in the chapter",
+      "unit": "cents",
+      "value": 18100,
+      "effective": {
+        "from": "2001-10-01"
+      },
+      "source": {
+        "citation": "55 Pa. Code section 501.7(a)(2)",
+        "snippet": "The nonheating SUA amount is $181 and the heating SUA amount is $333 per month effective October 1, 2001",
+        "snippetHash": "5e106daeb88ecc1459fb7e6739f10a18a2014bfdb2dcc5d4b86f471b76f80cea",
+        "tier": 0,
+        "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+        "governing": [
+          {
+            "identity": "pa-55-501",
+            "citation": "55 Pa. Code ch. 501",
+            "documentType": "regulation",
+            "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+            "sha256": "sha256:74b1c04cfa7f5c6f149666b120a73d0eb8fcd22c4da661024b6c346063c0f498",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "The chapter prints the 2001 allowance amounts and says later amounts are published as notices"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Retired 2026-10-14: same figure now held under the shared id snap.state.sua, which the utility standard resolver reads. Not used by the engine (status draft): the figure is the one printed in the chapter and later annual notices in the Pennsylvania Bulletin changed it without amending the chapter text. Current Pennsylvania allowances have not been located yet."
+    },
+    {
+      "jurisdiction": "PA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.sua",
+      "kind": "parameter",
+      "title": "Pennsylvania non-heating utility standard as printed in 55 Pa. Code 501.7 (Oct 1, 2001 figure; current Bulletin notice not yet held)",
+      "unit": "cents",
+      "value": 18100,
+      "effective": {
+        "from": "2001-10-01"
+      },
+      "source": {
+        "citation": "55 Pa. Code section 501.7(a)(2)",
+        "snippet": "The nonheating SUA amount is $181 and the heating SUA amount is $333 per month effective October 1, 2001",
+        "snippetHash": "5e106daeb88ecc1459fb7e6739f10a18a2014bfdb2dcc5d4b86f471b76f80cea",
+        "tier": 0,
+        "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+        "governing": [
+          {
+            "identity": "pa-55-501",
+            "citation": "55 Pa. Code ch. 501",
+            "documentType": "regulation",
+            "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+            "sha256": "sha256:74b1c04cfa7f5c6f149666b120a73d0eb8fcd22c4da661024b6c346063c0f498",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "The chapter prints the 2001 allowance amounts and says later amounts are published as notices"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "This is the only Pennsylvania primary source we hold. 55 Pa. Code 501.7 prints this figure effective 2001-10-01 and says later adjustments are issued by notice in the Pennsylvania Bulletin; those notices have not been found, so the figure is probably out of date. Made active on instruction so the utility standard resolves for Pennsylvania; replace it with a later-dated rule when the current notice is stored. Approved by Graham O'Neill 2026-10-14 (rule-change approval given in session)."
+    },
+    {
+      "jurisdiction": "PA",
+      "program": "SNAP",
+      "status": "retired",
+      "id": "snap.state.pa.phone_allowance",
+      "kind": "parameter",
+      "title": "Pennsylvania telephone allowance as printed in the chapter",
+      "unit": "cents",
+      "value": 2600,
+      "effective": {
+        "from": "2001-10-01"
+      },
+      "source": {
+        "citation": "55 Pa. Code section 501.7(a)(3)",
+        "snippet": "The telephone allowance is $26 per month effective October 1, 2001",
+        "snippetHash": "acad266bf4081a2091743ced3a83a4dcb21a295b0a4b49a7639de9230b4759e4",
+        "tier": 0,
+        "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+        "governing": [
+          {
+            "identity": "pa-55-501",
+            "citation": "55 Pa. Code ch. 501",
+            "documentType": "regulation",
+            "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+            "sha256": "sha256:74b1c04cfa7f5c6f149666b120a73d0eb8fcd22c4da661024b6c346063c0f498",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "The chapter prints the 2001 telephone allowance and says later amounts are published as notices"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Retired 2026-10-14: same figure now held under the shared id snap.state.phone_allowance, which the utility standard resolver reads. Not used by the engine (status draft): the figure is the one printed in the chapter and later annual notices in the Pennsylvania Bulletin changed it without amending the chapter text. "
+    },
+    {
+      "jurisdiction": "PA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.phone_allowance",
+      "kind": "parameter",
+      "title": "Pennsylvania telephone utility standard as printed in 55 Pa. Code 501.7 (Oct 1, 2001 figure; current Bulletin notice not yet held)",
+      "unit": "cents",
+      "value": 2600,
+      "effective": {
+        "from": "2001-10-01"
+      },
+      "source": {
+        "citation": "55 Pa. Code section 501.7(a)(3)",
+        "snippet": "The telephone allowance is $26 per month effective October 1, 2001",
+        "snippetHash": "acad266bf4081a2091743ced3a83a4dcb21a295b0a4b49a7639de9230b4759e4",
+        "tier": 0,
+        "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+        "governing": [
+          {
+            "identity": "pa-55-501",
+            "citation": "55 Pa. Code ch. 501",
+            "documentType": "regulation",
+            "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+            "sha256": "sha256:74b1c04cfa7f5c6f149666b120a73d0eb8fcd22c4da661024b6c346063c0f498",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "The chapter prints the 2001 telephone allowance and says later amounts are published as notices"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "This is the only Pennsylvania primary source we hold. 55 Pa. Code 501.7 prints this figure effective 2001-10-01 and says later adjustments are issued by notice in the Pennsylvania Bulletin; those notices have not been found, so the figure is probably out of date. Made active on instruction so the utility standard resolves for Pennsylvania; replace it with a later-dated rule when the current notice is stored. Approved by Graham O'Neill 2026-10-14 (rule-change approval given in session)."
+    },
+    {
+      "jurisdiction": "PA",
+      "program": "SNAP",
+      "status": "retired",
+      "id": "snap.state.pa.homeless_shelter_allowance",
+      "kind": "parameter",
+      "title": "Pennsylvania homeless shelter allowance as printed in the chapter",
+      "unit": "cents",
+      "value": 14300,
+      "effective": {
+        "from": "1995-10-01"
+      },
+      "source": {
+        "citation": "55 Pa. Code section 501.7(a)(4)",
+        "snippet": "a $143 homeless shelter allowance for shelter expenses is available to households if all the members are homeless",
+        "snippetHash": "b10132d1517f6fdeed397bb6301316627e11c123feb9155d91e5476a1716ad76",
+        "tier": 0,
+        "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+        "governing": [
+          {
+            "identity": "pa-55-501",
+            "citation": "55 Pa. Code ch. 501",
+            "documentType": "regulation",
+            "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+            "sha256": "sha256:74b1c04cfa7f5c6f149666b120a73d0eb8fcd22c4da661024b6c346063c0f498",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "The chapter prints the 1995 homeless shelter allowance and says later amounts are published as notices"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Retired 2026-10-14: the printed $143 (effective 1995-10-01) is superseded by the federal homeless shelter deduction held as snap.param.homeless_ded ($198.99 FFY2026, $205.66 FFY2027), which applies. 55 Pa. Code 501.7(a)(4) was not amended after 1995."
+    },
+    {
+      "jurisdiction": "PA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.pa.et_exempt_remote_hours",
+      "kind": "parameter",
+      "title": "Pennsylvania: E&T exemption for persons remote from a site, round-trip commute hours",
+      "unit": "count",
+      "value": 2,
+      "effective": {
+        "from": "1992-01-04"
+      },
+      "source": {
+        "citation": "55 Pa. Code section 501.6(b)(4)",
+        "snippet": "more than 2 hours in round trip commute",
+        "snippetHash": "da8a129b59fe9dc752fa4450d66001b84d67f9ec41fd4e2d4a73435e2f731854",
+        "tier": 0,
+        "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+        "governing": [
+          {
+            "identity": "pa-55-501",
+            "citation": "55 Pa. Code ch. 501",
+            "documentType": "regulation",
+            "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+            "sha256": "sha256:74b1c04cfa7f5c6f149666b120a73d0eb8fcd22c4da661024b6c346063c0f498",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "Pennsylvania exempts as a group persons more than this many hours round trip from an Employment and Training site"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Value is the hours; exemption also covers homeless persons, those expected to return to work within 60 days, certain pregnant women and VISTA volunteers (501.6(b))."
+    },
+    {
+      "jurisdiction": "PA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.pa.liheap_route_without_elderly_disabled",
+      "kind": "parameter",
+      "title": "Pennsylvania (stale against P.L. 119-21)",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2001-10-01",
+        "to": "2025-07-03"
+      },
+      "source": {
+        "citation": "55 Pa. Code s. 501.7(a)(1) (Income deductions)",
+        "snippet": "A household that receives energy assistance payments made under the Low Income Home Energy Assistance Program (LIHEAP) is entitled to the heating SUA even if it does not incur out-of-pocket costs",
+        "snippetHash": "5cf0dd9e51d4c9cef78ec9af78842a40bbff67e654f555d75d967d967e849256",
+        "tier": 0,
+        "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+        "governing": [
+          {
+            "identity": "pa-55-501",
+            "citation": "55 Pa. Code ch. 501",
+            "documentType": "regulation",
+            "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+            "sha256": "sha256:74b1c04cfa7f5c6f149666b120a73d0eb8fcd22c4da661024b6c346063c0f498",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-13; sign-off pending",
+            "role": "establishes_requirement",
+            "roleExplanation": "Pennsylvania as the stored text is written"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-13; sign-off pending",
+        "verifiedAt": "2026-10-13"
+      },
+      "notes": "ACTIVE FOR THE PAST ONLY: the State text was the rule until 2025-07-03; from 2025-07-04 (P.L. 119-21 s. 10103) federal law governs and this rule ends, so it can never override the current federal rule. Since P.L. 119-21 s. 10103 (7 U.S.C. 2014(e)(6)(C)(iv)(I), stored source usc-7-2014), an energy-assistance payment qualifies a household for the heating/cooling allowance only if a member is elderly or disabled; FNS memo of 2025-08-29 says the change was effective on enactment, 2025-07-04, and CDSS ACL 25-68 (stored) quotes that date. The stored State text predates the change and still reads as if every household with the payment qualifies. Federal law governs: the resolver follows snap.sua.liheap_requires_elderly_disabled, not this rule. The State has not elected a separate allowance for these households in the stored text. The chapter does not date each paragraph; 2026-10-12 is the date the text was stored. Reviewer: confirm whether the State has since amended this provision. Start date 2001-10-01 is EARLIEST PROVEN, not the adoption date: it is the latest amendment date of the section (55 Pa. Code s. 501.7 as printed (latest amendment 2001-10-01)); the paragraph's own date is not visible in the stored text and may be earlier. "
+    }
+  ]
+}

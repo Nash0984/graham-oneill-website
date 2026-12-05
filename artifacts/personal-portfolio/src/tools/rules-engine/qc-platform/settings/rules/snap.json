@@ -156,6 +156,7 @@
       "status": "active",
       "id": "snap.param.homeless_ded",
       "kind": "parameter",
+      "limit": "max",
       "title": "Standard homeless shelter deduction",
       "description": "FNS-380 line 21",
       "unit": "cents",
@@ -193,6 +194,7 @@
       "status": "active",
       "id": "snap.param.homeless_ded",
       "kind": "parameter",
+      "limit": "max",
       "title": "Standard homeless shelter deduction",
       "description": "FNS-380 line 21",
       "unit": "cents",
@@ -498,7 +500,7 @@
         "snippetHash": "3b8aeb028bb6b93662aaf3af34c4d395824835c6c0df8a874dfbe593910ce3a0",
         "tier": 0,
         "url": "https://www.fna.usda.gov/snap/allotment/cola",
-        "verifiedBy": "Replit Agent, checked against official FY 2027 FNA table",
+        "verifiedBy": "Graham O'Neill, approved 2026-12-05; checked against official FY 2027 FNA table",
         "verifiedAt": "2026-11-10",
         "governing": [
           {
@@ -508,7 +510,7 @@
             "url": "https://www.fna.usda.gov/snap/allotment/cola",
             "sha256": "sha256:f14a7126bc5ec41dbb543fdb453ed88c5ef88b8017807f776f1529133b5e6e4a",
             "retrievedAt": "2026-10-07",
-            "reviewedBy": "Claude Sonnet 5.5 read the stored copy on 2026-10-25; Graham has not signed this record off",
+            "reviewedBy": "Graham O'Neill, approved 2026-12-05; Claude Sonnet 5.5 read the stored copy on 2026-10-25",
             "role": "adds_or_changes_requirement",
             "roleExplanation": "SNAP Cost-of-Living Adjustment (COLA) Information, FY 2027 standards, allotments and deductions publishes the figure recorded in this rule (Maximum allotment for a household of 18 or more)"
           }
@@ -943,7 +945,7 @@
       "source": {
         "citation": "SNAP QC error tolerance threshold, FY2027 (PM 26-05); FNA error tolerance threshold page",
         "snippet": "Fiscal Year Threshold Amount Policy Memo 2027 $59 PM 26-05 2026 $58 PM 25-04",
-        "tier": 1,
+        "tier": 0,
         "snippetHash": "ca7179e35d9e1b258d97f66dc8068aac877c90f7141d83a2edb0fbdcf8ef96df",
         "governing": [
           {
@@ -955,9 +957,11 @@
             "role": "adds_or_changes_requirement",
             "roleExplanation": "SNAP Quality Control - Error Tolerance Threshold publishes the figure recorded in this rule (QC error tolerance threshold)",
             "sha256": "sha256:5b9550b3340cb52d71a360dbf404bd1f730fabafc39fae196716759435d8882b",
-            "reviewedBy": "Claude, read of the FNA page on 2026-10-19; awaiting sign-off by Graham O'Neill"
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30"
           }
-        ]
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05: the issuing agency's own notice is the primary source",
+        "verifiedAt": "2026-11-30"
       },
       "notes": "Threshold amount and policy memo number from the FNA page (read 2026-10-19). The page does not state the start date; it is the start of the federal fiscal year. Tier 1: not yet signed off through the rule-change flow."
     },
@@ -975,7 +979,7 @@
       },
       "description": "FNS-380 line 11",
       "source": {
-        "citation": "7 CFR 273.9(d)(1); 7 U.S.C. 2014(e)(2); FNS-380 worksheet",
+        "citation": "7 CFR 273.9(d)(2); 7 U.S.C. 2014(e)(2); FNS-380 worksheet",
         "snippet": "Twenty percent of gross earned income as defined in paragraph (b)(1) of this section.",
         "snippetHash": "4cbfce9c44d5bb9f1390062586e7f26bf69b47f4fa10ec3bc879c7b185bc1447",
         "tier": 0,
@@ -1151,7 +1155,22 @@
       },
       "source": {
         "citation": "FNS-380 computation sheet, Handbook 310 (lines 1-34)",
-        "tier": 2
+        "tier": 2,
+        "governing": [
+          {
+            "identity": "fns-380-worksheet",
+            "citation": "FNS-380 (OMB 0584-0074)",
+            "documentType": "manual",
+            "url": "https://www.fns.usda.gov/taxonomy/term/142",
+            "sha256": "sha256:f601982f906abac916865633388544196e419f5e9d75e32d9571ad4fdecfd260",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30",
+            "role": "defines_procedure",
+            "roleExplanation": "The FNS-380 computation sheet sets the worksheet this implementation helper completes. It states no passage for the helper itself"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30",
+        "verifiedAt": "2026-11-30"
       },
       "notes": "Tier 2: Implementation helper (household size is at least 1). No source text states it, so it is not a quoted rule."
     },
@@ -1361,18 +1380,28 @@
       "expr": {
         "op": "if",
         "args": [
-          {"ref": "snap.opt.round_income_to_dollar"},
+          {
+            "ref": "snap.opt.round_income_to_dollar"
+          },
           {
             "op": "pct",
-            "of": {"ref": "snap.l1"},
-            "rate": {"ref": "snap.param.earned_ded_pct"},
+            "of": {
+              "ref": "snap.l1"
+            },
+            "rate": {
+              "ref": "snap.param.earned_ded_pct"
+            },
             "mode": "half-up",
             "step": 100
           },
           {
             "op": "pct",
-            "of": {"ref": "snap.l1"},
-            "rate": {"ref": "snap.param.earned_ded_pct"},
+            "of": {
+              "ref": "snap.l1"
+            },
+            "rate": {
+              "ref": "snap.param.earned_ded_pct"
+            },
             "mode": "half-up",
             "step": 1
           }
@@ -2701,6 +2730,186 @@
       "jurisdiction": "US",
       "program": "SNAP",
       "status": "active",
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "id": "snap.proration.days_remaining",
+      "kind": "computation",
+      "title": "Initial month: days from the application day to the end of the month, counting both",
+      "unit": "days",
+      "expr": {
+        "op": "add",
+        "args": [
+          {
+            "op": "sub",
+            "args": [
+              {
+                "fact": "days_in_month"
+              },
+              {
+                "fact": "application_day"
+              }
+            ]
+          },
+          1
+        ]
+      },
+      "inputs": ["fact:application_day", "fact:days_in_month"],
+      "description": "Days of the initial month the household is certified for (application day through the last day)",
+      "source": {
+        "citation": "7 CFR 273.10(a)(1)(ii) and (iii) (eCFR, https://www.ecfr.gov/current/title-7/part-273)",
+        "snippet": "The State agency shall prorate benefits over the exact length of a particular calendar or fiscal month.",
+        "snippetHash": "705fe0343659416273c715bc7582186c93848e9d938691bfa0d02cc9bde36f23",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-273",
+            "citation": "7 CFR Part 273",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-273",
+            "sha256": "sha256:92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session)",
+            "role": "establishes_requirement",
+            "roleExplanation": "7 CFR 273.10(a)(1)(ii) and (iii) state the initial-month proration and its rounding and minimum recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session)",
+        "verifiedAt": "2026-12-05"
+      },
+      "notes": "Uses the exact number of days in the month (option (B)); the 30-day month option in (A) is not modelled."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "id": "snap.proration.rounded",
+      "kind": "computation",
+      "title": "Initial month: prorated allotment, rounded down to the whole dollar",
+      "unit": "cents",
+      "expr": {
+        "op": "mul",
+        "args": [
+          {
+            "op": "div",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "fact": "full_allotment_cents"
+                  },
+                  {
+                    "ref": "snap.proration.days_remaining"
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "fact": "days_in_month"
+                  },
+                  100
+                ]
+              }
+            ]
+          },
+          100
+        ]
+      },
+      "inputs": [
+        "fact:days_in_month",
+        "fact:full_allotment_cents",
+        "snap.proration.days_remaining"
+      ],
+      "description": "Full-month allotment times the days remaining over the days in the month, rounded down to the whole dollar",
+      "source": {
+        "citation": "7 CFR 273.10(a)(1)(ii) and (iii) (eCFR, https://www.ecfr.gov/current/title-7/part-273)",
+        "snippet": "If after using the appropriate formula the result ends in 1 through 99 cents, the State agency shall round the product down to the nearest lower whole dollar.",
+        "snippetHash": "7a102334c5c9ef661df362adc738fb7b477748f0c1bed7c00abe0d48c80e46a2",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-273",
+            "citation": "7 CFR Part 273",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-273",
+            "sha256": "sha256:92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session)",
+            "role": "establishes_requirement",
+            "roleExplanation": "7 CFR 273.10(a)(1)(ii) and (iii) state the initial-month proration and its rounding and minimum recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session)",
+        "verifiedAt": "2026-12-05"
+      },
+      "notes": "The formula itself is an image in the eCFR text, so only the rounding sentence is quoted."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "id": "snap.proration.allotment",
+      "kind": "computation",
+      "title": "Initial month: allotment issued after proration and the initial-month minimum",
+      "unit": "cents",
+      "expr": {
+        "op": "if",
+        "args": [
+          {
+            "op": "lt",
+            "args": [
+              {
+                "ref": "snap.proration.rounded"
+              },
+              {
+                "ref": "snap.param.initial_month_min"
+              }
+            ]
+          },
+          0,
+          {
+            "ref": "snap.proration.rounded"
+          }
+        ]
+      },
+      "inputs": ["snap.param.initial_month_min", "snap.proration.rounded"],
+      "description": "Prorated allotment, or 0 when it is under the initial-month minimum",
+      "source": {
+        "citation": "7 CFR 273.10(a)(1)(iii)(C) (eCFR, https://www.ecfr.gov/current/title-7/part-273)",
+        "snippet": "If the computation results in an allotment of less than $10, then no issuance shall be made for the initial month.",
+        "snippetHash": "a7b0ca842eb1a0168d96cd4f337d55738427b2cb65c2fb5c2cdd6c8c52d3be26",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-273",
+            "citation": "7 CFR Part 273",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-273",
+            "sha256": "sha256:92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session)",
+            "role": "establishes_requirement",
+            "roleExplanation": "7 CFR 273.10(a)(1)(ii) and (iii) state the initial-month proration and its rounding and minimum recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session)",
+        "verifiedAt": "2026-12-05"
+      },
+      "notes": "The minimum is applied to the prorated amount."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
       "id": "snap.l34",
       "kind": "computation",
       "title": "Line 34: allotment",
@@ -2852,7 +3061,24 @@
       },
       "source": {
         "citation": "FNS-380 computation sheet, Handbook 310 (lines 1-34)",
-        "tier": 2
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "fns-380-worksheet",
+            "citation": "FNS-380 (OMB 0584-0074)",
+            "documentType": "manual",
+            "url": "https://www.fns.usda.gov/taxonomy/term/142",
+            "sha256": "sha256:f601982f906abac916865633388544196e419f5e9d75e32d9571ad4fdecfd260",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30",
+            "role": "establishes_requirement",
+            "roleExplanation": "The FNS-380 lines 32 to 34 state how the allotment is computed from the Thrifty Food Plan and net monthly income."
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05 on the quoted passage",
+        "verifiedAt": "2026-11-30",
+        "snippet": "ALLOTMENT LEVEL 32. Enter Thrifty Food Plan for household size. 33 Multiply line 30 by 30% and enter result here. 34. Subtract line 33 from 32;",
+        "snippetHash": "d0134c686bd3d9a7a2d4d6c15fa33e143695ae061542d93db52d4c6109d7cd3f"
       },
       "notes": "Tier 2: Implementation helper (allotment is 0 when ineligible). No single source passage states it; the FNS-380 computation sheet stops at the income line for an ineligible household."
     },
@@ -2904,7 +3130,24 @@
       },
       "source": {
         "citation": "FNS-380 computation sheet, Handbook 310 (lines 1-34)",
-        "tier": 2
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "fns-380-worksheet",
+            "citation": "FNS-380 (OMB 0584-0074)",
+            "documentType": "manual",
+            "url": "https://www.fns.usda.gov/taxonomy/term/142",
+            "sha256": "sha256:f601982f906abac916865633388544196e419f5e9d75e32d9571ad4fdecfd260",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30",
+            "role": "establishes_requirement",
+            "roleExplanation": "The FNS-380 lines 9 and 10 set the gross income test, and lines 30 and 31 set the net income test, that the reason text names."
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05 on the quoted passage",
+        "verifiedAt": "2026-11-30",
+        "snippet": "10. Enter appropriate gross income eligibility limit. Go to line 11 only if: - line 9 is less than or equal to line 10",
+        "snippetHash": "0bbb89dc7583bc76462758fc753a7638c687aa54b30d57bab64faab7783d4e64"
       },
       "notes": "Tier 2: Display text naming the first failing test. Not a quoted rule."
     },
@@ -3657,10 +3900,27 @@
         "from": "2000-01-01"
       },
       "source": {
-        "citation": "FNS-380-1 Item 8; Handbook 310 s.621.3, s.1231",
-        "tier": 2
+        "citation": "FNS-380-1 Item 10; Handbook 310 s.621.2, s.621.3, s.1220",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "fns-380-1-with-instructions",
+            "citation": "FNS-380-1",
+            "documentType": "handbook",
+            "url": "https://www.fns.usda.gov/snap/quality-control",
+            "sha256": "sha256:d17d3b4f49039a2647bd20ab4420289375d17fad911e64207e117dd36817824a",
+            "retrievedAt": "2026-10-11",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30",
+            "role": "establishes_requirement",
+            "roleExplanation": "FNS-380-1 Item 10 defines the dollar amount of the error as the difference between the benefits the State authorized and should have authorized."
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05 on the quoted passage",
+        "verifiedAt": "2026-11-30",
+        "snippet": "The dollar amount of the error is the difference between the benefits the State authorized and the benefits the State should have authorized",
+        "snippetHash": "70853953fc5fc7370f7943df96631d5f7479ca0e731bdc8cb7d64e49859da89b"
       },
-      "notes": "Tier 2: Sign convention (reviewer minus state) is this platform's, not a published rule. The Handbook defines the comparison only as the difference between the allotments."
+      "notes": "Tier 2: The sign (reviewer minus state) is this platform's choice, opposite to the word order of FNS-380-1 Item 10 (state minus reviewer). The Handbook defines the comparison only as the difference between the allotments."
     },
     {
       "jurisdiction": "US",
@@ -6471,13 +6731,13 @@
             "url": "https://www.ecfr.gov/current/title-7/part-273",
             "sha256": "sha256:92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6",
             "retrievedAt": "2026-10-07",
-            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-            "role": "implements_requirement",
-            "roleExplanation": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule"
+            "reviewedBy": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session)",
+            "role": "establishes_requirement",
+            "roleExplanation": "7 CFR 273.10(a)(1)(ii) and (iii) state the initial-month proration and its rounding and minimum recorded in this rule"
           }
         ],
-        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "verifiedAt": "2026-10-12"
+        "verifiedBy": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session)",
+        "verifiedAt": "2026-12-05"
       },
       "notes": "Option B prorates over the exact length of the calendar or fiscal month. Which option applies is a State choice; the engine has no division operator yet, so proration is not computed."
     },
@@ -6506,13 +6766,13 @@
             "url": "https://www.ecfr.gov/current/title-7/part-273",
             "sha256": "sha256:92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6",
             "retrievedAt": "2026-10-07",
-            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-            "role": "implements_requirement",
-            "roleExplanation": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule"
+            "reviewedBy": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session)",
+            "role": "establishes_requirement",
+            "roleExplanation": "7 CFR 273.10(a)(1)(ii) and (iii) state the initial-month proration and its rounding and minimum recorded in this rule"
           }
         ],
-        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "verifiedAt": "2026-10-12"
+        "verifiedBy": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session)",
+        "verifiedAt": "2026-12-05"
       },
       "notes": "Start date: the earliest date proven by a stored source; see the citation."
     },

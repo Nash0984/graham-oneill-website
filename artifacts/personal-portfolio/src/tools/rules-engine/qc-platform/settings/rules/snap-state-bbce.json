@@ -1,0 +1,1671 @@
+{
+  "rules": [
+    {
+      "jurisdiction": "AZ",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Arizona",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-06-29"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-06-29)",
+        "snippet": "| Arizona | All households are eligible (referral on application) | No limit on assets | 200% |",
+        "snippetHash": "e8432c0d836a367503a684dd276e9a2e6e188fb9293021c6c670c3e315a20637",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce",
+            "citation": "FNA SNAP BBCE state chart",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:9a49832ec59af4c3d06a7b018f58359e75ce42f0ed5c694ae565407333488809",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this State confers categorical eligibility; the limit is the State's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, California",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-06-29"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-06-29)",
+        "snippet": "| California | All households are eligible (pamphlet) | No limit on assets | 200% |",
+        "snippetHash": "0a9a79448a69c240f934e2a8e28d2bc387fa88afe831f87efb3ac87a1557db90",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce",
+            "citation": "FNA SNAP BBCE state chart",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:9a49832ec59af4c3d06a7b018f58359e75ce42f0ed5c694ae565407333488809",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this State confers categorical eligibility; the limit is the State's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "DE",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Delaware",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-06-29"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-06-29)",
+        "snippet": "| Delaware | All households are eligible (application refers to pregnancy prevention hotline) | No limit on assets | 200% |",
+        "snippetHash": "36cac40c13a238b278410c9a6153e33e850bbd74f713b6bd66d7e1afe9c34127",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce",
+            "citation": "FNA SNAP BBCE state chart",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:9a49832ec59af4c3d06a7b018f58359e75ce42f0ed5c694ae565407333488809",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this State confers categorical eligibility; the limit is the State's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Illinois",
+      "unit": "percent",
+      "value": 165,
+      "effective": {
+        "from": "2026-06-29"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-06-29)",
+        "snippet": "| Illinois | All households are eligible (guide to services brochure) | No limit on assets | 165% |",
+        "snippetHash": "7586a19c8bf3f226172f5dae134ff5cea4a6fdd1176e8ca22d2c0a249dd80410",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce",
+            "citation": "FNA SNAP BBCE state chart",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:9a49832ec59af4c3d06a7b018f58359e75ce42f0ed5c694ae565407333488809",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this State confers categorical eligibility; the limit is the State's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Maine",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-06-29"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-06-29)",
+        "snippet": "| Maine | All households are eligible (resource guide) | No limit on assets | 200% |",
+        "snippetHash": "aff9d0c8f5241d7a4907b9eec77e24f8872d8be56f50dfcbf156d7aa1842c8b8",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce",
+            "citation": "FNA SNAP BBCE state chart",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:9a49832ec59af4c3d06a7b018f58359e75ce42f0ed5c694ae565407333488809",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this State confers categorical eligibility; the limit is the State's choice, not the federal default of 130%"
+          },
+          {
+            "identity": "me-snap-ch301-2026-217",
+            "citation": "10-144 C.M.R. ch. 301 (filing 2026-217)",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c301-2026-217-AMD.docx",
+            "sha256": "sha256:6d8cfd7414d5cd54c195be9e20de4ca3678c4d51f6241d2af282655a17cc61c5",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "establishes_requirement",
+            "roleExplanation": "Maine's own rule (Appendix, Chart 4 and its footnote) states the 200% broad-based categorical eligibility gross income test and that it changed from 185% to 200% in July 2022"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules. Corroborated by the Maine rule itself (10-144 CMR ch. 301, Chart 4 footnote 2: 'This test changed from 185% to 200% July of 2022') and by the Rule #244A basis statement. The FNA chart date above is not the date Maine adopted the limit; the Maine rule puts it at July 2022."
+    },
+    {
+      "jurisdiction": "MD",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Maryland",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-06-29"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-06-29)",
+        "snippet": "| Maryland | All households are eligible (referral to services on application) | No limit on assets | 200% |",
+        "snippetHash": "7be0224e3ace53e4bf66a5ab70b10536cfff02b205e3aeac69089ba30a5516d7",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce",
+            "citation": "FNA SNAP BBCE state chart",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:9a49832ec59af4c3d06a7b018f58359e75ce42f0ed5c694ae565407333488809",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this State confers categorical eligibility; the limit is the State's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "NJ",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, New Jersey",
+      "unit": "percent",
+      "value": 185,
+      "effective": {
+        "from": "2026-06-29"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-06-29)",
+        "snippet": "| New Jersey | All households are eligible (brochure) | No limit on assets | 185% |",
+        "snippetHash": "020a1139cac42a92cc688b21d21801fa80944b0d81abf4b52d05fc8ca86965d5",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce",
+            "citation": "FNA SNAP BBCE state chart",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:9a49832ec59af4c3d06a7b018f58359e75ce42f0ed5c694ae565407333488809",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this State confers categorical eligibility; the limit is the State's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct_depcare",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, New York (households with dependent care)",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-06-29"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-06-29)",
+        "snippet": "| New York | Households with dependent care expenses are eligible (\"Helping Hands\" brochure mailed yearly) | No limit on assets | 200% |",
+        "snippetHash": "c151b960e3b82114ed8287c60d4fc3ec927bd362a0aa7d014afa483e16768f85",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce",
+            "citation": "FNA SNAP BBCE state chart",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:9a49832ec59af4c3d06a7b018f58359e75ce42f0ed5c694ae565407333488809",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this State confers categorical eligibility; the limit is the State's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct_earned",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, New York (households with earned income)",
+      "unit": "percent",
+      "value": 150,
+      "effective": {
+        "from": "2026-06-29"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-06-29)",
+        "snippet": "| New York | Households with earned income are eligible (\"Helping Hands\" brochure mailed yearly) | No limit on assets | 150% |",
+        "snippetHash": "143aa0e7c666d1818a4a8c324edba96caa5383913d7795cd508778c1215cb545",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce",
+            "citation": "FNA SNAP BBCE state chart",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:9a49832ec59af4c3d06a7b018f58359e75ce42f0ed5c694ae565407333488809",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this State confers categorical eligibility; the limit is the State's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "PA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Pennsylvania",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-06-29"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-06-29)",
+        "snippet": "| Pennsylvania | All households are eligible (pamphlet) | No limit on assets | 200% |",
+        "snippetHash": "062082291240bc1897703fc3e6f36770d09a66a916527d6dbd1991396861d4b8",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce",
+            "citation": "FNA SNAP BBCE state chart",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:9a49832ec59af4c3d06a7b018f58359e75ce42f0ed5c694ae565407333488809",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this State confers categorical eligibility; the limit is the State's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "VA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Virginia",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-06-29"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-06-29)",
+        "snippet": "| Virginia | All households are eligible (brochure) | No limit on assets | 200% |",
+        "snippetHash": "ce941ae2015af258edee46212a4fc844795157418573c0ccb9689dbb59fc5ae5",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce",
+            "citation": "FNA SNAP BBCE state chart",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:9a49832ec59af4c3d06a7b018f58359e75ce42f0ed5c694ae565407333488809",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this State confers categorical eligibility; the limit is the State's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "AL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Alabama",
+      "unit": "percent",
+      "value": 130,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Alabama | All households are eligible (brochure) | No limit on assets | 130% |",
+        "snippetHash": "bc8ca276b8c7e7226406ed24e83b9d14cbecd7e4ac36e62bc308bdefa1acda95",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; here it equals the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "AK",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Alaska",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Alaska | All households are eligible (Support for you and your family notice) | No limit on assets | 200% |",
+        "snippetHash": "44ee249ba794a490a7c7beee3755f3b04adb1aeb3e196c8775589db39d3f126a",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "AR",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct_with_elderly_or_disabled",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Arkansas (households with an elderly or disabled member)",
+      "unit": "percent",
+      "value": 165,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Arkansas | All elderly or disabled households are eligible (brochure) | $5,5002 | 165% |",
+        "snippetHash": "c4052c4364ad684ca9b82c376a3ecf7c221d7087cb7af63b5be6e520627f752e",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "AR",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct_without_elderly_or_disabled",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Arkansas (households without an elderly or disabled member)",
+      "unit": "percent",
+      "value": 130,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Arkansas | All non-elderly or disabled households are eligible (brochure) | $5,5002 | 130% |",
+        "snippetHash": "140f0c0a970a7e204aba1bc1bdad40e00914554e29519cbf31fcde6be891faf7",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; here it equals the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "CO",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Colorado",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Colorado | All households are eligible (notice on application) | No limit on assets | 200% |",
+        "snippetHash": "126e80b3430cf73177a7056ce87eb53a4aebfd9a5c222522efbce7e95a06733d",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "CT",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Connecticut",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Connecticut | All households are eligible (Help for People in Need brochure) | No limit on assets | 200% |",
+        "snippetHash": "4c7089a084ec00f95fb15c0b63cdd1fe63b3571e8282451a455f239f2642f918",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "DC",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, District of Columbia",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| District of Columbia | All households are eligible (brochure) | No limit on assets | 200% |",
+        "snippetHash": "7cae54003d5812c42959ba2cecc97d11990db67ff608426741585006364d9db0",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "FL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Florida",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Florida | All households are eligible (notice) | No limit on assets | 200% |",
+        "snippetHash": "9eb944d97728b09013aff1777ae90a6d0142b4804330c6741325db488be9c7e3",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "GA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Georgia",
+      "unit": "percent",
+      "value": 130,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Georgia | All households are eligible (TANF Community Outreach Services brochure) | No limit on assets | 130% |",
+        "snippetHash": "a2c384baef1ccf8affdf3a6fcd6c201010322f903e4515e6cb7be8d3d3efa23e",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; here it equals the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "GU",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Guam",
+      "unit": "percent",
+      "value": 165,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Guam | All households are eligible (brochure) | No limit on assets | 165% |",
+        "snippetHash": "2457b3e8ce2533eff8aa52739a242db48a46937bebc858b67521350262540c2e",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "HI",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Hawaii",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Hawaii | All households are eligible (brochure) | No limit on assets | 200% |",
+        "snippetHash": "3dd45f4328fd49a1ab3abf3dfcb5b429110f02f10f2f0767d1f6274a84381b20",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "IA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Iowa",
+      "unit": "percent",
+      "value": 160,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Iowa | All households are eligible (notice of eligibility and brochure) | No limit on assets | 160% |",
+        "snippetHash": "565ae6fcb0ce240babc64dea8122809bcde938a296ee86a0069e65765ebcb0a0",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "KY",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Kentucky",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Kentucky | All households are eligible (resource guide) | No limit on assets | 200% |",
+        "snippetHash": "8a346e32e90635d89792b2338c7af06a0507ac7d68c432f22b23026138a7d073",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "LA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Louisiana",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Louisiana | All households are eligible (notice) | SNAP asset limit3 | 200% |",
+        "snippetHash": "3e57fbbcf0c94f0040df324daaaaf7e96b57fde0382802d10acca495dd7dbab2",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "MA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Massachusetts",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Massachusetts | All households are eligible (brochure) | No limit on assets | 200% |",
+        "snippetHash": "81a10ed8160f9c2db9c5fa424ab8625b19aa42a362802908e4e51a5481380d46",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "MI",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Michigan",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Michigan | All households are eligible (language on application and notice) | No limit on assets | 200% |",
+        "snippetHash": "e835b2219a16d02205014983a4e4126390e3aa81bfbe3cf690f95f5ff16fde1b",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "MN",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Minnesota",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Minnesota | All households are eligible (domestic violence brochure) | No limit on assets | 200% |",
+        "snippetHash": "c301a3f00bd7cfe49980c1b342233677c1c4353546fc5c90c8672a9ec5d073a3",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "MT",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Montana",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Montana | All households are eligible (brochure) | No limit on assets | 200% |",
+        "snippetHash": "731655202c53b36d7cd952b4455638f58acfb723b42a2992ce52e7d01c73ab7a",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "NE",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Nebraska",
+      "unit": "percent",
+      "value": 165,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Nebraska | All households are eligible (pamphlet, statement on notices and applications) | $25,000 for liquid assets | 165% |",
+        "snippetHash": "3eaeeb7591c634e7513ee3c6ad273782a32cfd7cc0718797d8e6413760b4aaa5",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "NV",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Nevada",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Nevada | All households are eligible (pregnancy prevention information on application) | No limit on assets | 200% |",
+        "snippetHash": "164f6693a0e390f8b211a433f04cf92e612d6d52ff5758f8bb8894d496d8696a",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "NH",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, New Hampshire",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| New Hampshire | All households are eligible (brochure) | No limit on assets | 200% |",
+        "snippetHash": "2f76088ae174963bcb93722aecc4f9b1f8a1fe92d028f53e1358f3a554347738",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "NM",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, New Mexico",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| New Mexico | All households are eligible (brochure) | No limit on assets | 200% |",
+        "snippetHash": "c283555c2989b5f40e4b08f0cdb3e52aa5d5560109852719867133eb60205fb2",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "NC",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, North Carolina",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| North Carolina | All households are eligible (statement on application/recertification forms) | No limit on assets | 200% |",
+        "snippetHash": "9ff1e650d596870f6636b8405aac448b254917f294f9e422506964eb083ec260",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "ND",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, North Dakota",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| North Dakota | All households are eligible (Statement on application/ recertification forms and pamphlet) | No limit on assets | 200% |",
+        "snippetHash": "032b723c00d68dcac1faa9b0304621af0d6491a4880f569356aa82515f36f243",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "OH",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Ohio",
+      "unit": "percent",
+      "value": 130,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Ohio | All households are eligible (Ohio Benefit Bank info on approval notice) | No limit on assets | 130% |",
+        "snippetHash": "f82f8f8d6e15d28d7670f526de593e671ed268ec3ec153ef099357aeaddac09e",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; here it equals the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "OK",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Oklahoma",
+      "unit": "percent",
+      "value": 130,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Oklahoma | All households are eligible (2-1-1 number for information and referral to community services) | No limit on assets | 130% |",
+        "snippetHash": "080713ee283bae2a7704ae7dca04a5ef1761692dea930db867170f321916bf08",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; here it equals the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "OR",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Oregon",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Oregon | All households are eligible (pamphlet) | No limit on assets | 200% |",
+        "snippetHash": "37f58a9f324e3b3a5dd6f5678efc0439d15131c7fe71d7f6559525d79046b4ea",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "RI",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Rhode Island",
+      "unit": "percent",
+      "value": 185,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Rhode Island | All households are eligible (publication) | No limit on assets | 185% |",
+        "snippetHash": "0edd085111a781bd0f71668b7dba528985b73ebc9be867d4fc800038f9cc308b",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "SC",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, South Carolina",
+      "unit": "percent",
+      "value": 130,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| South Carolina | All households are eligible (pamphlet) | No limit on assets | 130% |",
+        "snippetHash": "17246d72f32f1b99eeaadb66b33347ca706647eca3ae112f6689db3d9e07be77",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; here it equals the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "TX",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Texas",
+      "unit": "percent",
+      "value": 165,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Texas | All households are eligible (info on various services provided on application) | Asset limit of $5,000 (excludes one vehicle up to $22,000 and includes excess vehicle value) | 165% |",
+        "snippetHash": "72f55c3f701898da36626e52d64e16384c6f956a5bd09e0a7379a502933ddb1d",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "VT",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Vermont",
+      "unit": "percent",
+      "value": 185,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Vermont | All households are eligible (notice with language on website for services) | No limit on assets | 185% |",
+        "snippetHash": "8476b3a330a677c9d22f2a94ac7bd13d906f9369b203def52e392ecaa5fd9662",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "WA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Washington",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Washington | All households are eligible (Info and Referral Services provided on approval letter) | No limit on assets | 200% |",
+        "snippetHash": "26b95282f8f79e5da763af221767a8d064f0533a401f33fce2362ef9cbdcd03b",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "WV",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, West Virginia",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| West Virginia | All households are eligible (Information and Referral Services program brochure) | No limit on assets | 200% |",
+        "snippetHash": "d1b93e0e7ff235ec348745f596f224c8e9b05ab3485cd002a490c96019ed7d4a",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "WI",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, Wisconsin",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Wisconsin | All households are eligible (Job Net Services language on approval and change notices) | No limit on assets | 200% |",
+        "snippetHash": "20ad586068f2d80841c7be14efbd6e127863b7c73a6c8da54b077c031075db04",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    },
+    {
+      "jurisdiction": "VI",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.opt.bbce_gross_pct",
+      "kind": "parameter",
+      "title": "BBCE gross income limit of the TANF/MOE program, U.S. Virgin Islands",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-11-18"
+      },
+      "source": {
+        "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+        "snippet": "| Virgin Islands | All households are eligible (brochure) | No limit on assets | 200% |",
+        "snippetHash": "ca7ed88ad3b7e1c83728da824151829fd682c27ba0839f7f2949f37304b31100",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "governing": [
+          {
+            "identity": "fna-snap-bbce-2026-11-18",
+            "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
+            "documentType": "notice",
+            "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+            "sha256": "sha256:4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+    }
+  ]
+}

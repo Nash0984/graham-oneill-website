@@ -69,6 +69,13 @@ export interface RuleSource {
   governing?: GoverningSource[];
 }
 
+import type {RuleOrigin} from './provenance.js';
+export type {
+  RuleOrigin,
+  RuleSourceOccurrence,
+  RuleSourceCopy,
+} from './provenance.js';
+
 /** Expression tree stored as JSON so it can be shown, diffed, tested and edited without running code. */
 export type Expr =
   | number
@@ -77,7 +84,10 @@ export type Expr =
   | {fact: string}
   | {ref: string}
   | {field: Expr; key: string}
-  | {op: 'add' | 'sub' | 'mul' | 'min' | 'max' | 'and' | 'or'; args: Expr[]}
+  | {
+      op: 'add' | 'sub' | 'mul' | 'div' | 'min' | 'max' | 'and' | 'or';
+      args: Expr[];
+    }
   | {op: 'not'; args: [Expr]}
   | {op: 'eq' | 'ne' | 'lt' | 'le' | 'gt' | 'ge'; args: [Expr, Expr]}
   | {op: 'if'; args: [Expr, Expr, Expr]}
@@ -106,11 +116,15 @@ export interface RuleRecord {
   /** Rule ids and fact keys the expression reads. Checked against the expression by lintRules. */
   inputs?: string[];
   source: RuleSource;
+  /** Imported source identity; never upgrades the source evidence tier. */
+  origin?: RuleOrigin;
   status: 'active' | 'draft' | 'retired';
   /** Rules from a jurisdiction that has a parent only: the authority under which this differs from, or restates, the rule above it. Required when the rule reuses the id of a rule in a jurisdiction above. */
   authority?: Authority;
   /** Rules from a jurisdiction that has a parent only: the rule in a jurisdiction above that this one stands in for when the ids differ, so the two values can be shown side by side. A rule that reuses an id from above is already paired by id. */
   floorId?: string;
+  /** A parameter that is a federal limit on what a jurisdiction below it may set: `min` means no lower value is allowed (a resource limit a State may not tighten), `max` means no higher value is allowed (a certification period a State may not lengthen). Leave out when the rule above sets a default a State may move either way. `compare` reports a lower rule on the wrong side as a breach. */
+  limit?: 'min' | 'max';
   /** What a person needs to know to read the rule (rounding choice, scope, known limits). */
   notes?: string;
   changedBy?: string;
@@ -138,6 +152,8 @@ export interface TraceEntry {
   reads: Record<string, unknown>;
   citation: string;
   tier: Tier;
+  /** Who checked this rule, in their own words, when the record names them. */
+  verifiedBy?: string;
   belowTier: boolean;
   overrides?: {jurisdiction: string}[];
 }

@@ -1,0 +1,971 @@
+{
+  "rules": [
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.cat_elig_ebd_gross_pct",
+      "kind": "parameter",
+      "title": "Illinois: categorical eligibility gross income limit for households with an elderly, blind or disabled member (percent of poverty)",
+      "unit": "percent",
+      "value": 200,
+      "effective": {
+        "from": "2026-02-24"
+      },
+      "source": {
+        "citation": "89 Ill. Adm. Code 121.61(a)(1)",
+        "snippet": "Elderly, blind or disabled households shall be considered categorically eligible if the household's gross income is at or below 200% of the nonfarm income poverty guidelines",
+        "snippetHash": "cd76c9657cbbc9f95737df9a1145838356f8eb3f8c97b729cb6be135830d9c8c",
+        "tier": 0,
+        "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001210D00610R.html",
+        "governing": [
+          {
+            "identity": "il-89-121-ilga",
+            "citation": "89 Ill. Adm. Code 121 (121.61)",
+            "documentType": "regulation",
+            "url": "https://www.ilga.gov/commission/jcar/admincode/089/",
+            "sha256": "sha256:438b0409fe44f82e04a5b41c750893aab48381e2ced287f48b3b838c4ee2836b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The Illinois rule sets this SNAP amount for the federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Amended at 50 Ill. Reg. 4155, effective 2026-02-24. Matches the FNA BBCE chart row for IL (165 for other households, held in snap-state-bbce.json)."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.redetermination_verification_days",
+      "kind": "parameter",
+      "title": "Illinois: days to provide requested verification at redetermination",
+      "unit": "days",
+      "value": 10,
+      "effective": {
+        "from": "2015-12-01"
+      },
+      "source": {
+        "citation": "89 Ill. Adm. Code 121.120(b)(3)",
+        "snippet": "provide all requested verifications within 10 calendar days after the date the verification was requested",
+        "snippetHash": "3bc86efbc0c9a458f9fce22e838caebb13e4b7b911590fc0ca717634bede9f2e",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/illinois/title-89/part-121",
+        "governing": [
+          {
+            "identity": "il-89-121",
+            "citation": "89 Ill. Adm. Code 121",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/illinois/title-89/part-121",
+            "sha256": "sha256:c80ad1408a671aaededfd7b281ccf2b2ee068fdd6426347eccf367347f07a25c",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The Illinois rule sets this SNAP requirement"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": ""
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.redetermination_apply_by_day",
+      "kind": "parameter",
+      "title": "Illinois: day of last certification month by which the redetermination application must be filed (certification over two months)",
+      "unit": "count",
+      "value": 15,
+      "effective": {
+        "from": "2015-12-01"
+      },
+      "source": {
+        "citation": "89 Ill. Adm. Code 121.120(b)(1)(A)",
+        "snippet": "file an application by the 15 th calendar day of the last month of the certification period",
+        "snippetHash": "d00d93bdcf84129ad1dd73ff3adb137fa9dd9ca9c4962da2ec348a95c574220e",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/illinois/title-89/part-121",
+        "governing": [
+          {
+            "identity": "il-89-121",
+            "citation": "89 Ill. Adm. Code 121",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/illinois/title-89/part-121",
+            "sha256": "sha256:c80ad1408a671aaededfd7b281ccf2b2ee068fdd6426347eccf367347f07a25c",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The Illinois rule sets this SNAP requirement"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "The stored text splits the ordinal as '15 th' (HTML superscript)."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.simplified_reporting_cert_months",
+      "kind": "parameter",
+      "title": "Illinois: certification length for simplified reporting households",
+      "unit": "months",
+      "value": 12,
+      "effective": {
+        "from": "2015-12-01"
+      },
+      "source": {
+        "citation": "89 Ill. Adm. Code 121.125(a)",
+        "snippet": "SNAP households in simplified reporting are redetermined every 12 months",
+        "snippetHash": "219c46c4e183421120fbdeb7558a151e082c62cb6e1e2ae9f42560f39ea19a4c",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/illinois/title-89/part-121",
+        "governing": [
+          {
+            "identity": "il-89-121",
+            "citation": "89 Ill. Adm. Code 121",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/illinois/title-89/part-121",
+            "sha256": "sha256:c80ad1408a671aaededfd7b281ccf2b2ee068fdd6426347eccf367347f07a25c",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The Illinois rule sets this SNAP requirement"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": ""
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.interim_report_month",
+      "kind": "parameter",
+      "title": "Illinois: month of the approval period in which the interim report is sent (simplified reporting)",
+      "unit": "count",
+      "value": 5,
+      "effective": {
+        "from": "2015-12-01"
+      },
+      "source": {
+        "citation": "89 Ill. Adm. Code 121.125(e)",
+        "snippet": "In the 5 th month of the approval period, the client will be sent an interim report form",
+        "snippetHash": "34a66a6aa61d4a8e3698e55ac0e9d853f50a8125a82eb21552cf7ae51b0afb7e",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/illinois/title-89/part-121",
+        "governing": [
+          {
+            "identity": "il-89-121",
+            "citation": "89 Ill. Adm. Code 121",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/illinois/title-89/part-121",
+            "sha256": "sha256:c80ad1408a671aaededfd7b281ccf2b2ee068fdd6426347eccf367347f07a25c",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The Illinois rule sets this SNAP requirement"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "The stored text splits the ordinal as '5 th' (HTML superscript)."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.net_income_standard_hh1",
+      "kind": "parameter",
+      "title": "Illinois: maximum net monthly income standard, household of one (FFY2026)",
+      "unit": "cents",
+      "value": 130500,
+      "effective": {
+        "from": "2026-02-24",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "89 Ill. Adm. Code 121.60(b)",
+        "snippet": "Household Size | Amount 1 | $ 1,305",
+        "snippetHash": "78975f9914723881b3290954b532f7fb21e1c2f233d1f12e288854b06261417b",
+        "tier": 0,
+        "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001210D00600R.html",
+        "governing": [
+          {
+            "identity": "il-89-121-ilga",
+            "citation": "89 Ill. Adm. Code 121 (121.60)",
+            "documentType": "regulation",
+            "url": "https://www.ilga.gov/commission/jcar/admincode/089/",
+            "sha256": "sha256:438b0409fe44f82e04a5b41c750893aab48381e2ced287f48b3b838c4ee2836b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The Illinois rule sets this SNAP amount for the federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Amended at 50 Ill. Reg. 4155, effective 2026-02-24. The end date 2026-09-30 is the end of federal fiscal year 2026, because these amounts are set per fiscal year (7 CFR 273.9(d)(6)(iii)); the rule text states no end date. No FY2027 Illinois amount has been published in the code, so the engine falls back to the federal value from 2026-10-01. Matches the federal FY2026 net income standard for one person."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.net_income_standard_hh1",
+      "kind": "parameter",
+      "title": "Illinois: maximum net monthly income standard, household of 1 (FFY2027)",
+      "unit": "cents",
+      "value": 133000,
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "source": {
+        "citation": "IDHS Manual Release #26.26 (10/01/2026), October 2026 SNAP Adjustments due to COLA",
+        "snippet": "Maximum Net Income Standards 100% FPL 1 Person $2,195 $2,660 $1,330",
+        "tier": 0,
+        "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+        "governing": [
+          {
+            "identity": "il-idhs-mr-26-26",
+            "citation": "IDHS Cash, SNAP, and Medical Manual Release #26.26 (10/01/2026)",
+            "documentType": "manual",
+            "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+            "readOnline": true,
+            "retrievedAt": "2026-10-19",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The IDHS manual release sets the amount for October 2026 issuances recorded in this rule",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30"
+          }
+        ],
+        "snippetHash": "6fe0c41e5130b848551e5a011fabdce657de5b023b6d9b6201a33f0596f38a5c",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05: the issuing agency's own notice is the primary source",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "IDHS Manual Release #26.26 (read online 2026-10-19; no stored copy, so the quoted passage is not matched against a file) says these amounts are effective with October 2026 issuances. On 2026-10-19 the ilga.gov text of 89 Ill. Adm. Code 121 still showed the FFY2026 amounts (amended at 50 Ill. Reg. 4155, effective 2026-02-24). Tier 1: not yet signed off through the rule-change flow."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.max_allotment_hh1",
+      "kind": "parameter",
+      "title": "Illinois: maximum monthly SNAP benefit, household of one (FFY2026)",
+      "unit": "cents",
+      "value": 29800,
+      "effective": {
+        "from": "2026-02-24",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "89 Ill. Adm. Code 121.64(b)",
+        "snippet": "Household Size | Amount 1 | $298",
+        "snippetHash": "978fddd5d036b19d687bef21ed488c78194be98ee3cc26e0d8914b9718a29aa2",
+        "tier": 0,
+        "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001210D00640R.html",
+        "governing": [
+          {
+            "identity": "il-89-121-ilga",
+            "citation": "89 Ill. Adm. Code 121 (121.64)",
+            "documentType": "regulation",
+            "url": "https://www.ilga.gov/commission/jcar/admincode/089/",
+            "sha256": "sha256:438b0409fe44f82e04a5b41c750893aab48381e2ced287f48b3b838c4ee2836b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The Illinois rule sets this SNAP amount for the federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Amended at 50 Ill. Reg. 4155, effective 2026-02-24. The end date 2026-09-30 is the end of federal fiscal year 2026, because these amounts are set per fiscal year (7 CFR 273.9(d)(6)(iii)); the rule text states no end date. No FY2027 Illinois amount has been published in the code, so the engine falls back to the federal value from 2026-10-01. Matches the federal FY2026 maximum allotment for one person."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.max_allotment_hh1",
+      "kind": "parameter",
+      "title": "Illinois: maximum monthly SNAP benefit, household of 1 (FFY2027)",
+      "unit": "cents",
+      "value": 30600,
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "source": {
+        "citation": "IDHS Manual Release #26.26 (10/01/2026), October 2026 SNAP Adjustments due to COLA",
+        "snippet": "Maximum SNAP Benefit Amounts 1 Person $306 2 Persons $562",
+        "tier": 0,
+        "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+        "governing": [
+          {
+            "identity": "il-idhs-mr-26-26",
+            "citation": "IDHS Cash, SNAP, and Medical Manual Release #26.26 (10/01/2026)",
+            "documentType": "manual",
+            "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+            "readOnline": true,
+            "retrievedAt": "2026-10-19",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The IDHS manual release sets the amount for October 2026 issuances recorded in this rule",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30"
+          }
+        ],
+        "snippetHash": "20281f62e54146a1076590c68736640f56cac71b5eedd014775770ba68c6029f",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05: the issuing agency's own notice is the primary source",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "IDHS Manual Release #26.26 (read online 2026-10-19; no stored copy, so the quoted passage is not matched against a file) says these amounts are effective with October 2026 issuances. On 2026-10-19 the ilga.gov text of 89 Ill. Adm. Code 121 still showed the FFY2026 amounts (amended at 50 Ill. Reg. 4155, effective 2026-02-24). Tier 1: not yet signed off through the rule-change flow."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.minimum_benefit",
+      "kind": "parameter",
+      "title": "Illinois: minimum monthly benefit for one and two person households (FFY2026)",
+      "unit": "cents",
+      "value": 2400,
+      "effective": {
+        "from": "2026-02-24",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "89 Ill. Adm. Code 121.64(c)",
+        "snippet": "All one and two-person households will receive a minimum monthly food stamp benefit amount of $24",
+        "snippetHash": "e3609aeae421a9c7fbaca842067ed21067d020f2c41e7f08dc4cdc028c2c2b55",
+        "tier": 0,
+        "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001210D00640R.html",
+        "governing": [
+          {
+            "identity": "il-89-121-ilga",
+            "citation": "89 Ill. Adm. Code 121 (121.64)",
+            "documentType": "regulation",
+            "url": "https://www.ilga.gov/commission/jcar/admincode/089/",
+            "sha256": "sha256:438b0409fe44f82e04a5b41c750893aab48381e2ced287f48b3b838c4ee2836b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The Illinois rule sets this SNAP amount for the federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Amended at 50 Ill. Reg. 4155, effective 2026-02-24. The end date 2026-09-30 is the end of federal fiscal year 2026, because these amounts are set per fiscal year (7 CFR 273.9(d)(6)(iii)); the rule text states no end date. No FY2027 Illinois amount has been published in the code, so the engine falls back to the federal value from 2026-10-01. "
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.minimum_benefit",
+      "kind": "parameter",
+      "title": "Illinois: minimum monthly benefit for 1 and 2 person households (FFY2027)",
+      "unit": "cents",
+      "value": 2500,
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "source": {
+        "citation": "IDHS Manual Release #26.26 (10/01/2026), October 2026 SNAP Adjustments due to COLA",
+        "snippet": "The minimum monthly benefit amount for 1-2 person households has increased to $25.",
+        "tier": 0,
+        "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+        "governing": [
+          {
+            "identity": "il-idhs-mr-26-26",
+            "citation": "IDHS Cash, SNAP, and Medical Manual Release #26.26 (10/01/2026)",
+            "documentType": "manual",
+            "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+            "readOnline": true,
+            "retrievedAt": "2026-10-19",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The IDHS manual release sets the amount for October 2026 issuances recorded in this rule",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30"
+          }
+        ],
+        "snippetHash": "3284607affdabcacd8d342b412f478e04751c3ab39a1ce8b06b205a6ea1a1a2f",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05: the issuing agency's own notice is the primary source",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "IDHS Manual Release #26.26 (read online 2026-10-19; no stored copy, so the quoted passage is not matched against a file) says these amounts are effective with October 2026 issuances. On 2026-10-19 the ilga.gov text of 89 Ill. Adm. Code 121 still showed the FFY2026 amounts (amended at 50 Ill. Reg. 4155, effective 2026-02-24). Tier 1: not yet signed off through the rule-change flow."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.standard_deduction_by_size",
+      "kind": "parameter",
+      "title": "Illinois: standard deduction by household size (FFY2026)",
+      "unit": "json",
+      "value": {
+        "4": 21900,
+        "5": 25700,
+        "1-3": 20500,
+        "6+": 29500
+      },
+      "effective": {
+        "from": "2026-02-24",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "89 Ill. Adm. Code 121.63(c)",
+        "snippet": "The standard deduction for a household size of one through three persons is $205. The standard deduction for a household size of four persons is $219. The standard deduction for a household size of five persons is $257. For households of six or more persons, the standard deduction is $295",
+        "snippetHash": "c86ef848d8c9a2ebda49682e6dda801d1accaa2565f0d9e9f16d3a96eb85e135",
+        "tier": 0,
+        "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001210D00630R.html",
+        "governing": [
+          {
+            "identity": "il-89-121-ilga",
+            "citation": "89 Ill. Adm. Code 121 (121.63)",
+            "documentType": "regulation",
+            "url": "https://www.ilga.gov/commission/jcar/admincode/089/",
+            "sha256": "sha256:438b0409fe44f82e04a5b41c750893aab48381e2ced287f48b3b838c4ee2836b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The Illinois rule sets this SNAP amount for the federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Amended at 50 Ill. Reg. 4155, effective 2026-02-24. The end date 2026-09-30 is the end of federal fiscal year 2026, because these amounts are set per fiscal year (7 CFR 273.9(d)(6)(iii)); the rule text states no end date. No FY2027 Illinois amount has been published in the code, so the engine falls back to the federal value from 2026-10-01. Subsection (h) reduces this deduction by $4 a month for all SNAP households under the Standard Medical Deduction Demonstration Project."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.standard_deduction_by_size",
+      "kind": "parameter",
+      "title": "Illinois: standard deduction by household size (FFY2027)",
+      "unit": "json",
+      "value": {
+        "4": 22500,
+        "5": 26400,
+        "1-3": 21300,
+        "6+": 30400
+      },
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "source": {
+        "citation": "IDHS Manual Release #26.26 (10/01/2026), October 2026 SNAP Adjustments due to COLA",
+        "snippet": "The Standard Deduction amount by SNAP household size is as follows: 1 through 3 persons $213 4 persons $225 5 persons $264 6 or more persons $304",
+        "tier": 0,
+        "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+        "governing": [
+          {
+            "identity": "il-idhs-mr-26-26",
+            "citation": "IDHS Cash, SNAP, and Medical Manual Release #26.26 (10/01/2026)",
+            "documentType": "manual",
+            "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+            "readOnline": true,
+            "retrievedAt": "2026-10-19",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The IDHS manual release sets the amount for October 2026 issuances recorded in this rule",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30"
+          }
+        ],
+        "snippetHash": "47d9c1a0fdf8a21c2aa532288bdf38b3c531b8f71e0bc8fd3f6a30af95336d9a",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05: the issuing agency's own notice is the primary source",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "IDHS Manual Release #26.26 (read online 2026-10-19; no stored copy, so the quoted passage is not matched against a file) says these amounts are effective with October 2026 issuances. On 2026-10-19 the ilga.gov text of 89 Ill. Adm. Code 121 still showed the FFY2026 amounts (amended at 50 Ill. Reg. 4155, effective 2026-02-24). Tier 1: not yet signed off through the rule-change flow."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.shelter_deduction_cap",
+      "kind": "parameter",
+      "title": "Illinois: cap on the excess shelter deduction for households without an elderly or disabled member (FFY2026)",
+      "unit": "cents",
+      "value": 74400,
+      "effective": {
+        "from": "2026-02-24",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "89 Ill. Adm. Code 121.63(e)(1)",
+        "snippet": "The shelter deduction shall not exceed $744",
+        "snippetHash": "732b6e7e0e44cf3ab2c683199ce424fac2da86394e30cf0de2870195d2ba4c68",
+        "tier": 0,
+        "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001210D00630R.html",
+        "governing": [
+          {
+            "identity": "il-89-121-ilga",
+            "citation": "89 Ill. Adm. Code 121 (121.63)",
+            "documentType": "regulation",
+            "url": "https://www.ilga.gov/commission/jcar/admincode/089/",
+            "sha256": "sha256:438b0409fe44f82e04a5b41c750893aab48381e2ced287f48b3b838c4ee2836b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The Illinois rule sets this SNAP amount for the federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Amended at 50 Ill. Reg. 4155, effective 2026-02-24. The end date 2026-09-30 is the end of federal fiscal year 2026, because these amounts are set per fiscal year (7 CFR 273.9(d)(6)(iii)); the rule text states no end date. No FY2027 Illinois amount has been published in the code, so the engine falls back to the federal value from 2026-10-01. "
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.shelter_deduction_cap",
+      "kind": "parameter",
+      "title": "Illinois: maximum excess shelter deduction (FFY2027)",
+      "unit": "cents",
+      "value": 76900,
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "source": {
+        "citation": "IDHS Manual Release #26.26 (10/01/2026), October 2026 SNAP Adjustments due to COLA",
+        "snippet": "The Maximum Excess Shelter Deduction has increased to $769.",
+        "tier": 0,
+        "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+        "governing": [
+          {
+            "identity": "il-idhs-mr-26-26",
+            "citation": "IDHS Cash, SNAP, and Medical Manual Release #26.26 (10/01/2026)",
+            "documentType": "manual",
+            "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+            "readOnline": true,
+            "retrievedAt": "2026-10-19",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The IDHS manual release sets the amount for October 2026 issuances recorded in this rule",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30"
+          }
+        ],
+        "snippetHash": "d002ee9ed86f372e74f754417ef4f80564fcf46596eb8d479baa422324e1ddbd",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05: the issuing agency's own notice is the primary source",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "IDHS Manual Release #26.26 (read online 2026-10-19; no stored copy, so the quoted passage is not matched against a file) says these amounts are effective with October 2026 issuances. On 2026-10-19 the ilga.gov text of 89 Ill. Adm. Code 121 still showed the FFY2026 amounts (amended at 50 Ill. Reg. 4155, effective 2026-02-24). Tier 1: not yet signed off through the rule-change flow."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.homeless_shelter_deduction",
+      "kind": "parameter",
+      "title": "Illinois: standard homeless shelter deduction (FFY2026)",
+      "unit": "cents",
+      "value": 19900,
+      "effective": {
+        "from": "2026-02-24",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "89 Ill. Adm. Code 121.63(f)",
+        "snippet": "The standard homeless shelter deduction is $199 a month",
+        "snippetHash": "45e54a22b875cdee25078054cfa8e3563f4d4e38474546ecdd9e90a8b22de936",
+        "tier": 0,
+        "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001210D00630R.html",
+        "governing": [
+          {
+            "identity": "il-89-121-ilga",
+            "citation": "89 Ill. Adm. Code 121 (121.63)",
+            "documentType": "regulation",
+            "url": "https://www.ilga.gov/commission/jcar/admincode/089/",
+            "sha256": "sha256:438b0409fe44f82e04a5b41c750893aab48381e2ced287f48b3b838c4ee2836b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The Illinois rule sets this SNAP amount for the federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Amended at 50 Ill. Reg. 4155, effective 2026-02-24. The end date 2026-09-30 is the end of federal fiscal year 2026, because these amounts are set per fiscal year (7 CFR 273.9(d)(6)(iii)); the rule text states no end date. No FY2027 Illinois amount has been published in the code, so the engine falls back to the federal value from 2026-10-01. The federal FY2026 figure is $198.99; Illinois rounds to $199."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.homeless_shelter_deduction",
+      "kind": "parameter",
+      "title": "Illinois: standard homeless shelter deduction (FFY2027)",
+      "unit": "cents",
+      "value": 20600,
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "source": {
+        "citation": "IDHS Manual Release #26.26 (10/01/2026), October 2026 SNAP Adjustments due to COLA",
+        "snippet": "The Homeless Shelter Standard has increased to $206.",
+        "tier": 0,
+        "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+        "governing": [
+          {
+            "identity": "il-idhs-mr-26-26",
+            "citation": "IDHS Cash, SNAP, and Medical Manual Release #26.26 (10/01/2026)",
+            "documentType": "manual",
+            "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+            "readOnline": true,
+            "retrievedAt": "2026-10-19",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The IDHS manual release sets the amount for October 2026 issuances recorded in this rule",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30"
+          }
+        ],
+        "snippetHash": "e776df09b359d6db0133040ffa4b0671d4eae8df9e74a23a99c1f4ab6f71a25c",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05: the issuing agency's own notice is the primary source",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "IDHS Manual Release #26.26 (read online 2026-10-19; no stored copy, so the quoted passage is not matched against a file) says these amounts are effective with October 2026 issuances. On 2026-10-19 the ilga.gov text of 89 Ill. Adm. Code 121 still showed the FFY2026 amounts (amended at 50 Ill. Reg. 4155, effective 2026-02-24). Tier 1: not yet signed off through the rule-change flow."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.hcsua",
+      "kind": "parameter",
+      "title": "Illinois: air conditioning/heating standard utility allowance (FFY2026)",
+      "unit": "cents",
+      "value": 54600,
+      "effective": {
+        "from": "2026-02-24",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "89 Ill. Adm. Code 121.63(g)(3)",
+        "snippet": "must use the air conditioning/heating standard allowance of $546",
+        "snippetHash": "c7384bf769f052ee20b646c8561607b34ebd98184d11ec83f1cd8014f0c228a6",
+        "tier": 0,
+        "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001210D00630R.html",
+        "governing": [
+          {
+            "identity": "il-89-121-ilga",
+            "citation": "89 Ill. Adm. Code 121 (121.63)",
+            "documentType": "regulation",
+            "url": "https://www.ilga.gov/commission/jcar/admincode/089/",
+            "sha256": "sha256:438b0409fe44f82e04a5b41c750893aab48381e2ced287f48b3b838c4ee2836b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The Illinois rule sets this SNAP amount for the federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Amended at 50 Ill. Reg. 4155, effective 2026-02-24. The end date 2026-09-30 is the end of federal fiscal year 2026, because these amounts are set per fiscal year (7 CFR 273.9(d)(6)(iii)); the rule text states no end date. No FY2027 Illinois amount has been published in the code, so the engine falls back to the federal value from 2026-10-01. Supersedes the unchecked tier-2 staging in research/rules-staging/state/IL."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.hcsua",
+      "kind": "parameter",
+      "title": "Illinois: air conditioning/heating standard utility allowance (FFY2027)",
+      "unit": "cents",
+      "value": 56500,
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "source": {
+        "citation": "IDHS Manual Release #26.26 (10/01/2026), October 2026 SNAP Adjustments due to COLA",
+        "snippet": "Air Conditioning/Heating Standard $565 Limited Utility Standard $472 Single Utility Standard $80 Telephone Standard $69",
+        "tier": 0,
+        "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+        "governing": [
+          {
+            "identity": "il-idhs-mr-26-26",
+            "citation": "IDHS Cash, SNAP, and Medical Manual Release #26.26 (10/01/2026)",
+            "documentType": "manual",
+            "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+            "readOnline": true,
+            "retrievedAt": "2026-10-19",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The IDHS manual release sets the amount for October 2026 issuances recorded in this rule",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30"
+          }
+        ],
+        "snippetHash": "e4ac28a418cdea535021c2b8cd0930256b3043ab294d2de190db5e789bcb4058",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05: the issuing agency's own notice is the primary source",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "IDHS Manual Release #26.26 (read online 2026-10-19; no stored copy, so the quoted passage is not matched against a file) says these amounts are effective with October 2026 issuances. On 2026-10-19 the ilga.gov text of 89 Ill. Adm. Code 121 still showed the FFY2026 amounts (amended at 50 Ill. Reg. 4155, effective 2026-02-24). Tier 1: not yet signed off through the rule-change flow."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.sua",
+      "kind": "parameter",
+      "title": "Illinois: limited utility standard allowance, two or more other utilities (FFY2026)",
+      "unit": "cents",
+      "value": 45700,
+      "effective": {
+        "from": "2026-02-24",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "89 Ill. Adm. Code 121.63(g)(3)",
+        "snippet": "must use the limited utility standard allowance of $457",
+        "snippetHash": "e570981e78e87c9cdafae2fd4af3cabbbd42fda33e7a706c8ce3d620d6cd5294",
+        "tier": 0,
+        "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001210D00630R.html",
+        "governing": [
+          {
+            "identity": "il-89-121-ilga",
+            "citation": "89 Ill. Adm. Code 121 (121.63)",
+            "documentType": "regulation",
+            "url": "https://www.ilga.gov/commission/jcar/admincode/089/",
+            "sha256": "sha256:438b0409fe44f82e04a5b41c750893aab48381e2ced287f48b3b838c4ee2836b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The Illinois rule sets this SNAP amount for the federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Amended at 50 Ill. Reg. 4155, effective 2026-02-24. The end date 2026-09-30 is the end of federal fiscal year 2026, because these amounts are set per fiscal year (7 CFR 273.9(d)(6)(iii)); the rule text states no end date. No FY2027 Illinois amount has been published in the code, so the engine falls back to the federal value from 2026-10-01. "
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.sua",
+      "kind": "parameter",
+      "title": "Illinois: limited utility standard allowance (FFY2027)",
+      "unit": "cents",
+      "value": 47200,
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "source": {
+        "citation": "IDHS Manual Release #26.26 (10/01/2026), October 2026 SNAP Adjustments due to COLA",
+        "snippet": "Air Conditioning/Heating Standard $565 Limited Utility Standard $472 Single Utility Standard $80 Telephone Standard $69",
+        "tier": 0,
+        "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+        "governing": [
+          {
+            "identity": "il-idhs-mr-26-26",
+            "citation": "IDHS Cash, SNAP, and Medical Manual Release #26.26 (10/01/2026)",
+            "documentType": "manual",
+            "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+            "readOnline": true,
+            "retrievedAt": "2026-10-19",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The IDHS manual release sets the amount for October 2026 issuances recorded in this rule",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30"
+          }
+        ],
+        "snippetHash": "e4ac28a418cdea535021c2b8cd0930256b3043ab294d2de190db5e789bcb4058",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05: the issuing agency's own notice is the primary source",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "IDHS Manual Release #26.26 (read online 2026-10-19; no stored copy, so the quoted passage is not matched against a file) says these amounts are effective with October 2026 issuances. On 2026-10-19 the ilga.gov text of 89 Ill. Adm. Code 121 still showed the FFY2026 amounts (amended at 50 Ill. Reg. 4155, effective 2026-02-24). Tier 1: not yet signed off through the rule-change flow."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.sua_single",
+      "kind": "parameter",
+      "title": "Illinois: single utility standard allowance (FFY2026)",
+      "unit": "cents",
+      "value": 7800,
+      "effective": {
+        "from": "2026-02-24",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "89 Ill. Adm. Code 121.63(g)(3)",
+        "snippet": "must use the single utility standard allowance of $78",
+        "snippetHash": "9628a815547b7b975cf3ebb848843cde0571f820c25f1bf10faaef863b91da7b",
+        "tier": 0,
+        "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001210D00630R.html",
+        "governing": [
+          {
+            "identity": "il-89-121-ilga",
+            "citation": "89 Ill. Adm. Code 121 (121.63)",
+            "documentType": "regulation",
+            "url": "https://www.ilga.gov/commission/jcar/admincode/089/",
+            "sha256": "sha256:438b0409fe44f82e04a5b41c750893aab48381e2ced287f48b3b838c4ee2836b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The Illinois rule sets this SNAP amount for the federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Amended at 50 Ill. Reg. 4155, effective 2026-02-24. The end date 2026-09-30 is the end of federal fiscal year 2026, because these amounts are set per fiscal year (7 CFR 273.9(d)(6)(iii)); the rule text states no end date. No FY2027 Illinois amount has been published in the code, so the engine falls back to the federal value from 2026-10-01. The engine has no single-utility tier; this value is held for reference."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.sua_single",
+      "kind": "parameter",
+      "title": "Illinois: single utility standard allowance (FFY2027)",
+      "unit": "cents",
+      "value": 8000,
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "source": {
+        "citation": "IDHS Manual Release #26.26 (10/01/2026), October 2026 SNAP Adjustments due to COLA",
+        "snippet": "Air Conditioning/Heating Standard $565 Limited Utility Standard $472 Single Utility Standard $80 Telephone Standard $69",
+        "tier": 0,
+        "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+        "governing": [
+          {
+            "identity": "il-idhs-mr-26-26",
+            "citation": "IDHS Cash, SNAP, and Medical Manual Release #26.26 (10/01/2026)",
+            "documentType": "manual",
+            "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+            "readOnline": true,
+            "retrievedAt": "2026-10-19",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The IDHS manual release sets the amount for October 2026 issuances recorded in this rule",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30"
+          }
+        ],
+        "snippetHash": "e4ac28a418cdea535021c2b8cd0930256b3043ab294d2de190db5e789bcb4058",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05: the issuing agency's own notice is the primary source",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "IDHS Manual Release #26.26 (read online 2026-10-19; no stored copy, so the quoted passage is not matched against a file) says these amounts are effective with October 2026 issuances. On 2026-10-19 the ilga.gov text of 89 Ill. Adm. Code 121 still showed the FFY2026 amounts (amended at 50 Ill. Reg. 4155, effective 2026-02-24). Tier 1: not yet signed off through the rule-change flow."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.phone_allowance",
+      "kind": "parameter",
+      "title": "Illinois: basic telephone standard allowance (FFY2026)",
+      "unit": "cents",
+      "value": 6700,
+      "effective": {
+        "from": "2026-02-24",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "89 Ill. Adm. Code 121.63(g)(3)",
+        "snippet": "the basic telephone standard allowance of $67 per month will be allowed",
+        "snippetHash": "881ac04014b1c7a9e85aee1db4b841af8e88d5e3190659dbc8e244c8521ecc85",
+        "tier": 0,
+        "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001210D00630R.html",
+        "governing": [
+          {
+            "identity": "il-89-121-ilga",
+            "citation": "89 Ill. Adm. Code 121 (121.63)",
+            "documentType": "regulation",
+            "url": "https://www.ilga.gov/commission/jcar/admincode/089/",
+            "sha256": "sha256:438b0409fe44f82e04a5b41c750893aab48381e2ced287f48b3b838c4ee2836b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The Illinois rule sets this SNAP amount for the federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Amended at 50 Ill. Reg. 4155, effective 2026-02-24. The end date 2026-09-30 is the end of federal fiscal year 2026, because these amounts are set per fiscal year (7 CFR 273.9(d)(6)(iii)); the rule text states no end date. No FY2027 Illinois amount has been published in the code, so the engine falls back to the federal value from 2026-10-01. "
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.phone_allowance",
+      "kind": "parameter",
+      "title": "Illinois: basic telephone standard allowance (FFY2027)",
+      "unit": "cents",
+      "value": 6900,
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "source": {
+        "citation": "IDHS Manual Release #26.26 (10/01/2026), October 2026 SNAP Adjustments due to COLA",
+        "snippet": "Air Conditioning/Heating Standard $565 Limited Utility Standard $472 Single Utility Standard $80 Telephone Standard $69",
+        "tier": 0,
+        "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+        "governing": [
+          {
+            "identity": "il-idhs-mr-26-26",
+            "citation": "IDHS Cash, SNAP, and Medical Manual Release #26.26 (10/01/2026)",
+            "documentType": "manual",
+            "url": "https://www.dhs.state.il.us/page.aspx?item=180098",
+            "readOnline": true,
+            "retrievedAt": "2026-10-19",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The IDHS manual release sets the amount for October 2026 issuances recorded in this rule",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30"
+          }
+        ],
+        "snippetHash": "e4ac28a418cdea535021c2b8cd0930256b3043ab294d2de190db5e789bcb4058",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05: the issuing agency's own notice is the primary source",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "IDHS Manual Release #26.26 (read online 2026-10-19; no stored copy, so the quoted passage is not matched against a file) says these amounts are effective with October 2026 issuances. On 2026-10-19 the ilga.gov text of 89 Ill. Adm. Code 121 still showed the FFY2026 amounts (amended at 50 Ill. Reg. 4155, effective 2026-02-24). Tier 1: not yet signed off through the rule-change flow."
+    },
+    {
+      "jurisdiction": "IL",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.il.liheap_route_without_elderly_disabled",
+      "kind": "parameter",
+      "title": "Illinois (stale against P.L. 119-21)",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2020-02-05",
+        "to": "2025-07-03"
+      },
+      "source": {
+        "citation": "89 Ill. Adm. Code 121.63(g)(6) (Utility costs)",
+        "snippet": "Households who receive a LIHEAP payment of $21 or more during the month of application or the preceding 12-month period shall be allowed the air conditioning/heating standard allowance",
+        "snippetHash": "f4c400695dd72889692c277579738cc9c5c76478b0a5992ee9063b17f38043cf",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/illinois/title-89/part-121",
+        "governing": [
+          {
+            "identity": "il-89-121",
+            "citation": "89 Ill. Adm. Code 121",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/illinois/title-89/part-121",
+            "sha256": "sha256:c80ad1408a671aaededfd7b281ccf2b2ee068fdd6426347eccf367347f07a25c",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-13; sign-off pending",
+            "role": "establishes_requirement",
+            "roleExplanation": "Illinois as the stored text is written"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-13; sign-off pending",
+        "verifiedAt": "2026-10-13"
+      },
+      "notes": "ACTIVE FOR THE PAST ONLY: the State text was the rule until 2025-07-03; from 2025-07-04 (P.L. 119-21 s. 10103) federal law governs and this rule ends, so it can never override the current federal rule. Since P.L. 119-21 s. 10103 (7 U.S.C. 2014(e)(6)(C)(iv)(I), stored source usc-7-2014), an energy-assistance payment qualifies a household for the heating/cooling allowance only if a member is elderly or disabled; FNS memo of 2025-08-29 says the change was effective on enactment, 2025-07-04, and CDSS ACL 25-68 (stored) quotes that date. The stored State text predates the change and still reads as if every household with the payment qualifies. Federal law governs: the resolver follows snap.sua.liheap_requires_elderly_disabled, not this rule. The State has not elected a separate allowance for these households in the stored text. The Part does not date each subsection; 2026-10-12 is the date the text was stored. Reviewer: confirm whether the State has since amended this provision. Start date 2020-02-05 is EARLIEST PROVEN, not the adoption date: it is the latest amendment date of the section (89 Ill. Adm. Code 121.63 as printed (latest amendment 2020-02-05)); the paragraph's own date is not visible in the stored text and may be earlier. "
+    }
+  ]
+}

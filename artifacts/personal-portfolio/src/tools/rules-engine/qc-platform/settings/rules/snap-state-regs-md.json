@@ -1,0 +1,149 @@
+{
+  "rules": [
+    {
+      "jurisdiction": "MD",
+      "program": "SNAP",
+      "status": "draft",
+      "id": "snap.state.md.abawd_exempt_age_min",
+      "kind": "parameter",
+      "title": "Maryland regulation: ABAWD time limit exempts individuals aged 47 or older",
+      "unit": "count",
+      "value": 47,
+      "effective": {
+        "from": "2010-11-15"
+      },
+      "source": {
+        "citation": "COMAR 07.03.17.23",
+        "snippet": "Younger than 18 years old, or 47 years old or older;",
+        "snippetHash": "a712675510d17620452dac39af5f13a95d818d790c4d22ddb2efbe54221b8ba7",
+        "tier": 0,
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.03.17.23",
+        "governing": [
+          {
+            "identity": "comar-07-03-17",
+            "citation": "COMAR 07.03.17",
+            "documentType": "regulation",
+            "url": "https://regs.maryland.gov/us/md/exec/comar/07.03.17",
+            "sha256": "sha256:9ca1480ca67fbc4663aab47aef5aed0dbc8fa797b2e853afb319a224ae3eff0d",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from regs.maryland.gov 2026-10-12",
+            "role": "establishes_requirement",
+            "roleExplanation": "The Maryland regulation states the age band of the able-bodied adult time limit as written in the 2010 amendment"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from regs.maryland.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Inert record of what COMAR 07.03.17.23 prints (last amended 2010-11-15). Federal law since P.L. 119-21 covers ages 18 to 64 (effective 2025-07-04, FNS implementation memo 2025-10-03); Maryland DHS applies it from 2025-11-01 (AT 26-09). The current value is in the 2025-11-01 rule of the same id. "
+    },
+    {
+      "jurisdiction": "MD",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.md.abawd_exempt_age_min",
+      "kind": "parameter",
+      "title": "Maryland ABAWD time limit: individuals aged 65 or older are exempt (ages 18 to 64 are covered)",
+      "unit": "count",
+      "value": 65,
+      "effective": {
+        "from": "2025-11-01"
+      },
+      "source": {
+        "citation": "Maryland DHS Action Transmittal 26-09 (H.R. 1 modifications to SNAP work requirements for ABAWDs); FNS ABAWD implementation memo, 2025-10-03",
+        "snippet": "Individuals aged 65 or older are not considered ABAWD.",
+        "snippetHash": "f151ade25928fbe5b484a530c0398dd1aa55789c49f8d98d6b488f456bf06543",
+        "tier": 0,
+        "url": "https://dhs.maryland.gov/documents/FIA/Action%20Transmittals-AT%20-%20Information%20Memo-IM/AT-IM2026/26-09%20AT%20H.R.%201%202025%20Modifications%20to%20SNAP%20Work%20Requirements%20for%20ABAWD%20combined%20new.pdf",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "md-dhs-at-26-09",
+            "citation": "Maryland DHS Action Transmittal 26-09",
+            "documentType": "notice",
+            "url": "https://dhs.maryland.gov/documents/FIA/Action%20Transmittals-AT%20-%20Information%20Memo-IM/AT-IM2026/26-09%20AT%20H.R.%201%202025%20Modifications%20to%20SNAP%20Work%20Requirements%20for%20ABAWD%20combined%20new.pdf",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The State transmittal specifies the age exception recorded in this rule.",
+            "sha256": "sha256:07b5d1b433529141ab6d521989e60e1d7154fefc3ef376e19f166b10dbf58cc3"
+          }
+        ]
+      },
+      "notes": "Maryland's COMAR text still reads 47; the federal age band changed on 2025-07-04 and Maryland applies it from 2025-11-01. Checked against Maryland DHS AT 26-09 on 2026-11-10. The transmittal's summary table and policy text say ages 65 and older are exempt; an FAQ elsewhere in the transmittal says the upper bound is 64."
+    },
+    {
+      "jurisdiction": "MD",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.md.categorical_programs",
+      "kind": "parameter",
+      "title": "Maryland programs that confer categorical eligibility (regulation text)",
+      "unit": "text",
+      "value": "TANF/MOE cash; TANF/MOE non-cash services; Temporary Disability Assistance Program (TDAP); Public Assistance to Adults (PAA); SSI",
+      "effective": {
+        "from": "2000-12-25"
+      },
+      "source": {
+        "citation": "COMAR 07.03.17.12",
+        "snippet": "Temporary Disability Assistance Program (TDAP); (4) Public Assistance to Adults (PAA); or (5) SSI benefits.",
+        "snippetHash": "7ca8f5dd7860b62cbcf73486e41799e2612743c6ffd2ceb88210cb15167748e7",
+        "tier": 0,
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.03.17.12",
+        "governing": [
+          {
+            "identity": "comar-07-03-17",
+            "citation": "COMAR 07.03.17",
+            "documentType": "regulation",
+            "url": "https://regs.maryland.gov/us/md/exec/comar/07.03.17",
+            "sha256": "sha256:9ca1480ca67fbc4663aab47aef5aed0dbc8fa797b2e853afb319a224ae3eff0d",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from regs.maryland.gov 2026-10-12",
+            "role": "establishes_requirement",
+            "roleExplanation": "The Maryland regulation lists the programs whose recipients are categorically eligible; the list is the State's own"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from regs.maryland.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Adopted 2000-12-25; no later amendment is listed. The BBCE income limit for the TANF/MOE route is in snap-state-bbce.json (FNA chart). Households must have all members receiving or authorized to receive; exclusions in .12D and .12E not encoded here."
+    },
+    {
+      "jurisdiction": "MD",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.md.liheap_route_without_elderly_disabled",
+      "kind": "parameter",
+      "title": "Maryland (stale against P.L. 119-21)",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2000-12-25",
+        "to": "2025-07-03"
+      },
+      "source": {
+        "citation": "COMAR 07.03.17.38B(3)(c)",
+        "snippet": "Receives direct or indirect assistance under the Low Income Home Energy Assistance Act of 1981",
+        "snippetHash": "c72196953156497badd57d39adfee8c40f893a64b7be1209c9508b4561158a6b",
+        "tier": 0,
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.03.17",
+        "governing": [
+          {
+            "identity": "comar-07-03-17",
+            "citation": "COMAR 07.03.17",
+            "documentType": "regulation",
+            "url": "https://regs.maryland.gov/us/md/exec/comar/07.03.17",
+            "sha256": "sha256:9ca1480ca67fbc4663aab47aef5aed0dbc8fa797b2e853afb319a224ae3eff0d",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-13; sign-off pending",
+            "role": "establishes_requirement",
+            "roleExplanation": "Maryland as the stored text is written"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-13; sign-off pending",
+        "verifiedAt": "2026-10-13"
+      },
+      "notes": "ACTIVE FOR THE PAST ONLY: the State text was the rule until 2025-07-03; from 2025-07-04 (P.L. 119-21 s. 10103) federal law governs and this rule ends, so it can never override the current federal rule. Since P.L. 119-21 s. 10103 (7 U.S.C. 2014(e)(6)(C)(iv)(I), stored source usc-7-2014), an energy-assistance payment qualifies a household for the heating/cooling allowance only if a member is elderly or disabled; FNS memo of 2025-08-29 says the change was effective on enactment, 2025-07-04, and CDSS ACL 25-68 (stored) quotes that date. The stored State text predates the change and still reads as if every household with the payment qualifies. Federal law governs: the resolver follows snap.sua.liheap_requires_elderly_disabled, not this rule. The State has not elected a separate allowance for these households in the stored text. Section .38 was adopted effective 2000-12-25 and its history lists no later amendment of paragraph B(3)(c). Reviewer: confirm whether the State has since amended this provision."
+    }
+  ]
+}

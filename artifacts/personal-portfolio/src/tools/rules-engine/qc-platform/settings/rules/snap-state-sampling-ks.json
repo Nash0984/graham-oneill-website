@@ -1,0 +1,473 @@
+{
+  "rules": [
+    {
+      "jurisdiction": "KS",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ks.sample.active_option_reduced",
+      "kind": "parameter",
+      "title": "Kansas: uses the reduced (smaller annualized) active sample under 7 CFR 275.11(b)(1)(iii)",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2024-07-01"
+      },
+      "source": {
+        "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025 (header: Updated 07/01/2024), p. 6",
+        "snippet": "Kansas has opted for the smaller annualized sample.",
+        "snippetHash": "4d1cfe9d928d338079969b7a1124996db899f495367d38da5563e9dc66f3e93c",
+        "tier": 0,
+        "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "ks-dcf-fy2025-qc-plan",
+            "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025",
+            "documentType": "state-plan",
+            "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+            "sha256": "sha256:2165cd38a80fad8fc3a0c0cc66147142723182c5534b6982145af91d52365964",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "defines_procedure",
+            "roleExplanation": "The FY 2025 plan states the Kansas sampling choice recorded in this rule (uses the reduced (smaller annualized) active sample under 7 CFR 275.11(b)(1)(iii))."
+          }
+        ]
+      },
+      "notes": "State sampling plan fact. Kansas FFY2025 plan, the only Kansas plan found; no FY2026 plan seen. Start date 2024-07-01 is the plan header date (earliest proven). Quote read through the fetch tool on 2026-10-13 and checked against the PDF text there; recheck against the PDF itself. FNS approval of the plan was not seen."
+    },
+    {
+      "jurisdiction": "KS",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ks.sample.active_minimum_annual",
+      "kind": "parameter",
+      "title": "Kansas: minimum active cases to review in the annual period",
+      "unit": "count",
+      "value": 1020,
+      "effective": {
+        "from": "2024-07-01"
+      },
+      "source": {
+        "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025 (header: Updated 07/01/2024), p. 6",
+        "snippet": "is 1020, based on an average monthly caseload of 60,000 and over.",
+        "snippetHash": "f755008fae08abf8b8ee1faeb5f0da3df61567e67bada10e7f6cb09997337de4",
+        "tier": 0,
+        "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "ks-dcf-fy2025-qc-plan",
+            "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025",
+            "documentType": "state-plan",
+            "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+            "sha256": "sha256:2165cd38a80fad8fc3a0c0cc66147142723182c5534b6982145af91d52365964",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "defines_procedure",
+            "roleExplanation": "The FY 2025 plan lists the annual active sample size recorded in this rule."
+          }
+        ]
+      },
+      "notes": "State sampling plan fact. Kansas FFY2025 plan, the only Kansas plan found; no FY2026 plan seen. Start date 2024-07-01 is the plan header date (earliest proven). Quote read through the fetch tool on 2026-10-13 and checked against the PDF text there; recheck against the PDF itself. FNS approval of the plan was not seen."
+    },
+    {
+      "jurisdiction": "KS",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ks.sample.negative_minimum_annual",
+      "kind": "parameter",
+      "title": "Kansas: minimum negative actions to review in the annual period",
+      "unit": "count",
+      "value": 680,
+      "effective": {
+        "from": "2024-07-01"
+      },
+      "source": {
+        "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025 (header: Updated 07/01/2024), p. 6",
+        "snippet": "Kansas average reviewable negative caseload is over 5,000 per month indicating a minimum sample size of 680 annually.",
+        "snippetHash": "db6b124f79f58d20c8dda9bc63b3210bc55723ab04f1f55d18c5fa57b194235c",
+        "tier": 0,
+        "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "ks-dcf-fy2025-qc-plan",
+            "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025",
+            "documentType": "state-plan",
+            "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+            "sha256": "sha256:2165cd38a80fad8fc3a0c0cc66147142723182c5534b6982145af91d52365964",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "defines_procedure",
+            "roleExplanation": "The FY 2025 plan lists the annual negative sample size recorded in this rule."
+          }
+        ]
+      },
+      "notes": "State sampling plan fact. Kansas FFY2025 plan, the only Kansas plan found; no FY2026 plan seen. Start date 2024-07-01 is the plan header date (earliest proven). Quote read through the fetch tool on 2026-10-13 and checked against the PDF text there; recheck against the PDF itself. FNS approval of the plan was not seen."
+    },
+    {
+      "jurisdiction": "KS",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ks.sample.waives_cper_precision",
+      "kind": "parameter",
+      "title": "Kansas: waives the right to challenge the precision of the CPER from the reduced active sample",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2024-07-01"
+      },
+      "source": {
+        "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025 (header: Updated 07/01/2024), p. 6",
+        "snippet": "the State waives the right to challenge the precision of the resulting CPER based on the reduced sample size.",
+        "snippetHash": "6bae9e4b7b2f9a52d3cd7c419fefc4f450fb085b3b36af53da150bc767daf2b8",
+        "tier": 0,
+        "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "ks-dcf-fy2025-qc-plan",
+            "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025",
+            "documentType": "state-plan",
+            "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+            "sha256": "sha256:2165cd38a80fad8fc3a0c0cc66147142723182c5534b6982145af91d52365964",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "defines_procedure",
+            "roleExplanation": "The FY 2025 plan states the Kansas sampling choice recorded in this rule (waives the right to challenge the precision of the CPER from the reduced active sample)."
+          }
+        ]
+      },
+      "notes": "State sampling plan fact. Kansas FFY2025 plan, the only Kansas plan found; no FY2026 plan seen. Start date 2024-07-01 is the plan header date (earliest proven). Quote read through the fetch tool on 2026-10-13 and checked against the PDF text there; recheck against the PDF itself. FNS approval of the plan was not seen."
+    },
+    {
+      "jurisdiction": "KS",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ks.sample.waives_caper_precision",
+      "kind": "parameter",
+      "title": "Kansas: waives the right to challenge the precision of the CAPER from the reduced negative sample",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2024-07-01"
+      },
+      "source": {
+        "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025 (header: Updated 07/01/2024), p. 6",
+        "snippet": "the State waives the right to challenge the precision of the resulting CAPER based on the reduced sample size.",
+        "snippetHash": "71bd662ea4fe236fb9e5d3be9220687126f5809571d38d433e9943c222c12060",
+        "tier": 0,
+        "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "ks-dcf-fy2025-qc-plan",
+            "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025",
+            "documentType": "state-plan",
+            "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+            "sha256": "sha256:2165cd38a80fad8fc3a0c0cc66147142723182c5534b6982145af91d52365964",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "defines_procedure",
+            "roleExplanation": "The FY 2025 plan states the Kansas sampling choice recorded in this rule (waives the right to challenge the precision of the CAPER from the reduced negative sample)."
+          }
+        ]
+      },
+      "notes": "State sampling plan fact. Kansas FFY2025 plan, the only Kansas plan found; no FY2026 plan seen. Start date 2024-07-01 is the plan header date (earliest proven). Quote read through the fetch tool on 2026-10-13 and checked against the PDF text there; recheck against the PDF itself. FNS approval of the plan was not seen."
+    },
+    {
+      "jurisdiction": "KS",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ks.sample.strata",
+      "kind": "parameter",
+      "title": "Kansas: selection strata",
+      "unit": "text",
+      "value": "active; negative",
+      "effective": {
+        "from": "2024-07-01"
+      },
+      "source": {
+        "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025 (header: Updated 07/01/2024), p. 2",
+        "snippet": "Cases are selected and placed into two different selection strata:",
+        "snippetHash": "8c332635b118f7e29bf19b4bcdb5cb91a4821aa5298a57ce8ead0cc461b803e3",
+        "tier": 0,
+        "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "ks-dcf-fy2025-qc-plan",
+            "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025",
+            "documentType": "state-plan",
+            "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+            "sha256": "sha256:2165cd38a80fad8fc3a0c0cc66147142723182c5534b6982145af91d52365964",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "defines_procedure",
+            "roleExplanation": "The FY 2025 plan states the Kansas sampling choice recorded in this rule (selection strata)."
+          }
+        ]
+      },
+      "notes": "State sampling plan fact. Kansas FFY2025 plan, the only Kansas plan found; no FY2026 plan seen. Start date 2024-07-01 is the plan header date (earliest proven). Quote read through the fetch tool on 2026-10-13 and checked against the PDF text there; recheck against the PDF itself. FNS approval of the plan was not seen."
+    },
+    {
+      "jurisdiction": "KS",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ks.sample.selection_method",
+      "kind": "parameter",
+      "title": "Kansas: method of sample selection",
+      "unit": "text",
+      "value": "systematic random",
+      "effective": {
+        "from": "2024-07-01"
+      },
+      "source": {
+        "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025 (header: Updated 07/01/2024), p. 2",
+        "snippet": "Kansas will use systematic random sampling in accordance with Federal regulations",
+        "snippetHash": "50ce276a2bdb11bf05b95ec51b2b6c365f088920adff68e9a26349139804b180",
+        "tier": 0,
+        "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "ks-dcf-fy2025-qc-plan",
+            "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025",
+            "documentType": "state-plan",
+            "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+            "sha256": "sha256:2165cd38a80fad8fc3a0c0cc66147142723182c5534b6982145af91d52365964",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "defines_procedure",
+            "roleExplanation": "The FY 2025 plan states the Kansas sampling choice recorded in this rule (method of sample selection)."
+          }
+        ]
+      },
+      "notes": "State sampling plan fact. Kansas FFY2025 plan, the only Kansas plan found; no FY2026 plan seen. Start date 2024-07-01 is the plan header date (earliest proven). Quote read through the fetch tool on 2026-10-13 and checked against the PDF text there; recheck against the PDF itself. FNS approval of the plan was not seen."
+    },
+    {
+      "jurisdiction": "KS",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ks.sample.random_start_source",
+      "kind": "parameter",
+      "title": "Kansas: source of random start numbers",
+      "unit": "text",
+      "value": "RANDOM.ORG",
+      "effective": {
+        "from": "2024-07-01"
+      },
+      "source": {
+        "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025 (header: Updated 07/01/2024), p. 5",
+        "snippet": "The random start numbers are generated using RANDOM.ORG - True Random Number Service.",
+        "snippetHash": "8639494aff0465f5ed3b56f41283a1b0036c14a9a820e5aaad9210343748b8eb",
+        "tier": 0,
+        "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "ks-dcf-fy2025-qc-plan",
+            "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025",
+            "documentType": "state-plan",
+            "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+            "sha256": "sha256:2165cd38a80fad8fc3a0c0cc66147142723182c5534b6982145af91d52365964",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "defines_procedure",
+            "roleExplanation": "The FY 2025 plan states the Kansas sampling choice recorded in this rule (source of random start numbers)."
+          }
+        ]
+      },
+      "notes": "State sampling plan fact. Kansas FFY2025 plan, the only Kansas plan found; no FY2026 plan seen. Start date 2024-07-01 is the plan header date (earliest proven). Quote read through the fetch tool on 2026-10-13 and checked against the PDF text there; recheck against the PDF itself. FNS approval of the plan was not seen."
+    },
+    {
+      "jurisdiction": "KS",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ks.sample.active_frame_system",
+      "kind": "parameter",
+      "title": "Kansas: system the active sample frame is built from",
+      "unit": "text",
+      "value": "KEES (Kansas Eligibility Enforcement System)",
+      "effective": {
+        "from": "2024-07-01"
+      },
+      "source": {
+        "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025 (header: Updated 07/01/2024), p. 3",
+        "snippet": "The sample frame is constructed based on food assistance case data stored in the Kansas Eligibility Enforcement System",
+        "snippetHash": "151e71fa18dd1a29bab876e72b4dfc5e2f2cd90eaf055174241967ebee5cabec",
+        "tier": 0,
+        "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "ks-dcf-fy2025-qc-plan",
+            "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025",
+            "documentType": "state-plan",
+            "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+            "sha256": "sha256:2165cd38a80fad8fc3a0c0cc66147142723182c5534b6982145af91d52365964",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "defines_procedure",
+            "roleExplanation": "The FY 2025 plan states the Kansas sampling choice recorded in this rule (system the active sample frame is built from)."
+          }
+        ]
+      },
+      "notes": "State sampling plan fact. Kansas FFY2025 plan, the only Kansas plan found; no FY2026 plan seen. Start date 2024-07-01 is the plan header date (earliest proven). Quote read through the fetch tool on 2026-10-13 and checked against the PDF text there; recheck against the PDF itself. FNS approval of the plan was not seen."
+    },
+    {
+      "jurisdiction": "KS",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ks.sample.reselected_case_reviewed_each_time",
+      "kind": "parameter",
+      "title": "Kansas: a household selected more than once in the year is reviewed each time (active cases)",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2024-07-01"
+      },
+      "source": {
+        "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025 (header: Updated 07/01/2024), p. 3",
+        "snippet": "Households selected more than once during the year will be reviewed in each instance",
+        "snippetHash": "1c185de2c955acb0a3bb6d5f48f24a0d8eb2a2965df519fb9a097d58eb265ac0",
+        "tier": 0,
+        "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "ks-dcf-fy2025-qc-plan",
+            "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025",
+            "documentType": "state-plan",
+            "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+            "sha256": "sha256:2165cd38a80fad8fc3a0c0cc66147142723182c5534b6982145af91d52365964",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "defines_procedure",
+            "roleExplanation": "The plan states this under its active cases and cites Section 3221 of FNS Handbook 311. It is silent on negative actions."
+          }
+        ]
+      },
+      "notes": "State sampling plan fact. Kansas FFY2025 plan, the only Kansas plan found; no FY2026 plan seen. Start date 2024-07-01 is the plan header date (earliest proven). Quote read through the fetch tool on 2026-10-13 and checked against the PDF text there; recheck against the PDF itself. FNS approval of the plan was not seen.",
+      "floorId": "qc.sample.reselected_case_reviewed_each_time"
+    },
+    {
+      "jurisdiction": "KS",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ks.sample.review_completion_days",
+      "kind": "parameter",
+      "title": "Kansas: days within which 100% of selected reviews are assured complete",
+      "unit": "days",
+      "value": 115,
+      "effective": {
+        "from": "2024-07-01"
+      },
+      "source": {
+        "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025 (header: Updated 07/01/2024), p. 2",
+        "snippet": "within one hundred fifteen (115) days.",
+        "snippetHash": "398ef515c79693f976fa4e1089afaab22b2dca5004c8437280ac8633681055d3",
+        "tier": 0,
+        "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "ks-dcf-fy2025-qc-plan",
+            "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025",
+            "documentType": "state-plan",
+            "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+            "sha256": "sha256:2165cd38a80fad8fc3a0c0cc66147142723182c5534b6982145af91d52365964",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "defines_procedure",
+            "roleExplanation": "The FY 2025 plan provides this review completion commitment."
+          }
+        ]
+      },
+      "notes": "State sampling plan fact. Kansas FFY2025 plan, the only Kansas plan found; no FY2026 plan seen. Start date 2024-07-01 is the plan header date (earliest proven). Quote read through the fetch tool on 2026-10-13 and checked against the PDF text there; recheck against the PDF itself. FNS approval of the plan was not seen."
+    },
+    {
+      "jurisdiction": "KS",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ks.sample.frame_retention_months",
+      "kind": "parameter",
+      "title": "Kansas: minimum retention of universe and sample frame documents (three years)",
+      "unit": "months",
+      "value": 36,
+      "effective": {
+        "from": "2024-07-01"
+      },
+      "source": {
+        "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025 (header: Updated 07/01/2024), p. 2",
+        "snippet": "Kansas will retain all supporting documents regarding universe and sample frame information for a minimum of three years.",
+        "snippetHash": "2ee857d7a56adfcb9b00e9d046dcdab24e5c84cef5b425aaa2eae0a067b0b4f7",
+        "tier": 0,
+        "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "ks-dcf-fy2025-qc-plan",
+            "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025",
+            "documentType": "state-plan",
+            "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+            "sha256": "sha256:2165cd38a80fad8fc3a0c0cc66147142723182c5534b6982145af91d52365964",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "defines_procedure",
+            "roleExplanation": "The FY 2025 plan sets the stated document-retention minimum."
+          }
+        ]
+      },
+      "notes": "State sampling plan fact. Kansas FFY2025 plan, the only Kansas plan found; no FY2026 plan seen. Start date 2024-07-01 is the plan header date (earliest proven). Quote read through the fetch tool on 2026-10-13 and checked against the PDF text there; recheck against the PDF itself. FNS approval of the plan was not seen."
+    },
+    {
+      "jurisdiction": "KS",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ks.sample.frame_report_days",
+      "kind": "parameter",
+      "title": "Kansas: days after sample selection to send the FR300 and FR301 universe reports to the FNS regional office",
+      "unit": "days",
+      "value": 10,
+      "effective": {
+        "from": "2024-07-01"
+      },
+      "source": {
+        "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025 (header: Updated 07/01/2024), p. 5",
+        "snippet": "within 10 days of sample selection.",
+        "snippetHash": "c9634111d9de404d69265d0c2d83593145cdecd05d66c75652dd7443a0b192e3",
+        "tier": 0,
+        "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "ks-dcf-fy2025-qc-plan",
+            "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025",
+            "documentType": "state-plan",
+            "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+            "sha256": "sha256:2165cd38a80fad8fc3a0c0cc66147142723182c5534b6982145af91d52365964",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "defines_procedure",
+            "roleExplanation": "The FY 2025 plan sets the report-submission deadline recorded in this rule."
+          }
+        ]
+      },
+      "notes": "State sampling plan fact. Kansas FFY2025 plan, the only Kansas plan found; no FY2026 plan seen. Start date 2024-07-01 is the plan header date (earliest proven). Quote read through the fetch tool on 2026-10-13 and checked against the PDF text there; recheck against the PDF itself. FNS approval of the plan was not seen."
+    }
+  ]
+}
