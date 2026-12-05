@@ -100,7 +100,7 @@ function TermEntry({ term, jurisdiction, asOf, level = 3 }: { term: Term; jurisd
   return (
     <article className="glossary-term" aria-labelledby={headingId} data-testid={`term-${term.id}`}>
       <Heading id={headingId} lang={term.nameLang === 'en' ? undefined : term.nameLang}>{term.name}</Heading>
-      <p className="glossary-meta">{programLabel(term.program)} · {jurisdictionName(term.jurisdiction)}</p>
+      <p className="glossary-meta">{programLabel(term.program)}, {jurisdictionName(term.jurisdiction)}</p>
       <p className="glossary-say">
         <span className="glossary-label">{term.isStyle ? 'Use instead' : 'Say'}</span>{' '}
         <q className="glossary-plain">{term.isStyle ? term.plainWord : term.plainTerm}</q>{' '}
@@ -243,7 +243,7 @@ function Lookup({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
   if (found.terms.length === 0) {
     results = (
       <div className="glossary-empty" data-testid="text-no-match">
-        <h2>No term matches “{query.trim()}”{filtered ? ' with these choices' : ''}</h2>
+        <h2>No term matches "{query.trim()}"{filtered ? ' with these choices' : ''}</h2>
         {hint && <p>{hint}</p>}
         <p>Try one word, such as income, hearing or savings, a program name such as SNAP or WIC, or a citation such as 7 CFR 273.2.</p>
         {filtered && <p><button type="button" className="glossary-text-button" onClick={reset}>Show every jurisdiction and program</button></p>}
@@ -341,7 +341,7 @@ function verdict(report: Report): { tone: string; text: string } {
 
 const READING_SCORE: Record<Language, { name: string; target: string }> = {
   en: { name: 'Reading grade', target: 'target 6.0 or lower' },
-  es: { name: 'Fernández Huerta score', target: 'target 60 or higher' },
+  es: { name: 'Fernandez Huerta score', target: 'target 60 or higher' },
 };
 const score = (value: number, language: Language) => (language === 'es' && value > SPANISH_SCORE_CAP ? `${SPANISH_SCORE_CAP}+` : value.toFixed(ONE_DECIMAL));
 
@@ -577,23 +577,23 @@ export default function PlainLanguagePublicBenefitsGlossary() {
         <h3>Use it with clients</h3>
         <ul>
           <li>Look up a word from a letter to find what it means in plain words and which rule it comes from.</li>
-          <li>Pick a jurisdiction to see its own programs first, such as Pennsylvania’s Working Pennsylvanians Tax Credit or Puerto Rico’s Nutrition Assistance Program.</li>
+          <li>Pick a jurisdiction to see its own programs first, such as Pennsylvania's Working Pennsylvanians Tax Credit or Puerto Rico's Nutrition Assistance Program.</li>
         </ul>
         <h3>For agency staff who write notices and screens</h3>
         <ul>
           <li>Paste a draft into Check text. It flags hard words, passive voice and terms not used in the jurisdiction picked, and gives a plain fix with its source.</li>
           <li>Paste the text you are rewriting under Compare to catch a number, date or citation the new text drops.</li>
           <li>Pick the date the text takes effect. A rule value that is not verified for that date is flagged, and no value is shown for it.</li>
-          <li>Look up a jurisdiction’s benefit system by name, such as Pennsylvania’s eCIS, in the State Benefit Systems group under How agencies work. Terms for technology, procurement, budget and audit, and data matching sit beside them.</li>
+          <li>Look up a jurisdiction's benefit system by name, such as Pennsylvania's eCIS, in the State Benefit Systems group under How agencies work. Terms for technology, procurement, budget and audit, and data matching sit beside them.</li>
         </ul>
         <h3>How the results are worked out</h3>
         <ul>
-          <li>English text is scored with the Flesch-Kincaid grade level, with a target of grade 6.0 or lower. Spanish text uses the Fernández Huerta score, with a target of 60 or higher.</li>
+          <li>English text is scored with the Flesch-Kincaid grade level, with a target of grade 6.0 or lower. Spanish text uses the Fernandez Huerta score, with a target of 60 or higher.</li>
           <li>Rule values, such as the poverty guidelines or the Medicaid work hours, are worked out for the date picked. The $580 monthly amount is the federal minimum wage times 80 hours.</li>
-          <li>Search ranks a match in the term’s name first, then its other names, its plain wording, its citations and its meaning.</li>
+          <li>Search ranks a match in the term's name first, then its other names, its plain wording, its citations and its meaning.</li>
           <li>The {plural(TERMS.length, 'term', 'terms')} shown are the ones written for residents. Staff-only reporting terms stay out of the lookup; the checker still knows them.</li>
-          <li>General information, not legal advice. Check the linked source and the agency’s own rules.</li>
-          <li>Nothing you type is sent. Tests check every term’s source link, reading level and fingerprint against version {VERSION}.</li>
+          <li>General information, not legal advice. Check the linked source and the agency's own rules.</li>
+          <li>Nothing you type is sent. Tests check every term's source link, reading level and fingerprint against version {VERSION}.</li>
         </ul>
       </ToolAbout>
     </div>

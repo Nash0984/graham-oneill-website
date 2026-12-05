@@ -178,14 +178,14 @@ export default function Results({ household: input, who, headingRef, isSample, c
           <div data-testid="row-eitc"><dt>Earned Income Tax Credit</dt><dd>{money(tax.eitcCents)}</dd></div>
           <div data-testid="row-child-credit"><dt>Child Tax Credit paid as a refund</dt><dd>{money(tax.refundableChildCreditCents)}</dd></div>
           <div data-testid="row-withheld"><dt>Federal tax taken out</dt><dd>{money(tax.withheldCents)}</dd></div>
-          {tax.taxOwedCents > 0 && <div data-testid="row-tax-left"><dt>Income tax still due</dt><dd>−{money(tax.taxOwedCents)}</dd></div>}
+          {tax.taxOwedCents > 0 && <div data-testid="row-tax-left"><dt>Income tax still due</dt><dd>-{money(tax.taxOwedCents)}</dd></div>}
         </dl>
         <Tip summary="How is this worked out?" testId="tip-refund" onOpen={() => { setChartOpen(true); }}>
           <p>
             This follows the 2026 federal tax rules for W-2 wages. It is an estimate. The IRS decides the refund.
             {tax.childCreditUsedCents > 0 ? childCreditCovers(tax.childCreditUsedCents, tax.taxCents) : ''}
           </p>
-          <LinesTable caption="Lines of the family’s federal return" lines={tax.lines} />
+          <LinesTable caption="Lines of the family's federal return" lines={tax.lines} />
           <h2 className="screener-tip-heading" id="pay-levels">At other levels of pay</h2>
           {isSample && (
             <div className="screener-samples" role="group" aria-labelledby="pay-levels">

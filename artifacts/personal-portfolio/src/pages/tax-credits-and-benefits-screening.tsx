@@ -406,7 +406,7 @@ export default function TaxCreditsAndBenefitsScreening() {
   useEffect(() => {
     baseTitle.current ??= document.title;
     const name = question?.title ?? (screen === 'results' ? 'Results' : null);
-    document.title = name ? `${hasErrors ? 'Error: ' : ''}${name} – ${baseTitle.current}` : baseTitle.current;
+    document.title = name ? `${hasErrors ? 'Error: ' : ''}${name} | ${baseTitle.current}` : baseTitle.current;
   }, [question, screen, hasErrors]);
 
   const setText = (field: AmountKey, text: string) => { setAnswers((current) => ({ ...current, texts: { ...current.texts, [field]: text } })); };
@@ -542,7 +542,7 @@ export default function TaxCreditsAndBenefitsScreening() {
         )}
 
         {screen === 'results' && results && (
-          <Suspense fallback={<p className="screener-loading" role="status">Working out the result…</p>}>
+          <Suspense fallback={<p className="screener-loading" role="status">Working out the result...</p>}>
             <Results
               household={results}
               who={evaluationFrom(answers.household)}
@@ -582,9 +582,9 @@ export default function TaxCreditsAndBenefitsScreening() {
             same visit, and built the consent steps. This tool walks that visit with the rules behind each figure.
           </p>
           <ul>
-            <li>The return follows Rev. Proc. 2025-32 and the Form 1040 tables for tax year {SAMPLE_FAMILY.taxYear}. Each line links to its source under “How is this worked out?”</li>
+            <li>The return follows Rev. Proc. 2025-32 and the Form 1040 tables for tax year {SAMPLE_FAMILY.taxYear}. Each line links to its source under "How is this worked out?"</li>
             <li>The SNAP screen runs the same calculation code as my SNAP quality control review platform, copied without changes.</li>
-            <li>Tests check the page’s figures against answers worked by hand for 11 households.</li>
+            <li>Tests check the page's figures against answers worked by hand for 11 households.</li>
             <li>The family is fictional. Nothing you type is sent. It stays in this browser tab until the tab is closed.</li>
           </ul>
         </ToolAbout>
@@ -601,7 +601,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
         <p className="lede">See what a family may get back at tax time, who counts for each credit, and whether they may get Supplemental Nutrition Assistance Program (SNAP) benefits.</p>
       </header>
-      <p>5 questions. Have their W-2s, rent and each person’s age at hand.</p>
+      <p>5 questions. Have their W-2s, rent and each person's age at hand.</p>
       <p className="screener-start-actions">
         <button type="button" className="screener-primary" onClick={onStart}>Run the screening</button>
         <button type="button" className="screener-link-button" onClick={onSample} data-testid="button-wages-2220000">See an example family</button>

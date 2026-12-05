@@ -128,7 +128,7 @@ function modelForm() {
 <h2 id="model-title">${escape(MODEL_FORM.title)}</h2>
 <p><strong>${escape(MODEL_FORM.note)}</strong></p>
 <div class="two">
-<label>Person’s name <input type="text" name="person" autocomplete="off"></label>
+<label>Person's name <input type="text" name="person" autocomplete="off"></label>
 <label>Case number, if known <input type="text" name="case" autocomplete="off"></label>
 </div>
 <fieldset class="choices"><legend>${escape(MODEL_FORM.question)}</legend>
@@ -174,7 +174,7 @@ function letterSection() {
 <p>${escape(LETTER.intro)} Delete the sentence for a program that does not apply.</p>
 <div class="letter">
 ${body}
-<p>Person’s name: ________________ Case number, if known: ________________</p>
+<p>Person's name: ________________ Case number, if known: ________________</p>
 <p>Signature: ________________ Printed name and title: ________________ Phone: ________________ Date: ________</p>
 </div>`;
 }
@@ -207,7 +207,7 @@ export function offlinePage() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Medical exemption form checker | Graham O’Neill</title>
+<title>Medical exemption form checker | Graham O'Neill</title>
 <meta name="description" content="See whether a person needs a SNAP or Medicaid medical exemption form, check a form against the federal work rules, and print a model form. Works offline.">
 <style>${STYLES}</style>
 </head>
@@ -224,7 +224,7 @@ ${CHECKS.map(checkSection).join('\n')}
 ${needForm()}
 ${letterSection()}
 <h2 id="model-form">See a model form</h2>
-<p>This is a model form an agency could use. Agencies decide which forms they take, so ask your worker before you use it. Fill it in here or by hand, then print it with your browser’s Print command. Printing prints the form only. Nothing you type is saved or sent.</p>
+<p>This is a model form an agency could use. Agencies decide which forms they take, so ask your worker before you use it. Fill it in here or by hand, then print it with your browser's Print command. Printing prints the form only. Nothing you type is saved or sent.</p>
 ${modelForm()}
 <details>
 <summary>Why each field is there</summary>

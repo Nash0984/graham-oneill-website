@@ -18,7 +18,7 @@ export const video = {
     // A state's own benefit system is one of the newer terms, in its own State Benefit Systems group.
     await page.getByRole('searchbox').fill('');
     await r.type(page.getByRole('searchbox'), 'eCIS');
-    await r.say('A state’s own benefit system, in plain words');
+    await r.say('A state\'s own benefit system, in plain words');
     await r.show(page.getByRole('region', { name: 'Best matches first' }));
     await r.pause(4000);
     await r.toTop();

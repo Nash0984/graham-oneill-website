@@ -38,11 +38,11 @@
       "id": "signers",
       "name": "Who can sign",
       "paragraph": "(c)(2)(iii)",
-      "rule": "A “physician, physician’s assistant, nurse, nurse practitioner, designated representative of the physician’s office, a licensed or certified psychologist, a social worker, or any other medical personnel the State agency determines appropriate.” An agency can add signers to this list.",
-      "plain": "Doctors, nurses, physician assistants, nurse practitioners and staff from the doctor’s office can sign. So can psychologists and social workers. A statement from any of them counts. An agency can add more people.",
+      "rule": "A \"physician, physician's assistant, nurse, nurse practitioner, designated representative of the physician's office, a licensed or certified psychologist, a social worker, or any other medical personnel the State agency determines appropriate.\" An agency can add signers to this list.",
+      "plain": "Doctors, nurses, physician assistants, nurse practitioners and staff from the doctor's office can sign. So can psychologists and social workers. A statement from any of them counts. An agency can add more people.",
       "ask": {
         "question": "Who does the form say can sign it?",
-        "hint": "Tick each one the form names. Look for a line such as “To be completed by.”",
+        "hint": "Tick each one the form names. Look for a line such as \"To be completed by.\"",
         "type": "checkbox",
         "answers": [
           {
@@ -67,7 +67,7 @@
           },
           {
             "id": "doctors-office",
-            "label": "Someone from the doctor’s office",
+            "label": "Someone from the doctor's office",
             "required": true
           },
           {
@@ -108,11 +108,11 @@
       "id": "diagnosis",
       "name": "Diagnosis",
       "paragraph": "(c)(2)(iii)",
-      "rule": "The statement says only that the person “is physically or mentally unfit for employment.” It asks for no diagnosis.",
-      "plain": "The doctor or other signer only says the person can’t work.",
+      "rule": "The statement says only that the person \"is physically or mentally unfit for employment.\" It asks for no diagnosis.",
+      "plain": "The doctor or other signer only says the person can't work.",
       "ask": {
         "question": "Does the form ask for a diagnosis?",
-        "hint": "Look for diagnosis, condition, prognosis or a medical code. If the form doesn’t say it’s optional, pick the first answer.",
+        "hint": "Look for diagnosis, condition, prognosis or a medical code. If the form doesn't say it's optional, pick the first answer.",
         "type": "radio",
         "answers": [
           {
@@ -150,7 +150,7 @@
       "id": "question",
       "name": "The question",
       "paragraph": "(c)(2)",
-      "rule": "Whether the person is “physically or mentally unfit for employment.”",
+      "rule": "Whether the person is \"physically or mentally unfit for employment.\"",
       "plain": "The rule asks one thing: is the person unfit for work?",
       "ask": {
         "question": "What does the form ask the doctor or nurse to decide?",
@@ -196,13 +196,13 @@
     },
     {
       "id": "obvious",
-      "name": "No form when it’s clear",
+      "name": "No form when it's clear",
       "paragraph": "(c)(2)(ii)",
-      "rule": "A person who “is obviously mentally or physically unfit for employment as determined by the State agency” needs no statement. A statement comes in only “if the unfitness is not obvious.”",
-      "plain": "If it’s clear a person can’t work, the agency can exempt them without any form.",
+      "rule": "A person who \"is obviously mentally or physically unfit for employment as determined by the State agency\" needs no statement. A statement comes in only \"if the unfitness is not obvious.\"",
+      "plain": "If it's clear a person can't work, the agency can exempt them without any form.",
       "ask": {
-        "question": "Does the form say no form is needed when it’s clear the person can’t work?",
-        "hint": "Look near the top or in the instructions for words such as “obvious” or “clear.”",
+        "question": "Does the form say no form is needed when it's clear the person can't work?",
+        "hint": "Look near the top or in the instructions for words such as \"obvious\" or \"clear.\"",
         "type": "radio",
         "answers": [
           {
@@ -213,7 +213,7 @@
           },
           {
             "id": "no",
-            "label": "No, it doesn’t say that",
+            "label": "No, it doesn't say that",
             "status": "leaves-out",
             "finding": "The form does not say a clear case needs no form."
           },
@@ -234,11 +234,11 @@
       "id": "records-first",
       "name": "Agency records first",
       "paragraph": "(l)",
-      "rule": "When an exception is questionable, the agency “must first attempt to verify exception status using information available to the State agency … before requiring individuals provide documentary evidence.”",
+      "rule": "When an exception is questionable, the agency \"must first attempt to verify exception status using information available to the State agency ... before requiring individuals provide documentary evidence.\"",
       "plain": "Before it asks for papers, the agency must first check the records it already has.",
       "ask": {
         "question": "Does the form say to send proof before the agency checks its own records?",
-        "hint": "Look for a line such as “You must send this form and proof to get an exemption.”",
+        "hint": "Look for a line such as \"You must send this form and proof to get an exemption.\"",
         "type": "radio",
         "answers": [
           {
@@ -269,7 +269,7 @@
       "medicaid": {
         "paragraph": "(f)(1)",
         "source": "medicaidVerify",
-        "rule": "The agency “must attempt to verify” that a person is medically frail “using reliable information available to the State, including claim(s) relevant to the individual that have been adjudicated in the preceding 12 months … and encounter data.” Before January 1, 2028, if no reliable information is available, the agency “may require documentation or accept a statement … under penalty of perjury.”",
+        "rule": "The agency \"must attempt to verify\" that a person is medically frail \"using reliable information available to the State, including claim(s) relevant to the individual that have been adjudicated in the preceding 12 months ... and encounter data.\" Before January 1, 2028, if no reliable information is available, the agency \"may require documentation or accept a statement ... under penalty of perjury.\"",
         "plain": "For Medicaid, the State must first check the records it already has, such as claims from the past year. Only if those do not settle it may it ask for papers or a signed statement."
       }
     },
@@ -277,7 +277,7 @@
       "id": "release",
       "name": "Medical records release",
       "paragraph": "(c)(2)",
-      "rule": "The statement says only that the person “is physically or mentally unfit for employment.” It asks for no records release.",
+      "rule": "The statement says only that the person \"is physically or mentally unfit for employment.\" It asks for no records release.",
       "plain": "The rule does not ask the person to let the agency see their medical records.",
       "ask": {
         "question": "Does the form ask the person to sign a release of their medical records?",
@@ -292,7 +292,7 @@
           },
           {
             "id": "same-page",
-            "label": "Yes, on the same page, but it doesn’t say they must sign it",
+            "label": "Yes, on the same page, but it doesn't say they must sign it",
             "status": "mixed",
             "finding": "The form puts a medical records release on the same page."
           },
@@ -323,8 +323,8 @@
       "programs": [
         "medicaid"
       ],
-      "rule": "A person is medically frail or has special medical needs if a “physical, mental, or other behavioral health condition significantly impairs the individual's ability to comply with the community engagement requirement” and the person is blind or disabled, has a substance use disorder, has a disabling mental disorder, has a physical, intellectual, or developmental disability that significantly impairs one or more activities of daily living, or has a serious or complex medical condition.",
-      "plain": "A person with a serious health problem may not have to meet Medicaid’s work rule. The problem must limit their work a lot. They must also be in one of five groups, such as having a disabling mental disorder. A substance use disorder does not count after 5 years of recovery.",
+      "rule": "A person is medically frail or has special medical needs if a \"physical, mental, or other behavioral health condition significantly impairs the individual's ability to comply with the community engagement requirement\" and the person is blind or disabled, has a substance use disorder, has a disabling mental disorder, has a physical, intellectual, or developmental disability that significantly impairs one or more activities of daily living, or has a serious or complex medical condition.",
+      "plain": "A person with a serious health problem may not have to meet Medicaid's work rule. The problem must limit their work a lot. They must also be in one of five groups, such as having a disabling mental disorder. A substance use disorder does not count after 5 years of recovery.",
       "ask": {
         "question": "How does the form ask about medical frailty?",
         "hint": "Look for the five groups, a list of diagnoses, or questions about job tasks.",
@@ -366,11 +366,11 @@
       "programs": [
         "medicaid"
       ],
-      "rule": "“If an individual does not have a disease, diagnosis, disorder, or health condition on this list, the State must have reasonable processes and criteria in place for such individual to request consideration for the exclusion.”",
-      "plain": "A State keeps a list of health conditions that count. If a person’s condition is not on it, the State must still give a way to ask.",
+      "rule": "\"If an individual does not have a disease, diagnosis, disorder, or health condition on this list, the State must have reasonable processes and criteria in place for such individual to request consideration for the exclusion.\"",
+      "plain": "A State keeps a list of health conditions that count. If a person's condition is not on it, the State must still give a way to ask.",
       "ask": {
         "question": "If the form uses a list of conditions, does it say how to ask when a condition is not on the list?",
-        "hint": "Look near the list for a line such as “If your condition is not listed.”",
+        "hint": "Look near the list for a line such as \"If your condition is not listed.\"",
         "type": "radio",
         "answers": [
           {
@@ -404,7 +404,7 @@
   ],
   "modelForm": {
     "title": "Medical statement for the SNAP and Medicaid work rules",
-    "note": "You may not need this form. If it’s clear you can’t work, or our records already show it, we may not need it. Ask your worker first.",
+    "note": "You may not need this form. If it's clear you can't work, or our records already show it, we may not need it. Ask your worker first.",
     "question": "Is this person physically or mentally unfit for employment? This means a health problem keeps them from working. It can be short or long term.",
     "durations": [
       "Less than 1 month",
@@ -415,7 +415,7 @@
       "Not sure"
     ],
     "conditionHint": "You may describe the condition or limits. A diagnosis is not required.",
-    "frailQuestion": "Only if the person also needs a Medicaid answer. Does the person have any of these, and does it make it hard to meet Medicaid’s work rule?",
+    "frailQuestion": "Only if the person also needs a Medicaid answer. Does the person have any of these, and does it make it hard to meet Medicaid's work rule?",
     "frailCategories": [
       "Blind or disabled (as defined in section 1614 of the Social Security Act)",
       "A substance use disorder, unless the person has been in recovery for 5 or more years",
@@ -428,7 +428,7 @@
       "Physician assistant",
       "Nurse",
       "Nurse practitioner",
-      "Someone from the doctor’s office",
+      "Someone from the doctor's office",
       "Licensed or certified psychologist",
       "Social worker"
     ],
@@ -436,7 +436,7 @@
     "why": [
       {
         "field": "Note at the top",
-        "reason": "The rule puts obvious unfitness, disability benefits and the agency’s own records ahead of any form.",
+        "reason": "The rule puts obvious unfitness, disability benefits and the agency's own records ahead of any form.",
         "source": "rule",
         "detail": "(c)(2)(i), (c)(2)(ii) and (l)"
       },
@@ -452,19 +452,19 @@
       },
       {
         "field": "Condition, optional",
-        "reason": "The rule doesn’t ask for a diagnosis. It asks for a statement that the person is unfit for employment.",
+        "reason": "The rule doesn't ask for a diagnosis. It asks for a statement that the person is unfit for employment.",
         "source": "rule",
         "detail": "(c)(2)(iii)"
       },
       {
         "field": "Medicaid line, optional",
-        "reason": "One visit can answer both programs. The five categories come from the statute, which says “including,” so its list is not complete. Medicaid’s rule also asks that the condition significantly limits the person’s ability to meet the work rule.",
+        "reason": "One visit can answer both programs. The five categories come from the statute, which says \"including,\" so its list is not complete. Medicaid's rule also asks that the condition significantly limits the person's ability to meet the work rule.",
         "source": "frailRule",
         "detail": "(c)(5)"
       },
       {
         "field": "Who is signing",
-        "reason": "The rule’s seven types, never fewer. The rule lets an agency add more.",
+        "reason": "The rule's seven types, never fewer. The rule lets an agency add more.",
         "source": "rule",
         "detail": "(c)(2)(iii)"
       },
@@ -477,8 +477,8 @@
     ],
     "leaveOff": [
       "A required diagnosis or prognosis.",
-      "A signer list shorter than the rule’s.",
-      "Hour-by-hour grids for sitting, standing and lifting. They test job tasks, which the rule doesn’t ask about.",
+      "A signer list shorter than the rule's.",
+      "Hour-by-hour grids for sitting, standing and lifting. They test job tasks, which the rule doesn't ask about.",
       "Any line telling the person to send proof before the agency has checked its own records.",
       "A medical records release on the same page. If an agency needs one, it belongs on its own page."
     ]
@@ -487,7 +487,7 @@
     {
       "id": "applicant",
       "who": "I get SNAP or Medicaid, and I was asked for this form",
-      "answer": "You may not need it. If it’s clear you can’t work, or the agency’s records already show it, you may not need one. Ask your worker first. If you do need one, the SNAP rule lets a doctor, nurse, nurse practitioner, physician assistant, someone from the doctor’s office, psychologist or social worker sign it. The federal rules do not make them write your diagnosis, but your agency’s form might. Your agency decides which forms it takes.",
+      "answer": "You may not need it. If it's clear you can't work, or the agency's records already show it, you may not need one. Ask your worker first. If you do need one, the SNAP rule lets a doctor, nurse, nurse practitioner, physician assistant, someone from the doctor's office, psychologist or social worker sign it. The federal rules do not make them write your diagnosis, but your agency's form might. Your agency decides which forms it takes.",
       "link": "Find out if you need a form",
       "target": "need"
     },
@@ -500,7 +500,7 @@
     },
     {
       "id": "agency",
-      "who": "I write or review my agency’s form",
+      "who": "I write or review my agency's form",
       "answer": "Check your form one part at a time, for SNAP, Medicaid or both. The review shows where it asks for more than the federal rules or leaves something out. Then compare it with the model form, which asks only what the rules ask.",
       "link": "Check your form",
       "target": "check"
@@ -508,7 +508,7 @@
     {
       "id": "paperwork",
       "who": "I work to cut paperwork under H.R. 1",
-      "answer": "This shows the federal minimum for a medical exemption, with the rule’s words and a link for each part. Check a form against it to see where the form asks for more than that minimum. A State may choose to ask for more. You can print the review. You can also save the whole checker as one file and use it with no internet.",
+      "answer": "This shows the federal minimum for a medical exemption, with the rule's words and a link for each part. Check a form against it to see where the form asks for more than that minimum. A State may choose to ask for more. You can print the review. You can also save the whole checker as one file and use it with no internet.",
       "link": "Check a form",
       "target": "check"
     }
@@ -529,11 +529,11 @@
     },
     {
       "term": "Unfit for employment",
-      "meaning": "The rule’s words for not able to work. It is a lower bar than disability."
+      "meaning": "The rule's words for not able to work. It is a lower bar than disability."
     },
     {
       "term": "Medically frail",
-      "meaning": "Medicaid’s words for people with serious health needs, such as a disability or a substance use disorder. They do not have to meet Medicaid’s new work rule.",
+      "meaning": "Medicaid's words for people with serious health needs, such as a disability or a substance use disorder. They do not have to meet Medicaid's new work rule.",
       "source": "frailCategories"
     },
     {
@@ -542,12 +542,12 @@
     },
     {
       "term": "Medicaid work rule",
-      "meaning": "Medicaid’s rule that some adults show 80 hours a month of work, community service, a work program or school. It starts by January 1, 2027, or sooner if the State chooses. CMS can give a State more time, up to December 31, 2028.",
+      "meaning": "Medicaid's rule that some adults show 80 hours a month of work, community service, a work program or school. It starts by January 1, 2027, or sooner if the State chooses. CMS can give a State more time, up to December 31, 2028.",
       "source": "frailCategories"
     },
     {
       "term": "Specified excluded individual",
-      "meaning": "Medicaid’s words for a person who does not have to meet the work rule, such as someone who is medically frail.",
+      "meaning": "Medicaid's words for a person who does not have to meet the work rule, such as someone who is medically frail.",
       "source": "frailRule"
     }
   ],
@@ -598,9 +598,9 @@
   "needForm": {
     "title": "Do I need a form?",
     "intro": "Some people do not need a medical form. Tick anything that applies to the person. The federal rules point to these ways to skip a form.",
-    "none": "Nothing is ticked. If the agency’s records do not show it, the federal rules point to a statement from a provider, or other proof the agency accepts.",
+    "none": "Nothing is ticked. If the agency's records do not show it, the federal rules point to a statement from a provider, or other proof the agency accepts.",
     "some": "The federal rules point to these ways to skip a medical form:",
-    "ask": "Ask the worker whether one applies. This is not a decision about anyone’s case.",
+    "ask": "Ask the worker whether one applies. This is not a decision about anyone's case.",
     "items": [
       {
         "id": "snap-benefits",
@@ -636,7 +636,7 @@
           "snap",
           "medicaid"
         ],
-        "label": "The agency’s own records may already show the condition",
+        "label": "The agency's own records may already show the condition",
         "note": "Both programs say the agency must first try its own records, such as data from other programs, before asking for papers.",
         "cites": [
           {
@@ -740,7 +740,7 @@
     "intro": "A letter with the same answer can meet the rules. Fill it in here, then print it. Nothing you type is sent. Ask the agency whether it takes a letter.",
     "greeting": "To the agency:",
     "snap": "In my professional judgment, {name} is physically or mentally unfit for employment.",
-    "medicaid": "In my professional judgment, {name} is medically frail or otherwise has special medical needs. The condition significantly impairs the person’s ability to meet the Medicaid work rule. The person is in {groups}.",
+    "medicaid": "In my professional judgment, {name} is medically frail or otherwise has special medical needs. The condition significantly impairs the person's ability to meet the Medicaid work rule. The person is in {groups}.",
     "duration": "I expect this to last: {duration}.",
     "note": "Condition or limits (a diagnosis is not required): {note}",
     "closing": "Signed,",
