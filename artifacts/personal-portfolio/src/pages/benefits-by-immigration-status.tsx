@@ -71,8 +71,9 @@ const DOCUMENTS = [
     line: 'Category',
     sample: 'IR1',
     picture: sampleGreenCard,
+    size: [720, 457],
     question: 'What code is under Category on the green card?',
-    hint: 'For example, IR1 or CR6.',
+    hint: 'For example, IR1 or CR6. The Resident Since date, boxed too, is when the person became a permanent resident; the five-year wait often counts from it.',
   },
   {
     id: 'i766',
@@ -81,6 +82,7 @@ const DOCUMENTS = [
     line: 'Category',
     sample: 'A02',
     picture: sampleWorkPermit,
+    size: [698, 441],
     question: 'What code is under Category on the work permit?',
     hint: 'For example, A05 or C11.',
   },
@@ -91,8 +93,9 @@ const DOCUMENTS = [
     line: 'Class of Admission',
     sample: 'B1',
     picture: sampleI94,
+    size: [657, 383],
     question: 'What is the Class of Admission on the I-94?',
-    hint: 'For example, U1 or CFA/FSM.',
+    hint: 'For example, U1, T1 or CFA/FSM.',
   },
 ] as const;
 type Doc = (typeof DOCUMENTS)[number];
@@ -100,10 +103,12 @@ type DocId = Doc['id'];
 
 /** Where the visitor is. Only the step's name goes in the address bar; the code and status stay in this tab's history. */
 type View =
+  | { step: 'start' }
   | { step: 'document' }
   | { step: 'code'; doc: DocId }
   | { step: 'choose'; doc: DocId; code: string }
-  | { step: 'list' }
+  /** The list of statuses. `from` marks a visitor who came from the papers question, so Back returns there. */
+  | { step: 'list'; from?: 'document' }
   | { step: 'program' }
   | { step: 'table' }
   | {
@@ -114,18 +119,19 @@ type View =
       code?: string;
     };
 type AnswersView = Extract<View, { step: 'answers' }>;
-type OpenStep = 'list' | 'program' | 'table';
+type OpenStep = 'document' | 'list' | 'program' | 'table';
 type StepLink = (to: View) => {
   href: string;
   onClick: (event: MouseEvent<HTMLAnchorElement>) => void;
 };
 
-const START: View = { step: 'document' };
+const START: View = { step: 'start' };
+const PAPERS: View = { step: 'document' };
 const CARD_STEPS = ['Papers', 'Code', 'Answer'];
 const STATUS_STEPS = ['Status', 'Answer'];
 const PROGRAM_STEPS = ['Program', 'Answer'];
 /** Steps that need nothing saved, so a shared or typed address can open them. */
-const OPEN_STEPS: readonly OpenStep[] = ['list', 'program', 'table'];
+const OPEN_STEPS: readonly OpenStep[] = ['document', 'list', 'program', 'table'];
 const openStep = (step: string | null) => OPEN_STEPS.find((name) => name === step);
 
 /** Letters and digits only, upper case, with one-digit work permit codes padded (c(8) and C8 both read as C08). */
@@ -138,20 +144,34 @@ function normalizeCode(typed: string) {
   return /^[AC]\d$/.test(plain) ? `${plain[0]}0${plain[1]}` : plain;
 }
 
-/** Every status whose documents carry the typed code: an exact code, or a green card category letter pair and its digits. */
-function statusesForCode(typed: string): Status[] {
+/** A work permit category: A or C and two digits, as the card prints it. Matches "A05" and "C11", rejects "CFAFSM" and "U1". */
+// https://regex101.com/?regex=%5E%5BAC%5D%5Cd%5Cd%24&flags=m&testString=A05%0AC11%0ACFAFSM%0AU1
+const WORK_PERMIT_CODE = /^[AC]\d\d$/;
+/** Which card a status code belongs on: green card codes are letter families, work permit codes are A or C and two digits, the rest are I-94 classes. */
+const codeIsOn = (code: string): Exclude<DocId, 'i551'> => (WORK_PERMIT_CODE.test(normalizeCode(code)) ? 'i766' : 'i94');
+/** The statuses a green card holder can have, offered when a green card's code is not on this page's list. */
+const GREEN_CARD_STATUSES = STATUSES.filter((status) => status.codeFamilies.length > 0);
+
+/** Every status whose card carries the typed code. Only codes printed on that kind of card count, so an F1 student visa never reads as a green card. */
+function statusesForCode(typed: string, docId: DocId): Status[] {
   const wanted = normalizeCode(typed);
   if (!wanted) return [];
   return STATUSES.filter((status) => {
-    const codes: readonly string[] = status.codes;
-    const families: readonly string[] = status.codeFamilies;
-    return (
-      codes.some((known) => normalizeCode(known) === wanted) ||
+    if (docId === 'i551') {
+      const families: readonly string[] = status.codeFamilies;
       // The digits after a green card's letter pair: matches "6" and "11", rejects "" and "6A".
       // https://regex101.com/?regex=%5E%5Cd%7B1%2C2%7D%24&flags=m&testString=6%0A11%0A6A
-      families.some((family) => wanted.startsWith(family) && /^\d{1,2}$/.test(wanted.slice(family.length)))
-    );
+      return families.some((family) => wanted.startsWith(family) && /^\d{1,2}$/.test(wanted.slice(family.length)));
+    }
+    const codes: readonly string[] = status.codes;
+    return codes.some((known) => codeIsOn(known) === docId && normalizeCode(known) === wanted);
   });
+}
+
+/** The statuses to choose from after a code: the matches, or every green card status when a green card's code is not listed. */
+function choicesForCode(code: string, docId: DocId): Status[] {
+  const matches = statusesForCode(code, docId);
+  return matches.length === 0 && docId === 'i551' ? GREEN_CARD_STATUSES : matches;
 }
 
 const answer = (code: string) => CROSSWALK.answers[code as AnswerCode];
@@ -197,7 +217,7 @@ const docById = (id: string | undefined) => DOCUMENTS.find((doc) => doc.id === i
 const statusById = (id: string | undefined) => STATUSES.find((status) => status.id === id);
 const programIndexById = (id: string | undefined) => PROGRAMS.findIndex((program) => program.id === id);
 const shown = (code: string) => code.trim().toUpperCase();
-const addressFor = (view: View) => `${window.location.pathname}${view.step === 'document' ? '' : `?step=${view.step}`}`;
+const addressFor = (view: View) => `${window.location.pathname}${view.step === 'start' ? '' : `?step=${view.step}`}`;
 const plainClick = (event: MouseEvent) => !(event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0);
 
 /** "A, B and C": a list the way a person says it. */
@@ -208,6 +228,7 @@ function spoken(items: string[]) {
 
 /** For each step, whether a saved view of it still names a document, status or program on this page. */
 const STILL_VALID: Record<View['step'], (view: View) => boolean> = {
+  start: () => true,
   document: () => true,
   list: () => true,
   program: () => true,
@@ -225,7 +246,7 @@ function readView(saved: unknown): View | null {
   return valid ? view : null;
 }
 
-/** A reload keeps the step this tab was on. A shared address opens the list, program and table steps; others start over. */
+/** A reload keeps the step this tab was on. A shared address opens the papers, list, program and table steps; others start over. */
 function initialView(): View {
   const step = new URLSearchParams(window.location.search).get('step');
   const saved = readView(window.history.state);
@@ -257,9 +278,10 @@ function Sources({ program }: { program: Program }) {
   );
 }
 
-/** One document from USCIS's sample picture, cut to its own 480 by 310 pixel file so only that card loads. */
+/** One USCIS sample document in its own file, so only that card loads. Its red boxes and labels sit beside the card's text, never over it. */
 function DocumentPicture({ doc, alt, testId }: { doc: Doc; alt: string; testId?: string }) {
-  return <img className="status-picture" src={doc.picture} width={480} height={310} alt={alt} data-testid={testId} decoding="async" />;
+  const [width, height] = doc.size;
+  return <img className="status-picture" src={doc.picture} width={width} height={height} alt={alt} data-testid={testId} decoding="async" />;
 }
 
 /** The USWDS step indicator, cut to one thin bar: "Step 2 of 3" above, a segment per step, names on wide screens. */
@@ -583,7 +605,7 @@ export default function BenefitsByImmigrationStatus() {
   // The browser tab names the question on screen, and starts with "Error:" while one shows (GOV.UK).
   useEffect(() => {
     baseTitle.current ??= document.title;
-    const heading = view.step === 'document' ? '' : document.getElementById(STEP_TITLE)?.textContent?.trim();
+    const heading = view.step === 'start' ? '' : document.getElementById(STEP_TITLE)?.textContent?.trim();
     document.title = heading ? `${problem ? 'Error: ' : ''}${heading} – ${baseTitle.current}` : baseTitle.current;
   }, [view, problem]);
 
@@ -633,7 +655,7 @@ export default function BenefitsByImmigrationStatus() {
     setTyped('');
     setDocChoice('');
     setCodeChoice('');
-    go(START);
+    go(PAPERS);
   };
 
   const submit = (handler: () => void) => (event: FormEvent) => {
@@ -653,26 +675,74 @@ export default function BenefitsByImmigrationStatus() {
   );
 
   let step: ReactNode;
-  if (view.step === 'document') {
+  if (view.step === 'start') {
+    step = (
+      <div className="status-start">
+        <header className="page-head status-head">
+          <p className="eyebrow">
+            <Link href="/tools" data-testid="link-tool-back">
+              Tools
+            </Link>
+          </p>
+          <h1 id={STEP_TITLE} tabIndex={-1}>
+            {TOOL_NAME}
+          </h1>
+          <p className="lede">
+            See which of {PROGRAMS.length} federal programs a person can get, from the code on their green card, work permit or I-94.
+          </p>
+        </header>
+        <p>2 questions. Have the person’s card or I-94 at hand.</p>
+        <p className="status-start-actions">
+          <a className="status-primary" {...stepLink(PAPERS)} data-testid="button-start">
+            Look up a card
+          </a>
+          <a {...stepLink({ step: 'list' })} data-testid="link-start-list">
+            Choose a status instead
+          </a>
+        </p>
+        <p className="status-private">Nothing you type is sent.</p>
+        <p className="status-byline">
+          I built this because since 2025 one card can mean a dozen answers. Each answer was checked against its law, rule or court
+          order on {AS_OF}.
+        </p>
+        <section className="status-other-ways" aria-labelledby="status-other-ways-title">
+          <h2 id="status-other-ways-title">Other ways to check</h2>
+          <ul>
+            <li>
+              <a {...stepLink({ step: 'program' })} data-testid="link-start-program">
+                Check one program for every status
+              </a>
+            </li>
+            <li>
+              <a {...stepLink({ step: 'table' })} data-testid="link-table">
+                See every status and program in one table
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    );
+  } else if (view.step === 'document') {
     const message = problem?.kind === 'document' ? 'Select the papers the person has' : null;
     step = (
       <>
+        {backLink(START)}
         <StepIndicator steps={CARD_STEPS} current={0} />
         {message && <ErrorSummary message={message} fieldId={docField} summaryRef={summaryRef} />}
         <form
           className={message ? 'status-question has-error' : 'status-question'}
           noValidate
           onSubmit={submit(() => {
-            if (docChoice === 'none') go({ step: 'list' });
+            if (docChoice === 'none') go({ step: 'list', from: 'document' });
             else if (docById(docChoice)) go({ step: 'code', doc: docChoice as DocId });
             else setProblem({ kind: 'document' });
           })}
         >
           <fieldset aria-describedby={message ? docError : undefined}>
             <legend>
-              <h2 id={STEP_TITLE} tabIndex={-1}>
+              <h1 id={STEP_TITLE} tabIndex={-1}>
                 What papers does the person have?
-              </h2>
+              </h1>
             </legend>
             {message && <FieldError id={docError} message={message} />}
             <RadioRows
@@ -699,28 +769,23 @@ export default function BenefitsByImmigrationStatus() {
           </fieldset>
           {continueButton()}
         </form>
-        <p className="status-aside">
-          <a {...stepLink({ step: 'table' })} data-testid="link-table">
-            See every status and program in one table
-          </a>
-        </p>
       </>
     );
   } else if (view.step === 'code') {
     const doc = docById(view.doc) ?? DOCUMENTS[0];
     let message: string | null = null;
     if (problem?.kind === 'empty') message = `Enter the code from the ${doc.name.toLowerCase()}`;
-    if (problem?.kind === 'none') message = `No status uses the code “${problem.code ?? ''}”. Check it against the picture.`;
+    if (problem?.kind === 'none') message = `No status on this page uses the code “${problem.code ?? ''}”. Check it against the picture.`;
     step = (
       <>
-        {backLink(START)}
+        {backLink(PAPERS)}
         <StepIndicator steps={CARD_STEPS} current={1} />
         {message && <ErrorSummary message={message} fieldId={codeField} summaryRef={summaryRef} />}
         <form
           className={message ? 'status-question has-error' : 'status-question'}
           noValidate
           onSubmit={submit(() => {
-            const matches = statusesForCode(typed);
+            const matches = choicesForCode(typed, doc.id);
             if (typed.trim() === '') setProblem({ kind: 'empty' });
             else if (matches.length === 0) setProblem({ kind: 'none', code: shown(typed) });
             else if (matches.length === 1)
@@ -742,14 +807,14 @@ export default function BenefitsByImmigrationStatus() {
           <figure className="status-code-figure">
             <DocumentPicture
               doc={doc}
-              alt={`USCIS sample ${doc.name.toLowerCase()}, ${doc.form}. The ${doc.line} line is boxed in red. On this sample it reads ${doc.sample}.`}
+              alt={`USCIS sample ${doc.name.toLowerCase()}, ${doc.form}. The ${doc.line} line is boxed in red. On this sample it reads ${doc.sample}.${doc.id === 'i551' ? ' The Resident Since date, 10/25/20, is boxed too.' : ''}`}
               testId="img-sample-documents"
             />
             <figcaption>
               <Tip label="Where is this picture from?" testId="button-picture-source">
                 <p>
                   USCIS’s own sample from the <a href={M274}>Handbook for Employers (M-274), section 13.1</a>, with a made-up bearer. On it,{' '}
-                  {doc.line} reads {doc.sample}. The red box is added.
+                  {doc.line} reads {doc.sample}. The red boxes and labels are added.
                 </p>
                 <p>
                   The codes come from the <a href={SAVE}>USCIS SAVE list</a>, <a href={CODES}>8 CFR 274a.12</a> and{' '}
@@ -780,7 +845,7 @@ export default function BenefitsByImmigrationStatus() {
           {continueButton('button-code-lookup', 'Show benefits')}
         </form>
         <p className="status-aside">
-          <a {...stepLink({ step: 'list' })} data-testid="link-no-code">
+          <a {...stepLink({ step: 'list', from: 'document' })} data-testid="link-no-code">
             I can’t find a code
           </a>
         </p>
@@ -788,7 +853,8 @@ export default function BenefitsByImmigrationStatus() {
     );
   } else if (view.step === 'choose') {
     const doc = docById(view.doc) ?? DOCUMENTS[0];
-    const matches = statusesForCode(view.code);
+    const matches = choicesForCode(view.code, doc.id);
+    const listed = statusesForCode(view.code, doc.id).length > 0;
     const message = problem?.kind === 'choose' ? 'Select the status the person has' : null;
     const hintId = `${chooseField}-hint`;
     step = (
@@ -813,11 +879,15 @@ export default function BenefitsByImmigrationStatus() {
           <fieldset aria-describedby={message ? `${hintId} ${chooseError}` : hintId}>
             <legend>
               <h1 id={STEP_TITLE} tabIndex={-1}>
-                {view.code} fits {matches.length} statuses. Which one does the person have?
+                {listed
+                  ? `${view.code} fits ${matches.length} statuses. Which one does the person have?`
+                  : 'Which kind of green card holder is the person?'}
               </h1>
             </legend>
             <p className="status-hint" id={hintId} data-testid="text-code-choices">
-              Their other papers will show which.
+              {listed
+                ? 'Their other papers will show which.'
+                : `${view.code} is not on this page’s list of green card codes, but every green card holder has one of these statuses. Their other papers will show which.`}
             </p>
             {message && <FieldError id={chooseError} message={message} />}
             <RadioRows
@@ -874,7 +944,7 @@ export default function BenefitsByImmigrationStatus() {
     const errorId = `${picker.id}-error`;
     step = (
       <>
-        {backLink(START)}
+        {backLink('from' in view && view.from === 'document' ? PAPERS : START)}
         <StepIndicator steps={kind === 'status' ? STATUS_STEPS : PROGRAM_STEPS} current={0} />
         {message && <ErrorSummary message={message} fieldId={picker.id} summaryRef={summaryRef} />}
         <form
@@ -932,6 +1002,7 @@ export default function BenefitsByImmigrationStatus() {
       <ToolBar
         name={TOOL_NAME}
         links={[
+          { href: `${window.location.pathname}?step=document`, label: 'Look up a card' },
           {
             href: `${window.location.pathname}?step=table`,
             label: 'Every status and program',
@@ -939,19 +1010,6 @@ export default function BenefitsByImmigrationStatus() {
           { href: '#tool-about-title', label: 'How it works' },
         ]}
       />
-      {view.step === 'document' && (
-        <header className="page-head status-head">
-          <p className="eyebrow">
-            <Link href="/tools" data-testid="link-tool-back">
-              Tools
-            </Link>
-          </p>
-          <h1>{TOOL_NAME}</h1>
-          <p className="lede">See which of {PROGRAMS.length} federal programs a person can get, from the code on their card.</p>
-          <p className="status-byline">I built it because since 2025 one card can mean a dozen answers.</p>
-        </header>
-      )}
-
       <section key={view.step} className={`status-flow status-flow-${view.step}`} aria-labelledby={STEP_TITLE}>
         {step}
       </section>
@@ -1052,7 +1110,7 @@ function HowSure({ status }: { status?: Status }) {
       </p>
       <p>
         General information on federal rules as of {AS_OF}, not legal advice or a benefits decision.
-        Line 8 of Schedule 3-A is a proposed IRS rule, not a final one.
+        The tax credit refunds row is a proposed IRS rule, not a final one.
         Where the person lives can change {PLACE_PROGRAMS}; pick it on the answer.
       </p>
     </Tip>
@@ -1112,7 +1170,7 @@ function AnswerSheet({
   const code = view.code || '';
   // Back goes to the step that led here, in this order of checks.
   const backs: [boolean, View][] = [
-    [Boolean(doc) && statusesForCode(code).length > 1, { step: 'choose', doc: doc?.id ?? 'i551', code }],
+    [Boolean(doc) && statusesForCode(code, doc?.id ?? 'i551').length !== 1, { step: 'choose', doc: doc?.id ?? 'i551', code }],
     [Boolean(doc), { step: 'code', doc: doc?.id ?? 'i551' }],
     [view.doc === 'list', { step: 'list' }],
     [view.doc === 'program', { step: 'program' }],
@@ -1134,7 +1192,7 @@ function AnswerSheet({
       </button>
       <a
         className="status-text-action"
-        href={window.location.pathname}
+        href={addressFor(PAPERS)}
         onClick={(event) => {
           if (!plainClick(event)) return;
           event.preventDefault();

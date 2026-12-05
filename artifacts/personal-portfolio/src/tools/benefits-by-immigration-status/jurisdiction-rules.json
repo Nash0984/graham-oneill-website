@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-05",
   "about": "Rules that a jurisdiction sets on top of the federal answers in crosswalk.json, for Medicaid and CHIP, SNAP and TANF only. Each rule names the statuses it changes, the answer there, and its source with the exact words and the date read.",
   "programs": [
     "mcd",
@@ -109,7 +109,7 @@
           ],
           "answer": "Y",
           "word": "Yes, Medi-Cal paid by California",
-          "rule": "The 2026 enrollment freeze covers adults with no status, an unverified status or some visas. DACA recipients are not in it, so they can still enroll in full Medi-Cal paid by California. From July 1, 2027, adults 19 to 59 pay a monthly premium and get dental care for emergencies only.",
+          "rule": "The 2026 enrollment freeze covers adults with no status, an unverified status or some visas. DACA recipients are not in it, so they can still enroll in full Medi-Cal paid by California. From July 1, 2027, adults 19 to 59 pay a monthly premium, and adults 19 and older get dental care for emergencies only.",
           "sources": [
             {
               "label": "DHCS MEDIL I 25-27, questions and answers",
@@ -324,13 +324,13 @@
           ],
           "answer": "S",
           "word": "Children under 21, pregnant people and people enrolled on September 30, 2026",
-          "rule": "Lawfully present children under 21 and pregnant people keep Medicaid. People who were on Medicaid on September 30, 2026 and lost it can get coverage through BeWell paid by New Mexico. New applicants cannot.",
+          "rule": "Lawfully present children under 21 and pregnant people keep Medicaid. People who were on Medicaid on September 30, 2026 and lost it can get coverage through BeWell paid by New Mexico.",
           "sources": [
             {
               "label": "NM Health Care Authority: Medicaid changes",
-              "url": "https://www.hca.nm.gov/medicaidchanges",
+              "url": "https://www.hca.nm.gov/medicaid-changes",
               "quote": "New Mexico created a program to cover these Medicaid members who are enrolled as of Sept. 30, 2026 and will lose Medicaid coverage on October 1, 2026.",
-              "read": "2026-11-30"
+              "read": "2026-12-05"
             },
             {
               "label": "8.200.410 NMAC",
@@ -464,7 +464,7 @@
           ],
           "answer": "Y",
           "word": "Yes, Medicaid paid by New York",
-          "rule": "DACA recipients can get Medicaid paid by New York. They lost the Essential Plan on July 1, 2026.",
+          "rule": "DACA recipients can get Medicaid paid by New York.",
           "sources": [
             {
               "label": "NY DOH documentation guide OHIP-0046",
@@ -486,8 +486,8 @@
             "none"
           ],
           "answer": "S",
-          "word": "Children, pregnant people and people 65 or older",
-          "rule": "Children can get Child Health Plus and people 65 or older can get Medicaid managed care whatever their status. Pregnant people are covered too. Others get emergency care only.",
+          "word": "Children and people 65 or older",
+          "rule": "Children can get Child Health Plus and people 65 or older can get Medicaid managed care whatever their status. Others get emergency care only.",
           "sources": [
             {
               "label": "NY DOH documentation guide OHIP-0046",
@@ -746,8 +746,8 @@
             "nim"
           ],
           "answer": "S",
-          "word": "Children only",
-          "rule": "Texas covers lawfully residing children in Medicaid or CHIP. It does not use the option for lawfully residing pregnant people.",
+          "word": "Lawfully residing children",
+          "rule": "Texas covers lawfully residing children in Medicaid or CHIP.",
           "sources": [
             {
               "label": "Texas Medicaid and CHIP Reference Guide, 15th edition",
@@ -771,15 +771,15 @@
           "sources": [
             {
               "label": "VDSS TANF Manual 201.7, Citizenship and Alienage",
-              "url": "https://beta.dss.virginia.gov/media/vdss/benefit-programs/documents/Chapter-200---Categorical-Eligibility-Requirements.pdf",
+              "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-200---Categorical-Eligibility-Requirements.pdf",
               "quote": "ineligible for assistance for five years from the date of entry",
-              "read": "2026-11-30"
+              "read": "2026-12-05"
             },
             {
               "label": "VDSS TANF Manual 201.7, Citizenship and Alienage",
-              "url": "https://beta.dss.virginia.gov/media/vdss/benefit-programs/documents/Chapter-200---Categorical-Eligibility-Requirements.pdf",
+              "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-200---Categorical-Eligibility-Requirements.pdf",
               "quote": "The State assists qualified aliens to the full extent permitted by federal law.",
-              "read": "2026-11-30"
+              "read": "2026-12-05"
             }
           ]
         }
@@ -822,7 +822,7 @@
           ],
           "answer": "S",
           "word": "Pregnant people, through FAMIS Prenatal",
-          "rule": "FAMIS Prenatal covers pregnancy through 60 days after birth, whatever the person's status. Other adults get emergency care only.",
+          "rule": "FAMIS Prenatal covers pregnancy whatever the person's status. Other adults get emergency care only.",
           "sources": [
             {
               "label": "DMAS Medical Assistance Eligibility Manual M0220.200 (Transmittal DMAS-40)",

@@ -5,7 +5,7 @@
 
 .status-page { --status-col: 40rem; }
 .status-flow { max-width: var(--status-col); margin: 0 0 4rem; font-family: var(--sans); font-size: var(--text-base); line-height: 1.5; }
-.status-flow-table { max-width: none; }
+.status-flow-table, .status-flow-start { max-width: none; }
 
 /* A step change fades in once, over 150ms. Nothing moves under reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
@@ -13,13 +13,24 @@
   @keyframes status-fade { from { opacity: 0; } to { opacity: 1; } }
 }
 
-/* The start screen keeps the tool's own title. Later screens carry only the question. */
+/* The start screen, laid out as the site's other tools start: the tool's title, what it needs, one primary action and
+   a second way in, then privacy and who built it. Later screens carry only the question. */
 .status-head { margin-bottom: 1.5rem; padding-bottom: 1rem; }
-.status-head .lede { margin-top: .5rem; font-size: var(--text-base); }
-.status-head .lede ~ .status-byline { margin: .5rem 0 0; color: var(--muted); font-size: 1rem; }
+.status-start > p, .status-other-ways { max-width: var(--status-col); }
+.status-start-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 1.5rem 0 1rem; }
+.status-start-actions .status-primary { margin: 0; }
+.status-start-actions a:not(.status-primary) { color: var(--link); font-size: 1.125rem; text-decoration: underline; text-underline-offset: .2em; }
+.status-start-actions a:not(.status-primary):hover { text-decoration-thickness: 2px; }
+.status-private { margin: 0; color: var(--muted); font-size: .95rem; }
+.status-byline { margin: .5rem 0 0; color: var(--muted); font-size: .95rem; }
+.status-other-ways { margin-top: 2.5rem; }
+.status-other-ways h2 { margin: 0 0 .5rem; font-family: var(--sans); font-size: 1.3rem; font-weight: 700; }
+.status-other-ways ul { margin: 0; padding: 0; list-style: none; }
+.status-other-ways a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); text-decoration: underline; text-underline-offset: .15em; }
+.status-other-ways a:hover { text-decoration-thickness: 2px; }
 
-/* Questions and answer titles: Source Sans 3, 1.5rem on a phone, 1.75rem on wider screens. */
-.status-flow h1, .status-flow legend h2 {
+/* Questions and answer titles: Source Sans 3, 1.5rem on a phone, 1.75rem on wider screens. The start keeps the site's page title. */
+.status-flow:not(.status-flow-start) h1 {
   margin: 0 0 1rem;
   font-family: var(--sans);
   font-size: 1.5rem;
@@ -27,7 +38,7 @@
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
-@media (min-width: 40em) { .status-flow h1, .status-flow legend h2 { font-size: 1.75rem; } }
+@media (min-width: 40em) { .status-flow:not(.status-flow-start) h1 { font-size: 1.75rem; } }
 .status-flow [tabindex="-1"]:focus { outline: none; }
 .status-label-heading label { display: block; }
 .status-flow fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -105,6 +116,7 @@
   background: var(--accent);
   border: 2px solid var(--accent);
   border-radius: 6px;
+  text-decoration: none;
   cursor: pointer;
 }
 .status-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
@@ -119,7 +131,7 @@
 .status-code-figure .status-picture { border: 1px solid var(--rule); border-radius: 6px; }
 .status-code-figure figcaption { margin-top: .5rem; }
 
-/* One sample card, 480 by 310 pixels, scaled to the column. */
+/* One sample card, scaled to the column. Its file is about 1.5 times the shown width, so it stays sharp on dense screens. */
 .status-picture { display: block; width: 100%; height: auto; background: var(--surface); }
 
 /* GOV.UK errors: a summary at the top that links to the field, and the message above the field. */

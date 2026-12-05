@@ -32,18 +32,21 @@ test('every program links its rule to a primary source', () => {
   }
 });
 
-test('answers that rest on the 2025 and 2026 changes stay as checked on November 30, 2026', () => {
+test('answers that rest on the 2025 and 2026 changes stay as checked on December 5, 2026', () => {
   const at = (statusId, programId) => {
     const status = crosswalk.statuses.find((entry) => entry.id === statusId);
     return status.answers[crosswalk.programs.findIndex((program) => program.id === programId)];
   };
-  assert.equal(crosswalk.asOf, '2026-11-30');
+  assert.equal(crosswalk.asOf, '2026-12-05');
   assert.equal(at('ref', 'snap'), 'N', 'refugees without a green card lost SNAP (P.L. 119-21, sec. 10108)');
   assert.equal(at('lprh', 'snap'), 'Y', 'LPRs who were refugees have no wait');
   assert.equal(at('lpr', 'snap'), 'W');
   assert.equal(at('ref', 'ptc'), 'E', 'the Marketplace credit ends for refugees in 2027');
-  assert.equal(at('tps', 'l8'), 'N');
-  assert.equal(at('t', 'l8'), 'U', 'line 8 for trafficking survivors is not settled');
+  assert.equal(at('tps', 'l8'), 'S', 'the proposed rule treats a joint filer as qualified when the other spouse is');
+  assert.equal(at('t', 'l8'), 'U', 'the proposed rule for trafficking survivors is not settled');
+  assert.equal(at('hp', 'rca'), 'N', 'ORR DCL 26-05: refugee aid counts 12 months from an eligibility date in 2026 or later, after the parole windows closed');
+  assert.equal(at('ce', 'mcd'), 'S', 'the Washington order covers every qualified noncitizen on SSI');
+  assert.equal(at('ce', 'hud'), 'Y', 'a statutory note to 42 U.S.C. 1436a covers conditional entrants');
   for (const id of ['emc', 'wic', 'meals', 'hs']) {
     assert.ok(crosswalk.statuses.every((status) => status.answers[crosswalk.programs.findIndex((program) => program.id === id)] === 'Y'), `${id} has no status test`);
   }
@@ -51,6 +54,7 @@ test('answers that rest on the 2025 and 2026 changes stay as checked on November
 
 test('the page labels the proposed rule, credits the USCIS samples and is listed on Tools and the sitemap', () => {
   assert.match(page, /proposed IRS rule, not a final/);
+  assert.match(page, /Nothing you type is sent\./, 'the start screen says nothing is sent, as the other tools do');
   assert.match(page, /Handbook for Employers \(M-274\), section 13\.1/);
   assert.match(page, /not legal advice or a benefits decision/);
   assert.match(tools, /href: '\/tools\/benefits-by-immigration-status'/);
@@ -62,12 +66,20 @@ test('the page labels the proposed rule, credits the USCIS samples and is listed
 test('the codes a visitor can type are the ones each status tells them to look for', () => {
   for (const status of crosswalk.statuses) {
     for (const code of [...status.codes, ...status.codeFamilies]) {
-      assert.ok(status.documents.includes(code) || (status.id === 'u' && status.documents.includes('U1 to U5')), `${status.id} lists ${code} in what to look for`);
+      // A run of I-94 classes such as U1 to U5 is written as a range.
+      const range = /^([A-Z])\d$/.exec(code);
+      assert.ok(status.documents.includes(code) || (range && status.documents.includes(`${range[1]}1 to ${range[1]}`)), `${status.id} lists ${code} in what to look for`);
     }
   }
   const codeOwners = (code) => crosswalk.statuses.filter((status) => status.codes.includes(code)).map((status) => status.id);
   assert.deepEqual(codeOwners('C11'), ['par', 'hp'], 'C11 fits two statuses, so the page asks which');
   assert.deepEqual(codeOwners('A05'), ['asy']);
+  // Only these codes sit on two statuses' cards; the page asks which one the person has.
+  const shared = [...new Set(crosswalk.statuses.flatMap((status) => status.codes))].filter((code) => codeOwners(code).length > 1).sort();
+  assert.deepEqual(shared, ['A10', 'C11', 'C18']);
+  const families = crosswalk.statuses.flatMap((status) => status.codeFamilies);
+  assert.equal(new Set(families).size, families.length, 'each green card code family belongs to one status');
+  assert.ok(crosswalk.statuses.find((status) => status.id === 'che').codes.every((code) => !/^C[UH]6$/.test(code)), 'CU6 and CH6 are green card codes, so they read as green card holders');
   assert.ok(crosswalk.statuses.every((status) => !/^LPR\b/.test(status.name)), 'status names spell out green card holder');
 });
 
@@ -77,7 +89,7 @@ const HTTP_ONLY_AGENCY_HOSTS = new Set(['services.dpw.state.pa.us']);
 const ruleSources = (place) => [...place.rules.flatMap((rule) => rule.sources), ...(place.matchesFederal ?? []).flatMap((entry) => entry.sources)];
 
 test('every jurisdiction answer quotes a government source with the day it was read', () => {
-  assert.equal(jurisdictionRules.asOf, '2026-11-30');
+  assert.equal(jurisdictionRules.asOf, '2026-12-05');
   const sources = [...jurisdictionRules.federalOptions, ...jurisdictionRules.jurisdictions.filter((place) => place.rules).flatMap(ruleSources)];
   assert.ok(sources.length > 20);
   for (const source of sources) {
@@ -127,7 +139,7 @@ test('jurisdiction rules name real statuses, change only Medicaid, SNAP and TANF
   assert.doesNotMatch(JSON.stringify(jurisdictionRules), /Maryland|synthetic/i);
 });
 
-test('jurisdiction answers that rest on 2025 and 2026 notices stay as read on November 30, 2026', () => {
+test('jurisdiction answers that rest on 2025 and 2026 notices stay as read on December 5, 2026', () => {
   const rule = (placeId, program, status) => jurisdictionRules.jurisdictions.find((place) => place.id === placeId).rules.find((entry) => entry.program === program && entry.statuses.includes(status));
   assert.equal(rule('ca', 'mcd', 'ref').answer, 'E', 'California pays for refugees’ Medi-Cal until June 30, 2027');
   assert.equal(rule('ca', 'snap', 'lpr').answer, 'Y', 'CFAP covers green card holders in the five-year wait');
