@@ -300,3 +300,18 @@ test('the old snap-medical addresses lead to the renamed checker, its offline co
   moves.forEach(([from, to]) => assert.match(redirects, new RegExp(`^${escape(from)} ${escape(to)} 301$`, 'm'), from));
   assert.equal(OFFLINE_FILE, 'downloads/medical-exemption-form-checker.html');
 });
+
+// Dec 5, 2026: P.L. 119-21 sec. 71119, new 42 U.S.C. 1396a(xx)(11), lets CMS exempt a State that shows a good faith
+// effort, and the exemption "shall expire not later than December 31, 2028." 42 CFR 435.560(c) (effective 2026-07-31)
+// says initial exemptions run no more than 6 months and CMS may extend them, never past that date.
+test('the good faith effort exemption is in the terms with its rule, and its end date matches the rule', () => {
+  const term = GLOSSARY.find((entry) => entry.term === 'Good faith effort exemption');
+  assert.ok(term);
+  assert.equal(term.source, 'goodFaith');
+  assert.equal(SOURCES.goodFaith.label, '42 CFR 435.560');
+  assert.equal(SOURCES.goodFaith.url, 'https://www.ecfr.gov/current/title-42/section-435.560');
+  assert.match(term.meaning, /6 months/);
+  assert.match(term.meaning, /December 31, 2028/);
+  const page = readFileSync(new URL('../src/pages/medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
+  assert.match(page, /good faith effort to start it/);
+});
