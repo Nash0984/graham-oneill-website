@@ -31,7 +31,7 @@ const gradeLevel = (text) => {
 };
 
 // Official hosts only: federal law and regulation.
-const OFFICIAL = /^https:\/\/(www\.ecfr\.gov|www\.congress\.gov)\//;
+const OFFICIAL = /^https:\/\/(www\.ecfr\.gov|www\.congress\.gov|www\.govinfo\.gov)\//;
 // The agency forms the checker used to compare. Graham asked that no State be named, so none may come back.
 const OLD_PLACES = /Texas|Rhode Island|Vermont|Pennsylvania|New York|Erie|Wisconsin|North Carolina/;
 const pick = (id, ...answers) => evaluate(CHECKS.find((check) => check.id === id), answers);
@@ -128,18 +128,32 @@ test('each kind of visitor gets an answer and a way in', () => {
 
 // Source check, 2026-12-04. 42 CFR 435.554(c)(5) (eCFR, up to date as of 2026-12-02) defines "medically frail or
 // otherwise has special medical needs" for the Medicaid community engagement exclusion: the five categories of
-// P.L. 119-21 sec. 71119 (whose list says "including"), a condition that significantly impairs the person's ability
-// to comply, and a substance use disorder that does not count after 5 or more years of recovery.
-// 7 CFR 273.24(c)(2)(i) also medically certifies a person who receives disability benefits.
-test('the Medicaid line cites the CMS rule, says the statute list is not complete, and keeps the 5-year recovery limit', () => {
+// P.L. 119-21 sec. 71119 (whose list says "including") and a substance use disorder that does not count after 5 or
+// more years of recovery. 7 CFR 273.24(c)(2)(i) also medically certifies a person who receives disability benefits.
+// Court check, 2026-12-05. Massachusetts v. Oz, No. 1:26-cv-12962-RGS (D. Mass.), Order of Vacatur and Enjoinment,
+// Dkt. 148, Oct. 29, 2026, vacated and set aside under 5 U.S.C. 706(2) the rule's added test that the condition
+// "significantly impairs the individual's ability to comply with the community engagement requirement." Being in
+// one of the five groups is enough. CMS SMD #26-006 (Nov. 13, 2026), footnote 3, says States need not implement the
+// vacated part. The 12-month look-back and the self-attestation limits were upheld.
+test('the Medicaid line cites the court ruling, says the statute list is not complete, and keeps the 5-year recovery limit', () => {
   const why = MODEL_FORM.why.find((row) => row.field === 'Medicaid line, optional');
-  assert.equal(why.source, 'frailRule');
+  assert.equal(why.source, 'frailRuling');
   assert.match(SOURCES.frailRule.label, /42 CFR 435\.554\(c\)\(5\)/);
   assert.match(SOURCES.frailRule.url, /ecfr\.gov\/current\/title-42\/section-435\.554/);
+  assert.match(SOURCES.frailRuling.label, /Massachusetts v\. Oz, No\. 26-12962 \(D\. Mass\. Oct\. 29, 2026\)/);
+  assert.equal(SOURCES.frailRuling.url, 'https://www.govinfo.gov/app/details/USCOURTS-mad-1_26-cv-12962');
   assert.match(why.reason, /including/);
-  assert.match(why.reason, /significantly/);
+  assert.match(why.reason, /Being in one of them is enough/);
   assert.match(MODEL_FORM.frailCategories[1], /substance use disorder.*5 or more years/);
-  assert.match(MODEL_FORM.frailQuestion, /Medicaid.*work rule/);
+});
+
+test('no question, letter or result asks a provider to say the condition limits meeting the work rule', () => {
+  assert.doesNotMatch(MODEL_FORM.frailQuestion, /work rule|hard to meet/);
+  const letter = buildLetter({ name: 'Sample Person', programs: ['medicaid'], groups: [0], duration: '', note: '' });
+  assert.equal(letter.some((line) => /significantly impairs the person|ability to meet/.test(line)), false);
+  const frailty = CHECKS.find((check) => check.id === 'frailty');
+  assert.match(frailty.rule, /set that part aside on October 29, 2026, in Massachusetts v\. Oz/);
+  assert.match(frailty.plain, /do not have to show that the problem limits their work/);
 });
 
 test('the note at the top names disability benefits as a way to skip the statement', () => {
@@ -198,8 +212,9 @@ test('each check names the programs it applies to, and Medicaid has its own chec
 
 test('the Medicaid checks give each answer the result the rule calls for', () => {
   assert.equal(pick('frailty', 'groups').verdict, 'follows');
+  assert.equal(pick('frailty', 'groups-and-limits').verdict, 'asks-more');
   assert.equal(pick('frailty', 'list').verdict, 'mixed');
-  assert.equal(pick('frailty', 'tasks').verdict, 'mixed');
+  assert.equal(pick('frailty', 'tasks').verdict, 'asks-more');
   assert.equal(pick('request-route', 'no-way').verdict, 'leaves-out');
   assert.equal(pick('request-route', 'way').verdict, 'follows');
   assert.equal(pick('request-route', 'no-list').verdict, 'follows');
@@ -249,7 +264,7 @@ test('the letter gives the statement each rule asks for and leaves out what was 
   assert.deepEqual(snap, ['To the agency:', 'In my professional judgment, Sample Person is physically or mentally unfit for employment.', 'Signed,']);
   const medicaid = buildLetter({ ...base, programs: ['medicaid'], groups: [2, 4], duration: '7 to 12 months', note: 'Limits lifting.' });
   assert.equal(medicaid.some((line) => /physically or mentally unfit for employment/.test(line)), false, 'no SNAP sentence for a Medicaid letter');
-  assert.match(medicaid[1], /medically frail or otherwise has special medical needs\. The condition significantly impairs the person's ability to meet the Medicaid work rule\./);
+  assert.match(medicaid[1], /medically frail or otherwise has special medical needs\. The person is in one of these groups/);
   assert.match(medicaid[1], /one of these groups: a disabling mental disorder or a serious or complex medical condition\./);
   assert.ok(medicaid.includes('I expect this to last: 7 to 12 months.'));
   assert.match(buildLetter({ ...base, programs: ['medicaid'], groups: [1, 2] })[1], /a substance use disorder \(not counting 5 or more years of recovery\) or a disabling mental disorder\./, 'the 5-year limit reads as part of the group');

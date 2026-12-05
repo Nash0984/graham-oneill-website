@@ -670,7 +670,7 @@ export default function SnapMedicalExemptionFormChecker() {
           <ToolWalkthrough video={TOOL_VIDEOS['snap-medical-exemption-form-checker']} />
           <ToolFacts
             facts={[
-              { term: 'Checked against', detail: <><SourceLink source={{ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url }} />, <SourceLink source={{ label: `${SOURCES.frailRule.label}`, url: SOURCES.frailRule.url }} /> and <SourceLink source={{ label: `${SOURCES.medicaidVerify.label}`, url: SOURCES.medicaidVerify.url }} />, on {longDate(CHECKED_ON)}</> },
+              { term: 'Checked against', detail: <><SourceLink source={{ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url }} />, <SourceLink source={{ label: `${SOURCES.frailRule.label}`, url: SOURCES.frailRule.url }} /> and <SourceLink source={{ label: `${SOURCES.medicaidVerify.label}`, url: SOURCES.medicaidVerify.url }} />, on {longDate(CHECKED_ON)}, as changed by <SourceLink source={SOURCES.frailRuling} /></> },
               { term: 'Covers', detail: 'The federal rules for people who are unfit for work (SNAP) or medically frail (Medicaid)' },
               { term: 'Leaves out', detail: 'State and agency rules that add to the federal rules' },
               { term: 'No internet', detail: <a href={OFFLINE_URL} download data-testid="link-offline-copy">Save the checker as one file</a> },
@@ -699,7 +699,12 @@ export default function SnapMedicalExemptionFormChecker() {
           <h3>How the results are worked out</h3>
           <ul>
             <li>Each answer gives one result under that part of the rule. For SNAP, a form that names all 7 kinds of signer the rule lists follows it, and one that drops any of them leaves something out. The rule lets an agency add signers.</li>
-            <li>For Medicaid, a form that asks about the five groups and how the condition limits meeting the work rule follows the rule. The rule says a State keeps a list of conditions and a way to ask when one is missing.</li>
+            <li>
+              For Medicaid, a form that asks whether the person is in one of the five groups follows the rule. A form that
+              also asks whether the condition limits meeting the work rule asks for more. A federal court set that test
+              aside on October 29, 2026 (<SourceLink source={SOURCES.frailRuling} />). The rule says a State keeps a list
+              of conditions and a way to ask when one is missing.
+            </li>
             <li>The rules were read on their official pages on {longDate(CHECKED_ON)}. They cover the federal rules only. A State or agency can have its own rules on top of them.</li>
             <li>
               A 2025 federal law changed the exceptions to SNAP's 3-month time limit. People whose health keeps them from
