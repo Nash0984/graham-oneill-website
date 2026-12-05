@@ -8,7 +8,7 @@
     }
   },
   "files": {
-    "README.md": "da844d56a9325d630a4ecf92461afc0e9e3ca8ae1616cfb99e177dda3c5f7466",
+    "README.md": "8c8c7486a922c9288bce3017b78ee78fe86a4acdf8b84e2dee6fd913f1c83328",
     "benefits-by-immigration-status/crosswalk.json": "c85c1b2e5e87af729466f8adf983a8b7bb02eb3533abe3a764a8e79aad927d37",
     "benefits-by-immigration-status/jurisdiction-rules.json": "c83de085f1229b651acdde25f87c726e980549d863bffd425b76235c7287684b",
     "benefits-by-immigration-status/sample-documents.jpg": "800addf9593aba90e470215d16f03c4847b273d83e7bd46e45ecb655edaa4aa6",
@@ -42,8 +42,8 @@
     "rules-engine/qc-platform/server/rules/smt.ts": "1964c0ee5b1cb09c938fefc814c7ca6015bd0be8beee8d4a39984bd543bc2e5b",
     "rules-engine/qc-platform/server/rules/solve.ts": "376389b557b3497754e173b041731abe144fad1484d24ea9861f7d97d9cd0105",
     "rules-engine/qc-platform/server/rules/types.ts": "30abaccf2eaaf602c6d01bdcba4e03823366eb1d929c157dc3cd65a573abc8f8",
-    "rules-engine/qc-platform/settings/rules/snap-qc-liability.json": "b98c35ff487b324004ba2f590e6288f0fae4384adaa9c11e4933529ca2d47824",
-    "rules-engine/qc-platform/settings/rules/snap.json": "b4c83409540c7677407946b122b3c2c8e58d32eebf3c01590b233af4a5176e30",
+    "rules-engine/qc-platform/settings/rules/snap-qc-liability.json": "edaf9b7c6137cdd8988ecb1e858835dbbd594a08698b1123177e07eabcc16d92",
+    "rules-engine/qc-platform/settings/rules/snap.json": "3173773888e92726baa266797bb7a61399770d6d406f8dfbec0211b76121d2c2",
     "rules-engine/z3-solver-stand-in.js": "84adc35ee457dd10617d35fd903fe6bb4182876083b68475d7c93c187345c254",
     "snap-medical-exemption-form-checker/form-checker.ts": "c9886070cd29b2edd2fa25c41d8913287f7b0d729164e159d2604a53b7239865",
     "snap-medical-exemption-form-checker/form-checks.json": "d0bbaba0059605d5709d07d2fdfe77435572bf28458ce481f2a0c97a9c691b2b",

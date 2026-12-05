@@ -7,7 +7,7 @@ export interface ToolVideo { file: string; seconds: number; shows: string }
 export const TOOL_VIDEOS = {
   'tax-credits-and-benefits-screening': {
     file: 'tax-credits-and-benefits-screening',
-    seconds: 78,
+    seconds: 77,
     shows:
       'From the Tools page, a fictional parent and two children, a baby born this year and a 7-year-old, are entered with their ages and Social Security numbers. The baby counts because the home was theirs for more than half the months they were alive. Head of household opens up because a child lived in the home and the parent pays for it. Wages, tax taken out, rent and child care follow, then the answers are checked. The results show what the family could get back credit by credit, who counts for each credit with the law behind each test, how each line is worked out, and then a SNAP check with the monthly estimate.',
   },

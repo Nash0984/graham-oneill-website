@@ -332,7 +332,7 @@
       "source": {
         "citation": "7 CFR 275.23(b)(2)(i)(A)",
         "snippet": "y 1 ' = y 1 + b 1 ( X 1 - x 1 )",
-        "snippetHash": "90812d5e5a536224bcf0686ddd88eaf88574cc644482292247a8baf2f6a82bda",
+        "snippetHash": "d7c16faaaf5559baf9694b74f062f4ea8206be0897e3bbe4494c747581f9c5ac",
         "tier": 0,
         "governing": [
           {
@@ -399,7 +399,7 @@
       "source": {
         "citation": "7 CFR 275.23(b)(2)(i)(B)",
         "snippet": "y 2 ' = y 2 + b 2 ( X 2 - x 2",
-        "snippetHash": "17dd34358feb8ecc57769d58c4623ca0813901ea86cb27018de79ea674ffd48c",
+        "snippetHash": "a7feeb68dcf19da471cc8b29f405ecce1aa3be5c7315cd28b47092200a154e69",
         "tier": 0,
         "governing": [
           {
@@ -574,7 +574,7 @@
       "source": {
         "citation": "7 CFR 275.23(b)(2)(iii)(A)",
         "snippet": "r 1 '' = r 1 ' + 2(1- C ) S 1",
-        "snippetHash": "859844043950ef378323ccd882beb255c9d53a4b57ef66cfa7f64e04dd135ff4",
+        "snippetHash": "a59c28f037ad319f8e5c024b6fbe723d77bcbd5d455cf22390e66c0b647fc6a8",
         "tier": 0,
         "governing": [
           {
@@ -665,7 +665,7 @@
       "source": {
         "citation": "7 CFR 275.23(b)(2)(iii)(B)",
         "snippet": "r 2 '' = r 2 ' + 2(1- C ) S 2",
-        "snippetHash": "c8931d720813128be1e45002a4d447e887e33058656de08e15eccf79ed210d96",
+        "snippetHash": "9d5de6630d319eb76edd2d1738e43c92849531319af9ab201ca952b074167da9",
         "tier": 0,
         "governing": [
           {
@@ -714,7 +714,7 @@
       "source": {
         "citation": "7 CFR 275.23(b)(2)(i)(D)",
         "snippet": "The adjusted regressed payment error rate is given by r 1 '' + r 2 ''.",
-        "snippetHash": "c9a35dcb287a880799cc3e0a0de2c2136bd194ea4f3ae85958abc3c510d0e5a0",
+        "snippetHash": "a273bbc8e8d254604bddaa0058edc8a4a4effca5b75f0f401e283befb10eca6a",
         "tier": 0,
         "governing": [
           {
@@ -1200,7 +1200,7 @@
       "source": {
         "citation": "7 CFR 275.23(e)(1)(ii)",
         "snippet": "Designate up to 50 percent of the liability as \"at-risk\" for repayment",
-        "snippetHash": "919a990c07b3ccc61257ace41c09035f72999554d11ae9d37f586bb324c1869f",
+        "snippetHash": "b4327cd4ad0cead62be07f0232822d2bfb002bbfbf596c5298edaf23d3fb3fc5",
         "tier": 0,
         "governing": [
           {
@@ -1427,7 +1427,7 @@
       "source": {
         "citation": "7 CFR 275.23(f)(1)(iii)",
         "snippet": "W = Ia/Ib x [M/12 or Mp/18] x L",
-        "snippetHash": "b8db4c13535f7d11e3e93eb9559ac59e899c7fb0a613da523113b8bcb28117b2",
+        "snippetHash": "c3f3caddb85407db35c6ae3af471384ca3f40f5c945e6d87576d9db0c7ee52c1",
         "tier": 0,
         "governing": [
           {
