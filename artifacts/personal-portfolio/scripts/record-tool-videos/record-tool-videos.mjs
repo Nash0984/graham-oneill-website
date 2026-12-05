@@ -32,7 +32,8 @@ function noteRecording(name) {
   const file = path.join(here, 'recordings.json');
   const record = JSON.parse(readFileSync(file, 'utf8'));
   const sources = JSON.parse(readFileSync(path.join(here, 'video-sources.json'), 'utf8'));
-  const files = sourceHashes({ root: git('rev-parse', '--show-toplevel'), tracked: git('ls-files').split('\n').filter(Boolean), sources, video: name });
+  const root = git('rev-parse', '--show-toplevel');
+  const files = sourceHashes({ root, tracked: git('-C', root, 'ls-files').split('\n').filter(Boolean), sources, video: name });
   record.videos[name] = { recordedFrom: git('rev-parse', 'HEAD'), recordedOn: new Date().toISOString().slice(0, 10), files };
   writeFileSync(file, `${JSON.stringify(record, null, 2)}\n`);
 }

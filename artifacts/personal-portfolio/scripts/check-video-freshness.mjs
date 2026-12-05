@@ -9,7 +9,7 @@ import { sourceHashes, staleReasons } from './record-tool-videos/freshness.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const git = (...args) => execFileSync('git', args, { cwd: here, encoding: 'utf8' }).trim();
 const root = git('rev-parse', '--show-toplevel');
-const tracked = git('ls-files').split('\n').filter(Boolean);
+const tracked = git('-C', root, 'ls-files').split('\n').filter(Boolean);
 const read = (name) => JSON.parse(readFileSync(path.join(here, 'record-tool-videos', name), 'utf8'));
 const sources = read('video-sources.json');
 const recordings = read('recordings.json').videos;
@@ -22,9 +22,14 @@ if (unmatched.length) problems.push(`In only one of video-sources.json and recor
 
 for (const name of Object.keys(sources.videos).filter((n) => recordings[n])) {
   const { recordedFrom, recordedOn, files } = recordings[name];
+  const current = sourceHashes({ root, tracked, sources, video: name });
+  if (!Object.keys(current).length || !Object.keys(files ?? {}).length) {
+    problems.push(`${name}: no source files matched video-sources.json, or none were recorded, so freshness cannot be checked.`);
+    continue;
+  }
   const reasons = staleReasons({
     recorded: files,
-    current: sourceHashes({ root, tracked, sources, video: name }),
+    current,
     recordedOn,
     today: new Date().toISOString().slice(0, 10),
     maxAgeDays: sources.maxAgeDays,
