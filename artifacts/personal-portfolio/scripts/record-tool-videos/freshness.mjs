@@ -23,9 +23,11 @@ export function hashFiles(root, files) {
   );
 }
 
-/** The files a video shows, hashed. `tracked` is every file git tracks, from `git ls-files`. */
+/** The files a video shows, hashed. `tracked` is every file git tracks, from `git ls-files`. Files matching `ignore` are left out. */
 export function sourceHashes({ root, tracked, sources, video }) {
-  return hashFiles(root, matchingFiles(tracked, [...sources.shared, ...sources.videos[video]]));
+  const shown = matchingFiles(tracked, [...sources.shared, ...sources.videos[video]]);
+  const ignored = new Set(matchingFiles(shown, sources.ignore ?? []));
+  return hashFiles(root, shown.filter((file) => !ignored.has(file)));
 }
 
 /** Why a video is stale, as a list of lines; empty when it is current. */

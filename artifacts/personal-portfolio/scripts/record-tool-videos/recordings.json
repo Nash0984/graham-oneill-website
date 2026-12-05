@@ -41,7 +41,6 @@
         "artifacts/personal-portfolio/src/tools/rules-engine/qc-platform/settings/rules/snap-qc-liability.json": "72caea7bdc7807fc640802e9132cb57649237fe49b47eeafd02f2edfd962661f",
         "artifacts/personal-portfolio/src/tools/rules-engine/qc-platform/settings/rules/snap.json": "2efe7f62b8251311dfee828a863f1f4e1ee6242f232042b3fcd8485afb701b57",
         "artifacts/personal-portfolio/src/tools/rules-engine/z3-solver-stand-in.js": "84adc35ee457dd10617d35fd903fe6bb4182876083b68475d7c93c187345c254",
-        "artifacts/personal-portfolio/src/tools/shared-files.json": "cf412f5c495d0950ff0d39a82d6ed832e970853498b5cca393f316c76bd4cba1",
         "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/expected-results.json": "7dd0d15ea83ff99fdb9dad55ada4b3f00cf733c329b39faac02e768c767e9ce7",
         "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/federal-tax-rules-2026.json": "5b4f508538c02c2c7b3380b4c1a24ecf262800d62e54e9a64797802be469c29d",
         "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/household.d.ts": "fec1b7aab265b6da28a97e94810314bc7b658b8863af4c9041df62f8290c7fc2",
@@ -73,8 +72,7 @@
         "artifacts/personal-portfolio/src/tools/benefits-by-immigration-status/sample-documents.jpg": "800addf9593aba90e470215d16f03c4847b273d83e7bd46e45ecb655edaa4aa6",
         "artifacts/personal-portfolio/src/tools/benefits-by-immigration-status/sample-green-card.webp": "ccb6ff258069508cac101b587e710d31080791a7f8ebd038fb7c2946ebb83016",
         "artifacts/personal-portfolio/src/tools/benefits-by-immigration-status/sample-i94.webp": "7cdf411cab5958706cba862940da6c361739a0f22b3ac6f334101df57141573d",
-        "artifacts/personal-portfolio/src/tools/benefits-by-immigration-status/sample-work-permit.webp": "c5f78c0403956ca3a9d274ac687f8245cdec8c336930aad5f475a54586518234",
-        "artifacts/personal-portfolio/src/tools/shared-files.json": "cf412f5c495d0950ff0d39a82d6ed832e970853498b5cca393f316c76bd4cba1"
+        "artifacts/personal-portfolio/src/tools/benefits-by-immigration-status/sample-work-permit.webp": "c5f78c0403956ca3a9d274ac687f8245cdec8c336930aad5f475a54586518234"
       }
     },
     "snap-medical-exemption-form-checker": {
@@ -93,10 +91,8 @@
         "artifacts/personal-portfolio/src/pages/snap-medical-exemption-form-checker.tsx": "280ca107fe87d9597ade0fe2ef76a8f20c485a73275c747b73681236096fe322",
         "artifacts/personal-portfolio/src/pages/tools.css": "28673eb8e3f2e0b64e2eb547166f89be9bb2acb5587a9c62f86520b48bbcb520",
         "artifacts/personal-portfolio/src/pages/tools.tsx": "1a4c719c27a3c88020dbef3136166984419ab37f05456c7f6c537e5f734c8e38",
-        "artifacts/personal-portfolio/src/tools/shared-files.json": "cf412f5c495d0950ff0d39a82d6ed832e970853498b5cca393f316c76bd4cba1",
         "artifacts/personal-portfolio/src/tools/snap-medical-exemption-form-checker/form-checker.ts": "c9886070cd29b2edd2fa25c41d8913287f7b0d729164e159d2604a53b7239865",
-        "artifacts/personal-portfolio/src/tools/snap-medical-exemption-form-checker/form-checks.json": "84b123e378ddcd93c03383bcf714178e23a3edde4ad46d58d69cbbd1c4351876",
-        "artifacts/personal-portfolio/src/tools/snap-medical-exemption-form-checker/offline-page.ts": "a0ad43772a98d317566456a42cc10a27c852b824690bab4788f4e390d7bb6951"
+        "artifacts/personal-portfolio/src/tools/snap-medical-exemption-form-checker/form-checks.json": "84b123e378ddcd93c03383bcf714178e23a3edde4ad46d58d69cbbd1c4351876"
       }
     },
     "plain-language-public-benefits-glossary": {
@@ -124,8 +120,7 @@
         "artifacts/personal-portfolio/src/tools/plain-language-public-benefits-glossary/schema/jurisdictions.json": "4f8bc2118b57fb98843d98e9c3a0e0934d77f0d13fb400d41be126041039debb",
         "artifacts/personal-portfolio/src/tools/plain-language-public-benefits-glossary/schema/lint_spec.json": "b99716e2583d7921ea5d18685fd5873da4f3d5e28db265d82c3aa01f547dadf0",
         "artifacts/personal-portfolio/src/tools/plain-language-public-benefits-glossary/schema/manifest.json": "100ffe8bb49cbd5afbd3f288be87e007f4fef4b8f2d07b86742c5f5b9fc41b44",
-        "artifacts/personal-portfolio/src/tools/plain-language-public-benefits-glossary/schema/parameters.json": "e7dc3a528a249d731ac9932fe82aaf4b181a8d8cc76a24ee4976c72dfb2c63ce",
-        "artifacts/personal-portfolio/src/tools/shared-files.json": "cf412f5c495d0950ff0d39a82d6ed832e970853498b5cca393f316c76bd4cba1"
+        "artifacts/personal-portfolio/src/tools/plain-language-public-benefits-glossary/schema/parameters.json": "e7dc3a528a249d731ac9932fe82aaf4b181a8d8cc76a24ee4976c72dfb2c63ce"
       }
     }
   }
