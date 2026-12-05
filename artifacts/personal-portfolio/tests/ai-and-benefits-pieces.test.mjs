@@ -30,11 +30,17 @@ test('each AI and benefits piece has its own page, route, link preview and sitem
   assert.ok(Object.values(META).filter(({ title }) => PIECES.some((p) => p.title === title)).length === PIECES.length);
 });
 
-test('Writing lists the AI and benefits pieces first, each naming my role', () => {
+// Dec 5, 2026: Graham asked that the pieces not sit bare at the top of Writing, which is also the service page,
+// and that each carry the date of the work behind it, not one December 2026 date for all.
+test('Writing places the AI and benefits pieces after publications, with an introduction, each dated by its own work', () => {
   const writing = read('../src/pages/writing.tsx');
-  assert.ok(writing.indexOf("id: 'ai-and-benefits'") < writing.indexOf("id: 'publications'"), 'AI and benefits comes first');
+  assert.ok(writing.indexOf("id: 'publications'") < writing.indexOf("id: 'ai-and-benefits'"), 'publications come first');
+  assert.match(writing, /intro:\s+'Short pieces on this site about using AI in SNAP and Medicaid casework/);
+  assert.doesNotMatch(writing, /Start with my pieces on AI and benefits/);
   assert.deepEqual(AI_AND_BENEFITS.map(({ href }) => href), PIECES.map(({ slug }) => piecePath(slug)));
-  assert.ok(AI_AND_BENEFITS.every(({ meta }) => /· Author\./.test(meta)));
+  assert.ok(AI_AND_BENEFITS.every(({ meta }) => /· Author · Based on /.test(meta)));
+  assert.deepEqual(PIECES.map(({ basedOn }) => basedOn.date), ['December 2025', 'October 2026', 'December 2025', 'May 2026']);
+  assert.doesNotMatch(JSON.stringify(AI_AND_BENEFITS), /December 2026/);
 });
 
 test('every piece cites primary sources over HTTPS and keeps the site rules', () => {

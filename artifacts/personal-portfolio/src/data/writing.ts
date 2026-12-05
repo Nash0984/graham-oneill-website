@@ -12,7 +12,7 @@ export interface Entry {
 export const AI_AND_BENEFITS: Entry[] = PIECES.map((item) => ({
   title: item.title,
   href: piecePath(item.slug),
-  meta: `${item.kind}, December 2026 · Author. ${item.summary}`,
+  meta: `${item.kind} · Author · Based on ${item.basedOn.material}, ${item.basedOn.date}. ${item.summary}`,
 }));
 
 /** Newest first. */

@@ -14,6 +14,11 @@ export interface Piece {
   kind: string;
   /** One sentence on Writing and in link previews: what the reader gets. */
   summary: string;
+  /**
+   * When the work behind the piece was first written, and what that work was. Writing and the page show this
+   * date, not the day the piece went up, so each piece is dated by its own material.
+   */
+  basedOn: { date: string; material: string };
 }
 
 export const PIECES = [
@@ -22,24 +27,35 @@ export const PIECES = [
     title: 'Where AI touches a benefits case',
     kind: 'Service blueprint',
     summary: 'One SNAP or Medicaid case from application to quality control: where AI can help at each stage, and the rule that protects access.',
+    // The three rules come from the AI Policy Accuracy Standard (drafts dated December 17, 2025, in Drive).
+    basedOn: { date: 'December 2025', material: 'the AI Policy Accuracy Standard I drafted' },
   },
   {
     slug: 'five-questions-before-an-ai-tool-touches-a-benefits-case',
     title: 'Five questions before an AI tool touches a benefits case',
     kind: 'Essay',
     summary: 'The five questions I ask about any AI tool before it goes near an eligibility decision.',
+    // The questions come from the five requirements in my October 2026 city AI standard, collected in Drive on
+    // November 5, 2026 ("Government AI standards master document").
+    basedOn: { date: 'October 2026', material: 'my notes on what a city AI standard should require' },
   },
   {
     slug: 'missing-is-not-no',
     title: 'Missing is not no',
     kind: 'Explainer',
     summary: 'Why a missing record says nothing about whether someone qualifies, and the design rule I build to.',
+    // The design rule (no adverse action on a tool's say alone; no answer without a source) is from the AI Policy
+    // Accuracy Standard, December 2025. The CMS rule it discusses came out June 3, 2026.
+    basedOn: { date: 'December 2025', material: 'the AI Policy Accuracy Standard I drafted' },
   },
   {
     slug: 'did-the-error-rate-move-or-did-the-ruler',
     title: 'Did the error rate move, or did the ruler?',
     kind: 'Essay',
     summary: 'Why SNAP payment error rates are hard to compare across years, and how I read them now.',
+    // My research on SNAP verification and payment error rates, in Drive since May 8, 2026 ("The SNAP Verification
+    // Paradox" and the policy validation PDFs). Its national figures were rechecked against FNS for this piece.
+    basedOn: { date: 'May 2026', material: 'my research on SNAP verification and payment error rates' },
   },
 ] as const satisfies readonly Piece[];
 
