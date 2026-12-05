@@ -112,7 +112,7 @@
       "path": "roles[2].title",
       "value": "{{claim:career.prosperity-title}}",
       "status": "user_reported",
-      "basis": "Employment information supplied by the resume owner."
+      "basis": "Employment information supplied by the resume owner. Prosperity Now's Taxpayer Opportunity Network newsletters (2022 to 2023) and the NTUF Taxpayers First advisory board page name this title."
     },
     {
       "path": "roles[2].dates",
@@ -122,9 +122,9 @@
     },
     {
       "path": "roles[2].bullets[0]",
-      "value": "Directed Prosperity Now’s Taxpayer Opportunity Network of {{claim:career.practitioner-network}} free tax practitioners; the only nonprofit at the IRS’s monthly National Public Liaison meeting.",
+      "value": "Led Prosperity Now’s Taxpayer Opportunity Network of {{claim:career.practitioner-network}} free tax practitioners; the only nonprofit at the IRS’s monthly National Public Liaison meeting.",
       "status": "user_reported",
-      "basis": "The owner confirmed the 10,000+ reach, directing the Taxpayer Opportunity Network and the National Public Liaison seat."
+      "basis": "The owner confirmed the 10,000+ reach, leading the Taxpayer Opportunity Network and the National Public Liaison seat."
     },
     {
       "path": "roles[2].bullets[1]",

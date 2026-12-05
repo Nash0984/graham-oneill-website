@@ -151,7 +151,7 @@ test('copy uses the owner’s words for audiences, titles and the network', () =
   const copy = JSON.stringify({ CASES, HOW_I_LEAD, home, work, contact });
   assert.doesNotMatch(copy, /\bstate (?:agencies|benefits office|cash match|approved)|tech teams|state-match|unlocked|charged with/i);
   const network = COMMITTEES.find(({ title }) => title === 'Taxpayer Opportunity Network');
-  assert.match(network.meta, /Director at Prosperity Now, 2022 to 2024 · Owner and operator since Prosperity Now stepped back from it/);
+  assert.match(network.meta, /Tax Policy Strategist at Prosperity Now, leading the network, 2022 to 2024 · Owner and operator since Prosperity Now stepped back from it/);
   const yei = CASES.find(({ id }) => id === 'yei');
   assert.match(yei.figure.label, /in federal refunds and \$7\.2 million in prep fees saved/);
   assert.match(HOW_I_LEAD[2].body, /Code for America six years running/);
