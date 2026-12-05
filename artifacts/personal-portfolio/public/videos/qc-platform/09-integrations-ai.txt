@@ -1,16 +1,16 @@
 Eligibility connections and AI governance workspaces
 
 Eligibility connections and AI governance workspaces
-Fictional cases in a test copy, seen as the software owner.
+Sign in with a password and a passkey. Fictional cases in a test copy, seen as the software owner.
 
 Eligibility system
 How QC Platform reads each jurisdiction’s eligibility data.
 
-Extra check list
-Sampled quality control cases to look at again, with the evidence for each.
+SNAP QC Review Prioritization
+Rules flag sampled cases for a person to look at again, beside a random comparison group.
 
 AI governance
-A record of each AI use, its evidence and the human decisions.
+A working record of each AI use, its evidence, open questions and human decisions.
 
 Alerts
 Reminders from the alert rules the agency sets up.

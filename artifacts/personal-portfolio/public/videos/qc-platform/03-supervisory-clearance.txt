@@ -1,7 +1,10 @@
 Supervisor: inspect and clear the review
 
+Sign in as a supervisor
+A quality control supervisor clears the cases reviewers send.
+
 Open the supervisory review queue
-Signed in as a quality control supervisor. A reviewer’s case waits here.
+A reviewer’s case waits here.
 
 Open the case
 The supervisor can clear it or return it with a reason.
