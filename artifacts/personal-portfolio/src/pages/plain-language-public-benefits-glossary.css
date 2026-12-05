@@ -44,8 +44,21 @@
 /* A term: name, program line, the plain words to say, meaning, example, rule values, sources. */
 .glossary-group-title { margin: 2.5rem 0 0; padding-bottom: .5rem; border-bottom: 3px solid var(--ink); font-size: 1.5rem; }
 .glossary-group-title:focus { outline: none; }
+/* Each area is a disclosure whose heading is its summary; the marker is drawn here because a block heading
+   inside a summary does not share a line with the browser's own marker. */
+.glossary-area > summary { display: flex; align-items: baseline; gap: .5rem; cursor: pointer; }
+.glossary-area > summary::before { content: "\25B8" / ""; flex: none; font-size: 1.25rem; }
+.glossary-area[open] > summary::before { content: "\25BE" / ""; }
+.glossary-area > summary .glossary-group-title { flex: 1; margin-top: 1.5rem; }
+.glossary-area > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.glossary-program-title { margin: 2rem 0 0; padding-bottom: .25rem; border-bottom: 1px solid var(--rule); font-size: 1.2rem; }
+.glossary-program-title:focus { outline: none; }
+.glossary-jump > ul { columns: 1; }
+.glossary-jump > ul > li { margin: 0 0 .75rem; break-inside: auto; font-weight: 700; }
+.glossary-jump > ul > li > ul { columns: 2 16rem; margin: .25rem 0 0; font-weight: 400; }
 .glossary-term { max-width: var(--glossary-width); padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
-.glossary-term h3 { margin: 0; font-size: 1.3rem; line-height: 1.3; }
+.glossary-term { max-width: var(--glossary-width); padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
+.glossary-term h3, .glossary-term h4 { margin: 0; font-size: 1.3rem; line-height: 1.3; }
 .glossary-term p { margin: .5rem 0 0; }
 .glossary-meta { color: var(--muted); font-size: 1rem; }
 .glossary-label { font-weight: 700; }
