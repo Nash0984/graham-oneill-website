@@ -1,5 +1,7 @@
 # Website review and design record
 
+**Newest record:** the [5 December 2026 page walk and copy reread](page-walk-2026-12-05.md) observed both sites on current code. Its findings supersede the November status rows below for the pages it covers. No page is accepted.
+
 ## Preserved original-software review
 
 These November 2026 records describe what was inspected at the time, not
@@ -156,6 +158,7 @@ Local captures and generated deliverables remain under `generated-artifacts/webs
 
 ## Change record
 
+- 2026-12-05: Added the [page walk and copy reread](page-walk-2026-12-05.md): 132 page loads across 31 routes, Tab order on all 31, and 18 pages read, with findings F01 to F13. No app change, acceptance or publication.
 - 2026-11-14: Amended every recommendation to include the appropriate public/applicant/taxpayer or legitimate operational-client experience, paired roles, outcomes and recovery. Added ten explicit journey contracts and source/UI uncertainties; superseded the staff/engine-only claim of recommendation sufficiency. No new features or public interfaces were invented or implemented.
 - 2026-11-14: Completed the bounded retained-finding-to-recommendation reconciliation in the existing evidence cross-check: R01–R28, source/record dispositions, prioritized redesign scope and U01–U11 decision consequences. Updated both briefs and detailed site/cross-site recommendations. No source-application assessment restart or demo implementation; external copies require a verified later revision.
 
