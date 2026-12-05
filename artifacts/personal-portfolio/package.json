@@ -14,7 +14,7 @@
     "resume:check-evidence": "node --experimental-strip-types scripts/check-resume-evidence.mjs",
     "resume:evidence-report": "node --experimental-strip-types scripts/check-resume-evidence.mjs --report ../../generated-artifacts/resume-evidence.html",
     "videos:record": "node scripts/record-tool-videos/record-tool-videos.mjs",
-    "videos:check-fresh": "node scripts/check-video-freshness.mjs",
+    "videos:check-fresh": "node scripts/check-video-freshness.mjs --strict",
     "claims:check": "node --experimental-strip-types scripts/check-website-claims.mjs"
   },
   "devDependencies": {

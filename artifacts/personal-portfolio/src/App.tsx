@@ -18,7 +18,7 @@ import type { PORTFOLIO_METADATA } from '@/data/site';
 const TaxCreditsAndBenefitsScreening = lazy(() => import('@/pages/tax-credits-and-benefits-screening'));
 // The status crosswalk carries its data and sample image, so it also loads in its own chunk.
 const BenefitsByImmigrationStatus = lazy(() => import('@/pages/benefits-by-immigration-status'));
-const SnapMedicalExemptionFormChecker = lazy(() => import('@/pages/snap-medical-exemption-form-checker'));
+const MedicalExemptionFormChecker = lazy(() => import('@/pages/medical-exemption-form-checker'));
 // The glossary carries its engine and 142 terms with their sources, so it also loads in its own chunk.
 const PlainLanguagePublicBenefitsGlossary = lazy(() => import('@/pages/plain-language-public-benefits-glossary'));
 // Each article loads in its own small chunk.
@@ -35,7 +35,7 @@ const pages = {
   '/tools': Tools,
   '/tools/tax-credits-and-benefits-screening': TaxCreditsAndBenefitsScreening,
   '/tools/benefits-by-immigration-status': BenefitsByImmigrationStatus,
-  '/tools/snap-medical-exemption-form-checker': SnapMedicalExemptionFormChecker,
+  '/tools/medical-exemption-form-checker': MedicalExemptionFormChecker,
   '/tools/plain-language-public-benefits-glossary': PlainLanguagePublicBenefitsGlossary,
   '/articles': Articles,
   '/articles/where-ai-touches-a-benefits-case': WhereAiTouchesABenefitsCase,

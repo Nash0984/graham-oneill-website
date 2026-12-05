@@ -56,7 +56,7 @@ export const MODEL_FORM = DATA.modelForm;
 export const AUDIENCES: Audience[] = DATA.audiences;
 export const GLOSSARY: Term[] = DATA.glossary;
 export const CHECKED_ON = DATA.checkedOn;
-export const OFFLINE_FILE = 'downloads/snap-medical-exemption-form-checker.html';
+export const OFFLINE_FILE = 'downloads/medical-exemption-form-checker.html';
 
 /** November 30, 2026, from 2026-11-30. */
 export const longDate = (isoDate: string) =>

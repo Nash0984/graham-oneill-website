@@ -44,7 +44,7 @@ export const META = {
     description:
       'Find the code on a green card, I-94 or work permit and see which of 18 federal programs it opens since H.R. 1, each answer linked to its law.',
   },
-  snapMedicalExemptionFormChecker: {
+  medicalExemptionFormChecker: {
     title: 'Medical exemption form checker',
     description:
       'See whether a person needs a SNAP or Medicaid medical exemption form, check a form against the federal work rules, and print a model form or short letter.',
@@ -114,7 +114,7 @@ export const PORTFOLIO_METADATA = {
     '/tools': withSiteTitle(META.tools),
     '/tools/tax-credits-and-benefits-screening': withSiteTitle(META.taxCreditsAndBenefitsScreening),
     '/tools/benefits-by-immigration-status': withSiteTitle(META.benefitsByImmigrationStatus),
-    '/tools/snap-medical-exemption-form-checker': withSiteTitle(META.snapMedicalExemptionFormChecker),
+    '/tools/medical-exemption-form-checker': withSiteTitle(META.medicalExemptionFormChecker),
     '/tools/plain-language-public-benefits-glossary': withSiteTitle(META.plainLanguagePublicBenefitsGlossary),
     '/articles': withSiteTitle(META.articles),
     '/articles/where-ai-touches-a-benefits-case': withSiteTitle(META.whereAiTouchesABenefitsCase),

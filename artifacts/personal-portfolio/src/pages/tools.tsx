@@ -56,7 +56,7 @@ const TOOLS: Tool[] = [
   {
     id: 'tool-form-checker',
     name: 'Medical exemption form checker',
-    href: '/tools/snap-medical-exemption-form-checker',
+    href: '/tools/medical-exemption-form-checker',
     action: 'Check a form',
     testId: 'link-tool-form-checker-run',
     answers: 'Whether a person needs a SNAP or Medicaid medical exemption form at all, and whether a form asks for more than the federal rules.',

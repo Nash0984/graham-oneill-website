@@ -2,7 +2,7 @@
   "maxAgeDays": 90,
   "ignore": [
     "artifacts/personal-portfolio/src/tools/shared-files.json",
-    "artifacts/personal-portfolio/src/tools/snap-medical-exemption-form-checker/offline-page.ts"
+    "artifacts/personal-portfolio/src/tools/medical-exemption-form-checker/offline-page.ts"
   ],
   "shared": [
     "artifacts/personal-portfolio/src/index.css",
@@ -27,10 +27,10 @@
       "artifacts/personal-portfolio/src/pages/benefits-by-immigration-status*",
       "artifacts/personal-portfolio/scripts/record-tool-videos/benefits-by-immigration-status.mjs"
     ],
-    "snap-medical-exemption-form-checker": [
-      "artifacts/personal-portfolio/src/tools/snap-medical-exemption-form-checker/*",
-      "artifacts/personal-portfolio/src/pages/snap-medical-exemption-form-checker*",
-      "artifacts/personal-portfolio/scripts/record-tool-videos/snap-medical-exemption-form-checker.mjs"
+    "medical-exemption-form-checker": [
+      "artifacts/personal-portfolio/src/tools/medical-exemption-form-checker/*",
+      "artifacts/personal-portfolio/src/pages/medical-exemption-form-checker*",
+      "artifacts/personal-portfolio/scripts/record-tool-videos/medical-exemption-form-checker.mjs"
     ],
     "plain-language-public-benefits-glossary": [
       "artifacts/personal-portfolio/src/tools/plain-language-public-benefits-glossary/*",

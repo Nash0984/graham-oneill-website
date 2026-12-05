@@ -6,13 +6,13 @@ The site has 15 videos, about 13.8 MB, all silent MP4 at 25 frames per second. I
 
 ## Tool walkthroughs (4)
 
-Shown on each tool's own page through `ToolWalkthrough` (`src/components/tool-parts.tsx`). Recorded here by `scripts/record-tool-videos` from the built site, 1280 by 800. Re-recorded on 2026-12-05 from `main` at b29a17a with the plain-marks text sweep. `pnpm run videos:check-fresh`, also run by `pnpm test`, fails when a file a video shows changed after its recording commit (`scripts/record-tool-videos/recordings.json`) or the video is over 90 days old (`video-sources.json`). Captions on these four videos last 1.6 to 10.6 seconds and do not follow the 4 second rule used for the QC clips.
+Shown on each tool's own page through `ToolWalkthrough` (`src/components/tool-parts.tsx`). Recorded here by `scripts/record-tool-videos` from the built site, 1280 by 800. Re-recorded on 2026-12-05 from `main` at b29a17a with the plain-marks text sweep. `scripts/check-video-freshness.mjs` reports a video as out of date when a file it shows changed after its recording commit (`scripts/record-tool-videos/recordings.json`) or the video is over 90 days old (`video-sources.json`). In `pnpm test` and the Cloudflare build an out-of-date video is a warning and the build passes. `pnpm run videos:check-fresh` runs it with `--strict`, which fails on one. A mismatch between the two JSON files fails in both. Captions on these four videos last 1.6 to 10.6 seconds and do not follow the 4 second rule used for the QC clips.
 
 | Video | Page | Seconds | Size | Files beside it |
 | --- | --- | --- | --- | --- |
 | `tax-credits-and-benefits-screening` | `/tools/tax-credits-and-benefits-screening` | 77 | 1297 KB | `-poster.jpg`, `.vtt` |
 | `benefits-by-immigration-status` | `/tools/benefits-by-immigration-status` | 34 | 580 KB | `-poster.jpg`, `.vtt` |
-| `snap-medical-exemption-form-checker` | `/tools/snap-medical-exemption-form-checker` | 82 | 1523 KB | `-poster.jpg`, `.vtt` |
+| `medical-exemption-form-checker` | `/tools/medical-exemption-form-checker` | 82 | 1523 KB | `-poster.jpg`, `.vtt` |
 | `plain-language-public-benefits-glossary` | `/tools/plain-language-public-benefits-glossary` | 43 | 790 KB | `-poster.jpg`, `.vtt` |
 
 ## QC Platform walkthroughs (11)

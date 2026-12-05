@@ -29,3 +29,16 @@ Purpose: record what the checker may claim for SNAP and Medicaid before its rewo
 - Whether a State uses the earlier start date for Medicaid.
 - Whether CMS will revise 435.554 or 435.557 before 2028.
 - A person's real result. The tool compares form wording with the rule and gives no eligibility decision.
+
+## Court ruling, added 5 December 2026
+
+Bottom line: the 4 December reading of 42 CFR 435.554(c)(5) missed a court order. A federal court set aside the rule's added test that the condition "significantly impairs the individual's ability to comply with the community engagement requirement." Being in one of the five groups is enough. The checker, model form and letter now follow that.
+
+| Source | What it says | Use in the tool |
+| --- | --- | --- |
+| Massachusetts v. Oz, No. 1:26-cv-12962-RGS (D. Mass.), Memorandum and Order on Cross-Motions for Summary Judgment, Dkt. 147, 29 October 2026 ([govinfo](https://www.govinfo.gov/app/details/USCOURTS-mad-1_26-cv-12962); [docket](https://www.courtlistener.com/docket/73546826/commonwealth-of-massachusetts-v-oz/)) | The added limit is "beyond the powers of CMS (ultra vires) and thus contrary to law." The 12-month look-back for claims and encounter data and the limit of one self-attestation per period of enrollment are upheld as not arbitrary or capricious | The frailty check, its plain words, the model form question, the "why" row and the letter drop the added test. The look-back and self-attestation text in the records-first check stays |
+| Same case, Order of Vacatur and Enjoinment, Dkt. 148, 29 October 2026 | The words "whose physical, mental, or other behavioral health condition significantly impairs the individual's ability to comply with the community engagement requirement in this subpart and is an individual" are "DECLARED unlawful, and VACATED and SET ASIDE pursuant to 5 U.S.C. § 706(2)." The injunction against enforcing them names the plaintiff States; the vacatur names no such limit. Plaintiff States get 6 months without penalty for errors or delays | Federal default kept: the tool states the rule as it stands after vacatur and names no State |
+| Same case, Judgment, Dkt. 149, 29 October 2026 | Judgment for the plaintiffs on Count I and partial judgment for the defendants on Count II; case dismissed | No appeal appeared on the docket or in a First Circuit search on 5 December 2026 |
+| CMS, SMD #26-006, Optional Hold Harmless Period for Community Engagement Implementation, 13 November 2026 ([medicaid.gov](https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf)), footnote 3 | "The obligation to work towards full compliance with the statute and applicable regulations does not include an obligation to implement the portion of the regulations recently vacated by a court." The footnote cites the docket as "No. 26-12692-RGS", a transposed number | Confirms CMS does not expect States to apply the struck test. CMS has issued no new definition |
+
+Not checked: eCFR could not be loaded from this session on 5 December 2026, so whether the eCFR text of 435.554(c)(5) still shows the vacated words is not recorded here. An appeal is due within 60 days of judgment (Fed. R. App. P. 4(a)(1)(B)), which is 28 December 2026; recheck then.
