@@ -423,6 +423,8 @@ p, li { max-width: var(--measure); }
 .screen-segments .button:disabled { opacity: .45; cursor: not-allowed; }
 .screen-dollar { display: flex; align-items: center; gap: .35rem; max-width: 14rem; font-weight: 700; }
 .screen-dollar input { width: 100%; min-height: 44px; padding: .4rem .6rem; font: inherit; font-weight: 400; color: var(--text); background: var(--surface); border: 1px solid var(--control-border); border-radius: 6px; }
+/* A source link is its own tap target, at least 24 by 24 CSS pixels (WCAG 2.2, 2.5.8). */
+.screen-cite a, .tool-facts dd a { display: inline-block; min-height: 24px; line-height: 24px; }
 .screen-cite a { font-weight: 700; }
 .screen-step > .tool-trace { max-width: 44rem; }
 .tool-table td[data-label="Amount"] { white-space: nowrap; font-variant-numeric: tabular-nums; }

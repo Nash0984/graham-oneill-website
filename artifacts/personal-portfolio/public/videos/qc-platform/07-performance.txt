@@ -10,7 +10,7 @@ Timeliness
 Each case is due 115 days after its sample month ends.
 
 Payment error rate
-The jurisdiction’s own error rate from its QC sample.
+The jurisdiction's own error rate from its QC sample.
 
 Error results
 Results appear here after the first review is cleared.
