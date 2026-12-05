@@ -55,7 +55,8 @@ export function PiecePage({ slug, lede, sources, reading, children }: {
         <h1 id="piece-title">{current.title}</h1>
         <p className="lede">{lede}</p>
         <p className="meta piece-meta">
-          {current.kind} · AI and benefits · Each source was checked on {PIECES_CHECKED_ON}.
+          {current.kind} · Based on {current.basedOn.material}, {current.basedOn.date} · Sources checked{' '}
+          {PIECES_CHECKED_ON}
         </p>
       </header>
       <div className="piece-body">
