@@ -7,7 +7,6 @@ This repository builds grahamoneill.com, Graham O’Neill’s personal site. Clo
 | Location | What it holds |
 | --- | --- |
 | `artifacts/personal-portfolio/` | The live site: work examples, software atlas, writing, Resume downloads and contact |
-| `apps/staticGFO/` | The original static site, kept for local reference; not published |
 | `lib/website-claims/` | Career dates, titles and outcome figures the site reads, with their sources |
 | `lib/website-metadata/` | Page titles, descriptions and link-preview tags |
 | `scripts/` | Node runtime guard, license and citation checks, test guards, release smoke test |
@@ -29,7 +28,6 @@ pnpm run ci
 | --- | --- |
 | `pnpm run dev` | Local site at `http://localhost:5174/` |
 | `pnpm run build` | Public build in `artifacts/personal-portfolio/dist/public` |
-| `pnpm run build:static-gfo` | Static reference build in `apps/staticGFO/dist` |
 
 ## Release boundary
 

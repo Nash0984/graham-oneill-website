@@ -26,11 +26,9 @@ test('every page asks browsers to keep using HTTPS for six months', () => {
   assert.match(read('../public/_headers'), /^\/\*\n  Strict-Transport-Security: max-age=15552000$/m);
 });
 
-test('interactive artifact stays separate from the script-free legacy site', () => {
+test('the app allows only its own scripts, never inline ones', () => {
   const appHeaders = read('../public/_headers');
-  const legacyHeaders = read('../../../apps/staticGFO/static/_headers');
 
   assert.match(appHeaders, /script-src 'self'/);
   assert.doesNotMatch(appHeaders, /script-src[^;]*unsafe-inline/);
-  assert.match(legacyHeaders, /script-src 'none'/);
 });
