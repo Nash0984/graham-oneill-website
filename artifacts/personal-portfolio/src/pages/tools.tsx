@@ -93,7 +93,7 @@ const TOOLS: Tool[] = [
     name: 'QC Platform',
     href: QC_PLATFORM,
     external: true,
-    action: 'Open the review platform',
+    action: 'Open QC Platform',
     testId: 'link-tool-qc-platform-run',
     answers: 'Connected case review, policy guidance, quality assurance and agency oversight.',
     forWhom: 'State quality control reviewers, supervisors and payment accuracy teams',

@@ -2,10 +2,18 @@
 .tools-tip { margin: .5rem 0 0; font-size: 1rem; }
 .tools-tip > summary { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--link); cursor: pointer; list-style: none; }
 .tools-tip > summary::-webkit-details-marker { display: none; }
-.tools-tip > summary::before { content: "i"; display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; border: 1.5px solid currentColor; border-radius: 50%; font-size: .7rem; font-weight: 700; line-height: 1; }
+.tools-tip > summary::before { content: "i"; content: "i" / ""; display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; border: 1.5px solid currentColor; border-radius: 50%; font-size: .7rem; font-weight: 700; line-height: 1; }
 .tools-tip > summary:hover { text-decoration: underline; text-underline-offset: .2em; }
 .tools-tip > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .tools-tip > p { margin: .5rem 0 0; padding-left: 1rem; border-left: 4px solid var(--rule); max-width: var(--measure-narrow); }
 /* The row actions match the tools' own primary button: 48px tall with a 6px radius. */
 .tools-action .button { min-height: 48px; padding: 0 1.5rem; border-radius: 6px; }
 .tools-action .button:hover { transform: none; }
+/* A video inside "Watch a focused walkthrough" uses the site's disclosure triangle, which turns when open, in place of the tip's "i". */
+.tools-video { margin: .25rem 0 0; }
+.tools-video > summary { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--link); cursor: pointer; list-style: none; }
+.tools-video > summary::-webkit-details-marker { display: none; }
+.tools-video > summary::before { content: ""; flex: none; width: 0; height: 0; border-style: solid; border-width: .4rem 0 .4rem .65rem; border-color: transparent transparent transparent currentColor; }
+.tools-video[open] > summary::before { border-width: .65rem .4rem 0 .4rem; border-color: currentColor transparent transparent transparent; }
+.tools-video > summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.tools-video > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

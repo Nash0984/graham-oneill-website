@@ -109,7 +109,7 @@ export const CASES: CaseStudy[] = [
       'I wrote three rules into it: fixed rules do the benefit math, tools answer only from cited policy, and no adverse action rests on an AI recommendation alone.',
     ],
     outcome:
-      'I build my software to the same three rules. Each result cites its rule, and a tool answers “I can’t confirm that” when no rule covers the question.',
+      'The tools on this site follow the same three rules. Each result cites its rule, and a tool answers “I can’t confirm that” when no rule covers the question.',
   },
   {
     id: 'national',
@@ -199,7 +199,7 @@ export const CASES: CaseStudy[] = [
     did: [
       'I ran the campaign’s second and third seasons and led a team of four to eight civil servants.',
       'I managed the awareness contract from the request for proposals through vendor selection and monitoring.',
-      'I wrote and edited the City’s EITC reports.',
+      'I wrote and edited the City’s Earned Income Tax Credit reports.',
     ],
     outcome: `For tax year ${claimText('results.yepi-tax-year')}, the City reported ${claimText('results.yepi-refunds', 'exact')} in federal refunds, including ${claimText('results.yepi-eitc-refunds')} in Earned Income Tax Credit (EITC) refunds across ${claimText('results.yepi-sites')} City-sponsored sites. Campaign for Working Families operated ${claimText('results.yepi-cwf-sites')} sites and reported ${claimText('results.yepi-cwf-eitc-refunds')} in EITC refunds; Pathways PA operated ${claimText('results.yepi-pathways-sites')} site and reported ${claimText('results.yepi-pathways-eitc-refunds')}. The City also sent ${claimText('results.yepi-mailings')} mailings to residents likely to be eligible.`,
     source: {

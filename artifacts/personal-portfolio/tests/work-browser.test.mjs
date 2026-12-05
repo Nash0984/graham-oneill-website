@@ -648,9 +648,9 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
     await page.getByRole('alert').filter({ hasText: 'Select whether the filer was married on December 31, 2026.' }).waitFor();
     await page.getByTestId('button-marital-married').check();
     await page.getByLabel('The filer’s age').fill('35');
-    await page.getByLabel('The filer’s number').selectOption('ssn_work');
+    await page.getByLabel('The filer’s taxpayer ID number').selectOption('ssn_work');
     await page.getByLabel('The spouse’s age').fill('34');
-    await page.getByLabel('The spouse’s number').selectOption('ssn_work');
+    await page.getByLabel('The spouse’s taxpayer ID number').selectOption('ssn_work');
     for (const age of ['4', '7', '10']) await addChild(age);
     await page.getByRole('button', { name: 'Continue' }).click();
     assert.equal(await heading(), 'How will they file their 2026 taxes?');

@@ -362,7 +362,7 @@
     {
       "id": "applicant",
       "who": "I get SNAP, and I was asked for this form",
-      "answer": "You may not need it. If it’s clear you can’t work, your worker can exempt you without a form, so ask first. If you do need one, the federal rule lets a doctor, nurse, physician assistant, psychologist or social worker sign it. The federal rule does not make them write your diagnosis, but your agency’s form might. Your agency decides which forms it takes.",
+      "answer": "You may not need it. If it’s clear you can’t work, your worker can exempt you without a form, so ask first. If you do need one, the federal rule lets a doctor, nurse, nurse practitioner, physician assistant, someone from the doctor’s office, psychologist or social worker sign it. The federal rule does not make them write your diagnosis, but your agency’s form might. Your agency decides which forms it takes.",
       "link": "See a model form to ask your worker about",
       "target": "model-form"
     },

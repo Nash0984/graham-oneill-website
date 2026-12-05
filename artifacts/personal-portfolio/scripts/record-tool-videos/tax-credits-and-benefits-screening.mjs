@@ -13,7 +13,7 @@ export const video = {
     await r.click(page.getByRole('button', { name: 'Start now' }), 'A parent and 2 children, ages 4 and 7, each with a Social Security number');
     await r.check(page.getByTestId('button-marital-single'));
     await r.type(page.getByRole('textbox', { name: 'The filer’s age' }), '34');
-    await r.choose(page.getByRole('combobox', { name: 'The filer’s number' }), 'Social Security number that is valid for work');
+    await r.choose(page.getByRole('combobox', { name: 'The filer’s taxpayer ID number' }), 'Social Security number that is valid for work');
     await r.check(page.getByRole('checkbox', { name: /pays more than half the cost/ }));
     for (const [index, age] of ['4', '7'].entries()) {
       await r.click(page.getByTestId('button-add-person'));

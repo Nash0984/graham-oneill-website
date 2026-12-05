@@ -177,7 +177,7 @@ export default function Results({ household: input, who, headingRef, isSample, c
         <dl className="screener-rows">
           <div data-testid="row-eitc"><dt>Earned Income Tax Credit</dt><dd>{money(tax.eitcCents)}</dd></div>
           <div data-testid="row-child-credit"><dt>Child Tax Credit paid as a refund</dt><dd>{money(tax.refundableChildCreditCents)}</dd></div>
-          <div data-testid="row-withheld"><dt>Tax already taken out of pay</dt><dd>{money(tax.withheldCents)}</dd></div>
+          <div data-testid="row-withheld"><dt>Federal tax taken out</dt><dd>{money(tax.withheldCents)}</dd></div>
           {tax.taxOwedCents > 0 && <div data-testid="row-tax-left"><dt>Income tax still due</dt><dd>−{money(tax.taxOwedCents)}</dd></div>}
         </dl>
         <Tip summary="How is this worked out?" testId="tip-refund" onOpen={() => { setChartOpen(true); }}>
@@ -216,7 +216,7 @@ export default function Results({ household: input, who, headingRef, isSample, c
           <a href={FREE_TAX_HELP.url}>Find a free tax site</a> run by IRS-certified volunteers.
         </p>
         {owes ? (
-          <p>They owe {money(Math.abs(tax.refundCents))}, so no refund comes.</p>
+          <p>They may owe about {money(Math.abs(tax.refundCents))}, so no refund is expected.</p>
         ) : (
           <>
             <p>The refund should arrive in {months[0]}.</p>
@@ -272,7 +272,7 @@ export default function Results({ household: input, who, headingRef, isSample, c
                     <div className="screener-bar-track" aria-hidden="true">
                       <div className="screener-bar-fill" style={{ width: percentOf(snap.benefitCents, snap.maximumBenefitCents) }} />
                     </div>
-                    <p>{money(snap.benefitCents)} of the {money(snap.maximumBenefitCents)} most for {peopleIn(snap.householdSize)}.</p>
+                    <p>{money(snap.benefitCents)} of the {money(snap.maximumBenefitCents)} maximum for {peopleIn(snap.householdSize)}.</p>
                   </div>
                 )}
                 <LinesTable caption="Lines of the SNAP screen" lines={snap.lines} />

@@ -82,7 +82,7 @@ const DOCUMENTS = [
     sample: 'A02',
     picture: sampleWorkPermit,
     question: 'What code is under Category on the work permit?',
-    hint: 'For example A05 or C11.',
+    hint: 'For example, A05 or C11.',
   },
   {
     id: 'i94',
@@ -92,7 +92,7 @@ const DOCUMENTS = [
     sample: 'B1',
     picture: sampleI94,
     question: 'What is the Class of Admission on the I-94?',
-    hint: 'For example U1 or CFA/FSM.',
+    hint: 'For example, U1 or CFA/FSM.',
   },
 ] as const;
 type Doc = (typeof DOCUMENTS)[number];
@@ -971,7 +971,7 @@ export default function BenefitsByImmigrationStatus() {
             },
             {
               term: 'Where',
-              detail: `Federal rules, or ${STATE_COUNT} jurisdictions and ${PLACES.length - STATE_COUNT} cities`,
+              detail: `Federal rules, or ${PLACES.length} jurisdictions, ${PLACES.length - STATE_COUNT} of them cities`,
             },
             { term: 'Your entries', detail: 'Stay in this browser tab' },
           ]}
@@ -990,7 +990,7 @@ export default function BenefitsByImmigrationStatus() {
             Pick where the person lives on the answer. A row the jurisdiction changes says so, and its “Why?” quotes the jurisdiction’s
             own law or agency notice.
           </li>
-          <li>Print on an answer prints that answer with every rule and source. The full table prints from its own page.</li>
+          <li>“Print this answer” prints the answer with every rule and source. The full table prints from its own page.</li>
           <li>
             The address bar shows only the step. The code and the status stay in this browser tab’s history and are not sent anywhere.
           </li>
