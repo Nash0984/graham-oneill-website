@@ -87,7 +87,7 @@ export const CASES: CaseStudy[] = [
     kicker: 'Maryland Department of Human Services · 2025',
     title: 'Payment accuracy, diagnosis first',
     context:
-      'H.R. 1 ties the share of SNAP benefit costs Maryland pays to its payment error rate, starting in October 2027.',
+      'H.R. 1 ties the share of SNAP benefit costs Maryland pays to its payment error rate, starting as early as October 2027.',
     did: [
       'I held listening sessions with 52 caseworkers and supervisors in eight local offices before buying anything, and I reviewed the federal error cases myself.',
       'I found that earned income, shelter costs, household composition and the time limit for adults without dependents were the leading causes of errors.',
