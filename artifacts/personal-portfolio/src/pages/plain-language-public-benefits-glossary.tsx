@@ -25,6 +25,7 @@ import {
   type Report,
   type Term,
 } from '@/tools/plain-language-public-benefits-glossary/glossary.ts';
+import { groupByArea } from './glossary-areas';
 
 // Two jobs on one page, as two tabs: look up a term, or check text. Each tab has its own address (?view=check),
 // so a link or the browser's Back button opens the right one. Everything runs in the browser; nothing is sent.
@@ -92,12 +93,13 @@ function CopyButton({ text, name }: { text: string; name: string }) {
   );
 }
 
-function TermEntry({ term, jurisdiction, asOf }: { term: Term; jurisdiction: string; asOf: string }) {
+function TermEntry({ term, jurisdiction, asOf, level = 3 }: { term: Term; jurisdiction: string; asOf: string; level?: 3 | 4 }) {
   const rules = ruleValues(term, jurisdiction, asOf);
   const headingId = `term-${term.id}`;
+  const Heading = level === 4 ? 'h4' : 'h3';
   return (
     <article className="glossary-term" aria-labelledby={headingId} data-testid={`term-${term.id}`}>
-      <h3 id={headingId} lang={term.nameLang === 'en' ? undefined : term.nameLang}>{term.name}</h3>
+      <Heading id={headingId} lang={term.nameLang === 'en' ? undefined : term.nameLang}>{term.name}</Heading>
       <p className="glossary-meta">{programLabel(term.program)} · {jurisdictionName(term.jurisdiction)}</p>
       <p className="glossary-say">
         <span className="glossary-label">{term.isStyle ? 'Use instead' : 'Say'}</span>{' '}
@@ -182,8 +184,60 @@ function Lookup({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
   const groups = PROGRAMS
     .map((name) => ({ name, terms: found.terms.filter((term) => term.program === name) }))
     .filter((group) => group.terms.length > 0);
+  const areas = groupByArea(groups);
   const reset = () => { setQuery(''); setProgram('ALL'); setJurisdiction('ALL'); setAsOf(todayIso()); };
   const hint = notCoveredHint(query);
+
+  // The browse list is five collapsed areas, so the page starts short. A link to an area or a program opens the
+  // area it sits in and then scrolls there; the browser cannot scroll to text inside a closed area by itself.
+  const [openAreas, setOpenAreas] = useState<ReadonlySet<string>>(new Set());
+  const pendingId = useRef<string | null>(null);
+  const areaOf = (id: string) => {
+    if (id.startsWith('area-')) return id.slice('area-'.length);
+    const program = id.startsWith('program-') ? PROGRAMS[Number(id.slice('program-'.length))] : undefined;
+    return areas.find(({ groups: inArea }) => inArea.some((group) => group.name === program))?.area.id;
+  };
+  const reveal = (id: string) => {
+    const areaId = areaOf(id);
+    if (!areaId) return;
+    pendingId.current = id;
+    setOpenAreas((current) => new Set(current).add(areaId));
+  };
+  const jumpTo = (id: string) => {
+    window.history.pushState(null, '', `${window.location.pathname}${window.location.search}#${id}`);
+    reveal(id);
+  };
+  const syncArea = (areaId: string, open: boolean) => {
+    setOpenAreas((current) => {
+      if (current.has(areaId) === open) return current;
+      const next = new Set(current);
+      if (open) next.add(areaId); else next.delete(areaId);
+      return next;
+    });
+  };
+  // The layout's useFragmentScroll cannot place a target that sits inside a closed area, so this places it once the
+  // area is open. Delayed-font runs of the fragment tests (work-browser.test.mjs) pass for the glossary without
+  // a correction after the font swap, so none is added.
+  useEffect(() => {
+    const id = pendingId.current;
+    if (!id) return;
+    pendingId.current = null;
+    const target = document.getElementById(id);
+    target?.scrollIntoView();
+    target?.focus({ preventScroll: true });
+  });
+  useEffect(() => {
+    const fromAddress = () => { reveal(window.location.hash.slice(1)); };
+    fromAddress();
+    window.addEventListener('hashchange', fromAddress);
+    return () => { window.removeEventListener('hashchange', fromAddress); };
+  }, []);
+  // A printed page must hold every term, so printing opens every area.
+  useEffect(() => {
+    const openAll = () => { document.querySelectorAll<HTMLDetailsElement>('details.glossary-area').forEach((area) => { area.open = true; }); };
+    window.addEventListener('beforeprint', openAll);
+    return () => { window.removeEventListener('beforeprint', openAll); };
+  }, []);
 
   let results: ReactNode;
   if (found.terms.length === 0) {
@@ -207,16 +261,36 @@ function Lookup({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
       <>
         {groups.length > 1 && (
           <nav className="glossary-jump" aria-labelledby="glossary-jump-title">
-            <h2 id="glossary-jump-title" className="sr-only">Programs</h2>
+            <h2 id="glossary-jump-title" className="sr-only">Areas and programs</h2>
             <ul>
-              {groups.map((group) => <li key={group.name}><a href={`#program-${PROGRAMS.indexOf(group.name)}`}>{programLabel(group.name)}</a>, {plural(group.terms.length, 'term', 'terms')}</li>)}
+              {areas.map(({ area, groups: inArea }) => (
+                <li key={area.id}>
+                  <a href={`#area-${area.id}`} onClick={(event) => { event.preventDefault(); jumpTo(`area-${area.id}`); }}>{area.label} ({inArea.reduce((total, group) => total + group.terms.length, 0)})</a>
+                  {inArea.length > 1 && (
+                    <ul>
+                      {inArea.map((group) => <li key={group.name}><a href={`#program-${PROGRAMS.indexOf(group.name)}`} data-testid={`link-program-${PROGRAMS.indexOf(group.name)}`} onClick={(event) => { event.preventDefault(); jumpTo(`program-${PROGRAMS.indexOf(group.name)}`); }}>{programLabel(group.name)} ({group.terms.length})</a></li>)}
+                    </ul>
+                  )}
+                </li>
+              ))}
             </ul>
           </nav>
         )}
-        {groups.map((group) => (
-          <section key={group.name} aria-labelledby={`program-${PROGRAMS.indexOf(group.name)}`}>
-            <h2 id={`program-${PROGRAMS.indexOf(group.name)}`} className="glossary-group-title" tabIndex={-1}>{programLabel(group.name)}</h2>
-            {group.terms.map((term) => <TermEntry key={term.id} term={term} jurisdiction={jurisdiction} asOf={asOf} />)}
+        {areas.map(({ area, groups: inArea }) => (
+          <section key={area.id} aria-labelledby={`area-${area.id}`}>
+            <details className="glossary-area" open={filtered || openAreas.has(area.id)} onToggle={(event) => { syncArea(area.id, event.currentTarget.open); }}>
+              <summary>
+                <h2 id={`area-${area.id}`} className="glossary-group-title" tabIndex={-1}>
+                  {area.label} ({inArea.reduce((total, group) => total + group.terms.length, 0)})
+                </h2>
+              </summary>
+              {inArea.map((group) => (
+                <section key={group.name} aria-labelledby={`program-${PROGRAMS.indexOf(group.name)}`}>
+                  <h3 id={`program-${PROGRAMS.indexOf(group.name)}`} className="glossary-program-title" tabIndex={-1}>{programLabel(group.name)}</h3>
+                  {group.terms.map((term) => <TermEntry key={term.id} term={term} jurisdiction={jurisdiction} asOf={asOf} level={4} />)}
+                </section>
+              ))}
+            </details>
           </section>
         ))}
       </>
@@ -510,7 +584,7 @@ export default function PlainLanguagePublicBenefitsGlossary() {
           <li>Paste a draft into Check text. It flags hard words, passive voice and terms not used in the jurisdiction picked, and gives a plain fix with its source.</li>
           <li>Paste the text you are rewriting under Compare to catch a number, date or citation the new text drops.</li>
           <li>Pick the date the text takes effect. A rule value that is not verified for that date is flagged, and no value is shown for it.</li>
-          <li>Look up a jurisdiction’s benefit system by name, such as Pennsylvania’s eCIS, in the State Benefit Systems group. Terms for technology, procurement, budget and audit, and data matching sit beside them.</li>
+          <li>Look up a jurisdiction’s benefit system by name, such as Pennsylvania’s eCIS, in the State Benefit Systems group under How agencies work. Terms for technology, procurement, budget and audit, and data matching sit beside them.</li>
         </ul>
         <h3>How the results are worked out</h3>
         <ul>

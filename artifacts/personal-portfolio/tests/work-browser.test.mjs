@@ -309,7 +309,36 @@ const FRAGMENT_ENTRIES = [
   { label: 'Tools by address', path: '/tools#tool-qc-review', target: 'tool-qc-review' },
   { label: 'Work by address', path: '/work#case-yei', target: 'case-yei' },
   { label: 'Work by link', path: '/work', link: 'link-index-chop', target: 'case-chop' },
+  { label: 'Glossary by address', path: '/tools/plain-language-public-benefits-glossary#program-12', target: 'program-12' },
+  { label: 'Glossary by link', path: '/tools/plain-language-public-benefits-glossary', link: 'link-program-12', target: 'program-12' },
 ];
+
+// The glossary's browse list is five closed areas, so the page starts short; a program link or an address with a
+// fragment opens its area, and printing opens every area. It was 80,000 px tall with every term open.
+test('glossary browse list starts as five closed areas that a link, an address or printing opens', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  try {
+    const path = `${baseURL}/tools/plain-language-public-benefits-glossary`;
+    await page.goto(path, { waitUntil: 'networkidle' });
+    const areas = page.locator('details.glossary-area');
+    await areas.first().waitFor({ state: 'attached' });
+    assert.equal(await areas.count(), 5, 'five areas');
+    assert.equal(await page.locator('details.glossary-area[open]').count(), 0, 'every area starts closed');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollHeight) < 5000, 'the browse page starts short');
+    await page.getByTestId('link-program-12').click();
+    assert.equal(await page.locator('details.glossary-area[open]').count(), 1, 'the link opens only its area');
+    await page.goto(`${path}#area-tax`);
+    await page.waitForFunction(() => document.getElementById('area-tax').closest('details').open);
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    assert.equal(await page.locator('details.glossary-area[open]').count(), 5, 'printing opens every area');
+    await page.goto(path, { waitUntil: 'networkidle' });
+    await page.getByTestId('input-lookup-search').fill('food stamps');
+    await page.getByTestId('term-snap-program').waitFor();
+    assert.equal(await areas.count(), 0, 'search results are not folded away');
+  } finally {
+    await page.close();
+  }
+});
 
 for (const width of [320, 390, 768, 1280]) {
   test(`fragment links remain below the header after delayed fonts at ${width}px`, async () => {
