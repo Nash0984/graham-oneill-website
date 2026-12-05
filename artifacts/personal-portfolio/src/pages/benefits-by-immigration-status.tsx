@@ -702,7 +702,7 @@ export default function BenefitsByImmigrationStatus() {
         </p>
         <p className="status-private">Nothing you type is sent.</p>
         <p className="status-byline">
-          I built this because since 2025 one card can mean a dozen answers. Each answer was checked against its law, rule or court
+          Since 2025, one card can mean a dozen answers, so each answer here was checked against its law, rule or court
           order on {AS_OF}.
         </p>
         <section className="status-other-ways" aria-labelledby="status-other-ways-title">
@@ -1037,7 +1037,7 @@ export default function BenefitsByImmigrationStatus() {
         <h3>Why I built it</h3>
         <p>
           Caseworkers, benefits navigators and volunteer tax preparers read these codes by hand. Since 2025, one card can mean a dozen
-          different answers. I checked every answer against its law, rule or court order on {AS_OF}.
+          different answers. Every answer was checked against its law, rule or court order on {AS_OF}.
         </p>
         <h3>Use it with clients</h3>
         <ul>

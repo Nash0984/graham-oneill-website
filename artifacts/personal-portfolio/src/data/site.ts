@@ -27,7 +27,7 @@ export const META = {
   work: {
     title: 'Selected work',
     description:
-      'See selected work from programs I led in Maryland, in Philadelphia and nationally: what I did and what partners delivered.',
+      'Selected programs I led in Maryland, in Philadelphia and nationally, with my part set apart from what partners delivered.',
   },
   tools: {
     title: 'Tools',
@@ -57,7 +57,7 @@ export const META = {
   writing: {
     title: 'Writing and service',
     description:
-      'Find reports I wrote, edited or contributed to, alongside my advisory service, talks and interviews on public programs and tax policy.',
+      'Reports I wrote, edited or contributed to, plus advisory service, talks and interviews on public programs and tax policy.',
   },
   articles: {
     title: 'Articles',
@@ -87,12 +87,12 @@ export const META = {
   resume: {
     title: 'Resume',
     description:
-      'See my roles leading public programs, from the benefits phones to directing a benefits office, and download my resume as a PDF or Word file.',
+      'My roles leading public programs, from the benefits phones to directing a benefits office, with the resume as a PDF or Word download.',
   },
   contact: {
     title: 'Get in touch',
     description:
-      'Email me about a role, a partnership or a question about my work on public programs.',
+      'Email me about a role, a partnership or a question about public programs.',
   },
   notFound: {
     title: 'Page not found',

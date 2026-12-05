@@ -147,7 +147,7 @@ test('skip link and the list of example titles work with the keyboard on desktop
       const header = document.querySelector('.site-header').getBoundingClientRect();
       return target.top >= header.bottom && target.top < innerHeight;
     });
-    assert.equal(await page.getByText('I wrote the approach for lining up SNAP, Temporary Assistance for Needy Families (TANF) and Medicaid renewals').isVisible(), true);
+    assert.equal(await page.getByText('Wrote the approach for lining up SNAP, Temporary Assistance for Needy Families (TANF) and Medicaid renewals').isVisible(), true);
   } finally {
     await page.close();
   }
@@ -192,7 +192,7 @@ test('a failed copy says so and shows the address to copy by hand', async () => 
     await page.getByTestId('button-copy-email').click();
     const status = page.getByRole('status');
     await status.getByText('Copying didn’t work').waitFor();
-    assert.equal(await status.innerText(), `Copying didn’t work in this browser. My address is ${email}.`);
+    assert.equal(await status.innerText(), `Copying didn’t work in this browser. The address is ${email}.`);
     assert.equal(await status.isVisible(), true);
   } finally {
     await page.close();
@@ -212,7 +212,7 @@ for (const viewport of [
         { label: 'PDF', name: 'graham-oneill-resume.pdf', signature: '%PDF' },
         { label: 'Word', name: 'graham-oneill-resume.docx', signature: 'PK' },
       ]) {
-        const link = page.getByRole('link', { name: `Download my resume (${file.label})` });
+        const link = page.getByRole('link', { name: `Download resume (${file.label})` });
         assert.equal(await link.isVisible(), true);
         assert.equal(await link.getAttribute('download'), file.name);
 

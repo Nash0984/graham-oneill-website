@@ -9,7 +9,7 @@ export default function MissingIsNotNo() {
       lede={
         <>
           A missing record tells you nothing about whether someone qualifies. CMS wrote that idea into the new Medicaid
-          work requirement rule for one exemption. I use it as a design rule for every eligibility system and AI tool I
+          work requirement rule for one exemption. It serves as a design rule for every eligibility system and AI tool I
           work on.
         </>
       }

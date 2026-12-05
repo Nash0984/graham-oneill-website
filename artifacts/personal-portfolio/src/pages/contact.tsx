@@ -19,7 +19,7 @@ export default function Contact() {
       <header className="page-head">
         <p className="eyebrow">Contact</p>
         <h1>Get in touch</h1>
-        <p className="lede">I’m glad to hear about program leadership roles, partnerships or questions about my work.</p>
+        <p className="lede">I’m glad to hear about program leadership roles, partnerships or questions about the work.</p>
       </header>
       <div className="contact-actions">
         <div className="actions">
@@ -37,7 +37,7 @@ export default function Contact() {
           )}
         </div>
         <p className={copyState === 'failed' ? 'copy-status' : 'sr-only'} role="status" aria-live="polite">
-          {copied ? 'Email address copied' : copyState === 'failed' ? `Copying didn’t work in this browser. My address is ${EMAIL}.` : ''}
+          {copied ? 'Email address copied' : copyState === 'failed' ? `Copying didn’t work in this browser. The address is ${EMAIL}.` : ''}
         </p>
         <p className="contact-note">Please don’t send tax returns or sensitive household information.</p>
         <p className="contact-note">
@@ -48,7 +48,7 @@ export default function Contact() {
 
       <h2>What I can help with</h2>
       <p>
-        I help agencies, nonprofits, funders and product teams plan and run public programs and the partnerships behind
+        The work suits agencies, nonprofits, funders and product teams that plan and run public programs and the partnerships behind
         them.
       </p>
     </>

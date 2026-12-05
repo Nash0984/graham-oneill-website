@@ -21,8 +21,8 @@ export default function FiveQuestionsBeforeAnAiToolTouchesABenefitsCase() {
       ]}
     >
       <p>
-        I’ve spent {claimText('career.experience-years')} in tax filing and benefits access work. These are the
-        questions I ask every time someone shows me a new tool.
+        These come from {claimText('career.experience-years')} in tax filing and benefits access work: the questions
+        I ask every time someone shows me a new tool.
       </p>
 
       <h2>1. What happens when it’s wrong?</h2>

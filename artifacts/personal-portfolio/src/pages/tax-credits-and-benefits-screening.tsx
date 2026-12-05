@@ -579,7 +579,7 @@ export default function TaxCreditsAndBenefitsScreening() {
           <h3>Why I built it and how it is checked</h3>
           <p>
             At Campaign for Working Families I trained staff to prepare returns and enroll people in benefits in the
-            same visit, and I built the consent steps. This tool walks that visit with the rules behind each figure.
+            same visit, and built the consent steps. This tool walks that visit with the rules behind each figure.
           </p>
           <ul>
             <li>The return follows Rev. Proc. 2025-32 and the Form 1040 tables for tax year {SAMPLE_FAMILY.taxYear}. Each line links to its source under “How is this worked out?”</li>
@@ -608,7 +608,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
       </p>
       <p className="screener-private">Nothing you type is sent.</p>
       <p className="screener-byline">
-        I built this from the same-visit tax and benefits help I trained staff to give at Campaign for Working Families.
+        Built from the same-visit tax and benefits help I trained staff to give at Campaign for Working Families.
       </p>
     </div>
   );

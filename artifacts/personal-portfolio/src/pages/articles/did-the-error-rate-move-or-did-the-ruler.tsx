@@ -90,9 +90,9 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
 
       <h2>How I read the numbers now</h2>
       <p>
-        I compare years only within the same threshold and the same review rules. I read the payment error rate and
-        the case and procedural error rate together. Before calling anything a trend, I check what changed in how it
-        was measured.
+        Comparisons across years hold only within the same threshold and the same review rules. The payment error
+        rate and the case and procedural error rate get read together. Before calling anything a trend, I check what
+        changed in how it was measured.
       </p>
     </ArticlePage>
   );

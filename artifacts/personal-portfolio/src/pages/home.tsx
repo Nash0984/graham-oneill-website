@@ -23,14 +23,14 @@ export default function Home() {
           <p className="lede stagger" style={{ ['--d' as string]: 2 }}>
             For {claimText('career.experience-years')} I’ve led public programs and the teams and partners behind them, from
             Philadelphia’s city government and a national network of free tax practitioners to Maryland’s Office of
-            Benefits Access. I started on the benefits phones, and I still start from what a program asks of the person
+            Benefits Access. That work began on the benefits phones, and it still starts from what a program asks of the person
             applying.
           </p>
           <div className="actions">
             <Link className="button" href="/work" data-testid="link-hero-work">
-              See my work
+              See selected work
             </Link>
-            <Link className="button secondary" href="/resume" data-testid="link-hero-resume">View my resume</Link>
+            <Link className="button secondary" href="/resume" data-testid="link-hero-resume">View resume</Link>
           </div>
         </div>
         <div className="hero-portrait stagger" style={{ ['--d' as string]: 2 }}>
@@ -76,7 +76,7 @@ export default function Home() {
         </ul>
         <p className="builds-more">
           I also build software on the rules public programs use.{' '}
-          <Link href="/tools" data-testid="link-home-tools">Try my tools</Link>
+          <Link href="/tools" data-testid="link-home-tools">Try the tools</Link>
         </p>
       </section>
 
@@ -87,7 +87,7 @@ export default function Home() {
           <Link className="button" href="/contact" data-testid="link-cta-contact">
             Get in touch
           </Link>
-          <a className="button secondary" href={`${import.meta.env.BASE_URL}downloads/graham-oneill-resume.pdf`} data-testid="link-cta-resume-pdf">Download my resume (PDF)</a>
+          <a className="button secondary" href={`${import.meta.env.BASE_URL}downloads/graham-oneill-resume.pdf`} data-testid="link-cta-resume-pdf">Download resume (PDF)</a>
         </div>
       </Reveal>
     </>

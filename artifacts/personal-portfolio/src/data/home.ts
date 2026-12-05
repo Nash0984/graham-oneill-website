@@ -9,7 +9,7 @@ export const HOW_I_LEAD = [
   },
   {
     title: 'Building a team',
-    body: 'In Maryland I grew an office from no staff to five, met with each person every week and wrote their goals and evaluations. At Campaign for Working Families, part-time workers and assistant managers on my team moved up into site manager jobs.',
+    body: 'In Maryland I grew an office from no staff to five, meeting each person every week and writing their goals and evaluations. At Campaign for Working Families, part-time workers and assistant managers on the team moved up into site manager jobs.',
   },
   {
     title: 'Working across partners',
@@ -17,6 +17,6 @@ export const HOW_I_LEAD = [
   },
   {
     title: 'Getting partners started',
-    body: 'In my first two months in Maryland I set up the Benefits Access Work Group and designed the data agreements partners needed to start work.',
+    body: 'Within two months of starting in Maryland I set up the Benefits Access Work Group and designed the data agreements partners needed to start work.',
   },
 ];
