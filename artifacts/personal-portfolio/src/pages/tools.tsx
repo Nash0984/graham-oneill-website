@@ -105,7 +105,7 @@ const TOOLS: Tool[] = [
     action: 'Open QC Platform',
     testId: 'link-tool-qc-platform-run',
     answers: 'A SNAP quality control review from the case record to supervisor clearance, with policy guidance, quality checks, reporting and audit history.',
-    purpose: 'Starting in fiscal year 2028, a State’s SNAP payment error rate sets its share of benefit costs. This keeps each review, its rules and its sign-offs in one place, so reviewers spend their time on the case instead of tracking papers.',
+    purpose: 'As early as fiscal year 2028, a State’s SNAP payment error rate sets its share of benefit costs. This keeps each review, its rules and its sign-offs in one place, so reviewers spend their time on the case instead of tracking papers.',
     forWhom: 'State quality control reviewers, supervisors and payment accuracy teams',
     where: OWN_SITE,
     more: (
