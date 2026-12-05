@@ -91,8 +91,8 @@
       },
       "source": {
         "citation": "FNS SNAP Fiscal Year 2026 Cost-of-Living Adjustments memorandum (2025-08-13), as posted by Alaska DHSS",
-        "snippet": "1 – 2 $24 $35 $31 $31 $39 $48 $41",
-        "snippetHash": "aa56b4fc31676aaab37d6e6252fc09640fa980945f47784c57ef05b417e0baf4",
+        "snippet": "1 - 2 $24 $35 $31 $31 $39 $48 $41",
+        "snippetHash": "a019819c923262046056af118cee2a4febd5d6a5ae369c4096ce8e2c89687e99",
         "tier": 0,
         "url": "https://health.alaska.gov/media/x32nlcxn/fy2026-cola-memo.pdf",
         "governing": [
@@ -6194,8 +6194,8 @@
       },
       "source": {
         "citation": "7 CFR 273.10(d)(1)(i)",
-        "snippet": "Any expense, in whole or part, covered by educational income which has been excluded pursuant to the provisions of § 273.9(c)(3) shall not be deductible",
-        "snippetHash": "485c36092f55c6fdf656d2c370bf4ae22839a2d8a0381f72169a51cc594edf1c",
+        "snippet": "Any expense, in whole or part, covered by educational income which has been excluded pursuant to the provisions of section 273.9(c)(3) shall not be deductible",
+        "snippetHash": "c3d405cfb8f2ad45af49513c016ec315c13a3db679827b5f9dae5523b619227a",
         "tier": 0,
         "governing": [
           {
@@ -6341,8 +6341,8 @@
       },
       "source": {
         "citation": "7 CFR 273.10(d)(7)",
-        "snippet": "shall be entitled to the excess medical deduction of § 273.9(d)(3) and the uncapped excess shelter expense deduction",
-        "snippetHash": "77cd86deb242a14dc469aff1e60a0225e7dfa13deb88bc6738eeee7d4b470e32",
+        "snippet": "shall be entitled to the excess medical deduction of section 273.9(d)(3) and the uncapped excess shelter expense deduction",
+        "snippetHash": "1ddd89e28f792b3a1098fc3d8e7ec47eb56b4d28831e13d108697dbc9156f4fc",
         "tier": 0,
         "governing": [
           {

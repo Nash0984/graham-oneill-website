@@ -2,7 +2,7 @@
   "note": "Written by pnpm run videos:record. recordedFrom is the commit the video was recorded from.",
   "videos": {
     "tax-credits-and-benefits-screening": {
-      "recordedFrom": "7fcc99d3810351eb9272401aa69a4e9967e6ce42",
+      "recordedFrom": "6348497264fa8043dbf2c212cbf9cc826c4f3abf",
       "recordedOn": "2026-12-05",
       "files": {
         "artifacts/personal-portfolio/scripts/record-tool-videos/recording.mjs": "360dc7148ef66ae92dad565492406bb64c428b38b2a59df0bd41ed916df29a7e",
@@ -38,8 +38,8 @@
         "artifacts/personal-portfolio/src/tools/rules-engine/qc-platform/server/rules/smt.ts": "1964c0ee5b1cb09c938fefc814c7ca6015bd0be8beee8d4a39984bd543bc2e5b",
         "artifacts/personal-portfolio/src/tools/rules-engine/qc-platform/server/rules/solve.ts": "376389b557b3497754e173b041731abe144fad1484d24ea9861f7d97d9cd0105",
         "artifacts/personal-portfolio/src/tools/rules-engine/qc-platform/server/rules/types.ts": "30abaccf2eaaf602c6d01bdcba4e03823366eb1d929c157dc3cd65a573abc8f8",
-        "artifacts/personal-portfolio/src/tools/rules-engine/qc-platform/settings/rules/snap-qc-liability.json": "72caea7bdc7807fc640802e9132cb57649237fe49b47eeafd02f2edfd962661f",
-        "artifacts/personal-portfolio/src/tools/rules-engine/qc-platform/settings/rules/snap.json": "2efe7f62b8251311dfee828a863f1f4e1ee6242f232042b3fcd8485afb701b57",
+        "artifacts/personal-portfolio/src/tools/rules-engine/qc-platform/settings/rules/snap-qc-liability.json": "edaf9b7c6137cdd8988ecb1e858835dbbd594a08698b1123177e07eabcc16d92",
+        "artifacts/personal-portfolio/src/tools/rules-engine/qc-platform/settings/rules/snap.json": "3173773888e92726baa266797bb7a61399770d6d406f8dfbec0211b76121d2c2",
         "artifacts/personal-portfolio/src/tools/rules-engine/z3-solver-stand-in.js": "84adc35ee457dd10617d35fd903fe6bb4182876083b68475d7c93c187345c254",
         "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/expected-results.json": "7dd0d15ea83ff99fdb9dad55ada4b3f00cf733c329b39faac02e768c767e9ce7",
         "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/federal-tax-rules-2026.json": "5b4f508538c02c2c7b3380b4c1a24ecf262800d62e54e9a64797802be469c29d",
