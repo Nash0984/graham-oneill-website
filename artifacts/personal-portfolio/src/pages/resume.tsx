@@ -39,7 +39,7 @@ export default function Resume() {
         <p className="resume-role">{resumeContent.headline}</p>
         <p className="meta resume-contact">
           <a href={`mailto:${resumeContent.contact.email}`}>{resumeContent.contact.email}</a>
-          <span aria-hidden="true"> · </span>
+          <span aria-hidden="true"> | </span>
           <a href={`https://${resumeContent.contact.linkedin}`}>
             LinkedIn <ExternalLink size={14} aria-hidden="true" />
           </a>

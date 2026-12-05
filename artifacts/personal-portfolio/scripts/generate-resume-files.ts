@@ -174,7 +174,7 @@ function renderPdf(
       doc.setFontSize(spacing.bodyFontSize);
       doc.setTextColor(35, 37, 34);
       const lines = doc.splitTextToSize(bullet, CONTENT_W - 12) as string[];
-      doc.text("•", MARGIN + 2, y);
+      doc.text("-", MARGIN + 2, y);
       for (const line of lines) {
         doc.text(line, textX, y);
         y += spacing.lineHeight;

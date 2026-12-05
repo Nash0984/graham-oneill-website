@@ -19,7 +19,7 @@ export default function Contact() {
       <header className="page-head">
         <p className="eyebrow">Contact</p>
         <h1>Get in touch</h1>
-        <p className="lede">I’m glad to hear about program leadership roles, partnerships or questions about the work.</p>
+        <p className="lede">I'm glad to hear about program leadership roles, partnerships or questions about the work.</p>
       </header>
       <div className="contact-actions">
         <div className="actions">
@@ -37,9 +37,9 @@ export default function Contact() {
           )}
         </div>
         <p className={copyState === 'failed' ? 'copy-status' : 'sr-only'} role="status" aria-live="polite">
-          {copied ? 'Email address copied' : copyState === 'failed' ? `Copying didn’t work in this browser. The address is ${EMAIL}.` : ''}
+          {copied ? 'Email address copied' : copyState === 'failed' ? `Copying didn't work in this browser. The address is ${EMAIL}.` : ''}
         </p>
-        <p className="contact-note">Please don’t send tax returns or sensitive household information.</p>
+        <p className="contact-note">Please don't send tax returns or sensitive household information.</p>
         <p className="contact-note">
           For an agency project, you can also reach my firm,{' '}
           <a href="https://appliedpolicysystems.com/contact" data-testid="link-firm-contact">Applied Policy Systems</a>.

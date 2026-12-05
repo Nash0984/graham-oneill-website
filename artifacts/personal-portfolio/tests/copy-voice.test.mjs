@@ -15,7 +15,7 @@ const contact = readFileSync(new URL('../src/pages/contact.tsx', import.meta.url
 const guide = readFileSync(new URL('../../../docs/website-voice.md', import.meta.url), 'utf8');
 
 test('portfolio narrative uses first person and keeps the approved positioning', () => {
-  assert.match(home, /I make <em>complex public programs<\/em> easier to use—and easier to run\./);
+  assert.match(home, /I make <em>complex public programs<\/em> easier to use, and easier to run\./);
   // The November 2026 plan names the tools and the rules they follow; "I also write code" was retired with it.
   assert.match(home, /I also build software/);
   // Nov 27, 2026: Graham asked that the site lead with program leadership, with software as a supporting skill.
@@ -54,17 +54,17 @@ test('portfolio metadata keeps neutral labels and page-specific descriptions', (
   assert.equal(new Set(descriptions).size, descriptions.length, 'each page should have its own description');
 });
 
-test('portfolio resume and contact narrative keep Graham’s first-person voice', () => {
+test('portfolio resume and contact narrative keep Graham\'s first-person voice', () => {
   assert.match(resume, /<Link href="\/work">Selected work<\/Link> covers the decisions behind these roles/);
   assert.match(resume, /the <Link href="\/tools">tools<\/Link> are ready to try/);
-  assert.match(contact, /I’m glad to hear about program leadership roles, partnerships or questions/);
-  assert.match(contact, /Please don’t send tax returns or sensitive household information/);
+  assert.match(contact, /I'm glad to hear about program leadership roles, partnerships or questions/);
+  assert.match(contact, /Please don't send tax returns or sensitive household information/);
 });
 
 test('public VITA references distinguish an acknowledgment from webinar hosting', () => {
   const outreach = PUBLICATIONS.filter(({ title }) => title === 'Examining Outreach Strategies for VITA Programs');
   assert.equal(outreach.length, 1);
-  assert.match(outreach[0].meta, /Justin Chu, author; Graham O’Neill, acknowledged contributor/);
+  assert.match(outreach[0].meta, /Justin Chu, author; Graham O'Neill, acknowledged contributor/);
   assert.doesNotMatch(outreach[0].meta, /co-author/i);
   assert.equal(new URL(outreach[0].href).hostname, 'prosperitynow.org');
 
@@ -145,14 +145,14 @@ test('Work lists the case studies most recent first as one plain list', () => {
   assert.match(resumePage, /role\.bullets\.length > 0 &&/, 'a role without bullets renders no empty list');
 });
 
-test('copy uses the owner’s words for audiences, titles and the network', () => {
+test('copy uses the owner\'s words for audiences, titles and the network', () => {
   // Owner rules: "agency" or "jurisdiction", never "state" as the general idea; "product teams", not "tech teams".
   assert.match(contact, /<h2>What I can help with<\/h2>/);
   assert.match(contact, /agencies, nonprofits, funders and product teams/);
   const copy = JSON.stringify({ CASES, HOW_I_LEAD, home, work, contact });
   assert.doesNotMatch(copy, /\bstate (?:agencies|benefits office|cash match|approved)|tech teams|state-match|unlocked|charged with/i);
   const network = COMMITTEES.find(({ title }) => title === 'Taxpayer Opportunity Network');
-  assert.match(network.meta, /Tax Policy Strategist at Prosperity Now, leading the network, 2022 to 2024 · Owner and operator since Prosperity Now stepped back from it/);
+  assert.match(network.meta, /Tax Policy Strategist at Prosperity Now, leading the network, 2022 to 2024. Owner and operator since Prosperity Now stepped back from it/);
   const yei = CASES.find(({ id }) => id === 'yei');
   assert.match(yei.figure.label, /in federal refunds and \$7\.2 million in prep fees saved/);
   assert.match(HOW_I_LEAD[2].body, /Code for America six years running/);
@@ -165,10 +165,10 @@ test('payment accuracy is one case among many and claims no error-rate result', 
   const payment = CASES.find(({ id }) => id === 'payment-accuracy');
   // Nov 30, 2026: the outcome names what was measured, with no story of leaving.
   assert.match(payment.outcome, /I set measures that move sooner/);
-  assert.doesNotMatch(pages, /can’t claim|still in progress|another bureau|same call/);
+  assert.doesNotMatch(pages, /can't claim|still in progress|another bureau|same call/);
 });
 
-test('Work and Writing keep each figure in the source’s own wording', () => {
+test('Work and Writing keep each figure in the source\'s own wording', () => {
   // Nov 30, 2026 review: one style per figure; sentences that quote a source use its figure.
   const sunbucks = CASES.find(({ id }) => id === 'sunbucks');
   assert.match(sunbucks.outcome, /delivered texts to 170,700 phone numbers/);
@@ -204,7 +204,7 @@ test('Tools gives every tool a plain purpose line, and the form checker centers 
   // starting with the medical exemption form checker.
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
   const rows = tools.match(/^ {4}id: 'tool-/gm) ?? [];
-  const purposes = tools.match(/^ {4}purpose: '[^']+',$/gm) ?? [];
+  const purposes = tools.match(/^ {4}purpose: '(?:[^'\\]|\\.)+',$/gm) ?? [];
   assert.equal(purposes.length, rows.length, 'one purpose line for each tool');
   assert.match(tools, /<p className="tools-purpose">\{tool\.purpose\}<\/p>/);
   assert.match(tools, /This shows the least paperwork the federal rules require, with a model form and a short letter/);

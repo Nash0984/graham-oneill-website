@@ -18,11 +18,11 @@ export default function Home() {
         <div className="hero-text">
           <p className="eyebrow stagger" style={{ ['--d' as string]: 0 }}>Benefits access, tax and public programs</p>
           <h1 id="hero-title" className="stagger" style={{ ['--d' as string]: 1 }}>
-            I make <em>complex public programs</em> easier to use—and easier to run.
+            I make <em>complex public programs</em> easier to use, and easier to run.
           </h1>
           <p className="lede stagger" style={{ ['--d' as string]: 2 }}>
-            For {claimText('career.experience-years')} I’ve led public programs and the teams and partners behind them, from
-            Philadelphia’s city government and a national network of free tax practitioners to Maryland’s Office of
+            For {claimText('career.experience-years')} I've led public programs and the teams and partners behind them, from
+            Philadelphia's city government and a national network of free tax practitioners to Maryland's Office of
             Benefits Access. That work began on the benefits phones, and it still starts from what a program asks of the person
             applying.
           </p>

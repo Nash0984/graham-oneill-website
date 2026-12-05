@@ -126,7 +126,7 @@ function placeholderClaim(id: string, display: string, reviewQuestion: string): 
 export const CLAIMS = {
   "publication.vita-outreach-credit": publicClaim(
     "publication.vita-outreach-credit",
-    "Justin Chu, author; Graham O’Neill, acknowledged contributor",
+    "Justin Chu, author; Graham O'Neill, acknowledged contributor",
     {
       type: "public_source",
       label: "Prosperity Now, Examining Outreach Strategies for VITA Programs, January 2023",
@@ -134,22 +134,22 @@ export const CLAIMS = {
     },
     {
       status: "source_verified",
-      sourceScope: "The author line credits Justin Chu. The acknowledgments on page 2 name Graham O’Neill but do not specify his contribution.",
+      sourceScope: "The author line credits Justin Chu. The acknowledgments on page 2 name Graham O'Neill but do not specify his contribution.",
       reviewedAt: "2026-11-21",
     },
   ),
-  "identity.founder-name": ownerClaim("identity.founder-name", "Graham O’Neill", {
+  "identity.founder-name": ownerClaim("identity.founder-name", "Graham O'Neill", {
     formats: { firstName: "Graham" },
   }),
   "career.experience-years": ownerClaim("career.experience-years", "15 years", {
     numericValue: 15,
   }),
-  "career.aps-range": ownerClaim("career.aps-range", "Mar 2026–Present", {
+  "career.aps-range": ownerClaim("career.aps-range", "Mar 2026 to Present", {
     formats: { years: "2026 to present" },
   }),
   "career.aps-company": ownerClaim("career.aps-company", "Applied Policy Systems LLC"),
   "career.aps-title": ownerClaim("career.aps-title", "Founder"),
-  "career.maryland-range": ownerClaim("career.maryland-range", "Jan 2025–Mar 2026", {
+  "career.maryland-range": ownerClaim("career.maryland-range", "Jan 2025 to Mar 2026", {
     formats: { years: "2025 to 2026" },
   }),
   "career.maryland-company": ownerClaim("career.maryland-company", "Maryland Department of Human Services"),
@@ -158,7 +158,7 @@ export const CLAIMS = {
     "Director, Office of Benefits Access, Family Investment Administration",
     { formats: { short: "Director, Office of Benefits Access" } },
   ),
-  "career.prosperity-range": ownerClaim("career.prosperity-range", "Jan 2022–Jul 2024", {
+  "career.prosperity-range": ownerClaim("career.prosperity-range", "Jan 2022 to Jul 2024", {
     formats: { years: "2022 to 2024" },
   }),
   "career.prosperity-company": ownerClaim("career.prosperity-company", "Prosperity Now"),
@@ -166,7 +166,7 @@ export const CLAIMS = {
     "career.prosperity-title",
     "Tax Policy Strategist",
   ),
-  "career.cwf-range": ownerClaim("career.cwf-range", "Oct 2018–Dec 2021", {
+  "career.cwf-range": ownerClaim("career.cwf-range", "Oct 2018 to Dec 2021", {
     formats: { years: "2018 to 2021" },
   }),
   "career.cwf-company": ownerClaim("career.cwf-company", "Campaign for Working Families, Philadelphia"),
@@ -177,7 +177,7 @@ export const CLAIMS = {
   ),
   "career.philadelphia-revenue-range": ownerClaim(
     "career.philadelphia-revenue-range",
-    "Sep 2016–Aug 2018",
+    "Sep 2016 to Aug 2018",
     { formats: { years: "2016 to 2018" } },
   ),
   "career.philadelphia-revenue-company": ownerClaim(
@@ -191,18 +191,18 @@ export const CLAIMS = {
   ),
   "career.philadelphia-mayor-range": ownerClaim(
     "career.philadelphia-mayor-range",
-    "Aug 2015–Sep 2016",
+    "Aug 2015 to Sep 2016",
     { formats: { years: "2015 to 2016" } },
   ),
   "career.philadelphia-mayor-company": ownerClaim(
     "career.philadelphia-mayor-company",
-    "City of Philadelphia, Mayor’s Office of Community Empowerment and Opportunity",
+    "City of Philadelphia, Mayor's Office of Community Empowerment and Opportunity",
   ),
   "career.philadelphia-mayor-title": ownerClaim(
     "career.philadelphia-mayor-title",
     "Benefits Access Coordinator",
   ),
-  "career.bdt-range": ownerClaim("career.bdt-range", "Mar 2013–Aug 2015", {
+  "career.bdt-range": ownerClaim("career.bdt-range", "Mar 2013 to Aug 2015", {
     formats: { years: "2013 to 2015" },
     reviewedAt: "2026-11-30",
   }),
@@ -247,7 +247,7 @@ export const CLAIMS = {
     irsEtaacAppointmentSource,
     { status: "source_verified" },
   ),
-  "career.etac-years": publicClaim("career.etac-years", "2024–2027", irsEtaacAppointmentSource, {
+  "career.etac-years": publicClaim("career.etac-years", "2024 to 2027", irsEtaacAppointmentSource, {
     status: "source_verified",
   }),
   "career.etac-service-label": ownerClaim(

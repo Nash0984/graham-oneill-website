@@ -50,7 +50,7 @@ export default function Work() {
         <p className="eyebrow">Work</p>
         <h1>Selected work</h1>
         <p className="lede">
-          I’ve led programs, partnerships and teams in Maryland, in Philadelphia and nationally.
+          I've led programs, partnerships and teams in Maryland, in Philadelphia and nationally.
           Each example separates what I did from what teams and partners delivered.{' '}
           <Link href="/#lead-title" data-testid="link-work-home-lead">See how I lead</Link>.
         </p>

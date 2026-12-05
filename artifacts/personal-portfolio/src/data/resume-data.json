@@ -5,7 +5,7 @@
     "email": "contact@grahamoneill.com",
     "linkedin": "linkedin.com/in/grahamoneill1"
   },
-  "summary": "Leader of public programs and the teams and partners behind them. Over {{claim:career.experience-years}}, went from the benefits phones to directing Maryland’s Office of Benefits Access, running portfolios, building partnerships across levels of government and working with product teams on what the rules require.",
+  "summary": "Leader of public programs and the teams and partners behind them. Over {{claim:career.experience-years}}, went from the benefits phones to directing Maryland's Office of Benefits Access, running portfolios, building partnerships across levels of government and working with product teams on what the rules require.",
   "roles": [
     {
       "company": "{{claim:career.aps-company}}",
@@ -20,10 +20,10 @@
       "title": "{{claim:career.maryland-title}}",
       "dates": "{{claim:career.maryland-range}}",
       "bullets": [
-        "Built the new Office of Benefits Access from no staff to five and ran about 20 projects; grew the department’s Volunteer Income Tax Assistance (VITA) sites {{claim:career.vita-sites-growth}}.",
+        "Built the new Office of Benefits Access from no staff to five and ran about 20 projects; grew the department's Volunteer Income Tax Assistance (VITA) sites {{claim:career.vita-sites-growth}}.",
         "Designed the benefit navigator model at VITA sites and wrote the application that won a {{claim:results.navigator-cash-award}} Maryland cash award; the first cohort placed {{claim:results.navigator-count}} tax and benefit navigators across {{claim:results.navigator-jurisdictions|word}} jurisdictions.",
         "Replanned SUN Bucks to Supplemental Nutrition Assistance Program (SNAP) outreach with mRelief: texts delivered to {{claim:results.sunbucks-households}} phone numbers; {{claim:results.sunbucks-enrolled}} households enrolled in SNAP, bringing in {{claim:results.sunbucks-benefits}} in estimated federal food assistance.",
-        "Drafted the AI Policy Accuracy Standard, which the department’s standing policy committee approved, and the SNAP, Temporary Assistance for Needy Families (TANF) and Medicaid renewal approach the Maryland Department of Health agreed to in writing.",
+        "Drafted the AI Policy Accuracy Standard, which the department's standing policy committee approved, and the SNAP, Temporary Assistance for Needy Families (TANF) and Medicaid renewal approach the Maryland Department of Health agreed to in writing.",
         "Set up the Benefits Access Work Group within two months; designed the Georgetown data agreement and a one-way tax data agreement; created a language access and civil rights position."
       ]
     },
@@ -32,7 +32,7 @@
       "title": "{{claim:career.prosperity-title}}",
       "dates": "{{claim:career.prosperity-range}}",
       "bullets": [
-        "Led Prosperity Now’s Taxpayer Opportunity Network of {{claim:career.practitioner-network}} free tax practitioners; the only nonprofit at the IRS’s monthly National Public Liaison meeting.",
+        "Led Prosperity Now's Taxpayer Opportunity Network of {{claim:career.practitioner-network}} free tax practitioners; the only nonprofit at the IRS's monthly National Public Liaison meeting.",
         "Co-drafted and recruited signers for a {{claim:career.vita-petition}} fiscal year 2024 VITA appropriations petition.",
         "Later {{claim:career.practitioner-network-ownership}}."
       ]
@@ -42,8 +42,8 @@
       "title": "{{claim:career.cwf-title}}",
       "dates": "{{claim:career.cwf-range}}",
       "bullets": [
-        "Secured Code for America’s GetYourRefund partnership {{claim:results.virtual-partnership-time}} of COVID-19 site closures and opened full virtual operations {{claim:results.virtual-launch-time}}, supporting {{claim:results.virtual-return-count}} virtual returns over {{claim:results.virtual-seasons}}.",
-        "Managed {{claim:career.grant-total}} in grant-funded programs; a partnership with Children’s Hospital of Philadelphia produced {{claim:results.chop-return-count}} returns and {{claim:results.chop-refunds}} in refunds.",
+        "Secured Code for America's GetYourRefund partnership {{claim:results.virtual-partnership-time}} of COVID-19 site closures and opened full virtual operations {{claim:results.virtual-launch-time}}, supporting {{claim:results.virtual-return-count}} virtual returns over {{claim:results.virtual-seasons}}.",
+        "Managed {{claim:career.grant-total}} in grant-funded programs; a partnership with Children's Hospital of Philadelphia produced {{claim:results.chop-return-count}} returns and {{claim:results.chop-refunds}} in refunds.",
         "Trained preparers to enroll clients in benefits during the tax visit and coached part-time staff into site manager jobs; started Prison Prep with the Philadelphia Department of Prisons."
       ]
     },
@@ -61,7 +61,7 @@
       "title": "{{claim:career.philadelphia-mayor-title}}",
       "dates": "{{claim:career.philadelphia-mayor-range}}",
       "bullets": [
-        "Managed the 45-member County Assistance Office Client Experience Survey that set the City’s baseline for renewal churn; chaired the Benefits Access Working Group’s advocacy subcommittee."
+        "Managed the 45-member County Assistance Office Client Experience Survey that set the City's baseline for renewal churn; chaired the Benefits Access Working Group's advocacy subcommittee."
       ]
     },
     {
@@ -76,7 +76,7 @@
     {
       "company": "Earlier work",
       "title": "Educator at the National Archives at Philadelphia, litigation paralegal and conflicts researcher",
-      "dates": "2006–2011",
+      "dates": "2006 to 2011",
       "bullets": []
     }
   ],
