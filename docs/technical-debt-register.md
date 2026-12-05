@@ -24,7 +24,7 @@ The 28 test failures come from this audit sandbox having Playwright chromium bui
 | --- | --- | --- | --- |
 | D1 | `dompurify` 3.4.17 (through `jspdf`) fails the dependency audit, GHSA-hrxw-jjj6-2g2j, and blocks every Cloudflare build | ran | Fix. Pull request #49 pins 3.5.1. |
 | D2 | License gate fails because Dependabot moved `axe-core` to 4.14.1 and `lightningcss` plus `lightningcss-linux-x64-gnu` to 1.33.0. `scripts/license-reviews.json` approves only 4.14.0 and 1.32.0 | ran | Owner decision. The policy says approvals do not carry to new versions. |
-| D3 | `check:licenses`, `check:agent-memory` and `claims:check-links` are in neither `ci` nor `ci:cloudflare`, so D2 never failed a build | read | Fix after D2 is settled: add the gates the owner wants enforced to `ci`. |
+| D3 | `check:licenses`, `check:agent-memory` and `claims:check-links` were in neither `ci` nor `ci:cloudflare`, so D2 never failed a build | read | Partly fixed 2026-12-05: `ci` now runs `check:licenses` and `check:agent-memory`, both offline. `claims:check-links` stays out because it fetches external URLs and would fail builds on a remote outage. |
 | D4 | No GitHub Actions workflow. The only automated check is the Cloudflare Pages build. The pull request checklist is manual | read | Owner decision on whether a second CI is wanted. |
 | D5 | `docs/getting-started.md` told the reader to run `pnpm --filter @workspace/applied-policy-systems exec wrangler login`. That package is not in this workspace | read | Fix. Pull request #50 deletes the sentence. |
 | D6 | `scripts/src/hello.ts` and the `hello` script print one line and are template leftovers. The file is also the only input to the `scripts` typecheck, so deleting it fails `pnpm run typecheck` (error TS18003) | ran | Keep until `scripts/tsconfig.json` and the `tsx` dependency are reworked together. |
@@ -45,7 +45,7 @@ The 28 test failures come from this audit sandbox having Playwright chromium bui
 | No secrets, database or server functions | `AGENTS.md` | nothing | Unenforced. Proposed: a test that fails on `drizzle-orm`, server entry points or `.env` files. |
 | Shared claims match across both sites | `AGENTS.md` | `claims:check` for this repo only | Half enforced. The copy in `Nash0984/apsllccode` is not checked from here. |
 | Memory notes are structured and current | `.agents/memory/README.md` | `check:agent-memory` | Structure only. The script says content truth needs human review, and it is not in CI. |
-| Owner-reviewed licenses | `scripts/license-reviews.json` | `check:licenses` | Enforced locally, never in CI (D3). |
+| Owner-reviewed licenses | `scripts/license-reviews.json` | `check:licenses` | Enforced in `ci` and so in every Cloudflare build (D3). D2 was resolved in pull request #86. |
 | Published `CLAUDE.md` command list | `CLAUDE.md` | nothing | The first draft listed `pnpm run claims:check`, which is not a root script. Corrected. |
 
 ## Inherited template defaults
