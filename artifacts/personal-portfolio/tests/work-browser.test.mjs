@@ -147,7 +147,7 @@ test('skip link and the list of example titles work with the keyboard on desktop
       const header = document.querySelector('.site-header').getBoundingClientRect();
       return target.top >= header.bottom && target.top < innerHeight;
     });
-    assert.equal(await page.getByText('I wrote the approach for lining up SNAP, TANF and Medicaid renewals').isVisible(), true);
+    assert.equal(await page.getByText('I wrote the approach for lining up SNAP, Temporary Assistance for Needy Families (TANF) and Medicaid renewals').isVisible(), true);
   } finally {
     await page.close();
   }
@@ -375,10 +375,11 @@ test('every page names its menu tab, marks it current, and titles the browser ta
     ['/tools/snap-medical-exemption-form-checker', 'Tools'],
     ['/tools/plain-language-public-benefits-glossary', 'Tools'],
     ['/writing', 'Writing'],
-    ['/writing/where-ai-touches-a-benefits-case', 'Writing'],
-    ['/writing/five-questions-before-an-ai-tool-touches-a-benefits-case', 'Writing'],
-    ['/writing/missing-is-not-no', 'Writing'],
-    ['/writing/did-the-error-rate-move-or-did-the-ruler', 'Writing'],
+    ['/articles', 'Articles'],
+    ['/articles/where-ai-touches-a-benefits-case', 'Articles'],
+    ['/articles/five-questions-before-an-ai-tool-touches-a-benefits-case', 'Articles'],
+    ['/articles/missing-is-not-no', 'Articles'],
+    ['/articles/did-the-error-rate-move-or-did-the-ruler', 'Articles'],
     ['/resume', 'Resume'],
     ['/contact', 'Contact'],
   ];
@@ -760,7 +761,7 @@ test('the medical exemption form checker checks a form against the Medicaid rule
   try {
     await page.goto(`${baseURL}/tools/snap-medical-exemption-form-checker`);
     assert.match(await page.locator('h1').first().innerText(), /^Medical exemption form checker$/);
-    assert.match(await page.locator('.lede').innerText(), /federal work rules for SNAP and Medicaid/);
+    assert.match(await page.locator('.lede').innerText(), /federal work rules for the Supplemental Nutrition Assistance Program \(SNAP\) and Medicaid/);
     await page.getByTestId('button-start').click();
     await page.getByTestId('answer-program-medicaid').check();
     await page.getByTestId('button-continue').click();
@@ -995,18 +996,18 @@ test('the retired work hours and income check address leads to Tools', () => {
 test('an AI and benefits piece reads on a phone and Work and Tools link to it', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   try {
-    await page.goto(`${baseURL}/writing/where-ai-touches-a-benefits-case`);
+    await page.goto(`${baseURL}/articles/where-ai-touches-a-benefits-case`);
     await page.getByRole('heading', { level: 1, name: 'Where AI touches a benefits case' }).waitFor();
     // The seven-stage table stacks into labeled blocks, so nothing scrolls sideways.
-    assert.equal(await page.locator('.piece-table tbody tr').count(), 7);
+    assert.equal(await page.locator('.article-table tbody tr').count(), 7);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no sideways scroll');
-    assert.equal(await page.locator('.piece-table td').first().evaluate((cell) => getComputedStyle(cell, '::before').content), '"Client"');
+    assert.equal(await page.locator('.article-table td').first().evaluate((cell) => getComputedStyle(cell, '::before').content), '"Client"');
     assert.ok(await page.getByRole('heading', { level: 2, name: 'Sources' }).isVisible());
 
     await page.goto(`${baseURL}/work`);
     await page.getByTestId('reading-ai-rules').getByRole('link', { name: 'Missing is not no' }).click();
     await page.getByRole('heading', { level: 1, name: 'Missing is not no' }).waitFor();
-    assert.equal(new URL(page.url()).pathname, '/writing/missing-is-not-no');
+    assert.equal(new URL(page.url()).pathname, '/articles/missing-is-not-no');
 
     await page.goto(`${baseURL}/tools`);
     await page.getByTestId('reading-tool-qc-review').waitFor();

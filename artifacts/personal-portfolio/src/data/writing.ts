@@ -1,5 +1,4 @@
 import { claimText, getClaim } from '@workspace/website-claims';
-import { PIECES, piecePath } from './ai-and-benefits-pieces.ts';
 
 export interface Entry {
   title: string;
@@ -7,13 +6,6 @@ export interface Entry {
   meta: string;
   extra?: { label: string; href: string; prefix: string };
 }
-
-/** My pieces on AI and benefits, which open on their own pages under Writing. */
-export const AI_AND_BENEFITS: Entry[] = PIECES.map((item) => ({
-  title: item.title,
-  href: piecePath(item.slug),
-  meta: `${item.kind} · Author · Based on ${item.basedOn.material}, ${item.basedOn.date}. ${item.summary}`,
-}));
 
 /** Newest first. */
 export const PUBLICATIONS: Entry[] = [
@@ -113,11 +105,6 @@ export const TALKS: Entry[] = [
   {
     title: 'Prosperity Now Summit, September 2022',
     meta: 'Presentation on alternative tax-refund products, with the CASH Campaign of Maryland, the Women’s Foundation of Arkansas and Baltimore County Public Library',
-    extra: {
-      prefix: ' · Also see ',
-      label: 'my Prosperity Now report on these products',
-      href: 'https://web.archive.org/web/20230307071526/https://prosperitynow.org/resources/alternative-tax-refund-products',
-    },
   },
   {
     title: 'Vox, July 29, 2021',

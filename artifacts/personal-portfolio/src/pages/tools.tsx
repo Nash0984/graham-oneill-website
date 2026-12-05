@@ -3,7 +3,7 @@ import { Link } from 'wouter';
 import { ArrowUpRight } from 'lucide-react';
 import { QcPlatformVideos } from './qc-platform-videos';
 import { RelatedReading } from '@/components/related-reading';
-import { APS_GUIDE, piece, piecePath, readingFor, type Reading } from '@/data/ai-and-benefits-pieces';
+import { APS_GUIDE, article, articlePath, readingFor, type Reading } from '@/data/articles';
 import './tools.css';
 
 const POLICY_MANUAL = 'https://tax-benefits-policy-system.onrender.com';
@@ -37,7 +37,7 @@ const TOOLS: Tool[] = [
     href: '/tools/tax-credits-and-benefits-screening',
     action: 'Run the screening',
     testId: 'link-tool-tax-credits-run',
-    answers: 'What a family gets back at tax time, who counts for each credit, and what SNAP they may get.',
+    answers: 'What a family gets back at tax time, who counts for each credit, and what Supplemental Nutrition Assistance Program (SNAP) benefits they may get.',
     purpose: 'Tax help and benefits help often mean two visits and the same questions twice. This answers both from one set of answers, with the rule behind each figure.',
     forWhom: 'Families, tax site volunteers and SNAP outreach workers',
     where: IN_BROWSER,
@@ -48,7 +48,7 @@ const TOOLS: Tool[] = [
     href: '/tools/benefits-by-immigration-status',
     action: 'Look up a card',
     testId: 'link-tool-immigration-status-run',
-    answers: 'Which of 18 federal programs a person can get since H.R. 1, from the code on their card, and how 9 jurisdictions change the answer.',
+    answers: 'Which of 18 federal programs a person can get since H.R. 1, the federal law signed July 4, 2025, from the code on their card, and how 9 jurisdictions change the answer.',
     purpose: 'One card can mean a different answer for each program, and staff often read each rule by hand. This gives one answer for each program with its source, so a person is not turned away from help they can get.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
     where: IN_BROWSER,
@@ -105,7 +105,7 @@ const TOOLS: Tool[] = [
     action: 'Open QC Platform',
     testId: 'link-tool-qc-platform-run',
     answers: 'A SNAP quality control review from the case record to supervisor clearance, with policy guidance, quality checks, reporting and audit history.',
-    purpose: 'Starting in fiscal year 2028, a State’s SNAP payment error rate sets its share of benefit costs. This keeps each review, its rules and its sign-offs in one place, so reviewers spend their time on the case instead of tracking papers.',
+    purpose: 'As early as fiscal year 2028, a State’s SNAP payment error rate sets its share of benefit costs. This keeps each review, its rules and its sign-offs in one place, so reviewers spend their time on the case instead of tracking papers.',
     forWhom: 'State quality control reviewers, supervisors and payment accuracy teams',
     where: OWN_SITE,
     more: (
@@ -124,7 +124,7 @@ const TOOLS: Tool[] = [
 ];
 
 /**
- * Related reading under each tool: my pieces, and the firm's guides that the same tool lists on the Applied
+ * Related reading under each tool: my articles, and the firm's guides that the same tool lists on the Applied
  * Policy Systems site, so the two Tools pages point to the same reading.
  */
 const READING = new Map<string, Reading[]>([
@@ -139,7 +139,7 @@ const READING = new Map<string, Reading[]>([
   ]],
 ]);
 
-const BLUEPRINT = piece('where-ai-touches-a-benefits-case');
+const BLUEPRINT = article('where-ai-touches-a-benefits-case');
 
 function ToolLink({ tool, className, testId, children }: { tool: Tool; className?: string; testId?: string; children: ReactNode }) {
   if (tool.external) return <a className={className} href={tool.href} data-testid={testId}>{children}</a>;
@@ -160,7 +160,7 @@ export default function Tools() {
       <ul className="tools-list" aria-label="Tools">
         {TOOLS.map((tool) => (
           <li key={tool.id} className="tools-item">
-            <h2 id={tool.id}><ToolLink tool={tool}>{tool.name}</ToolLink></h2>
+            <h2 id={tool.id}>{tool.name}</h2>
             <p>{tool.answers}</p>
             <p className="tools-purpose">{tool.purpose}</p>
             <p className="tools-for"><span>For</span> {tool.forWhom}</p>
@@ -178,7 +178,7 @@ export default function Tools() {
       </ul>
       <p className="tools-blueprint">
         To see where each tool fits in one SNAP or Medicaid case, from application to quality control, read{' '}
-        <Link href={piecePath('where-ai-touches-a-benefits-case')} data-testid="link-tools-blueprint">{BLUEPRINT.title}</Link>.
+        <Link href={articlePath('where-ai-touches-a-benefits-case')} data-testid="link-tools-blueprint">{BLUEPRINT.title}</Link>.
       </p>
     </>
   );

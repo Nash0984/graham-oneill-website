@@ -1,6 +1,6 @@
 import type { Accent } from './site';
 import { claimText, getClaim } from '@workspace/website-claims';
-import { APS_GUIDE, readingFor, type Reading } from './ai-and-benefits-pieces.ts';
+import { APS_GUIDE, readingFor, type Reading } from './articles.ts';
 
 export interface CaseStudy {
   id: string;
@@ -14,7 +14,7 @@ export interface CaseStudy {
   outcome: string;
   /** A public source, shown only when one exists. */
   source?: { label: string; href: string };
-  /** My pieces, or the firm's guides, that go further on what the example is about. */
+  /** My articles, or the firm's guides, that go further on what the example is about. */
   reading?: Reading[];
 }
 
@@ -36,8 +36,8 @@ export const CASES: CaseStudy[] = [
     did: [
       'I trained Campaign for Working Families staff to prepare returns and enroll people in benefits in the same visit, and I built the consent steps.',
       'I wrote an Excel screen that matched tax return data to benefit questions.',
-      'I designed a handoff in which clients carry their own tax information into a benefits application, within the preparer confidentiality rules of IRC 7216.',
-      `I designed Maryland’s navigator model, where the same navigators handle benefits and tax returns, and we grew the department’s VITA sites ${claimText('career.vita-sites-growth')}.`,
+      'I designed a handoff in which clients carry their own tax information into a benefits application, within the tax preparer confidentiality rule in section 7216 of the Internal Revenue Code.',
+      `I designed Maryland’s navigator model, where the same navigators handle benefits and tax returns, and we grew the department’s Volunteer Income Tax Assistance (VITA) sites ${claimText('career.vita-sites-growth')}.`,
       'I wrote the funding application and the navigators’ training.',
     ],
     outcome: `The navigators served Baltimore City, Baltimore County, Prince George’s County and Washington County, funded with a ${claimText('results.navigator-cash-award')} Maryland cash award.`,
@@ -57,7 +57,7 @@ export const CASES: CaseStudy[] = [
     did: [
       'I monitored the contract with mRelief, the text campaign vendor.',
       'I moved the launch from May to the date SUN Bucks benefits were issued, when families were more likely to notice the message.',
-      `I used the summer to clean the list from ${claimText('results.sunbucks-list-before')} contacts to ${claimText('results.sunbucks-list-after')} unique phone numbers, removing duplicates and households already on SNAP. Waiting meant no texts that summer; every text then went to a household not yet on SNAP.`,
+      `I used the summer to clean the list from ${claimText('results.sunbucks-list-before')} contacts to ${claimText('results.sunbucks-list-after')} unique phone numbers, removing duplicates and households already on the Supplemental Nutrition Assistance Program (SNAP). Waiting meant no texts that summer; every text then went to a household not yet on SNAP.`,
     ],
     outcome: `Maryland DHS and mRelief report that the ${claimText('results.sunbucks-campaign-period')} campaign delivered texts to ${claimText('results.sunbucks-households')} phone numbers and that the ${claimText('results.sunbucks-enrolled')} SNAP enrollments brought in ${claimText('results.sunbucks-benefits')} in estimated federal food assistance.`,
     source: {
@@ -70,10 +70,10 @@ export const CASES: CaseStudy[] = [
     accent: 'ochre',
     kicker: 'Maryland Department of Human Services · 2025',
     title: 'Renewals that line up across SNAP, TANF and Medicaid',
-    context: 'Families lose benefits at renewal for paperwork reasons, and H.R. 1 changes the renewal rules.',
+    context: 'Families lose benefits at renewal for paperwork reasons, and H.R. 1, the federal law signed July 4, 2025, changes the renewal rules.',
     did: [
       'I was the department’s named contact on all three parts of Code for America’s churn and renewals project: paper forms, the renewal service blueprint and the communications plan.',
-      'I wrote the approach for lining up SNAP, TANF and Medicaid renewals and built support for it with policy colleagues before it went to the Maryland Department of Health.',
+      'I wrote the approach for lining up SNAP, Temporary Assistance for Needy Families (TANF) and Medicaid renewals and built support for it with policy colleagues before it went to the Maryland Department of Health.',
     ],
     outcome: 'The Maryland Department of Health’s deputy director agreed to the approach in writing in December 2025.',
     source: {

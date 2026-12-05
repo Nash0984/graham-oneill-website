@@ -1,27 +1,29 @@
 /**
- * My pieces on AI and benefits. Writing lists them first, in this order; each page lives in
- * src/pages/ai-and-benefits under its slug, at /writing/<slug>. The Applied Policy Systems site keeps the
+ * My articles on AI and benefits. The Articles page lists them in this order; each page lives in
+ * src/pages/articles under its slug, at /articles/<slug>. They have their own page because they're my own
+ * writing published here, a different kind of item from the Writing page's record of outside publications,
+ * committees and talks. The Applied Policy Systems site keeps the
  * firm's guides on the same subject and links here; these pages link to its guides in turn, so each piece
  * lives on one site and its facts can't drift.
  */
-export const PIECES_CHECKED_ON = 'December 5, 2026';
+export const ARTICLES_CHECKED_ON = 'December 5, 2026';
 
-export interface Piece {
-  /** Page address under /writing. Kept stable so links keep working. */
+export interface Article {
+  /** Page address under /articles. Kept stable so links keep working; the old /writing addresses redirect. */
   slug: string;
   title: string;
-  /** What kind of piece it is, as Writing's meta line says it. */
+  /** What kind of article it is, as the Articles page says it. */
   kind: string;
-  /** One sentence on Writing and in link previews: what the reader gets. */
+  /** One sentence on the Articles page: what the reader gets. */
   summary: string;
   /**
-   * When the work behind the piece was first written, and what that work was. Writing and the page show this
-   * date, not the day the piece went up, so each piece is dated by its own material.
+   * When the work behind the article was first written, and what that work was. Articles and the page show this
+   * date, not the day the article went up, so each article is dated by its own material.
    */
   basedOn: { date: string; material: string };
 }
 
-export const PIECES = [
+export const ARTICLES = [
   {
     slug: 'where-ai-touches-a-benefits-case',
     title: 'Where AI touches a benefits case',
@@ -57,17 +59,17 @@ export const PIECES = [
     // Paradox" and the policy validation PDFs). Its national figures were rechecked against FNS for this piece.
     basedOn: { date: 'May 2026', material: 'my research on SNAP verification and payment error rates' },
   },
-] as const satisfies readonly Piece[];
+] as const satisfies readonly Article[];
 
-export type PieceSlug = (typeof PIECES)[number]['slug'];
+export type ArticleSlug = (typeof ARTICLES)[number]['slug'];
 
-export function piece(slug: PieceSlug): Piece {
-  const found = PIECES.find((item) => item.slug === slug);
-  if (!found) throw new RangeError(`No piece ${slug}`);
+export function article(slug: ArticleSlug): Article {
+  const found = ARTICLES.find((item) => item.slug === slug);
+  if (!found) throw new RangeError(`No article ${slug}`);
   return found;
 }
 
-export const piecePath = (slug: PieceSlug) => `/writing/${slug}` as const;
+export const articlePath = (slug: ArticleSlug) => `/articles/${slug}` as const;
 
 /** The firm's guides on the Applied Policy Systems site that these pages and Tools link to. */
 const APS_GUIDES = 'https://appliedpolicysystems.com/guides';
@@ -84,9 +86,9 @@ export interface Reading {
   href: string;
 }
 
-export const readingFor = (slug: PieceSlug): Reading => ({ label: piece(slug).title, href: piecePath(slug) });
+export const readingFor = (slug: ArticleSlug): Reading => ({ label: article(slug).title, href: articlePath(slug) });
 
-/** The official pages the pieces cite, one address each, so every piece links a source the same way. */
+/** The official pages the articles cite, one address each, so every article links a source the same way. */
 export const SOURCES = {
   fnsAutomation: 'https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-automation-revised-022425.pdf',
   ombM2521: 'https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf',

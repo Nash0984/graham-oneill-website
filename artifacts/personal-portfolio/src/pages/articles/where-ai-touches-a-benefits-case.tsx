@@ -1,6 +1,6 @@
 import { Link } from 'wouter';
-import { APS_GUIDE, SOURCES, cfr7, cfr29, cfr42 } from '@/data/ai-and-benefits-pieces';
-import { Cite, PiecePage, PieceTable } from './piece-parts';
+import { APS_GUIDE, SOURCES, cfr7, cfr29, cfr42 } from '@/data/articles';
+import { Cite, ArticlePage, ArticleTable } from './article-parts';
 
 const STAGES = [
   [
@@ -90,7 +90,7 @@ const STAGES = [
 
 export default function WhereAiTouchesABenefitsCase() {
   return (
-    <PiecePage
+    <ArticlePage
       slug="where-ai-touches-a-benefits-case"
       lede={
         <>
@@ -132,7 +132,7 @@ export default function WhereAiTouchesABenefitsCase() {
       </ul>
 
       <h2>The blueprint</h2>
-      <PieceTable
+      <ArticleTable
         caption="Seven stages of a SNAP or Medicaid case, with where AI can help and the guardrail at each"
         headers={['Stage', 'Client', 'Caseworker', 'System', 'Where AI can help', 'Guardrail that protects access']}
         rows={STAGES}
@@ -154,6 +154,6 @@ export default function WhereAiTouchesABenefitsCase() {
           sound model for the jurisdictions that run these programs.
         </li>
       </ol>
-    </PiecePage>
+    </ArticlePage>
   );
 }

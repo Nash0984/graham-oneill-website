@@ -599,7 +599,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
       <header className="page-head">
         <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
         <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
-        <p className="lede">See what a family may get back at tax time, who counts for each credit, and whether they may get SNAP.</p>
+        <p className="lede">See what a family may get back at tax time, who counts for each credit, and whether they may get Supplemental Nutrition Assistance Program (SNAP) benefits.</p>
       </header>
       <p>5 questions. Have their W-2s, rent and each person’s age at hand.</p>
       <p className="screener-start-actions">

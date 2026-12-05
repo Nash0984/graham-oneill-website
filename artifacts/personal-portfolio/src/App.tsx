@@ -5,6 +5,7 @@ import { Layout } from '@/components/layout';
 import Home from '@/pages/home';
 import Work from '@/pages/work';
 import Writing from '@/pages/writing';
+import Articles from '@/pages/articles';
 import Tools from '@/pages/tools';
 import Resume from '@/pages/resume';
 import Contact from '@/pages/contact';
@@ -20,11 +21,11 @@ const BenefitsByImmigrationStatus = lazy(() => import('@/pages/benefits-by-immig
 const SnapMedicalExemptionFormChecker = lazy(() => import('@/pages/snap-medical-exemption-form-checker'));
 // The glossary carries its engine and 142 terms with their sources, so it also loads in its own chunk.
 const PlainLanguagePublicBenefitsGlossary = lazy(() => import('@/pages/plain-language-public-benefits-glossary'));
-// The AI and benefits pieces under Writing each load in their own small chunk.
-const WhereAiTouchesABenefitsCase = lazy(() => import('@/pages/ai-and-benefits/where-ai-touches-a-benefits-case'));
-const FiveQuestionsBeforeAnAiTool = lazy(() => import('@/pages/ai-and-benefits/five-questions-before-an-ai-tool-touches-a-benefits-case'));
-const MissingIsNotNo = lazy(() => import('@/pages/ai-and-benefits/missing-is-not-no'));
-const DidTheErrorRateMove = lazy(() => import('@/pages/ai-and-benefits/did-the-error-rate-move-or-did-the-ruler'));
+// Each article loads in its own small chunk.
+const WhereAiTouchesABenefitsCase = lazy(() => import('@/pages/articles/where-ai-touches-a-benefits-case'));
+const FiveQuestionsBeforeAnAiTool = lazy(() => import('@/pages/articles/five-questions-before-an-ai-tool-touches-a-benefits-case'));
+const MissingIsNotNo = lazy(() => import('@/pages/articles/missing-is-not-no'));
+const DidTheErrorRateMove = lazy(() => import('@/pages/articles/did-the-error-rate-move-or-did-the-ruler'));
 
 type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
 
@@ -36,11 +37,12 @@ const pages = {
   '/tools/benefits-by-immigration-status': BenefitsByImmigrationStatus,
   '/tools/snap-medical-exemption-form-checker': SnapMedicalExemptionFormChecker,
   '/tools/plain-language-public-benefits-glossary': PlainLanguagePublicBenefitsGlossary,
+  '/articles': Articles,
+  '/articles/where-ai-touches-a-benefits-case': WhereAiTouchesABenefitsCase,
+  '/articles/five-questions-before-an-ai-tool-touches-a-benefits-case': FiveQuestionsBeforeAnAiTool,
+  '/articles/missing-is-not-no': MissingIsNotNo,
+  '/articles/did-the-error-rate-move-or-did-the-ruler': DidTheErrorRateMove,
   '/writing': Writing,
-  '/writing/where-ai-touches-a-benefits-case': WhereAiTouchesABenefitsCase,
-  '/writing/five-questions-before-an-ai-tool-touches-a-benefits-case': FiveQuestionsBeforeAnAiTool,
-  '/writing/missing-is-not-no': MissingIsNotNo,
-  '/writing/did-the-error-rate-move-or-did-the-ruler': DidTheErrorRateMove,
   '/resume': Resume,
   '/contact': Contact,
 } satisfies Record<PublicPath, ComponentType>;

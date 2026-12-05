@@ -625,7 +625,7 @@ export default function SnapMedicalExemptionFormChecker() {
         <header className="page-head">
           <p className="eyebrow"><Link href="/tools">Tools</Link></p>
           <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
-          <p className="lede">See the least the federal work rules for SNAP and Medicaid ask for a medical exemption, and check a form against it one part at a time.</p>
+          <p className="lede">See the least the federal work rules for the Supplemental Nutrition Assistance Program (SNAP) and Medicaid ask for a medical exemption, and check a form against it one part at a time.</p>
         </header>
         <p className="checker-start-actions">
           <a className="button checker-primary" href={stepHref(PROGRAM_STEP)} data-testid="button-start">Check a form</a>
