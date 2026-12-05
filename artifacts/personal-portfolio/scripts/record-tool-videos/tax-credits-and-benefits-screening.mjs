@@ -10,7 +10,7 @@ export const video = {
     await r.pause(1500);
     await r.click(tool, '5 questions, and nothing typed is sent');
     await r.pause(1500);
-    await r.click(page.getByRole('button', { name: 'Start now' }), 'A parent and 2 children, ages 4 and 7, each with a Social Security number');
+    await r.click(page.getByRole('button', { name: 'Start now' }), 'A parent and 2 children, a baby born this year and a 7-year-old, each with a Social Security number');
     await r.check(page.getByTestId('button-marital-single'));
     await r.type(page.getByRole('textbox', { name: 'The filer’s age' }), '34');
     await r.choose(page.getByRole('combobox', { name: 'The filer’s number' }), 'Social Security number that is valid for work');
@@ -21,6 +21,8 @@ export const video = {
       await r.type(page.getByRole('textbox', { name: 'Age', exact: true }).nth(index), age);
       if (index === 0) {
         // The baby was born this year, so the home counts for more than half the months the baby was alive.
+        // The field starts at 12 months, so it is emptied before typing.
+        await page.getByRole('textbox', { name: /^Months they lived with the filer/ }).nth(index).fill('');
         await r.type(page.getByRole('textbox', { name: /^Months they lived with the filer/ }).nth(index), '3');
         await r.check(page.getByRole('checkbox', { name: 'Was born or died in 2026' }).nth(index));
         await r.type(page.getByRole('textbox', { name: /^Months they were alive/ }), '3');
