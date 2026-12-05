@@ -2,9 +2,9 @@
  * My articles on AI and benefits. The Articles page lists them in this order; each page lives in
  * src/pages/articles under its slug, at /articles/<slug>. They have their own page because they're my own
  * writing published here, a different kind of item from the Writing page's record of outside publications,
- * committees and talks. The Applied Policy Systems site keeps the
- * firm's guides on the same subject and links here; these pages link to its guides in turn, so each piece
- * lives on one site and its facts can't drift.
+ * committees and talks. The Applied Policy Systems site keeps the firm's own guides on the same subject and
+ * doesn't link to these articles, since that site says less about me. These pages link to its guides, so each
+ * text lives on one site and its facts can't drift.
  */
 export const ARTICLES_CHECKED_ON = 'December 5, 2026';
 

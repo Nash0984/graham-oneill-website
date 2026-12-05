@@ -124,8 +124,8 @@ const TOOLS: Tool[] = [
 ];
 
 /**
- * Related reading under each tool: my articles, and the firm's guides that the same tool lists on the Applied
- * Policy Systems site, so the two Tools pages point to the same reading.
+ * Related reading under each tool: the firm's guides that the same tool lists on the Applied Policy Systems
+ * site, so both Tools pages point to the same guides, plus my articles, which only this site lists.
  */
 const READING = new Map<string, Reading[]>([
   ['tool-screening', [APS_GUIDE.verifyFromData]],
