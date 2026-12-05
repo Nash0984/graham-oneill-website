@@ -37,7 +37,7 @@ const TOOLS: Tool[] = [
     href: '/tools/tax-credits-and-benefits-screening',
     action: 'Run the screening',
     testId: 'link-tool-tax-credits-run',
-    answers: 'What a family gets back at tax time, who counts for each credit, and what SNAP they may get.',
+    answers: 'What a family gets back at tax time, who counts for each credit, and what Supplemental Nutrition Assistance Program (SNAP) benefits they may get.',
     purpose: 'Tax help and benefits help often mean two visits and the same questions twice. This answers both from one set of answers, with the rule behind each figure.',
     forWhom: 'Families, tax site volunteers and SNAP outreach workers',
     where: IN_BROWSER,
@@ -48,7 +48,7 @@ const TOOLS: Tool[] = [
     href: '/tools/benefits-by-immigration-status',
     action: 'Look up a card',
     testId: 'link-tool-immigration-status-run',
-    answers: 'Which of 18 federal programs a person can get since H.R. 1, from the code on their card, and how 9 jurisdictions change the answer.',
+    answers: 'Which of 18 federal programs a person can get since H.R. 1, the federal law signed July 4, 2025, from the code on their card, and how 9 jurisdictions change the answer.',
     purpose: 'One card can mean a different answer for each program, and staff often read each rule by hand. This gives one answer for each program with its source, so a person is not turned away from help they can get.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
     where: IN_BROWSER,
@@ -160,7 +160,7 @@ export default function Tools() {
       <ul className="tools-list" aria-label="Tools">
         {TOOLS.map((tool) => (
           <li key={tool.id} className="tools-item">
-            <h2 id={tool.id}><ToolLink tool={tool}>{tool.name}</ToolLink></h2>
+            <h2 id={tool.id}>{tool.name}</h2>
             <p>{tool.answers}</p>
             <p className="tools-purpose">{tool.purpose}</p>
             <p className="tools-for"><span>For</span> {tool.forWhom}</p>

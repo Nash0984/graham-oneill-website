@@ -184,7 +184,7 @@ function renderPdf(
   }
 
   y += spacing.sectionGap;
-  y = sectionHeading(doc, "Leadership & technical focus", y);
+  y = sectionHeading(doc, "Leadership and technical focus", y);
   for (const skill of data.skills) {
     y = writeWrapped(
       doc,
@@ -198,7 +198,7 @@ function renderPdf(
   }
 
   y += spacing.sectionGap;
-  y = sectionHeading(doc, "Education, certification & service", y);
+  y = sectionHeading(doc, "Education, certification and service", y);
   for (const item of [...data.education, ...data.service]) {
     y = writeWrapped(
       doc,
@@ -287,13 +287,13 @@ function makeDocx(data: Omit<ResumeData, "spacing">, spacing: ResumeSpacing) {
     }
   }
 
-  children.push(heading("Leadership & technical focus"));
+  children.push(heading("Leadership and technical focus"));
   for (const skill of data.skills) {
     children.push(
       para([text(skill)], { after: 1 }),
     );
   }
-  children.push(heading("Education, certification & service"));
+  children.push(heading("Education, certification and service"));
   for (const item of [...data.education, ...data.service]) {
     children.push(para([text(item, { size: ptToHalfPt(8.4) })], { after: 1 }));
   }

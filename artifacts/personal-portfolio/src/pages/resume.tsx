@@ -93,7 +93,7 @@ export default function Resume() {
 
       <div className="resume-details">
         <section className="resume-section" aria-labelledby="focus-title">
-          <h2 id="focus-title">Leadership &amp; technical focus</h2>
+          <h2 id="focus-title">Leadership and technical focus</h2>
           <ul className="resume-skills">
             {resumeContent.skills.map((skill) => (
               <li key={skill}>{skill}</li>
@@ -102,7 +102,7 @@ export default function Resume() {
         </section>
 
         <section className="resume-section" aria-labelledby="education-title">
-          <h2 id="education-title">Education, certification &amp; service</h2>
+          <h2 id="education-title">Education, certification and service</h2>
           <ul>
             {[...resumeContent.education, ...resumeContent.service].map((item, index) => (
               <ResumeLine key={item} rawText={[...resume.education, ...resume.service][index]} text={item} />

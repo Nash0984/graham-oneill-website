@@ -74,7 +74,7 @@
     },
     {
       "path": "roles[1].bullets[0]",
-      "value": "Built the new Office of Benefits Access from no staff to five and ran about 20 projects; grew the department’s VITA sites {{claim:career.vita-sites-growth}}.",
+      "value": "Built the new Office of Benefits Access from no staff to five and ran about 20 projects; grew the department’s Volunteer Income Tax Assistance (VITA) sites {{claim:career.vita-sites-growth}}.",
       "status": "user_reported",
       "basis": "Owner-reported office size, project count and project method; the owner confirmed the VITA sites grew from two to four on 2026-11-24."
     },
@@ -86,13 +86,13 @@
     },
     {
       "path": "roles[1].bullets[2]",
-      "value": "Replanned SUN Bucks to SNAP outreach with mRelief: texts delivered to {{claim:results.sunbucks-households}} phone numbers; {{claim:results.sunbucks-enrolled}} households enrolled in SNAP, bringing in {{claim:results.sunbucks-benefits}} in estimated federal food assistance.",
+      "value": "Replanned SUN Bucks to Supplemental Nutrition Assistance Program (SNAP) outreach with mRelief: texts delivered to {{claim:results.sunbucks-households}} phone numbers; {{claim:results.sunbucks-enrolled}} households enrolled in SNAP, bringing in {{claim:results.sunbucks-benefits}} in estimated federal food assistance.",
       "status": "source_verified",
       "basis": "Maryland DHS and mRelief's impact report counts over 170,700 successful text deliveries to 194,402 unique phone numbers, 2,700+ households newly enrolled in SNAP, and $5.5 million in estimated federal food assistance, with no time period given."
     },
     {
       "path": "roles[1].bullets[3]",
-      "value": "Drafted the AI Policy Accuracy Standard, which the department’s standing policy committee approved, and the SNAP, TANF and Medicaid renewal approach the Maryland Department of Health agreed to in writing.",
+      "value": "Drafted the AI Policy Accuracy Standard, which the department’s standing policy committee approved, and the SNAP, Temporary Assistance for Needy Families (TANF) and Medicaid renewal approach the Maryland Department of Health agreed to in writing.",
       "status": "user_reported",
       "basis": "Owner-reported; the standard's approval wording is the owner's November 17, 2026 wording. No primary record is stored here."
     },
@@ -128,7 +128,7 @@
     },
     {
       "path": "roles[2].bullets[1]",
-      "value": "Co-drafted and recruited signers for a {{claim:career.vita-petition}} FY24 VITA appropriations petition.",
+      "value": "Co-drafted and recruited signers for a {{claim:career.vita-petition}} fiscal year 2024 VITA appropriations petition.",
       "status": "user_reported",
       "basis": "Owner-reported contribution; no petition source is stored in this repository."
     },
@@ -254,7 +254,7 @@
     },
     {
       "path": "roles[6].bullets[1]",
-      "value": "Supervised {{claim:results.bdt-outreach-specialists}} outreach specialists and wrote immigration-verification procedures for SNAP, Medicaid and LIHEAP.",
+      "value": "Supervised {{claim:results.bdt-outreach-specialists}} outreach specialists and wrote immigration-verification procedures for SNAP, Medicaid and the Low Income Home Energy Assistance Program (LIHEAP).",
       "status": "user_reported",
       "basis": "The owner confirmed the current Career Fact Base figure on Nov. 13, 2026. The Oct. 23, 2026 Career Fact Base labels it owner-reported; no primary BDT-era record is stored. The procedures detail is also owner-reported."
     },

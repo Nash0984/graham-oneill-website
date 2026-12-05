@@ -213,7 +213,7 @@ test('the front-facing copy says SNAP and Medicaid, not SNAP alone', () => {
   const tools = read('../src/pages/tools.tsx');
   const offline = offlinePage();
   assert.match(page, /const TOOL_NAME = 'Medical exemption form checker'/);
-  assert.match(page, /federal work rules for SNAP and Medicaid/);
+  assert.match(page, /federal work rules for the Supplemental Nutrition Assistance Program \(SNAP\) and Medicaid/);
   for (const [name, text] of [['page', page], ['site metadata', site], ['Tools page', tools], ['offline copy', offline]]) assert.doesNotMatch(text, /SNAP medical exemption form checker/, name);
   assert.match(site, /title: 'Medical exemption form checker'/);
   assert.match(site, /SNAP or Medicaid medical exemption form/);

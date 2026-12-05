@@ -598,7 +598,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
     <div className="screener-start">
       <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
       <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
-      <p className="screener-lede">See what a family may get back at tax time, who counts for each credit, and whether they may get SNAP.</p>
+      <p className="screener-lede">See what a family may get back at tax time, who counts for each credit, and whether they may get Supplemental Nutrition Assistance Program (SNAP) benefits.</p>
       <p>5 questions. Have their W-2s, rent and each person’s age at hand. Nothing you type is sent.</p>
       <button type="button" className="screener-primary screener-start-button" onClick={onStart}>
         Start now
