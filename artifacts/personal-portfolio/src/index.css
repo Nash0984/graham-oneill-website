@@ -258,8 +258,9 @@ p, li { max-width: var(--measure); }
 @keyframes stagger-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
 
-@media (max-width: 760px) {
-  .wrap { width: min(100% - 1.5rem, 70rem); }
+/* The seven menu tabs need about 56rem with the site name, so the menu folds into its button below that width,
+   wider than the layout's 760px phone breakpoint. */
+@media (max-width: 900px) {
   .header-row { min-height: 4rem; flex-wrap: wrap; }
   .menu-toggle { display: inline-flex; }
   .site-nav { display: none; width: 100%; padding: 0 0 .75rem; }
@@ -267,6 +268,9 @@ p, li { max-width: var(--measure); }
   .site-nav ul { display: grid; gap: .15rem; }
   .site-nav a { min-height: 2.8rem; border-bottom: 0; border-left: 3px solid transparent; padding: .55rem .8rem; }
   .site-nav [aria-current="page"] { border-left-color: var(--accent); background: var(--surface-2); }
+}
+@media (max-width: 760px) {
+  .wrap { width: min(100% - 1.5rem, 70rem); }
   .hero { grid-template-columns: 1fr; gap: 1.3rem; padding: .8rem 0 2rem; }
   .hero h1 { max-width: 15ch; font-size: clamp(2.75rem, 10vw, 4.5rem); }
   .hero-portrait { width: min(70%, 19rem); justify-self: start; margin-left: .3rem; }
