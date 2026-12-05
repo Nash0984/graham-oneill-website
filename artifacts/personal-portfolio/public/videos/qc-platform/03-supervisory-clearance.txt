@@ -1,10 +1,10 @@
 Supervisor: inspect and clear the review
 
 Open the supervisory review queue
-Signed in as a QC supervisor. A reviewer’s case waits here.
+Signed in as a quality control supervisor. A reviewer’s case waits here.
 
 Open the case
 The supervisor can clear it or return it with a reason.
 
 Clear the case
-It is ready for the Federal upload file.
+The case is now ready for the Federal upload file.

@@ -31,4 +31,4 @@ Set up the platform for an agency
 The choices an agency makes before go-live.
 
 Keep the activity record
-Each entry is linked to the one before it, so any change would show.
+Each entry links to the one before it, so any change would show.
