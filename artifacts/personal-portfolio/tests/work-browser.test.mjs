@@ -147,7 +147,7 @@ test('skip link and the list of example titles work with the keyboard on desktop
       const header = document.querySelector('.site-header').getBoundingClientRect();
       return target.top >= header.bottom && target.top < innerHeight;
     });
-    assert.equal(await page.getByText('I wrote the approach for lining up SNAP, TANF and Medicaid renewals').isVisible(), true);
+    assert.equal(await page.getByText('I wrote the approach for lining up SNAP, Temporary Assistance for Needy Families (TANF) and Medicaid renewals').isVisible(), true);
   } finally {
     await page.close();
   }
@@ -760,7 +760,7 @@ test('the medical exemption form checker checks a form against the Medicaid rule
   try {
     await page.goto(`${baseURL}/tools/snap-medical-exemption-form-checker`);
     assert.match(await page.locator('h1').first().innerText(), /^Medical exemption form checker$/);
-    assert.match(await page.locator('.lede').innerText(), /federal work rules for SNAP and Medicaid/);
+    assert.match(await page.locator('.lede').innerText(), /federal work rules for the Supplemental Nutrition Assistance Program \(SNAP\) and Medicaid/);
     await page.getByTestId('button-start').click();
     await page.getByTestId('answer-program-medicaid').check();
     await page.getByTestId('button-continue').click();
