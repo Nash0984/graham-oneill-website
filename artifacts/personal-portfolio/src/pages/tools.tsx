@@ -19,13 +19,15 @@ type Tool = {
   action: string;
   testId: string;
   answers: string;
+  /** The problem the tool solves and the burden it takes off the person or the agency. */
+  purpose: string;
   forWhom: string;
   where: string;
   /** Closed notes and media under the row: what to know before opening it, or its recording. */
   more?: ReactNode;
 };
 
-/** Every tool, one row each in the same order of parts: name, what it answers, who it is for, where it runs and the action. */
+/** Every tool, one row each in the same order of parts: name, what it answers, why it helps, who it is for, where it runs and the action. */
 const TOOLS: Tool[] = [
   {
     id: 'tool-screening',
@@ -33,7 +35,8 @@ const TOOLS: Tool[] = [
     href: '/tools/tax-credits-and-benefits-screening',
     action: 'Run the screening',
     testId: 'link-tool-tax-credits-run',
-    answers: 'What a family gets back at tax time, and what SNAP they may get.',
+    answers: 'What a family gets back at tax time, who counts for each credit, and what SNAP they may get.',
+    purpose: 'Tax help and benefits help often mean two visits and the same questions twice. This answers both from one set of answers, with the rule behind each figure.',
     forWhom: 'Families, tax site volunteers and SNAP outreach workers',
     where: IN_BROWSER,
   },
@@ -43,7 +46,8 @@ const TOOLS: Tool[] = [
     href: '/tools/benefits-by-immigration-status',
     action: 'Look up a card',
     testId: 'link-tool-immigration-status-run',
-    answers: 'Which of 18 federal programs a person can get since H.R. 1, from the code on their card.',
+    answers: 'Which of 18 federal programs a person can get since H.R. 1, from the code on their card, and how 9 jurisdictions change the answer.',
+    purpose: 'One card can mean a different answer for each program, and staff often read each rule by hand. This gives one answer for each program with its source, so a person is not turned away from help they can get.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
     where: IN_BROWSER,
   },
@@ -53,7 +57,8 @@ const TOOLS: Tool[] = [
     href: '/tools/snap-medical-exemption-form-checker',
     action: 'Check a form',
     testId: 'link-tool-form-checker-run',
-    answers: 'Whether a SNAP or Medicaid medical exemption form asks for more than the federal rules.',
+    answers: 'Whether a person needs a SNAP or Medicaid medical exemption form at all, and whether a form asks for more than the federal rules.',
+    purpose: 'H.R. 1 puts more people under SNAP and Medicaid work rules, so more people are asked for a medical exemption form. This shows the least paperwork the federal rules require, with a model form and a short letter, so no one fills in more than that.',
     forWhom: 'People asked for the form, the providers who sign it, caseworkers and the agencies that write it',
     where: IN_BROWSER,
   },
@@ -64,6 +69,7 @@ const TOOLS: Tool[] = [
     action: 'Look up a term',
     testId: 'link-tool-plain-language-glossary-run',
     answers: 'What a benefits word means in plain words and the rule behind it, and whether a notice reads plainly.',
+    purpose: 'Hard words in notices lead people to stop reading, miss a deadline and lose help. This gives each term plain words with its rule, so a writer can change the words without changing the rule.',
     forWhom: 'Residents, benefits navigators and agency staff who write notices and screens',
     where: IN_BROWSER,
   },
@@ -74,15 +80,16 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the manual',
     testId: 'link-tool-policy-manual-run',
-    answers: 'Look up tax and benefit rules across 14 programs, each with its source’s exact words.',
+    answers: 'Tax and benefit rules across 14 programs, each with its source’s exact words.',
+    purpose: 'Tax and benefit rules sit in different manuals and change on different dates. This keeps them in one place, dated and quoted, so staff check one source instead of several.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
     where: OWN_SITE,
     more: (
       <details className="tools-tip">
         <summary>Before you open it</summary>
         <p id="tool-policy-manual-note">
-          It checks what a household may qualify for, looks up a rule, or compares two dates, for federal rules
-          and 10 jurisdictions. The public copy is read-only and runs on a free host, so the first visit after a
+          It checks what a household may qualify for, answers a policy question in its sources’ words, looks up a
+          rule, or compares two years, for federal rules and 10 jurisdictions. The public copy is read-only and runs on a free host, so the first visit after a
           quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
         </p>
       </details>
@@ -95,7 +102,8 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open QC Platform',
     testId: 'link-tool-qc-platform-run',
-    answers: 'Connected case review, policy guidance, quality assurance and agency oversight.',
+    answers: 'A SNAP quality control review from the case record to supervisor clearance, with policy guidance, quality checks, reporting and audit history.',
+    purpose: 'Starting in fiscal year 2028, a State’s SNAP payment error rate sets its share of benefit costs. This keeps each review, its rules and its sign-offs in one place, so reviewers spend their time on the case instead of tracking papers.',
     forWhom: 'State quality control reviewers, supervisors and payment accuracy teams',
     where: OWN_SITE,
     more: (
@@ -125,7 +133,7 @@ export default function Tools() {
         <p className="eyebrow">Tools</p>
         <h1>Tools</h1>
         <p className="lede">
-          Working tools I built for people who use public programs and the people who help them. Each answer links to its source.
+          Working tools I built to make public programs easier to reach, for the people who use them and the staff who help them. Each answer links to its source.
         </p>
       </header>
 
@@ -134,6 +142,7 @@ export default function Tools() {
           <li key={tool.id} className="tools-item">
             <h2 id={tool.id}><ToolLink tool={tool}>{tool.name}</ToolLink></h2>
             <p>{tool.answers}</p>
+            <p className="tools-purpose">{tool.purpose}</p>
             <p className="tools-for"><span>For</span> {tool.forWhom}</p>
             <p className="tools-for"><span>Where</span> {tool.where}</p>
             <p className="tools-action">

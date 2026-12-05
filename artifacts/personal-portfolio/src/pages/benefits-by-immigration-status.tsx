@@ -688,7 +688,7 @@ export default function BenefitsByImmigrationStatus() {
             {TOOL_NAME}
           </h1>
           <p className="lede">
-            See which of {PROGRAMS.length} federal programs a person can get, from the code on their green card, work permit or I-94.
+            See which of {PROGRAMS.length} federal programs a person can get, from the code on their green card, work permit or I-94, and how where they live changes it.
           </p>
         </header>
         <p>2 questions. Have the person’s card or I-94 at hand.</p>

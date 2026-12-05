@@ -316,7 +316,7 @@ p, li { max-width: var(--measure); }
 /* Tools page: each tool is a row in a list, split by rules, with what it answers, who it is for and how to start. */
 .tools-list { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--text); }
 .tools-item { max-width: none; display: grid; gap: .35rem 2.5rem; padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
-@media (min-width: 56em) { .tools-item { grid-template-columns: minmax(0, 1fr) auto; } .tools-item > :not(.tools-action) { grid-column: 1; } .tools-action { grid-column: 2; grid-row: 1 / span 4; align-self: center; } }
+@media (min-width: 56em) { .tools-item { grid-template-columns: minmax(0, 1fr) auto; } .tools-item > :not(.tools-action) { grid-column: 1; } .tools-action { grid-column: 2; grid-row: 1 / span 5; align-self: center; } }
 .tools-item h2 { margin: 0; font-size: var(--text-lg); }
 .tools-item h2 a { color: var(--text); text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .tools-item h2 a:hover { color: var(--link); }
