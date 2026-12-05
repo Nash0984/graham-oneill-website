@@ -45,7 +45,7 @@ for tools that do not load it, supply the root file explicitly.
 
 ## Local preview
 
-Run `pnpm run dev` from the repository root, then open `http://localhost:5174/`. Windows browsers reach WSL 2 servers at `localhost`. `PORT` overrides the port. **staticGFO, the archived portfolio,** is kept in `apps/staticGFO` for local reference only.
+Run `pnpm run dev` from the repository root, then open `http://localhost:5174/`. Windows browsers reach WSL 2 servers at `localhost`. `PORT` overrides the port.
 
 ## Check the workspace
 

@@ -4,7 +4,6 @@ import { fileURLToPath } from "node:url";
 
 export const NODE_VERSION_FILES = [
   ".nvmrc",
-  "apps/staticGFO/.nvmrc",
 ];
 
 function parseRangeBound(bound) {

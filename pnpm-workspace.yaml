@@ -31,7 +31,6 @@ packages:
   - artifacts/*
   - lib/*
   - scripts
-  - apps/staticGFO
 
 catalog:
   '@tailwindcss/vite': ^4.3.5

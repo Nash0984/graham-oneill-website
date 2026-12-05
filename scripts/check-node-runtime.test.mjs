@@ -15,7 +15,6 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const manifests = [
   "package.json",
   "artifacts/personal-portfolio/package.json",
-  "apps/staticGFO/package.json",
   "scripts/package.json",
 ];
 const checkCommands = manifests.flatMap((manifest) => {
@@ -75,11 +74,11 @@ test("reports an engine range that does not cover the full expected major", (t) 
 
 test("reports a version file on a different major", (t) => {
   const rootDir = makeFixture(t, {
-    versions: { "apps/staticGFO/.nvmrc": "26" },
+    versions: { ".nvmrc": "26" },
   });
   assert.match(
     validateNodeRuntime(rootDir).join("\n"),
-    /apps\/staticGFO\/\.nvmrc must specify Node 24/u,
+    /\.nvmrc must specify Node 24/u,
   );
 });
 
@@ -182,7 +181,6 @@ test("pnpm root and filtered commands reject an unsupported active Node before s
     ["test"],
     ["run", "build"],
     ["--filter", "@workspace/personal-portfolio", "test"],
-    ["--filter", "@aps/static-gfo", "run", "build"],
     ...checkCommands.map(({ args }) => args),
   ];
   for (const args of commands) {
