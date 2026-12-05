@@ -727,6 +727,88 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
   }
 });
 
+test('the medical exemption form checker checks a form against the Medicaid rule and both rules', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    await page.goto(`${baseURL}/tools/snap-medical-exemption-form-checker`);
+    assert.match(await page.locator('h1').first().innerText(), /^Medical exemption form checker$/);
+    assert.match(await page.locator('.lede').innerText(), /federal work rules for SNAP and Medicaid/);
+    await page.getByTestId('button-start').click();
+    await page.getByTestId('answer-program-medicaid').check();
+    await page.getByTestId('button-continue').click();
+    await page.waitForURL(/\?step=records-first$/);
+    await page.getByTestId('answer-records-first-no').check();
+    await page.getByTestId('button-continue').click();
+    await page.waitForURL(/\?step=frailty$/);
+    await page.getByTestId('answer-frailty-list').check();
+    await page.getByTestId('button-continue').click();
+    await page.waitForURL(/\?step=request-route$/);
+    await page.getByTestId('answer-request-route-no-way').check();
+    await page.getByTestId('button-continue').click();
+    await page.waitForURL(/\?step=review$/);
+    assert.equal((await page.getByTestId('text-answer').innerText()).replace(/\s+/g, ' '), '2 of 3 parts of this form don’t fully match the federal rule');
+    assert.match(await page.getByTestId('row-review-request-route').innerText(), /Leaves something out/);
+    assert.match(await page.getByTestId('row-review-frailty').innerText(), /Partly follows/);
+    // A form checked against both rules shows one line a program.
+    await page.getByTestId('link-check-again').click();
+    await page.getByTestId('answer-program-both').check();
+    await page.getByTestId('button-continue').click();
+    await page.waitForURL(/\?step=signers$/);
+    await page.goto(`${baseURL}/tools/snap-medical-exemption-form-checker?step=review`);
+    await page.getByTestId('text-answer').waitFor();
+    const summary = await page.locator('.checker-summary').allInnerTexts();
+    assert.ok(summary.some((line) => /^SNAP: /.test(line)), 'a SNAP line');
+    assert.ok(summary.some((line) => /^Medicaid: /.test(line)), 'a Medicaid line');
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
+test('the medical exemption form checker answers Do I need a form? and builds a letter that prints alone', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    await page.goto(`${baseURL}/tools/snap-medical-exemption-form-checker?step=need`);
+    await page.getByRole('heading', { name: 'Do I need a form?' }).waitFor();
+    assert.match(await page.getByTestId('need-result').innerText(), /Nothing is ticked/);
+    await page.getByTestId('need-snap-obvious').check();
+    assert.match(await page.getByTestId('need-result').innerText(), /SNAP needs no statement when the State agency decides/);
+    assert.equal(await page.getByTestId('need-result').locator('a[href*="273.24"]').count(), 1, 'the SNAP paragraph is linked');
+    await page.getByTestId('need-mc-veteran').check();
+    assert.match(await page.getByTestId('need-result').innerText(), /veteran|Medicaid leaves this person out/);
+    assert.equal(await page.getByTestId('need-result').locator('a[href*="435.554"]').count(), 1, 'the Medicaid paragraph is linked');
+    assert.match(await page.getByTestId('need-result').innerText(), /not a decision about anyone’s case/);
+    await page.getByRole('link', { name: 'Make a short letter' }).first().click();
+    await page.waitForURL(/\?step=letter$/);
+    await page.getByRole('heading', { name: 'A short letter for a provider to sign' }).waitFor();
+    await page.getByLabel('Person’s name').fill('Sample Person');
+    await page.getByTestId('letter-program-medicaid').check();
+    await page.getByLabel('A disabling mental disorder').check();
+    await page.getByLabel('7 to 12 months').check();
+    await page.getByLabel('Your name').fill('Sample Nurse');
+    const letter = await page.getByTestId('letter').innerText();
+    assert.match(letter, /Sample Person is physically or mentally unfit for employment\./);
+    assert.match(letter, /Sample Person is medically frail or otherwise has special medical needs\./);
+    assert.match(letter, /one of these groups: a disabling mental disorder\./);
+    assert.match(letter, /I expect this to last: 7 to 12 months\./);
+    assert.match(letter, /Sample Nurse/);
+    await page.getByTestId('letter-program-snap').uncheck();
+    assert.doesNotMatch(await page.getByTestId('letter').innerText(), /unfit for employment/, 'unticking SNAP drops its sentence');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the letter overflows at 390px');
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.getByTestId('letter').isVisible(), true, 'the letter prints');
+    assert.equal(await page.locator('.letter-form').isVisible(), false, 'the fields do not print');
+    assert.equal(await page.locator('.tool-about').isVisible(), false, 'the rest of the page does not print');
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
 test('the SNAP medical exemption form checker works by keyboard at phone width and prints the form only', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
@@ -747,6 +829,10 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
     assert.equal(await page.locator('[data-testid^="card-audience-"]').count(), 4, 'four kinds of visitor each get a question');
     await page.getByTestId('button-start').focus();
     await page.keyboard.press('Enter');
+    await page.waitForURL(/\?step=program$/);
+    assert.equal(await focusedText(), 'Which federal rule do you want to check the form against?', 'the first question picks the rule');
+    await answer('answer-program-snap');
+    await next();
     await page.waitForURL(/\?step=signers$/);
     assert.equal(await focusedText(), 'Who does the form say can sign it?', 'focus moves to the question');
     assert.equal(await page.locator('.checker-tip[open]').count(), 0, 'the rule behind the question starts closed');
@@ -815,7 +901,7 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
     await page.getByTestId('button-clear-form').click();
     assert.equal(await page.getByLabel('Person’s name').inputValue(), '', 'Clear the form empties every field');
     await page.getByLabel('Person’s name').fill('Sample Person');
-    assert.equal(await page.getByRole('group', { name: /keeps them from working 80 hours a month/ }).count(), 1);
+    assert.equal(await page.getByRole('group', { name: /physically or mentally unfit for employment/ }).count(), 1);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the checker overflows at 390px');
     await page.emulateMedia({ media: 'print' });
     assert.equal(await page.locator('.model-form').isVisible(), true, 'the form prints');

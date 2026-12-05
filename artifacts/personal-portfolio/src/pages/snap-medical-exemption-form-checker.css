@@ -147,7 +147,19 @@
 .model-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 1.5rem 0 0; }
 .model-form-step .checker-tip .tool-table { font-size: 1rem; }
 
+/* Do I need a form? and the letter. */
+.need-list { display: grid; gap: .5rem; border: 0; padding: 0; margin: 1rem 0; }
+.need-item { display: flex; gap: .6rem; align-items: flex-start; min-height: 44px; padding: .35rem 0; }
+.need-item input { width: 1.4rem; height: 1.4rem; margin-top: .15rem; flex: none; }
+.need-programs { color: var(--muted, #5d5d52); }
+.need-result { max-width: 40rem; margin: 1.25rem 0; padding: 1rem 1.25rem; border-left: 4px solid currentColor; }
+.need-result ul { padding-left: 1.25rem; }
+.letter { max-width: 40rem; margin: 1.5rem 0; padding: 1.5rem; border: 1px solid #8a8a7e; background: #fff; color: #1a1a1a; line-height: 1.5; }
+.letter-sign { margin-top: 1.5rem; }
+
 @media print {
+  .form-checker[data-screen="letter"] .letter-step > :not(.letter) { display: none !important; }
+  .letter { max-width: none; margin: 0; padding: 0; border: 0; font-size: 12pt; }
   .form-checker .tool-about, .checker-back, .checker-steps, .checker-review-title, .checker-tip > summary { display: none !important; }
   .checker-screen { max-width: none; }
   .checker-figure { font-size: 20pt; }
