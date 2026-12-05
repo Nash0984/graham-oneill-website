@@ -666,7 +666,7 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
     // A household the visitor sets, one question a screen: married filing jointly, three children, $39,000,
     // $1,400 rent (hand-worked in expected-results.json). Blank optional amounts count as $0.
     await page.getByRole('button', { name: 'Start again' }).click();
-    await page.getByRole('button', { name: 'Start now', exact: true }).click();
+    await page.getByRole('button', { name: 'Run the screening', exact: true }).click();
     assert.equal(await heading(), 'Who is in the household?');
     assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'Who is in the household?', 'the question is the page heading');
     await page.getByText('Step 1 of 5').waitFor();

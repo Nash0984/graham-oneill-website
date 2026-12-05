@@ -596,17 +596,17 @@ export default function TaxCreditsAndBenefitsScreening() {
 function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<HTMLHeadingElement | null>; onStart: () => void; onSample: () => void }) {
   return (
     <div className="screener-start">
-      <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
-      <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
-      <p className="screener-lede">See what a family may get back at tax time, who counts for each credit, and whether they may get SNAP.</p>
-      <p>5 questions. Have their W-2s, rent and each person’s age at hand. Nothing you type is sent.</p>
-      <button type="button" className="screener-primary screener-start-button" onClick={onStart}>
-        Start now
-        <svg className="screener-start-arrow" aria-hidden="true" focusable="false" viewBox="0 0 33 40" width="17" height="19"><path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z" /></svg>
-      </button>
-      <p className="screener-or">
+      <header className="page-head">
+        <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
+        <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
+        <p className="lede">See what a family may get back at tax time, who counts for each credit, and whether they may get SNAP.</p>
+      </header>
+      <p>5 questions. Have their W-2s, rent and each person’s age at hand.</p>
+      <p className="screener-start-actions">
+        <button type="button" className="screener-primary" onClick={onStart}>Run the screening</button>
         <button type="button" className="screener-link-button" onClick={onSample} data-testid="button-wages-2220000">See an example family</button>
       </p>
+      <p className="screener-private">Nothing you type is sent.</p>
       <p className="screener-byline">
         I built this from the same-visit tax and benefits help I trained staff to give at Campaign for Working Families.
       </p>
