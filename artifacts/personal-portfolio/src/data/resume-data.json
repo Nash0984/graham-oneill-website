@@ -20,10 +20,10 @@
       "title": "{{claim:career.maryland-title}}",
       "dates": "{{claim:career.maryland-range}}",
       "bullets": [
-        "Built the new Office of Benefits Access from no staff to five and ran about 20 projects; grew the department’s VITA sites {{claim:career.vita-sites-growth}}.",
+        "Built the new Office of Benefits Access from no staff to five and ran about 20 projects; grew the department’s Volunteer Income Tax Assistance (VITA) sites {{claim:career.vita-sites-growth}}.",
         "Designed the benefit navigator model at VITA sites and wrote the application that won a {{claim:results.navigator-cash-award}} Maryland cash award; the first cohort placed {{claim:results.navigator-count}} tax and benefit navigators across {{claim:results.navigator-jurisdictions|word}} jurisdictions.",
-        "Replanned SUN Bucks to SNAP outreach with mRelief: texts delivered to {{claim:results.sunbucks-households}} phone numbers; {{claim:results.sunbucks-enrolled}} households enrolled in SNAP, bringing in {{claim:results.sunbucks-benefits}} in estimated federal food assistance.",
-        "Drafted the AI Policy Accuracy Standard, which the department’s standing policy committee approved, and the SNAP, TANF and Medicaid renewal approach the Maryland Department of Health agreed to in writing.",
+        "Replanned SUN Bucks to Supplemental Nutrition Assistance Program (SNAP) outreach with mRelief: texts delivered to {{claim:results.sunbucks-households}} phone numbers; {{claim:results.sunbucks-enrolled}} households enrolled in SNAP, bringing in {{claim:results.sunbucks-benefits}} in estimated federal food assistance.",
+        "Drafted the AI Policy Accuracy Standard, which the department’s standing policy committee approved, and the SNAP, Temporary Assistance for Needy Families (TANF) and Medicaid renewal approach the Maryland Department of Health agreed to in writing.",
         "Set up the Benefits Access Work Group within two months; designed the Georgetown data agreement and a one-way tax data agreement; created a language access and civil rights position."
       ]
     },
@@ -33,7 +33,7 @@
       "dates": "{{claim:career.prosperity-range}}",
       "bullets": [
         "Directed Prosperity Now’s Taxpayer Opportunity Network of {{claim:career.practitioner-network}} free tax practitioners; the only nonprofit at the IRS’s monthly National Public Liaison meeting.",
-        "Co-drafted and recruited signers for a {{claim:career.vita-petition}} FY24 VITA appropriations petition.",
+        "Co-drafted and recruited signers for a {{claim:career.vita-petition}} fiscal year 2024 VITA appropriations petition.",
         "Later {{claim:career.practitioner-network-ownership}}."
       ]
     },
@@ -70,7 +70,7 @@
       "dates": "{{claim:career.bdt-range}}",
       "bullets": [
         "Enrolled clients in {{claim:results.bdt-benefit-programs}} benefit programs across Pennsylvania, Maryland and New York City.",
-        "Supervised {{claim:results.bdt-outreach-specialists}} outreach specialists and wrote immigration-verification procedures for SNAP, Medicaid and LIHEAP."
+        "Supervised {{claim:results.bdt-outreach-specialists}} outreach specialists and wrote immigration-verification procedures for SNAP, Medicaid and the Low Income Home Energy Assistance Program (LIHEAP)."
       ]
     },
     {
@@ -94,11 +94,11 @@
     "{{claim:career.nkcdc-board}}"
   ],
   "spacing": {
-    "sectionGap": 5.999999999999998,
-    "roleGap": 2.500000000000001,
-    "bulletGap": 0.5000000000000001,
-    "lineHeight": 10.200000000000003,
-    "bodyFontSize": 8.600000000000003,
+    "sectionGap": 5.599999999999998,
+    "roleGap": 2.200000000000001,
+    "bulletGap": 0.40000000000000013,
+    "lineHeight": 10.000000000000004,
+    "bodyFontSize": 8.400000000000004,
     "headlineFontSize": 10.5
   }
 }
