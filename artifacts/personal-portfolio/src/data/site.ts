@@ -32,7 +32,7 @@ export const META = {
   tools: {
     title: 'Tools',
     description:
-      'Run the tax credits and SNAP screening, look up benefits by immigration status, check SNAP and Medicaid medical exemption forms against the federal rules, find plain words for benefits terms, look up tax and benefit rules with their sources, and watch a quality control review.',
+      'Run the tax credits and SNAP screening, find benefits by immigration status, check exemption forms, look up tax and benefit rules with their sources, and more.',
   },
   taxCreditsAndBenefitsScreening: {
     title: 'Tax credits and SNAP screening',
@@ -42,12 +42,12 @@ export const META = {
   benefitsByImmigrationStatus: {
     title: 'Benefits by immigration status',
     description:
-      'Find the code on a green card, I-94 or work permit and see which of 18 federal programs that status opens since H.R. 1 and how where the person lives changes it, each answer linked to its law.',
+      'Find the code on a green card, I-94 or work permit and see which of 18 federal programs it opens since H.R. 1, each answer linked to its law.',
   },
   snapMedicalExemptionFormChecker: {
     title: 'Medical exemption form checker',
     description:
-      'See whether a person needs a SNAP or Medicaid medical exemption form, check a form against the federal work rules, and print a model form or short letter that asks only what they ask.',
+      'See whether a person needs a SNAP or Medicaid medical exemption form, check a form against the federal work rules, and print a model form or short letter.',
   },
   plainLanguagePublicBenefitsGlossary: {
     title: 'Plain language benefits glossary',

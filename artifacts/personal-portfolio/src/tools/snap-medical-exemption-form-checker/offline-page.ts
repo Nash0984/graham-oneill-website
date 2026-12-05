@@ -208,7 +208,7 @@ export function offlinePage() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Medical exemption form checker | Graham O’Neill</title>
-<meta name="description" content="See whether a person needs a SNAP or Medicaid medical exemption form, check a form against the federal work rules, and print a model form or short letter that asks only what they ask. Works offline.">
+<meta name="description" content="See whether a person needs a SNAP or Medicaid medical exemption form, check a form against the federal work rules, and print a model form. Works offline.">
 <style>${STYLES}</style>
 </head>
 <body>
