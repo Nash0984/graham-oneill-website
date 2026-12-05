@@ -82,7 +82,7 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the manual',
     testId: 'link-tool-policy-manual-run',
-    answers: 'Tax and benefit rules across 14 programs, each with its source’s exact words.',
+    answers: 'Tax and benefit rules across 14 programs, each with its source\'s exact words.',
     purpose: 'Tax and benefit rules sit in different manuals and change on different dates. This keeps them in one place, dated and quoted, so staff check one source instead of several.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
     where: OWN_SITE,
@@ -90,7 +90,7 @@ const TOOLS: Tool[] = [
       <details className="tools-tip">
         <summary>Before you open it</summary>
         <p id="tool-policy-manual-note">
-          It checks what a household may qualify for, answers a policy question in its sources’ words, looks up a
+          It checks what a household may qualify for, answers a policy question in its sources' words, looks up a
           rule, or compares two years, for federal rules and 10 jurisdictions. The public copy is read-only and runs on a free host, so the first visit after a
           quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
         </p>
@@ -105,7 +105,7 @@ const TOOLS: Tool[] = [
     action: 'Open QC Platform',
     testId: 'link-tool-qc-platform-run',
     answers: 'A SNAP quality control review from the case record to supervisor clearance, with policy guidance, quality checks, reporting and audit history.',
-    purpose: 'As early as fiscal year 2028, a State’s SNAP payment error rate sets its share of benefit costs. This keeps each review, its rules and its sign-offs in one place, so reviewers spend their time on the case instead of tracking papers.',
+    purpose: 'As early as fiscal year 2028, a State\'s SNAP payment error rate sets its share of benefit costs. This keeps each review, its rules and its sign-offs in one place, so reviewers spend their time on the case instead of tracking papers.',
     forWhom: 'State quality control reviewers, supervisors and payment accuracy teams',
     where: OWN_SITE,
     more: (

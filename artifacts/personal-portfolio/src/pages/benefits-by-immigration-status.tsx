@@ -136,7 +136,7 @@ const openStep = (step: string | null) => OPEN_STEPS.find((name) => name === ste
 
 /** Letters and digits only, upper case, with one-digit work permit codes padded (c(8) and C8 both read as C08). */
 function normalizeCode(typed: string) {
-  // Drops every character that is not a capital letter or a digit: "C(11)" → "C11", "CFA/FSM" → "CFAFSM".
+  // Drops every character that is not a capital letter or a digit: "C(11)" becomes "C11" and "CFA/FSM" becomes "CFAFSM".
   // https://regex101.com/?regex=%5B%5EA-Z0-9%5D&flags=g&testString=C(11)%0ACFA%2FSM
   const plain = typed.toUpperCase().replace(/[^A-Z0-9]/g, '');
   // A work permit letter and one digit: matches "C8" and "A5", rejects "C08" and "CU6".
@@ -466,7 +466,7 @@ function PlacePicker({ value, onChange }: { value: string; onChange: (id: string
           early, cover qualified noncitizens or not, and pay for its own programs. {FEDERAL_ONLY} and the other programs here stay
           the same everywhere.
         </p>
-        <p>Philadelphia follows Pennsylvania’s rules and New York City follows New York’s for these programs.</p>
+        <p>Philadelphia follows Pennsylvania's rules and New York City follows New York's for these programs.</p>
         {RULES.leftOut.map((place) => (
           <p key={place.name}>
             {place.name} is left out. {place.reason}
@@ -493,7 +493,7 @@ function QuotedSources({ sources }: { sources: QuotedSource[] }) {
     <>
       {sources.map((source, position) => (
         <blockquote key={`${source.url}-${position}`} cite={source.url}>
-          <p>“{source.quote}”</p>
+          <p>"{source.quote}"</p>
           <p className="status-sources">
             <SourceLink source={source} />, read {readOn(source.read)}.
           </p>
@@ -606,7 +606,7 @@ export default function BenefitsByImmigrationStatus() {
   useEffect(() => {
     baseTitle.current ??= document.title;
     const heading = view.step === 'start' ? '' : document.getElementById(STEP_TITLE)?.textContent?.trim();
-    document.title = heading ? `${problem ? 'Error: ' : ''}${heading} – ${baseTitle.current}` : baseTitle.current;
+    document.title = heading ? `${problem ? 'Error: ' : ''}${heading} | ${baseTitle.current}` : baseTitle.current;
   }, [view, problem]);
 
   // Puts the tab's own title back when the visitor leaves the tool.
@@ -691,7 +691,7 @@ export default function BenefitsByImmigrationStatus() {
             See which of {PROGRAMS.length} federal programs a person can get, from the code on their green card, work permit or I-94, and how where they live changes it.
           </p>
         </header>
-        <p>2 questions. Have the person’s card or I-94 at hand.</p>
+        <p>2 questions. Have the person's card or I-94 at hand.</p>
         <p className="status-start-actions">
           <a className="status-primary" {...stepLink(PAPERS)} data-testid="button-start">
             Look up a card
@@ -775,7 +775,7 @@ export default function BenefitsByImmigrationStatus() {
     const doc = docById(view.doc) ?? DOCUMENTS[0];
     let message: string | null = null;
     if (problem?.kind === 'empty') message = `Enter the code from the ${doc.name.toLowerCase()}`;
-    if (problem?.kind === 'none') message = `No status on this page uses the code “${problem.code ?? ''}”. Check it against the picture.`;
+    if (problem?.kind === 'none') message = `No status on this page uses the code "${problem.code ?? ''}". Check it against the picture.`;
     step = (
       <>
         {backLink(PAPERS)}
@@ -813,12 +813,12 @@ export default function BenefitsByImmigrationStatus() {
             <figcaption>
               <Tip label="Where is this picture from?" testId="button-picture-source">
                 <p>
-                  USCIS’s own sample from the <a href={M274}>Handbook for Employers (M-274), section 13.1</a>, with a made-up bearer. On it,{' '}
+                  USCIS's own sample from the <a href={M274}>Handbook for Employers (M-274), section 13.1</a>, with a made-up bearer. On it,{' '}
                   {doc.line} reads {doc.sample}. The red boxes and labels are added.
                 </p>
                 <p>
                   The codes come from the <a href={SAVE}>USCIS SAVE list</a>, <a href={CODES}>8 CFR 274a.12</a> and{' '}
-                  <a href={NEW_YORK_DESK_AID}>New York’s desk aid</a>.
+                  <a href={NEW_YORK_DESK_AID}>New York's desk aid</a>.
                 </p>
               </Tip>
             </figcaption>
@@ -846,7 +846,7 @@ export default function BenefitsByImmigrationStatus() {
         </form>
         <p className="status-aside">
           <a {...stepLink({ step: 'list', from: 'document' })} data-testid="link-no-code">
-            I can’t find a code
+            I can't find a code
           </a>
         </p>
       </>
@@ -887,7 +887,7 @@ export default function BenefitsByImmigrationStatus() {
             <p className="status-hint" id={hintId} data-testid="text-code-choices">
               {listed
                 ? 'Their other papers will show which.'
-                : `${view.code} is not on this page’s list of green card codes, but every green card holder has one of these statuses. Their other papers will show which.`}
+                : `${view.code} is not on this page's list of green card codes, but every green card holder has one of these statuses. Their other papers will show which.`}
             </p>
             {message && <FieldError id={chooseError} message={message} />}
             <RadioRows
@@ -1042,30 +1042,30 @@ export default function BenefitsByImmigrationStatus() {
         <h3>Use it with clients</h3>
         <ul>
           <li>Ask to see the card. The code is on the front, under Category, or on the I-94 as the Class of Admission.</li>
-          <li>The agency decides after it checks status in SAVE. A card’s date alone does not settle it.</li>
-          <li>Where an answer reads “Some people or some places” or “Not settled,” send the person to the agency or a legal aid office.</li>
+          <li>The agency decides after it checks status in SAVE. A card's date alone does not settle it.</li>
+          <li>Where an answer reads "Some people or some places" or "Not settled," send the person to the agency or a legal aid office.</li>
           <li>
-            Pick where the person lives on the answer. A row the jurisdiction changes says so, and its “Why?” quotes the jurisdiction’s
+            Pick where the person lives on the answer. A row the jurisdiction changes says so, and its "Why?" quotes the jurisdiction's
             own law or agency notice.
           </li>
-          <li>“Print this answer” prints the answer with every rule and source. The full table prints from its own page.</li>
+          <li>"Print this answer" prints the answer with every rule and source. The full table prints from its own page.</li>
           <li>
-            The address bar shows only the step. The code and the status stay in this browser tab’s history and are not sent anywhere.
+            The address bar shows only the step. The code and the status stay in this browser tab's history and are not sent anywhere.
           </li>
         </ul>
         <h3>How the answers are checked</h3>
         <ul>
           <li>
-            Each program’s answer comes from its statute, regulation, agency notice or court order, linked under each answer’s “Why?”.
+            Each program's answer comes from its statute, regulation, agency notice or court order, linked under each answer's "Why?".
           </li>
           <li>
             Tests check that every source is a government page, the Cornell law library or a court record, and that every code a status
             lists appears on the page.
           </li>
-          <li>When a rule changes, the answer changes only after the source is read again, with a new “checked” date.</li>
+          <li>When a rule changes, the answer changes only after the source is read again, with a new "checked" date.</li>
           <li>
             Each jurisdiction answer quotes its statute, regulation or agency manual or notice, with the day it was read. A rule that
-            could not be confirmed there says “Not confirmed” and keeps the federal answer.
+            could not be confirmed there says "Not confirmed" and keeps the federal answer.
           </li>
         </ul>
         <details>
@@ -1075,7 +1075,7 @@ export default function BenefitsByImmigrationStatus() {
             <dd>A lawful permanent resident. The category code on the green card shows how the person got it.</dd>
             <dt>Qualified alien</dt>
             <dd>
-              The federal law’s name for the groups that can get most federal benefits, listed in <a href={QUALIFIED}>8 U.S.C. 1641</a>.
+              The federal law's name for the groups that can get most federal benefits, listed in <a href={QUALIFIED}>8 U.S.C. 1641</a>.
             </dd>
             <dt>Five-year wait</dt>
             <dd>
@@ -1083,7 +1083,7 @@ export default function BenefitsByImmigrationStatus() {
             </dd>
             <dt>SAVE</dt>
             <dd>
-              The <a href={SAVE}>USCIS system</a> agencies use to check a person’s immigration status. A card’s date alone does not settle
+              The <a href={SAVE}>USCIS system</a> agencies use to check a person's immigration status. A card's date alone does not settle
               it.
             </dd>
             <dt>H.R. 1</dt>
@@ -1105,8 +1105,8 @@ function HowSure({ status }: { status?: Status }) {
       <p>Checked against each law, rule or court order on {AS_OF}.</p>
       {status && <p>Papers that show this status: {status.documents}.</p>}
       <p>
-        The agency makes the decision after it checks status in SAVE. Where an answer reads “Some people or some places,” “Not settled” or
-        “Contested,” ask the agency or a legal aid office about this person.
+        The agency makes the decision after it checks status in SAVE. Where an answer reads "Some people or some places," "Not settled" or
+        "Contested," ask the agency or a legal aid office about this person.
       </p>
       <p>
         General information on federal rules as of {AS_OF}, not legal advice or a benefits decision.

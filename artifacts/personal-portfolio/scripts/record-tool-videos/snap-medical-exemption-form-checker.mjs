@@ -50,7 +50,7 @@ export const video = {
     await r.pause(3500);
     await r.click(page.getByRole('link', { name: 'Letter', exact: true }).first(), 'Or a short letter a provider can sign');
     await r.pause(1200);
-    await r.type(page.getByRole('textbox', { name: 'Person’s name' }), 'Sample Person');
+    await r.type(page.getByRole('textbox', { name: 'Person\'s name' }), 'Sample Person');
     await r.check(page.getByRole('checkbox', { name: 'Medicaid', exact: true }));
     await r.check(page.getByRole('checkbox', { name: /^A disabling mental disorder/ }));
     await r.check(page.getByRole('radio', { name: '7 to 12 months' }));

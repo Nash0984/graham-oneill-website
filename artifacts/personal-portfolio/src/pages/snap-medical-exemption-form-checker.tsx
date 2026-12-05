@@ -37,7 +37,7 @@ import {
 // Each screen has its own address (?step=), so the browser's Back button works. A question screen shows the
 // question, its answers and Continue; the rule behind it opens from "What the rule says" under the question.
 const TOOL_NAME = 'Medical exemption form checker';
-const SITE_TITLE = `${TOOL_NAME} | Graham O’Neill`;
+const SITE_TITLE = `${TOOL_NAME} | Graham O'Neill`;
 const OFFLINE_URL = `${import.meta.env.BASE_URL}${OFFLINE_FILE}`;
 const REVIEW = 'review';
 const MODEL = 'model-form';
@@ -108,7 +108,7 @@ function headline(findings: (Finding | null)[], total: number): { figure: string
   if (misses > 0) {
     return {
       figure: `${misses} of ${total}`,
-      words: misses === 1 ? 'parts of this form doesn’t fully match the federal rule' : 'parts of this form don’t fully match the federal rule',
+      words: misses === 1 ? 'parts of this form doesn\'t fully match the federal rule' : 'parts of this form don\'t fully match the federal rule',
       breakdown,
       next: 'This is the federal minimum for each part. A State or agency may ask for more. Ask what the agency needs, and whether it takes the model form.',
     };
@@ -184,7 +184,7 @@ function programLines(checks: Check[], findings: (Finding | null)[]): string[] {
     const misses = counts['asks-more'] + counts['leaves-out'] + counts.mixed;
     const open = counts.unsure + list.filter((finding) => finding === null).length;
     const name = PROGRAMS[program].name;
-    if (misses > 0) return [`${name}: ${misses} of ${list.length} parts don’t fully match the federal rule.`];
+    if (misses > 0) return [`${name}: ${misses} of ${list.length} parts don't fully match the federal rule.`];
     if (open > 0) return [`${name}: ${open} of ${list.length} parts need a second look.`];
     return [`${name}: all ${list.length} parts match the federal rule.`];
   });
@@ -475,7 +475,7 @@ export default function SnapMedicalExemptionFormChecker() {
         <h1 ref={headingRef} tabIndex={-1}>{LETTER.title}</h1>
         <p className="checker-intro">{LETTER.intro}</p>
         <form className="letter-form model-form no-print" aria-label="Fill in the letter" onSubmit={(event) => { event.preventDefault(); }}>
-          <div className="model-form-field"><label htmlFor={`${letterId}-name`}>Person’s name</label><input id={`${letterId}-name`} autoComplete="off" value={letter.name} onChange={(event) => { setLetterField({ name: event.target.value }); }} /></div>
+          <div className="model-form-field"><label htmlFor={`${letterId}-name`}>Person's name</label><input id={`${letterId}-name`} autoComplete="off" value={letter.name} onChange={(event) => { setLetterField({ name: event.target.value }); }} /></div>
           <fieldset>
             <legend>Which rule is the letter for?</legend>
             <div className="model-form-choices">
@@ -539,7 +539,7 @@ export default function SnapMedicalExemptionFormChecker() {
           <h2 id="model-form-title">{MODEL_FORM.title}</h2>
           <p className="model-form-note">{MODEL_FORM.note}</p>
           <div className="model-form-pair">
-            <div className="model-form-field"><label htmlFor={ids.person}>Person’s name</label><input id={ids.person} autoComplete="off" /></div>
+            <div className="model-form-field"><label htmlFor={ids.person}>Person's name</label><input id={ids.person} autoComplete="off" /></div>
             <div className="model-form-field"><label htmlFor={ids.caseNumber}>Case number, if known</label><input id={ids.caseNumber} autoComplete="off" /></div>
           </div>
           <fieldset>
@@ -634,7 +634,7 @@ export default function SnapMedicalExemptionFormChecker() {
           <a href={stepHref(MODEL)}>Get a blank model form</a>
         </p>
         <p className="checker-private">Nothing you type is sent.</p>
-        <p className="checker-byline">Built from the rules’ own text, read on their official pages on {longDate(CHECKED_ON)}.</p>
+        <p className="checker-byline">Built from the rules' own text, read on their official pages on {longDate(CHECKED_ON)}.</p>
         <section className="checker-questions" aria-labelledby="questions-title">
           <h2 id="questions-title">Common questions</h2>
           {AUDIENCES.map((audience) => (
@@ -679,7 +679,7 @@ export default function SnapMedicalExemptionFormChecker() {
           <h3>Why I built it</h3>
           <p>
             Some agency forms ask for more than the federal rules, such as a required diagnosis or a shorter list of
-            people who can sign. This lets anyone holding a form see where, with the rules’ own words.
+            people who can sign. This lets anyone holding a form see where, with the rules' own words.
             H.R. 1 changed the work rules for SNAP and Medicaid. This shows the least the federal rules require, so anyone
             working to cut paperwork can start from the same bar.
           </p>
@@ -688,13 +688,13 @@ export default function SnapMedicalExemptionFormChecker() {
             <li>Ask the worker first. SNAP needs no statement when it is clear the person cannot work, and for Medicaid the State checks its own records first.</li>
             <li>Check the form the person was given, then print the review to show where it asks for more than the rule.</li>
             <li>Print the model form for a doctor, nurse, social worker or anyone else the rule lists to fill in. It covers SNAP and Medicaid. The agency decides which forms it takes.</li>
-            <li>At an outreach table with no internet, use the <a href={OFFLINE_URL} download>one-file copy</a>. It holds every question, the rule’s words and the model form.</li>
+            <li>At an outreach table with no internet, use the <a href={OFFLINE_URL} download>one-file copy</a>. It holds every question, the rule's words and the model form.</li>
           </ul>
           <h3>For agency staff who write the form</h3>
           <p>
-            Answer the questions for your own form. The review shows each part with the rules’ own words one click away,
+            Answer the questions for your own form. The review shows each part with the rules' own words one click away,
             and prints them beside each part. The model form shows one way to ask only what the rules ask, with the
-            reason and source for each part under “Why each part of the form is there.”
+            reason and source for each part under "Why each part of the form is there."
           </p>
           <h3>How the results are worked out</h3>
           <ul>
@@ -702,11 +702,11 @@ export default function SnapMedicalExemptionFormChecker() {
             <li>For Medicaid, a form that asks about the five groups and how the condition limits meeting the work rule follows the rule. The rule says a State keeps a list of conditions and a way to ask when one is missing.</li>
             <li>The rules were read on their official pages on {longDate(CHECKED_ON)}. They cover the federal rules only. A State or agency can have its own rules on top of them.</li>
             <li>
-              A 2025 federal law changed the exceptions to SNAP’s 3-month time limit. People whose health keeps them from
+              A 2025 federal law changed the exceptions to SNAP's 3-month time limit. People whose health keeps them from
               working are still on the list. Homeless people, veterans and former foster youth are not (<SourceLink source={SOURCES.timeLimit} />).
             </li>
             <li>
-              Medicaid’s work rule starts by January 1, 2027, or sooner if the State chooses. CMS can give a State more
+              Medicaid's work rule starts by January 1, 2027, or sooner if the State chooses. CMS can give a State more
               time, up to December 31, 2028. People who are medically frail are left out of it (<SourceLink source={SOURCES.frailCategories} />).
             </li>
             <li>Your answers stay in this browser tab, so a reload keeps them. They clear when you close the tab. Nothing you type is sent.</li>

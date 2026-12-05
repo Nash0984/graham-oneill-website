@@ -114,7 +114,7 @@
             {
               "label": "DHCS MEDIL I 25-27, questions and answers",
               "url": "https://www.dhcs.ca.gov/hi/wp-content/uploads/2025/12/I25-27.pdf",
-              "quote": "No. Only individuals 19 and older who are not pregnant with the following immigration statuses are impacted by this change: • No immigration status • Unverified immigration status • Certain non-immigrant visa holders",
+              "quote": "No. Only individuals 19 and older who are not pregnant with the following immigration statuses are impacted by this change: - No immigration status - Unverified immigration status - Certain non-immigrant visa holders",
               "read": "2026-11-30"
             },
             {
@@ -231,7 +231,7 @@
             {
               "label": "CDSS ACIN I-15-26",
               "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-15_26.pdf",
-              "quote": "CalWORKs: In accordance with the Manual of Policies and Procedures (MPP) 42-431.221(c), individuals paroled into the U.S. under INA § 212(d)(5) meet the qualified noncitizen requirements under CalWORKs and are eligible for assistance if all other program eligibility criteria are met.",
+              "quote": "CalWORKs: In accordance with the Manual of Policies and Procedures (MPP) 42-431.221(c), individuals paroled into the U.S. under INA section 212(d)(5) meet the qualified noncitizen requirements under CalWORKs and are eligible for assistance if all other program eligibility criteria are met.",
               "read": "2026-11-30"
             }
           ]
@@ -257,7 +257,7 @@
             {
               "label": "D.C. Code 4-205.24(b)",
               "url": "https://code.dccouncil.gov/us/dc/council/code/sections/4-205.24",
-              "quote": "Any person who is not a citizen of the United States and who is a “qualified alien”, as defined by § 431 of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996, may receive any District-funded benefit if otherwise eligible under applicable District law, regardless of the person’s date of entry into the United States.",
+              "quote": "Any person who is not a citizen of the United States and who is a \"qualified alien\", as defined by section 431 of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996, may receive any District-funded benefit if otherwise eligible under applicable District law, regardless of the person's date of entry into the United States.",
               "read": "2026-11-30"
             }
           ]
@@ -292,7 +292,7 @@
             {
               "label": "DHCF: DC Health Care Alliance for Adults",
               "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
-              "quote": "DC Health Care Alliance for Adults (“Alliance”) Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+              "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
               "read": "2026-11-30"
             },
             {
@@ -335,7 +335,7 @@
             {
               "label": "8.200.410 NMAC",
               "url": "https://www.srca.nm.gov/parts/title08/08.200.0410.html",
-              "quote": "Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option).",
+              "quote": "Children under age 21 and pregnant individuals under Section 214 of the Children's Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option).",
               "read": "2026-11-30"
             }
           ]
@@ -377,7 +377,7 @@
             {
               "label": "8.200.410 NMAC",
               "url": "https://www.srca.nm.gov/parts/title08/08.200.0410.html",
-              "quote": "Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option).",
+              "quote": "Children under age 21 and pregnant individuals under Section 214 of the Children's Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option).",
               "read": "2026-11-30"
             }
           ]
@@ -544,13 +544,13 @@
             {
               "label": "OTDA GIS 23 TA/DC039",
               "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
-              "quote": "• Granted Deferred Action for Childhood Arrivals (DACA) • Granted Deferred Action Status • \"U\" visa granted",
+              "quote": "- Granted Deferred Action for Childhood Arrivals (DACA) - Granted Deferred Action Status - \"U\" visa granted",
               "read": "2026-11-30"
             },
             {
               "label": "OTDA GIS 23 TA/DC039",
               "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
-              "quote": "• Granted Temporary Protected Status (TPS) • Granted Deferred Enforced Departure (DED) • Asylum Applicant with Employment Authorization • Persons granted withholding or deferral of removal under Convention Against Torture (CAT)",
+              "quote": "- Granted Temporary Protected Status (TPS) - Granted Deferred Enforced Departure (DED) - Asylum Applicant with Employment Authorization - Persons granted withholding or deferral of removal under Convention Against Torture (CAT)",
               "read": "2026-11-30"
             }
           ]

@@ -141,7 +141,7 @@ test('jurisdiction rules name real statuses, change only Medicaid, SNAP and TANF
 
 test('jurisdiction answers that rest on 2025 and 2026 notices stay as read on December 5, 2026', () => {
   const rule = (placeId, program, status) => jurisdictionRules.jurisdictions.find((place) => place.id === placeId).rules.find((entry) => entry.program === program && entry.statuses.includes(status));
-  assert.equal(rule('ca', 'mcd', 'ref').answer, 'E', 'California pays for refugees’ Medi-Cal until June 30, 2027');
+  assert.equal(rule('ca', 'mcd', 'ref').answer, 'E', 'California pays for refugees\' Medi-Cal until June 30, 2027');
   assert.equal(rule('ca', 'snap', 'lpr').answer, 'Y', 'CFAP covers green card holders in the five-year wait');
   assert.equal(rule('ca', 'snap', 'ref'), undefined, 'refugees who lost CalFresh under H.R. 1 do not get CFAP');
   assert.equal(rule('ny', 'mcd', 'daca').answer, 'Y', 'New York pays for Medicaid for DACA recipients');

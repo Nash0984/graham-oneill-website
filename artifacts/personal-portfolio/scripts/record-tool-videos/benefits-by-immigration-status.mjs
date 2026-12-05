@@ -19,7 +19,7 @@ export const video = {
     await r.type(page.getByRole('textbox', { name: /What code is under Category/ }), 'IR1');
     await r.click(page.getByRole('button', { name: 'Show benefits' }), count);
     await r.pause(3000);
-    await r.say('Pick where they live to add that jurisdiction’s rules');
+    await r.say('Pick where they live to add that jurisdiction\'s rules');
     await r.choose(page.getByRole('combobox', { name: 'Where do they live?' }), 'Pennsylvania');
     await r.say(await count());
     await r.pause(2500);

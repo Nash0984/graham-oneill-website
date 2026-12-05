@@ -25,7 +25,7 @@ const gradeLevel = (text) => {
   // Splits sentences at . ! or ? followed by a space or the end: "One. Two?" gives two; "7 CFR 273.24" gives one.
   // Tester: https://regex101.com/?regex=%5B.!%3F%5D%2B(%3F%3A%5Cs%7C%24)&testString=One.%20Two%3F
   const sentences = text.split(/[.!?]+(?:\s|$)/).filter((sentence) => /[a-z]/i.test(sentence)).length || 1;
-  const words = text.match(/[A-Za-z’']+/g) ?? [];
+  const words = text.match(/[A-Za-z'']+/g) ?? [];
   const syllableCount = words.reduce((sum, word) => sum + syllables(word), 0);
   return 0.39 * (words.length / sentences) + 11.8 * (syllableCount / words.length) - 15.59;
 };
@@ -51,7 +51,7 @@ test('each answer gives the result the rule calls for', () => {
   assert.equal(signers.length, 7, 'the rule names seven kinds of signer');
   assert.equal(pick('signers', ...signers).verdict, 'follows');
   assert.equal(pick('signers', ...signers, 'others').finding, 'The form names all 7 kinds of signer the rule lists. It adds others, which the rule allows.');
-  assert.deepEqual(pick('signers', 'physician', 'physician-assistant', 'psychologist'), { verdict: 'leaves-out', finding: 'The form leaves off nurse, nurse practitioner, someone from the doctor’s office, and social worker.' });
+  assert.deepEqual(pick('signers', 'physician', 'physician-assistant', 'psychologist'), { verdict: 'leaves-out', finding: 'The form leaves off nurse, nurse practitioner, someone from the doctor\'s office, and social worker.' });
   assert.equal(pick('signers', 'no-limit').verdict, 'follows');
   assert.equal(pick('signers', 'unsure').verdict, 'unsure');
   assert.equal(pick('signers'), null, 'no answer, no result');
@@ -61,7 +61,7 @@ test('each answer gives the result the rule calls for', () => {
   assert.equal(pick('obvious', 'no').verdict, 'leaves-out');
   assert.equal(pick('records-first', 'yes').verdict, 'asks-more');
   assert.equal(pick('release', 'same-page').verdict, 'mixed');
-  assert.match(CHECKS.find((check) => check.id === 'signers').rule, /physician, physician’s assistant, nurse, nurse practitioner, designated representative of the physician’s office, a licensed or certified psychologist, a social worker/);
+  assert.match(CHECKS.find((check) => check.id === 'signers').rule, /physician, physician's assistant, nurse, nurse practitioner, designated representative of the physician's office, a licensed or certified psychologist, a social worker/);
 });
 
 test('the review sums up the form in one line', () => {
@@ -122,7 +122,7 @@ test('each kind of visitor gets an answer and a way in', () => {
   assert.match(AUDIENCES[0].answer, /You may not need it/);
   assert.match(AUDIENCES[1].answer, /does not ask for a diagnosis/);
   const html = offlinePage();
-  AUDIENCES.forEach((audience) => assert.ok(html.includes(audience.who.replace(/’/g, '&#39;')) || html.includes(audience.who), audience.id));
+  AUDIENCES.forEach((audience) => assert.ok(html.includes(audience.who.replace(/'/g, '&#39;')) || html.includes(audience.who), audience.id));
   ['check', 'model-form', 'need-form', 'letter'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
 });
 
@@ -151,7 +151,7 @@ test('the note at the top names disability benefits as a way to skip the stateme
 // Source check, 2026-12-04. 7 CFR 273.24(c)(2) tests whether a person is "physically or mentally unfit for employment".
 // 273.24(a)(1)(i) counts 80 hours a month as fulfilling the work requirement. That is the work rule, not the test of
 // unfitness, so the model form asks the rule's question and a form that asks about hours is flagged.
-test('the unfit question uses the rule’s words and not an hour count', () => {
+test('the unfit question uses the rule\'s words and not an hour count', () => {
   assert.match(MODEL_FORM.question, /physically or mentally unfit for employment/);
   assert.doesNotMatch(MODEL_FORM.question, /80 hours|20 hours/);
   const question = CHECKS.find((check) => check.id === 'question');
@@ -240,7 +240,7 @@ test('"Do I need a form?" lists the ways to skip a form, each with its source pa
   assert.deepEqual(needMatches(['mc-veteran', 'snap-obvious', 'nothing']).map((item) => item.id), ['snap-obvious', 'mc-veteran'], 'the data order, and unknown boxes dropped');
   assert.deepEqual(needMatches([]), []);
   assert.equal(needCitation(NEED_FORM.items.find((item) => item.id === 'mc-veteran').cites[0]).label, '42 CFR 435.554(c)(4)');
-  assert.match(NEED_FORM.ask, /not a decision about anyone’s case/);
+  assert.match(NEED_FORM.ask, /not a decision about anyone's case/);
 });
 
 test('the letter gives the statement each rule asks for and leaves out what was not picked', () => {
@@ -249,7 +249,7 @@ test('the letter gives the statement each rule asks for and leaves out what was 
   assert.deepEqual(snap, ['To the agency:', 'In my professional judgment, Sample Person is physically or mentally unfit for employment.', 'Signed,']);
   const medicaid = buildLetter({ ...base, programs: ['medicaid'], groups: [2, 4], duration: '7 to 12 months', note: 'Limits lifting.' });
   assert.equal(medicaid.some((line) => /physically or mentally unfit for employment/.test(line)), false, 'no SNAP sentence for a Medicaid letter');
-  assert.match(medicaid[1], /medically frail or otherwise has special medical needs\. The condition significantly impairs the person’s ability to meet the Medicaid work rule\./);
+  assert.match(medicaid[1], /medically frail or otherwise has special medical needs\. The condition significantly impairs the person's ability to meet the Medicaid work rule\./);
   assert.match(medicaid[1], /one of these groups: a disabling mental disorder or a serious or complex medical condition\./);
   assert.ok(medicaid.includes('I expect this to last: 7 to 12 months.'));
   assert.match(buildLetter({ ...base, programs: ['medicaid'], groups: [1, 2] })[1], /a substance use disorder \(not counting 5 or more years of recovery\) or a disabling mental disorder\./, 'the 5-year limit reads as part of the group');

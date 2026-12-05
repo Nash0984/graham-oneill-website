@@ -22,7 +22,7 @@ export const RELATIONSHIPS = [
 /** The number a person has, as the credits word it. Only a Social Security number valid for work counts. */
 export const NUMBER_TYPES = [
   { id: 'ssn_work', label: 'Social Security number that is valid for work' },
-  { id: 'ssn_no_work', label: 'Social Security number marked “not valid for employment”' },
+  { id: 'ssn_no_work', label: 'Social Security number marked "not valid for employment"' },
   { id: 'itin', label: 'ITIN only' },
   { id: 'none', label: 'No number yet' },
 ];
@@ -47,12 +47,12 @@ export function checkHouseholdPeople(input) {
     if (!adult || !Number.isInteger(adult.age) || adult.age < 16 || adult.age > 120) throw new RangeError(`Enter ${who} age on December 31, 2026, from 16 to 120.`);
     if (!NUMBER_TYPES.some((entry) => entry.id === adult.number)) throw new RangeError(`Choose which number ${who} has.`);
   };
-  checkAdult(taxpayer, 'the filer’s');
-  if (maritalStatus === 'married') checkAdult(spouse, 'the spouse’s');
+  checkAdult(taxpayer, 'the filer\'s');
+  if (maritalStatus === 'married') checkAdult(spouse, 'the spouse\'s');
   if (!Array.isArray(people) || people.length > LIMITS.maximumPeople) throw new RangeError(`List up to ${LIMITS.maximumPeople} other people.`);
   for (const person of people) {
     if (!relationship(person.relationship)) throw new RangeError('Choose how each person is related to the filer.');
-    if (!Number.isInteger(person.age) || person.age < 0 || person.age > 120) throw new RangeError('Enter each person’s age on December 31, 2026, from 0 to 120.');
+    if (!Number.isInteger(person.age) || person.age < 0 || person.age > 120) throw new RangeError('Enter each person\'s age on December 31, 2026, from 0 to 120.');
     if (!Number.isInteger(person.monthsInHome) || person.monthsInHome < 0 || person.monthsInHome > LIMITS.maximumMonths) throw new RangeError('Enter the months each person lived with the filer, from 0 to 12.');
     if (person.bornOrDied) {
       if (!Number.isInteger(person.monthsAlive) || person.monthsAlive < 1 || person.monthsAlive > LIMITS.maximumMonths) throw new RangeError('Enter how many months each person born or who died in 2026 was alive that year, from 1 to 12.');
@@ -76,7 +76,7 @@ function childTests(person, filerAges) {
   const homeMet = person.monthsInHome * 2 > monthsAlive;
   const source = SOURCE.dependentStatute;
   return {
-    relationship: test('relationship', 'Is the filer’s child, brother, sister or a descendant of one', kin.child,
+    relationship: test('relationship', 'Is the filer\'s child, brother, sister or a descendant of one', kin.child,
       kin.child ? kin.label : `${kin.label}: not a relationship the child test accepts`, cite(source, '152(c)(2)')),
     home: test('home', 'Lived with the filer in the United States for more than half the year', homeMet,
       person.bornOrDied ? `${person.monthsInHome} of the ${monthsAlive} months alive in 2026; more than half the months alive counts for a child born or who died during the year`
