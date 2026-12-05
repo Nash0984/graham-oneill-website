@@ -360,7 +360,7 @@ export function lookUp(query: string, jurisdiction = 'ALL', program = 'ALL'): { 
 const NOT_COVERED = [
   { pattern: /\bmedicare\b/, hint: 'Medicare is federal health insurance for people 65 and older and some people with disabilities. This glossary covers Medicaid and CHIP, not Medicare.' },
   { pattern: /\bpublic\s+charge\b/, hint: 'Public charge is an immigration rule, not a benefits program rule. This glossary does not cover immigration law.' },
-  { pattern: /\bunemployment\b/, hint: 'Unemployment insurance is run by each jurisdiction’s labor agency. This glossary does not cover it yet.' },
+  { pattern: /\bunemployment\b/, hint: 'Unemployment insurance is run by each jurisdiction\'s labor agency. This glossary does not cover it yet.' },
 ];
 export const notCoveredHint = (query: string) => NOT_COVERED.find((item) => item.pattern.test(query.toLowerCase()))?.hint ?? '';
 

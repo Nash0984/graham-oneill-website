@@ -5,13 +5,10 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 // The owner keeps site text free of accented letters and typographic marks: curly quotes and
-// apostrophes, en and em dashes, ellipses, middle dots, bullets, arrows and the minus sign.
-// This test fails when one comes back. The folders below stay out of scope on purpose:
-//   src/tools  is shared with the Applied Policy Systems site and changes in both repos together.
-//   src/data/tool-videos.ts and public/videos belong to the video recordings.
-//   src/assets holds the link-preview image source, which needs a re-render when it changes.
-//   The files the four tool videos depend on (see scripts/record-tool-videos/video-sources.json) stay out
-//   until the videos are re-recorded, because any edit to them fails the video freshness check.
+// apostrophes, en and em dashes, ellipses, middle dots, bullets, arrows, section signs and the minus
+// sign. This test fails on any character outside ASCII in site text, so a mark that returns is caught.
+// Two folders stay out of scope: src/assets holds the link-preview image source, which needs a re-render,
+// and src/tools/rules-engine is copied unchanged from Nash0984/qc_platform at the commit in shared-files.json.
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const repo = path.resolve(root, '..', '..');
@@ -21,21 +18,9 @@ const scanned = [
   path.join(repo, 'lib', 'website-claims', 'src'),
   path.join(repo, 'lib', 'website-metadata', 'src'),
 ];
-const skipped = [
-  path.join(root, 'src', 'tools'),
-  path.join(root, 'src', 'assets'),
-  path.join(root, 'src', 'data', 'tool-videos.ts'),
-  path.join(root, 'src', 'components', 'layout.tsx'),
-  path.join(root, 'src', 'pages', 'tools.tsx'),
-  path.join(root, 'src', 'pages', 'benefits-by-immigration-status.tsx'),
-  path.join(root, 'src', 'pages', 'snap-medical-exemption-form-checker.tsx'),
-  path.join(root, 'src', 'pages', 'plain-language-public-benefits-glossary.tsx'),
-  path.join(root, 'src', 'pages', 'tax-credits-and-benefits-screening.tsx'),
-  path.join(root, 'src', 'pages', 'tax-credits-and-benefits-screening-household.tsx'),
-  path.join(root, 'src', 'pages', 'tax-credits-and-benefits-screening-results.tsx'),
-];
+const skipped = [path.join(root, 'src', 'assets'), path.join(root, 'src', 'tools', 'rules-engine')];
 const extensions = new Set(['.ts', '.tsx', '.js', '.mjs', '.json', '.html', '.css']);
-const marks = /[À-ɏ–—‘’“”•…·→−]/u;
+const marks = /[^\x00-\x7f]/u;
 
 function files(entry) {
   if (skipped.some((skip) => entry === skip || entry.startsWith(skip + path.sep))) return [];

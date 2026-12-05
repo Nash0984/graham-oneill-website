@@ -557,7 +557,7 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       await medicaidRow.getByRole('button', { name: 'Why? for Medicaid and CHIP' }).click();
       const medicaidTip = medicaidRow.locator('.status-tip-panel');
       assert.ok(await medicaidTip.locator('a[href^="https://www.dhcs.ca.gov/"]').first().isVisible(), 'the tip links the DHCS notice');
-      assert.match(await medicaidTip.innerText(), /“If you are affected, you will get state-funded full-scope Medi-Cal until June 30, 2027\.”/, 'the tip quotes DHCS');
+      assert.match(await medicaidTip.innerText(), /"If you are affected, you will get state-funded full-scope Medi-Cal until June 30, 2027\."/, 'the tip quotes DHCS');
       assert.match(await medicaidTip.innerText(), /read November 30, 2026/);
       await page.getByTestId('select-place').selectOption('');
       await page.getByTestId('text-lead').filter({ hasText: 'federal programs they can get now' }).waitFor();
@@ -583,7 +583,7 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       await page.getByTestId('input-code').fill('ZZ9');
       await page.getByTestId('button-code-lookup').click();
       await title.filter({ hasText: 'Which kind of green card holder is the person?' }).waitFor();
-      assert.match(await page.getByTestId('text-code-choices').innerText(), /ZZ9 is not on this page’s list/);
+      assert.match(await page.getByTestId('text-code-choices').innerText(), /ZZ9 is not on this page's list/);
       await page.getByTestId('radio-code-choice-lpr').check();
       await page.getByTestId('button-continue').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Green card holder (family, job or lottery)' }).waitFor();
@@ -595,7 +595,7 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       await page.getByTestId('button-continue').click();
       await page.getByTestId('input-code').fill('ZZ9');
       await page.getByTestId('button-code-lookup').click();
-      await page.getByTestId('text-code-result').filter({ hasText: 'No status on this page uses the code “ZZ9”' }).waitFor();
+      await page.getByTestId('text-code-result').filter({ hasText: 'No status on this page uses the code "ZZ9"' }).waitFor();
       await page.getByTestId('input-code').fill('F1');
       await page.getByTestId('button-code-lookup').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Visa holder, such as H-1B or F-1' }).waitFor();
@@ -705,10 +705,10 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('alert').filter({ hasText: 'Select whether the filer was married on December 31, 2026.' }).waitFor();
     await page.getByTestId('button-marital-married').check();
-    await page.getByLabel('The filer’s age').fill('35');
-    await page.getByLabel('The filer’s taxpayer ID number').selectOption('ssn_work');
-    await page.getByLabel('The spouse’s age').fill('34');
-    await page.getByLabel('The spouse’s taxpayer ID number').selectOption('ssn_work');
+    await page.getByLabel('The filer\'s age').fill('35');
+    await page.getByLabel('The filer\'s taxpayer ID number').selectOption('ssn_work');
+    await page.getByLabel('The spouse\'s age').fill('34');
+    await page.getByLabel('The spouse\'s taxpayer ID number').selectOption('ssn_work');
     for (const age of ['4', '7', '10']) await addChild(age);
     await page.getByRole('button', { name: 'Continue' }).click();
     assert.equal(await heading(), 'How will they file their 2026 taxes?');
@@ -806,7 +806,7 @@ test('the medical exemption form checker checks a form against the Medicaid rule
     await page.getByTestId('answer-request-route-no-way').check();
     await page.getByTestId('button-continue').click();
     await page.waitForURL(/\?step=review$/);
-    assert.equal((await page.getByTestId('text-answer').innerText()).replace(/\s+/g, ' '), '2 of 3 parts of this form don’t fully match the federal rule');
+    assert.equal((await page.getByTestId('text-answer').innerText()).replace(/\s+/g, ' '), '2 of 3 parts of this form don\'t fully match the federal rule');
     assert.match(await page.getByTestId('row-review-request-route').innerText(), /Leaves something out/);
     assert.match(await page.getByTestId('row-review-frailty').innerText(), /Partly follows/);
     // A form checked against both rules shows one line a program.
@@ -839,11 +839,11 @@ test('the medical exemption form checker answers Do I need a form? and builds a 
     await page.getByTestId('need-mc-veteran').check();
     assert.match(await page.getByTestId('need-result').innerText(), /veteran|Medicaid leaves this person out/);
     assert.equal(await page.getByTestId('need-result').locator('a[href*="435.554"]').count(), 1, 'the Medicaid paragraph is linked');
-    assert.match(await page.getByTestId('need-result').innerText(), /not a decision about anyone’s case/);
+    assert.match(await page.getByTestId('need-result').innerText(), /not a decision about anyone's case/);
     await page.getByRole('link', { name: 'Make a short letter' }).first().click();
     await page.waitForURL(/\?step=letter$/);
     await page.getByRole('heading', { name: 'A short letter for a provider to sign' }).waitFor();
-    await page.getByLabel('Person’s name').fill('Sample Person');
+    await page.getByLabel('Person\'s name').fill('Sample Person');
     await page.getByTestId('letter-program-medicaid').check();
     await page.getByLabel('A disabling mental disorder').check();
     await page.getByLabel('7 to 12 months').check();
@@ -928,14 +928,14 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
     await answer('answer-release-unsure');
     await next();
     await page.waitForURL(/\?step=review$/);
-    assert.equal(await focusedText(), '4 of 6 parts of this form don’t fully match the federal rule', 'the answer leads with how many parts miss the rule');
+    assert.equal(await focusedText(), '4 of 6 parts of this form don\'t fully match the federal rule', 'the answer leads with how many parts miss the rule');
     assert.equal(
       await page.getByTestId('text-review-summary').innerText(),
       '1 asks for more, 2 leave something out, and 1 partly follows. 1 follows the rule. 1 needs a second look.',
     );
     const flags = { signers: 'Leaves something out', diagnosis: 'Asks for more', question: 'Partly follows', obvious: 'Leaves something out', 'records-first': 'Follows the rule', release: 'Check this part' };
     for (const [id, flag] of Object.entries(flags)) assert.match(await page.getByTestId(`row-review-${id}`).innerText(), new RegExp(flag), id);
-    assert.match(await page.getByTestId('row-review-signers').innerText(), /leaves off nurse and someone from the doctor’s office\. It adds others, which the rule allows\./);
+    assert.match(await page.getByTestId('row-review-signers').innerText(), /leaves off nurse and someone from the doctor's office\. It adds others, which the rule allows\./);
     assert.ok(await page.locator('a[href^="https://www.ecfr.gov/"]').count() >= 6, 'each check links to 7 CFR 273.24');
     // The rule for each part is one click away on screen and printed open beside each part.
     await page.getByTestId('row-review-diagnosis').getByText('What the rule says').click();
@@ -953,12 +953,12 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the review overflows at 390px');
     await page.getByTestId('link-model-form').click();
     await page.waitForURL(/\?step=model-form$/);
-    await page.getByLabel('Person’s name').fill('Sample Person');
+    await page.getByLabel('Person\'s name').fill('Sample Person');
     await page.getByRole('radio', { name: 'Yes' }).check();
     await page.getByRole('radio', { name: 'Nurse', exact: true }).check();
     await page.getByTestId('button-clear-form').click();
-    assert.equal(await page.getByLabel('Person’s name').inputValue(), '', 'Clear the form empties every field');
-    await page.getByLabel('Person’s name').fill('Sample Person');
+    assert.equal(await page.getByLabel('Person\'s name').inputValue(), '', 'Clear the form empties every field');
+    await page.getByLabel('Person\'s name').fill('Sample Person');
     assert.equal(await page.getByRole('group', { name: /physically or mentally unfit for employment/ }).count(), 1);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the checker overflows at 390px');
     await page.emulateMedia({ media: 'print' });
@@ -989,7 +989,7 @@ test('the plain language benefits glossary looks up a term and checks a notice b
     assert.equal(await page.locator('article.glossary-term').first().getAttribute('data-testid'), 'term-snap-program', 'SNAP comes first for food stamps');
     await page.getByTestId('select-lookup-jurisdiction').selectOption('US-PA');
     await page.getByTestId('input-lookup-search').fill('eitc');
-    assert.equal(await page.locator('article.glossary-term').first().getAttribute('data-testid'), 'term-pa-wptc', 'Pennsylvania’s credit comes first in Pennsylvania');
+    assert.equal(await page.locator('article.glossary-term').first().getAttribute('data-testid'), 'term-pa-wptc', 'Pennsylvania\'s credit comes first in Pennsylvania');
     await page.getByTestId('tab-lookup').focus();
     await page.keyboard.press('ArrowRight');
     await page.waitForURL(/\?view=check$/);

@@ -81,7 +81,7 @@ test('search finds terms by everyday words, short forms and citations, local pro
   assert.equal(names('food stamps')[0], 'snap-program');
   assert.equal(names('ipv')[0], 'fh-intentional-program-violation');
   assert.ok(names('7 CFR 273.13').includes('fh-adverse-action'));
-  assert.equal(names('eitc', 'US-PA')[0], 'pa-wptc', 'Pennsylvania’s credit comes first in Pennsylvania');
+  assert.equal(names('eitc', 'US-PA')[0], 'pa-wptc', 'Pennsylvania\'s credit comes first in Pennsylvania');
   assert.equal(names('eitc', 'US')[0], 'tax-eitc');
   assert.deepEqual(names('medicare'), []);
   assert.match(notCoveredHint('medicare'), /Medicaid and CHIP, not Medicare/);
@@ -110,7 +110,7 @@ test('the sample notice gets plain word swaps and keeps its amount and dates', (
   assert.equal(checkText(SAMPLES.notice.text, 'resident', 'en', SAMPLES.notice.source, 'ALL', '2026-12-01').readability.meets_plain_target, false);
 });
 
-test('the offline copy is Graham’s v3 page, with the same data fingerprint', () => {
+test('the offline copy is Graham\'s v3 page, with the same data fingerprint', () => {
   const page = readFileSync(new URL(`../public/${OFFLINE_FILE}`, import.meta.url), 'utf8');
   assert.ok(page.includes(manifest.bundle_sha256));
   assert.doesNotMatch(page, /<script[^>]+src=/i, 'loads no outside script');

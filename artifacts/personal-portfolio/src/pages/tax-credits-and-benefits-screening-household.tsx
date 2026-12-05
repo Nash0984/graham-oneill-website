@@ -72,11 +72,11 @@ const readAge = (text: string, maximum: number, minimum = 0) => {
 export function householdProblems(answers: HouseholdAnswers): HouseholdErrors {
   const errors: HouseholdErrors = {};
   if (answers.maritalStatus === null) errors.maritalStatus = 'Select whether the filer was married on December 31, 2026.';
-  if (readAge(answers.filerAge, MAXIMUM_AGE, MINIMUM_ADULT_AGE) === null) errors.filerAge = `Enter the filer’s age on December 31, ${TAX_YEAR}, from ${MINIMUM_ADULT_AGE} to ${MAXIMUM_AGE}.`;
+  if (readAge(answers.filerAge, MAXIMUM_AGE, MINIMUM_ADULT_AGE) === null) errors.filerAge = `Enter the filer's age on December 31, ${TAX_YEAR}, from ${MINIMUM_ADULT_AGE} to ${MAXIMUM_AGE}.`;
   if (answers.filerNumber === '') errors.filerNumber = 'Choose which number the filer has.';
   if (answers.claimedByOther) errors.claimedByOther = 'This screen cannot work a return for a filer that someone else can claim as a dependent. Send them to a free tax site.';
   if (answers.maritalStatus === 'married') {
-    if (readAge(answers.spouseAge, MAXIMUM_AGE, MINIMUM_ADULT_AGE) === null) errors.spouseAge = `Enter the spouse’s age on December 31, ${TAX_YEAR}, from ${MINIMUM_ADULT_AGE} to ${MAXIMUM_AGE}.`;
+    if (readAge(answers.spouseAge, MAXIMUM_AGE, MINIMUM_ADULT_AGE) === null) errors.spouseAge = `Enter the spouse's age on December 31, ${TAX_YEAR}, from ${MINIMUM_ADULT_AGE} to ${MAXIMUM_AGE}.`;
     if (answers.spouseNumber === '') errors.spouseNumber = 'Choose which number the spouse has.';
   }
   answers.people.forEach((person, index) => {
@@ -225,10 +225,10 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
             </div>
           ))}
         </div>
-        <Field id={fieldId('filerAge')} label="The filer’s age" error={errors.filerAge}>
+        <Field id={fieldId('filerAge')} label="The filer's age" error={errors.filerAge}>
           <NumberInput id={fieldId('filerAge')} value={answers.filerAge} error={errors.filerAge} onChange={(filerAge) => { set({ filerAge }); }} />
         </Field>
-        <Field id={fieldId('filerNumber')} label="The filer’s taxpayer ID number" hint="Only a Social Security number that is valid for work counts for the Earned Income Tax Credit." error={errors.filerNumber}>
+        <Field id={fieldId('filerNumber')} label="The filer's taxpayer ID number" hint="Only a Social Security number that is valid for work counts for the Earned Income Tax Credit." error={errors.filerNumber}>
           <NumberSelect id={fieldId('filerNumber')} value={answers.filerNumber} error={errors.filerNumber} onChange={(filerNumber) => { set({ filerNumber }); }} />
         </Field>
         {!married && (
@@ -248,10 +248,10 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
       {married && (
         <fieldset className="screener-household-section">
           <legend>About the spouse</legend>
-          <Field id={fieldId('spouseAge')} label="The spouse’s age" error={errors.spouseAge}>
+          <Field id={fieldId('spouseAge')} label="The spouse's age" error={errors.spouseAge}>
             <NumberInput id={fieldId('spouseAge')} value={answers.spouseAge} error={errors.spouseAge} onChange={(spouseAge) => { set({ spouseAge }); }} />
           </Field>
-          <Field id={fieldId('spouseNumber')} label="The spouse’s taxpayer ID number" error={errors.spouseNumber}>
+          <Field id={fieldId('spouseNumber')} label="The spouse's taxpayer ID number" error={errors.spouseNumber}>
             <NumberSelect id={fieldId('spouseNumber')} value={answers.spouseNumber} error={errors.spouseNumber} onChange={(spouseNumber) => { set({ spouseNumber }); }} />
           </Field>
         </fieldset>
@@ -289,7 +289,7 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
                 <Check id={key('bornOrDied')} label={`Was born or died in ${TAX_YEAR}`} checked={person.bornOrDied} onChange={(bornOrDied) => { setPerson(index, { bornOrDied }); }} />
               </div>
               {person.bornOrDied ? (
-                <Field id={key('monthsAlive')} label={`Months they were alive in ${TAX_YEAR}`} hint="From 1 to 12. Their home counts as more than half the year if it was the filer’s home for more than half of these months." error={errors[`person-${index}-monthsAlive`]}>
+                <Field id={key('monthsAlive')} label={`Months they were alive in ${TAX_YEAR}`} hint="From 1 to 12. Their home counts as more than half the year if it was the filer's home for more than half of these months." error={errors[`person-${index}-monthsAlive`]}>
                   <NumberInput id={key('monthsAlive')} hint value={person.monthsAlive} error={errors[`person-${index}-monthsAlive`]} onChange={(monthsAlive) => { setPerson(index, { monthsAlive }); }} />
                 </Field>
               ) : null}
