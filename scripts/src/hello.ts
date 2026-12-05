@@ -1,1 +1,2 @@
-console.log("Hello from @workspace/scripts");
+// Placeholder so the scripts package has a TypeScript input to typecheck.
+export {};
