@@ -1,7 +1,7 @@
 // The tool walkthrough videos: the caption file format, and that each video shown on a tool page has its
 // recording script, MP4, poster and caption file.
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +10,16 @@ import { buildVtt, vttTime } from '../scripts/record-tool-videos/recording.mjs';
 import { VIDEOS } from '../scripts/record-tool-videos/record-tool-videos.mjs';
 
 const videoDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public/videos');
+
+/** The MP4's length in seconds, read from its movie header box (mvhd), so no ffprobe is needed. */
+function mp4Seconds(file) {
+  const bytes = readFileSync(file);
+  const at = bytes.indexOf('mvhd');
+  assert.ok(at > 0, `${path.basename(file)} has no movie header`);
+  const version = bytes[at + 4];
+  if (version === 1) return Number(bytes.readBigUInt64BE(at + 28)) / bytes.readUInt32BE(at + 24);
+  return bytes.readUInt32BE(at + 20) / bytes.readUInt32BE(at + 16);
+}
 
 test('vttTime writes hours, minutes, seconds and milliseconds', () => {
   assert.equal(vttTime(0), '00:00:00.000');
@@ -31,6 +41,9 @@ test('every tool video on the site has a recording script and its files', () => 
       assert.ok(existsSync(path.join(videoDir, file)), `${file} is missing from public/videos`);
     }
     assert.ok(video.seconds > 0 && video.seconds < 180, `${name} runs ${video.seconds} seconds`);
+    // The page tells people how long the video runs, so the stated seconds must match the recording.
+    const actual = mp4Seconds(path.join(videoDir, `${name}.mp4`));
+    assert.ok(Math.abs(video.seconds - actual) <= 1, `${name} says ${video.seconds} seconds; the MP4 runs ${actual.toFixed(1)}`);
     assert.doesNotMatch(video.shows, /Maryland/u);
   }
 });

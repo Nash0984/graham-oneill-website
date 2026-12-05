@@ -10,7 +10,7 @@ export const video = {
     await r.pause(1500);
     await r.click(tool, '5 questions, and nothing typed is sent');
     await r.pause(1500);
-    await r.click(page.getByRole('button', { name: 'Start now' }), 'A parent and 2 children, a baby born this year and a 7-year-old, each with a Social Security number');
+    await r.click(page.getByRole('button', { name: 'Run the screening' }), 'A parent and 2 children, a baby born this year and a 7-year-old, each with a Social Security number');
     await r.check(page.getByTestId('button-marital-single'));
     await r.type(page.getByRole('textbox', { name: 'The filer’s age' }), '34');
     await r.choose(page.getByRole('combobox', { name: 'The filer’s taxpayer ID number' }), 'Social Security number that is valid for work');

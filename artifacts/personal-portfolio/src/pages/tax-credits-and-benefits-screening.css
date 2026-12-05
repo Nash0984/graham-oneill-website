@@ -17,14 +17,13 @@
 }
 @keyframes screener-fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* Start screen: the only serif on the page is its h1. */
-.screener-start h1 { margin: 0 0 1rem; font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 600; line-height: 1.13; letter-spacing: -.018em; }
-.screener-start .eyebrow { margin-bottom: .5rem; }
-.screener-lede { font-size: 1.25rem; }
-.screener-start-button { margin-top: 1.5rem; }
-.screener-start-arrow { flex: none; }
-.screener-or { margin-top: 1rem; }
-.screener-screen .screener-byline { margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 1rem; }
+/* Start screen: the same head as the other tools, with the serif h1 of every page head. */
+.screener-start .page-head h1 { font-family: var(--serif); font-weight: 600; line-height: 1.13; letter-spacing: -.018em; }
+.screener-start > p { max-width: 38rem; }
+.screener-start-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 1.5rem 0 1rem; }
+.screener-start-actions .screener-link-button { font-size: 1.125rem; }
+.screener-private { margin: 0; color: var(--muted); font-size: .95rem; }
+.screener-screen .screener-byline { margin: .5rem 0 0; color: var(--muted); font-size: .95rem; }
 
 /* Buttons: one primary per screen, the rest as underlined text links. */
 .screener-primary {
