@@ -1,7 +1,10 @@
 Reviewer: document and submit a case
 
+Sign in as a reviewer
+A quality control reviewer sees only their own cases.
+
 Open an assigned case
-Signed in as a quality control reviewer, who sees only their own cases.
+The case opens from the case list, on its calculation tab.
 
 Open the narrative
 The reviewer explains the evidence and the result.

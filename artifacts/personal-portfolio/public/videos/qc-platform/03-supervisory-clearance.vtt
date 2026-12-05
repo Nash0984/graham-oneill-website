@@ -1,13 +1,17 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:07.521
-Open the supervisory review queue
-Signed in as a quality control supervisor. A reviewer’s case waits here.
+00:00:00.000 --> 00:00:09.467
+Sign in as a supervisor
+A quality control supervisor clears the cases reviewers send.
 
-00:00:07.521 --> 00:00:14.319
+00:00:09.467 --> 00:00:15.799
+Open the supervisory review queue
+A reviewer’s case waits here.
+
+00:00:15.799 --> 00:00:21.817
 Open the case
 The supervisor can clear it or return it with a reason.
 
-00:00:14.319 --> 00:00:23.660
+00:00:21.817 --> 00:00:30.749
 Clear the case
 The case is now ready for the Federal upload file.

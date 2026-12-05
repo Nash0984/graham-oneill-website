@@ -5,61 +5,66 @@
     "role": "software_owner",
     "file": "01-overview.mp4",
     "poster": "01-overview.jpg",
-    "duration": 91.951,
-    "bytes": 2399979,
+    "duration": 90.19600000000001,
+    "bytes": 1699212,
     "chapters": [
       {
-        "at": 0.0,
+        "at": 0,
+        "title": "Sign in",
+        "detail": "A password, then a passkey. Visitors can make a practice account instead."
+      },
+      {
+        "at": 9.741,
         "title": "One workspace for SNAP quality control",
         "detail": "Fictional cases in a test copy, seen as the software owner."
       },
       {
-        "at": 7.316,
+        "at": 14.376,
         "title": "Open the case list",
         "detail": "Casework is in the side menu."
       },
       {
-        "at": 15.921,
+        "at": 22.115,
         "title": "Scroll through the cases",
         "detail": "Each case shows its stage, its reviewer and the days left."
       },
       {
-        "at": 22.777,
+        "at": 27.959,
         "title": "Open a case",
-        "detail": "The case shows its 7 review steps and a tab for each part of the work."
+        "detail": "Each case shows its review steps and its eligibility calculation."
       },
       {
-        "at": 33.918,
+        "at": 38.284,
         "title": "Read the case narrative",
         "detail": "Only the assigned reviewer can change it."
       },
       {
-        "at": 40.771,
+        "at": 44.275,
         "title": "Keep policy close to the work",
         "detail": "Answers cite policy. A person makes every eligibility decision."
       },
       {
-        "at": 49.391,
+        "at": 52.027,
         "title": "Clear cases in a separate step",
         "detail": "A supervisor clears each case. None is waiting yet."
       },
       {
-        "at": 57.986,
+        "at": 59.724,
         "title": "See quality and performance together",
         "detail": "Review progress, near deadlines and where errors occur."
       },
       {
-        "at": 66.503,
+        "at": 67.49,
         "title": "Govern the use of AI",
-        "detail": "A record of each use, its evidence and the human decisions."
+        "detail": "A working record of each AI use, its evidence and the human decisions."
       },
       {
-        "at": 75.046,
+        "at": 75.228,
         "title": "Set up the platform for an agency",
         "detail": "The choices an agency makes before go-live."
       },
       {
-        "at": 82.203,
+        "at": 81.576,
         "title": "Keep the activity record",
         "detail": "Each entry links to the one before it, so any change would show."
       }
@@ -71,26 +76,31 @@
     "role": "qc_reviewer",
     "file": "02-reviewer-submission.mp4",
     "poster": "02-reviewer-submission.jpg",
-    "duration": 33.44,
-    "bytes": 759803,
+    "duration": 44.786,
+    "bytes": 724697,
     "chapters": [
       {
-        "at": 0.0,
-        "title": "Open an assigned case",
-        "detail": "Signed in as a quality control reviewer, who sees only their own cases."
+        "at": 0,
+        "title": "Sign in as a reviewer",
+        "detail": "A quality control reviewer sees only their own cases."
       },
       {
-        "at": 10.363,
+        "at": 9.593,
+        "title": "Open an assigned case",
+        "detail": "The case opens from the case list, on its calculation tab."
+      },
+      {
+        "at": 18.696,
         "title": "Open the narrative",
         "detail": "The reviewer explains the evidence and the result."
       },
       {
-        "at": 17.193,
+        "at": 24.706,
         "title": "Write the narrative",
         "detail": "It saves when the reviewer leaves the box."
       },
       {
-        "at": 24.025,
+        "at": 35.759,
         "title": "Send the case to a supervisor",
         "detail": "No one can change the case until a supervisor clears or returns it."
       }
@@ -102,21 +112,26 @@
     "role": "qc_supervisor",
     "file": "03-supervisory-clearance.mp4",
     "poster": "03-supervisory-clearance.jpg",
-    "duration": 23.66,
-    "bytes": 586186,
+    "duration": 30.749000000000002,
+    "bytes": 581225,
     "chapters": [
       {
-        "at": 0.0,
-        "title": "Open the supervisory review queue",
-        "detail": "Signed in as a quality control supervisor. A reviewer\u2019s case waits here."
+        "at": 0,
+        "title": "Sign in as a supervisor",
+        "detail": "A quality control supervisor clears the cases reviewers send."
       },
       {
-        "at": 7.521,
+        "at": 9.467,
+        "title": "Open the supervisory review queue",
+        "detail": "A reviewer\u2019s case waits here."
+      },
+      {
+        "at": 15.799,
         "title": "Open the case",
         "detail": "The supervisor can clear it or return it with a reason."
       },
       {
-        "at": 14.319,
+        "at": 21.817,
         "title": "Clear the case",
         "detail": "The case is now ready for the Federal upload file."
       }
@@ -128,51 +143,51 @@
     "role": "software_owner",
     "file": "04-casework.mp4",
     "poster": "04-casework.jpg",
-    "duration": 63.316,
-    "bytes": 1629978,
+    "duration": 61.961999999999996,
+    "bytes": 1155982,
     "chapters": [
       {
-        "at": 0.0,
+        "at": 0,
         "title": "Casework and client-support workspaces",
-        "detail": "Fictional cases in a test copy, seen as the software owner."
+        "detail": "Sign in with a password and a passkey. Fictional cases in a test copy, seen as the software owner."
       },
       {
-        "at": 4.502,
+        "at": 9.707,
         "title": "Cases",
         "detail": "Find a review, check its due date and open the case."
       },
       {
-        "at": 11.902,
+        "at": 17.483,
         "title": "Case board",
         "detail": "Every open case by stage. Move a case when its work is done."
       },
       {
-        "at": 19.069,
+        "at": 23.85,
         "title": "Extra checks before approval",
-        "detail": "Cases where one part may need checking before a worker approves."
+        "detail": "Cases where one part, such as wages or shelter costs, may need a check before approval."
       },
       {
-        "at": 26.25,
+        "at": 30.218,
         "title": "Letters",
         "detail": "Letters to households in the sample. A supervisor approves each template."
       },
       {
-        "at": 33.472,
+        "at": 36.563,
         "title": "Fair hearings",
         "detail": "A household can ask for a hearing when it disagrees with a change."
       },
       {
-        "at": 40.648,
+        "at": 42.932,
         "title": "Language access",
         "detail": "Required wording for each language, and help with interpreters."
       },
       {
-        "at": 47.798,
+        "at": 49.277,
         "title": "Benefits mailroom",
         "detail": "Receive scans, sort them by urgency and pass case evidence on."
       },
       {
-        "at": 54.946,
+        "at": 55.626,
         "title": "Disputes and arbitration",
         "detail": "Disagreements with the Regional Office about a quality control finding."
       }
@@ -184,31 +199,31 @@
     "role": "software_owner",
     "file": "05-policy.mp4",
     "poster": "05-policy.jpg",
-    "duration": 34.584,
-    "bytes": 881793,
+    "duration": 37.580999999999996,
+    "bytes": 660871,
     "chapters": [
       {
-        "at": 0.0,
+        "at": 0,
         "title": "Policy, guidance and training workspaces",
-        "detail": "Fictional cases in a test copy, seen as the software owner."
+        "detail": "Sign in with a password and a passkey. Fictional cases in a test copy, seen as the software owner."
       },
       {
-        "at": 4.486,
-        "title": "Living policy manual",
+        "at": 9.702,
+        "title": "Policy manual",
         "detail": "Read policy, ask questions and see the rules quality control uses."
       },
       {
-        "at": 11.886,
+        "at": 17.43,
         "title": "Rules and sources",
         "detail": "Every rule the review uses, its source and how far it has been checked."
       },
       {
-        "at": 19.047,
+        "at": 23.786,
         "title": "Training",
         "detail": "Lessons on reviewing cases correctly."
       },
       {
-        "at": 26.212,
+        "at": 30.158,
         "title": "How it works",
         "detail": "Who decides what, and the public rule behind each duty."
       }
@@ -220,46 +235,46 @@
     "role": "software_owner",
     "file": "06-quality.mp4",
     "poster": "06-quality.jpg",
-    "duration": 57.678,
-    "bytes": 1241122,
+    "duration": 58.041000000000004,
+    "bytes": 946429,
     "chapters": [
       {
-        "at": 0.0,
+        "at": 0,
         "title": "Quality assurance and follow-up workspaces",
-        "detail": "Fictional cases in a test copy, seen as the software owner."
+        "detail": "Sign in with a password and a passkey. Fictional cases in a test copy, seen as the software owner."
       },
       {
-        "at": 4.65,
+        "at": 9.697,
         "title": "QA reviews",
         "detail": "Quality assurance (QA) checks of cases outside the quality control sample."
       },
       {
-        "at": 12.05,
+        "at": 17.454,
         "title": "QA follow-up",
         "detail": "Errors that quality assurance found, who must fix them and how often."
       },
       {
-        "at": 19.274,
+        "at": 23.802,
         "title": "Document checks",
         "detail": "Measure document checks and set income verification rules."
       },
       {
-        "at": 26.458,
+        "at": 30.206,
         "title": "Post-QA audits",
         "detail": "A second check of finished quality control reviews, with a score."
       },
       {
-        "at": 33.634,
+        "at": 36.556,
         "title": "Independent assurance",
         "detail": "Rule sources and recorded evidence, without case records."
       },
       {
-        "at": 40.806,
+        "at": 42.9,
         "title": "Flagged cases",
         "detail": "Cases likely to have an error, listed before quality control reviews them."
       },
       {
-        "at": 47.967,
+        "at": 49.243,
         "title": "Corrective actions",
         "detail": "Plans that come from final results. They cannot change a finding."
       }
@@ -271,51 +286,51 @@
     "role": "software_owner",
     "file": "07-performance.mp4",
     "poster": "07-performance.jpg",
-    "duration": 66.041,
-    "bytes": 1666859,
+    "duration": 65.758,
+    "bytes": 1254657,
     "chapters": [
       {
-        "at": 0.0,
+        "at": 0,
         "title": "Performance and reporting workspaces",
-        "detail": "Fictional cases in a test copy, seen as the software owner."
+        "detail": "Sign in with a password and a passkey. Fictional cases in a test copy, seen as the software owner."
       },
       {
-        "at": 4.503,
+        "at": 9.716,
         "title": "QC summary",
         "detail": "Quality control (QC) progress, near deadlines and where errors occur."
       },
       {
-        "at": 11.903,
+        "at": 17.452,
         "title": "Timeliness",
         "detail": "Each case is due 115 days after its sample month ends."
       },
       {
-        "at": 19.135,
+        "at": 23.794,
         "title": "Payment error rate",
         "detail": "The jurisdiction\u2019s own error rate from its QC sample."
       },
       {
-        "at": 26.313,
+        "at": 30.154,
         "title": "Error results",
         "detail": "Results appear here after the first review is cleared."
       },
       {
-        "at": 33.479,
-        "title": "Agency findings",
+        "at": 36.519,
+        "title": "Findings for my work",
         "detail": "QC findings across this agency."
       },
       {
-        "at": 41.99,
+        "at": 44.23,
         "title": "Reviewer reports",
         "detail": "Reviewer work for the dates you choose."
       },
       {
-        "at": 49.148,
+        "at": 50.606,
         "title": "Unit workload",
         "detail": "Workload only, so no one is rewarded for finding fewer errors."
       },
       {
-        "at": 56.329,
+        "at": 56.963,
         "title": "Federal upload file",
         "detail": "Builds the file of cleared cases sent to the federal QC system."
       }
@@ -327,61 +342,61 @@
     "role": "software_owner",
     "file": "08-administration.mp4",
     "poster": "08-administration.jpg",
-    "duration": 81.79,
-    "bytes": 2304376,
+    "duration": 79.862,
+    "bytes": 1467004,
     "chapters": [
       {
-        "at": 0.0,
+        "at": 0,
         "title": "Agency administration and security workspaces",
-        "detail": "Fictional cases in a test copy, seen as the software owner."
+        "detail": "Sign in with a password and a passkey. Fictional cases in a test copy, seen as the software owner."
       },
       {
-        "at": 4.539,
+        "at": 9.75,
         "title": "Jurisdiction configuration",
         "detail": "The choices an agency makes before go-live."
       },
       {
-        "at": 11.939,
+        "at": 17.492,
         "title": "Accounts",
         "detail": "Administrators manage accounts and roles, with no access to cases."
       },
       {
-        "at": 20.499,
+        "at": 25.192,
         "title": "Staff",
         "detail": "Reviewer grades, workload and who can use the system."
       },
       {
-        "at": 29.13,
+        "at": 32.881,
         "title": "Audit log",
         "detail": "Staff can add entries but never change or delete them."
       },
       {
-        "at": 37.659,
+        "at": 40.589,
         "title": "Access settings",
         "detail": "What each role may do, and who signed off each change."
       },
       {
-        "at": 44.829,
+        "at": 46.977,
         "title": "Security notices",
         "detail": "Account changes and unusual use of admin accounts."
       },
       {
-        "at": 51.999,
+        "at": 53.361,
         "title": "Access reviews",
         "detail": "Check that each account still needs its access."
       },
       {
-        "at": 59.142,
+        "at": 59.708,
         "title": "Emergency access",
         "detail": "For when normal sign-in fails. The log records every use."
       },
       {
-        "at": 66.291,
+        "at": 66.058,
         "title": "System health",
         "detail": "Checks measured against the agency\u2019s own targets."
       },
       {
-        "at": 73.443,
+        "at": 72.408,
         "title": "My account",
         "detail": "Owner access, roles and security keys for this account."
       }
@@ -393,36 +408,36 @@
     "role": "software_owner",
     "file": "09-integrations-ai.mp4",
     "poster": "09-integrations-ai.jpg",
-    "duration": 43.285,
-    "bytes": 1053388,
+    "duration": 45.241,
+    "bytes": 912568,
     "chapters": [
       {
-        "at": 0.0,
+        "at": 0,
         "title": "Eligibility connections and AI governance workspaces",
-        "detail": "Fictional cases in a test copy, seen as the software owner."
+        "detail": "Sign in with a password and a passkey. Fictional cases in a test copy, seen as the software owner."
       },
       {
-        "at": 4.579,
+        "at": 9.694,
         "title": "Eligibility system",
         "detail": "How QC Platform reads each jurisdiction\u2019s eligibility data."
       },
       {
-        "at": 11.979,
-        "title": "Extra check list",
-        "detail": "Sampled quality control cases to look at again, with the evidence for each."
+        "at": 17.456,
+        "title": "SNAP QC Review Prioritization",
+        "detail": "Rules flag sampled cases for a person to look at again, beside a random comparison group."
       },
       {
-        "at": 19.157,
+        "at": 23.794,
         "title": "AI governance",
-        "detail": "A record of each AI use, its evidence and the human decisions."
+        "detail": "A working record of each AI use, its evidence, open questions and human decisions."
       },
       {
-        "at": 26.324,
+        "at": 30.148,
         "title": "Alerts",
         "detail": "Reminders from the alert rules the agency sets up."
       },
       {
-        "at": 34.937,
+        "at": 37.839,
         "title": "Notifications",
         "detail": "Deadlines and decisions on your own cases."
       }
@@ -434,26 +449,31 @@
     "role": "qc_reviewer",
     "file": "10-reviewer-work-queue.mp4",
     "poster": "10-reviewer-work-queue.jpg",
-    "duration": 32.8,
-    "bytes": 759243,
+    "duration": 38.068,
+    "bytes": 667663,
     "chapters": [
       {
-        "at": 0.0,
+        "at": 0,
+        "title": "Sign in as a reviewer",
+        "detail": "A quality control reviewer sees only their own cases."
+      },
+      {
+        "at": 9.522,
         "title": "Start with assigned work",
         "detail": "A quality control (QC) reviewer\u2019s tasks, each with its next step and due date."
       },
       {
-        "at": 7.432,
+        "at": 15.9,
         "title": "Open the field investigation",
         "detail": "Review tasks and the contact log for the case."
       },
       {
-        "at": 17.326,
+        "at": 25.036,
         "title": "Compare the agency and QC figures",
         "detail": "The agency\u2019s figures sit beside the reviewer\u2019s own."
       },
       {
-        "at": 24.191,
+        "at": 31.094,
         "title": "Add evidence to the case",
         "detail": "Upload a document and link it to a checklist item."
       }
@@ -465,16 +485,21 @@
     "role": "software_owner",
     "file": "11-policy-reader.mp4",
     "poster": "11-policy-reader.jpg",
-    "duration": 16.95,
-    "bytes": 437678,
+    "duration": 24.372,
+    "bytes": 420352,
     "chapters": [
       {
-        "at": 0.0,
+        "at": 0,
+        "title": "Sign in",
+        "detail": "Fictional cases in a test copy, seen as the software owner."
+      },
+      {
+        "at": 9.68,
         "title": "Open the policy manual",
         "detail": "Ask about policy or open the policy reader."
       },
       {
-        "at": 8.911,
+        "at": 17.425,
         "title": "Read a source",
         "detail": "Each rule stays linked to the manual section it came from."
       }

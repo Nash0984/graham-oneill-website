@@ -1,5 +1,8 @@
 QC Platform overview
 
+Sign in
+A password, then a passkey. Visitors can make a practice account instead.
+
 One workspace for SNAP quality control
 Fictional cases in a test copy, seen as the software owner.
 
@@ -10,7 +13,7 @@ Scroll through the cases
 Each case shows its stage, its reviewer and the days left.
 
 Open a case
-The case shows its 7 review steps and a tab for each part of the work.
+Each case shows its review steps and its eligibility calculation.
 
 Read the case narrative
 Only the assigned reviewer can change it.
@@ -25,7 +28,7 @@ See quality and performance together
 Review progress, near deadlines and where errors occur.
 
 Govern the use of AI
-A record of each use, its evidence and the human decisions.
+A working record of each AI use, its evidence and the human decisions.
 
 Set up the platform for an agency
 The choices an agency makes before go-live.
