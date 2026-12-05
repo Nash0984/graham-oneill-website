@@ -11,7 +11,7 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const articleSource = (slug) => read(`../src/pages/articles/${slug}.tsx`);
 
 // Dec 5, 2026: Graham approved one plan for both sites. These four articles live here; the firm's four guides
-// live on the Applied Policy Systems site; each site links to the other's instead of copying.
+// live on the Applied Policy Systems site. These pages link to those guides; the APS site doesn't link back.
 test('each article has its own page, route, link preview and sitemap entry, and old addresses redirect', () => {
   const app = read('../src/App.tsx');
   const sitemap = read('../public/sitemap.xml');
