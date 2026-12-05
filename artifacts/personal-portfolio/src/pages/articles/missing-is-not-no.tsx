@@ -38,14 +38,14 @@ export default function MissingIsNotNo() {
       <p>The preamble then draws a line:</p>
       <blockquote>
         <p>
-          “The absence of adjudicated claims or encounter data altogether, as well as the absence of particular claims
+          "The absence of adjudicated claims or encounter data altogether, as well as the absence of particular claims
           or types of claims in available adjudicated claims data, may not be used to determine ineligibility for the
-          exclusion based on medical frailty or other special medical needs.”
+          exclusion based on medical frailty or other special medical needs."
         </p>
         <footer>91 Fed. Reg. at 33406</footer>
       </blockquote>
       <p>
-        That sentence covers only the medically frail exclusion. It’s preamble text, not a line in the regulation
+        That sentence covers only the medically frail exclusion. It's preamble text, not a line in the regulation
         itself. Everything past this point is my design rule, not a CMS requirement.
       </p>
 
@@ -67,12 +67,12 @@ export default function MissingIsNotNo() {
         headers={['What the data shows', 'What the system does']}
         rows={[
           ['Data confirms the person qualifies', 'Proceed without asking the person'],
-          ['Data shows the person doesn’t qualify', 'A caseworker confirms it, then the person gets a notice with the reason'],
+          ['Data shows the person doesn\'t qualify', 'A caseworker confirms it, then the person gets a notice with the reason'],
           ['Data is silent', 'Ask the person, offer help getting proof, or send the case to a caseworker; never deny or close on silence'],
         ]}
       />
       <p>
-        An AI tool follows the same rule. If it can’t find a fact, it says so and hands the case to a person. It never
+        An AI tool follows the same rule. If it can't find a fact, it says so and hands the case to a person. It never
         fills the gap with a guess. When an agency does ask for proof of an exemption, the{' '}
         <Link href="/tools/snap-medical-exemption-form-checker">medical exemption form checker</Link> on this site
         shows whether its form asks for more than the federal rules require.
@@ -86,7 +86,7 @@ export default function MissingIsNotNo() {
           (<Cite href={cfr42('435.916', '(a)(2)')}>42 CFR 435.916(a)(2)</Cite>).
         </li>
         <li>
-          Medicaid can’t ask for documents it can get electronically
+          Medicaid can't ask for documents it can get electronically
           (<Cite href={cfr42('435.952', '(c)')}>42 CFR 435.952(c)</Cite>).
         </li>
         <li>

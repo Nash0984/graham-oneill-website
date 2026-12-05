@@ -21,7 +21,7 @@ export default function Articles() {
           <li key={item.slug} data-testid={`entry-article-${item.slug}`}>
             <Link className="entry-title" href={articlePath(item.slug)}>{item.title}</Link>
             <p className="meta">
-              {item.kind} · Based on {item.basedOn.material}, {item.basedOn.date}
+              {item.kind}. Based on {item.basedOn.material}, {item.basedOn.date}
             </p>
             <p>{item.summary}</p>
           </li>

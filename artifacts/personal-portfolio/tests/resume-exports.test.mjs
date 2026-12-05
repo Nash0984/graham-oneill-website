@@ -175,7 +175,7 @@ test("generated resume is one page and leads with the approved positioning", () 
   assert.equal(pdf.subarray(0, 4).toString("ascii"), "%PDF");
   // Owner-approved headline from the November 2026 content plan; the old four-noun executive title was retired.
   assert.equal(resumeData.headline, "Public benefits and tax program leader");
-  // Eight entries: the Mayor’s Office role and the 2006 to 2011 earlier work now appear so the dates support the 15-year count.
+  // Eight entries: the Mayor's Office role and the 2006 to 2011 earlier work now appear so the dates support the 15-year count.
   assert.equal(resumeData.roles.length, 8);
   assert.equal(renderedResumeData.roles[5].title, "Benefits Access Coordinator");
   assert.equal(resumeData.roles[7].company, "Earlier work");
@@ -248,10 +248,10 @@ test("resume exports match the source wording and list the focus areas as plain 
   for (const text of [pdf, docx]) {
     assert.match(text, /texts delivered to 170,700 phone numbers/);
     assert.match(text, /about \$5\.5 million in estimated federal food assistance/);
-    assert.match(text, /Mar 2013–Aug 2015/);
+    assert.match(text, /Mar 2013 to Aug 2015/);
     assert.match(text, /software built on program rules/);
     assert.doesNotMatch(text, /working software|over six months|Program leadership:|Policy and product:/);
   }
   assert.ok(renderedResumeData.skills.every((line) => typeof line === "string" && !line.includes(":")));
-  assert.ok(renderedResumeData.roles.every(({ dates }) => /^(?:[A-Z][a-z]{2} \d{4}–(?:Present|[A-Z][a-z]{2} \d{4})|\d{4}–\d{4})$/.test(dates)));
+  assert.ok(renderedResumeData.roles.every(({ dates }) => /^(?:[A-Z][a-z]{2} \d{4} to (?:Present|[A-Z][a-z]{2} \d{4})|\d{4} to \d{4})$/.test(dates)));
 });

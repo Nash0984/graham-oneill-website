@@ -55,7 +55,7 @@ export function ArticlePage({ slug, lede, sources, reading, children }: {
         <h1 id="article-title">{current.title}</h1>
         <p className="lede">{lede}</p>
         <p className="meta article-meta">
-          {current.kind} · Based on {current.basedOn.material}, {current.basedOn.date} · Sources checked{' '}
+          {current.kind}. Based on {current.basedOn.material}, {current.basedOn.date}. Sources checked{' '}
           {ARTICLES_CHECKED_ON}
         </p>
       </header>

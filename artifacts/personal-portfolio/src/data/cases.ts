@@ -26,7 +26,7 @@ export const CASES: CaseStudy[] = [
   {
     id: 'tax-and-benefits',
     accent: 'green',
-    kicker: 'Campaign for Working Families and Maryland Department of Human Services · 2018 to 2026',
+    kicker: 'Campaign for Working Families and Maryland Department of Human Services, 2018 to 2026',
     title: 'Tax and benefits at one table',
     figure: {
       num: claimText('results.navigator-count'),
@@ -37,16 +37,16 @@ export const CASES: CaseStudy[] = [
       'Trained Campaign for Working Families staff to prepare returns and enroll people in benefits in the same visit, and built the consent steps.',
       'Wrote an Excel screen that matched tax return data to benefit questions.',
       'Designed a handoff in which clients carry their own tax information into a benefits application, within the tax preparer confidentiality rule in section 7216 of the Internal Revenue Code.',
-      `Designed Maryland’s navigator model, where the same navigators handle benefits and tax returns, and we grew the department’s Volunteer Income Tax Assistance (VITA) sites ${claimText('career.vita-sites-growth')}.`,
-      'Wrote the funding application and the navigators’ training.',
+      `Designed Maryland's navigator model, where the same navigators handle benefits and tax returns, and we grew the department's Volunteer Income Tax Assistance (VITA) sites ${claimText('career.vita-sites-growth')}.`,
+      'Wrote the funding application and the navigators\' training.',
     ],
-    outcome: `The navigators served Baltimore City, Baltimore County, Prince George’s County and Washington County, funded with a ${claimText('results.navigator-cash-award')} Maryland cash award.`,
+    outcome: `The navigators served Baltimore City, Baltimore County, Prince George's County and Washington County, funded with a ${claimText('results.navigator-cash-award')} Maryland cash award.`,
     source: { label: navigatorSource.label, href: navigatorSource.url! },
   },
   {
     id: 'sunbucks',
     accent: 'rust',
-    kicker: `Maryland Department of Human Services · ${claimText('results.sunbucks-campaign-period', 'year')}`,
+    kicker: `Maryland Department of Human Services, ${claimText('results.sunbucks-campaign-period', 'year')}`,
     title: 'From a SUN Bucks text to SNAP enrollment',
     figure: {
       num: claimText('results.sunbucks-enrolled'),
@@ -68,14 +68,14 @@ export const CASES: CaseStudy[] = [
   {
     id: 'renewals',
     accent: 'ochre',
-    kicker: 'Maryland Department of Human Services · 2025',
+    kicker: 'Maryland Department of Human Services, 2025',
     title: 'Renewals that line up across SNAP, TANF and Medicaid',
     context: 'Families lose benefits at renewal for paperwork reasons, and H.R. 1, the federal law signed July 4, 2025, changes the renewal rules.',
     did: [
-      'Served as the department’s named contact on all three parts of Code for America’s churn and renewals project: paper forms, the renewal service blueprint and the communications plan.',
+      'Served as the department\'s named contact on all three parts of Code for America\'s churn and renewals project: paper forms, the renewal service blueprint and the communications plan.',
       'Wrote the approach for lining up SNAP, Temporary Assistance for Needy Families (TANF) and Medicaid renewals and built support for it with policy colleagues before it went to the Maryland Department of Health.',
     ],
-    outcome: 'The Maryland Department of Health’s deputy director agreed to the approach in writing in December 2025.',
+    outcome: 'The Maryland Department of Health\'s deputy director agreed to the approach in writing in December 2025.',
     source: {
       label: 'Maryland DHS budget testimony on churn and renewals work with Code for America, February 26, 2026',
       href: 'https://dbm.maryland.gov/budget/FY2027Testimony/N00I00.pdf',
@@ -84,18 +84,18 @@ export const CASES: CaseStudy[] = [
   {
     id: 'payment-accuracy',
     accent: 'plum',
-    kicker: 'Maryland Department of Human Services · 2025',
+    kicker: 'Maryland Department of Human Services, 2025',
     title: 'Payment accuracy, diagnosis first',
     context:
       'H.R. 1 ties the share of SNAP benefit costs Maryland pays to its payment error rate, starting as early as October 2027.',
     did: [
       'Held listening sessions with 52 caseworkers and supervisors in eight local offices before buying anything, and reviewed the federal error cases firsthand.',
       'Found that earned income, shelter costs, household composition and the time limit for adults without dependents were the leading causes of errors.',
-      'Took the strategy to a Georgetown economist and wrote the department’s proposal. Arnold Ventures approved a Georgetown-led project in November 2025, with Code for America as the data and engineering team.',
+      'Took the strategy to a Georgetown economist and wrote the department\'s proposal. Arnold Ventures approved a Georgetown-led project in November 2025, with Code for America as the data and engineering team.',
       'Wrote a request to USDA for electronic earnings verification.',
     ],
     outcome:
-      'USDA publishes each year’s SNAP payment error rate the following June, so I set measures that move sooner: list quality, call volume, form turnaround and how fast supervisors heard about errors.',
+      'USDA publishes each year\'s SNAP payment error rate the following June, so I set measures that move sooner: list quality, call volume, form turnaround and how fast supervisors heard about errors.',
     source: {
       label: 'Maryland DHS on its payment accuracy partners, including Georgetown and Code for America, June 25, 2026',
       href: 'https://dhs.maryland.gov/maryland-delivers-nation-leading-turnaround-in-snap-payment-accuracy',
@@ -105,15 +105,15 @@ export const CASES: CaseStudy[] = [
   {
     id: 'ai-rules',
     accent: 'rust',
-    kicker: 'Maryland Department of Human Services · 2025',
+    kicker: 'Maryland Department of Human Services, 2025',
     title: 'Rules families can rely on: AI in eligibility work',
     context: 'Agencies were being offered AI tools for eligibility before clear rules existed for what those tools may do.',
     did: [
-      'Drafted the AI Policy Accuracy Standard, which the department’s standing policy committee approved.',
+      'Drafted the AI Policy Accuracy Standard, which the department\'s standing policy committee approved.',
       'Wrote three rules into it: fixed rules do the benefit math, tools answer only from cited policy, and no adverse action rests on an AI recommendation alone.',
     ],
     outcome:
-      'The tools on this site follow the same three rules. Each result cites its rule, and a tool answers “I can’t confirm that” when no rule covers the question.',
+      'The tools on this site follow the same three rules. Each result cites its rule, and a tool answers "I can\'t confirm that" when no rule covers the question.',
     reading: [
       readingFor('where-ai-touches-a-benefits-case'),
       readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'),
@@ -123,7 +123,7 @@ export const CASES: CaseStudy[] = [
   {
     id: 'national',
     accent: 'green',
-    kicker: `Prosperity Now · ${claimText('career.prosperity-range', 'years')}; IRS advisory committee · ${claimText('career.etac-start')} to now`,
+    kicker: `Prosperity Now, ${claimText('career.prosperity-range', 'years')}; IRS advisory committee, ${claimText('career.etac-start')} to now`,
     title: 'Free tax sites in the national conversation',
     figure: {
       num: claimText('career.practitioner-network'),
@@ -131,26 +131,26 @@ export const CASES: CaseStudy[] = [
     },
     context: 'The people who run free tax sites know what breaks for filers, but they rarely sit where tax rules get made.',
     did: [
-      'Sat in the IRS’s monthly National Public Liaison meeting as the only nonprofit represented.',
+      'Sat in the IRS\'s monthly National Public Liaison meeting as the only nonprofit represented.',
       'Brought together United Way, Code for America, ideas42 and others for the IRS Direct File briefing in June 2023.',
       `Led the sign-on letters asking Congress for ${claimText('career.vita-petition')} in VITA funding.`,
       `Joined the IRS Electronic Tax Administration Advisory Committee in ${claimText('career.etac-start')}.`,
     ],
-    outcome: `The committee’s 2025 and 2026 reports to Congress carry my contributions. When Prosperity Now stepped back from the network, I took it on so its history would not be lost, and still own and run it and its Free Tax Preparation Roundtable, an email list running since ${claimText('career.practitioner-network-ownership', 'listSince')}.`,
+    outcome: `The committee's 2025 and 2026 reports to Congress carry my contributions. When Prosperity Now stepped back from the network, I took it on so its history would not be lost, and still own and run it and its Free Tax Preparation Roundtable, an email list running since ${claimText('career.practitioner-network-ownership', 'listSince')}.`,
     source: { label: etaacSource.label, href: etaacSource.url! },
   },
   {
     id: 'reentry',
     accent: 'ochre',
-    kicker: 'Campaign for Working Families, Philadelphia · 2021, and Maryland Department of Human Services · 2025',
+    kicker: 'Campaign for Working Families, Philadelphia, 2021, and Maryland Department of Human Services, 2025',
     title: 'Tax help and benefits for people in jail and leaving prison',
     context: 'People in jail or leaving prison often miss the refunds and benefits they qualify for.',
     did: [
-      'Conceived Prison Prep and wrote its process plan with the Philadelphia Department of Prisons, so people in the City’s jails could file returns and claim stimulus payments.',
+      'Conceived Prison Prep and wrote its process plan with the Philadelphia Department of Prisons, so people in the City\'s jails could file returns and claim stimulus payments.',
       'Ran it unfunded on GetYourRefund as drop-off free tax preparation, with local low-income taxpayer clinics.',
       'Originated and drafted a Maryland reentry bill so people leaving prison could get Medicaid, SNAP and cash assistance before release, through an agreement among the departments of Human Services, Health, and Public Safety and Correctional Services.',
     ],
-    outcome: 'The result is an interagency partnership among the departments of Human Services, Health, and Public Safety and Correctional Services, which the Governor’s office confirmed.',
+    outcome: 'The result is an interagency partnership among the departments of Human Services, Health, and Public Safety and Correctional Services, which the Governor\'s office confirmed.',
     source: {
       label: 'Fiscal and policy note for the departmental reentry bill, House Bill 224 (2026)',
       href: 'https://mgaleg.maryland.gov/2026RS/fnotes/bil_0004/hb0224.pdf',
@@ -159,15 +159,15 @@ export const CASES: CaseStudy[] = [
   {
     id: 'chop',
     accent: 'plum',
-    kicker: `Campaign for Working Families with Children’s Hospital of Philadelphia · Published ${claimText('results.chop-publication-year')}`,
-    title: 'Tax credits through a children’s hospital',
+    kicker: `Campaign for Working Families with Children's Hospital of Philadelphia, published ${claimText('results.chop-publication-year')}`,
+    title: 'Tax credits through a children\'s hospital',
     figure: {
       num: claimText('results.chop-refunds'),
       label: `in refunds from ${claimText('results.chop-return-count')} returns over ${claimText('results.chop-years')} years`,
     },
-    context: 'Families at a children’s hospital were missing tax credits they qualified for.',
+    context: 'Families at a children\'s hospital were missing tax credits they qualified for.',
     did: [
-      'Ran Campaign for Working Families’ side of the Medical Financial Partnership.',
+      'Ran Campaign for Working Families\' side of the Medical Financial Partnership.',
     ],
     outcome: 'The results appeared in an NEJM Catalyst article I co-wrote, as one of five authors.',
     source: {
@@ -178,7 +178,7 @@ export const CASES: CaseStudy[] = [
   {
     id: 'virtual',
     accent: 'rust',
-    kicker: `Campaign for Working Families, Philadelphia · ${claimText('results.virtual-season-year')}`,
+    kicker: `Campaign for Working Families, Philadelphia, ${claimText('results.virtual-season-year')}`,
     title: `Free tax filing online in ${claimText('results.virtual-launch-time', 'title')}`,
     figure: {
       num: claimText('results.virtual-return-count'),
@@ -186,10 +186,10 @@ export const CASES: CaseStudy[] = [
     },
     context: 'COVID-19 closed the in-person free tax sites in March 2020, in the middle of filing season.',
     did: [
-      `Secured Campaign for Working Families’ GetYourRefund partnership ${claimText('results.virtual-partnership-time')} of site closures.`,
+      `Secured Campaign for Working Families' GetYourRefund partnership ${claimText('results.virtual-partnership-time')} of site closures.`,
       `Worked with site managers to build a virtual filing workflow that was running ${claimText('results.virtual-launch-time')} of closures.`,
     ],
-    outcome: 'Campaign for Working Families became an early partner in Code for America’s GetYourRefund pilot.',
+    outcome: 'Campaign for Working Families became an early partner in Code for America\'s GetYourRefund pilot.',
     source: {
       label: 'GetYourRefund archived partner list',
       href: 'https://web.archive.org/web/20201202182908/https://www.getyourrefund.org/about-us',
@@ -198,7 +198,7 @@ export const CASES: CaseStudy[] = [
   {
     id: 'yei',
     accent: 'green',
-    kicker: `City of Philadelphia, Department of Revenue · Tax year ${claimText('results.yepi-tax-year')}`,
+    kicker: `City of Philadelphia, Department of Revenue, tax year ${claimText('results.yepi-tax-year')}`,
     title: 'You Earned It Philly',
     figure: {
       num: claimText('results.yepi-refunds'),
@@ -206,9 +206,9 @@ export const CASES: CaseStudy[] = [
     },
     context: 'Many Philadelphians eligible for the Earned Income Tax Credit were not claiming it.',
     did: [
-      'Ran the campaign’s second and third seasons and led a team of four to eight civil servants.',
+      'Ran the campaign\'s second and third seasons and led a team of four to eight civil servants.',
       'Managed the awareness contract from the request for proposals through vendor selection and monitoring.',
-      'Wrote and edited the City’s Earned Income Tax Credit reports.',
+      'Wrote and edited the City\'s Earned Income Tax Credit reports.',
     ],
     outcome: `For tax year ${claimText('results.yepi-tax-year')}, the City reported ${claimText('results.yepi-refunds', 'exact')} in federal refunds, including ${claimText('results.yepi-eitc-refunds')} in Earned Income Tax Credit (EITC) refunds across ${claimText('results.yepi-sites')} City-sponsored sites. Campaign for Working Families operated ${claimText('results.yepi-cwf-sites')} sites and reported ${claimText('results.yepi-cwf-eitc-refunds')} in EITC refunds; Pathways PA operated ${claimText('results.yepi-pathways-sites')} site and reported ${claimText('results.yepi-pathways-eitc-refunds')}. The City also sent ${claimText('results.yepi-mailings')} mailings to residents likely to be eligible.`,
     source: {

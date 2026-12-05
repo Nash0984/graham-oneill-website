@@ -40,10 +40,10 @@ function DefaultFallback({ error, resetError }: ErrorFallbackProps) {
     <div className="page-head" role="alert">
       <div>
         <h1>
-          This page couldn’t load
+          This page couldn't load
         </h1>
         <p className="lede">
-          Try again. If it still doesn’t load, use the menu to browse another page.
+          Try again. If it still doesn't load, use the menu to browse another page.
         </p>
         {/* Dev only: messages can carry API responses and other internals. */}
         {import.meta.env.DEV ? (

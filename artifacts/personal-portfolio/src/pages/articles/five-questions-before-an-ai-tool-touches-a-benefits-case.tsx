@@ -25,18 +25,18 @@ export default function FiveQuestionsBeforeAnAiToolTouchesABenefitsCase() {
         I ask every time someone shows me a new tool.
       </p>
 
-      <h2>1. What happens when it’s wrong?</h2>
+      <h2>1. What happens when it's wrong?</h2>
       <p>
         Every tool is wrong sometimes. The question is which way it fails. A good tool fails toward the person: when
-        it’s unsure, the case goes to a caseworker. A bad one fails toward a denial, a closure or a request for more
-        paper. Ask to see what the tool does with a missing fact, a blurry pay stub or a question it can’t answer.
+        it's unsure, the case goes to a caseworker. A bad one fails toward a denial, a closure or a request for more
+        paper. Ask to see what the tool does with a missing fact, a blurry pay stub or a question it can't answer.
       </p>
 
       <h2>2. Can it show its work?</h2>
       <p>
-        A family can appeal any decision, and the agency has to be able to explain it. If a tool can’t point to the
-        rule it used and the data it read, it doesn’t belong in an eligibility workflow. FNS already asks SNAP agencies
-        to describe how they’ll audit each action a tool takes in support of an appeal
+        A family can appeal any decision, and the agency has to be able to explain it. If a tool can't point to the
+        rule it used and the data it read, it doesn't belong in an eligibility workflow. FNS already asks SNAP agencies
+        to describe how they'll audit each action a tool takes in support of an appeal
         (<Cite href={SOURCES.fnsAutomation}>FNS, Use of Advanced Automation in SNAP</Cite>).
       </p>
 
@@ -53,7 +53,7 @@ export default function FiveQuestionsBeforeAnAiToolTouchesABenefitsCase() {
       <p>
         Averages hide the people a tool fails. Before launch and every month after, look at closures, overrides and
         appeal reversals by language, age, disability, household type and county. If one group fares worse, stop and
-        find out why. A common screen is the four-fifths rule: a rate for one group below 80% of the best group’s
+        find out why. A common screen is the four-fifths rule: a rate for one group below 80% of the best group's
         rate is a warning sign (<Cite href={cfr29('1607.4', '(D)')}>29 CFR 1607.4(D)</Cite>).
       </p>
 
@@ -61,14 +61,14 @@ export default function FiveQuestionsBeforeAnAiToolTouchesABenefitsCase() {
       <p>
         A merit system employee decides SNAP eligibility (<Cite href={cfr7('272.4', '(a)(2)')}>7 CFR 272.4(a)(2)</Cite>).
         That person needs real power to overrule the tool, and the agency needs to track how often they do. If staff
-        never override it, ask whether they feel they can. Human review isn’t a free pass, either. The federal
+        never override it, ask whether they feel they can. Human review isn't a free pass, either. The federal
         standard for its own agencies says a use can be high impact with or without a person in the loop
         (<Cite href={SOURCES.ombM2521}>OMB M-25-21</Cite>).
       </p>
 
       <h2>The test</h2>
       <p>
-        If a vendor or a project team can answer all five plainly, build it. If they can’t, the tool isn’t ready for
+        If a vendor or a project team can answer all five plainly, build it. If they can't, the tool isn't ready for
         a benefits case yet.
       </p>
     </ArticlePage>

@@ -25,7 +25,7 @@ test('each article has its own page, route, link preview and sitemap entry, and 
     const path = articlePath(slug);
     assert.match(app, new RegExp(`'${path}': `), `${path} is routed`);
     assert.match(sitemap, new RegExp(`<loc>https://grahamoneill.com${path}</loc>`), `${path} is in the sitemap`);
-    assert.equal(PORTFOLIO_METADATA.pages[path].title, `${title} | Graham O’Neill`);
+    assert.equal(PORTFOLIO_METADATA.pages[path].title, `${title} | Graham O'Neill`);
     assert.match(articleSource(slug), new RegExp(`slug="${slug}"`), `${slug} page renders its own piece`);
   }
   assert.ok(Object.values(META).filter(({ title }) => ARTICLES.some((p) => p.title === title)).length === ARTICLES.length);
@@ -56,7 +56,7 @@ test('every piece cites primary sources over HTTPS and keeps the site rules', ()
     assert.match(source, /sources=\{\[/, `${slug} lists its sources`);
     // Primary sources only: eCFR, the U.S. Code and the agencies' own pages, never a secondary copy of the law.
     assert.doesNotMatch(source, /law\.cornell\.edu|http:\/\//, `${slug} links a secondary or insecure copy`);
-    assert.doesNotMatch(source, /Maryland|synthetic|\bdemos?\b|[—–]/i, `${slug} breaks a site rule`);
+    assert.doesNotMatch(source, /Maryland|synthetic|\bdemos?\b|[\u2014\u2013]/i, `${slug} breaks a site rule`);
     assert.doesNotMatch(source, /@[\w-]+\.\w+/, `${slug} names an email address`);
   }
   const data = read('../src/data/articles.ts');
@@ -64,13 +64,13 @@ test('every piece cites primary sources over HTTPS and keeps the site rules', ()
   for (const [, url] of data.matchAll(/`(https?:\/\/[^`$]+)/g)) assert.ok(url.startsWith('https://'), url);
 });
 
-test('Missing is not no keeps CMS’s words apart from my design rule', () => {
+test('Missing is not no keeps CMS\'s words apart from my design rule', () => {
   const source = articleSource('missing-is-not-no');
   assert.match(source, /may not be used to determine ineligibility for the\s+exclusion based on medical frailty/);
-  assert.match(source, /It’s preamble text, not a line in the regulation\s+itself\. Everything past this point is my design rule, not a CMS requirement\./);
+  assert.match(source, /It's preamble text, not a line in the regulation\s+itself\. Everything past this point is my design rule, not a CMS requirement\./);
 });
 
-test('Work examples 04, 05 and 10 link to the pieces and the firm’s vendor guide', () => {
+test('Work examples 04, 05 and 10 link to the pieces and the firm\'s vendor guide', () => {
   const reading = (id) => CASES.find((c) => c.id === id).reading.map(({ href }) => href);
   assert.equal(CASES.findIndex((c) => c.id === 'payment-accuracy'), 3);
   assert.equal(CASES.findIndex((c) => c.id === 'ai-rules'), 4);

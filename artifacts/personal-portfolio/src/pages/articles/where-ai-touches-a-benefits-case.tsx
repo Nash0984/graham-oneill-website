@@ -16,12 +16,12 @@ const STAGES = [
   ],
   [
     '2. Verify',
-    'Sends proof only for what data can’t show',
+    'Sends proof only for what data can\'t show',
     'Checks items the agency treats as questionable',
     'Runs wage, benefit and immigration matches',
     'Reads pay stubs and matches documents to required items',
     <>
-      Data first. A person is asked only for what data can’t confirm, and a data match that counts as unverified
+      Data first. A person is asked only for what data can't confirm, and a data match that counts as unverified
       is checked before any denial or cut (<Cite href={cfr7('273.2', '(f)(5)(i)')}>7 CFR 273.2(f)(5)(i)</Cite> and{' '}
       <Cite href={cfr7('273.2', '(f)(9)(iv)')}>(f)(9)(iv)</Cite>, <Cite href={cfr42('435.952', '(c)')}>42 CFR 435.952(c)</Cite>).
     </>,
@@ -52,7 +52,7 @@ const STAGES = [
   [
     '5. Report changes and renew',
     'Reports changes; returns renewal forms only when asked',
-    'Works renewals data couldn’t complete',
+    'Works renewals data couldn\'t complete',
     'Renews from data on file',
     'Prefills renewals and sorts which cases data can finish',
     <>
@@ -142,15 +142,15 @@ export default function WhereAiTouchesABenefitsCase() {
       <ol>
         <li>
           AI supports a decision; a merit system employee makes it. SNAP agencies must get FNS approval before using
-          AI or other advanced automation not already covered as a major change, and must show how they’ll audit each
+          AI or other advanced automation not already covered as a major change, and must show how they'll audit each
           action the tool takes (<Cite href={SOURCES.fnsAutomation}>FNS, Use of Advanced Automation in SNAP, revised
           February 24, 2025</Cite>).
         </li>
-        <li>A tool that’s unsure stops and hands off. No answer, no cited source or a missing fact sends the case to a person.</li>
+        <li>A tool that's unsure stops and hands off. No answer, no cited source or a missing fact sends the case to a person.</li>
         <li>
           Treat any tool that shapes who gets help as high impact. The federal standard for its own agencies says a
           use can be high impact whether or not a person reviews the output, and it presumes eligibility and fraud uses
-          are high impact (<Cite href={SOURCES.ombM2521}>OMB M-25-21</Cite>). M-25-21 binds federal agencies; it’s a
+          are high impact (<Cite href={SOURCES.ombM2521}>OMB M-25-21</Cite>). M-25-21 binds federal agencies; it's a
           sound model for the jurisdictions that run these programs.
         </li>
       </ol>

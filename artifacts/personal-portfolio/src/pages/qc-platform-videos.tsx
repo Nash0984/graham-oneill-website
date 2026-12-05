@@ -64,7 +64,7 @@ export function QcPlatformVideos() {
           QC Platform connects case records and review stages with policy guidance, quality assurance,
           performance reporting, agency configuration and audit history. A reviewer documents and submits
           work; a different supervisor inspects and clears it. Policy guidance remains advisory, and a
-          person makes eligibility decisions. Workspace availability depends on the staff member’s assigned
+          person makes eligibility decisions. Workspace availability depends on the staff member's assigned
           role. Other systems connect to it with their own accounts, not a staff sign-in.
         </p>
       </details>

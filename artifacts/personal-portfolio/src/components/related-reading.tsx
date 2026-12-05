@@ -13,7 +13,7 @@ export function RelatedReading({ items, className, testId }: { items: readonly R
       <span>Related reading</span>{' '}
       {items.map((item, index) => (
         <Fragment key={item.href}>
-          {index > 0 && ' · '}
+          {index > 0 && ' | '}
           {item.href.startsWith('/')
             ? <Link href={item.href}>{item.label}</Link>
             : <a href={item.href}><LinkLabelWithArrow label={item.label} /></a>}
