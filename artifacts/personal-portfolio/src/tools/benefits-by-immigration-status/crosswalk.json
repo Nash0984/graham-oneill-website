@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-05",
   "answers": {
     "Y": {
       "mark": "Y",
@@ -75,7 +75,7 @@
       "id": "snap",
       "name": "SNAP",
       "shortName": "SNAP",
-      "rule": "Since July 4, 2025, only green card holders, Cuban and Haitian entrants and COFA citizens qualify among noncitizens. Green card holders who were refugees or asylees have no five-year wait, and a federal court said the same on September 17, 2026.",
+      "rule": "Since July 4, 2025, only green card holders, Cuban and Haitian entrants and COFA citizens qualify among noncitizens. Green card holders who were refugees or asylees have no five-year wait: a federal court said so on September 17, 2026, and USDA reissued its guidance to match on November 19, 2026.",
       "sources": [
         {
           "label": "P.L. 119-21, sec. 10108",
@@ -84,6 +84,10 @@
         {
           "label": "FNS memo, October 31, 2025",
           "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf"
+        },
+        {
+          "label": "USDA memo, November 19, 2026",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf"
         },
         {
           "label": "FNS Q&A #1",
@@ -135,15 +139,15 @@
       "id": "rca",
       "name": "Refugee cash and medical help",
       "shortName": "Refugee aid",
-      "rule": "Up to 12 months for people whose eligibility date is January 1, 2026 or later.",
+      "rule": "Up to 12 months from the date a person first became eligible, for dates on or after January 1, 2026. Afghan and Ukrainian parolees' months have run out, because their parole dates ended in 2023 and 2024.",
       "sources": [
         {
           "label": "ORR DCL 26-05",
           "url": "https://acf.gov/orr/policy-guidance/refugees/policy-instructions/dcl-26-05"
         },
         {
-          "label": "45 CFR 400.43",
-          "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43"
+          "label": "45 CFR 400.211",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-E/section-400.211"
         }
       ]
     },
@@ -151,11 +155,11 @@
       "id": "wic",
       "name": "WIC",
       "shortName": "WIC",
-      "rule": "No status test. USDA's July 2025 notice left WIC open.",
+      "rule": "No federal status test. A state may limit WIC for some noncitizens, and USDA's July 2025 notice left it open.",
       "sources": [
         {
           "label": "8 U.S.C. 1615",
-          "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title8-section1615&num=0&edition=prelim"
+          "url": "https://uscode.house.gov/us/usc/t8/s1615"
         },
         {
           "label": "90 FR 30621",
@@ -171,7 +175,7 @@
       "sources": [
         {
           "label": "8 U.S.C. 1615",
-          "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title8-section1615&num=0&edition=prelim"
+          "url": "https://uscode.house.gov/us/usc/t8/s1615"
         },
         {
           "label": "90 FR 30621",
@@ -199,7 +203,7 @@
       "id": "mcd",
       "name": "Medicaid and CHIP",
       "shortName": "Medicaid",
-      "rule": "Since October 1, 2026, full coverage is limited to green card holders, Cuban and Haitian entrants and COFA citizens. Some means children and pregnant people in states using the CHIPRA 214 option, plus refugees, asylees and parolees on SSI in Washington under a court order.",
+      "rule": "Since October 1, 2026, full coverage is limited to green card holders, Cuban and Haitian entrants and COFA citizens. Some means children and pregnant people in states using the CHIPRA 214 option, plus qualified noncitizens on SSI in Washington under a court order.",
       "sources": [
         {
           "label": "CMS SHO 26-001",
@@ -215,7 +219,7 @@
       "id": "emc",
       "name": "Emergency Medicaid",
       "shortName": "Emergency Medicaid",
-      "rule": "No status test, and unchanged by H.R. 1.",
+      "rule": "No status test. H.R. 1 did not change who qualifies; from October 1, 2026 it lowered the federal share for some adults.",
       "sources": [
         {
           "label": "CMS SHO 26-001",
@@ -227,7 +231,7 @@
       "id": "mcr",
       "name": "Medicare",
       "shortName": "Medicare",
-      "rule": "Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. People already enrolled outside those groups lose coverage February 1, 2027. For entrants and COFA citizens, the buy-in rules still name only citizens and green card holders.",
+      "rule": "Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. SSA says people already enrolled outside those groups lose coverage February 1, 2027. Green card holders who buy in without work credits need five years of residence, and the buy-in rules still name only citizens and green card holders.",
       "sources": [
         {
           "label": "42 U.S.C. 1395mmm",
@@ -247,7 +251,7 @@
       "id": "ptc",
       "name": "Marketplace tax credit",
       "shortName": "Marketplace credit",
-      "rule": "In 2026, lawfully present people under the poverty line who are barred from Medicaid lose the credit. From 2027, only citizens, green card holders, entrants and COFA citizens qualify. DACA has been outside lawfully present since August 25, 2025.",
+      "rule": "In 2026, lawfully present people under the poverty line who are barred from Medicaid lose the credit. From 2027, only citizens, green card holders, entrants and COFA citizens qualify. Asylum applicants count only with a work permit or under age 14. DACA has been outside lawfully present since August 25, 2025.",
       "sources": [
         {
           "label": "CMS section 71302 FAQ",
@@ -264,6 +268,10 @@
         {
           "label": "45 CFR 155.20",
           "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-A/section-155.20"
+        },
+        {
+          "label": "90 FR 27074",
+          "url": "https://www.federalregister.gov/documents/2025/06/25/2025-11606/patient-protection-and-affordable-care-act-marketplace-integrity-and-affordability"
         }
       ]
     },
@@ -271,7 +279,7 @@
       "id": "hud",
       "name": "Public housing and Section 8",
       "shortName": "Housing",
-      "rule": "Section 214 lists the eligible groups. HUD's final rule takes effect December 14, 2026: every household member is verified, and prorated help for mixed families becomes temporary. Withholding and VAWA are contested between a January 2026 HUD letter and the statute and HUD's 2017 notice.",
+      "rule": "Section 214 lists the eligible groups. HUD's final rule takes effect December 14, 2026: every household member is verified, and prorated help for mixed families becomes temporary. Withholding is contested: the statute lists it, but a January 2026 HUD letter does not. VAWA self-petitioners are contested: HUD's 2017 notice counts them, but the 2026 letter does not.",
       "sources": [
         {
           "label": "42 U.S.C. 1436a",
@@ -327,7 +335,7 @@
       "id": "ui",
       "name": "Unemployment insurance",
       "shortName": "Unemployment",
-      "rule": "The worker must be authorized to work during the base period and while claiming. Automatic work permit extensions ended, so check SAVE rather than the date on the card.",
+      "rule": "The worker must have been authorized to work when the wages were earned. Automatic work permit extensions ended, so check SAVE rather than the date on the card.",
       "sources": [
         {
           "label": "26 U.S.C. 3304(a)(14)",
@@ -365,9 +373,9 @@
     },
     {
       "id": "l8",
-      "name": "Schedule 3-A line 8 (proposed)",
-      "shortName": "Line 8 (proposed)",
-      "rule": "A proposed rule, not final, would pay the refunded part of these credits only to citizens, nationals and qualified aliens. Trafficking survivors and VAWA petitioners are not settled because the proposed text cites only 1641(b).",
+      "name": "Tax credit refunds (proposed rule)",
+      "shortName": "Credit refunds (proposed)",
+      "rule": "A proposed IRS rule, not a final one, would pay the refunded part of the Earned Income, Child Tax, education and adoption credits only to citizens, nationals and qualified aliens. Filers would answer it on line 8 of a new Schedule 3-A. On a joint return, one qualifying spouse is enough. Trafficking survivors and VAWA petitioners are not settled because the proposed text cites only 1641(b).",
       "sources": [
         {
           "label": "REG-119882-25, 91 FR 53812",
@@ -420,13 +428,12 @@
     },
     {
       "id": "lprh",
-      "name": "Green card holder who came as a refugee, asylee, Amerasian or entrant",
-      "documents": "Green card RE, AS, AM, CU, CH or HA codes",
+      "name": "Green card holder who came as a refugee, asylee or entrant",
+      "documents": "Green card RE, AS, CU, CH or HA codes",
       "codes": [],
       "codeFamilies": [
         "RE",
         "AS",
-        "AM",
         "CU",
         "CH",
         "HA"
@@ -566,7 +573,7 @@
         "Y",
         "Y",
         "Y",
-        "N"
+        "S"
       ]
     },
     {
@@ -601,11 +608,8 @@
     {
       "id": "che",
       "name": "Cuban or Haitian entrant",
-      "documents": "I-94 Cuban/Haitian Entrant; green card CU6 or CH6",
-      "codes": [
-        "CU6",
-        "CH6"
-      ],
+      "documents": "I-94 Cuban/Haitian Entrant",
+      "codes": [],
       "codeFamilies": [],
       "answers": [
         "Y",
@@ -663,8 +667,14 @@
     {
       "id": "t",
       "name": "Trafficking survivor (T visa or HHS letter)",
-      "documents": "HHS letter; work permit A16, C25 or C40",
+      "documents": "I-94 T1 to T6; HHS letter; work permit A16, C25 or C40",
       "codes": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
         "A16",
         "C25",
         "C40"
@@ -752,17 +762,18 @@
         "Y",
         "Y",
         "Y",
-        "N"
+        "S"
       ]
     },
     {
       "id": "siv",
       "name": "Afghan or Iraqi special immigrant",
-      "documents": "Green card SQ or SI codes",
+      "documents": "Green card SQ, SI or CQ codes",
       "codes": [],
       "codeFamilies": [
         "SQ",
-        "SI"
+        "SI",
+        "CQ"
       ],
       "answers": [
         "Y",
@@ -797,7 +808,7 @@
         "N",
         "Y",
         "S",
-        "Y",
+        "N",
         "Y",
         "Y",
         "Y",
@@ -858,7 +869,7 @@
         "Y",
         "Y",
         "Y",
-        "N",
+        "S",
         "Y",
         "N",
         "E",
@@ -898,7 +909,7 @@
         "Y",
         "Y",
         "Y",
-        "N"
+        "S"
       ]
     },
     {
@@ -927,7 +938,7 @@
         "Y",
         "Y",
         "Y",
-        "N"
+        "S"
       ]
     },
     {
@@ -956,7 +967,7 @@
         "S",
         "S",
         "S",
-        "N"
+        "S"
       ]
     },
     {
@@ -985,7 +996,7 @@
         "S",
         "S",
         "S",
-        "N"
+        "S"
       ]
     },
     {
@@ -1016,14 +1027,16 @@
         "S",
         "S",
         "S",
-        "N"
+        "S"
       ]
     },
     {
       "id": "none",
       "name": "No lawful status",
-      "documents": "No status document",
-      "codes": [],
+      "documents": "No status document, or work permit C18 under an order of supervision",
+      "codes": [
+        "C18"
+      ],
       "codeFamilies": [],
       "answers": [
         "N",
@@ -1043,7 +1056,7 @@
         "N",
         "N",
         "S",
-        "N"
+        "S"
       ]
     }
   ]

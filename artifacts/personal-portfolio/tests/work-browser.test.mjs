@@ -470,7 +470,13 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
     }, testId, { timeout: 3000 });
     try {
       await page.goto(`${baseURL}/tools/benefits-by-immigration-status`);
+      // The start screen reads like the other tools': its title, one primary action, a second way in, and nothing sent.
+      await title.filter({ hasText: 'Benefits by immigration status' }).waitFor();
+      assert.match(await page.locator('.status-start').innerText(), /Nothing you type is sent\./);
+      await page.getByTestId('button-start').click();
       await title.filter({ hasText: 'What papers does the person have?' }).waitFor();
+      await focusIsOn('#status-step-title');
+      assert.match(page.url(), /\?step=document$/, 'the papers question has its own address');
 
       // Continue with nothing picked shows the error summary.
       await page.getByTestId('button-continue').click();
@@ -533,14 +539,30 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       await page.getByTestId('button-continue').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Afghan or Ukrainian humanitarian parolee' }).waitFor();
 
-      // A code no status uses.
+      // A green card code the page does not list still reads as a green card holder: the tool asks which kind.
       await page.getByTestId('button-another-card').click();
       await title.filter({ hasText: 'What papers does the person have?' }).waitFor();
       await page.getByTestId('radio-document-i551').check();
       await page.getByTestId('button-continue').click();
       await page.getByTestId('input-code').fill('ZZ9');
       await page.getByTestId('button-code-lookup').click();
-      await page.getByTestId('text-code-result').filter({ hasText: 'No status uses the code “ZZ9”' }).waitFor();
+      await title.filter({ hasText: 'Which kind of green card holder is the person?' }).waitFor();
+      assert.match(await page.getByTestId('text-code-choices').innerText(), /ZZ9 is not on this page’s list/);
+      await page.getByTestId('radio-code-choice-lpr').check();
+      await page.getByTestId('button-continue').click();
+      await page.getByTestId('text-detail-title').filter({ hasText: 'Green card holder (family, job or lottery)' }).waitFor();
+
+      // An I-94 class no status uses, and a student visa that must not read as a green card.
+      await page.getByTestId('button-another-card').click();
+      await title.filter({ hasText: 'What papers does the person have?' }).waitFor();
+      await page.getByTestId('radio-document-i94').check();
+      await page.getByTestId('button-continue').click();
+      await page.getByTestId('input-code').fill('ZZ9');
+      await page.getByTestId('button-code-lookup').click();
+      await page.getByTestId('text-code-result').filter({ hasText: 'No status on this page uses the code “ZZ9”' }).waitFor();
+      await page.getByTestId('input-code').fill('F1');
+      await page.getByTestId('button-code-lookup').click();
+      await page.getByTestId('text-detail-title').filter({ hasText: 'Visa holder, such as H-1B or F-1' }).waitFor();
 
       // The full table opens a status's answer.
       await page.getByRole('navigation', { name: 'Benefits by immigration status' }).getByRole('link', { name: 'Every status and program' }).click();
@@ -568,8 +590,8 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       await page.getByTestId('error-summary').filter({ hasText: 'Select a program' }).waitFor();
       await page.getByTestId('select-program').selectOption('l8');
       await page.getByTestId('button-show-program').click();
-      await page.getByTestId('text-detail-title').filter({ hasText: 'Schedule 3-A line 8 (proposed)' }).waitFor();
-      assert.ok(await page.getByTestId('panel-detail').locator('a[href^="https://www.federalregister.gov/"]').count() > 0, 'line 8 links the proposed rule');
+      await page.getByTestId('text-detail-title').filter({ hasText: 'Tax credit refunds (proposed rule)' }).waitFor();
+      assert.ok(await page.getByTestId('panel-detail').locator('a[href^="https://www.federalregister.gov/"]').count() > 0, 'the tax credit refunds row links the proposed rule');
       await page.getByTestId('button-rule').click();
       assert.ok(await page.getByTestId('panel-detail').locator('a[href^="https://www.federalregister.gov/"]').first().isVisible(), 'the rule opens with its source');
       if (width > 640) {
