@@ -9,7 +9,9 @@ export const video = {
     await r.begin('/tools', tool);
     await r.say('The Tools page on grahamoneill.com');
     await r.pause(1500);
-    await r.click(tool, 'Start with the papers the person has');
+    await r.click(tool, 'Which programs a person can get, from the papers they have');
+    await r.pause(1800);
+    await r.click(page.getByRole('link', { name: 'Look up a card' }).first(), 'Start with the papers the person has');
     await r.pause(1200);
     await r.check(page.getByRole('radio', { name: /^Green card/ }));
     await r.click(page.getByRole('button', { name: 'Continue' }), 'The sample card shows where the category code is');

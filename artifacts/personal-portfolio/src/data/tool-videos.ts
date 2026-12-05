@@ -13,9 +13,9 @@ export const TOOL_VIDEOS = {
   },
   'benefits-by-immigration-status': {
     file: 'benefits-by-immigration-status',
-    seconds: 30,
+    seconds: 34,
     shows:
-      'From the Tools page, a green card is picked and its category code IR1 is typed from the sample card. The answer lists the federal programs the person can get, then changes when Pennsylvania is picked as where they live. The SNAP row opens to show the rule and its primary sources.',
+      'From the Tools page, “Look up a card” opens the tool, a green card is picked and its category code IR1 is typed from the sample card. The answer lists the federal programs the person can get, then changes when Pennsylvania is picked as where they live. The SNAP row opens to show the rule and its primary sources.',
   },
   'snap-medical-exemption-form-checker': {
     file: 'snap-medical-exemption-form-checker',
