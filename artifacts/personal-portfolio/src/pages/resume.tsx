@@ -19,7 +19,7 @@ function ResumeLine({ rawText, text }: { rawText: string; text: string }) {
           {sources.map((source, index) => (
             <span key={source.url}>
               {index > 0 && "; "}
-              <a href={source.url} target="_blank" rel="noreferrer">
+              <a href={source.url}>
                 <LinkLabelWithArrow label={source.label} size={13} />
               </a>
             </span>
@@ -40,7 +40,7 @@ export default function Resume() {
         <p className="meta resume-contact">
           <a href={`mailto:${resumeContent.contact.email}`}>{resumeContent.contact.email}</a>
           <span aria-hidden="true"> · </span>
-          <a href={`https://${resumeContent.contact.linkedin}`} target="_blank" rel="noreferrer">
+          <a href={`https://${resumeContent.contact.linkedin}`}>
             LinkedIn <ExternalLink size={14} aria-hidden="true" />
           </a>
         </p>
@@ -57,8 +57,6 @@ export default function Resume() {
           className="button"
           href={`${baseUrl}downloads/graham-oneill-resume.pdf`}
           download="graham-oneill-resume.pdf"
-          target="_blank"
-          rel="noreferrer"
         >
           <Download size={17} aria-hidden="true" /> Download my resume (PDF)
         </a>
@@ -66,8 +64,6 @@ export default function Resume() {
           className="button secondary"
           href={`${baseUrl}downloads/graham-oneill-resume.docx`}
           download="graham-oneill-resume.docx"
-          target="_blank"
-          rel="noreferrer"
         >
           <Download size={17} aria-hidden="true" /> Download my resume (Word)
         </a>

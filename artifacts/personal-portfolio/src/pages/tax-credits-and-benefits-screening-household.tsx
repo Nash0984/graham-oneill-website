@@ -228,7 +228,7 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
         <Field id={fieldId('filerAge')} label="The filer’s age" error={errors.filerAge}>
           <NumberInput id={fieldId('filerAge')} value={answers.filerAge} error={errors.filerAge} onChange={(filerAge) => { set({ filerAge }); }} />
         </Field>
-        <Field id={fieldId('filerNumber')} label="The filer’s number" hint="Only a Social Security number that is valid for work counts for the Earned Income Tax Credit." error={errors.filerNumber}>
+        <Field id={fieldId('filerNumber')} label="The filer’s taxpayer ID number" hint="Only a Social Security number that is valid for work counts for the Earned Income Tax Credit." error={errors.filerNumber}>
           <NumberSelect id={fieldId('filerNumber')} value={answers.filerNumber} error={errors.filerNumber} onChange={(filerNumber) => { set({ filerNumber }); }} />
         </Field>
         {!married && (
@@ -251,7 +251,7 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
           <Field id={fieldId('spouseAge')} label="The spouse’s age" error={errors.spouseAge}>
             <NumberInput id={fieldId('spouseAge')} value={answers.spouseAge} error={errors.spouseAge} onChange={(spouseAge) => { set({ spouseAge }); }} />
           </Field>
-          <Field id={fieldId('spouseNumber')} label="The spouse’s number" error={errors.spouseNumber}>
+          <Field id={fieldId('spouseNumber')} label="The spouse’s taxpayer ID number" error={errors.spouseNumber}>
             <NumberSelect id={fieldId('spouseNumber')} value={answers.spouseNumber} error={errors.spouseNumber} onChange={(spouseNumber) => { set({ spouseNumber }); }} />
           </Field>
         </fieldset>
@@ -354,7 +354,7 @@ export function WhoCounts({ evaluation }: { evaluation: HouseholdEvaluation }) {
                       {group.rows.map((row) => (
                         <li key={row.id}>
                           <strong>{row.pass ? 'Met' : 'Not met'}:</strong> {row.label}. {row.detail}.{' '}
-                          <a href={row.source.url} target="_blank" rel="noreferrer">{citationText(row.source)}</a>
+                          <a href={row.source.url} target="_blank" rel="noreferrer">{citationText(row.source)}<span className="sr-only"> (opens in a new tab)</span></a>
                         </li>
                       ))}
                     </ul>

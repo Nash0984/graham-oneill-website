@@ -687,7 +687,7 @@ export default function SnapMedicalExemptionFormChecker() {
           <ul>
             <li>Ask the worker first. SNAP needs no statement when it is clear the person cannot work, and for Medicaid the State checks its own records first.</li>
             <li>Check the form the person was given, then print the review to show where it asks for more than the rule.</li>
-            <li>Print the model form for a doctor, nurse, physician assistant, psychologist or social worker to fill in. It covers SNAP and Medicaid. The agency decides which forms it takes.</li>
+            <li>Print the model form for a doctor, nurse, social worker or anyone else the rule lists to fill in. It covers SNAP and Medicaid. The agency decides which forms it takes.</li>
             <li>At an outreach table with no internet, use the <a href={OFFLINE_URL} download>one-file copy</a>. It holds every question, the rule’s words and the model form.</li>
           </ul>
           <h3>For agency staff who write the form</h3>
