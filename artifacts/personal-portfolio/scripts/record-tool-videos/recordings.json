@@ -3,19 +3,23 @@
   "videos": {
     "tax-credits-and-benefits-screening": {
       "recordedFrom": "b51a5b336c0a848ab24f15d1a30d841cd3cbcb0d",
-      "recordedOn": "2026-12-05"
+      "recordedOn": "2026-12-05",
+      "files": {}
     },
     "benefits-by-immigration-status": {
       "recordedFrom": "b51a5b336c0a848ab24f15d1a30d841cd3cbcb0d",
-      "recordedOn": "2026-12-05"
+      "recordedOn": "2026-12-05",
+      "files": {}
     },
     "snap-medical-exemption-form-checker": {
       "recordedFrom": "b51a5b336c0a848ab24f15d1a30d841cd3cbcb0d",
-      "recordedOn": "2026-12-05"
+      "recordedOn": "2026-12-05",
+      "files": {}
     },
     "plain-language-public-benefits-glossary": {
       "recordedFrom": "b51a5b336c0a848ab24f15d1a30d841cd3cbcb0d",
-      "recordedOn": "2026-12-05"
+      "recordedOn": "2026-12-05",
+      "files": {}
     }
   }
 }

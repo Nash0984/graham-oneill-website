@@ -14,6 +14,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { saveVideo, startRecording } from './recording.mjs';
+import { sourceHashes } from './freshness.mjs';
 import { video as screening } from './tax-credits-and-benefits-screening.mjs';
 import { video as immigration } from './benefits-by-immigration-status.mjs';
 import { video as formChecker } from './snap-medical-exemption-form-checker.mjs';
@@ -25,12 +26,14 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.resolve(here, '../../public/videos');
 const siteUrl = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/u, '');
 
-/** Notes the commit and day a video was recorded, for scripts/check-video-freshness.mjs. */
+/** Notes the commit, day and hash of every file a video shows, for scripts/check-video-freshness.mjs. */
 function noteRecording(name) {
+  const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
   const file = path.join(here, 'recordings.json');
   const record = JSON.parse(readFileSync(file, 'utf8'));
-  const recordedFrom = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-  record.videos[name] = { recordedFrom, recordedOn: new Date().toISOString().slice(0, 10) };
+  const sources = JSON.parse(readFileSync(path.join(here, 'video-sources.json'), 'utf8'));
+  const files = sourceHashes({ root: git('rev-parse', '--show-toplevel'), tracked: git('ls-files').split('\n').filter(Boolean), sources, video: name });
+  record.videos[name] = { recordedFrom: git('rev-parse', 'HEAD'), recordedOn: new Date().toISOString().slice(0, 10), files };
   writeFileSync(file, `${JSON.stringify(record, null, 2)}\n`);
 }
 
