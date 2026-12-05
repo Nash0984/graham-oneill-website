@@ -1,4 +1,4 @@
-import './snap-medical-exemption-form-checker.css';
+import './medical-exemption-form-checker.css';
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'wouter';
 import { SourceLink, ToolAbout, ToolBar, ToolFacts, ToolWalkthrough } from '@/components/tool-parts';
@@ -31,7 +31,7 @@ import {
   type Program,
   type SourceKey,
   type Verdict,
-} from '@/tools/snap-medical-exemption-form-checker/form-checker.ts';
+} from '@/tools/medical-exemption-form-checker/form-checker.ts';
 
 // The checker is a GOV.UK question flow: a start screen, one question per screen, the answer, and the model form.
 // Each screen has its own address (?step=), so the browser's Back button works. A question screen shows the
@@ -51,7 +51,7 @@ const ALL_STEPS = [PROGRAM_STEP, ...CHECKS.map((check) => check.id), REVIEW, MOD
 const AUDIENCE_STEPS: Record<string, string> = { check: PROGRAM_STEP, [MODEL]: MODEL, [NEED]: NEED, [LETTER_STEP]: LETTER_STEP };
 // Answers describe the wording of a form, not a person. They stay in this browser tab so a reload keeps them,
 // and they clear when the tab closes. Nothing is sent.
-const STORE = 'snap-medical-exemption-form-checker';
+const STORE = 'medical-exemption-form-checker';
 const STATUS_MEANINGS: Record<Verdict, string> = {
   follows: 'The form asks what the rule asks.',
   'asks-more': 'The form asks for something the rule does not.',
@@ -258,7 +258,7 @@ function Question({ check, picked, error, headingRef, onPick, onContinue }: {
   );
 }
 
-export default function SnapMedicalExemptionFormChecker() {
+export default function MedicalExemptionFormChecker() {
   const [step, setStep] = useState(readStep);
   const [answers, setAnswers] = useState<Answers>(readAnswers);
   const [error, setError] = useState<string | null>(null);
@@ -667,7 +667,7 @@ export default function SnapMedicalExemptionFormChecker() {
       {screen}
       {!onQuestion && (
         <ToolAbout>
-          <ToolWalkthrough video={TOOL_VIDEOS['snap-medical-exemption-form-checker']} />
+          <ToolWalkthrough video={TOOL_VIDEOS['medical-exemption-form-checker']} />
           <ToolFacts
             facts={[
               { term: 'Checked against', detail: <><SourceLink source={{ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url }} />, <SourceLink source={{ label: `${SOURCES.frailRule.label}`, url: SOURCES.frailRule.url }} /> and <SourceLink source={{ label: `${SOURCES.medicaidVerify.label}`, url: SOURCES.medicaidVerify.url }} />, on {longDate(CHECKED_ON)}, as changed by <SourceLink source={SOURCES.frailRuling} /></> },

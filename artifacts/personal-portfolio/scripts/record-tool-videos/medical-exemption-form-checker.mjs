@@ -1,7 +1,7 @@
 // Medical exemption form checker: from the Tools page through the ways to skip a form, a check of one form against the
 // SNAP and Medicaid rules, the model form and a short letter.
 export const video = {
-  name: 'snap-medical-exemption-form-checker',
+  name: 'medical-exemption-form-checker',
   async run(r) {
     const { page } = r;
     const tool = page.getByTestId('link-tool-form-checker-run');

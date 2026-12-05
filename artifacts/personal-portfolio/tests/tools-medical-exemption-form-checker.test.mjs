@@ -5,9 +5,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 
-const checker = await import('../src/tools/snap-medical-exemption-form-checker/form-checker.ts');
-const { offlinePage } = await import('../src/tools/snap-medical-exemption-form-checker/offline-page.ts');
-const { AUDIENCES, CHECKS, GLOSSARY, MODEL_FORM, NEED_FORM, PROGRAM_QUESTION, SOURCES, buildLetter, checkData, checksFor, countVerdicts, evaluate, needCitation, needMatches, ruleCitation, summarize } = checker;
+const checker = await import('../src/tools/medical-exemption-form-checker/form-checker.ts');
+const { offlinePage } = await import('../src/tools/medical-exemption-form-checker/offline-page.ts');
+const { AUDIENCES, CHECKS, GLOSSARY, MODEL_FORM, NEED_FORM, OFFLINE_FILE, PROGRAM_QUESTION, SOURCES, buildLetter, checkData, checksFor, countVerdicts, evaluate, needCitation, needMatches, ruleCitation, summarize } = checker;
 
 // Flesch-Kincaid grade level: 0.39 x words per sentence + 11.8 x syllables per word - 15.59. Syllables are
 // counted as vowel groups, less a silent final e, which is the usual approximation for English.
@@ -92,8 +92,8 @@ test('the offline copy is one file with no script, every check and the model for
 });
 
 test('the checker names no State, no Maryland example and no personal email', () => {
-  const page = readFileSync(new URL('../src/pages/snap-medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
-  const data = readFileSync(new URL('../src/tools/snap-medical-exemption-form-checker/form-checks.json', import.meta.url), 'utf8');
+  const page = readFileSync(new URL('../src/pages/medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
+  const data = readFileSync(new URL('../src/tools/medical-exemption-form-checker/form-checks.json', import.meta.url), 'utf8');
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
   const row = tools.slice(tools.indexOf("id: 'tool-form-checker'"), tools.indexOf('},', tools.indexOf("id: 'tool-form-checker'")));
   for (const [name, text] of [['page', page], ['data', data], ['offline copy', offlinePage()], ['Tools row', row], ['audience answers', JSON.stringify(AUDIENCES)]]) {
@@ -182,8 +182,8 @@ test('the unfit question uses the rule\'s words and not an hour count', () => {
 // and it shows the federal minimum neutrally. The word "advocate" stays out of the tool's own copy, and a result
 // names the federal minimum instead of telling the reader to confront the worker.
 test('the copy shows the federal minimum neutrally and does not use the word advocate', () => {
-  const page = readFileSync(new URL('../src/pages/snap-medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
-  const data = readFileSync(new URL('../src/tools/snap-medical-exemption-form-checker/form-checks.json', import.meta.url), 'utf8');
+  const page = readFileSync(new URL('../src/pages/medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
+  const data = readFileSync(new URL('../src/tools/medical-exemption-form-checker/form-checks.json', import.meta.url), 'utf8');
   for (const [name, text] of [['page', page], ['data', data], ['offline copy', offlinePage()]]) assert.doesNotMatch(text, /advocat/i, name);
   const paperwork = AUDIENCES.find((audience) => audience.id === 'paperwork');
   assert.match(paperwork.who, /cut paperwork under H\.R\. 1/);
@@ -223,7 +223,7 @@ test('the Medicaid checks give each answer the result the rule calls for', () =>
 
 test('the front-facing copy says SNAP and Medicaid, not SNAP alone', () => {
   const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
-  const page = read('../src/pages/snap-medical-exemption-form-checker.tsx');
+  const page = read('../src/pages/medical-exemption-form-checker.tsx');
   const site = read('../src/data/site.ts');
   const tools = read('../src/pages/tools.tsx');
   const offline = offlinePage();
@@ -282,4 +282,21 @@ test('the offline copy carries the Do I need a form list and a blank letter, and
   assert.match(html, /id="letter"/);
   NEED_FORM.items.forEach((item) => assert.ok(html.includes(item.label.replace(/'/g, '&#39;')), item.id));
   assert.deepEqual(AUDIENCES.map((audience) => audience.target), ['need', 'letter', 'check', 'check']);
+});
+
+// Dec 5, 2026: Graham approved renaming the checker from snap-medical-exemption-form-checker to
+// medical-exemption-form-checker, since it covers Medicaid too, with the old addresses kept working.
+test('the old snap-medical addresses lead to the renamed checker, its offline copy and its video', () => {
+  const redirects = readFileSync(new URL('../public/_redirects', import.meta.url), 'utf8');
+  const moves = [
+    ['/tools/snap-medical-exemption-form-checker', '/tools/medical-exemption-form-checker'],
+    ['/tools/snap-medical-exemption-form-checker/', '/tools/medical-exemption-form-checker'],
+    ['/downloads/snap-medical-exemption-form-checker.html', '/downloads/medical-exemption-form-checker.html'],
+    ['/videos/snap-medical-exemption-form-checker.mp4', '/videos/medical-exemption-form-checker.mp4'],
+    ['/videos/snap-medical-exemption-form-checker.vtt', '/videos/medical-exemption-form-checker.vtt'],
+    ['/videos/snap-medical-exemption-form-checker-poster.jpg', '/videos/medical-exemption-form-checker-poster.jpg'],
+  ];
+  const escape = (text) => text.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+  moves.forEach(([from, to]) => assert.match(redirects, new RegExp(`^${escape(from)} ${escape(to)} 301$`, 'm'), from));
+  assert.equal(OFFLINE_FILE, 'downloads/medical-exemption-form-checker.html');
 });

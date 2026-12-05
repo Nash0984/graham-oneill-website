@@ -8,7 +8,7 @@
     }
   },
   "files": {
-    "README.md": "bf58f47605fcebe9fa39280d556be32a8c2bcc82b2c1de2753e1d2e1721d86b9",
+    "README.md": "c900ef7fc84acdd527c1964f59dbadffdd445f3e24ac5ca8ad45e78ce72ee447",
     "benefits-by-immigration-status/crosswalk.json": "c85c1b2e5e87af729466f8adf983a8b7bb02eb3533abe3a764a8e79aad927d37",
     "benefits-by-immigration-status/jurisdiction-rules.json": "c83de085f1229b651acdde25f87c726e980549d863bffd425b76235c7287684b",
     "benefits-by-immigration-status/sample-documents.jpg": "800addf9593aba90e470215d16f03c4847b273d83e7bd46e45ecb655edaa4aa6",
@@ -45,9 +45,9 @@
     "rules-engine/qc-platform/settings/rules/snap-qc-liability.json": "72caea7bdc7807fc640802e9132cb57649237fe49b47eeafd02f2edfd962661f",
     "rules-engine/qc-platform/settings/rules/snap.json": "2efe7f62b8251311dfee828a863f1f4e1ee6242f232042b3fcd8485afb701b57",
     "rules-engine/z3-solver-stand-in.js": "84adc35ee457dd10617d35fd903fe6bb4182876083b68475d7c93c187345c254",
-    "snap-medical-exemption-form-checker/form-checker.ts": "c9886070cd29b2edd2fa25c41d8913287f7b0d729164e159d2604a53b7239865",
-    "snap-medical-exemption-form-checker/form-checks.json": "87db92f97cdd01826b7ee7ca41b6ef78164b0ae8566dbf7a170edacdab4f7560",
-    "snap-medical-exemption-form-checker/offline-page.ts": "0927c47a91c4a54e8d3527324813cef4a3001129b317a584f6a4c002f50aab8c",
+    "medical-exemption-form-checker/form-checker.ts": "68dcf753524e87604b7f30901d999bf4bcac9044e4ada36885a855c889bebba6",
+    "medical-exemption-form-checker/form-checks.json": "87db92f97cdd01826b7ee7ca41b6ef78164b0ae8566dbf7a170edacdab4f7560",
+    "medical-exemption-form-checker/offline-page.ts": "7f4d77a3d5fc1c14eb1f7572750417af07251bb0fe19cc097714379b92336185",
     "tax-credits-and-benefits-screening/expected-results.json": "7dd0d15ea83ff99fdb9dad55ada4b3f00cf733c329b39faac02e768c767e9ce7",
     "tax-credits-and-benefits-screening/federal-tax-rules-2026.json": "5b4f508538c02c2c7b3380b4c1a24ecf262800d62e54e9a64797802be469c29d",
     "tax-credits-and-benefits-screening/household.d.ts": "fec1b7aab265b6da28a97e94810314bc7b658b8863af4c9041df62f8290c7fc2",

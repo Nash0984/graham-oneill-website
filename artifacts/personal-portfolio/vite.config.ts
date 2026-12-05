@@ -5,8 +5,8 @@ import { defineConfig, type Plugin } from 'vite';
 import { publicClaimsOnly } from '../../lib/website-claims/vite-public-claims.ts';
 import { staticPageMetadata } from '../../lib/website-metadata/vite-page-metadata.ts';
 import { PORTFOLIO_METADATA } from './src/data/site.ts';
-import { OFFLINE_FILE } from './src/tools/snap-medical-exemption-form-checker/form-checker.ts';
-import { offlinePage } from './src/tools/snap-medical-exemption-form-checker/offline-page.ts';
+import { OFFLINE_FILE } from './src/tools/medical-exemption-form-checker/form-checker.ts';
+import { offlinePage } from './src/tools/medical-exemption-form-checker/offline-page.ts';
 
 /** Builds the form checker's offline copy, one HTML file, from the same data as its page. */
 function offlineFormChecker(): Plugin {

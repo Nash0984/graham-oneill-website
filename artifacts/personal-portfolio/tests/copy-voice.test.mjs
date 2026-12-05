@@ -76,7 +76,7 @@ test('public VITA references distinguish an acknowledgment from webinar hosting'
 
 test('the portfolio page list preserves distinct metadata descriptions', () => {
   const descriptions = Object.values(PORTFOLIO_METADATA.pages).map(({ description }) => description);
-  assert.deepEqual(descriptions, ['home', 'work', 'tools', 'taxCreditsAndBenefitsScreening', 'benefitsByImmigrationStatus', 'snapMedicalExemptionFormChecker', 'plainLanguagePublicBenefitsGlossary', 'articles', 'whereAiTouchesABenefitsCase', 'fiveQuestionsBeforeAnAiTool', 'missingIsNotNo', 'didTheErrorRateMove', 'writing', 'resume', 'contact'].map((page) => META[page].description));
+  assert.deepEqual(descriptions, ['home', 'work', 'tools', 'taxCreditsAndBenefitsScreening', 'benefitsByImmigrationStatus', 'medicalExemptionFormChecker', 'plainLanguagePublicBenefitsGlossary', 'articles', 'whereAiTouchesABenefitsCase', 'fiveQuestionsBeforeAnAiTool', 'missingIsNotNo', 'didTheErrorRateMove', 'writing', 'resume', 'contact'].map((page) => META[page].description));
   assert.equal(PORTFOLIO_METADATA.notFound.description, META.notFound.description);
 });
 
@@ -208,7 +208,7 @@ test('Tools gives every tool a plain purpose line, and the form checker centers 
   assert.equal(purposes.length, rows.length, 'one purpose line for each tool');
   assert.match(tools, /<p className="tools-purpose">\{tool\.purpose\}<\/p>/);
   assert.match(tools, /This shows the least paperwork the federal rules require, with a model form and a short letter/);
-  assert.match(META.snapMedicalExemptionFormChecker.description, /needs a SNAP or Medicaid medical exemption form/);
+  assert.match(META.medicalExemptionFormChecker.description, /needs a SNAP or Medicaid medical exemption form/);
 });
 
 test('Tools links QC Platform and describes example records and authorized sign-in', () => {
