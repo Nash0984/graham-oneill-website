@@ -1,0 +1,105 @@
+/**
+ * My pieces on AI and benefits. Writing lists them first, in this order; each page lives in
+ * src/pages/ai-and-benefits under its slug, at /writing/<slug>. The Applied Policy Systems site keeps the
+ * firm's guides on the same subject and links here; these pages link to its guides in turn, so each piece
+ * lives on one site and its facts can't drift.
+ */
+export const PIECES_CHECKED_ON = 'December 5, 2026';
+
+export interface Piece {
+  /** Page address under /writing. Kept stable so links keep working. */
+  slug: string;
+  title: string;
+  /** What kind of piece it is, as Writing's meta line says it. */
+  kind: string;
+  /** One sentence on Writing and in link previews: what the reader gets. */
+  summary: string;
+}
+
+export const PIECES = [
+  {
+    slug: 'where-ai-touches-a-benefits-case',
+    title: 'Where AI touches a benefits case',
+    kind: 'Service blueprint',
+    summary: 'One SNAP or Medicaid case from application to quality control: where AI can help at each stage, and the rule that protects access.',
+  },
+  {
+    slug: 'five-questions-before-an-ai-tool-touches-a-benefits-case',
+    title: 'Five questions before an AI tool touches a benefits case',
+    kind: 'Essay',
+    summary: 'The five questions I ask about any AI tool before it goes near an eligibility decision.',
+  },
+  {
+    slug: 'missing-is-not-no',
+    title: 'Missing is not no',
+    kind: 'Explainer',
+    summary: 'Why a missing record says nothing about whether someone qualifies, and the design rule I build to.',
+  },
+  {
+    slug: 'did-the-error-rate-move-or-did-the-ruler',
+    title: 'Did the error rate move, or did the ruler?',
+    kind: 'Essay',
+    summary: 'Why SNAP payment error rates are hard to compare across years, and how I read them now.',
+  },
+] as const satisfies readonly Piece[];
+
+export type PieceSlug = (typeof PIECES)[number]['slug'];
+
+export function piece(slug: PieceSlug): Piece {
+  const found = PIECES.find((item) => item.slug === slug);
+  if (!found) throw new RangeError(`No piece ${slug}`);
+  return found;
+}
+
+export const piecePath = (slug: PieceSlug) => `/writing/${slug}` as const;
+
+/** The firm's guides on the Applied Policy Systems site that these pages and Tools link to. */
+const APS_GUIDES = 'https://appliedpolicysystems.com/guides';
+export const APS_GUIDE = {
+  guardrails: { label: 'Guardrails that protect access', href: `${APS_GUIDES}/guardrails-that-protect-access` },
+  accessMetrics: { label: 'Access metrics for AI tools', href: `${APS_GUIDES}/access-metrics-for-ai-tools` },
+  vendorQuestions: { label: 'Questions to ask an AI vendor', href: `${APS_GUIDES}/questions-to-ask-an-ai-vendor` },
+  verifyFromData: { label: 'Verify what the rules require, from data first', href: `${APS_GUIDES}/verify-what-the-rules-require` },
+} as const;
+
+/** A link to related reading: one of my pieces on this site, or one of the firm's guides. */
+export interface Reading {
+  label: string;
+  href: string;
+}
+
+export const readingFor = (slug: PieceSlug): Reading => ({ label: piece(slug).title, href: piecePath(slug) });
+
+/** The official pages the pieces cite, one address each, so every piece links a source the same way. */
+export const SOURCES = {
+  fnsAutomation: 'https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-automation-revised-022425.pdf',
+  ombM2521: 'https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf',
+  cmsCommunityEngagement: 'https://www.federalregister.gov/documents/2026/06/03/2026-11094/medicaid-program-community-engagement-requirement-for-certain-individuals',
+  snapQcAnnualReports: 'https://www.fns.usda.gov/snap/qc/annual-reports',
+  snapErrorTolerance: 'https://www.fns.usda.gov/snap/qc/ett',
+  snapFy2015Measurement: 'https://www.fns.usda.gov/snap/qc/per/fy-2015-measurement-issues',
+  snapFy2022Release: 'https://www.fns.usda.gov/news-item/fns-013.23',
+  snapFy2024Release: 'https://www.fns.usda.gov/newsroom/fns-0003.25',
+  snapFy2025Release: 'https://www.fna.usda.gov/newsroom/usda-0082.26',
+  snapFy2025Caper: 'https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-caper.pdf',
+  snapFy2013Rates: 'https://fns-prod.azureedge.us/sites/default/files/resource-files/2013-rates.pdf',
+  snapFy2003Rates: 'https://www.fns.usda.gov/sites/default/files/resource-files/2003-rates.pdf',
+  usc7Section2025: 'https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2025&num=0&edition=prelim',
+  pl11921: 'https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm',
+} as const;
+
+/** The CFR titles the pieces cite: SNAP rules, Medicaid rules and the federal employee selection guidelines. */
+const CFR_TITLE = { agriculture: '7', publicHealth: '42', labor: '29' } as const;
+
+/** An eCFR section, or a paragraph in it, so a link opens on the words it cites. */
+function ecfr(title: string, section: string, paragraph: string) {
+  const base = `https://www.ecfr.gov/current/title-${title}/section-${section}`;
+  return paragraph ? `${base}#p-${section}${paragraph}` : base;
+}
+
+/** cfr7('273.2', '(f)(3)') links to 7 CFR 273.2(f)(3), the SNAP rules. */
+export const cfr7 = (section: string, paragraph = '') => ecfr(CFR_TITLE.agriculture, section, paragraph);
+/** cfr42('435.952', '(c)') links to 42 CFR 435.952(c), the Medicaid rules. */
+export const cfr42 = (section: string, paragraph = '') => ecfr(CFR_TITLE.publicHealth, section, paragraph);
+/** cfr29('1607.4', '(D)') links to 29 CFR 1607.4(D), the four-fifths rule. */
+export const cfr29 = (section: string, paragraph = '') => ecfr(CFR_TITLE.labor, section, paragraph);

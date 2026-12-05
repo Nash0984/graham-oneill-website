@@ -1,4 +1,5 @@
-import { COMMITTEES, PUBLICATIONS, TALKS, type Entry } from '@/data/writing';
+import { Link } from 'wouter';
+import { AI_AND_BENEFITS, COMMITTEES, PUBLICATIONS, TALKS, type Entry } from '@/data/writing';
 import { Reveal } from '@/components/motion';
 import { LinkLabelWithArrow } from '@/components/link-label-with-arrow';
 
@@ -7,7 +8,9 @@ function EntryList({ items, id }: { items: Entry[]; id: string }) {
     <ul className="plain-list entries">
       {items.map((e, i) => (
         <Reveal as="li" key={e.title} delay={i * 60} data-testid={`entry-${id}-${i}`}>
-          {e.href ? (
+          {e.href?.startsWith('/') ? (
+            <Link className="entry-title" href={e.href}>{e.title}</Link>
+          ) : e.href ? (
             <a className="entry-title" href={e.href}>
               <LinkLabelWithArrow label={e.title} size={16} />
             </a>
@@ -30,6 +33,7 @@ function EntryList({ items, id }: { items: Entry[]; id: string }) {
 }
 
 const SECTIONS = [
+  { id: 'ai-and-benefits', title: 'AI and benefits', items: AI_AND_BENEFITS },
   { id: 'publications', title: 'Publications and contributions', items: PUBLICATIONS },
   { id: 'committees', title: 'Advisory committees and boards', items: COMMITTEES },
   { id: 'talks', title: 'Talks and media', items: TALKS },
@@ -43,7 +47,7 @@ export default function Writing() {
         <h1>Writing and service</h1>
         <p className="lede">
           I write and speak about how public programs reach the people they serve, from free tax preparation to benefits and tax policy.
-          Start with the publications to see what I wrote, edited or contributed to, or browse my advisory work,
+          Start with my pieces on AI and benefits, then see what I wrote, edited or contributed to, my advisory work,
           talks and interviews. Each entry identifies my role.
         </p>
       </header>

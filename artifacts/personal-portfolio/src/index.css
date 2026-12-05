@@ -191,6 +191,9 @@ p, li { max-width: var(--measure); }
 .resume-source { display: block; margin-top: .15rem; color: var(--muted); font-size: var(--text-sm); }
 .nowrap { white-space: nowrap; }
 .case-source { max-width: none; margin: 1rem 0 0; padding-top: .85rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: var(--text-sm); }
+.case-reading { max-width: none; margin: 1rem 0 0; padding-top: .85rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: var(--text-sm); }
+.case-source + .case-reading { margin-top: .45rem; padding-top: 0; border-top: 0; }
+.case-reading > span:first-child { margin-right: .35rem; color: var(--text); font-weight: 700; }
 .ext { display: inline; vertical-align: -.2em; margin-left: .15rem; }
 .lead { margin-top: 3rem; }
 .lead h2 { margin-bottom: 1rem; }
@@ -322,8 +325,9 @@ p, li { max-width: var(--measure); }
 .tools-item h2 a:hover { color: var(--link); }
 .tools-item p { margin: 0; max-width: var(--measure-narrow); }
 .tools-for { color: var(--muted); font-size: var(--text-md); }
-.tools-for span { font-weight: 700; color: var(--text); }
+.tools-for > span { font-weight: 700; color: var(--text); }
 .tools-item .tools-action { margin-top: .6rem; }
+.tools-blueprint { margin: 1.6rem 0 0; }
 .tools-more { max-width: 48rem; }
 .tools-recording { margin: 1rem 0 0; }
 .tools-item .tool-video-note { margin-top: .5rem; }

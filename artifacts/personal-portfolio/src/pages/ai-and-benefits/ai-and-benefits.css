@@ -1,0 +1,35 @@
+/* The AI and benefits pieces under Writing: one readable column, tables that stack on a phone. */
+.piece .page-head .eyebrow a { color: inherit; text-decoration: none; }
+.piece .page-head .eyebrow a:hover { text-decoration: underline; }
+.piece-meta { max-width: none; margin-top: 1rem; font-size: var(--text-sm); }
+.piece-body { max-width: none; }
+.piece-body h2 { margin: 2.4rem 0 .8rem; font-size: clamp(1.4rem, 3vw, 1.75rem); }
+.piece-body > p, .piece-body > ol, .piece-body > ul { margin: 0 0 1rem; }
+.piece-body ol, .piece-body ul { padding-left: 1.3rem; }
+.piece-body li + li { margin-top: .45rem; }
+.piece-body blockquote { margin: 1.2rem 0; padding: .9rem 1.2rem; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; }
+.piece-body blockquote p { margin: 0; font-family: var(--serif); font-size: var(--text-lg); line-height: 1.5; }
+.piece-body blockquote footer { margin-top: .5rem; color: var(--muted); font-size: var(--text-sm); }
+.piece-note { color: var(--muted); font-size: var(--text-sm); }
+.piece-sources li { font-size: var(--text-md); }
+
+/* Text keeps the reading width (p, li); a table uses the page width. On a phone each row becomes a labeled block. */
+.piece-table { width: 100%; margin: 1.2rem 0; border-collapse: collapse; background: var(--surface); font-size: var(--text-md); line-height: 1.45; }
+.piece-table caption { padding: 0 0 .6rem; color: var(--muted); font-size: var(--text-sm); text-align: left; }
+.piece-table th, .piece-table td { padding: .7rem .8rem; border: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.piece-table thead th { background: var(--surface-2); font-size: var(--text-sm); }
+.piece-table tbody th { font-weight: 700; }
+@media (max-width: 760px) {
+  .piece-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .piece-table, .piece-table caption, .piece-table tbody, .piece-table tr, .piece-table th, .piece-table td { display: block; width: 100%; }
+  .piece-table { background: transparent; }
+  .piece-table tr { margin-bottom: .9rem; overflow: hidden; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
+  .piece-table th, .piece-table td { border: 0; border-top: 1px solid var(--rule); }
+  .piece-table tbody th { border-top: 0; background: var(--surface-2); }
+  .piece-table td::before { content: attr(data-label); display: block; margin-bottom: .15rem; color: var(--muted); font-size: var(--text-sm); font-weight: 700; }
+}
+
+.piece-more { margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); }
+.piece-more h2 { margin: 0 0 .6rem; font-size: var(--text-lg); }
+.piece-more ul { list-style: none; margin: 0; padding: 0; }
+.piece-more li { display: flex; min-height: 2.75rem; align-items: center; }

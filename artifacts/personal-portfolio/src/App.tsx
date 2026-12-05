@@ -20,6 +20,11 @@ const BenefitsByImmigrationStatus = lazy(() => import('@/pages/benefits-by-immig
 const SnapMedicalExemptionFormChecker = lazy(() => import('@/pages/snap-medical-exemption-form-checker'));
 // The glossary carries its engine and 142 terms with their sources, so it also loads in its own chunk.
 const PlainLanguagePublicBenefitsGlossary = lazy(() => import('@/pages/plain-language-public-benefits-glossary'));
+// The AI and benefits pieces under Writing each load in their own small chunk.
+const WhereAiTouchesABenefitsCase = lazy(() => import('@/pages/ai-and-benefits/where-ai-touches-a-benefits-case'));
+const FiveQuestionsBeforeAnAiTool = lazy(() => import('@/pages/ai-and-benefits/five-questions-before-an-ai-tool-touches-a-benefits-case'));
+const MissingIsNotNo = lazy(() => import('@/pages/ai-and-benefits/missing-is-not-no'));
+const DidTheErrorRateMove = lazy(() => import('@/pages/ai-and-benefits/did-the-error-rate-move-or-did-the-ruler'));
 
 type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
 
@@ -32,6 +37,10 @@ const pages = {
   '/tools/snap-medical-exemption-form-checker': SnapMedicalExemptionFormChecker,
   '/tools/plain-language-public-benefits-glossary': PlainLanguagePublicBenefitsGlossary,
   '/writing': Writing,
+  '/writing/where-ai-touches-a-benefits-case': WhereAiTouchesABenefitsCase,
+  '/writing/five-questions-before-an-ai-tool-touches-a-benefits-case': FiveQuestionsBeforeAnAiTool,
+  '/writing/missing-is-not-no': MissingIsNotNo,
+  '/writing/did-the-error-rate-move-or-did-the-ruler': DidTheErrorRateMove,
   '/resume': Resume,
   '/contact': Contact,
 } satisfies Record<PublicPath, ComponentType>;

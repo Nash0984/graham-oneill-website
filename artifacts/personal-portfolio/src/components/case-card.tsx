@@ -1,4 +1,5 @@
 import { LinkLabelWithArrow } from '@/components/link-label-with-arrow';
+import { RelatedReading } from '@/components/related-reading';
 import type { CaseStudy } from '@/data/cases';
 
 /** Case numbers show as two digits: 01, 02 and so on. */
@@ -49,6 +50,7 @@ export function CaseCard({ c, index }: { c: CaseStudy; index: number }) {
             Source: <a href={c.source.href} data-testid={`link-source-${c.id}`}><LinkLabelWithArrow label={c.source.label} /></a>
           </p>
         )}
+        {c.reading && <RelatedReading items={c.reading} className="case-reading" testId={`reading-${c.id}`} />}
       </article>
     </li>
   );

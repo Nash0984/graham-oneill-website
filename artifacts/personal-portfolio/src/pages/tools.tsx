@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { Link } from 'wouter';
 import { ArrowUpRight } from 'lucide-react';
 import { QcPlatformVideos } from './qc-platform-videos';
+import { RelatedReading } from '@/components/related-reading';
+import { APS_GUIDE, piece, piecePath, readingFor, type Reading } from '@/data/ai-and-benefits-pieces';
 import './tools.css';
 
 const POLICY_MANUAL = 'https://tax-benefits-policy-system.onrender.com';
@@ -121,6 +123,24 @@ const TOOLS: Tool[] = [
   },
 ];
 
+/**
+ * Related reading under each tool: my pieces, and the firm's guides that the same tool lists on the Applied
+ * Policy Systems site, so the two Tools pages point to the same reading.
+ */
+const READING = new Map<string, Reading[]>([
+  ['tool-screening', [APS_GUIDE.verifyFromData]],
+  ['tool-form-checker', [readingFor('missing-is-not-no'), APS_GUIDE.verifyFromData]],
+  ['tool-policy-manual', [readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'), APS_GUIDE.guardrails]],
+  ['tool-qc-review', [
+    readingFor('did-the-error-rate-move-or-did-the-ruler'),
+    readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'),
+    APS_GUIDE.guardrails,
+    APS_GUIDE.accessMetrics,
+  ]],
+]);
+
+const BLUEPRINT = piece('where-ai-touches-a-benefits-case');
+
 function ToolLink({ tool, className, testId, children }: { tool: Tool; className?: string; testId?: string; children: ReactNode }) {
   if (tool.external) return <a className={className} href={tool.href} data-testid={testId}>{children}</a>;
   return <Link className={className} href={tool.href} data-testid={testId}>{children}</Link>;
@@ -145,6 +165,7 @@ export default function Tools() {
             <p className="tools-purpose">{tool.purpose}</p>
             <p className="tools-for"><span>For</span> {tool.forWhom}</p>
             <p className="tools-for"><span>Where</span> {tool.where}</p>
+            {READING.has(tool.id) && <RelatedReading items={READING.get(tool.id)!} className="tools-for" testId={`reading-${tool.id}`} />}
             <p className="tools-action">
               <ToolLink tool={tool} className="button" testId={tool.testId}>
                 {tool.action}
@@ -155,6 +176,10 @@ export default function Tools() {
           </li>
         ))}
       </ul>
+      <p className="tools-blueprint">
+        To see where each tool fits in one SNAP or Medicaid case, from application to quality control, read{' '}
+        <Link href={piecePath('where-ai-touches-a-benefits-case')} data-testid="link-tools-blueprint">{BLUEPRINT.title}</Link>.
+      </p>
     </>
   );
 }
