@@ -158,13 +158,13 @@ export const CLAIMS = {
     "Director, Office of Benefits Access, Family Investment Administration",
     { formats: { short: "Director, Office of Benefits Access" } },
   ),
-  "career.prosperity-range": ownerClaim("career.prosperity-range", "Jan 2022–Aug 2024", {
+  "career.prosperity-range": ownerClaim("career.prosperity-range", "Jan 2022–Jul 2024", {
     formats: { years: "2022 to 2024" },
   }),
   "career.prosperity-company": ownerClaim("career.prosperity-company", "Prosperity Now"),
   "career.prosperity-title": ownerClaim(
     "career.prosperity-title",
-    "Tax Policy Strategist, Taxpayer Opportunity Network",
+    "Tax Policy Strategist",
   ),
   "career.cwf-range": ownerClaim("career.cwf-range", "Oct 2018–Dec 2021", {
     formats: { years: "2018 to 2021" },

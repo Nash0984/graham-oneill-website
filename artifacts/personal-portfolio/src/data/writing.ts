@@ -81,7 +81,7 @@ export const COMMITTEES: Entry[] = [
   {
     title: 'Taxpayer Opportunity Network',
     href: 'https://web.archive.org/web/20221111220606/https://prosperitynow.org/get-involved/taxpayer-opportunity-network',
-    meta: `Steering committee, January 2021 to January 2022 · Director at Prosperity Now, ${claimText('career.prosperity-range', 'years')} · Owner and operator since Prosperity Now stepped back from it`,
+    meta: `Steering committee member until January 2022 · Tax Policy Strategist at Prosperity Now, leading the network, ${claimText('career.prosperity-range', 'years')} · Owner and operator since Prosperity Now stepped back from it`,
   },
   {
     title: 'Free Tax Preparation Roundtable',

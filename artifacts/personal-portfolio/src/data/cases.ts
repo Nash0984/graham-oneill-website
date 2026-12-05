@@ -127,7 +127,7 @@ export const CASES: CaseStudy[] = [
     title: 'Free tax sites in the national conversation',
     figure: {
       num: claimText('career.practitioner-network'),
-      label: 'free tax practitioners in the Taxpayer Opportunity Network, which I directed',
+      label: 'free tax practitioners in the Taxpayer Opportunity Network, which I led at Prosperity Now',
     },
     context: 'The people who run free tax sites know what breaks for filers, but they rarely sit where tax rules get made.',
     did: [
