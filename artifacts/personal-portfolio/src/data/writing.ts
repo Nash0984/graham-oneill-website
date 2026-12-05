@@ -135,7 +135,7 @@ export const TALKS: Entry[] = [
   },
   {
     title: 'Code for America’s media voice for virtual VITA, 2020 to 2021',
-    meta: 'Local television interviews in five cities on filing free tax returns online',
+    meta: 'Local interviews in five cities on filing free tax returns online',
   },
   {
     title: 'Business Wire, August 4, 2020',
