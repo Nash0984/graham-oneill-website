@@ -122,7 +122,11 @@ export const TALKS: Entry[] = [
     href: 'https://www.inquirer.com/life/child-tax-credit-american-rescue-plan-irs-taxpayers-childhood-poverty-20210721.html',
     meta: 'Quoted on the Child Tax Credit for people who don’t usually file a return',
   },
-  { title: 'KYW Newsradio, July 15, 2021', meta: 'Interview on the expanded Child Tax Credit' },
+  {
+    title: 'KYW Newsradio, July 15, 2021',
+    href: 'https://www.audacy.com/kywnewsradio/news/national/checks-go-to-parents-as-expanded-child-tax-credit-kicks-in',
+    meta: 'Interview on the expanded Child Tax Credit',
+  },
   {
     title: 'Pennsylvania Capital-Star, June 28, 2021',
     href: 'https://penncapital-star.com/government-politics/with-thousands-eligible-philly-mayor-kenney-schools-chief-hite-urge-city-parents-to-claim-child-tax-credit',
@@ -136,6 +140,11 @@ export const TALKS: Entry[] = [
   {
     title: 'Code for America’s media voice for virtual VITA, 2020 to 2021',
     meta: 'Local interviews in five cities on filing free tax returns online',
+    extra: {
+      prefix: ' · For example, ',
+      label: 'Northeast Times, April 28, 2020',
+      href: 'https://northeasttimes.com/2020/04/28/free-virtual-tax-preparation-available/',
+    },
   },
   {
     title: 'Business Wire, August 4, 2020',
