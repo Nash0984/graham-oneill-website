@@ -3,7 +3,7 @@ import { Link } from 'wouter';
 import { ArrowUpRight } from 'lucide-react';
 import { QcPlatformVideos } from './qc-platform-videos';
 import { RelatedReading } from '@/components/related-reading';
-import { APS_GUIDE, piece, piecePath, readingFor, type Reading } from '@/data/ai-and-benefits-pieces';
+import { APS_GUIDE, article, articlePath, readingFor, type Reading } from '@/data/articles';
 import './tools.css';
 
 const POLICY_MANUAL = 'https://tax-benefits-policy-system.onrender.com';
@@ -124,7 +124,7 @@ const TOOLS: Tool[] = [
 ];
 
 /**
- * Related reading under each tool: my pieces, and the firm's guides that the same tool lists on the Applied
+ * Related reading under each tool: my articles, and the firm's guides that the same tool lists on the Applied
  * Policy Systems site, so the two Tools pages point to the same reading.
  */
 const READING = new Map<string, Reading[]>([
@@ -139,7 +139,7 @@ const READING = new Map<string, Reading[]>([
   ]],
 ]);
 
-const BLUEPRINT = piece('where-ai-touches-a-benefits-case');
+const BLUEPRINT = article('where-ai-touches-a-benefits-case');
 
 function ToolLink({ tool, className, testId, children }: { tool: Tool; className?: string; testId?: string; children: ReactNode }) {
   if (tool.external) return <a className={className} href={tool.href} data-testid={testId}>{children}</a>;
@@ -178,7 +178,7 @@ export default function Tools() {
       </ul>
       <p className="tools-blueprint">
         To see where each tool fits in one SNAP or Medicaid case, from application to quality control, read{' '}
-        <Link href={piecePath('where-ai-touches-a-benefits-case')} data-testid="link-tools-blueprint">{BLUEPRINT.title}</Link>.
+        <Link href={articlePath('where-ai-touches-a-benefits-case')} data-testid="link-tools-blueprint">{BLUEPRINT.title}</Link>.
       </p>
     </>
   );

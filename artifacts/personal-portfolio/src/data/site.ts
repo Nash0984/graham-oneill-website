@@ -1,5 +1,5 @@
 import { claimText } from '@workspace/website-claims';
-import { piece } from './ai-and-benefits-pieces.ts';
+import { article } from './articles.ts';
 import type { SiteMetadata } from '../../../../lib/website-metadata/page-metadata.ts';
 
 export const SITE_NAME = claimText('identity.founder-name');
@@ -10,6 +10,7 @@ export const NAV = [
   { href: '/', label: 'Home', key: 'home' },
   { href: '/work', label: 'Work', key: 'work' },
   { href: '/tools', label: 'Tools', key: 'tools' },
+  { href: '/articles', label: 'Articles', key: 'articles' },
   { href: '/writing', label: 'Writing', key: 'writing' },
   { href: '/resume', label: 'Resume', key: 'resume' },
   { href: '/contact', label: 'Contact', key: 'contact' },
@@ -56,25 +57,30 @@ export const META = {
   writing: {
     title: 'Writing and service',
     description:
-      'Read my pieces on AI and benefits, and find reports I wrote, edited or contributed to, alongside my advisory service, talks and interviews.',
+      'Find reports I wrote, edited or contributed to, alongside my advisory service, talks and interviews on public programs and tax policy.',
+  },
+  articles: {
+    title: 'Articles',
+    description:
+      'Read my articles on using AI in SNAP and Medicaid casework without costing eligible people their benefits, each dated by the work it grew out of.',
   },
   whereAiTouchesABenefitsCase: {
-    title: piece('where-ai-touches-a-benefits-case').title,
+    title: article('where-ai-touches-a-benefits-case').title,
     description:
       'Follow one SNAP or Medicaid case from application to quality control and see where AI can help at each stage, with the rule that protects access.',
   },
   fiveQuestionsBeforeAnAiTool: {
-    title: piece('five-questions-before-an-ai-tool-touches-a-benefits-case').title,
+    title: article('five-questions-before-an-ai-tool-touches-a-benefits-case').title,
     description:
       'The five questions I ask about any AI tool before it goes near an eligibility decision, each tied to the rule behind it.',
   },
   missingIsNotNo: {
-    title: piece('missing-is-not-no').title,
+    title: article('missing-is-not-no').title,
     description:
       'Why a missing record says nothing about whether someone qualifies for Medicaid or SNAP, and the design rule I build eligibility systems to.',
   },
   didTheErrorRateMove: {
-    title: piece('did-the-error-rate-move-or-did-the-ruler').title,
+    title: article('did-the-error-rate-move-or-did-the-ruler').title,
     description:
       'Why SNAP payment error rates are hard to compare across years, and how I read them now, with every rate linked to its FNS source.',
   },
@@ -110,11 +116,12 @@ export const PORTFOLIO_METADATA = {
     '/tools/benefits-by-immigration-status': withSiteTitle(META.benefitsByImmigrationStatus),
     '/tools/snap-medical-exemption-form-checker': withSiteTitle(META.snapMedicalExemptionFormChecker),
     '/tools/plain-language-public-benefits-glossary': withSiteTitle(META.plainLanguagePublicBenefitsGlossary),
+    '/articles': withSiteTitle(META.articles),
+    '/articles/where-ai-touches-a-benefits-case': withSiteTitle(META.whereAiTouchesABenefitsCase),
+    '/articles/five-questions-before-an-ai-tool-touches-a-benefits-case': withSiteTitle(META.fiveQuestionsBeforeAnAiTool),
+    '/articles/missing-is-not-no': withSiteTitle(META.missingIsNotNo),
+    '/articles/did-the-error-rate-move-or-did-the-ruler': withSiteTitle(META.didTheErrorRateMove),
     '/writing': withSiteTitle(META.writing),
-    '/writing/where-ai-touches-a-benefits-case': withSiteTitle(META.whereAiTouchesABenefitsCase),
-    '/writing/five-questions-before-an-ai-tool-touches-a-benefits-case': withSiteTitle(META.fiveQuestionsBeforeAnAiTool),
-    '/writing/missing-is-not-no': withSiteTitle(META.missingIsNotNo),
-    '/writing/did-the-error-rate-move-or-did-the-ruler': withSiteTitle(META.didTheErrorRateMove),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),
   },

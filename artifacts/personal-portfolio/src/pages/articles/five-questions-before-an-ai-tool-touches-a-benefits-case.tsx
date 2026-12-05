@@ -1,10 +1,10 @@
 import { claimText } from '@workspace/website-claims';
-import { APS_GUIDE, SOURCES, cfr7, cfr29, cfr42 } from '@/data/ai-and-benefits-pieces';
-import { Cite, PiecePage } from './piece-parts';
+import { APS_GUIDE, SOURCES, cfr7, cfr29, cfr42 } from '@/data/articles';
+import { Cite, ArticlePage } from './article-parts';
 
 export default function FiveQuestionsBeforeAnAiToolTouchesABenefitsCase() {
   return (
-    <PiecePage
+    <ArticlePage
       slug="five-questions-before-an-ai-tool-touches-a-benefits-case"
       lede={<>Before an AI tool touches a benefits case, five questions have to have clear answers.</>}
       reading={[
@@ -71,6 +71,6 @@ export default function FiveQuestionsBeforeAnAiToolTouchesABenefitsCase() {
         If a vendor or a project team can answer all five plainly, build it. If they can’t, the tool isn’t ready for
         a benefits case yet.
       </p>
-    </PiecePage>
+    </ArticlePage>
   );
 }

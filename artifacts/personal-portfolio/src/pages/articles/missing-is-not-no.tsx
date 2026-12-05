@@ -1,10 +1,10 @@
 import { Link } from 'wouter';
-import { APS_GUIDE, SOURCES, cfr7, cfr42 } from '@/data/ai-and-benefits-pieces';
-import { Cite, PiecePage, PieceTable } from './piece-parts';
+import { APS_GUIDE, SOURCES, cfr7, cfr42 } from '@/data/articles';
+import { Cite, ArticlePage, ArticleTable } from './article-parts';
 
 export default function MissingIsNotNo() {
   return (
-    <PiecePage
+    <ArticlePage
       slug="missing-is-not-no"
       lede={
         <>
@@ -62,7 +62,7 @@ export default function MissingIsNotNo() {
 
       <h2>The rule I design to</h2>
       <p>Every check has three outcomes. Only one of them moves straight ahead.</p>
-      <PieceTable
+      <ArticleTable
         caption="What a system does with each of the three things the data can show"
         headers={['What the data shows', 'What the system does']}
         rows={[
@@ -98,6 +98,6 @@ export default function MissingIsNotNo() {
           (<Cite href={cfr7('273.2', '(f)(5)(i)')}>7 CFR 273.2(f)(5)(i)</Cite>).
         </li>
       </ul>
-    </PiecePage>
+    </ArticlePage>
   );
 }
