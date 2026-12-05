@@ -1,5 +1,5 @@
 import { claimText } from '@workspace/website-claims';
-import { APS_GUIDE, SOURCES, cfr7, cfr29, cfr42, readingFor } from '@/data/ai-and-benefits-pieces';
+import { APS_GUIDE, SOURCES, cfr7, cfr29, cfr42 } from '@/data/ai-and-benefits-pieces';
 import { Cite, PiecePage } from './piece-parts';
 
 export default function FiveQuestionsBeforeAnAiToolTouchesABenefitsCase() {
@@ -8,7 +8,6 @@ export default function FiveQuestionsBeforeAnAiToolTouchesABenefitsCase() {
       slug="five-questions-before-an-ai-tool-touches-a-benefits-case"
       lede={<>Before an AI tool touches a benefits case, five questions have to have clear answers.</>}
       reading={[
-        readingFor('where-ai-touches-a-benefits-case'),
         APS_GUIDE.guardrails,
         APS_GUIDE.vendorQuestions,
       ]}

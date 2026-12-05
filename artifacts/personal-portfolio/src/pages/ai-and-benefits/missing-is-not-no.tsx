@@ -1,5 +1,5 @@
 import { Link } from 'wouter';
-import { APS_GUIDE, SOURCES, cfr7, cfr42, readingFor } from '@/data/ai-and-benefits-pieces';
+import { APS_GUIDE, SOURCES, cfr7, cfr42 } from '@/data/ai-and-benefits-pieces';
 import { Cite, PiecePage, PieceTable } from './piece-parts';
 
 export default function MissingIsNotNo() {
@@ -15,7 +15,6 @@ export default function MissingIsNotNo() {
       }
       reading={[
         { label: 'Medical exemption form checker', href: '/tools/snap-medical-exemption-form-checker' },
-        readingFor('where-ai-touches-a-benefits-case'),
         APS_GUIDE.verifyFromData,
       ]}
       sources={[

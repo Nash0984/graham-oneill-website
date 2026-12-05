@@ -43,7 +43,7 @@ export function PiecePage({ slug, lede, sources, reading, children }: {
   /** The answer, first: what the piece tells the reader. */
   lede: ReactNode;
   sources: ReactNode[];
-  /** The firm's guides and my tools that go further on the same subject. */
+  /** The firm's guides and my tools that go further on the same subject. The other pieces are listed below it. */
   reading?: readonly Reading[];
   children: ReactNode;
 }) {

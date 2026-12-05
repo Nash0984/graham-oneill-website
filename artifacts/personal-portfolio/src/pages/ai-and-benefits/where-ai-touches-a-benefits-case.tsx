@@ -1,5 +1,5 @@
 import { Link } from 'wouter';
-import { APS_GUIDE, SOURCES, cfr7, cfr29, cfr42, readingFor } from '@/data/ai-and-benefits-pieces';
+import { APS_GUIDE, SOURCES, cfr7, cfr29, cfr42 } from '@/data/ai-and-benefits-pieces';
 import { Cite, PiecePage, PieceTable } from './piece-parts';
 
 const STAGES = [
@@ -99,8 +99,6 @@ export default function WhereAiTouchesABenefitsCase() {
         </>
       }
       reading={[
-        readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'),
-        readingFor('missing-is-not-no'),
         APS_GUIDE.guardrails,
         APS_GUIDE.verifyFromData,
       ]}
