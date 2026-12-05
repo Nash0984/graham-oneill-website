@@ -17,7 +17,7 @@ import { saveVideo, startRecording } from './recording.mjs';
 import { sourceHashes } from './freshness.mjs';
 import { video as screening } from './tax-credits-and-benefits-screening.mjs';
 import { video as immigration } from './benefits-by-immigration-status.mjs';
-import { video as formChecker } from './snap-medical-exemption-form-checker.mjs';
+import { video as formChecker } from './medical-exemption-form-checker.mjs';
 import { video as glossary } from './plain-language-public-benefits-glossary.mjs';
 
 export const VIDEOS = [screening, immigration, formChecker, glossary];

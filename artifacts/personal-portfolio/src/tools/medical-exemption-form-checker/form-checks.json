@@ -21,6 +21,10 @@
       "label": "42 CFR 435.557(f)",
       "url": "https://www.ecfr.gov/current/title-42/section-435.557"
     },
+    "frailRuling": {
+      "label": "Massachusetts v. Oz, No. 26-12962 (D. Mass. Oct. 29, 2026)",
+      "url": "https://www.govinfo.gov/app/details/USCOURTS-mad-1_26-cv-12962"
+    },
     "excludedRule": {
       "label": "42 CFR 435.554",
       "url": "https://www.ecfr.gov/current/title-42/section-435.554"
@@ -323,8 +327,8 @@
       "programs": [
         "medicaid"
       ],
-      "rule": "A person is medically frail or has special medical needs if a \"physical, mental, or other behavioral health condition significantly impairs the individual's ability to comply with the community engagement requirement\" and the person is blind or disabled, has a substance use disorder, has a disabling mental disorder, has a physical, intellectual, or developmental disability that significantly impairs one or more activities of daily living, or has a serious or complex medical condition.",
-      "plain": "A person with a serious health problem may not have to meet Medicaid's work rule. The problem must limit their work a lot. They must also be in one of five groups, such as having a disabling mental disorder. A substance use disorder does not count after 5 years of recovery.",
+      "rule": "A person is medically frail or has special medical needs if the person is blind or disabled, has a substance use disorder, has a disabling mental disorder, has a physical, intellectual, or developmental disability that significantly impairs one or more activities of daily living, or has a serious or complex medical condition. The rule also asked that the condition \"significantly impairs the individual's ability to comply with the community engagement requirement.\" A federal court set that part aside on October 29, 2026, in Massachusetts v. Oz.",
+      "plain": "A person with a serious health problem may not have to meet Medicaid's work rule. They must be in one of five groups, such as having a disabling mental disorder. They do not have to show that the problem limits their work. A substance use disorder does not count after 5 years of recovery.",
       "ask": {
         "question": "How does the form ask about medical frailty?",
         "hint": "Look for the five groups, a list of diagnoses, or questions about job tasks.",
@@ -332,9 +336,15 @@
         "answers": [
           {
             "id": "groups",
-            "label": "It asks whether the person is in one of the five groups and whether the condition limits meeting the work rule",
+            "label": "It asks only whether the person is in one of the five groups",
             "status": "follows",
-            "finding": "The form asks about the five groups and about the limit on meeting the work rule."
+            "finding": "The form asks whether the person is in one of the five groups. Being in one is enough."
+          },
+          {
+            "id": "groups-and-limits",
+            "label": "It asks about the five groups and also whether the condition limits meeting the work rule",
+            "status": "asks-more",
+            "finding": "The form also asks whether the condition limits meeting the work rule. A federal court set that test aside on October 29, 2026. Being in one of the five groups is enough."
           },
           {
             "id": "list",
@@ -345,8 +355,8 @@
           {
             "id": "tasks",
             "label": "It asks about job tasks, such as how long the person can sit, stand or lift",
-            "status": "mixed",
-            "finding": "The form asks about job tasks. The federal definition has two parts: a condition that significantly limits meeting the work rule, and one of the five groups. Check that the form asks for both."
+            "status": "asks-more",
+            "finding": "The form asks about job tasks. The definition asks only whether the person is in one of the five groups, not what work they can do."
           },
           {
             "id": "unsure",
@@ -415,7 +425,7 @@
       "Not sure"
     ],
     "conditionHint": "You may describe the condition or limits. A diagnosis is not required.",
-    "frailQuestion": "Only if the person also needs a Medicaid answer. Does the person have any of these, and does it make it hard to meet Medicaid's work rule?",
+    "frailQuestion": "Only if the person also needs a Medicaid answer. Does the person have any of these?",
     "frailCategories": [
       "Blind or disabled (as defined in section 1614 of the Social Security Act)",
       "A substance use disorder, unless the person has been in recovery for 5 or more years",
@@ -458,9 +468,8 @@
       },
       {
         "field": "Medicaid line, optional",
-        "reason": "One visit can answer both programs. The five categories come from the statute, which says \"including,\" so its list is not complete. Medicaid's rule also asks that the condition significantly limits the person's ability to meet the work rule.",
-        "source": "frailRule",
-        "detail": "(c)(5)"
+        "reason": "One visit can answer both programs. The five categories come from the statute, which says \"including,\" so its list is not complete. Being in one of them is enough. A federal court set aside the rule's added test of whether the condition limits meeting the work rule.",
+        "source": "frailRuling"
       },
       {
         "field": "Who is signing",
@@ -740,7 +749,7 @@
     "intro": "A letter with the same answer can meet the rules. Fill it in here, then print it. Nothing you type is sent. Ask the agency whether it takes a letter.",
     "greeting": "To the agency:",
     "snap": "In my professional judgment, {name} is physically or mentally unfit for employment.",
-    "medicaid": "In my professional judgment, {name} is medically frail or otherwise has special medical needs. The condition significantly impairs the person's ability to meet the Medicaid work rule. The person is in {groups}.",
+    "medicaid": "In my professional judgment, {name} is medically frail or otherwise has special medical needs. The person is in {groups}.",
     "duration": "I expect this to last: {duration}.",
     "note": "Condition or limits (a diagnosis is not required): {note}",
     "closing": "Signed,",

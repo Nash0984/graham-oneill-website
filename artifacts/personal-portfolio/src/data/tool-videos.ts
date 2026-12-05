@@ -17,8 +17,8 @@ export const TOOL_VIDEOS = {
     shows:
       'From the Tools page, "Look up a card" opens the tool, a green card is picked and its category code IR1 is typed from the sample card. The answer lists the federal programs the person can get, then changes when Pennsylvania is picked as where they live. The SNAP row opens to show the rule and its primary sources.',
   },
-  'snap-medical-exemption-form-checker': {
-    file: 'snap-medical-exemption-form-checker',
+  'medical-exemption-form-checker': {
+    file: 'medical-exemption-form-checker',
     seconds: 82,
     shows:
       'From the Tools page, "Do I need a form?" shows the ways the federal rules skip a medical form. Then a sample form is checked against the SNAP and Medicaid rules, 8 questions in all: who can sign, a diagnosis, what the doctor or nurse decides, clear cases, agency records first, a medical records release, how it asks about medical frailty and a way to ask when a condition is not on a list. The review gives one line for each program, opens what the rule says about a diagnosis, with its source, and ends on the model form and a short letter a provider can sign.',

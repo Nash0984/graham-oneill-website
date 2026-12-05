@@ -401,7 +401,7 @@ test('every page names its menu tab, marks it current, and titles the browser ta
     ['/tools', 'Tools'],
     ['/tools/tax-credits-and-benefits-screening', 'Tools'],
     ['/tools/benefits-by-immigration-status', 'Tools'],
-    ['/tools/snap-medical-exemption-form-checker', 'Tools'],
+    ['/tools/medical-exemption-form-checker', 'Tools'],
     ['/tools/plain-language-public-benefits-glossary', 'Tools'],
     ['/writing', 'Writing'],
     ['/articles', 'Articles'],
@@ -790,7 +790,7 @@ test('the medical exemption form checker checks a form against the Medicaid rule
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   try {
-    await page.goto(`${baseURL}/tools/snap-medical-exemption-form-checker`);
+    await page.goto(`${baseURL}/tools/medical-exemption-form-checker`);
     assert.match(await page.locator('h1').first().innerText(), /^Medical exemption form checker$/);
     assert.match(await page.locator('.lede').innerText(), /federal work rules for the Supplemental Nutrition Assistance Program \(SNAP\) and Medicaid/);
     await page.getByTestId('button-start').click();
@@ -814,7 +814,7 @@ test('the medical exemption form checker checks a form against the Medicaid rule
     await page.getByTestId('answer-program-both').check();
     await page.getByTestId('button-continue').click();
     await page.waitForURL(/\?step=signers$/);
-    await page.goto(`${baseURL}/tools/snap-medical-exemption-form-checker?step=review`);
+    await page.goto(`${baseURL}/tools/medical-exemption-form-checker?step=review`);
     await page.getByTestId('text-answer').waitFor();
     const summary = await page.locator('.checker-summary').allInnerTexts();
     assert.ok(summary.some((line) => /^SNAP: /.test(line)), 'a SNAP line');
@@ -830,7 +830,7 @@ test('the medical exemption form checker answers Do I need a form? and builds a 
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   try {
-    await page.goto(`${baseURL}/tools/snap-medical-exemption-form-checker?step=need`);
+    await page.goto(`${baseURL}/tools/medical-exemption-form-checker?step=need`);
     await page.getByRole('heading', { name: 'Do I need a form?' }).waitFor();
     assert.match(await page.getByTestId('need-result').innerText(), /Nothing is ticked/);
     await page.getByTestId('need-snap-obvious').check();
@@ -882,7 +882,7 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
     await page.keyboard.press('Enter');
   };
   try {
-    await page.goto(`${baseURL}/tools/snap-medical-exemption-form-checker`);
+    await page.goto(`${baseURL}/tools/medical-exemption-form-checker`);
     await page.getByTestId('button-start').waitFor();
     assert.equal(await page.locator('[data-testid^="card-audience-"]').count(), 4, 'four kinds of visitor each get a question');
     await page.getByTestId('button-start').focus();
@@ -969,7 +969,7 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
     const pdf = await page.pdf({ format: 'Letter' });
     assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length, 1, 'the form prints on one Letter page');
     await page.emulateMedia({ media: 'screen' });
-    const offline = await page.request.get(`${baseURL}/downloads/snap-medical-exemption-form-checker.html`);
+    const offline = await page.request.get(`${baseURL}/downloads/medical-exemption-form-checker.html`);
     assert.equal(offline.status(), 200);
     assert.doesNotMatch(await offline.text(), /<script/i);
     assert.deepEqual(errors, []);

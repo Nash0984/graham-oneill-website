@@ -35,7 +35,7 @@ test('every page title fits in 75 characters', () => {
 });
 
 test('the offline form checker description fits in 160 characters', () => {
-  const source = readFileSync(new URL('../src/tools/snap-medical-exemption-form-checker/offline-page.ts', import.meta.url), 'utf8');
+  const source = readFileSync(new URL('../src/tools/medical-exemption-form-checker/offline-page.ts', import.meta.url), 'utf8');
   const description = /<meta name="description" content="([^"]*)">/.exec(source)?.[1];
   assert.ok(description, 'the offline page has a description');
   assert.ok(description.length <= MAX_DESCRIPTION_LENGTH, `offline page: ${description.length}`);
