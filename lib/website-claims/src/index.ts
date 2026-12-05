@@ -232,8 +232,6 @@ export const CLAIMS = {
     formats: { digits: "from 2 to 4" },
     reviewedAt: "2026-11-24",
   }),
-  "career.direct-file-committees": ownerClaim("career.direct-file-committees", "both", {
-  }),
   "career.vita-petition": ownerClaim("career.vita-petition", "$45 million", {
     numericValue: 45000000,
   }),

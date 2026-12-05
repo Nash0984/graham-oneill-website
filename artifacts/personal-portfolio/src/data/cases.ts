@@ -123,7 +123,7 @@ export const CASES: CaseStudy[] = [
     context: 'The people who run free tax sites know what breaks for filers, but they rarely sit where tax rules get made.',
     did: [
       'I was the only nonprofit represented at the IRS’s monthly National Public Liaison meeting.',
-      `I sat on ${claimText('career.direct-file-committees')} national stakeholder committees for IRS Direct File. In June 2023 I brought together United Way, Code for America, ideas42 and others for the IRS Direct File briefing.`,
+      'I brought together United Way, Code for America, ideas42 and others for the IRS Direct File briefing in June 2023.',
       `I led the sign-on letters asking Congress for ${claimText('career.vita-petition')} in VITA funding.`,
       `I joined the IRS Electronic Tax Administration Advisory Committee in ${claimText('career.etac-start')}.`,
     ],
