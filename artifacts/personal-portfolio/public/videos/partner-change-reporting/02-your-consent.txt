@@ -1,24 +1,18 @@
 Choose who can send your information
 
-Organizations such as employers and training programs can send the agency your work hours. They can do this only if you say yes. This page is where you decide.
+Employers and training programs can send the agency your work hours, but only if you say yes. This page is where you decide.
 
-A staff member checked who you are and gave you a one-time code. Enter your case number and your code.
+A staff member checked who you are and gave you a one-time code. Enter your case number and code, then select Continue.
 
-Select Continue.
-
-Read this before you decide. Organizations see only what they send and whether the agency accepted it. They are not told which benefits you get.
-
-Saying no does not change your benefits. Your yes lasts until the date you pick, and you can stop it at any time.
+Read this first. Organizations see only what they send and whether it was accepted. Saying no does not change your benefits.
 
 Here are the organizations that can send your information now, each with an end date.
 
-Suppose you want to stop sharing with Harbor Adult Education. Select Stop sharing next to its name.
+To stop sharing with Harbor Adult Education, select Stop sharing next to its name.
 
-The page confirms it. Harbor Adult Education can no longer send reports on your case.
+The page confirms it. That organization can no longer send reports on your case.
 
-You can say yes again later. Choose the organization, and choose how long the yes lasts. Here it is six months.
-
-Select Yes, they may send my information.
+You can say yes again later. Choose the organization and how long it lasts, then select Yes. Here it is six months.
 
 The page shows the date the yes ends. You can change this again at any time.
 

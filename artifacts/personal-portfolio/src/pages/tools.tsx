@@ -111,7 +111,7 @@ const TOOLS: Tool[] = [
     testId: 'link-tool-partner-change-reporting-run',
     answers: 'Whether an organization\'s report of a person\'s work hours or exemption can count for SNAP or Medicaid, with each check it passed or failed, in order.',
     purpose: 'H.R. 1 puts more people under SNAP and Medicaid work rules, and many earn their hours at job programs and community groups. This lets those groups send the hours to the agency directly, only with the person\'s yes, so the person doesn\'t carry proof back and forth and staff get a signed record they can check later.',
-    forWhom: 'Employers, training programs and community organizations that report hours, and the agency staff who review them',
+    forWhom: 'Employers, training programs and community organizations that report hours, the agency staff who review them, and the people whose hours they report',
     where: OWN_SITE,
     more: (
       <>
