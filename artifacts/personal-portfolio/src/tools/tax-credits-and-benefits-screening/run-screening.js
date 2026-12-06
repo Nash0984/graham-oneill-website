@@ -4,7 +4,7 @@
 // screen asks qc_platform's calc(), copied unchanged into ../rules-engine/qc-platform, with the federal
 // figures for the 48 States and DC, and shows its worksheet lines with the sources in snap-sources.json.
 import { calc } from '../rules-engine/qc-platform/server/domain/calc.ts';
-import { loadQcRuleSet } from '../rules-engine/qc-platform-rules.js';
+import { loadSnapWorksheetRuleSet } from '../rules-engine/qc-platform-snap-worksheet-rules.js';
 import RULES from './federal-tax-rules-2026.json' with { type: 'json' };
 import SNAP_SOURCES from './snap-sources.json' with { type: 'json' };
 import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY } from './sample-family.js';
@@ -149,7 +149,7 @@ export function taxReturn(input) {
   };
 }
 
-const SNAP_RULES = loadQcRuleSet();
+const SNAP_RULES = loadSnapWorksheetRuleSet();
 const SNAP_CONTEXT = { rules: SNAP_RULES, scope: { jurisdiction: 'US', rulesInForceOn: SAMPLE_FAMILY.screeningRulesOn } };
 const S = SNAP_SOURCES;
 
