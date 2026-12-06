@@ -205,6 +205,20 @@ test('Tools lists the Tax and Benefits Policy System at its public address and s
   assert.match(META.tools.description, /look up tax and benefit rules with their sources/);
 });
 
+test('Tools lists partner change reporting at its public address and names no JAWN', () => {
+  // Dec 6, 2026: Graham asked to add partner change reporting to both sites ("Add it to both sites").
+  // The app runs on Render; the repository is private, so Tools links the running app and never the repo.
+  const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
+  assert.match(tools, /const PARTNER_REPORTING = 'https:\/\/partner-change-reporting\.onrender\.com';/);
+  assert.match(tools, /name: 'Partner change reporting',/);
+  assert.match(tools, /testId: 'link-tool-partner-change-reporting-run'/);
+  assert.match(tools, /The staff screens need an account/);
+  assert.doesNotMatch(tools, /github\.com\/Nash0984\/partner-change-reporting|vercel\.app/);
+  assert.doesNotMatch(tools, /\bJAWN\b|\btenant\b/i);
+  const blueprint = readFileSync(new URL('../src/pages/articles/where-ai-touches-a-benefits-case.tsx', import.meta.url), 'utf8');
+  assert.match(blueprint, /<li>Report changes and renew: partner change reporting<\/li>/);
+});
+
 test('Tools gives every tool a plain purpose line, and the form checker centers on the least paperwork', () => {
   // Dec 5, 2026: Graham asked that each tool on Tools say what problem it solves and how it lowers the burden,
   // starting with the medical exemption form checker.
