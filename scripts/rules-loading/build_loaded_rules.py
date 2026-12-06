@@ -58,6 +58,8 @@ def ascii_text(value: object) -> str:
     s = re.sub(r'Sec\.\s*Sec\.', 'Secs.', s)
     s = re.sub(r'[ \t]+', ' ', s)
     s = s.replace('tenantId', 'jurisdictionId')
+    # Rules name no other project's variables (Graham, 2026-12-06).
+    s = re.sub(r'\s*Closes Direction A coverage gap for [a-z-]+ variable [a-z_]+\.', '', s, flags=re.I)
     return s.strip()
 
 
