@@ -407,11 +407,10 @@ test('every page names its menu tab, marks it current, and titles the browser ta
     ['/tools/medical-exemption-form-checker', 'Tools'],
     ['/tools/plain-language-public-benefits-glossary', 'Tools'],
     ['/writing', 'Writing'],
-    ['/articles', 'Articles'],
-    ['/articles/where-ai-touches-a-benefits-case', 'Articles'],
-    ['/articles/five-questions-before-an-ai-tool-touches-a-benefits-case', 'Articles'],
-    ['/articles/missing-is-not-no', 'Articles'],
-    ['/articles/did-the-error-rate-move-or-did-the-ruler', 'Articles'],
+    ['/articles/where-ai-touches-a-benefits-case', 'Writing'],
+    ['/articles/five-questions-before-an-ai-tool-touches-a-benefits-case', 'Writing'],
+    ['/articles/missing-is-not-no', 'Writing'],
+    ['/articles/did-the-error-rate-move-or-did-the-ruler', 'Writing'],
     ['/resume', 'Resume'],
     ['/contact', 'Contact'],
   ];
@@ -1048,6 +1047,27 @@ test('an AI and benefits piece reads on a phone and Work and Tools link to it', 
     assert.equal(await page.getByTestId('reading-tool-qc-review').getByRole('link').count(), 4);
     await page.getByTestId('link-tools-blueprint').click();
     await page.getByRole('heading', { level: 1, name: 'Where AI touches a benefits case' }).waitFor();
+  } finally {
+    await page.close();
+  }
+});
+
+// Dec 6, 2026: the articles are the first section of Writing. The old list address lands on that section, and an
+// article's eyebrow leads back to it.
+test('the old Articles address opens the Articles section of Writing, and each article leads back to it', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  try {
+    await page.goto(`${baseURL}/articles`);
+    await page.getByRole('heading', { level: 2, name: 'Articles' }).waitFor();
+    const url = new URL(page.url());
+    assert.equal(`${url.pathname}${url.hash}`, '/writing#articles');
+    assert.equal(await page.locator('#site-nav a[aria-current="page"]').textContent(), 'Writing');
+    assert.equal(await page.locator('#articles ~ ul > li').count(), 4);
+    await page.getByRole('link', { name: 'Missing is not no' }).click();
+    await page.getByRole('heading', { level: 1, name: 'Missing is not no' }).waitFor();
+    await page.locator('main .eyebrow a').click();
+    await page.getByRole('heading', { level: 2, name: 'Articles' }).waitFor();
+    assert.equal(new URL(page.url()).hash, '#articles');
   } finally {
     await page.close();
   }

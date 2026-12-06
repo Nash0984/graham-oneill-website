@@ -208,6 +208,7 @@ p, li { max-width: var(--measure); }
 .jump .count { font-size: var(--text-xs); color: var(--muted); }
 .entry-section { margin: 3rem 0; }
 .entry-section h2 { padding-bottom: .7rem; border-bottom: 2px solid var(--accent); }
+.entry-section-intro { max-width: var(--measure-narrow); color: var(--muted); }
 /* The heading's rule already opens the list, so the first item drops its own top rule. */
 .entry-section .plain-list > li:first-child, .resume-section .resume-roles > li:first-child, .articles-list > li:first-child { border-top: 0; }
 .articles-list .meta { max-width: none; }

@@ -46,9 +46,9 @@ export default function Contact() {
         </p>
       </div>
 
-      <h2>What I can help with</h2>
+      <h2>Who I work with</h2>
       <p>
-        The work suits agencies, nonprofits, funders and product teams that plan and run public programs and the partnerships behind
+        I work with agencies, nonprofits, funders and product teams that plan and run public programs and the partnerships behind
         them.
       </p>
     </>

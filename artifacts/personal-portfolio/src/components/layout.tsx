@@ -3,10 +3,11 @@ import { Link, useLocation } from 'wouter';
 import { EMAIL, LINKEDIN, NAV, SITE_NAME } from '@/data/site';
 import { useFragmentScroll } from '@/hooks/use-fragment-scroll';
 
-/** A tab is current on its own page and on pages under it. */
+/** A tab is current on its own page, on pages under it, and on pages under any other address it covers. */
 function isCurrent(item: (typeof NAV)[number], location: string) {
   if (item.href === '/') return location === '/' || location === '';
-  return location === item.href || location.startsWith(item.href + '/');
+  const covered: readonly string[] = 'also' in item ? item.also : [];
+  return [item.href, ...covered].some((href) => location === href || location.startsWith(href + '/'));
 }
 
 export function Layout({ children }: { children: ReactNode }) {

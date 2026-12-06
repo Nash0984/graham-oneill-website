@@ -10,8 +10,9 @@ export const NAV = [
   { href: '/', label: 'Home', key: 'home' },
   { href: '/work', label: 'Work', key: 'work' },
   { href: '/tools', label: 'Tools', key: 'tools' },
-  { href: '/articles', label: 'Articles', key: 'articles' },
-  { href: '/writing', label: 'Writing', key: 'writing' },
+  // Dec 6, 2026: Graham asked that everything he has written sit in one tab, so the articles are a section of
+  // Writing and the Writing tab stays current on each article's own page under /articles.
+  { href: '/writing', label: 'Writing', key: 'writing', also: ['/articles'] },
   { href: '/resume', label: 'Resume', key: 'resume' },
   { href: '/contact', label: 'Contact', key: 'contact' },
 ] as const;
@@ -57,12 +58,7 @@ export const META = {
   writing: {
     title: 'Writing and service',
     description:
-      'Reports I wrote, edited or contributed to, plus advisory service, talks and interviews on public programs and tax policy.',
-  },
-  articles: {
-    title: 'Articles',
-    description:
-      'Read my articles on using AI in SNAP and Medicaid casework without costing eligible people their benefits, each dated by the work it grew out of.',
+      'My articles on AI in benefits casework, the reports I wrote, edited or contributed to, and my advisory service, talks and interviews.',
   },
   whereAiTouchesABenefitsCase: {
     title: article('where-ai-touches-a-benefits-case').title,
@@ -92,11 +88,11 @@ export const META = {
   contact: {
     title: 'Get in touch',
     description:
-      'Email me about a role, a partnership or a question about public programs.',
+      'Email me about a program leadership role, a partnership or a question about the work.',
   },
   notFound: {
     title: 'Page not found',
-    description: 'The page you asked for is not on this site. Go to the home page or use the menu.',
+    description: 'The page you asked for is not on this site. Start at the home page or see selected work.',
   },
 } as const;
 
@@ -116,7 +112,6 @@ export const PORTFOLIO_METADATA = {
     '/tools/benefits-by-immigration-status': withSiteTitle(META.benefitsByImmigrationStatus),
     '/tools/medical-exemption-form-checker': withSiteTitle(META.medicalExemptionFormChecker),
     '/tools/plain-language-public-benefits-glossary': withSiteTitle(META.plainLanguagePublicBenefitsGlossary),
-    '/articles': withSiteTitle(META.articles),
     '/articles/where-ai-touches-a-benefits-case': withSiteTitle(META.whereAiTouchesABenefitsCase),
     '/articles/five-questions-before-an-ai-tool-touches-a-benefits-case': withSiteTitle(META.fiveQuestionsBeforeAnAiTool),
     '/articles/missing-is-not-no': withSiteTitle(META.missingIsNotNo),

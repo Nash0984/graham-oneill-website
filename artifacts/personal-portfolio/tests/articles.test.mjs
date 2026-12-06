@@ -35,16 +35,22 @@ test('each article has its own page, route, link preview and sitemap entry, and 
   }
 });
 
-// Dec 5, 2026: Graham asked twice that the articles not be jammed into Writing, which records outside
-// publications and service ("it's creating Frankenstein's"), and that each carry the date of the work behind it.
-// They're a different kind of item, so they get their own menu tab and page; Writing is back as it was.
-test('the articles have their own page in the menu, Writing is unchanged, and each is dated by its own work', () => {
-  assert.deepEqual(NAV.map(({ href }) => href), ['/', '/work', '/tools', '/articles', '/writing', '/resume', '/contact']);
-  const articlesPage = read('../src/pages/articles.tsx');
-  assert.match(articlesPage, /<h1>Articles<\/h1>/);
-  assert.match(articlesPage, /Each article grows out of earlier work, dated below/);
+// Dec 5, 2026: Graham asked that each article carry the date of the work behind it.
+// Dec 6, 2026: he asked that everything he has written sit in one place ("we can't have things that I've written
+// in two sections"), so the articles are the first section of Writing, with no tab of their own. Each article keeps
+// its own address, the Writing tab stays current on it, and the old list address lands on the section.
+test('the articles are the first section of Writing, with no tab of their own, and each is dated by its own work', () => {
+  assert.deepEqual(NAV.map(({ href }) => href), ['/', '/work', '/tools', '/writing', '/resume', '/contact']);
+  assert.deepEqual(NAV.find(({ key }) => key === 'writing').also, ['/articles']);
   const writing = read('../src/pages/writing.tsx');
-  assert.doesNotMatch(writing, /AI and benefits|ai-and-benefits|articles/i);
+  assert.ok(writing.indexOf("id: 'articles'") < writing.indexOf("id: 'publications'"), 'Articles is the first section');
+  assert.match(writing, /<ArticleList \/>/);
+  assert.equal(PORTFOLIO_METADATA.pages['/articles'], undefined, 'the old list page has no metadata of its own');
+  const redirects = read('../public/_redirects');
+  assert.match(redirects, /^\/articles \/writing#articles 301$/m);
+  assert.match(redirects, /^\/articles\/ \/writing#articles 301$/m);
+  assert.doesNotMatch(read('../public/sitemap.xml'), /<loc>https:\/\/grahamoneill\.com\/articles<\/loc>/);
+  assert.match(read('../src/pages/articles/article-parts.tsx'), /<Link href="\/writing#articles">Writing<\/Link>/);
   assert.ok([...PUBLICATIONS, ...COMMITTEES, ...TALKS].every(({ href }) => !href?.startsWith('/articles')));
   assert.deepEqual(ARTICLES.map(({ basedOn }) => basedOn.date), ['December 2025', 'October 2026', 'December 2025', 'May 2026']);
   assert.doesNotMatch(JSON.stringify(ARTICLES), /December 2026/);

@@ -1,8 +1,7 @@
 /**
- * My articles on AI and benefits. The Articles page lists them in this order; each page lives in
- * src/pages/articles under its slug, at /articles/<slug>. They have their own page because they're my own
- * writing published here, a different kind of item from the Writing page's record of outside publications,
- * committees and talks. The Applied Policy Systems site keeps the firm's own guides on the same subject and
+ * My articles on AI and benefits. The Articles section of Writing lists them in this order; each page lives in
+ * src/pages/articles under its slug, at /articles/<slug>. Since Dec 6, 2026 they sit with the rest of my writing,
+ * as the first section of the Writing page; /articles itself redirects there. The Applied Policy Systems site keeps the firm's own guides on the same subject and
  * doesn't link to these articles, since that site says less about me. These pages link to its guides, so each
  * text lives on one site and its facts can't drift.
  */
@@ -12,9 +11,9 @@ export interface Article {
   /** Page address under /articles. Kept stable so links keep working; the old /writing addresses redirect. */
   slug: string;
   title: string;
-  /** What kind of article it is, as the Articles page says it. */
+  /** What kind of article it is, as the Articles section of Writing says it. */
   kind: string;
-  /** One sentence on the Articles page: what the reader gets. */
+  /** One sentence in the Articles section of Writing: what the reader gets. */
   summary: string;
   /**
    * When the work behind the article was first written, and what that work was. Articles and the page show this

@@ -1,11 +1,10 @@
 import { lazy, Suspense, type ComponentType, type ReactNode } from 'react';
-import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
+import { Redirect, Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Layout } from '@/components/layout';
 import Home from '@/pages/home';
 import Work from '@/pages/work';
 import Writing from '@/pages/writing';
-import Articles from '@/pages/articles';
 import Tools from '@/pages/tools';
 import Resume from '@/pages/resume';
 import Contact from '@/pages/contact';
@@ -37,7 +36,6 @@ const pages = {
   '/tools/benefits-by-immigration-status': BenefitsByImmigrationStatus,
   '/tools/medical-exemption-form-checker': MedicalExemptionFormChecker,
   '/tools/plain-language-public-benefits-glossary': PlainLanguagePublicBenefitsGlossary,
-  '/articles': Articles,
   '/articles/where-ai-touches-a-benefits-case': WhereAiTouchesABenefitsCase,
   '/articles/five-questions-before-an-ai-tool-touches-a-benefits-case': FiveQuestionsBeforeAnAiTool,
   '/articles/missing-is-not-no': MissingIsNotNo,
@@ -67,6 +65,9 @@ function Router() {
                 </Route>
               ));
             })}
+            {/* The articles list is now the first section of Writing; the server sends /articles there too. */}
+            <Route path="/articles"><Redirect to="/writing#articles" replace /></Route>
+            <Route path="/articles/"><Redirect to="/writing#articles" replace /></Route>
             <Route>
               <PageMetadata path={null} />
               <NotFound />

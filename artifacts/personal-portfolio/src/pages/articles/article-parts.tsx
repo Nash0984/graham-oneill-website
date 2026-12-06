@@ -51,7 +51,7 @@ export function ArticlePage({ slug, lede, sources, reading, children }: {
   return (
     <article className="article" aria-labelledby="article-title">
       <header className="page-head">
-        <p className="eyebrow"><Link href="/articles">Articles</Link></p>
+        <p className="eyebrow"><Link href="/writing#articles">Writing</Link></p>
         <h1 id="article-title">{current.title}</h1>
         <p className="lede">{lede}</p>
         <p className="meta article-meta">

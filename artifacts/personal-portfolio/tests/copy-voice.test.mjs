@@ -76,7 +76,7 @@ test('public VITA references distinguish an acknowledgment from webinar hosting'
 
 test('the portfolio page list preserves distinct metadata descriptions', () => {
   const descriptions = Object.values(PORTFOLIO_METADATA.pages).map(({ description }) => description);
-  assert.deepEqual(descriptions, ['home', 'work', 'tools', 'taxCreditsAndBenefitsScreening', 'benefitsByImmigrationStatus', 'medicalExemptionFormChecker', 'plainLanguagePublicBenefitsGlossary', 'articles', 'whereAiTouchesABenefitsCase', 'fiveQuestionsBeforeAnAiTool', 'missingIsNotNo', 'didTheErrorRateMove', 'writing', 'resume', 'contact'].map((page) => META[page].description));
+  assert.deepEqual(descriptions, ['home', 'work', 'tools', 'taxCreditsAndBenefitsScreening', 'benefitsByImmigrationStatus', 'medicalExemptionFormChecker', 'plainLanguagePublicBenefitsGlossary', 'whereAiTouchesABenefitsCase', 'fiveQuestionsBeforeAnAiTool', 'missingIsNotNo', 'didTheErrorRateMove', 'writing', 'resume', 'contact'].map((page) => META[page].description));
   assert.equal(PORTFOLIO_METADATA.notFound.description, META.notFound.description);
 });
 
@@ -147,7 +147,7 @@ test('Work lists the case studies most recent first as one plain list', () => {
 
 test('copy uses the owner\'s words for audiences, titles and the network', () => {
   // Owner rules: "agency" or "jurisdiction", never "state" as the general idea; "product teams", not "tech teams".
-  assert.match(contact, /<h2>What I can help with<\/h2>/);
+  assert.match(contact, /<h2>Who I work with<\/h2>/);
   assert.match(contact, /agencies, nonprofits, funders and product teams/);
   const copy = JSON.stringify({ CASES, HOW_I_LEAD, home, work, contact });
   assert.doesNotMatch(copy, /\bstate (?:agencies|benefits office|cash match|approved)|tech teams|state-match|unlocked|charged with/i);
