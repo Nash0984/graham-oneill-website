@@ -88,10 +88,10 @@ test('Work examples 04, 05 and 10 link to the pieces and the firm\'s vendor guid
 test('Tools rows list the same firm guides as the Applied Policy Systems Tools page, plus my pieces', () => {
   const tools = read('../src/pages/tools.tsx');
   // The APS Tools page (apsllccode PR 137) lists: screening and the form checker, "verify what the rules require";
-  // the Tax and Benefits Policy System, guardrails; QC Platform, guardrails and access metrics.
+  // the Tax and Benefits Policy Navigator, guardrails; QC Platform, guardrails and access metrics.
   assert.match(tools, /\['tool-screening', \[APS_GUIDE\.verifyFromData\]\]/);
   assert.match(tools, /\['tool-form-checker', \[readingFor\('missing-is-not-no'\), APS_GUIDE\.verifyFromData\]\]/);
-  assert.match(tools, /\['tool-policy-system', \[readingFor\('five-questions-before-an-ai-tool-touches-a-benefits-case'\), APS_GUIDE\.guardrails\]\]/);
+  assert.match(tools, /\['tool-policy-navigator', \[readingFor\('five-questions-before-an-ai-tool-touches-a-benefits-case'\), APS_GUIDE\.guardrails\]\]/);
   assert.match(tools, /APS_GUIDE\.guardrails,\n\s+APS_GUIDE\.accessMetrics,/);
   assert.match(tools, /data-testid="link-tools-blueprint"/);
   for (const guide of Object.values(APS_GUIDE)) {
