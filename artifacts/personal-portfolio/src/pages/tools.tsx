@@ -6,7 +6,7 @@ import { RelatedReading } from '@/components/related-reading';
 import { APS_GUIDE, article, articlePath, readingFor, type Reading } from '@/data/articles';
 import './tools.css';
 
-const POLICY_MANUAL = 'https://tax-benefits-policy-system.onrender.com';
+const POLICY_SYSTEM = 'https://tax-benefits-policy-system.onrender.com';
 const QC_PLATFORM = 'https://qc.appliedpolicysystems.com';
 
 const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
@@ -27,6 +27,8 @@ type Tool = {
   where: string;
   /** Closed notes and media under the row: what to know before opening it, or its recording. */
   more?: ReactNode;
+  /** Earlier heading ids, kept so old links to /tools#old-id still land on the renamed tool. */
+  formerIds?: string[];
 };
 
 /** Every tool, one row each in the same order of parts: name, what it answers, why it helps, who it is for, where it runs and the action. */
@@ -76,12 +78,13 @@ const TOOLS: Tool[] = [
     where: IN_BROWSER,
   },
   {
-    id: 'tool-policy-manual',
-    name: 'Living Policy Manual',
-    href: POLICY_MANUAL,
+    id: 'tool-policy-system',
+    formerIds: ['tool-policy-manual'],
+    name: 'Tax and Benefits Policy System',
+    href: POLICY_SYSTEM,
     external: true,
-    action: 'Open the manual',
-    testId: 'link-tool-policy-manual-run',
+    action: 'Open the policy system',
+    testId: 'link-tool-policy-system-run',
     answers: 'Tax and benefit rules across 14 programs, each with its source\'s exact words.',
     purpose: 'Tax and benefit rules sit in different manuals and change on different dates. This keeps them in one place, dated and quoted, so staff check one source instead of several.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
@@ -89,7 +92,7 @@ const TOOLS: Tool[] = [
     more: (
       <details className="tools-tip">
         <summary>Before you open it</summary>
-        <p id="tool-policy-manual-note">
+        <p id="tool-policy-system-note">
           It checks what a household may qualify for, answers a policy question in its sources' words, looks up a
           rule, or compares two years, for federal rules and 10 jurisdictions. The public copy is read-only and runs on a free host, so the first visit after a
           quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
@@ -130,7 +133,7 @@ const TOOLS: Tool[] = [
 const READING = new Map<string, Reading[]>([
   ['tool-screening', [APS_GUIDE.verifyFromData]],
   ['tool-form-checker', [readingFor('missing-is-not-no'), APS_GUIDE.verifyFromData]],
-  ['tool-policy-manual', [readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'), APS_GUIDE.guardrails]],
+  ['tool-policy-system', [readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'), APS_GUIDE.guardrails]],
   ['tool-qc-review', [
     readingFor('did-the-error-rate-move-or-did-the-ruler'),
     readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'),
@@ -160,7 +163,7 @@ export default function Tools() {
       <ul className="tools-list" aria-label="Tools">
         {TOOLS.map((tool) => (
           <li key={tool.id} className="tools-item">
-            <h2 id={tool.id}>{tool.name}</h2>
+            <h2 id={tool.id}>{tool.formerIds?.map((formerId) => <span key={formerId} id={formerId} />)}{tool.name}</h2>
             <p>{tool.answers}</p>
             <p className="tools-purpose">{tool.purpose}</p>
             <p className="tools-for"><span>For</span> {tool.forWhom}</p>

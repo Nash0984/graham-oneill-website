@@ -57,7 +57,7 @@ Scene counts come from each video's `.vtt` file and include the opening Sign in 
 
 All 10 routes in the sitemap and the 404 page were opened in a browser on grahamoneill.com with every `<details>` section expanded. Fifteen `<video>` elements were found and nothing else: 11 on `/tools` (each with one scene-description track) and one on each of the four tool pages (no tracks). Home, Work, Writing, Resume and Contact have no videos. The only video link is the 2023 webinar on YouTube from `/writing`. Every file in `public/videos` is used by a page, so there are no unused videos.
 
-The Tools page also links two tools hosted elsewhere, the Living Policy Manual and the QC Platform itself. This site holds no videos for the Living Policy Manual.
+The Tools page also links two tools hosted elsewhere, the Tax and Benefits Policy System and the QC Platform itself. This site holds no videos for the Tax and Benefits Policy System.
 
 ## What could change
 
