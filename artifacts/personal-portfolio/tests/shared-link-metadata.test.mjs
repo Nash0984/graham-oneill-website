@@ -14,7 +14,7 @@ const sites = [
     root: fileURLToPath(new URL('..', import.meta.url)),
     name: 'Portfolio',
     metadata: PORTFOLIO_METADATA,
-    paths: ['/', '/work', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary', '/articles', '/articles/missing-is-not-no', '/writing', '/resume', '/contact'],
+    paths: ['/', '/work', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary', '/notes/missing-is-not-no', '/publications', '/resume', '/contact'],
     navigationPath: '/work',
   },
 ];

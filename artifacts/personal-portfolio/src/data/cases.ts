@@ -1,6 +1,6 @@
 import type { Accent } from './site';
 import { claimText, getClaim } from '@workspace/website-claims';
-import { APS_GUIDE, readingFor, type Reading } from './articles.ts';
+import { APS_GUIDE, readingFor, type Reading } from './notes.ts';
 
 export interface CaseStudy {
   id: string;
@@ -14,7 +14,7 @@ export interface CaseStudy {
   outcome: string;
   /** A public source, shown only when one exists. */
   source?: { label: string; href: string };
-  /** My articles, or the firm's guides, that go further on what the example is about. */
+  /** My notes, or the firm's guides, that go further on what the example is about. */
   reading?: Reading[];
 }
 

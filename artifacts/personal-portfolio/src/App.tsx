@@ -1,11 +1,10 @@
 import { lazy, Suspense, type ComponentType, type ReactNode } from 'react';
-import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
+import { Redirect, Route, Switch, useLocation, useParams, Router as WouterRouter } from 'wouter';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Layout } from '@/components/layout';
 import Home from '@/pages/home';
 import Work from '@/pages/work';
-import Writing from '@/pages/writing';
-import Articles from '@/pages/articles';
+import Publications from '@/pages/publications';
 import Tools from '@/pages/tools';
 import Resume from '@/pages/resume';
 import Contact from '@/pages/contact';
@@ -21,13 +20,27 @@ const BenefitsByImmigrationStatus = lazy(() => import('@/pages/benefits-by-immig
 const MedicalExemptionFormChecker = lazy(() => import('@/pages/medical-exemption-form-checker'));
 // The glossary carries its engine and 142 terms with their sources, so it also loads in its own chunk.
 const PlainLanguagePublicBenefitsGlossary = lazy(() => import('@/pages/plain-language-public-benefits-glossary'));
-// Each article loads in its own small chunk.
-const WhereAiTouchesABenefitsCase = lazy(() => import('@/pages/articles/where-ai-touches-a-benefits-case'));
-const FiveQuestionsBeforeAnAiTool = lazy(() => import('@/pages/articles/five-questions-before-an-ai-tool-touches-a-benefits-case'));
-const MissingIsNotNo = lazy(() => import('@/pages/articles/missing-is-not-no'));
-const DidTheErrorRateMove = lazy(() => import('@/pages/articles/did-the-error-rate-move-or-did-the-ruler'));
+// Each note loads in its own small chunk.
+const WhereAiTouchesABenefitsCase = lazy(() => import('@/pages/notes/where-ai-touches-a-benefits-case'));
+const FiveQuestionsBeforeAnAiTool = lazy(() => import('@/pages/notes/five-questions-before-an-ai-tool-touches-a-benefits-case'));
+const MissingIsNotNo = lazy(() => import('@/pages/notes/missing-is-not-no'));
+const DidTheErrorRateMove = lazy(() => import('@/pages/notes/did-the-error-rate-move-or-did-the-ruler'));
 
 type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
+
+/** Addresses retired on Dec 6, 2026, and where each now leads. */
+const OLD_ADDRESSES = [
+  ['/writing', '/publications'],
+  ['/writing/', '/publications'],
+  ['/articles', '/publications#notes'],
+  ['/articles/', '/publications#notes'],
+] as const;
+
+/** An old /articles or /writing address for a note leads to the note's own page. */
+function ToNote() {
+  const { slug } = useParams<{ slug: string }>();
+  return <Redirect to={`/notes/${slug}`} replace />;
+}
 
 const pages = {
   '/': Home,
@@ -37,12 +50,11 @@ const pages = {
   '/tools/benefits-by-immigration-status': BenefitsByImmigrationStatus,
   '/tools/medical-exemption-form-checker': MedicalExemptionFormChecker,
   '/tools/plain-language-public-benefits-glossary': PlainLanguagePublicBenefitsGlossary,
-  '/articles': Articles,
-  '/articles/where-ai-touches-a-benefits-case': WhereAiTouchesABenefitsCase,
-  '/articles/five-questions-before-an-ai-tool-touches-a-benefits-case': FiveQuestionsBeforeAnAiTool,
-  '/articles/missing-is-not-no': MissingIsNotNo,
-  '/articles/did-the-error-rate-move-or-did-the-ruler': DidTheErrorRateMove,
-  '/writing': Writing,
+  '/notes/where-ai-touches-a-benefits-case': WhereAiTouchesABenefitsCase,
+  '/notes/five-questions-before-an-ai-tool-touches-a-benefits-case': FiveQuestionsBeforeAnAiTool,
+  '/notes/missing-is-not-no': MissingIsNotNo,
+  '/notes/did-the-error-rate-move-or-did-the-ruler': DidTheErrorRateMove,
+  '/publications': Publications,
   '/resume': Resume,
   '/contact': Contact,
 } satisfies Record<PublicPath, ComponentType>;
@@ -67,6 +79,14 @@ function Router() {
                 </Route>
               ));
             })}
+            {/* Dec 6, 2026: Writing became Publications and the articles became notes. The server redirects these
+                old addresses too; these routes cover the same moves inside the app. */}
+            {OLD_ADDRESSES.map(([from, to]) => (
+              <Route key={from} path={from}><Redirect to={to} replace /></Route>
+            ))}
+            {['/articles/:slug', '/articles/:slug/', '/writing/:slug', '/writing/:slug/'].map((from) => (
+              <Route key={from} path={from}><ToNote /></Route>
+            ))}
             <Route>
               <PageMetadata path={null} />
               <NotFound />

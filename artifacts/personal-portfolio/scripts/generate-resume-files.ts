@@ -198,8 +198,23 @@ function renderPdf(
   }
 
   y += spacing.sectionGap;
-  y = sectionHeading(doc, "Education, certification and service", y);
-  for (const item of [...data.education, ...data.service]) {
+  y = sectionHeading(doc, "Education and certification", y);
+  for (const item of data.education) {
+    y = writeWrapped(
+      doc,
+      item,
+      MARGIN,
+      y,
+      CONTENT_W,
+      8.4,
+      spacing.lineHeight - 0.2,
+    );
+  }
+
+  // Dec 6, 2026: the web Resume lists the boards under their own heading, so the downloads do too.
+  y += spacing.sectionGap;
+  y = sectionHeading(doc, "Boards and committees", y);
+  for (const item of data.service) {
     y = writeWrapped(
       doc,
       item,
@@ -293,8 +308,12 @@ function makeDocx(data: Omit<ResumeData, "spacing">, spacing: ResumeSpacing) {
       para([text(skill)], { after: 1 }),
     );
   }
-  children.push(heading("Education, certification and service"));
-  for (const item of [...data.education, ...data.service]) {
+  children.push(heading("Education and certification"));
+  for (const item of data.education) {
+    children.push(para([text(item, { size: ptToHalfPt(8.4) })], { after: 1 }));
+  }
+  children.push(heading("Boards and committees"));
+  for (const item of data.service) {
     children.push(para([text(item, { size: ptToHalfPt(8.4) })], { after: 1 }));
   }
 

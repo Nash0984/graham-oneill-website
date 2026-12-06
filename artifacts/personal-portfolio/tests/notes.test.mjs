@@ -1,0 +1,126 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { APS_GUIDE, NOTES, notePath } from '../src/data/notes.ts';
+import { CASES } from '../src/data/cases.ts';
+import { PUBLICATIONS, TALKS } from '../src/data/publications.ts';
+import { BOARDS } from '../src/data/boards.ts';
+import { NAV } from '../src/data/site.ts';
+import { META, PORTFOLIO_METADATA } from '../src/data/site.ts';
+
+const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+const noteSource = (slug) => read(`../src/pages/notes/${slug}.tsx`);
+
+// Dec 5, 2026: Graham approved one plan for both sites. These four notes live here; the firm's four guides
+// live on the Applied Policy Systems site. These pages link to those guides; the APS site doesn't link back.
+test('each note has its own page, route, link preview and sitemap entry, and old addresses redirect', () => {
+  const app = read('../src/App.tsx');
+  const sitemap = read('../public/sitemap.xml');
+  assert.deepEqual(NOTES.map(({ slug }) => slug), [
+    'where-ai-touches-a-benefits-case',
+    'five-questions-before-an-ai-tool-touches-a-benefits-case',
+    'missing-is-not-no',
+    'did-the-error-rate-move-or-did-the-ruler',
+  ]);
+  for (const { slug, title } of NOTES) {
+    const path = notePath(slug);
+    assert.match(app, new RegExp(`'${path}': `), `${path} is routed`);
+    assert.match(sitemap, new RegExp(`<loc>https://grahamoneill.com${path}</loc>`), `${path} is in the sitemap`);
+    assert.equal(PORTFOLIO_METADATA.pages[path].title, `${title} | Graham O'Neill`);
+    assert.match(noteSource(slug), new RegExp(`slug="${slug}"`), `${slug} page renders its own piece`);
+  }
+  assert.ok(Object.values(META).filter(({ title }) => NOTES.some((p) => p.title === title)).length === NOTES.length);
+  const redirects = read('../public/_redirects');
+  for (const { slug } of NOTES) {
+    for (const old of ['writing', 'articles']) {
+      assert.match(redirects, new RegExp(`^/${old}/${slug} /notes/${slug} 301$`, 'm'), `/${old}/${slug} redirects`);
+      assert.match(redirects, new RegExp(`^/${old}/${slug}/ /notes/${slug} 301$`, 'm'), `/${old}/${slug}/ redirects`);
+    }
+  }
+});
+
+// Dec 5, 2026: Graham asked that each note carry the date of the work behind it.
+// Dec 6, 2026: he asked that his own writing not sit in two tabs, then that work others published stay apart from
+// what he wrote here ("things that are published versus things that I've just written"), with no tab or heading
+// called Articles or Writing. He tapped Build it on one Publications tab: Published by others, Talks and media, and
+// Notes on this site. The boards moved to Resume, so each appears on one page.
+test('Publications keeps published work apart from notes, the boards are on Resume, and each note is dated by its own work', () => {
+  assert.deepEqual(NAV.map(({ href }) => href), ['/', '/work', '/tools', '/publications', '/resume', '/contact']);
+  assert.deepEqual(NAV.find(({ key }) => key === 'publications').also, ['/notes']);
+  assert.doesNotMatch(JSON.stringify(NAV), /Articles|Writing/);
+  const page = read('../src/pages/publications.tsx');
+  assert.match(page, /<h1>Publications, talks and notes<\/h1>/);
+  const order = ["id: 'published'", "id: 'talks'", "id: 'notes'"].map((id) => page.indexOf(id));
+  assert.ok(order.every((at, index) => at > 0 && (index === 0 || at > order[index - 1])), 'published, talks, then notes');
+  assert.match(page, /title: 'Published by others'/);
+  assert.match(page, /title: 'Notes on this site'/);
+  assert.doesNotMatch(page, /BOARDS|COMMITTEES|Articles|>Writing</);
+  const resume = read('../src/pages/resume.tsx');
+  assert.match(resume, /<EntryList items=\{BOARDS\} id="boards" \/>/);
+  assert.doesNotMatch(resume, /resume\.service/, 'the boards show once on Resume, from one list');
+  assert.deepEqual(BOARDS.map(({ title }) => title), [
+    'IRS Electronic Tax Administration Advisory Committee',
+    'National Taxpayers Union Foundation, Taxpayers First advisory board',
+    'New Kensington Community Development Corporation',
+  ]);
+  for (const old of ['/articles', '/writing']) assert.equal(PORTFOLIO_METADATA.pages[old], undefined);
+  const redirects = read('../public/_redirects');
+  assert.match(redirects, /^\/writing \/publications 301$/m);
+  assert.match(redirects, /^\/writing\/ \/publications 301$/m);
+  assert.match(redirects, /^\/articles \/publications#notes 301$/m);
+  assert.match(redirects, /^\/articles\/ \/publications#notes 301$/m);
+  assert.doesNotMatch(read('../public/sitemap.xml'), /grahamoneill\.com\/(?:articles|writing)/);
+  assert.match(read('../src/pages/notes/note-parts.tsx'), /<Link href="\/publications#notes">Publications<\/Link>/);
+  assert.ok([...PUBLICATIONS, ...BOARDS, ...TALKS].every(({ href }) => !href?.startsWith('/')));
+  assert.deepEqual(NOTES.map(({ basedOn }) => basedOn.date), ['December 2025', 'October 2026', 'December 2025', 'May 2026']);
+  assert.doesNotMatch(JSON.stringify(NOTES), /December 2026/);
+});
+
+test('every piece cites primary sources over HTTPS and keeps the site rules', () => {
+  for (const { slug } of NOTES) {
+    const source = noteSource(slug);
+    assert.match(source, /sources=\{\[/, `${slug} lists its sources`);
+    // Primary sources only: eCFR, the U.S. Code and the agencies' own pages, never a secondary copy of the law.
+    assert.doesNotMatch(source, /law\.cornell\.edu|http:\/\//, `${slug} links a secondary or insecure copy`);
+    assert.doesNotMatch(source, /Maryland|synthetic|\bdemos?\b|[\u2014\u2013]/i, `${slug} breaks a site rule`);
+    assert.doesNotMatch(source, /@[\w-]+\.\w+/, `${slug} names an email address`);
+  }
+  const data = read('../src/data/notes.ts');
+  for (const [, url] of data.matchAll(/'(https?:\/\/[^']+)'/g)) assert.ok(url.startsWith('https://'), url);
+  for (const [, url] of data.matchAll(/`(https?:\/\/[^`$]+)/g)) assert.ok(url.startsWith('https://'), url);
+});
+
+test('Missing is not no keeps CMS\'s words apart from my design rule', () => {
+  const source = noteSource('missing-is-not-no');
+  assert.match(source, /may not be used to determine ineligibility for the\s+exclusion based on medical frailty/);
+  assert.match(source, /It's preamble text, not a line in the regulation\s+itself\. Everything past this point is my design rule, not a CMS requirement\./);
+});
+
+test('Work examples 04, 05 and 10 link to the pieces and the firm\'s vendor guide', () => {
+  const reading = (id) => CASES.find((c) => c.id === id).reading.map(({ href }) => href);
+  assert.equal(CASES.findIndex((c) => c.id === 'payment-accuracy'), 3);
+  assert.equal(CASES.findIndex((c) => c.id === 'ai-rules'), 4);
+  assert.equal(CASES.findIndex((c) => c.id === 'yei'), 9);
+  assert.deepEqual(reading('payment-accuracy'), [notePath('did-the-error-rate-move-or-did-the-ruler')]);
+  assert.deepEqual(reading('ai-rules'), [
+    notePath('where-ai-touches-a-benefits-case'),
+    notePath('five-questions-before-an-ai-tool-touches-a-benefits-case'),
+    notePath('missing-is-not-no'),
+  ]);
+  assert.deepEqual(reading('yei'), [APS_GUIDE.vendorQuestions.href]);
+  assert.equal(CASES.filter((c) => c.reading).length, 3);
+});
+
+test('Tools rows list the same firm guides as the Applied Policy Systems Tools page, plus my pieces', () => {
+  const tools = read('../src/pages/tools.tsx');
+  // The APS Tools page (apsllccode PR 137) lists: screening and the form checker, "verify what the rules require";
+  // the Tax and Benefits Policy Navigator, guardrails; QC Platform, guardrails and access metrics.
+  assert.match(tools, /\['tool-screening', \[APS_GUIDE\.verifyFromData\]\]/);
+  assert.match(tools, /\['tool-form-checker', \[readingFor\('missing-is-not-no'\), APS_GUIDE\.verifyFromData\]\]/);
+  assert.match(tools, /\['tool-policy-navigator', \[readingFor\('five-questions-before-an-ai-tool-touches-a-benefits-case'\), APS_GUIDE\.guardrails\]\]/);
+  assert.match(tools, /APS_GUIDE\.guardrails,\n\s+APS_GUIDE\.accessMetrics,/);
+  assert.match(tools, /data-testid="link-tools-blueprint"/);
+  for (const guide of Object.values(APS_GUIDE)) {
+    assert.ok(guide.href.startsWith('https://appliedpolicysystems.com/guides/'), guide.href);
+  }
+});

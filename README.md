@@ -6,7 +6,7 @@ This repository builds grahamoneill.com, Graham O’Neill’s personal site. Clo
 
 | Location | What it holds |
 | --- | --- |
-| `artifacts/personal-portfolio/` | The live site: work examples, software atlas, writing, Resume downloads and contact |
+| `artifacts/personal-portfolio/` | The live site: work examples, tools, publications and notes, Resume downloads and contact |
 | `lib/website-claims/` | Career dates, titles and outcome figures the site reads, with their sources |
 | `lib/website-metadata/` | Page titles, descriptions and link-preview tags |
 | `scripts/` | Node runtime guard, license and citation checks, test guards, release smoke test |

@@ -1,5 +1,5 @@
-import { APS_GUIDE, SOURCES, cfr7 } from '@/data/articles';
-import { Cite, ArticlePage, ArticleTable } from './article-parts';
+import { APS_GUIDE, SOURCES, cfr7 } from '@/data/notes';
+import { Cite, NotePage, NoteTable } from './note-parts';
 
 /** National SNAP payment error rates and the error tolerance threshold for each year, newest first. */
 const RATES = [
@@ -15,7 +15,7 @@ const RATES = [
 
 export default function DidTheErrorRateMoveOrDidTheRuler() {
   return (
-    <ArticlePage
+    <NotePage
       slug="did-the-error-rate-move-or-did-the-ruler"
       lede={
         <>
@@ -42,7 +42,7 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
         </>,
       ]}
     >
-      <ArticleTable
+      <NoteTable
         caption="National SNAP payment error rate and the threshold below which an error isn't counted, by fiscal year"
         headers={['Fiscal year', 'National payment error rate', 'Errors counted only above']}
         rows={RATES}
@@ -94,6 +94,6 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
         rate and the case and procedural error rate get read together. Before calling anything a trend, I check what
         changed in how it was measured.
       </p>
-    </ArticlePage>
+    </NotePage>
   );
 }

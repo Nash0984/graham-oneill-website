@@ -1,10 +1,10 @@
 import { Fragment } from 'react';
 import { Link } from 'wouter';
 import { LinkLabelWithArrow } from '@/components/link-label-with-arrow';
-import type { Reading } from '@/data/articles';
+import type { Reading } from '@/data/notes';
 
 /**
- * One line of related reading under a Work example or a tool. My articles open on this site; the firm's guides
+ * One line of related reading under a Work example or a tool. My notes open on this site; the firm's guides
  * open on the Applied Policy Systems site and carry the outward arrow.
  */
 export function RelatedReading({ items, className, testId }: { items: readonly Reading[]; className?: string; testId?: string }) {
