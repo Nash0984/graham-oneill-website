@@ -74,6 +74,12 @@ test('100% of the poverty guideline differs for households of 6, 7 and 8', () =>
   assert.deepEqual([at(6), at(7), at(8)], [369667, 417000, 464333]);
 });
 
+test('rules that had no end date still resolve after the newest published year', () => {
+  const rules = loadRuleSetWithLoadedRules();
+  assert.equal(valueOn(rules, 'workbook.constants.ssi_individual_benefit_rate.us', '2027-10-01'), 994);
+  assert.equal(valueOn(rules, 'workbook.zen_decision_table.gross_hh1.us', '2027-10-01'), 172900);
+});
+
 test('SSI federal benefit rate changes in January, inside the fiscal year', () => {
   const rules = loadRuleSetWithLoadedRules();
   const id = 'workbook.fiscal_year_config.fy2026.ssi_federalbenefitrate.us';

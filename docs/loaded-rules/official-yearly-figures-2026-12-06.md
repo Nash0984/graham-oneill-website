@@ -35,7 +35,7 @@ The figures and quotes are in `scripts/rules-loading/official-yearly-figures-202
 
 1. **SNAP years run October to September.** Poverty guideline rows in the SNAP quality control table use the guidelines of the calendar year before the fiscal year ends, as SNAP does: FY2027 uses the 2026 guidelines.
 2. **The quality control table keeps its own method:** the annual guideline times the percent, divided by 12, to the cent ($1,695.42 for 130% of one person in FY2026). FNS rounds its own table up to whole dollars ($1,696).
-3. **Each version ends with its year.** A date after the last published year finds no version, so a stale figure is never used silently.
+3. **The newest version stays open** where the workbook row had no end date, so the engine still finds the rule after the year ends. When the next year's figure is added, the build ends it the day before. Rules scoped to one year keep their own dates.
 
 ## Left for a later batch
 

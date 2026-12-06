@@ -178,8 +178,7 @@
       "status": "active",
       "title": "EITC AGI Income Ceiling (IRC Sec. 32(b)(2)(A)) - 3+ Children Single Filer, tax year 2026",
       "effective": {
-        "from": "2026-01-01",
-        "to": "2026-12-31"
+        "from": "2026-01-01"
       },
       "expr": {
         "op": "le",
@@ -266,8 +265,7 @@
       "status": "active",
       "title": "EITC Maximum Credit - 3 or More Qualifying Children (IRC Sec. 32(b)(1); Rev. Proc. 2025-32), tax year 2026",
       "effective": {
-        "from": "2026-01-01",
-        "to": "2026-12-31"
+        "from": "2026-01-01"
       },
       "expr": {
         "op": "le",
@@ -6469,8 +6467,7 @@
       "status": "active",
       "title": "EITC investment income limit, tax year 2026 ($12,200)",
       "effective": {
-        "from": "2026-01-01",
-        "to": "2026-12-31"
+        "from": "2026-01-01"
       },
       "value": 12200,
       "source": {

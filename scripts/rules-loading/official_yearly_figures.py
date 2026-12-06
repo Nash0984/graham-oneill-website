@@ -367,13 +367,17 @@ def apply_official_yearly_figures(records: list[dict]) -> list[dict]:
     while i < len(records):
         r = records[i]
         group = [x for x in records if x['id'] == r['id'] and x['jurisdiction'] == r['jurisdiction']]
-        if len(group) != 1 or already_done(group):
+        if len(group) != 1 or already_done(group):  # a rule with several versions is not in this batch
             i += 1
             continue
         new = plan(r)
         if not new:
             i += 1
             continue
+        if 'to' not in r['effective']:
+            # The workbook row had no end, so the newest version has none either: it stays in force until a newer
+            # year is added, and build_loaded_rules.py then ends it the day before that year starts.
+            new[-1]['effective'].pop('to', None)
         records[i:i + 1] = new
         changed.append({'id': r['id'], 'program': r['program'], 'before': shown(r), 'before_dates': r['effective'],
                         'versions': [{'effective': x['effective'], 'value': x.get('value'), 'title': x['title']} for x in new]})

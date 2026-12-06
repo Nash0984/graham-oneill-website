@@ -1063,8 +1063,7 @@
       "status": "active",
       "title": "A student under age 22 regularly attending school may exclude up to $2,410 per month of earned income, with an annual maximum of $9,730 (2026)",
       "effective": {
-        "from": "2026-01-01",
-        "to": "2026-12-31"
+        "from": "2026-01-01"
       },
       "expr": {
         "op": "or",
@@ -1518,8 +1517,7 @@
       "status": "active",
       "title": "The federal benefit rate (FBR) is the maximum SSI payment: $994/month for an individual and $1,491/month for an eligible couple (2026 rates)",
       "effective": {
-        "from": "2026-01-01",
-        "to": "2026-12-31"
+        "from": "2026-01-01"
       },
       "expr": {
         "op": "eq",
@@ -3402,8 +3400,7 @@
       "status": "active",
       "title": "SSI federal benefit rate, individual, monthly, 2026 ($994)",
       "effective": {
-        "from": "2026-01-01",
-        "to": "2026-12-31"
+        "from": "2026-01-01"
       },
       "value": 994,
       "source": {
@@ -3501,8 +3498,7 @@
       "status": "active",
       "title": "SSI federal benefit rate, couple, monthly, 2026 ($1,491)",
       "effective": {
-        "from": "2026-01-01",
-        "to": "2026-12-31"
+        "from": "2026-01-01"
       },
       "value": 1491,
       "source": {
@@ -3600,8 +3596,7 @@
       "status": "active",
       "title": "SSI student earned income exclusion, monthly limit, 2026 ($2,410)",
       "effective": {
-        "from": "2026-01-01",
-        "to": "2026-12-31"
+        "from": "2026-01-01"
       },
       "value": 2410,
       "source": {
@@ -3699,8 +3694,7 @@
       "status": "active",
       "title": "SSI student earned income exclusion, annual limit, 2026 ($9,730)",
       "effective": {
-        "from": "2026-01-01",
-        "to": "2026-12-31"
+        "from": "2026-01-01"
       },
       "value": 9730,
       "source": {
@@ -4290,8 +4284,7 @@
       "status": "active",
       "title": "SSI federal benefit rate, individual, monthly, 2026 ($994)",
       "effective": {
-        "from": "2026-01-01",
-        "to": "2026-12-31"
+        "from": "2026-01-01"
       },
       "value": 99400,
       "source": {
