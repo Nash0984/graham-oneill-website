@@ -33,3 +33,18 @@ test('the 20% earned income deduction cites 7 CFR 273.9(d)(2)', () => {
   const rule = QC_RULE_RECORDS.find((r) => r.id === 'snap.param.earned_ded_pct');
   assert.match(rule.source.citation, /^7 CFR 273\.9\(d\)\(2\);/);
 });
+
+test('the screening page\'s SNAP rule set answers the same as the full rule set', async () => {
+  const { loadSnapWorksheetRuleSet } = await import('../src/tools/rules-engine/qc-platform-snap-worksheet-rules.js');
+  const { evaluate } = await import(`${ENGINE}evaluate.ts`);
+  const full = loadQcRuleSet();
+  const snapOnly = loadSnapWorksheetRuleSet();
+  const scope = { jurisdiction: 'US', rulesInForceOn: '2026-12-06' };
+  const parameters = QC_RULE_FILES['snap.json'].rules.filter((r) => r.kind === 'parameter').map((r) => r.id);
+  assert.ok(parameters.length > 20);
+  for (const id of new Set(parameters)) {
+    let expected;
+    try { expected = evaluate(full, {}, scope, [id]).values[id]; } catch { continue; }
+    assert.deepEqual(evaluate(snapOnly, {}, scope, [id]).values[id], expected, id);
+  }
+});

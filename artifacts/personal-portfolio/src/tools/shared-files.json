@@ -7,7 +7,7 @@
     }
   },
   "files": {
-    "README.md": "8ab70eb94e6f9296c152734f017df318e4811519555a516a600fcfc4f3f76a6f",
+    "README.md": "ac635f42afb09b2516cc2caba0133aa728500bb3ef9412ba77ed59e718161a90",
     "benefits-by-immigration-status/crosswalk.json": "c85c1b2e5e87af729466f8adf983a8b7bb02eb3533abe3a764a8e79aad927d37",
     "benefits-by-immigration-status/jurisdiction-rules.json": "c83de085f1229b651acdde25f87c726e980549d863bffd425b76235c7287684b",
     "benefits-by-immigration-status/sample-documents.jpg": "800addf9593aba90e470215d16f03c4847b273d83e7bd46e45ecb655edaa4aa6",
@@ -131,6 +131,8 @@
     "rules-engine/loaded-rules/wic.json": "a22d838ac1cfb0bfdd750391755f2c874815dc5cafb1cc6009fa14a9503a0006",
     "rules-engine/qc-platform-rules.d.ts": "e7b62ccfe0c807ac3417084a78c21f8ec31630eb785a3d423b4e4a95b549a1b0",
     "rules-engine/qc-platform-rules.js": "95d9ae3cd83414b72a8e0a9356581aecabd1e3e6e05923a66416a2fd01ced5ce",
+    "rules-engine/qc-platform-snap-worksheet-rules.d.ts": "763e85b29812842281100cb36547bab3f59980a82674f1a34a99d597f86a16d3",
+    "rules-engine/qc-platform-snap-worksheet-rules.js": "ed0214cb9238ef68e29476ea18747b4063cb63e27ea7c5fd7cfe0f7fe34a92af",
     "rules-engine/qc-platform/reference_data/jurisdictions.json": "9bb54b4df9ff64822a6f1127bccc32eef046b1d0b9bc402d3b161ac041535eba",
     "rules-engine/qc-platform/server/domain/calc.ts": "f449336d317ac5e5c8379725456118a3295ee8d2d10d644cb8d4645913206028",
     "rules-engine/qc-platform/server/domain/costshare.ts": "cc00d4af1e1db17aab6f78ea51629990179b0ce7d0190a6c43de3d1a3fbd3ddc",
@@ -178,7 +180,7 @@
     "tax-credits-and-benefits-screening/household.d.ts": "fec1b7aab265b6da28a97e94810314bc7b658b8863af4c9041df62f8290c7fc2",
     "tax-credits-and-benefits-screening/household.js": "65a42aedb79f6ff9440c11366440e2413ea4fcbf2b2b1d01f6eb22f7d11fb522",
     "tax-credits-and-benefits-screening/run-screening.d.ts": "55b7c5b4ac5b99bfe464425121dd5a7a085cec94e8efa25ebb3df171aa958ea3",
-    "tax-credits-and-benefits-screening/run-screening.js": "ca9d0e594819c4eba5faf22aba12419affa73cb0630489b4a3347cb89a68ee8e",
+    "tax-credits-and-benefits-screening/run-screening.js": "c81371e7e04336a1999ec36640384540306cab07b2aa8d4f1c8dac5ca0a6fe8f",
     "tax-credits-and-benefits-screening/sample-family.js": "6f8d56ec974e079afee89c5cb489a5ca170bb82d49c8b23a4d3d808cb916aafe",
     "tax-credits-and-benefits-screening/snap-sources.json": "9ef6790a3ad84d0b29cc22bfcbdb3a8c4b551075e791f4d7439ff566a8d97485"
   }
