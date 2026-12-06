@@ -10,7 +10,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $275; July 2025: $275",
       "source": {
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 14 (footnote 5: weeks depend on base period wages and the state unemployment rate); July 2025: 14 (footnote 5: weeks depend on base period wages and the state unemployment rate)",
       "source": {
@@ -60,7 +62,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $8,000; July 2025: $8,000",
       "source": {
@@ -85,7 +88,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $370 - $442; July 2025: $370 - $442",
       "source": {
@@ -110,7 +114,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 16-26; July 2025: 16-26",
       "source": {
@@ -135,7 +140,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $54,200; July 2025: $51,700",
       "source": {
@@ -160,7 +166,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $320; July 2025: $320",
       "source": {
@@ -185,7 +192,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 8-24; July 2025: 8-24",
       "source": {
@@ -210,7 +218,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $8,000; July 2025: $8,000",
       "source": {
@@ -235,7 +244,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $451; July 2025: $451",
       "source": {
@@ -260,7 +270,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 9-12; July 2025: 9-12",
       "source": {
@@ -285,7 +296,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $7,000; July 2025: $7,000",
       "source": {
@@ -310,7 +322,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $450; July 2025: $450",
       "source": {
@@ -335,7 +348,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 14-26; July 2025: 14-26",
       "source": {
@@ -360,7 +374,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $7,000; July 2025: $7,000",
       "source": {
@@ -385,7 +400,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $804 (high-quarter formula) or $884 (base-period formula; footnote 6); July 2025: $804 (high-quarter formula) or $884 (base-period formula; footnote 6)",
       "source": {
@@ -410,7 +426,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 13-26; July 2025: 13-26",
       "source": {
@@ -435,7 +452,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $30,600; July 2025: $27,200",
       "source": {
@@ -460,7 +478,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $721 - $796; July 2025: $721 - $796",
       "source": {
@@ -485,7 +504,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: Uniform duration 26; July 2025: Uniform duration 26",
       "source": {
@@ -510,7 +530,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $27,000; July 2025: $26,100",
       "source": {
@@ -535,7 +556,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $450; July 2025: $450",
       "source": {
@@ -560,7 +582,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 24-26; July 2025: 24-26",
       "source": {
@@ -585,7 +608,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $14,500; July 2025: $12,500",
       "source": {
@@ -610,7 +634,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $444; July 2025: $444",
       "source": {
@@ -635,7 +660,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: Uniform duration 26; July 2025: Uniform duration 26",
       "source": {
@@ -660,7 +686,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $9,000; July 2025: $9,000",
       "source": {
@@ -685,7 +712,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $275; July 2025: $275",
       "source": {
@@ -710,7 +738,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 9-12 (footnote 5: weeks depend on base period wages and the state unemployment rate); July 2025: 9-12 (footnote 5: weeks depend on base period wages and the state unemployment rate)",
       "source": {
@@ -735,7 +764,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $7,000; July 2025: $7,000",
       "source": {
@@ -760,7 +790,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $365; July 2025: $365",
       "source": {
@@ -785,7 +816,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 6-26 (footnote 5: weeks depend on base period wages and the state unemployment rate); July 2025: 6-26 (footnote 5: weeks depend on base period wages and the state unemployment rate)",
       "source": {
@@ -810,7 +842,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $9,500; July 2025: $9,500",
       "source": {
@@ -835,7 +868,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $868; July 2025: $835",
       "source": {
@@ -860,7 +894,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: Uniform duration 26; July 2025: Uniform duration 26",
       "source": {
@@ -885,7 +920,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $64,500; July 2025: $62,000",
       "source": {
@@ -910,7 +946,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $624; July 2025: $590",
       "source": {
@@ -935,7 +972,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 10-26 (footnote 5: weeks depend on base period wages and the state unemployment rate); July 2025: 10-26 (footnote 5: weeks depend on base period wages and the state unemployment rate)",
       "source": {
@@ -960,7 +998,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $58,300; July 2025: $55,300",
       "source": {
@@ -985,7 +1024,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $628 - $859; July 2025: $605 - $827",
       "source": {
@@ -1010,7 +1050,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: Uniform duration 26; July 2025: Uniform duration 26",
       "source": {
@@ -1035,7 +1076,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $14,250; July 2025: $13,916",
       "source": {
@@ -1060,7 +1102,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $390; July 2025: $390",
       "source": {
@@ -1085,7 +1128,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 26; July 2025: 26",
       "source": {
@@ -1110,7 +1154,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $9,500; July 2025: $9,500",
       "source": {
@@ -1135,7 +1180,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $644 - $790; July 2025: $622 - $763",
       "source": {
@@ -1160,7 +1206,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 10-16; July 2025: 9-16",
       "source": {
@@ -1185,7 +1232,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $20,400; July 2025: $39,500",
       "source": {
@@ -1210,7 +1258,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $663; July 2025: $637",
       "source": {
@@ -1235,7 +1284,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 10-16; July 2025: 10-16",
       "source": {
@@ -1260,7 +1310,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $15,100; July 2025: $14,000",
       "source": {
@@ -1285,7 +1336,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $720; July 2025: $720",
       "source": {
@@ -1310,7 +1362,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 16-24 (footnote 5: weeks depend on base period wages and the state unemployment rate); July 2025: 16-24 (footnote 5: weeks depend on base period wages and the state unemployment rate)",
       "source": {
@@ -1335,7 +1388,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $12,000; July 2025: $11,700",
       "source": {
@@ -1360,7 +1414,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $282; July 2025: $275",
       "source": {
@@ -1385,7 +1440,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 12-20; July 2025: 12-20",
       "source": {
@@ -1410,7 +1466,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $7,000; July 2025: $7,700",
       "source": {
@@ -1435,7 +1492,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $649 - $1,135; July 2025: $623 - $1,090",
       "source": {
@@ -1460,7 +1518,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 15-26; July 2025: 15-26",
       "source": {
@@ -1485,7 +1544,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $12,000; July 2025: $12,000",
       "source": {
@@ -1510,7 +1570,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $430; July 2025: $430",
       "source": {
@@ -1535,7 +1596,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: Uniform duration 26; July 2025: Uniform duration 26",
       "source": {
@@ -1560,7 +1622,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $8,500; July 2025: $8,500",
       "source": {
@@ -1585,7 +1648,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $1,105 (no cap on DA); July 2025: $1,051 (no cap on DA)",
       "source": {
@@ -1610,7 +1674,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 10-30 (footnote 5: weeks depend on base period wages and the state unemployment rate); July 2025: 10-30 (footnote 5: weeks depend on base period wages and the state unemployment rate)",
       "source": {
@@ -1635,7 +1700,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $15,000; July 2025: $15,000",
       "source": {
@@ -1660,7 +1726,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $530; July 2025: $446",
       "source": {
@@ -1685,7 +1752,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 14-26; July 2025: 14-26",
       "source": {
@@ -1710,7 +1778,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $9,000 or $9,500 for delinquent employers; July 2025: $9,000 or $9,500 for delinquent employers",
       "source": {
@@ -1735,7 +1804,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $611 (high-quarter formula) or $948 (base-period formula; footnote 6); July 2025: $611 (high-quarter formula) or $948 (base-period formula; footnote 6)",
       "source": {
@@ -1760,7 +1830,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 9-26; July 2025: 9-26",
       "source": {
@@ -1785,7 +1856,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $44,000; July 2025: $43,000",
       "source": {
@@ -1810,7 +1882,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $235; July 2025: $235",
       "source": {
@@ -1835,7 +1908,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 13-26; July 2025: 13-26",
       "source": {
@@ -1860,7 +1934,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $14,000; July 2025: $14,000",
       "source": {
@@ -1885,7 +1960,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $320; July 2025: $320",
       "source": {
@@ -1910,7 +1986,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 8-20; July 2025: 8-20",
       "source": {
@@ -1935,7 +2012,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $9,000; July 2025: $9,500",
       "source": {
@@ -1960,7 +2038,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $767; July 2025: $767",
       "source": {
@@ -1985,7 +2064,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 8-24; July 2025: 8-24",
       "source": {
@@ -2010,7 +2090,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $47,300; July 2025: $45,100",
       "source": {
@@ -2035,7 +2116,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $582; July 2025: $564",
       "source": {
@@ -2060,7 +2142,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 10-26; July 2025: 10-26",
       "source": {
@@ -2085,7 +2168,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $9,000 or $24,000 for high tax group employers; July 2025: $9,000 or $24,000 for high tax group employers",
       "source": {
@@ -2110,7 +2194,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $657; July 2025: $631",
       "source": {
@@ -2135,7 +2220,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 8-26; July 2025: 8-26",
       "source": {
@@ -2160,7 +2246,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $45,400; July 2025: $41,800",
       "source": {
@@ -2185,7 +2272,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $427; July 2025: $427",
       "source": {
@@ -2210,7 +2298,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: Uniform duration 26; July 2025: Uniform duration 26",
       "source": {
@@ -2235,7 +2324,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $14,000; July 2025: $14,000",
       "source": {
@@ -2260,7 +2350,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $905; July 2025: $875",
       "source": {
@@ -2285,7 +2376,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 20-26; July 2025: 20-26",
       "source": {
@@ -2310,7 +2402,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $44,800; July 2025: $43,300",
       "source": {
@@ -2335,7 +2428,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $624 - $674; July 2025: $598 - $648",
       "source": {
@@ -2360,7 +2454,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 14-26; July 2025: 14-26",
       "source": {
@@ -2385,7 +2480,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $34,800; July 2025: $33,200",
       "source": {
@@ -2410,7 +2506,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $869; July 2025: $504",
       "source": {
@@ -2435,7 +2532,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: Uniform duration 26; July 2025: Uniform duration 26",
       "source": {
@@ -2460,7 +2558,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $17,600; July 2025: $12,800",
       "source": {
@@ -2485,7 +2584,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $350; July 2025: $350",
       "source": {
@@ -2510,7 +2610,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 12-20; July 2025: 12-20",
       "source": {
@@ -2535,7 +2636,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $34,200; July 2025: $32,600",
       "source": {
@@ -2560,7 +2662,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $815; July 2025: $815",
       "source": {
@@ -2585,7 +2688,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 12-26; July 2025: 12-26",
       "source": {
@@ -2610,7 +2714,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $46,600; July 2025: $45,100",
       "source": {
@@ -2635,7 +2740,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $624 - $842; July 2025: $600 - $810",
       "source": {
@@ -2660,7 +2766,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 20-26; July 2025: 20-26",
       "source": {
@@ -2685,7 +2792,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $9,000; July 2025: $9,000",
       "source": {
@@ -2710,7 +2818,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $649; July 2025: $541",
       "source": {
@@ -2735,7 +2844,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 16; July 2025: 16",
       "source": {
@@ -2760,7 +2870,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $25,000; July 2025: $28,200",
       "source": {
@@ -2785,7 +2896,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $902; July 2025: $872",
       "source": {
@@ -2810,7 +2922,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 1-26; July 2025: 1-26",
       "source": {
@@ -2835,7 +2948,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $56,700; July 2025: $54,300",
       "source": {
@@ -2860,7 +2974,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $605 - $613; July 2025: $605 - $613",
       "source": {
@@ -2885,7 +3000,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 18-26; July 2025: 18-26",
       "source": {
@@ -2910,7 +3026,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $10,000; July 2025: $10,000",
       "source": {
@@ -2935,7 +3052,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $777 - $971; July 2025: $745 - $931",
       "source": {
@@ -2960,7 +3078,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 17-26; July 2025: 17-26",
       "source": {
@@ -2985,7 +3104,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $30,800 or $32,300 for high tax group em- ployers; July 2025: $29,800 or $31,300 for high tax group em- ployers",
       "source": {
@@ -3010,7 +3130,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $350; July 2025: $350",
       "source": {
@@ -3035,7 +3156,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 13-20; July 2025: 13-20",
       "source": {
@@ -3060,7 +3182,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $14,000; July 2025: $14,000",
       "source": {
@@ -3085,7 +3208,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $575; July 2025: $553",
       "source": {
@@ -3110,7 +3234,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 15-26; July 2025: 15-26",
       "source": {
@@ -3135,7 +3260,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $15,000; July 2025: $15,000",
       "source": {
@@ -3160,7 +3286,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $325; July 2025: $325",
       "source": {
@@ -3185,7 +3312,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 12-20 (footnote 5: weeks depend on base period wages and the state unemployment rate); July 2025: 12-20 (footnote 5: weeks depend on base period wages and the state unemployment rate)",
       "source": {
@@ -3210,7 +3338,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $7,000; July 2025: $7,000",
       "source": {
@@ -3235,7 +3364,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $605; July 2025: $591",
       "source": {
@@ -3260,7 +3390,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 10-26; July 2025: 10-26",
       "source": {
@@ -3285,7 +3416,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $9,000; July 2025: $9,000",
       "source": {
@@ -3310,7 +3442,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $806; July 2025: $777",
       "source": {
@@ -3335,7 +3468,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 10-26; July 2025: 10-26",
       "source": {
@@ -3360,7 +3494,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $50,700; July 2025: $48,900",
       "source": {
@@ -3385,7 +3520,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $751; July 2025: $757",
       "source": {
@@ -3410,7 +3546,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 23-26; July 2025: 23-26",
       "source": {
@@ -3435,7 +3572,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $15,400; July 2025: $14,800",
       "source": {
@@ -3460,7 +3598,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $478; July 2025: $378",
       "source": {
@@ -3485,7 +3624,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 12-26; July 2025: 12-26",
       "source": {
@@ -3510,7 +3650,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $8,000; July 2025: $8,000",
       "source": {
@@ -3535,7 +3676,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $1,208; July 2025: $1,152",
       "source": {
@@ -3560,7 +3702,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 1-26; July 2025: 1-26",
       "source": {
@@ -3585,7 +3728,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $78,200; July 2025: $72,800",
       "source": {
@@ -3610,7 +3754,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $662; July 2025: $662",
       "source": {
@@ -3635,7 +3780,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: Uniform duration 26; July 2025: Uniform duration 26",
       "source": {
@@ -3660,7 +3806,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $9,500; July 2025: $9,500",
       "source": {
@@ -3685,7 +3832,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $370; July 2025: $370",
       "source": {
@@ -3710,7 +3858,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 14-26; July 2025: 14-26",
       "source": {
@@ -3735,7 +3884,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $14,000; July 2025: $14,000",
       "source": {
@@ -3760,7 +3910,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $671; July 2025: $624",
       "source": {
@@ -3785,7 +3936,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 11-26; July 2025: 11-26",
       "source": {
@@ -3810,7 +3962,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $33,800; July 2025: $32,400",
       "source": {
@@ -3835,7 +3988,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $240; July 2025: $240",
       "source": {
@@ -3860,7 +4014,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: Uniform duration 26; July 2025: Uniform duration 26",
       "source": {
@@ -3885,7 +4040,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $7,000; July 2025: $7,000",
       "source": {
@@ -3910,7 +4066,8 @@
       "status": "active",
       "title": "Maximum weekly benefit amount",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $648; July 2025: $648",
       "source": {
@@ -3935,7 +4092,8 @@
       "status": "active",
       "title": "Maximum benefit weeks payable",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: 13-16; July 2025: 13-16",
       "source": {
@@ -3960,7 +4118,8 @@
       "status": "active",
       "title": "Taxable wage base (employer UI tax)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "July 2026: $32,100; July 2025: $31,100",
       "source": {
@@ -3985,7 +4144,8 @@
       "status": "active",
       "title": "FUTA taxable wage base per employee",
       "effective": {
-        "from": "2026-10-22"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": 700000,
       "source": {
@@ -4010,7 +4170,8 @@
       "status": "active",
       "title": "FUTA gross tax rate",
       "effective": {
-        "from": "2026-10-22"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "6.0 percent",
       "source": {
@@ -4035,7 +4196,8 @@
       "status": "active",
       "title": "FUTA maximum credit for state contributions",
       "effective": {
-        "from": "2026-10-22"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "5.4 percent (net federal rate 0.6 percent)",
       "source": {
@@ -4110,7 +4272,8 @@
       "status": "active",
       "title": "Federal confidentiality amendments to 20 CFR 603",
       "effective": {
-        "from": "2026-09-16"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Effective 2026-11-16 (disclosure to Federal officials for oversight and audit)",
       "source": {

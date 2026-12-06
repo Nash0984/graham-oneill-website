@@ -10,7 +10,8 @@
       "status": "active",
       "title": "Federal payment limit by immigration status, effective date",
       "effective": {
-        "from": "2026-10-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "October 1, 2026: federal payment only for citizens, nationals, lawful permanent residents, Cuban and Haitian entrants and Compact of Free Association residents (emergency Medicaid excepted)",
       "source": {
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "Emergency Medicaid FMAP cap, effective date",
       "effective": {
-        "from": "2026-10-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "October 1, 2026: FMAP for emergency care to aliens under 1903(v)(2) may not exceed the state's regular FMAP",
       "source": {

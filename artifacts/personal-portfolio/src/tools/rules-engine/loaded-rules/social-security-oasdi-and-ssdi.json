@@ -10,7 +10,8 @@
       "status": "active",
       "title": "Social Security cost-of-living adjustment",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "2026: 2.8 percent; 2027: 3.6 percent (benefits payable January 2027)",
       "source": {
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "OASDI contribution and benefit base (taxable maximum)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "2025: $176,100; 2026: $184,500; 2027: $192,300",
       "source": {
@@ -60,7 +62,8 @@
       "status": "active",
       "title": "Earnings required for one quarter of coverage",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "2025: $1,810; 2026: $1,890; 2027: $1,970",
       "source": {
@@ -85,7 +88,8 @@
       "status": "active",
       "title": "Retirement earnings test exempt amount, under full retirement age (annual)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "2026: $24,480; 2027: $25,560; $1 withheld for every $2 over",
       "source": {
@@ -110,7 +114,8 @@
       "status": "active",
       "title": "Retirement earnings test exempt amount, year reaching full retirement age (annual)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "2026: $65,160; 2027: $67,920; $1 withheld for every $3 over; none from the month of full retirement age",
       "source": {
@@ -135,7 +140,8 @@
       "status": "active",
       "title": "Substantial gainful activity amount, non-blind (monthly)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "2026: $1,690; 2027: $1,770",
       "source": {
@@ -160,7 +166,8 @@
       "status": "active",
       "title": "Substantial gainful activity amount, blind (monthly)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "2026: $2,830; 2027: $2,950",
       "source": {
@@ -185,7 +192,8 @@
       "status": "active",
       "title": "Trial work period earnings threshold (monthly) and length",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "2026: $1,210; 2027: $1,270; 9 months within a rolling 60-month window",
       "source": {
@@ -235,7 +243,8 @@
       "status": "active",
       "title": "Standard Medicare Part B monthly premium",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "2025: $185.00; 2026: $202.90; 2027: not yet announced as of 2026-10-25",
       "source": {
@@ -261,7 +270,8 @@
       "status": "active",
       "title": "Maximum Social Security benefit for a worker retiring at full retirement age (monthly)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "2026: $4,152; 2027: $4,188",
       "source": {

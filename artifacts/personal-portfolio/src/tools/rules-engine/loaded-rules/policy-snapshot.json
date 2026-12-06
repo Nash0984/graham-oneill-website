@@ -83,7 +83,7 @@
       "kind": "parameter",
       "unit": "text",
       "status": "active",
-      "title": "S8-TTP-CALCULATION: totalJurisdictionPayment eq",
+      "title": "S8-TTP-CALCULATION: totalTenantPayment eq",
       "effective": {
         "from": "2024-10-01"
       },

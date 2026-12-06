@@ -118,7 +118,7 @@
       "notes": "A household enrolled in SNAP, Medicaid, SSI, Federal Public Housing Assistance (FPHA), or Veterans Pension is automatically eligible for the Lifeline broadband/phone subsidy regardless of income. The adjunct path is represented as a boolean disjunction: if any enrollment flag is true, isEligible must be true. This rule is evaluated independently of fr_fed_lifeline_income_135 - either rule passing is sufficient. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.monthly_benefit_cents.cents.us",
+      "id": "workbook.program_parameters.lifeline.monthly_benefit_cents.cents.us",
       "jurisdiction": "US",
       "program": "Lifeline",
       "kind": "parameter",
@@ -143,7 +143,7 @@
       "notes": "sourcePublication: FCC Lifeline Program Rules. Workbook source file: seedProgramParameters.ts."
     },
     {
-      "id": "workbook.program_parameters.income_limit_fpl_pct.pct.us.v2",
+      "id": "workbook.program_parameters.lifeline.income_limit_fpl_pct.pct.us",
       "jurisdiction": "US",
       "program": "Lifeline",
       "kind": "parameter",
@@ -151,7 +151,8 @@
       "status": "active",
       "title": "LIFELINE income_limit_fpl_pct",
       "effective": {
-        "from": "2016-12-01"
+        "from": "2016-12-01",
+        "to": "2025-09-30"
       },
       "value": 135,
       "source": {
@@ -165,10 +166,10 @@
         "locator": "row 12, column valuePercent",
         "versionSha256": "721897b49a094187361bff62b2a6c684a0129260a451feaf7db9395b51013ee4"
       },
-      "notes": "sourcePublication: FCC Lifeline Program Rules. Workbook source file: seedProgramParameters.ts. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "sourcePublication: FCC Lifeline Program Rules. Workbook source file: seedProgramParameters.ts. Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
-      "id": "workbook.program_parameters.income_limit_fpl_pct.pct.us.v5",
+      "id": "workbook.program_parameters.lifeline.income_limit_fpl_pct.pct.us",
       "jurisdiction": "US",
       "program": "Lifeline",
       "kind": "parameter",
@@ -190,10 +191,10 @@
         "locator": "row 47, column valuePercent",
         "versionSha256": "ad9a2f8298ed7dce87389df9169c6479478f8a3a3a76bc932a3d490fdfd97c7b"
       },
-      "notes": "sourcePublication: FCC Lifeline WC Docket No. 11-42. Workbook source file: lifelinePolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "sourcePublication: FCC Lifeline WC Docket No. 11-42. Workbook source file: lifelinePolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.yaml.lifeline_income_limit_fpl_pct.us.v2",
+      "id": "workbook.yaml.lifeline_income_limit_fpl_pct.us",
       "jurisdiction": "US",
       "program": "Lifeline",
       "kind": "parameter",
@@ -215,10 +216,10 @@
         "locator": "row 5, column value_percent",
         "versionSha256": "a9b6fd52118fbc4aa57ed78146b622431310e2a3a98f8a894797f796cbebd034"
       },
-      "notes": "Source publication: FCC Lifeline Program - income-based eligibility at <=135% FPL (FCC WC Docket No. 11-42) FY2026. Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: FCC Lifeline Program - income-based eligibility at <=135% FPL (FCC WC Docket No. 11-42) FY2026. Status in the source: approved."
     },
     {
-      "id": "workbook.yaml.lifeline_monthly_benefit_cents.us.v2",
+      "id": "workbook.yaml.lifeline_monthly_benefit_cents.us",
       "jurisdiction": "US",
       "program": "Lifeline",
       "kind": "parameter",
@@ -240,7 +241,7 @@
         "locator": "row 6, column value_cents",
         "versionSha256": "13155629e7481e3ef2f109bef6d4976a1edf34a4edb84ee48f9bd457ccb25db5"
       },
-      "notes": "Source publication: FCC Lifeline Program - $9.25/month federal support level (fcc.gov/lifeline) FY2026. Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: FCC Lifeline Program - $9.25/month federal support level (fcc.gov/lifeline) FY2026. Status in the source: approved."
     },
     {
       "id": "workbook.case_deadlines.lifeline_lifeline_key.determinationdays.us",
@@ -426,7 +427,8 @@
       "status": "active",
       "title": "Lifeline voice-only support",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$5.25 under the 2021 step-down; phase-out to zero paused for one year by waiver DA 26-651 (July 1, 2026)",
       "source": {
@@ -476,7 +478,8 @@
       "status": "active",
       "title": "Lifeline income test, household of four (48 states and DC)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "$44,550 (135% of the $33,000 guideline)",
       "source": {
@@ -493,7 +496,7 @@
       "notes": "Computed: 135% x $33,000. Alaska and Hawaii use higher guidelines. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: HHS poverty guidelines 2026."
     },
     {
-      "id": "drive.fact_register.lifeline_income_test_household_of_four_48_states_and_dc.us.v2",
+      "id": "drive.fact_register.lifeline_income_test_household_of_four_48_states_and_dc.us",
       "jurisdiction": "US",
       "program": "Lifeline",
       "kind": "parameter",
@@ -501,7 +504,8 @@
       "status": "active",
       "title": "Lifeline income test, household of four (48 states and DC)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "$43,403 (135% of the $32,150 guideline)",
       "source": {
@@ -526,7 +530,8 @@
       "status": "active",
       "title": "Lifeline annual budget",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": 305389263000,
       "source": {
@@ -543,7 +548,7 @@
       "notes": "Calendar year 2027 indexed budget. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: DA-26-796A1.pdf."
     },
     {
-      "id": "drive.fact_register.lifeline_annual_budget.us.v2",
+      "id": "drive.fact_register.lifeline_annual_budget.us",
       "jurisdiction": "US",
       "program": "Lifeline",
       "kind": "parameter",
@@ -551,7 +556,8 @@
       "status": "active",
       "title": "Lifeline annual budget",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": 297650353800,
       "source": {
@@ -576,7 +582,8 @@
       "status": "active",
       "title": "Lifeline minimum service standards",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Mobile voice 1,000 minutes per month; mobile broadband 4.5 GB; fixed broadband 1,280 GB and 25/3 Mbps",
       "source": {
@@ -651,7 +658,8 @@
       "status": "active",
       "title": "OLC opinion on Lifeline and PRWORA",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "Lifeline is a federal means-tested public benefit; Social Security number collection alone does not verify noncitizen eligibility (May 28, 2026)",
       "source": {
@@ -676,7 +684,8 @@
       "status": "active",
       "title": "States that do not use the National Verifier",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "Oregon and Texas use state database connections; California's opt-out was revoked in 2025 and it now uses the National Verifier",
       "source": {
@@ -701,7 +710,8 @@
       "status": "active",
       "title": "LIFELINE: monthly_benefit_cents",
       "effective": {
-        "from": "2016-12-01"
+        "from": "2016-12-01",
+        "to": "2025-09-30"
       },
       "value": 925,
       "source": {
@@ -715,7 +725,7 @@
         "locator": "row 12 (us.lifeline.monthly_benefit_cents)",
         "versionSha256": "d265a6fc03b24cde890a93fe06ba5a1245364a05aa628c2b4193eecb37d56564"
       },
-      "notes": "Labeled approved in source but no evidence (Q-010)."
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
       "id": "workbook.yaml.lifeline_income_limit_fpl_pct.us",
@@ -726,7 +736,8 @@
       "status": "active",
       "title": "LIFELINE: income_limit_fpl_pct",
       "effective": {
-        "from": "2016-12-01"
+        "from": "2016-12-01",
+        "to": "2025-09-30"
       },
       "value": 135,
       "source": {
@@ -740,7 +751,7 @@
         "locator": "row 13 (us.lifeline.income_limit_fpl_pct)",
         "versionSha256": "8bb9817ac548a3043fa2fe3d0aabca655667f5e5f54621175ca94467d8878a59"
       },
-      "notes": "Labeled approved in source but no evidence (Q-010)."
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
     }
   ]
 }

@@ -10,7 +10,8 @@
       "status": "active",
       "title": "FDPIR net monthly income standards, 48 States",
       "effective": {
-        "from": "2026-10-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Size 1 $1,547; 2 $2,021; 3 $2,494; 4 $2,979; 5 $3,492; 6 $4,005; 7 $4,478; 8 $4,952; each additional +$474",
       "source": {
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "FDPIR net monthly income standards, Alaska",
       "effective": {
-        "from": "2026-10-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Size 1 $2,034; 2 $2,626; 3 $3,217; 4 $3,809; 5 $4,401; 6 $5,006; 7 $5,598; 8 $6,190; each additional +$592",
       "source": {
@@ -60,7 +62,8 @@
       "status": "active",
       "title": "FDPIR net monthly income standards, 48 States (prior year)",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "Size 1 $1,514; 2 $1,972; 3 $2,430; 4 $2,903; 5 $3,399; 6 $3,895; 7 $4,354; 8 $4,812; each additional +$459",
       "source": {
@@ -85,7 +88,8 @@
       "status": "active",
       "title": "FDPIR FY2027 deductions",
       "effective": {
-        "from": "2026-10-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Earned income 20%; medical over $35/month; home care meal deduction $306 (48 States); shelter/utility standard $769 (48 States), $1,229 (Alaska)",
       "source": {

@@ -563,7 +563,7 @@
       "notes": "Arizona KidsCare (CHIP) covers children under 19 in households with income up to 200% of the Federal Poverty Level - equal to the federal floor (42 CFR Sec. 457.310). KidsCare was suspended 2010-2016 and reinstated at the federal floor via ACA. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
     },
     {
-      "id": "workbook.program_parameters.income_limit_fpl_pct.pct.us",
+      "id": "workbook.program_parameters.chip.income_limit_fpl_pct.pct.us",
       "jurisdiction": "US",
       "program": "CHIP",
       "kind": "parameter",
@@ -613,7 +613,7 @@
       "notes": "Workbook source file: seedSubmissionNextStepsTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.yaml.chip_income_limit_fpl_pct.us.v2",
+      "id": "workbook.yaml.chip_income_limit_fpl_pct.us",
       "jurisdiction": "US",
       "program": "CHIP",
       "kind": "parameter",
@@ -635,7 +635,7 @@
         "locator": "row 4, column value_percent",
         "versionSha256": "16a126fffd3fa8edc357a140d3e649c88d65b865858be04f3e958f3ddd03e85b"
       },
-      "notes": "Source publication: CMS CHIP Federal Income Floor - 200% FPL for children under 19 (medicaid.gov FY2026). Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: CMS CHIP Federal Income Floor - 200% FPL for children under 19 (medicaid.gov FY2026). Status in the source: approved."
     },
     {
       "id": "workbook.chip_income_limit.fpl_pct.us",
@@ -1481,7 +1481,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 141%; 1-5: 141%; 6-18: 141%; separate CHIP children: 312%; pregnant women Medicaid: 141%; pregnant women CHIP: N/A; parents and caretakers: 13%; expansion adults: No",
       "source": {
@@ -1506,7 +1507,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 203%; 1-5: 203%; 6-18: 203%; separate CHIP children: N/A; pregnant women Medicaid: 200%; pregnant women CHIP: N/A; parents and caretakers: 130%($); expansion adults: 133%",
       "source": {
@@ -1531,7 +1533,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 147%; 1-5: 141%; 6-18: 133%; separate CHIP children: 200%; pregnant women Medicaid: 156%; pregnant women CHIP: N/A; parents and caretakers: 106%; expansion adults: 133%",
       "source": {
@@ -1556,7 +1559,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 142%; 1-5: 142%; 6-18: 142%; separate CHIP children: 211%; pregnant women Medicaid: 209%; pregnant women CHIP: N/A; parents and caretakers: 13%($); expansion adults: 133%",
       "source": {
@@ -1581,7 +1585,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 261%; 1-5: 261%; 6-18: 261%; separate CHIP children: See note; pregnant women Medicaid: 208%; pregnant women CHIP: N/A; parents and caretakers: 109%; expansion adults: 133%",
       "source": {
@@ -1606,7 +1611,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 142%; 1-5: 142%; 6-18: 142%; separate CHIP children: 260%; pregnant women Medicaid: 195%; pregnant women CHIP: 260%; parents and caretakers: 68%; expansion adults: 133%",
       "source": {
@@ -1631,7 +1637,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 196%; 1-5: 196%; 6-18: 196%; separate CHIP children: 318%; pregnant women Medicaid: 258%; pregnant women CHIP: N/A; parents and caretakers: 155%; expansion adults: 133%",
       "source": {
@@ -1656,7 +1663,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 212%; 1-5: 142%; 6-18: 133%; separate CHIP children: 212% (1 up to 19); pregnant women Medicaid: 212%; pregnant women CHIP: N/A; parents and caretakers: 87%; expansion adults: 133%",
       "source": {
@@ -1681,7 +1689,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 319%; 1-5: 319%; 6-18: 319%; separate CHIP children: N/A; pregnant women Medicaid: 319%; pregnant women CHIP: N/A; parents and caretakers: 216%; expansion adults: 210%",
       "source": {
@@ -1706,7 +1715,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 206%; 1-5: 140%; 6-18: 133%; separate CHIP children: 210% (1 up to 19); pregnant women Medicaid: 191%; pregnant women CHIP: N/A; parents and caretakers: 24%($); expansion adults: No",
       "source": {
@@ -1731,7 +1741,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 205%; 1-5: 149%; 6-18: 133%; separate CHIP children: 247%; pregnant women Medicaid: 220%; pregnant women CHIP: N/A; parents and caretakers: 28%($); expansion adults: No",
       "source": {
@@ -1756,7 +1767,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 308%; 1-5: 308%; 6-18: 308%; separate CHIP children: N/A; pregnant women Medicaid: 191%; pregnant women CHIP: N/A; parents and caretakers: 105%; expansion adults: 133%",
       "source": {
@@ -1781,7 +1793,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 142%; 1-5: 142%; 6-18: 133%; separate CHIP children: 185%; pregnant women Medicaid: 133%; pregnant women CHIP: N/A; parents and caretakers: 19%($); expansion adults: 133%",
       "source": {
@@ -1806,7 +1819,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 313%; 1-5: 313%; 6-18: 313%; separate CHIP children: N/A; pregnant women Medicaid: 208%; pregnant women CHIP: N/A; parents and caretakers: 133%; expansion adults: 133%",
       "source": {
@@ -1831,7 +1845,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 208%; 1-5: 158%; 6-18: 158%; separate CHIP children: 250%; pregnant women Medicaid: 208%; pregnant women CHIP: N/A; parents and caretakers: 15%($); expansion adults: 133%",
       "source": {
@@ -1856,7 +1871,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 375%; 1-5: 167%; 6-18: 167%; separate CHIP children: 302% (1 up to 19); pregnant women Medicaid: 375%; pregnant women CHIP: N/A; parents and caretakers: 44%($); expansion adults: 133%",
       "source": {
@@ -1881,7 +1897,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 166%; 1-5: 149%; 6-18: 133%; separate CHIP children: 250%; pregnant women Medicaid: 166%; pregnant women CHIP: N/A; parents and caretakers: 33%; expansion adults: No",
       "source": {
@@ -1906,7 +1923,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 213%; 1-5: 213%; 6-18: 213%; separate CHIP children: N/A; pregnant women Medicaid: 195%; pregnant women CHIP: 213%; parents and caretakers: 19%($); expansion adults: 133%",
       "source": {
@@ -1931,7 +1949,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 212%; 1-5: 212%; 6-18: 212%; separate CHIP children: 250%; pregnant women Medicaid: 133%; pregnant women CHIP: N/A; parents and caretakers: 19%; expansion adults: 133%",
       "source": {
@@ -1956,7 +1975,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 300%; 1-5: 300%; 6-18: 300%; separate CHIP children: N/A; pregnant women Medicaid: 209%; pregnant women CHIP: N/A; parents and caretakers: 100%; expansion adults: 133%",
       "source": {
@@ -1981,7 +2001,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 317%; 1-5: 317%; 6-18: 317%; separate CHIP children: N/A; pregnant women Medicaid: 259%; pregnant women CHIP: N/A; parents and caretakers: 123%; expansion adults: 133%",
       "source": {
@@ -2006,7 +2027,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 200%; 1-5: 150%; 6-18: 150%; separate CHIP children: 300%; pregnant women Medicaid: 200%; pregnant women CHIP: N/A; parents and caretakers: 133%; expansion adults: 133%",
       "source": {
@@ -2031,7 +2053,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 212%; 1-5: 212%; 6-18: 212%; separate CHIP children: N/A; pregnant women Medicaid: 195%; pregnant women CHIP: N/A; parents and caretakers: 54%; expansion adults: 133%",
       "source": {
@@ -2056,7 +2079,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 283%; 1-5: 275%; 6-18: 275%; separate CHIP children: N/A; pregnant women Medicaid: 278%; pregnant women CHIP: N/A; parents and caretakers: 133%; expansion adults: 200% (BHP above 133%)",
       "source": {
@@ -2081,7 +2105,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 194%; 1-5: 143%; 6-18: 133%; separate CHIP children: 209%; pregnant women Medicaid: 194%; pregnant women CHIP: N/A; parents and caretakers: 19%($); expansion adults: No",
       "source": {
@@ -2106,7 +2131,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 196%; 1-5: 150%; 6-18: 150%; separate CHIP children: 300%; pregnant women Medicaid: 196%; pregnant women CHIP: 300%; parents and caretakers: 15%($); expansion adults: 133%",
       "source": {
@@ -2131,7 +2157,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 143%; 1-5: 143%; 6-18: 143%; separate CHIP children: 261%; pregnant women Medicaid: 157%; pregnant women CHIP: N/A; parents and caretakers: 24%; expansion adults: 133%",
       "source": {
@@ -2156,7 +2183,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 213%; 1-5: 213%; 6-18: 213%; separate CHIP children: N/A; pregnant women Medicaid: 194%; pregnant women CHIP: N/A; parents and caretakers: 58%; expansion adults: 133%",
       "source": {
@@ -2181,7 +2209,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 160%; 1-5: 160%; 6-18: 133%; separate CHIP children: 200%; pregnant women Medicaid: 160%; pregnant women CHIP: N/A; parents and caretakers: 26%($); expansion adults: 133%",
       "source": {
@@ -2206,7 +2235,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 318%; 1-5: 318%; 6-18: 318%; separate CHIP children: N/A; pregnant women Medicaid: 196%; pregnant women CHIP: N/A; parents and caretakers: 55%($); expansion adults: 133%",
       "source": {
@@ -2231,7 +2261,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 194%; 1-5: 142%; 6-18: 142%; separate CHIP children: 350%; pregnant women Medicaid: 194%; pregnant women CHIP: 200%; parents and caretakers: 26%($); expansion adults: 133%",
       "source": {
@@ -2256,7 +2287,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 300%; 1-5: 300%; 6-18: 240%; separate CHIP children: N/A; pregnant women Medicaid: 250%; pregnant women CHIP: N/A; parents and caretakers: 37%($); expansion adults: 133%",
       "source": {
@@ -2281,7 +2313,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 218%; 1-5: 149%; 6-18: 149%; separate CHIP children: 400%; pregnant women Medicaid: 218%; pregnant women CHIP: N/A; parents and caretakers: 133%; expansion adults: 200% (BHP above 133%)",
       "source": {
@@ -2306,7 +2339,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 211%; 1-5: 211%; 6-18: 211%; separate CHIP children: N/A; pregnant women Medicaid: 196%; pregnant women CHIP: N/A; parents and caretakers: 36%($); expansion adults: 133%",
       "source": {
@@ -2331,7 +2365,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 170%; 1-5: 170%; 6-18: 170%; separate CHIP children: N/A; pregnant women Medicaid: 170%; pregnant women CHIP: N/A; parents and caretakers: 43%($); expansion adults: 133%",
       "source": {
@@ -2356,7 +2391,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 206%; 1-5: 206%; 6-18: 206%; separate CHIP children: N/A; pregnant women Medicaid: 200%; pregnant women CHIP: N/A; parents and caretakers: 90%; expansion adults: 133%",
       "source": {
@@ -2381,7 +2417,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 205%; 1-5: 205%; 6-18: 205%; separate CHIP children: N/A; pregnant women Medicaid: 205%; pregnant women CHIP: N/A; parents and caretakers: 33%($); expansion adults: 133%",
       "source": {
@@ -2406,7 +2443,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 185%; 1-5: 133%; 6-18: 133%; separate CHIP children: 300%; pregnant women Medicaid: 185%; pregnant women CHIP: N/A; parents and caretakers: 33%($); expansion adults: 133%",
       "source": {
@@ -2431,7 +2469,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 215%; 1-5: 157%; 6-18: 133%; separate CHIP children: 314%; pregnant women Medicaid: 215%; pregnant women CHIP: N/A; parents and caretakers: 33%; expansion adults: 133%",
       "source": {
@@ -2456,7 +2495,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 261%; 1-5: 261%; 6-18: 261%; separate CHIP children: N/A; pregnant women Medicaid: 190%; pregnant women CHIP: 253%; parents and caretakers: 116%; expansion adults: 133%",
       "source": {
@@ -2481,7 +2521,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 208%; 1-5: 208%; 6-18: 208%; separate CHIP children: N/A; pregnant women Medicaid: 194%; pregnant women CHIP: N/A; parents and caretakers: 62%; expansion adults: No",
       "source": {
@@ -2506,7 +2547,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 182%; 1-5: 182%; 6-18: 182%; separate CHIP children: 204%; pregnant women Medicaid: 133%; pregnant women CHIP: N/A; parents and caretakers: 46%($); expansion adults: 133%",
       "source": {
@@ -2531,7 +2573,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 195%; 1-5: 142%; 6-18: 133%; separate CHIP children: 250%; pregnant women Medicaid: 195%; pregnant women CHIP: N/A; parents and caretakers: 84%($); expansion adults: No",
       "source": {
@@ -2556,7 +2599,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 198%; 1-5: 144%; 6-18: 133%; separate CHIP children: 201%; pregnant women Medicaid: 198%; pregnant women CHIP: N/A; parents and caretakers: 12%($); expansion adults: No",
       "source": {
@@ -2581,7 +2625,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 139%; 1-5: 139%; 6-18: 133%; separate CHIP children: 200%; pregnant women Medicaid: 139%; pregnant women CHIP: N/A; parents and caretakers: 36%($); expansion adults: 133%",
       "source": {
@@ -2606,7 +2651,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 312%; 1-5: 312%; 6-18: 312%; separate CHIP children: N/A; pregnant women Medicaid: 208%; pregnant women CHIP: N/A; parents and caretakers: 43%($); expansion adults: 133%",
       "source": {
@@ -2631,7 +2677,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 143%; 1-5: 143%; 6-18: 143%; separate CHIP children: 200%; pregnant women Medicaid: 143%; pregnant women CHIP: 200%; parents and caretakers: 49%($); expansion adults: 133%",
       "source": {
@@ -2656,7 +2703,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 210%; 1-5: 210%; 6-18: 210%; separate CHIP children: 312%; pregnant women Medicaid: 193%; pregnant women CHIP: N/A; parents and caretakers: 33%($); expansion adults: 133%",
       "source": {
@@ -2681,7 +2729,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 158%; 1-5: 141%; 6-18: 133%; separate CHIP children: 300%; pregnant women Medicaid: 185%; pregnant women CHIP: 300%; parents and caretakers: 16%($); expansion adults: 133%",
       "source": {
@@ -2706,7 +2755,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 301%; 1-5: 186%; 6-18: 151%; separate CHIP children: 301% (1 up to 19); pregnant women Medicaid: 301%; pregnant women CHIP: N/A; parents and caretakers: 95%; expansion adults: No/95%",
       "source": {
@@ -2731,7 +2781,8 @@
       "status": "active",
       "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "value": "Medicaid children 0-1: 200%; 1-5: 200%; 6-18: 200%; separate CHIP children: N/A; pregnant women Medicaid: 154%; pregnant women CHIP: N/A; parents and caretakers: 45%($); expansion adults: No",
       "source": {
@@ -2756,7 +2807,8 @@
       "status": "active",
       "title": "CHIP: income_limit_fpl_pct",
       "effective": {
-        "from": "1997-08-05"
+        "from": "1997-08-05",
+        "to": "2025-09-30"
       },
       "value": 200,
       "source": {
@@ -2770,7 +2822,7 @@
         "locator": "row 5 (us.chip.income_limit_fpl_pct)",
         "versionSha256": "e968513a634f7434d9ea2f02ec76595c947f1488bd4a5cebd6831c2436cd0313"
       },
-      "notes": "Labeled approved in source but no evidence (Q-010)."
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
     }
   ]
 }

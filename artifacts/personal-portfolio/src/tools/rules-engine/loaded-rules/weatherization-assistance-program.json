@@ -35,7 +35,8 @@
       "status": "active",
       "title": "WAP average cost limit per dwelling unit",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$8,813 ($4,436 for renewable energy systems)",
       "source": {
@@ -52,7 +53,7 @@
       "notes": "Program year 2026; statutory base is $6,500 indexed by CPI up to 3 percent a year. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: wap-wpn-26-1.pdf."
     },
     {
-      "id": "drive.fact_register.wap_average_cost_limit_per_dwelling_unit.us.v2",
+      "id": "drive.fact_register.wap_average_cost_limit_per_dwelling_unit.us",
       "jurisdiction": "US",
       "program": "Weatherization Assistance Program",
       "kind": "parameter",
@@ -60,7 +61,8 @@
       "status": "active",
       "title": "WAP average cost limit per dwelling unit",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2024-10-01",
+        "to": "2025-09-30"
       },
       "value": "$8,547 ($4,302 for renewable energy systems)",
       "source": {
@@ -160,7 +162,8 @@
       "status": "active",
       "title": "WAP renewable electricity technologies",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "Not permitted from PY2026 unless listed in 10 CFR 440 Appendix A; solar thermal water heating remains",
       "source": {

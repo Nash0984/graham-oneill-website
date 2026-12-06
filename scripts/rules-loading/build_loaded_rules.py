@@ -54,7 +54,7 @@ def ascii_text(value: object) -> str:
     s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode('ascii')
     s = re.sub(r'Sec\.\s*Sec\.', 'Secs.', s)
     s = re.sub(r'[ \t]+', ' ', s)
-    s = s.replace(' tenant', ' jurisdiction').replace('tenantId', 'jurisdictionId').replace('Tenant', 'Jurisdiction')
+    s = s.replace('tenantId', 'jurisdictionId')
     return s.strip()
 
 
@@ -335,6 +335,11 @@ def term(t):
     if not t or not isinstance(t[0], str):
         raise Unsupported('empty expression')
     op, args = t[0], t[1:]
+    fixed = {'not': 1, '=>': 2, '=': 2, 'distinct': 2, '<': 2, '<=': 2, '>': 2, '>=': 2, 'div': 2, '/': 2, 'ite': 3}
+    if op in fixed and len(args) != fixed[op]:
+        raise Unsupported(f'{op} with {len(args)} operands')
+    if not args:
+        raise Unsupported(f'{op} with no operands')
     if op in ('and', 'or'):
         return {'op': op, 'args': [term(a) for a in args]}
     if op == 'not':
@@ -348,8 +353,10 @@ def term(t):
         return {'op': cmp[op], 'args': [term(args[0]), term(args[1])]}
     if op in ('+', '*'):
         return {'op': 'add' if op == '+' else 'mul', 'args': [term(a) for a in args]}
-    if op in ('div', '/'):
+    if op == 'div':
         return {'op': 'div', 'args': [term(args[0]), term(args[1])]}
+    if op == '/':
+        return {'op': 'rdiv', 'args': [term(args[0]), term(args[1])]}
     if op in ('min', 'max'):
         return {'op': op, 'args': [term(a) for a in args]}
     if op == '-':
@@ -374,12 +381,12 @@ def z3_expr(src: str):
         assertions.append(term(form[1]))
     if not assertions:
         raise Unsupported('no assertions')
-    return assertions[0] if len(assertions) == 1 else {'op': 'and', 'args': assertions}
+    return clear_division(assertions[0] if len(assertions) == 1 else {'op': 'and', 'args': assertions})
 
 
 # Python z3 syntax, used by the workbook's ontology tab: parsed with ast (never run).
 PY_CMP = {ast.Lt: 'lt', ast.LtE: 'le', ast.Gt: 'gt', ast.GtE: 'ge', ast.Eq: 'eq', ast.NotEq: 'ne'}
-PY_BIN = {ast.Add: 'add', ast.Sub: 'sub', ast.Mult: 'mul', ast.Div: 'div'}
+PY_BIN = {ast.Add: 'add', ast.Sub: 'sub', ast.Mult: 'mul', ast.Div: 'rdiv', ast.FloorDiv: 'div'}
 
 
 def py_term(node):
@@ -427,7 +434,63 @@ def py_expr(src: str):
     text = ascii_text(src).replace('&&', ' and ').replace('||', ' or ')
     text = re.sub(r'(?<![<>=!])=(?!=)', '==', text)
     tree = ast.parse(text, mode='eval')
-    return py_term(tree.body)
+    return clear_division(py_term(tree.body))
+
+
+# The engine's div is whole-number division that rounds down (expr.ts). The sources' "/" is real division, so a
+# comparison that divides is written with both sides multiplied by the divisors, which keeps its meaning when each
+# divisor is above zero. Real division anywhere else cannot be written for the engine and the row is not loaded.
+CMP_OPS = ('eq', 'ne', 'lt', 'le', 'gt', 'ge')
+DIVISION_NOTE = ('The source divides; the engine divides whole numbers only, so this comparison is written with both sides '
+                 'multiplied by the divisor, which assumes the divisor is above zero.')
+DIVIDED: list[bool] = []
+
+
+def has_rdiv(e) -> bool:
+    return isinstance(e, dict) and (e.get('op') == 'rdiv' or any(has_rdiv(a) for a in e.get('args', [])))
+
+
+def mul(*xs):
+    xs = [x for x in xs if x != 1]
+    if not xs:
+        return 1
+    if all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in xs):
+        out = 1
+        for x in xs:
+            out *= x
+        return whole(out)
+    return xs[0] if len(xs) == 1 else {'op': 'mul', 'args': list(xs)}
+
+
+def as_fraction(e):
+    """(numerator, denominator) with no real division inside either."""
+    if not isinstance(e, dict) or 'fact' in e or not has_rdiv(e):
+        return e, 1
+    op, args = e['op'], e['args']
+    if op == 'rdiv':
+        (n1, d1), (n2, d2) = as_fraction(args[0]), as_fraction(args[1])
+        return mul(n1, d2), mul(d1, n2)
+    if op == 'mul':
+        parts = [as_fraction(a) for a in args]
+        return mul(*[p[0] for p in parts]), mul(*[p[1] for p in parts])
+    if op in ('add', 'sub'):
+        parts = [as_fraction(a) for a in args]
+        den = mul(*[p[1] for p in parts])
+        terms = [mul(n, *[q[1] for j, q in enumerate(parts) if j != i]) for i, (n, _) in enumerate(parts)]
+        return {'op': op, 'args': terms}, den
+    raise Unsupported(f'real division inside {op}')
+
+
+def clear_division(e):
+    if not isinstance(e, dict) or 'fact' in e or not has_rdiv(e):
+        return e
+    if e['op'] in CMP_OPS:
+        (n1, d1), (n2, d2) = as_fraction(e['args'][0]), as_fraction(e['args'][1])
+        DIVIDED.append(True)
+        return {'op': e['op'], 'args': [mul(n1, d2), mul(n2, d1)]}
+    if e['op'] in ('and', 'or', 'not', 'if'):
+        return {**e, 'args': [clear_division(a) for a in e['args']]}
+    raise Unsupported(f'real division inside {e["op"]}')
 
 
 def reads(expr) -> list[str]:
@@ -517,7 +580,7 @@ class Builder:
             rec['notes'] = ascii_text(' '.join(notes))
         # The same value from two of Graham's sheets is one rule; the second source is named on the first record.
         if kind == 'parameter':
-            vkey = (base_id_key(base_id), jurisdiction, start, end, json.dumps(value, sort_keys=True))
+            vkey = (base_id_key(base_id), jurisdiction, program, unit, start, end, json.dumps(value, sort_keys=True))
             if vkey in self.value_index:
                 first = self.value_index[vkey]
                 also = f'Also in {ascii_text(source_label)}, {ascii_text(locator)}.'
@@ -605,6 +668,7 @@ def load_z3_rules(b: Builder, src: Path):
             continue
         if not prog:
             prog = ascii_text(row['program_code']) or 'Unlabeled program'
+        DIVIDED.clear()
         try:
             expr = z3_expr(logic)
         except (Unsupported, IndexError) as e:
@@ -615,7 +679,7 @@ def load_z3_rules(b: Builder, src: Path):
         end = snippet_date(snip, 'expirationDate')
         if template_dates:
             start, end = template_dates
-        notes = [row['description'], template_note]
+        notes = [row['description'], template_note, DIVISION_NOTE if DIVIDED else '']
         if row['notes']:
             notes.append(row['notes'])
         notes.append(f'Workbook source file: {row["source_file"]}. Workbook evidence label: {row["evidence_tier"]}.')
@@ -642,6 +706,7 @@ def load_ontology_rules(b: Builder, src: Path):
         if j not in TREE:
             b.skip(label, loc, f'Jurisdiction "{row["jurisdiction"]}" is not in the jurisdiction list.')
             continue
+        DIVIDED.clear()
         try:
             expr = py_expr(logic)
         except (Unsupported, SyntaxError, ValueError) as e:
@@ -650,7 +715,7 @@ def load_ontology_rules(b: Builder, src: Path):
         if not has_bool_result(expr):
             b.skip(label, loc, 'The logic does not give a true or false result.')
             continue
-        notes = [row['hasText'], f'Decides: {row["determines"]}.' if row['determines'] else '',
+        notes = [row['hasText'], DIVISION_NOTE if DIVIDED else '', f'Decides: {row["determines"]}.' if row['determines'] else '',
                  f'Modality: {row["modality"]}; domain: {row["domain"]}.',
                  f'Workbook source file: {row["source_file"]}. Workbook evidence label: {row["evidence_tier"]}.']
         cit = '; '.join(x for x in (row['statutoryCitation'], row['federalCitation']) if x.strip())
@@ -759,7 +824,7 @@ def load_parameter_tabs(b: Builder, src: Path):
 
     # 018 Program Parameters
     table_tab(b, src, '018', prog=None, progcol='programCode', base='workbook.program_parameters', jcol='jurisdictionCode',
-              keycols=('parameterKey',), values=(v('valueCents', 'cents', 'cents'), v('valuePercent', 'pct', 'pct'),
+              keycols=('programCode', 'parameterKey'), values=(v('valueCents', 'cents', 'cents'), v('valuePercent', 'pct', 'pct'),
                                                 v('valueText', 'text', 'text')),
               cite='statutoryCitation', start='effectiveDate', end='expiresAt', notecols=('sourcePublication', 'agiBasis'),
               title_fmt=lambda r, c: f'{r["programCode"]} {r["parameterKey"]}')
@@ -1236,9 +1301,14 @@ def load_fact_registers(b: Builder, src: Path):
 
 
 def fact_record(b, folder, label, i, row, j, unit, val, vt):
-    as_of = row['as_of_date'] or row['fiscal_year']
-    start = iso(as_of)
-    end = fy_dates(as_of)[1] if re.match(r'^FY\s?\d{4}$', as_of.strip(), re.I) else None
+    # fiscal_year names the period the value covers; as_of_date is the day it was checked.
+    period, as_of = row['fiscal_year'].strip(), row['as_of_date'].strip()
+    if re.match(r'^FY\s?\d{4}$', period, re.I):
+        start, end = fy_dates(period)
+    elif re.match(r'^(TY|CY)\s?\d{4}$', period, re.I):
+        start, end = tax_year_dates(period[2:].strip())
+    else:
+        start, end = iso(as_of), None
     doc = row['source_document']
     b.add(base_id=f'drive.{slug(folder)}.{slug(row["fact"])[:70]}.{j.lower()}', jurisdiction=j,
           program=program_label(row['program']), kind='parameter', unit=unit, title=row['fact'],
@@ -1408,19 +1478,19 @@ def main():
     load_waivers(b, src)
     apply_approved_changes(b)
 
-    # Two active versions of one rule with overlapping dates would leave the engine to choose; give later ones their own id.
+    # Versions of one rule in one jurisdiction run one after another: an open version ends the day before the next one
+    # starts, as qc_platform's lint asks. Versions that start the same day already have their own ids.
     groups = defaultdict(list)
     for r in b.records:
         groups[(r['id'], r['jurisdiction'])].append(r)
-    for (rid, _), g in groups.items():
+    for g in groups.values():
         g.sort(key=lambda x: x['effective']['from'])
-        for k in range(1, len(g)):
-            prev = g[k - 1]
-            if not prev['effective'].get('to') or prev['effective']['to'] >= g[k]['effective']['from']:
-                if rid == 'workbook.wic.monthly_income_limit.hh1.us':
-                    continue
-                g[k]['id'] = f'{rid[:94]}.v{k + 1}'
-                g[k]['notes'] = (g[k].get('notes', '') + ' Another row in the sources gives a different value for the same dates; both are kept.').strip()
+        for prev, nxt in zip(g, g[1:]):
+            end = prev['effective'].get('to')
+            if not end or end >= nxt['effective']['from']:
+                prev['effective']['to'] = day_before(nxt['effective']['from'])
+                why = ('it had no end date' if not end else f'its stated end, {end}, ran past that start')
+                prev['notes'] = (prev.get('notes', '') + f' Ends the day before the next version starts ({nxt["effective"]["from"]}); {why}.').strip()
 
     by_program = defaultdict(list)
     for r in b.records:

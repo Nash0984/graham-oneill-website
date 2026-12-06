@@ -147,7 +147,7 @@
       "notes": "California Young Child Tax Credit: adjusted gross income must not exceed $${(CA_YCTC_AGI_CEILING_CENTS / 100).toLocaleString()} for TY${JURISDICTION_EITC_TAX_YEAR}. This ceiling mirrors the CalEITC income limit and is independent of the federal Child Tax Credit (IRC Sec. 24) phase-out threshold ($200,000/$400,000). Credit: $1,117 per qualifying child under age 6, fully refundable. Threshold: ${CA_YCTC_AGI_CEILING_CENTS.toLocaleString()} cents. Variable: adjustedGrossIncome (cents integer, lowercased from AdjustedGrossIncome predicate). The row names the constant CA_YCTC_AGI_CEILING_CENTS; its value, 3113700 cents, comes from the workbook tab Superseded EITC TY2024 File, so this version covers tax year 2024. z3Logic uses a template-interpolated constant defined outside db.zip (config/jurisdictionEitcTables.ts) - numeric value not resolvable from this archive Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
     },
     {
-      "id": "workbook.program_parameters.amount_per_child_dollars.cents.us",
+      "id": "workbook.program_parameters.tax_ctc.amount_per_child_dollars.cents.us",
       "jurisdiction": "US",
       "program": "Child Tax Credit",
       "kind": "parameter",
@@ -155,7 +155,8 @@
       "status": "active",
       "title": "TAX_CTC amount_per_child_dollars",
       "effective": {
-        "from": "2018-01-01"
+        "from": "2018-01-01",
+        "to": "2025-09-30"
       },
       "value": 200000,
       "source": {
@@ -169,10 +170,10 @@
         "locator": "row 30, column valueCents",
         "versionSha256": "02d8c70e4f19c194395bbf2879a19fa061e7dfaaa1df8c53e1b74ffc20ea3718"
       },
-      "notes": "sourcePublication: IRS Publication 972; IRC Sec. 24. Workbook source file: seedProgramParameters.ts."
+      "notes": "sourcePublication: IRS Publication 972; IRC Sec. 24. Workbook source file: seedProgramParameters.ts. Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
-      "id": "workbook.program_parameters.phaseout_start_single_dollars.cents.us",
+      "id": "workbook.program_parameters.tax_ctc.phaseout_start_single_dollars.cents.us",
       "jurisdiction": "US",
       "program": "Child Tax Credit",
       "kind": "parameter",
@@ -180,7 +181,8 @@
       "status": "active",
       "title": "TAX_CTC phaseout_start_single_dollars",
       "effective": {
-        "from": "2018-01-01"
+        "from": "2018-01-01",
+        "to": "2025-09-30"
       },
       "value": 20000000,
       "source": {
@@ -194,10 +196,10 @@
         "locator": "row 31, column valueCents",
         "versionSha256": "385443f94eeb6e1f7f2060ae418237a6d5f78a36e7efd40d5f52cb5cfb80779c"
       },
-      "notes": "sourcePublication: IRS Publication 972; IRC Sec. 24(b). Workbook source file: seedProgramParameters.ts."
+      "notes": "sourcePublication: IRS Publication 972; IRC Sec. 24(b). Workbook source file: seedProgramParameters.ts. Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
-      "id": "workbook.program_parameters.phaseout_start_joint_dollars.cents.us",
+      "id": "workbook.program_parameters.tax_ctc.phaseout_start_joint_dollars.cents.us",
       "jurisdiction": "US",
       "program": "Child Tax Credit",
       "kind": "parameter",
@@ -205,7 +207,8 @@
       "status": "active",
       "title": "TAX_CTC phaseout_start_joint_dollars",
       "effective": {
-        "from": "2018-01-01"
+        "from": "2018-01-01",
+        "to": "2025-09-30"
       },
       "value": 40000000,
       "source": {
@@ -219,10 +222,10 @@
         "locator": "row 32, column valueCents",
         "versionSha256": "6d11f85d8d2f17c373e8b56fbcc0b774cad9cb524b20aa9c0a17f96b601a788f"
       },
-      "notes": "sourcePublication: IRS Publication 972; IRC Sec. 24(b). Workbook source file: seedProgramParameters.ts."
+      "notes": "sourcePublication: IRS Publication 972; IRC Sec. 24(b). Workbook source file: seedProgramParameters.ts. Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
-      "id": "workbook.program_parameters.phaseout_rate_dollars_per_1k.text.us",
+      "id": "workbook.program_parameters.tax_ctc.phaseout_rate_dollars_per_1k.text.us",
       "jurisdiction": "US",
       "program": "Child Tax Credit",
       "kind": "parameter",
@@ -247,7 +250,7 @@
       "notes": "sourcePublication: IRS Publication 972; IRC Sec. 24(b). Workbook source file: seedProgramParameters.ts."
     },
     {
-      "id": "workbook.program_parameters.amount_per_child_dollars.cents.us.v2",
+      "id": "workbook.program_parameters.tax_ctc.amount_per_child_dollars.cents.us",
       "jurisdiction": "US",
       "program": "Child Tax Credit",
       "kind": "parameter",
@@ -269,10 +272,10 @@
         "locator": "row 51, column valueCents",
         "versionSha256": "2794e4c5586cfd137e7b7bd20061fd23157e94d0b230bef9747cdfb2fa111908"
       },
-      "notes": "sourcePublication: IRS Rev. Proc. 2024-61 Sec. 3.8. Workbook source file: eitcPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "sourcePublication: IRS Rev. Proc. 2024-61 Sec. 3.8. Workbook source file: eitcPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.phaseout_start_single_dollars.cents.us.v2",
+      "id": "workbook.program_parameters.tax_ctc.phaseout_start_single_dollars.cents.us",
       "jurisdiction": "US",
       "program": "Child Tax Credit",
       "kind": "parameter",
@@ -294,10 +297,10 @@
         "locator": "row 52, column valueCents",
         "versionSha256": "1715645ba1673f09eb448c83e9d33741fa2a223fc84ed175b3cda622dd409d6e"
       },
-      "notes": "sourcePublication: IRS Rev. Proc. 2024-61 Sec. 3.8. Workbook source file: eitcPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "sourcePublication: IRS Rev. Proc. 2024-61 Sec. 3.8. Workbook source file: eitcPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.phaseout_start_joint_dollars.cents.us.v2",
+      "id": "workbook.program_parameters.tax_ctc.phaseout_start_joint_dollars.cents.us",
       "jurisdiction": "US",
       "program": "Child Tax Credit",
       "kind": "parameter",
@@ -319,10 +322,10 @@
         "locator": "row 53, column valueCents",
         "versionSha256": "50b6531b0aa99e8ed000859db43c974da39dfb6a0b3c9ad83abdb3f29b810a9a"
       },
-      "notes": "sourcePublication: IRS Rev. Proc. 2024-61 Sec. 3.8. Workbook source file: eitcPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "sourcePublication: IRS Rev. Proc. 2024-61 Sec. 3.8. Workbook source file: eitcPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.phaseout_rate_dollars_per_1k.cents.us",
+      "id": "workbook.program_parameters.tax_ctc.phaseout_rate_dollars_per_1k.cents.us",
       "jurisdiction": "US",
       "program": "Child Tax Credit",
       "kind": "parameter",

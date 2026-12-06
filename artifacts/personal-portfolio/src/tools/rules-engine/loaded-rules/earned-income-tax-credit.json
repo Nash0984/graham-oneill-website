@@ -812,7 +812,7 @@
       "notes": "Federal EITC eligibility for childless workers: a taxpayer without qualifying children is EITC-eligible when they are between ages 25 and 64 (inclusive) per pre-H.R.1 rules (26 U.S.C. Sec. 32(c)(1)(A)(ii)), have earned income, and meet the AGI phaseout limits (TY2024: single $18,591, MFJ $25,511). The American Rescue Plan Act temporarily expanded the age range to 19-24 and 65+ for TY2021 only; this axiom reflects the permanent pre-expansion rules unless a later tax year override is seeded. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedHighGapAxioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
     },
     {
-      "id": "workbook.program_parameters.min_referral_credit_cents.cents.us",
+      "id": "workbook.program_parameters.tax_eitc.min_referral_credit_cents.cents.us",
       "jurisdiction": "US",
       "program": "Earned Income Tax Credit",
       "kind": "parameter",
@@ -963,7 +963,7 @@
       "notes": "Source publication: IRS Rev. Proc. 2024-61 (irs.gov/pub/irs-drop/rp-24-61.pdf) Sec. 3.10 Table 1. Status in the source: approved."
     },
     {
-      "id": "workbook.yaml.tax_eitc_min_referral_credit_cents.us.v2",
+      "id": "workbook.yaml.tax_eitc_min_referral_credit_cents.us",
       "jurisdiction": "US",
       "program": "Earned Income Tax Credit",
       "kind": "parameter",
@@ -985,7 +985,7 @@
         "locator": "row 319, column value_cents",
         "versionSha256": "72df6f80045783e465ee749360a9b9ad70dc82b2ad8f3fb49e958cb7f05c30e7"
       },
-      "notes": "Source publication: JAWN EITC cross-enrollment policy - $200 minimum referral threshold (operational; ADR-028). Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: JAWN EITC cross-enrollment policy - $200 minimum referral threshold (operational; ADR-028). Status in the source: approved."
     },
     {
       "id": "workbook.state_eitc.2025.pct_of_federal.md",
@@ -12268,7 +12268,8 @@
       "status": "active",
       "title": "EITC maximum credit, no qualifying children",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": 64900,
       "source": {
@@ -12285,7 +12286,7 @@
       "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2024-40 / 2025-32."
     },
     {
-      "id": "drive.fact_register.eitc_maximum_credit_no_qualifying_children.us.v2",
+      "id": "drive.fact_register.eitc_maximum_credit_no_qualifying_children.us",
       "jurisdiction": "US",
       "program": "Earned Income Tax Credit",
       "kind": "parameter",
@@ -12293,7 +12294,8 @@
       "status": "active",
       "title": "EITC maximum credit, no qualifying children",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": 66400,
       "source": {
@@ -12318,7 +12320,8 @@
       "status": "active",
       "title": "EITC maximum credit, one qualifying child",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": 432800,
       "source": {
@@ -12335,7 +12338,7 @@
       "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2024-40 / 2025-32."
     },
     {
-      "id": "drive.fact_register.eitc_maximum_credit_one_qualifying_child.us.v2",
+      "id": "drive.fact_register.eitc_maximum_credit_one_qualifying_child.us",
       "jurisdiction": "US",
       "program": "Earned Income Tax Credit",
       "kind": "parameter",
@@ -12343,7 +12346,8 @@
       "status": "active",
       "title": "EITC maximum credit, one qualifying child",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": 442700,
       "source": {
@@ -12368,7 +12372,8 @@
       "status": "active",
       "title": "EITC maximum credit, two qualifying children",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": 715200,
       "source": {
@@ -12385,7 +12390,7 @@
       "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2024-40 / 2025-32."
     },
     {
-      "id": "drive.fact_register.eitc_maximum_credit_two_qualifying_children.us.v2",
+      "id": "drive.fact_register.eitc_maximum_credit_two_qualifying_children.us",
       "jurisdiction": "US",
       "program": "Earned Income Tax Credit",
       "kind": "parameter",
@@ -12393,7 +12398,8 @@
       "status": "active",
       "title": "EITC maximum credit, two qualifying children",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": 731600,
       "source": {
@@ -12418,7 +12424,8 @@
       "status": "active",
       "title": "EITC maximum credit, three or more qualifying children",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": 804600,
       "source": {
@@ -12435,7 +12442,7 @@
       "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2024-40 / 2025-32."
     },
     {
-      "id": "drive.fact_register.eitc_maximum_credit_three_or_more_qualifying_children.us.v2",
+      "id": "drive.fact_register.eitc_maximum_credit_three_or_more_qualifying_children.us",
       "jurisdiction": "US",
       "program": "Earned Income Tax Credit",
       "kind": "parameter",
@@ -12443,7 +12450,8 @@
       "status": "active",
       "title": "EITC maximum credit, three or more qualifying children",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": 823100,
       "source": {
@@ -12468,7 +12476,8 @@
       "status": "active",
       "title": "EITC investment income limit",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": 1195000,
       "source": {
@@ -12485,7 +12494,7 @@
       "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2024-40 / 2025-32."
     },
     {
-      "id": "drive.fact_register.eitc_investment_income_limit.us.v2",
+      "id": "drive.fact_register.eitc_investment_income_limit.us",
       "jurisdiction": "US",
       "program": "Earned Income Tax Credit",
       "kind": "parameter",
@@ -12493,7 +12502,8 @@
       "status": "active",
       "title": "EITC investment income limit",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": 1220000,
       "source": {
@@ -12518,7 +12528,8 @@
       "status": "active",
       "title": "EITC earned income amount (0 / 1 / 2 / 3+ children)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "$8,490 / $12,730 / $17,880 / $17,880",
       "source": {
@@ -12535,7 +12546,7 @@
       "notes": "Amount at which the maximum credit is reached. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2024-40 / 2025-32."
     },
     {
-      "id": "drive.fact_register.eitc_earned_income_amount_0_1_2_3_children.us.v2",
+      "id": "drive.fact_register.eitc_earned_income_amount_0_1_2_3_children.us",
       "jurisdiction": "US",
       "program": "Earned Income Tax Credit",
       "kind": "parameter",
@@ -12543,7 +12554,8 @@
       "status": "active",
       "title": "EITC earned income amount (0 / 1 / 2 / 3+ children)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "$8,680 / $13,020 / $18,290 / $18,290",
       "source": {
@@ -12568,7 +12580,8 @@
       "status": "active",
       "title": "EITC phaseout begins, single/head of household/separated (0 / 1+ children)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "$10,620 / $23,350",
       "source": {
@@ -12585,7 +12598,7 @@
       "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2024-40 / 2025-32."
     },
     {
-      "id": "drive.fact_register.eitc_phaseout_begins_single_head_of_household_separated_0_1_children.us.v2",
+      "id": "drive.fact_register.eitc_phaseout_begins_single_head_of_household_separated_0_1_children.us",
       "jurisdiction": "US",
       "program": "Earned Income Tax Credit",
       "kind": "parameter",
@@ -12593,7 +12606,8 @@
       "status": "active",
       "title": "EITC phaseout begins, single/head of household/separated (0 / 1+ children)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "$10,860 / $23,890",
       "source": {
@@ -12618,7 +12632,8 @@
       "status": "active",
       "title": "EITC phaseout begins, married filing jointly (0 / 1+ children)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "$17,730 / $30,470",
       "source": {
@@ -12635,7 +12650,7 @@
       "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2024-40 / 2025-32."
     },
     {
-      "id": "drive.fact_register.eitc_phaseout_begins_married_filing_jointly_0_1_children.us.v2",
+      "id": "drive.fact_register.eitc_phaseout_begins_married_filing_jointly_0_1_children.us",
       "jurisdiction": "US",
       "program": "Earned Income Tax Credit",
       "kind": "parameter",
@@ -12643,7 +12658,8 @@
       "status": "active",
       "title": "EITC phaseout begins, married filing jointly (0 / 1+ children)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "$18,140 / $31,160",
       "source": {
@@ -12668,7 +12684,8 @@
       "status": "active",
       "title": "EITC completed phaseout (credit ends), single/head of household (0 / 1 / 2 / 3+ children)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "$19,104 / $50,434 / $57,310 / $61,555",
       "source": {
@@ -12685,7 +12702,7 @@
       "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2024-40 / 2025-32."
     },
     {
-      "id": "drive.fact_register.eitc_completed_phaseout_credit_ends_single_head_of_household_0_1_2_3_c.us.v2",
+      "id": "drive.fact_register.eitc_completed_phaseout_credit_ends_single_head_of_household_0_1_2_3_c.us",
       "jurisdiction": "US",
       "program": "Earned Income Tax Credit",
       "kind": "parameter",
@@ -12693,7 +12710,8 @@
       "status": "active",
       "title": "EITC completed phaseout (credit ends), single/head of household (0 / 1 / 2 / 3+ children)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "$19,540 / $51,593 / $58,629 / $62,974",
       "source": {
@@ -12718,7 +12736,8 @@
       "status": "active",
       "title": "EITC completed phaseout (credit ends), married filing jointly (0 / 1 / 2 / 3+ children)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "$26,214 / $57,554 / $64,430 / $68,675",
       "source": {
@@ -12735,7 +12754,7 @@
       "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2024-40 / 2025-32."
     },
     {
-      "id": "drive.fact_register.eitc_completed_phaseout_credit_ends_married_filing_jointly_0_1_2_3_chi.us.v2",
+      "id": "drive.fact_register.eitc_completed_phaseout_credit_ends_married_filing_jointly_0_1_2_3_chi.us",
       "jurisdiction": "US",
       "program": "Earned Income Tax Credit",
       "kind": "parameter",
@@ -12743,7 +12762,8 @@
       "status": "active",
       "title": "EITC completed phaseout (credit ends), married filing jointly (0 / 1 / 2 / 3+ children)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "$26,820 / $58,863 / $65,899 / $70,244",
       "source": {
@@ -12793,7 +12813,8 @@
       "status": "active",
       "title": "Preparer due diligence penalty per failure, 26 U.S.C. 6695(g)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "$650 (returns filed 2026); $665 (returns filed 2027)",
       "source": {
@@ -12818,7 +12839,8 @@
       "status": "active",
       "title": "TAX_EITC: min_referral_credit_cents",
       "effective": {
-        "from": "2024-01-01"
+        "from": "2024-01-01",
+        "to": "2025-09-30"
       },
       "value": 20000,
       "source": {
@@ -12832,7 +12854,7 @@
         "locator": "row 11 (us.tax_eitc.min_referral_credit_cents)",
         "versionSha256": "c2f62dd84592bf165dbe897e1ef6010c542f21e9922a3753f371464f2e3f6040"
       },
-      "notes": "Labeled approved in source but no evidence (Q-010)."
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
       "id": "workbook.yaml.tax_eitc_seed_tax_year.us",

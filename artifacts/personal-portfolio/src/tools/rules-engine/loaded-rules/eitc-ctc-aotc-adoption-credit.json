@@ -10,7 +10,8 @@
       "status": "active",
       "title": "Treasury proposed rule comment close",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "2026-10-05",
       "source": {

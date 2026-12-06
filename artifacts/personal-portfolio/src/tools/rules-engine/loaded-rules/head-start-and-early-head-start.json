@@ -10,7 +10,8 @@
       "status": "active",
       "title": "Head Start income eligibility",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "At or below 100% of poverty line (categorical: TANF/SSI-type public assistance, homeless, foster care)",
       "source": {
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "Head Start over-income allowance",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Up to 35% of participants between 100% and 130% of poverty; up to 10% of enrollment others who would benefit",
       "source": {
@@ -60,7 +62,8 @@
       "status": "active",
       "title": "HHS poverty guideline, 1 person (48 states and DC)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": 1596000,
       "source": {
@@ -85,7 +88,8 @@
       "status": "active",
       "title": "HHS poverty guideline, family of 4 (48 states and DC)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": 3300000,
       "source": {
@@ -110,7 +114,8 @@
       "status": "active",
       "title": "HHS poverty guideline, each additional person (48 states and DC)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": 568000,
       "source": {
@@ -135,7 +140,8 @@
       "status": "active",
       "title": "Head Start 130% of poverty income, family of 4 (derived)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": 4290000,
       "source": {
@@ -185,7 +191,8 @@
       "status": "active",
       "title": "Head Start Performance Standards rewrite",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "NPRM published 2026-08-07; comments closed 2026-10-06",
       "source": {

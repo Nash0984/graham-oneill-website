@@ -10,7 +10,8 @@
       "status": "active",
       "title": "FY2026 Continuum of Care NOFO funding",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$4.04 billion total; $1.3 billion set aside for new transitional housing and supportive services only projects; 60% of annual renewal demand in tier 1; CoC bonus up to 15% of final pro rata need, $500,000 minimum and $5 million maximum for most CoCs",
       "source": {
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "FY2025 Continuum of Care NOFO",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2024-10-01",
+        "to": "2025-09-30"
       },
       "value": "Tier 1 made 30% of annual renewal demand available; stayed and vacated; FY2026 appropriation directed noncompetitive renewal for FY2025",
       "source": {
@@ -110,7 +112,8 @@
       "status": "active",
       "title": "HUD 30% income limits for ESG",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "Tables for all areas effective June 1, 2026",
       "source": {

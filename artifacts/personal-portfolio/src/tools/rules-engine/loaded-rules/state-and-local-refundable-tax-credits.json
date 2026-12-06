@@ -10,7 +10,8 @@
       "status": "active",
       "title": "California Earned Income Tax Credit (CalEITC): amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "Own formula; maximum $3,756, earned income up to $32,900",
       "source": {
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "Colorado Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "50% of federal EITC",
       "source": {
@@ -52,7 +54,7 @@
       "notes": "Page notice says the credit is reduced in TY2026. Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://tax.colorado.gov/income-tax-topics-earned-income-tax-credit)."
     },
     {
-      "id": "drive.fact_register.colorado_earned_income_tax_credit_amount_or_percent.co.v2",
+      "id": "drive.fact_register.colorado_earned_income_tax_credit_amount_or_percent.co",
       "jurisdiction": "CO",
       "program": "State and Local Refundable Tax Credits",
       "kind": "parameter",
@@ -60,7 +62,8 @@
       "status": "active",
       "title": "Colorado Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "25% of federal EITC (2026 and later)",
       "source": {
@@ -85,7 +88,8 @@
       "status": "active",
       "title": "Connecticut Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "40% of federal EITC",
       "source": {
@@ -102,7 +106,7 @@
       "notes": "Statute section number taken from the DRS credit schedule family; section text not read. Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.cga.ct.gov/2025/rpt/pdf/2025-R-0093.pdf)."
     },
     {
-      "id": "drive.fact_register.connecticut_earned_income_tax_credit_amount_or_percent.ct.v2",
+      "id": "drive.fact_register.connecticut_earned_income_tax_credit_amount_or_percent.ct",
       "jurisdiction": "CT",
       "program": "State and Local Refundable Tax Credits",
       "kind": "parameter",
@@ -110,7 +114,8 @@
       "status": "active",
       "title": "Connecticut Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "40% of federal EITC plus $250 for filers with a qualifying child",
       "source": {
@@ -135,7 +140,8 @@
       "status": "active",
       "title": "Delaware Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "Choice: 20% nonrefundable, or 4.5% with refundable excess",
       "source": {
@@ -160,7 +166,8 @@
       "status": "active",
       "title": "District of Columbia Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "85% of federal EITC with qualifying child; childless own formula",
       "source": {
@@ -177,7 +184,7 @@
       "notes": "Leads disagree: IRS (Nov 2025) 70 percent, Tax Policy Center 100 percent. Statute text governs. Refundability: Refundable (IRS and NCSL leads). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://code.dccouncil.gov/us/dc/council/code/sections/47-1806.04)."
     },
     {
-      "id": "drive.fact_register.district_of_columbia_earned_income_tax_credit_amount_or_percent.dc.v2",
+      "id": "drive.fact_register.district_of_columbia_earned_income_tax_credit_amount_or_percent.dc",
       "jurisdiction": "DC",
       "program": "State and Local Refundable Tax Credits",
       "kind": "parameter",
@@ -185,7 +192,8 @@
       "status": "active",
       "title": "District of Columbia Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "85% of federal EITC with qualifying child (100% after tax year 2028)",
       "source": {
@@ -210,7 +218,8 @@
       "status": "active",
       "title": "Hawaii Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "40% of federal EITC",
       "source": {
@@ -235,7 +244,8 @@
       "status": "active",
       "title": "Illinois Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "20% of federal EITC (lead)",
       "source": {
@@ -260,7 +270,8 @@
       "status": "active",
       "title": "Illinois Child Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "40% of Illinois EITC (child under 12)",
       "source": {
@@ -285,7 +296,8 @@
       "status": "active",
       "title": "Indiana Earned Income Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "10% of federal EITC",
       "source": {
@@ -310,7 +322,8 @@
       "status": "active",
       "title": "Iowa Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "15% of federal EITC",
       "source": {
@@ -335,7 +348,8 @@
       "status": "active",
       "title": "Kansas Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "17% of federal EITC",
       "source": {
@@ -360,7 +374,8 @@
       "status": "active",
       "title": "Louisiana Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "5% of federal EITC",
       "source": {
@@ -377,7 +392,7 @@
       "notes": "Refundability: Refundable (excess is an overpayment). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.legis.la.gov/legis/Law.aspx?d=453085)."
     },
     {
-      "id": "drive.fact_register.louisiana_earned_income_tax_credit_amount_or_percent.la.v2",
+      "id": "drive.fact_register.louisiana_earned_income_tax_credit_amount_or_percent.la",
       "jurisdiction": "LA",
       "program": "State and Local Refundable Tax Credits",
       "kind": "parameter",
@@ -385,7 +400,8 @@
       "status": "active",
       "title": "Louisiana Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "5% of federal EITC (through TY2030; 3.5% after)",
       "source": {
@@ -410,7 +426,8 @@
       "status": "active",
       "title": "Maine Earned Income Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "25% of federal EITC (50% with no qualifying child)",
       "source": {
@@ -435,7 +452,8 @@
       "status": "active",
       "title": "Maryland Earned Income Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "50% of federal EITC against tax; refund of up to 45% of federal EITC; childless 100%",
       "source": {
@@ -460,7 +478,8 @@
       "status": "active",
       "title": "Massachusetts Earned Income Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "40% of federal EITC",
       "source": {
@@ -485,7 +504,8 @@
       "status": "active",
       "title": "Massachusetts Child and Family Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "$440 per eligible dependent (TY2024 and later)",
       "source": {
@@ -502,7 +522,7 @@
       "notes": "Statute subsection not confirmed. Refundability: Refundable (state page lists refund process). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.mass.gov/info-details/massachusetts-child-and-family-tax-credit)."
     },
     {
-      "id": "drive.fact_register.massachusetts_child_and_family_tax_credit_amount_or_percent.ma.v2",
+      "id": "drive.fact_register.massachusetts_child_and_family_tax_credit_amount_or_percent.ma",
       "jurisdiction": "MA",
       "program": "State and Local Refundable Tax Credits",
       "kind": "parameter",
@@ -510,7 +530,8 @@
       "status": "active",
       "title": "Massachusetts Child and Family Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "$440 per eligible dependent",
       "source": {
@@ -535,7 +556,8 @@
       "status": "active",
       "title": "Michigan Earned Income Tax Credit for Working Families: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "30% of federal EITC",
       "source": {
@@ -560,7 +582,8 @@
       "status": "active",
       "title": "Minnesota Working Family Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "4% of first $9,480 of earned income, maximum $379",
       "source": {
@@ -577,7 +600,7 @@
       "notes": "Maximum amounts from the Department of Revenue schedule M1CWFC (TY2025) and House Research (May 2026). Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.revisor.mn.gov/statutes/cite/290.0671)."
     },
     {
-      "id": "drive.fact_register.minnesota_working_family_credit_amount_or_percent.mn.v2",
+      "id": "drive.fact_register.minnesota_working_family_credit_amount_or_percent.mn",
       "jurisdiction": "MN",
       "program": "State and Local Refundable Tax Credits",
       "kind": "parameter",
@@ -585,7 +608,8 @@
       "status": "active",
       "title": "Minnesota Working Family Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "4% of first $9,690 of earned income, maximum $388 (House Research, indexed)",
       "source": {
@@ -610,7 +634,8 @@
       "status": "active",
       "title": "Minnesota Child Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "$1,750 per child under 18",
       "source": {
@@ -627,7 +652,7 @@
       "notes": "Statute section from the Working Family Credit statute cross-reference. Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.revenue.state.mn.us/child-tax-credit)."
     },
     {
-      "id": "drive.fact_register.minnesota_child_tax_credit_amount_or_percent.mn.v2",
+      "id": "drive.fact_register.minnesota_child_tax_credit_amount_or_percent.mn",
       "jurisdiction": "MN",
       "program": "State and Local Refundable Tax Credits",
       "kind": "parameter",
@@ -635,7 +660,8 @@
       "status": "active",
       "title": "Minnesota Child Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "$1,750 per child, indexed from TY2026",
       "source": {
@@ -660,7 +686,8 @@
       "status": "active",
       "title": "Missouri Working Family Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "20% of federal EITC (TY2024 and after)",
       "source": {
@@ -677,7 +704,7 @@
       "notes": "Statute caps the percentage at 20; refundability not read in the fetched text. Refundability: Not refundable (Tax Policy Center lead). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://revisor.mo.gov/main/OneSection.aspx?section=143.177)."
     },
     {
-      "id": "drive.fact_register.missouri_working_family_tax_credit_amount_or_percent.mo.v2",
+      "id": "drive.fact_register.missouri_working_family_tax_credit_amount_or_percent.mo",
       "jurisdiction": "MO",
       "program": "State and Local Refundable Tax Credits",
       "kind": "parameter",
@@ -685,7 +712,8 @@
       "status": "active",
       "title": "Missouri Working Family Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "20% of federal EITC",
       "source": {
@@ -710,7 +738,8 @@
       "status": "active",
       "title": "Montana Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "10% of federal EITC",
       "source": {
@@ -727,7 +756,7 @@
       "notes": "Revenue page still shows 10 percent; Tax Policy Center says 20 percent applies from TY2026. Effective date of Ch. 227 not read. Refundability: Refundable (subsection 4). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://leg.mt.gov/bills/mca/title_0150/chapter_0300/part_0230/section_0180/0150-0300-0230-0180.html)."
     },
     {
-      "id": "drive.fact_register.montana_earned_income_tax_credit_amount_or_percent.mt.v2",
+      "id": "drive.fact_register.montana_earned_income_tax_credit_amount_or_percent.mt",
       "jurisdiction": "MT",
       "program": "State and Local Refundable Tax Credits",
       "kind": "parameter",
@@ -735,7 +764,8 @@
       "status": "active",
       "title": "Montana Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "20% of federal EITC",
       "source": {
@@ -760,7 +790,8 @@
       "status": "active",
       "title": "Nebraska Earned Income Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "10% of federal EITC",
       "source": {
@@ -785,7 +816,8 @@
       "status": "active",
       "title": "New Jersey Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "40% of federal EITC",
       "source": {
@@ -810,7 +842,8 @@
       "status": "active",
       "title": "New Jersey Child Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "Up to $1,000 per child age 5 or younger",
       "source": {
@@ -835,7 +868,8 @@
       "status": "active",
       "title": "New Mexico Working Families Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "25% of federal EITC",
       "source": {
@@ -860,7 +894,8 @@
       "status": "active",
       "title": "New York State Earned Income Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "30% of federal EITC (less household credit)",
       "source": {
@@ -877,7 +912,7 @@
       "notes": "Refundability: Refundable for full-year residents. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.tax.ny.gov/pit/credits/earned_income_credit.htm)."
     },
     {
-      "id": "drive.fact_register.new_york_state_earned_income_credit_amount_or_percent.ny.v2",
+      "id": "drive.fact_register.new_york_state_earned_income_credit_amount_or_percent.ny",
       "jurisdiction": "NY",
       "program": "State and Local Refundable Tax Credits",
       "kind": "parameter",
@@ -885,7 +920,8 @@
       "status": "active",
       "title": "New York State Earned Income Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "30% of federal EITC",
       "source": {
@@ -910,7 +946,8 @@
       "status": "active",
       "title": "Empire State Child Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "$1,000 per child under 4; $330 per child 4-16",
       "source": {
@@ -927,7 +964,7 @@
       "notes": "Statute subsection not confirmed. Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.tax.ny.gov/pit/credits/empire_state_child_credit.htm)."
     },
     {
-      "id": "drive.fact_register.empire_state_child_credit_amount_or_percent.ny.v2",
+      "id": "drive.fact_register.empire_state_child_credit_amount_or_percent.ny",
       "jurisdiction": "NY",
       "program": "State and Local Refundable Tax Credits",
       "kind": "parameter",
@@ -935,7 +972,8 @@
       "status": "active",
       "title": "Empire State Child Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "$1,000 per child under 4; $500 per child 4-16",
       "source": {
@@ -960,7 +998,8 @@
       "status": "active",
       "title": "New York City Earned Income Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "10% to 30% of federal EITC by NY AGI",
       "source": {
@@ -985,7 +1024,8 @@
       "status": "active",
       "title": "Ohio Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "30% of federal EITC",
       "source": {
@@ -1010,7 +1050,8 @@
       "status": "active",
       "title": "Oklahoma Earned Income Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "5% of federal EITC (lead)",
       "source": {
@@ -1035,7 +1076,8 @@
       "status": "active",
       "title": "Oregon Earned Income Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "9% of federal EITC (12% with child under 3)",
       "source": {
@@ -1052,7 +1094,7 @@
       "notes": "2026 increase to 14/17 percent not confirmed in the fetched statute. Refundability: Refundable (IRS lead). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.oregonlegislature.gov/bills_laws/ors/ors315.html)."
     },
     {
-      "id": "drive.fact_register.oregon_earned_income_credit_amount_or_percent.or.v2",
+      "id": "drive.fact_register.oregon_earned_income_credit_amount_or_percent.or",
       "jurisdiction": "OR",
       "program": "State and Local Refundable Tax Credits",
       "kind": "parameter",
@@ -1060,7 +1102,8 @@
       "status": "active",
       "title": "Oregon Earned Income Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "9% / 12% in statute read; Tax Policy Center lead says 14% / 17% for 2026",
       "source": {
@@ -1085,7 +1128,8 @@
       "status": "active",
       "title": "Oregon Kids Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "$1,050 per child (AGI $26,550 or less)",
       "source": {
@@ -1110,7 +1154,8 @@
       "status": "active",
       "title": "Working Pennsylvanians Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "10% of federal EITC, maximum $805 (first claimed TY2025, filing season 2026)",
       "source": {
@@ -1127,7 +1172,7 @@
       "notes": "Pennsylvania had no state EITC before this credit. Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/working-pennsylvanians-tax-credit)."
     },
     {
-      "id": "drive.fact_register.working_pennsylvanians_tax_credit_amount_or_percent.pa.v2",
+      "id": "drive.fact_register.working_pennsylvanians_tax_credit_amount_or_percent.pa",
       "jurisdiction": "PA",
       "program": "State and Local Refundable Tax Credits",
       "kind": "parameter",
@@ -1135,7 +1180,8 @@
       "status": "active",
       "title": "Working Pennsylvanians Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "10% of federal EITC",
       "source": {
@@ -1160,7 +1206,8 @@
       "status": "active",
       "title": "Rhode Island Earned Income Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "16% of federal EITC",
       "source": {
@@ -1177,7 +1224,7 @@
       "notes": "Division of Taxation 2026 legislative summary lists changes to section 44-30-2.6 effective 2027; not read in detail. Refundability: Refundable portion (IRS lead). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://webserver.rilegislature.gov/BillText/BillText26/HouseText26/H7805.htm)."
     },
     {
-      "id": "drive.fact_register.rhode_island_earned_income_credit_amount_or_percent.ri.v2",
+      "id": "drive.fact_register.rhode_island_earned_income_credit_amount_or_percent.ri",
       "jurisdiction": "RI",
       "program": "State and Local Refundable Tax Credits",
       "kind": "parameter",
@@ -1185,7 +1232,8 @@
       "status": "active",
       "title": "Rhode Island Earned Income Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "16% of federal EITC (2026 session changes effective 2027 not read)",
       "source": {
@@ -1210,7 +1258,8 @@
       "status": "active",
       "title": "South Carolina Earned Income Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "125% of federal EITC",
       "source": {
@@ -1235,7 +1284,8 @@
       "status": "active",
       "title": "Utah Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "20% of federal EITC",
       "source": {
@@ -1260,7 +1310,8 @@
       "status": "active",
       "title": "Vermont Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "38% (qualifying children); 100% (no qualifying children, expansion for TY2025)",
       "source": {
@@ -1285,7 +1336,8 @@
       "status": "active",
       "title": "Vermont Child Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "up to $1,000 per child under age 6",
       "source": {
@@ -1310,7 +1362,8 @@
       "status": "active",
       "title": "Virginia Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "20% of federal EITC (refundable)",
       "source": {
@@ -1327,7 +1380,7 @@
       "notes": "IRS list (15 percent) is stale. Code section amended by 2025 c.725 and 2026 c.7. Refundability: Refundable (alternative nonrefundable 20% credit). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://law.lis.virginia.gov/vacode/58.1-339.8/)."
     },
     {
-      "id": "drive.fact_register.virginia_earned_income_tax_credit_amount_or_percent.va.v2",
+      "id": "drive.fact_register.virginia_earned_income_tax_credit_amount_or_percent.va",
       "jurisdiction": "VA",
       "program": "State and Local Refundable Tax Credits",
       "kind": "parameter",
@@ -1335,7 +1388,8 @@
       "status": "active",
       "title": "Virginia Earned Income Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "20% of federal EITC (refundable; sunsets before Jan. 1, 2027)",
       "source": {
@@ -1360,7 +1414,8 @@
       "status": "active",
       "title": "Working Families Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "Flat refund $335 / $660 / $995 / $1,330 by 0 / 1 / 2 / 3+ children",
       "source": {
@@ -1377,7 +1432,7 @@
       "notes": "TY2025 dollar figures from the Tax Policy Center lead; Washington has no income tax. Refundability: Refundable (remittance of sales tax). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://app.leg.wa.gov/RCW/default.aspx?cite=82.08.0206)."
     },
     {
-      "id": "drive.fact_register.working_families_tax_credit_amount_or_percent.wa.v2",
+      "id": "drive.fact_register.working_families_tax_credit_amount_or_percent.wa",
       "jurisdiction": "WA",
       "program": "State and Local Refundable Tax Credits",
       "kind": "parameter",
@@ -1385,7 +1440,8 @@
       "status": "active",
       "title": "Working Families Tax Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "inflation-adjusted annually",
       "source": {
@@ -1410,7 +1466,8 @@
       "status": "active",
       "title": "Wisconsin Earned Income Credit: amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "4% / 11% / 34% of federal EITC for 1 / 2 / 3+ children",
       "source": {
@@ -1435,7 +1492,8 @@
       "status": "active",
       "title": "Credito por Trabajo (Earned Income Tax Credit): amount or percent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "Up to $7,774 for 2025 income under $52,623, age 19+",
       "source": {

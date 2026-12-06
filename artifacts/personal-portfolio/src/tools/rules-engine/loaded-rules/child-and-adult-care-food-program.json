@@ -10,7 +10,8 @@
       "status": "active",
       "title": "CACFP center rates, breakfast, contiguous States and DC",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Free $2.54; reduced price $2.24; paid 42 cents",
       "source": {
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "CACFP center rates, lunch or supper, contiguous States and DC",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Free $4.76; reduced price $4.36; paid 45 cents",
       "source": {
@@ -60,7 +62,8 @@
       "status": "active",
       "title": "CACFP center rates, snack, contiguous States and DC",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Free $1.30; reduced price 65 cents; paid 12 cents",
       "source": {
@@ -85,7 +88,8 @@
       "status": "active",
       "title": "CACFP day care home rates, contiguous States and DC",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Breakfast Tier I $1.74, Tier II 62 cents; lunch/supper Tier I $3.31, Tier II $1.99; snack Tier I 98 cents, Tier II 27 cents",
       "source": {
@@ -110,7 +114,8 @@
       "status": "active",
       "title": "CACFP sponsor monthly administrative rate per home, contiguous States",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "First 50 homes $157; next 150 $119; next 800 $93; each additional $82",
       "source": {
@@ -135,7 +140,8 @@
       "status": "active",
       "title": "CACFP income eligibility (centers and Tier I homes)",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Same Income Eligibility Guidelines as school meals: 130% FPL free, 185% FPL reduced price",
       "source": {

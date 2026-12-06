@@ -10,7 +10,8 @@
       "status": "active",
       "title": "Applicable percentage table 2026 (initial to final percentage of income)",
       "effective": {
-        "from": "2025-07-17"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "Under 133% FPL: 2.10% to 2.10%; 133-150%: 3.14% to 4.19%; 150-200%: 4.19% to 6.60%; 200-250%: 6.60% to 8.44%; 250-300%: 8.44% to 9.96%; 300-400%: 9.96% to 9.96%",
       "source": {
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "Applicable percentage table 2027 (initial to final percentage of income)",
       "effective": {
-        "from": "2026-07-21"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": "Under 133% FPL: 2.15% to 2.15%; 133-150%: 3.23% to 4.3%; 150-200%: 4.3% to 6.78%; 200-250%: 6.78% to 8.66%; 250-300%: 8.66% to 10.22%; 300-400%: 10.22% to 10.22%",
       "source": {
@@ -60,7 +62,8 @@
       "status": "active",
       "title": "Required contribution percentage for employer coverage affordability",
       "effective": {
-        "from": "2026-07-21"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": "2026: 9.96%; 2027: 10.22%; 2025: 9.02%",
       "source": {
@@ -85,7 +88,8 @@
       "status": "active",
       "title": "400 percent FPL limit on the premium tax credit",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "In force: household income must be 100 to 400 percent of FPL; enhanced credits expired after December 31, 2025 and the 2027 table tops out at 400 percent",
       "source": {
@@ -110,7 +114,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71301 effective date",
       "effective": {
-        "from": "2027-01-01"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": "Taxable years beginning after December 31, 2026; plan-year verification amendments from January 1, 2027",
       "source": {
@@ -135,7 +140,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71302 effective date",
       "effective": {
-        "from": "2026-01-01"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "Taxable years beginning after December 31, 2025",
       "source": {
@@ -160,7 +166,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71303 effective date",
       "effective": {
-        "from": "2028-01-01"
+        "from": "2028-01-01",
+        "to": "2028-12-31"
       },
       "value": "Taxable years beginning after December 31, 2027",
       "source": {
@@ -185,7 +192,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71304, 71305, 71307 effective dates",
       "effective": {
-        "from": "2026-01-01"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "71304: plan years beginning after December 31, 2025; 71305: taxable years beginning after December 31, 2025; 71307: months beginning after December 31, 2025",
       "source": {
@@ -210,7 +218,8 @@
       "status": "active",
       "title": "Marketplace platform count for plan year 2027",
       "effective": {
-        "from": "2026-09-01"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": "FFM: 27 states; SBM-FP: Arkansas, Oklahoma; SBM: 21 states plus DC (Oregon moves to SBM for 2027)",
       "source": {

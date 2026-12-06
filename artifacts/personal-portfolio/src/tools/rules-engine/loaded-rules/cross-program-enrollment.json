@@ -1166,7 +1166,8 @@
       "status": "active",
       "title": "Public charge final rule effective date",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "2026-09-18",
       "source": {
@@ -1191,7 +1192,8 @@
       "status": "active",
       "title": "DOJ order withdrawal effective date",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2024-10-01",
+        "to": "2025-09-30"
       },
       "value": "2025-08-15",
       "source": {

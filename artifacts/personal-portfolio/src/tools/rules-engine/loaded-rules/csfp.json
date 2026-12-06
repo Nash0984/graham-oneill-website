@@ -135,7 +135,8 @@
       "status": "active",
       "title": "2026 Federal poverty guideline, 48 States, size 1 and size 4",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "$15,960 and $33,000 (Alaska $19,950 and $41,250; Hawaii $18,360 and $37,950)",
       "source": {

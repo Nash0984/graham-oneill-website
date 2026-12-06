@@ -10,7 +10,8 @@
       "status": "active",
       "title": "IHP maximum grant, housing assistance and other needs assistance (each)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 4480000,
       "source": {
@@ -27,7 +28,7 @@
       "notes": "Applies to declarations on or after Oct. 1, 2025; CPI up 2.9 percent. No notice for declarations on or after Oct. 1, 2026 was found as of 2026-10-25. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: govinfo FR-2026-09-29."
     },
     {
-      "id": "drive.fact_register.ihp_maximum_grant_housing_assistance_and_other_needs_assistance_each.us.v2",
+      "id": "drive.fact_register.ihp_maximum_grant_housing_assistance_and_other_needs_assistance_each.us",
       "jurisdiction": "US",
       "program": "FEMA Individuals and Households Program",
       "kind": "parameter",
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "IHP maximum grant, housing assistance and other needs assistance (each)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2024-10-01",
+        "to": "2025-09-30"
       },
       "value": 4360000,
       "source": {
@@ -60,7 +62,8 @@
       "status": "active",
       "title": "Serious Needs Assistance award",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 79000,
       "source": {
@@ -77,7 +80,7 @@
       "notes": "Declarations on or after Oct. 1, 2025. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: govinfo FR-2026-09-29."
     },
     {
-      "id": "drive.fact_register.serious_needs_assistance_award.us.v2",
+      "id": "drive.fact_register.serious_needs_assistance_award.us",
       "jurisdiction": "US",
       "program": "FEMA Individuals and Households Program",
       "kind": "parameter",
@@ -85,7 +88,8 @@
       "status": "active",
       "title": "Serious Needs Assistance award",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2024-10-01",
+        "to": "2025-09-30"
       },
       "value": 77000,
       "source": {

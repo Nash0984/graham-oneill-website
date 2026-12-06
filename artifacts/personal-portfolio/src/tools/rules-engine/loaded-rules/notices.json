@@ -527,6 +527,181 @@
       "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
+      "id": "workbook.notices.snap_interview_scheduling.timely_filing_days.us.v2",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - Set Up Your SNAP Talk: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 10,
+      "source": {
+        "citation": "DHS/FIA 361",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 23",
+        "versionSha256": "31fcbeda3b721abe67023f0ff9130b8e5db77e69c81f69c17b6794ed8d6c1897"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.snap_missed_interview.timely_filing_days.us.v2",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - You Missed Your SNAP Talk: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 10,
+      "source": {
+        "citation": "DHS/FIA 362",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 24",
+        "versionSha256": "2ff17ad81452f3367803ddc3acf2d0375cde95683e2cddc88f048a4bb12f1052"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.snap_expiration.timely_filing_days.us.v2",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - Your SNAP Case Is Ending: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "DHS/FIA 363",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 25",
+        "versionSha256": "97b5e9f5483b3c2810b2771b3ea5ae2346b0d3b193b22bd332b02d5261f443bc"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.snap_required_verification.timely_filing_days.us.v2",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - We Need Your Proof: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 10,
+      "source": {
+        "citation": "DHS/FIA 364",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 26",
+        "versionSha256": "ae47b38546137a618324bd668c3c8f3d3941eea4de0988b2246f6ae7f298905c"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.snap_requested_verification.timely_filing_days.us.v2",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - Please Send Your Proof: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 10,
+      "source": {
+        "citation": "DHS/FIA 365",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 27",
+        "versionSha256": "ad3f16a97ec1b68bcf391aad4b8aac49277d68e2c595509961dcda1b37753583"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.snap_general_work_requirements.timely_filing_days.us.v2",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - SNAP Work Rules: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "DHS/FIA 366",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 28",
+        "versionSha256": "15ed86e796593a5efdc8fcd630ae4bf617202bf7f38149b0fd10f2105107d013"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.snap_adverse_action_termination.timely_filing_days.us.v2",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - Your SNAP Has Been Stopped: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "DHS/FIA 367",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 29",
+        "versionSha256": "b1932f62803121148d31211a0e65c07449fb290901097e890ddeffa23499748f"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
       "id": "workbook.notices.aca_transfer.timely_filing_days.us",
       "jurisdiction": "US",
       "program": "Notices",

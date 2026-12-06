@@ -93,3 +93,26 @@ test('the engine runs every loaded rule', () => {
   assert.deepEqual(failed, []);
   assert.ok(tests > 1000);
 });
+
+test('a rule that divides in its source keeps real division (TANF work participation rate of 50%)', () => {
+  const rules = loadRuleSetWithLoadedRules();
+  const id = 'ontology.tanf_work_participation_rate';
+  const rule = LOADED_RULE_RECORDS.find((r) => r.id === id);
+  const scope = { rulesInForceOn: rule.effective.from, jurisdiction: rule.jurisdiction };
+  const met = (participating) => evaluate(rules, { participating_families: participating, total_tanf_families: 100, tanf_state_participation_rate_met: false }, scope, [id]).values[id];
+  assert.equal(met(49), true);
+  assert.equal(met(50), false);
+  assert.equal(met(99), false);
+});
+
+test('versions of one rule run one after another', () => {
+  const byRule = new Map();
+  for (const r of LOADED_RULE_RECORDS) {
+    const key = `${r.id} ${r.jurisdiction}`;
+    byRule.set(key, [...(byRule.get(key) ?? []), r]);
+  }
+  for (const [key, versions] of byRule) {
+    versions.sort((a, b) => a.effective.from.localeCompare(b.effective.from));
+    for (let i = 1; i < versions.length; i += 1) assert.ok(versions[i - 1].effective.to < versions[i].effective.from, key);
+  }
+});

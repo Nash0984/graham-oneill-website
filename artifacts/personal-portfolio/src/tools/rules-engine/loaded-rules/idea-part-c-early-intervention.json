@@ -10,7 +10,8 @@
       "status": "active",
       "title": "IDEA Part C eligibility age",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Birth to under 3 years",
       "source": {
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "IDEA Part C referral-to-IFSP timeline",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": 45,
       "source": {

@@ -10,7 +10,8 @@
       "status": "active",
       "title": "Saver's credit contribution cap",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": 200000,
       "source": {
@@ -27,7 +28,7 @@
       "notes": "Rises to $2,100 for TY2027 (P.L. 119-21 sec. 70116(b)). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26."
     },
     {
-      "id": "drive.fact_register.saver_s_credit_contribution_cap.us.v2",
+      "id": "drive.fact_register.saver_s_credit_contribution_cap.us",
       "jurisdiction": "US",
       "program": "Saver's Credit and Saver's Match",
       "kind": "parameter",
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "Saver's credit contribution cap",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": 210000,
       "source": {
@@ -60,7 +62,8 @@
       "status": "active",
       "title": "Saver's Match",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": "50% match on up to $2,000 of contributions (maximum $1,000), phased out from $41,000 MAGI (joint)",
       "source": {

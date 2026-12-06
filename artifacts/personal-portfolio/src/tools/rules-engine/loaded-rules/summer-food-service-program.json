@@ -10,7 +10,8 @@
       "status": "active",
       "title": "SFSP combined reimbursement per meal, rural or self-prep sites, all States except Alaska and Hawaii",
       "effective": {
-        "from": "2026-01-01"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "Breakfast $3.1975; lunch or supper $5.60; snack $1.325",
       "source": {
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "SFSP combined reimbursement per meal, other types of sites, all States except Alaska and Hawaii",
       "effective": {
-        "from": "2026-01-01"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "Breakfast $3.1375; lunch or supper $5.51; snack $1.295",
       "source": {

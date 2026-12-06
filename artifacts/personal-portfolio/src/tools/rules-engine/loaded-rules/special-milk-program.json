@@ -10,7 +10,8 @@
       "status": "active",
       "title": "Special Milk Program reimbursement, half-pint to non-needy child",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "28.00 cents",
       "source": {
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "Special Milk Program reimbursement, prior year",
       "effective": {
-        "from": "2025-07-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "26.75 cents",
       "source": {

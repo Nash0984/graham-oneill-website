@@ -559,7 +559,8 @@
       "status": "active",
       "title": "American Opportunity credit identification rule",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "Student SSN and institution EIN required",
       "source": {

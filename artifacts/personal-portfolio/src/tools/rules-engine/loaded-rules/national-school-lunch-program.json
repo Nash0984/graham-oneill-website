@@ -244,7 +244,8 @@
       "status": "active",
       "title": "Free meals income limit (130% FPL), annual, household sizes 1-8, 48 States, DC, Guam, territories",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "1: $20,748; 2: $28,132; 3: $35,516; 4: $42,900; 5: $50,284; 6: $57,668; 7: $65,052; 8: $72,436; each additional +$7,384",
       "source": {
@@ -269,7 +270,8 @@
       "status": "active",
       "title": "Reduced price meals income limit (185% FPL), annual, household sizes 1-8, 48 States, DC, Guam, territories",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "1: $29,526; 2: $40,034; 3: $50,542; 4: $61,050; 5: $71,558; 6: $82,066; 7: $92,574; 8: $103,082; each additional +$10,508",
       "source": {
@@ -294,7 +296,8 @@
       "status": "active",
       "title": "School meal income limits, size 4, Alaska and Hawaii",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Alaska: free $53,625, reduced $76,313 (FPL $41,250); Hawaii: free $49,335, reduced $70,208 (FPL $37,950)",
       "source": {
@@ -319,7 +322,8 @@
       "status": "active",
       "title": "Free meals income limit (130% FPL), annual, sizes 1-8 (prior year)",
       "effective": {
-        "from": "2025-07-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "1: $20,345; 2: $27,495; 3: $34,645; 4: $41,795; 5: $48,945; 6: $56,095; 7: $63,245; 8: $70,395; each additional +$7,150",
       "source": {
@@ -344,7 +348,8 @@
       "status": "active",
       "title": "Reduced price meals income limit (185% FPL), annual, sizes 1-8 (prior year)",
       "effective": {
-        "from": "2025-07-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "1: $28,953; 2: $39,128; 3: $49,303; 4: $59,478; 5: $69,653; 6: $79,828; 7: $90,003; 8: $100,178; each additional +$10,175",
       "source": {
@@ -369,7 +374,8 @@
       "status": "active",
       "title": "NSLP section 11 national average payment, free and reduced price lunch, contiguous States and DC",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Free $4.31; reduced price $3.91",
       "source": {
@@ -394,7 +400,8 @@
       "status": "active",
       "title": "NSLP section 4 payment, contiguous States and DC",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "45 cents per lunch where under 60% of lunches were free or reduced price in SY2024-25; 47 cents where 60% or more; maximum rate 53 cents; performance-based add-on 9 cents",
       "source": {
@@ -419,7 +426,8 @@
       "status": "active",
       "title": "NSLP rates prior year, contiguous States and DC",
       "effective": {
-        "from": "2025-07-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "Section 11 free $4.16, reduced $3.76; section 4 44 cents (under 60%) or 46 cents (60% or more); maximum rate 52 cents",
       "source": {
@@ -444,7 +452,8 @@
       "status": "active",
       "title": "Afterschool snack payments (NSLP), contiguous States and DC",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Free $1.30; reduced price 65 cents; paid 12 cents",
       "source": {

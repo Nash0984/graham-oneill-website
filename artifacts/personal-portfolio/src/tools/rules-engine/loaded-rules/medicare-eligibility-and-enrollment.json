@@ -10,7 +10,8 @@
       "status": "active",
       "title": "Part B standard monthly premium, 2026",
       "effective": {
-        "from": "2025-11-14"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": 20290,
       "source": {
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "Part B standard monthly premium, 2025 (prior year)",
       "effective": {
-        "from": "2025-11-14"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": 18500,
       "source": {
@@ -60,7 +62,8 @@
       "status": "active",
       "title": "Part B annual deductible, 2026",
       "effective": {
-        "from": "2025-11-14"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": 28300,
       "source": {
@@ -85,7 +88,8 @@
       "status": "active",
       "title": "Part B annual deductible, 2025 (prior year)",
       "effective": {
-        "from": "2025-11-14"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": 25700,
       "source": {
@@ -110,7 +114,8 @@
       "status": "active",
       "title": "Part A inpatient hospital deductible, 2026",
       "effective": {
-        "from": "2025-11-14"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "$1,736 per benefit period; $434 per day days 61-90; $868 per lifetime reserve day; $217 per SNF day 21-100",
       "source": {
@@ -135,7 +140,8 @@
       "status": "active",
       "title": "Part A inpatient hospital deductible, 2025 (prior year)",
       "effective": {
-        "from": "2025-11-14"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "$1,676 per benefit period; $419 days 61-90; $838 lifetime reserve; $209.50 SNF days 21-100",
       "source": {
@@ -160,7 +166,8 @@
       "status": "active",
       "title": "Part A monthly premium, 2026 (fewer than 40 quarters)",
       "effective": {
-        "from": "2025-11-14"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "$311 (30 to 39 quarters); $565 (fewer than 30 quarters); 2025 was $285 and $518",
       "source": {
@@ -185,7 +192,8 @@
       "status": "active",
       "title": "Part B income-related adjustment, 2026 first bracket",
       "effective": {
-        "from": "2025-11-14"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "Individual MAGI above $109,000, joint above $218,000: total premium $284.10; top bracket $689.90 at $500,000 individual or $750,000 joint",
       "source": {
@@ -210,7 +218,8 @@
       "status": "active",
       "title": "Part B and Part A premium and deductible, 2027",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": "Not yet announced as of October 25, 2026; CMS normally publishes in November",
       "source": {
@@ -310,7 +319,8 @@
       "status": "active",
       "title": "Medicare immigration status requirement, effective for current enrollees",
       "effective": {
-        "from": "2027-01-04"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Section 1899C applies to current enrollees 18 months after July 4, 2025, i.e. January 4, 2027 (computed)",
       "source": {

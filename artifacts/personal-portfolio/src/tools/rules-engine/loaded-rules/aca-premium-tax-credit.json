@@ -2,7 +2,7 @@
   "$comment": "ACA premium tax credit rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
   "rules": [
     {
-      "id": "workbook.program_parameters.medicaid_fpl_floor_pct.pct.us",
+      "id": "workbook.program_parameters.aca_aptc.medicaid_fpl_floor_pct.pct.us",
       "jurisdiction": "US",
       "program": "ACA premium tax credit",
       "kind": "parameter",
@@ -11,7 +11,7 @@
       "title": "ACA_APTC medicaid_fpl_floor_pct",
       "effective": {
         "from": "2014-01-01",
-        "to": "2025-12-31"
+        "to": "2025-09-30"
       },
       "value": 100,
       "source": {
@@ -25,10 +25,10 @@
         "locator": "row 23, column valuePercent",
         "versionSha256": "159bbc22a8691df9913cfb3f484e5176deafcd658ebba2db7a6598653ac245ab"
       },
-      "notes": "sourcePublication: IRS Rev. Proc. 2024-35; ARP/IRA Extension. Workbook source file: seedProgramParameters.ts."
+      "notes": "sourcePublication: IRS Rev. Proc. 2024-35; ARP/IRA Extension. Workbook source file: seedProgramParameters.ts. Ends the day before the next version starts (2025-10-01); its stated end, 2025-12-31, ran past that start."
     },
     {
-      "id": "workbook.program_parameters.medicaid_fpl_floor_pct.pct.us.v2",
+      "id": "workbook.program_parameters.aca_aptc.medicaid_fpl_floor_pct.pct.us",
       "jurisdiction": "US",
       "program": "ACA premium tax credit",
       "kind": "parameter",
@@ -50,10 +50,10 @@
         "locator": "row 49, column valuePercent",
         "versionSha256": "8f0cde93b1fa6a3a11e72190858c3727a4776449048d1338fcc1e7c54bd119fa"
       },
-      "notes": "sourcePublication: IRS/CMS ACA APTC regs. Workbook source file: acaPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "sourcePublication: IRS/CMS ACA APTC regs. Workbook source file: acaPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.max_applicable_pct.text.us",
+      "id": "workbook.program_parameters.aca_aptc.max_applicable_pct.text.us",
       "jurisdiction": "US",
       "program": "ACA premium tax credit",
       "kind": "parameter",
@@ -78,7 +78,7 @@
       "notes": "sourcePublication: IRS Rev. Proc. 2024-35. agiBasis: None. Workbook source file: acaPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.yaml.aca_aptc_medicaid_fpl_floor_pct.us.v2",
+      "id": "workbook.yaml.aca_aptc_medicaid_fpl_floor_pct.us",
       "jurisdiction": "US",
       "program": "ACA premium tax credit",
       "kind": "parameter",
@@ -101,7 +101,7 @@
         "locator": "row 2, column value_percent",
         "versionSha256": "0e64b60f6415f8a0bc8cace8aa2ccc29c347454b1f74913140a564da7ad08945"
       },
-      "notes": "Source publication: IRS Rev. Proc. 2024-35 - 2025 Applicable Percentage Table; CMS ACA Marketplace Eligibility FY2026. Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: IRS Rev. Proc. 2024-35 - 2025 Applicable Percentage Table; CMS ACA Marketplace Eligibility FY2026. Status in the source: approved."
     },
     {
       "id": "workbook.yaml.aca_aptc_income_ceiling_fpl_pct.us",
@@ -338,7 +338,7 @@
       "title": "ACA_APTC: medicaid_fpl_floor_pct",
       "effective": {
         "from": "2014-01-01",
-        "to": "2025-12-31"
+        "to": "2024-12-31"
       },
       "value": 100,
       "source": {
@@ -352,7 +352,7 @@
         "locator": "row 3 (us.aca_aptc.medicaid_fpl_floor_pct)",
         "versionSha256": "c085c768abeccc4b4e131ff95d4887566cb94842e7bc0dbd7e94481aaf1c8c21"
       },
-      "notes": "Ended 2025-12-31; no successor row (Q-009). Labeled approved in source but no evidence (Q-010)."
+      "notes": "Ended 2025-12-31; no successor row (Q-009). Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-01-01); its stated end, 2025-12-31, ran past that start."
     }
   ]
 }

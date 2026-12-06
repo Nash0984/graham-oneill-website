@@ -1,8 +1,8 @@
 # Rules loaded from Graham's rules workbook, register and rule sheets
 
-5,924 rules from Graham O'Neill's rules workbook, quote-attested parameter register and other rule sheets now load into the site's rules engine, next to qc_platform's rules. TANF, LIHEAP, WIC, child care, Medicaid and CHIP load first. Two values changed on Graham's word on 2026-12-05; everything else is loaded as the sources state it.
+5,931 rules from Graham O'Neill's rules workbook, quote-attested parameter register and other rule sheets now load into the site's rules engine, next to qc_platform's rules. TANF, LIHEAP, WIC, child care, Medicaid and CHIP load first. Two values changed on Graham's word on 2026-12-05; everything else is loaded as the sources state it.
 
-The rule files are in `artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/`, one file per program. `loaded-rules.js` adds them to qc_platform's rule set, so the engine holds 7,024 rules: qc_platform's 1,100 and these 5,924. `tests/loaded-rules.test.mjs` runs qc_platform's own checks on all of them together and has the engine evaluate every loaded rule: each parameter returns its value and each of the 1,009 logic rules returns true or false. No page imports them yet, so no page download grows. The website claims check skips this folder, because a legal amount such as the Child Tax Credit's $400,000 phase-out can match a career figure by chance.
+The rule files are in `artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/`, one file per program. `loaded-rules.js` adds them to qc_platform's rule set, so the engine holds 7,031 rules: qc_platform's 1,100 and these 5,931. `tests/loaded-rules.test.mjs` runs qc_platform's own checks on all of them together and has the engine evaluate every loaded rule: each parameter returns its value and each of the 1,007 logic rules returns true or false. No page imports them yet, so no page download grows. The website claims check skips this folder, because a legal amount such as the Child Tax Credit's $400,000 phase-out can match a career figure by chance.
 
 ## How the rules are written
 
@@ -12,8 +12,9 @@ Every record uses qc_platform's rule record format (`server/rules/types.ts`), so
 2. **Values:** each value in a table becomes a parameter, in whole cents, percent, days, months, counts, true or false, dates, or text where the source gives words.
 3. **Evidence tier:** rows from the code-derived workbook and sheets carry tier 3, the tier qc_platform gives these same rows when it captures them, with "checked against the law when the rule went into the JAWN code" from Graham's message of 2026-12-05. Register rows quote their source and carry tier 0. The engine evaluates every tier.
 4. **Dates:** rows dated `FY2026` in the JAWN code start October 1, 2025 (the constant `FY2026 = new Date('2025-10-01')` in jawnarch). Rows with no date start the same day, and the record says so. Tax year rows cover that calendar year.
-5. **Duplicates:** the same value for the same rule, jurisdiction and dates from two of Graham's sheets is one record that names both sources. Different values stay as separate records.
-6. **Plain text:** the site keeps text in ASCII, so marks such as section signs and dashes are written out, as the qc_platform copy already does.
+5. **Duplicates and versions:** the same value for the same rule, jurisdiction and dates from two of Graham's sheets is one record that names both sources. When two rows give different values for the same start date, both load and the second takes the id with .v2; `same-rule-different-values.md` lists all 35. When versions start on different dates, each ends the day before the next one starts.
+6. **Division:** the engine divides whole numbers only and rounds down. A source comparison that divides, such as a work participation rate of 50%, is written with both sides multiplied by the divisor.
+7. **Plain text:** the site keeps text in ASCII, so marks such as section signs and dashes are written out, as the qc_platform copy already does.
 
 ## The two changed values
 
@@ -28,11 +29,11 @@ The workbook's $2,413 row lists October 1, 2025 as its start; FNS dates that fig
 
 | Source | Where | Rules loaded |
 |---|---|---|
-| JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx | Drive, and a knowledge file in the claude.ai project Software Evaluation - Joint Access Welfare Network (the copy read) | 3,878 from 57 of 379 tabs (563 of 565 Z3 rules, 446 of 456 ontology rules); tab 068's values match tab 032 and load once, and tab 229 gives three constants that Z3 rows name |
+| JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx | Drive, and a knowledge file in the claude.ai project Software Evaluation - Joint Access Welfare Network (the copy read) | 3,883 from 57 of 379 tabs (563 of 565 Z3 rules, 444 of 456 ontology rules); tab 068's values match tab 032 and load once, and tab 229 gives three constants that Z3 rows name |
 | 01_v2_Quote_Attested_Parameter_Register, tab Parameters_310 | Drive | 310 of 310 |
 | webflow_cms_parameters_449.csv | Drive | 139 (the register's 310 plus these 139 make 449) |
-| fact_register.xlsx | Drive | 1,068 from 1,100 rows (34 rows are measured outcomes; a row naming several jurisdictions loads once for each) |
-| SNAP_Medicaid_Master_Register | Drive | 38 from 35 rows (a row naming several jurisdictions loads once for each; 3 rows are measured outcomes) |
+| fact_register.xlsx | Drive | 1,070 from 1,100 rows (34 rows are measured outcomes; a row naming several jurisdictions loads once for each) |
+| SNAP_Medicaid_Master_Register | Drive | 59 from 35 rows (a row naming several jurisdictions loads once for each; 3 rows are measured outcomes) |
 | parameters.json | Drive | 100 (23 parameters, one record per jurisdiction listed) |
 | jawn-business-rules-workbook.xlsx | Drive | 36 parameters; its 24 rules are Given/When/Then text with no logic |
 | SNAP certification, EBT, retailer and state administration waiver lists (FNS) | Drive | 334 waivers |
@@ -49,7 +50,7 @@ Counts by source include rows that also appear in another source, which load onc
 - **Google Takeout:** the August and October 2026 exports run 0.3 to 16 GB a part. Their indexes list 439 rule-related files, and every name checked is also live in Drive.
 - **CCH State Tax SmartChart:** licensed third-party content.
 
-`loaded-rules-not-loaded.json` lists the 82 rows inside loaded sources that could not load, with the reason for each: rows with no logic, logic in a form the engine does not take (9 ontology rows), measured outcomes, note rows and text-only rules.
+`loaded-rules-not-loaded.json` lists the 84 rows inside loaded sources that could not load, with the reason for each: rows with no logic, logic in a form the engine does not take (11 ontology rows, 2 of them dividing inside a minimum or maximum), measured outcomes, note rows and text-only rules.
 
 ## Rules by program
 
@@ -67,7 +68,7 @@ Counts by source include rows that also appear in another source, which load onc
 | Earned Income Tax Credit | 482 | 35 |
 | Policy parameters | 257 | 11 |
 | Unemployment Insurance | 165 | 54 |
-| SSI | 111 | 34 |
+| SSI | 109 | 34 |
 | State median income | 64 | 8 |
 | Foster Care and Adoption Assistance (IV-E) | 60 | 57 |
 | State and Local Refundable Tax Credits | 58 | 35 |
@@ -77,9 +78,9 @@ Counts by source include rows that also appear in another source, which load onc
 | Case lifecycle | 35 | 1 |
 | Federal poverty guidelines | 34 | 1 |
 | Summer EBT | 32 | 8 |
+| Notices | 30 | 1 |
 | Lifeline | 27 | 1 |
 | Section 8 Housing Choice Voucher | 26 | 1 |
-| Notices | 23 | 1 |
 | American Opportunity Tax Credit | 21 | 1 |
 | Regulatory constants | 19 | 1 |
 | Fair hearings | 17 | 17 |
@@ -93,6 +94,7 @@ Counts by source include rows that also appear in another source, which load onc
 | ACA/PTC | 9 | 1 |
 | Cook County senior freeze | 9 | 2 |
 | Volunteer Income Tax Assistance | 9 | 1 |
+| Child Tax Credit and Credit for Other Dependents | 8 | 1 |
 | Cook County senior exemption | 8 | 2 |
 | Head Start and Early Head Start | 8 | 1 |
 | Medicare Savings Programs | 8 | 1 |
@@ -107,7 +109,6 @@ Counts by source include rows that also appear in another source, which load onc
 | Chicago CityKey | 6 | 1 |
 | Chicago Utility Billing Relief | 6 | 1 |
 | Chicago emergency aid | 6 | 1 |
-| Child Tax Credit and Credit for Other Dependents | 6 | 1 |
 | Child and Adult Care Food Program | 6 | 1 |
 | Child and Dependent Care Credit | 6 | 1 |
 | Cook County disability exemption | 6 | 2 |

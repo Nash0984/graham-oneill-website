@@ -10,7 +10,8 @@
       "status": "active",
       "title": "APD prior-approval thresholds",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "HHS: $5,000,000 regular rate, $500,000 enhanced Medicaid, $1,000,000 sole source. SNAP: $6,000,000 competitive, $1,000,000 non-competitive",
       "source": {

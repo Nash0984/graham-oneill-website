@@ -10,7 +10,8 @@
       "status": "active",
       "title": "Section 504 web accessibility dates for recipients",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "2027-05-11 (15 or more employees); 2028-05-10 (fewer than 15)",
       "source": {

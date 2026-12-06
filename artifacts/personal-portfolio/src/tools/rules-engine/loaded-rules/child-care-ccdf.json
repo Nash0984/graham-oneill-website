@@ -1736,7 +1736,7 @@
       "notes": "Maryland Child Care Assistance Program (CCAP/CCDF): gross monthly income must not exceed 300% of the Federal Poverty Level for initial application. Continued eligibility extends to 400% FPL (COMAR 07.02.25.04(B)), but this axiom encodes the initial eligibility gate. Cross-multiplication: 100 * monthlyGrossIncome <= 300 * federalPovertyLevel. Both variables are in integer dollars/month (ADR-006). Authority: COMAR 07.02.25.04; 42 U.S.C. Sec. 9858; 45 CFR Sec. 98.20. Workbook source file: md-programs.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.federal_ceiling_smi_pct.pct.us",
+      "id": "workbook.program_parameters.ccdf.federal_ceiling_smi_pct.pct.us",
       "jurisdiction": "US",
       "program": "Child care assistance (CCDF)",
       "kind": "parameter",
@@ -1744,7 +1744,8 @@
       "status": "active",
       "title": "CCDF federal_ceiling_smi_pct",
       "effective": {
-        "from": "2014-11-19"
+        "from": "2014-11-19",
+        "to": "2025-09-30"
       },
       "value": 85,
       "source": {
@@ -1758,10 +1759,10 @@
         "locator": "row 13, column valuePercent",
         "versionSha256": "81cc4c0b72a627d93c9afd3f47705e9fad4199d22cce01b4f9f225fbe6495490"
       },
-      "notes": "sourcePublication: Child Care and Development Fund Regulations. Workbook source file: seedProgramParameters.ts."
+      "notes": "sourcePublication: Child Care and Development Fund Regulations. Workbook source file: seedProgramParameters.ts. Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
-      "id": "workbook.program_parameters.federal_ceiling_smi_pct.pct.us.v2",
+      "id": "workbook.program_parameters.ccdf.federal_ceiling_smi_pct.pct.us",
       "jurisdiction": "US",
       "program": "Child care assistance (CCDF)",
       "kind": "parameter",
@@ -1783,7 +1784,7 @@
         "locator": "row 48, column valuePercent",
         "versionSha256": "e6b66c6795ce529d4f511abf5812a07310b4066c3ff7af636268ac5dd3d7a5d7"
       },
-      "notes": "sourcePublication: ACF CCDF regs. Workbook source file: ccdfPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "sourcePublication: ACF CCDF regs. Workbook source file: ccdfPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
       "id": "workbook.policy_snapshot.ccdf_income_85smi.us",
@@ -1911,7 +1912,7 @@
       "notes": "The source row names the field and the comparison but not the amount."
     },
     {
-      "id": "workbook.yaml.ccdf_federal_ceiling_smi_pct.us.v2",
+      "id": "workbook.yaml.ccdf_federal_ceiling_smi_pct.us",
       "jurisdiction": "US",
       "program": "Child care assistance (CCDF)",
       "kind": "parameter",
@@ -1933,7 +1934,7 @@
         "locator": "row 3, column value_percent",
         "versionSha256": "7e1313bc0b50442e40bc06ddf4280953c17f6732aade1348ef4ac223915ec6e2"
       },
-      "notes": "Source publication: ACF CCDF Eligibility Policy - federal income ceiling: 85% SMI (childcare.gov) FY2026. Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: ACF CCDF Eligibility Policy - federal income ceiling: 85% SMI (childcare.gov) FY2026. Status in the source: approved."
     },
     {
       "id": "workbook.ccdf_copay.25.copay_rate_pct.us",
@@ -4419,7 +4420,8 @@
       "status": "active",
       "title": "CCDF total federal funds, all states, territories, Tribes and other (GY2026)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 1263128697600,
       "source": {
@@ -4444,7 +4446,8 @@
       "status": "active",
       "title": "CCDF total federal funds to the 50 states and DC (GY2026)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 1172101949400,
       "source": {
@@ -4469,7 +4472,8 @@
       "status": "active",
       "title": "CCDF total federal funds to territories (GY2026)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 13257013500,
       "source": {
@@ -4494,7 +4498,8 @@
       "status": "active",
       "title": "CCDF total federal funds to the 50 states and DC (GY2025)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2024-10-01",
+        "to": "2025-09-30"
       },
       "value": 1166929522400,
       "source": {
@@ -4519,7 +4524,8 @@
       "status": "active",
       "title": "CCDF federal allocation for FFY2027 / GY2027",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "not published as of 2026-10-25",
       "source": {
@@ -4545,7 +4551,8 @@
       "status": "active",
       "title": "CCDF income eligibility ceiling",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "85% of state median income at redetermination",
       "source": {
@@ -4570,7 +4577,8 @@
       "status": "active",
       "title": "CCDF eligibility redetermination period",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "12 months minimum",
       "source": {
@@ -4595,7 +4603,8 @@
       "status": "active",
       "title": "CCDF family co-payment cap (7 percent of family income)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Rescinded as a requirement; sliding fee scale must be affordable and not a barrier",
       "source": {
@@ -4620,7 +4629,8 @@
       "status": "active",
       "title": "CCDF enrollment-based provider payment",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "No longer required; 'to the extent practicable' language remains in 98.45(m)(2)",
       "source": {
@@ -4645,7 +4655,8 @@
       "status": "active",
       "title": "CCDF quality spending requirements on discretionary funds",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "9% quality; 3% infant and toddler quality",
       "source": {
@@ -4670,7 +4681,8 @@
       "status": "active",
       "title": "CCDF effective date of Restoring Flexibility rule",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "2026-07-13",
       "source": {
@@ -4695,7 +4707,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 23098324800,
       "source": {
@@ -4720,7 +4733,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 2377675800,
       "source": {
@@ -4745,7 +4759,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 25409727400,
       "source": {
@@ -4770,7 +4785,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 12769116600,
       "source": {
@@ -4795,7 +4811,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 108860506800,
       "source": {
@@ -4820,7 +4837,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 14172653100,
       "source": {
@@ -4845,7 +4863,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 10320117000,
       "source": {
@@ -4870,7 +4889,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 3483593000,
       "source": {
@@ -4895,7 +4915,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 2228941000,
       "source": {
@@ -4920,7 +4941,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 72934747000,
       "source": {
@@ -4945,7 +4967,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 47149540400,
       "source": {
@@ -4970,7 +4993,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 8715425400,
       "source": {
@@ -4995,7 +5019,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 6076018700,
       "source": {
@@ -5020,7 +5045,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 40298331600,
       "source": {
@@ -5045,7 +5071,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 27189797200,
       "source": {
@@ -5070,7 +5097,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 11334485000,
       "source": {
@@ -5095,7 +5123,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 10815419800,
       "source": {
@@ -5120,7 +5149,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 21716746000,
       "source": {
@@ -5145,7 +5175,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 21159127500,
       "source": {
@@ -5170,7 +5201,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 3405148100,
       "source": {
@@ -5195,7 +5227,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 18836472800,
       "source": {
@@ -5220,7 +5253,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 20444415600,
       "source": {
@@ -5245,7 +5279,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 35273697000,
       "source": {
@@ -5270,7 +5305,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 18103622100,
       "source": {
@@ -5295,7 +5331,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 13057988700,
       "source": {
@@ -5320,7 +5357,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 21388168600,
       "source": {
@@ -5345,7 +5383,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 3256876100,
       "source": {
@@ -5370,7 +5409,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 7823307600,
       "source": {
@@ -5395,7 +5435,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 9542558600,
       "source": {
@@ -5420,7 +5461,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 2776557900,
       "source": {
@@ -5445,7 +5487,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 25053685000,
       "source": {
@@ -5470,7 +5513,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 8451249900,
       "source": {
@@ -5495,7 +5539,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 63188524100,
       "source": {
@@ -5520,7 +5565,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 50744731700,
       "source": {
@@ -5545,7 +5591,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 2382019800,
       "source": {
@@ -5570,7 +5617,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 43289389300,
       "source": {
@@ -5595,7 +5643,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 17774434700,
       "source": {
@@ -5620,7 +5669,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 12468104500,
       "source": {
@@ -5645,7 +5695,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 40605582500,
       "source": {
@@ -5670,7 +5721,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 3198259100,
       "source": {
@@ -5695,7 +5747,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 22272321300,
       "source": {
@@ -5720,7 +5773,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 2803284500,
       "source": {
@@ -5745,7 +5799,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 28871535000,
       "source": {
@@ -5770,7 +5825,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 127750128300,
       "source": {
@@ -5795,7 +5851,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 12374048400,
       "source": {
@@ -5820,7 +5877,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 3817507100,
       "source": {
@@ -5845,7 +5903,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 27360288600,
       "source": {
@@ -5870,7 +5929,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 22638732800,
       "source": {
@@ -5895,7 +5955,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 7416208900,
       "source": {
@@ -5920,7 +5981,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 18603044900,
       "source": {
@@ -5945,7 +6007,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 1621054200,
       "source": {
@@ -5970,7 +6033,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 1440976500,
       "source": {
@@ -5995,7 +6059,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 2302160200,
       "source": {
@@ -6020,7 +6085,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 994983900,
       "source": {
@@ -6045,7 +6111,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 939415500,
       "source": {
@@ -6070,7 +6137,8 @@
       "status": "active",
       "title": "CCDF total federal-only funds, GY2026 (derived)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 12978185000,
       "source": {
@@ -6095,7 +6163,8 @@
       "status": "active",
       "title": "CCDF: federal_ceiling_smi_pct",
       "effective": {
-        "from": "2014-11-19"
+        "from": "2014-11-19",
+        "to": "2025-09-30"
       },
       "value": 85,
       "source": {
@@ -6109,7 +6178,7 @@
         "locator": "row 4 (us.ccdf.federal_ceiling_smi_pct)",
         "versionSha256": "0158996dbd310e4bee5d2589b96b5ccf799ab0a02525c8eb9e7a2d646659a9f8"
       },
-      "notes": "Labeled approved in source but no evidence (Q-010)."
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
     }
   ]
 }

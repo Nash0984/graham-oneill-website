@@ -10,7 +10,8 @@
       "status": "active",
       "title": "SBP payments, schools not in severe need, contiguous States and DC",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Free $2.54; reduced price $2.24; paid 42 cents",
       "source": {
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "SBP payments, severe need schools, contiguous States and DC",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Free $3.05; reduced price $2.75; paid 42 cents",
       "source": {
@@ -60,7 +62,8 @@
       "status": "active",
       "title": "SBP payments, Alaska, not in severe need",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Free $4.09; reduced $3.79; paid 64 cents",
       "source": {

@@ -10,7 +10,8 @@
       "status": "active",
       "title": "RCA and RMA time-eligibility period",
       "effective": {
-        "from": "2026-10-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "12 months (corrected from 8 months; before 2026-07-14 it was 4 months)",
       "source": {

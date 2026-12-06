@@ -10,7 +10,8 @@
       "status": "active",
       "title": "Fair market rents",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Effective October 1, 2026; set at the 40th percentile of gross rent of recent movers; FY2027 not below 90% of FY2026",
       "source": {
@@ -27,7 +28,7 @@
       "notes": "Reevaluation requests may defer specific areas. Dollar FMRs by area are at huduser.gov/portal/datasets/fmr.html (page not fetched). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: govinfo FR-2026-09-01 doc 2026-17891."
     },
     {
-      "id": "drive.fact_register.fair_market_rents.us.v2",
+      "id": "drive.fact_register.fair_market_rents.us",
       "jurisdiction": "US",
       "program": "HUD Housing Choice Voucher",
       "kind": "parameter",
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "Fair market rents",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "Effective October 1, 2025; published Aug. 22, 2025",
       "source": {

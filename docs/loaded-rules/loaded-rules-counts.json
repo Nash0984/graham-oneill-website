@@ -107,7 +107,7 @@
     "US": 37
   },
   "Child Tax Credit and Credit for Other Dependents": {
-    "US": 6
+    "US": 8
   },
   "Child and Adult Care Food Program": {
     "US": 6
@@ -518,7 +518,7 @@
     "US": 15
   },
   "Notices": {
-    "US": 23
+    "US": 30
   },
   "Part D Low-Income Subsidy": {
     "US": 7
@@ -668,7 +668,7 @@
     "SC": 1,
     "TN": 1,
     "TX": 1,
-    "US": 70,
+    "US": 68,
     "UT": 1,
     "VA": 1,
     "WA": 1,

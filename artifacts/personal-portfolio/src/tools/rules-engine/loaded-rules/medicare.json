@@ -10,7 +10,8 @@
       "status": "active",
       "title": "Medicare status restriction for people already enrolled",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Applies 18 months after July 4, 2025 enactment (2027-01-04, computed)",
       "source": {

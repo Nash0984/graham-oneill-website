@@ -513,7 +513,7 @@
       "notes": "Federal WIC adjunct eligibility: an applicant who participates in or is certified for SNAP, Medicaid, or TANF/Temporary Assistance is automatically income-eligible for WIC without a separate income test (7 CFR Sec. 246.7(d)(2)). The nutritional risk determination by a competent professional authority still applies (7 CFR Sec. 246.7(e)). This categorical income bypass mirrors the SNAP adjunct categorical eligibility concept. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedHighGapAxioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
     },
     {
-      "id": "workbook.program_parameters.income_limit_fpl_pct.pct.us.v4",
+      "id": "workbook.program_parameters.wic.income_limit_fpl_pct.pct.us",
       "jurisdiction": "US",
       "program": "WIC",
       "kind": "parameter",
@@ -535,7 +535,7 @@
         "locator": "row 24, column valuePercent",
         "versionSha256": "299b6fb2f10ef9656f770910af1b3d5feb40bcff2567a7aa62579a0ec1f6a912"
       },
-      "notes": "sourcePublication: WIC Income Eligibility Guidelines FY2026. Workbook source file: seedProgramParameters.ts. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "sourcePublication: WIC Income Eligibility Guidelines FY2026. Workbook source file: seedProgramParameters.ts."
     },
     {
       "id": "workbook.wic.monthly_income_limit.hh1.us",
@@ -872,7 +872,7 @@
       "notes": "The source row names the field and the comparison but not the amount."
     },
     {
-      "id": "workbook.yaml.wic_income_limit_fpl_pct.us.v2",
+      "id": "workbook.yaml.wic_income_limit_fpl_pct.us",
       "jurisdiction": "US",
       "program": "WIC",
       "kind": "parameter",
@@ -894,7 +894,7 @@
         "locator": "row 323, column value_percent",
         "versionSha256": "2f1bdb4d7553ba949f4b1a975e246358dbabf55c7c2460e5a0d96f3f02f529a0"
       },
-      "notes": "Source publication: USDA FNS WIC Income Eligibility Guidelines FY2026 (fns.usda.gov/wic) - 185% FPL federal floor. Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: USDA FNS WIC Income Eligibility Guidelines FY2026 (fns.usda.gov/wic) - 185% FPL federal floor. Status in the source: approved."
     },
     {
       "id": "workbook.constants.wic_income_fpl_pct.us",
@@ -1097,7 +1097,7 @@
       "notes": "Cap equals reduced-price school meal limit. Adjunctively eligible applicants (SNAP, TANF, Medicaid) skip the income limit. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 246."
     },
     {
-      "id": "drive.fact_register.wic_income_limit_185_fpl_annual_household_sizes_1_8_48_states_dc_and_t.us.v2",
+      "id": "drive.fact_register.wic_income_limit_185_fpl_annual_household_sizes_1_8_48_states_dc_and_t.us",
       "jurisdiction": "US",
       "program": "WIC",
       "kind": "parameter",
@@ -1105,7 +1105,8 @@
       "status": "active",
       "title": "WIC income limit, 185% FPL, annual, household sizes 1-8, 48 States, DC and territories",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "1: $29,526; 2: $40,034; 3: $50,542; 4: $61,050; 5: $71,558; 6: $82,066; 7: $92,574; 8: $103,082; each additional member +$10,508",
       "source": {
@@ -1119,7 +1120,7 @@
         "locator": "row 342",
         "versionSha256": "63f962f0e3ed8dfa1b3d4f0953dab9a94c13cb036fa4214d5d3746e499008bf0"
       },
-      "notes": "Effective July 1, 2026 to June 30, 2027 (program year labelled FY2027). 100% FPL for size 4 is $33,000. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: WIC 2026/2027 Income Eligibility Guidelines, FR Doc. 2026-08323, published 2026-04-29. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Effective July 1, 2026 to June 30, 2027 (program year labelled FY2027). 100% FPL for size 4 is $33,000. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: WIC 2026/2027 Income Eligibility Guidelines, FR Doc. 2026-08323, published 2026-04-29."
     },
     {
       "id": "drive.fact_register.wic_income_limit_185_fpl_annual_alaska.ak",
@@ -1130,7 +1131,8 @@
       "status": "active",
       "title": "WIC income limit, 185% FPL, annual, Alaska",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "1: $36,908; 2: $50,043; 3: $63,178; 4: $76,313; 5: $89,448; 6: $102,583; 7: $115,718; 8: $128,853; each additional +$13,135",
       "source": {
@@ -1155,7 +1157,8 @@
       "status": "active",
       "title": "WIC income limit, 185% FPL, annual, Hawaii",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "1: $33,966; 2: $46,047; 3: $58,127; 4: $70,208; 5: $82,288; 6: $94,369; 7: $106,449; 8: $118,530; each additional +$12,081",
       "source": {
@@ -1180,7 +1183,8 @@
       "status": "active",
       "title": "WIC income limit, 185% FPL, annual, household sizes 1-8, 48 States, DC and territories (prior year)",
       "effective": {
-        "from": "2025-07-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "1: $28,953; 2: $39,128; 3: $49,303; 4: $59,478; 5: $69,653; 6: $79,828; 7: $90,003; 8: $100,178; each additional +$10,175",
       "source": {
@@ -1230,7 +1234,8 @@
       "status": "active",
       "title": "WIC fruit and vegetable cash-value voucher/benefit, monthly, FY2026",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "Children $26; pregnant and postpartum $48; fully and partially breastfeeding $52; juice substitution $3",
       "source": {
@@ -1255,7 +1260,8 @@
       "status": "active",
       "title": "WIC fruit and vegetable cash-value voucher/benefit, monthly, FY2025",
       "effective": {
-        "from": "2024-10-01"
+        "from": "2024-10-01",
+        "to": "2025-09-30"
       },
       "value": "Children $26; pregnant and postpartum $47; breastfeeding $52",
       "source": {
@@ -1480,7 +1486,8 @@
       "status": "active",
       "title": "WIC: income_limit_fpl_pct",
       "effective": {
-        "from": "2025-07-01"
+        "from": "2025-07-01",
+        "to": "2025-09-30"
       },
       "value": 185,
       "source": {
@@ -1494,7 +1501,7 @@
         "locator": "row 35 (us.wic.income_limit_fpl_pct)",
         "versionSha256": "6fa78b17f2aca9eafcd47a260fb30bdcc6042e17d9d312c4da7348decf2d0f07"
       },
-      "notes": "Labeled approved in source but no evidence (Q-010)."
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
     }
   ]
 }

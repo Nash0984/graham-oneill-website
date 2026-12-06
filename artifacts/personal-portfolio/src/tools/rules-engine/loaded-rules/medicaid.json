@@ -18579,7 +18579,8 @@
       "status": "active",
       "title": "Medicaid community engagement requirement - codification RESOLVED",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "P.L. 119-21 sec. 71119 adds SSA 1902(xx), 42 U.S.C. 1396a(xx). Expansion adults 19 to 64: 80 hours/month of work, community service, work program, half-time school, or income >= 80 x minimum wage. Compliance by Jan 1 2027; CMS interim final rule by June 1 2026; good-faith exemptions end by Dec 31 2028; not waivable under 1115. 42 U.S.C. 1396o-1 is the premiums and cost-sharing option (SSA 1916A).",
       "source": {
@@ -18594,7 +18595,7 @@
         "locator": "row 36",
         "versionSha256": "1fc973fd66300e1d18d3c0b4e2840fd41dfd14ccfac8f27ea066825eaba0a533"
       },
-      "notes": "Resolved 2026-10-25. Sec. 12001 and sec. 4001 are not enacted section numbers of P.L. 119-21. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Resolved 2026-10-25. Sec. 12001 and sec. 4001 are not enacted section numbers of P.L. 119-21. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
     },
     {
       "id": "drive.fact_register.medicaid_and_chip_alien_eligibility_restriction_start.us",
@@ -18605,7 +18606,8 @@
       "status": "active",
       "title": "Medicaid and CHIP alien eligibility restriction start",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "2026-10-01",
       "source": {
@@ -18630,7 +18632,8 @@
       "status": "active",
       "title": "Enhanced FFP for Medicaid eligibility and claims systems",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "90 percent development; 75 percent operation",
       "source": {
@@ -18680,7 +18683,8 @@
       "status": "active",
       "title": "Medicaid Provider Access API start",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "2027-01-01 unless extension or exemption granted",
       "source": {
@@ -18705,7 +18709,8 @@
       "status": "active",
       "title": "Medicaid duplicate-enrollment address process start",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "2027-01-01 (50 states and DC); SSN system match by 2029-10-01",
       "source": {
@@ -18730,7 +18735,8 @@
       "status": "active",
       "title": "SSI federal benefit rate, 2026",
       "effective": {
-        "from": "2026-01-01"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "Individual $994 per month; couple $1,491 per month",
       "source": {
@@ -18755,7 +18761,8 @@
       "status": "active",
       "title": "SSI federal benefit rate, 2027",
       "effective": {
-        "from": "2026-10-14"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": "Individual $1,029 per month; couple $1,544 per month (3.6 percent COLA)",
       "source": {
@@ -18780,7 +18787,8 @@
       "status": "active",
       "title": "SSI federal benefit rate, 2025 (prior year)",
       "effective": {
-        "from": "2025-01-01"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "Individual $967 per month; couple $1,450 per month",
       "source": {
@@ -18830,7 +18838,8 @@
       "status": "active",
       "title": "Special income level (300 percent of SSI FBR), institutional eligibility cap",
       "effective": {
-        "from": "2026-01-01"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "$2,982 per month in 2026; $2,901 per month in 2025",
       "source": {
@@ -18855,7 +18864,8 @@
       "status": "active",
       "title": "Community spouse resource allowance, minimum and maximum, 2026",
       "effective": {
-        "from": "2026-01-01"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "Minimum $32,532; maximum $162,660",
       "source": {
@@ -18880,7 +18890,8 @@
       "status": "active",
       "title": "Community spouse resource allowance, minimum and maximum, 2025 (prior year)",
       "effective": {
-        "from": "2025-01-01"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "Minimum $31,584; maximum $157,920",
       "source": {
@@ -18905,7 +18916,8 @@
       "status": "active",
       "title": "Community spouse resource allowance, 2027",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": "Not yet published; CMS issues the CPI-based 2027 figures around December 2026",
       "source": {
@@ -18930,7 +18942,8 @@
       "status": "active",
       "title": "Minimum monthly maintenance needs allowance (MMMNA), July 1, 2026 to June 30, 2027",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$2,705.00 (48 states and DC); $3,381.25 Alaska; $3,111.25 Hawaii",
       "source": {
@@ -18955,7 +18968,8 @@
       "status": "active",
       "title": "Minimum monthly maintenance needs allowance, July 1, 2025 to June 30, 2026 (prior year)",
       "effective": {
-        "from": "2025-07-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$2,643.75 (48 states and DC); $3,303.75 Alaska; $3,040.00 Hawaii",
       "source": {
@@ -18980,7 +18994,8 @@
       "status": "active",
       "title": "Maximum monthly maintenance needs allowance, 2026",
       "effective": {
-        "from": "2026-01-01"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": 406650,
       "source": {
@@ -19005,7 +19020,8 @@
       "status": "active",
       "title": "Community spouse monthly housing allowance, July 1, 2026",
       "effective": {
-        "from": "2026-07-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$811.50 (48 states and DC); $1,014.38 Alaska; $933.38 Hawaii; was $793.13, $991.13 and $912.00 from July 1, 2025",
       "source": {
@@ -19030,7 +19046,8 @@
       "status": "active",
       "title": "Home equity limit, 2026",
       "effective": {
-        "from": "2026-01-01"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "Minimum $752,000; maximum $1,130,000 (a state sets its limit between the two)",
       "source": {
@@ -19055,7 +19072,8 @@
       "status": "active",
       "title": "Home equity limit, 2025 (prior year)",
       "effective": {
-        "from": "2025-01-01"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "Minimum $730,000; maximum $1,097,000",
       "source": {
@@ -19080,7 +19098,8 @@
       "status": "active",
       "title": "OBBBA home equity change effective January 1, 2028",
       "effective": {
-        "from": "2028-01-01"
+        "from": "2027-10-01",
+        "to": "2028-09-30"
       },
       "value": "Home on agricultural-zoned lot: limit stays the 1396p(f)(1)(A) amount; a state may elect up to $1,000,000 for other homes; indexed amounts above $1,000,000 are deemed $1,000,000",
       "source": {
@@ -19180,7 +19199,8 @@
       "status": "active",
       "title": "Standalone section 1915(c) waiver without institutional level of care",
       "effective": {
-        "from": "2028-07-01"
+        "from": "2027-10-01",
+        "to": "2028-09-30"
       },
       "value": "Available beginning July 1, 2028; initial term 3 years, then 5-year extensions; $50,000,000 FY2026 and $100,000,000 FY2027 appropriated",
       "source": {
@@ -19280,7 +19300,8 @@
       "status": "active",
       "title": "OBBBA expansion adult cost sharing, effective date",
       "effective": {
-        "from": "2028-10-01"
+        "from": "2028-10-01",
+        "to": "2029-09-30"
       },
       "value": "October 1, 2028",
       "source": {
@@ -19305,7 +19326,8 @@
       "status": "active",
       "title": "OBBBA expansion adult cost sharing limits",
       "effective": {
-        "from": "2028-10-01"
+        "from": "2028-10-01",
+        "to": "2029-09-30"
       },
       "value": "No premiums; cost sharing greater than $0 required; capped at $35 per item or service; drugs capped at the 1916A(c) limits; aggregate cap 5 percent of family income",
       "source": {
@@ -19355,7 +19377,8 @@
       "status": "active",
       "title": "Retroactive coverage period, expansion adults",
       "effective": {
-        "from": "2027-01-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Month before the month of application",
       "source": {
@@ -19380,7 +19403,8 @@
       "status": "active",
       "title": "Retroactive coverage period, other groups",
       "effective": {
-        "from": "2027-01-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Second month before the month of application",
       "source": {
@@ -19405,7 +19429,8 @@
       "status": "active",
       "title": "Retroactive coverage period before the change (prior rule)",
       "effective": {
-        "from": "2026-10-22"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "Third month before the month of application",
       "source": {
@@ -19430,7 +19455,8 @@
       "status": "active",
       "title": "Six-month redetermination start",
       "effective": {
-        "from": "2027-01-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Redeterminations scheduled on or after January 1, 2027 (first day of the first quarter beginning after December 31, 2026)",
       "source": {
@@ -19455,7 +19481,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71101 effective date: MSP eligibility rule moratorium",
       "effective": {
-        "from": "2025-07-04"
+        "from": "2024-10-01",
+        "to": "2025-09-30"
       },
       "value": "No implementation of the 2023 MSP streamlining rule provisions through September 30, 2034",
       "source": {
@@ -19480,7 +19507,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71102 effective date: Eligibility and enrollment rule moratorium",
       "effective": {
-        "from": "2025-07-04"
+        "from": "2024-10-01",
+        "to": "2025-09-30"
       },
       "value": "No implementation of listed 2024 streamlining rule provisions through September 30, 2034",
       "source": {
@@ -19505,7 +19533,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71103 effective date: Duplicate enrollment: address data and federal system",
       "effective": {
-        "from": "2027-01-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Address process from January 1, 2027; monthly submission to the federal system and disenrollment action from October 1, 2029",
       "source": {
@@ -19530,7 +19559,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71104 effective date: Deceased enrollees",
       "effective": {
-        "from": "2027-01-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Quarterly Death Master File check from January 1, 2027",
       "source": {
@@ -19555,7 +19585,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71105 effective date: Deceased providers",
       "effective": {
-        "from": "2028-01-01"
+        "from": "2027-10-01",
+        "to": "2028-09-30"
       },
       "value": "Death Master File check at enrollment and quarterly from January 1, 2028",
       "source": {
@@ -19580,7 +19611,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71106 effective date: Erroneous excess payments",
       "effective": {
-        "from": "2029-10-01"
+        "from": "2029-10-01",
+        "to": "2030-09-30"
       },
       "value": "Revised 1903(u) payment reduction applies beginning FY2030",
       "source": {
@@ -19605,7 +19637,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71107 effective date: Six-month redeterminations",
       "effective": {
-        "from": "2027-01-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Redeterminations scheduled on or after January 1, 2027",
       "source": {
@@ -19630,7 +19663,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71108 effective date: Home equity limit",
       "effective": {
-        "from": "2028-01-01"
+        "from": "2027-10-01",
+        "to": "2028-09-30"
       },
       "value": "Amendments apply beginning January 1, 2028",
       "source": {
@@ -19655,7 +19689,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71109 effective date: Alien Medicaid eligibility",
       "effective": {
-        "from": "2026-10-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "October 1, 2026",
       "source": {
@@ -19680,7 +19715,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71110 effective date: Emergency Medicaid FMAP",
       "effective": {
-        "from": "2026-10-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "October 1, 2026",
       "source": {
@@ -19705,7 +19741,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71111 effective date: Nursing home staffing rule moratorium",
       "effective": {
-        "from": "2025-07-04"
+        "from": "2024-10-01",
+        "to": "2025-09-30"
       },
       "value": "Enactment through September 30, 2034",
       "source": {
@@ -19730,7 +19767,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71112 effective date: Retroactive coverage",
       "effective": {
-        "from": "2027-01-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Applications made on or after January 1, 2027",
       "source": {
@@ -19755,7 +19793,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71113 effective date: Prohibited entities payment ban",
       "effective": {
-        "from": "2025-07-04"
+        "from": "2024-10-01",
+        "to": "2025-09-30"
       },
       "value": "One year beginning on the date of enactment (July 4, 2025)",
       "source": {
@@ -19780,7 +19819,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71114 effective date: FMAP incentive sunset",
       "effective": {
-        "from": "2026-01-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "Applies to states that begin expending for all expansion individuals before January 1, 2026",
       "source": {
@@ -19805,7 +19845,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71115 effective date: Provider taxes",
       "effective": {
-        "from": "2026-10-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Fiscal years beginning on or after October 1, 2026; expansion-state threshold 5.5 percent FY2028, 5 percent FY2029, 4.5 percent FY2030, 4 percent FY2031, 3.5 percent FY2032 and after",
       "source": {
@@ -19830,7 +19871,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71116 effective date: State directed payments",
       "effective": {
-        "from": "2025-07-04"
+        "from": "2024-10-01",
+        "to": "2025-09-30"
       },
       "value": "Rating periods beginning on or after July 4, 2025; cap 100 percent of Medicare in expansion states, 110 percent in others; grandfathered payments reduced 10 points a year from rating periods on or after January 1, 2028",
       "source": {
@@ -19855,7 +19897,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71117 effective date: Uniform tax waiver requirements",
       "effective": {
-        "from": "2025-07-04"
+        "from": "2024-10-01",
+        "to": "2025-09-30"
       },
       "value": "Effective July 4, 2025, subject to a Secretary-set transition period of no more than 3 fiscal years",
       "source": {
@@ -19880,7 +19923,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71118 effective date: Section 1115 budget neutrality",
       "effective": {
-        "from": "2027-01-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Approvals, renewals and amendments from January 1, 2027",
       "source": {
@@ -19905,7 +19949,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71120 effective date: Expansion adult cost sharing",
       "effective": {
-        "from": "2028-10-01"
+        "from": "2028-10-01",
+        "to": "2029-09-30"
       },
       "value": "October 1, 2028",
       "source": {
@@ -19930,7 +19975,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 71121 effective date: HCBS standalone waiver",
       "effective": {
-        "from": "2028-07-01"
+        "from": "2027-10-01",
+        "to": "2028-09-30"
       },
       "value": "July 1, 2028",
       "source": {
@@ -19980,7 +20026,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 72.55%; enhanced FMAP (CHIP) 80.79%",
       "source": {
@@ -20005,7 +20052,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 72.63%; enhanced FMAP (CHIP) 80.84%",
       "source": {
@@ -20030,7 +20078,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 51.37%; enhanced FMAP (CHIP) 65.96%",
       "source": {
@@ -20055,7 +20104,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 52.42%; enhanced FMAP (CHIP) 66.69%",
       "source": {
@@ -20080,7 +20130,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 83.00%; enhanced FMAP (CHIP) 85.00%",
       "source": {
@@ -20105,7 +20156,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 83.00%; enhanced FMAP (CHIP) 85.00%",
       "source": {
@@ -20130,7 +20182,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 63.81%; enhanced FMAP (CHIP) 74.67%",
       "source": {
@@ -20155,7 +20208,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 64.34%; enhanced FMAP (CHIP) 75.04%",
       "source": {
@@ -20180,7 +20234,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 70.52%; enhanced FMAP (CHIP) 79.36%",
       "source": {
@@ -20205,7 +20260,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 69.23%; enhanced FMAP (CHIP) 78.46%",
       "source": {
@@ -20230,7 +20286,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -20255,7 +20312,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -20280,7 +20338,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -20305,7 +20364,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -20330,7 +20390,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -20355,7 +20416,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -20380,7 +20442,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 60.33%; enhanced FMAP (CHIP) 72.23%",
       "source": {
@@ -20405,7 +20468,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 59.41%; enhanced FMAP (CHIP) 71.59%",
       "source": {
@@ -20430,7 +20494,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 70.00%; enhanced FMAP (CHIP) 79.00%",
       "source": {
@@ -20455,7 +20520,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 70.00%; enhanced FMAP (CHIP) 79.00%",
       "source": {
@@ -20480,7 +20546,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 55.43%; enhanced FMAP (CHIP) 68.80%",
       "source": {
@@ -20505,7 +20572,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 57.22%; enhanced FMAP (CHIP) 70.05%",
       "source": {
@@ -20530,7 +20598,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 66.63%; enhanced FMAP (CHIP) 76.64%",
       "source": {
@@ -20555,7 +20624,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 66.40%; enhanced FMAP (CHIP) 76.48%",
       "source": {
@@ -20580,7 +20650,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 83.00%; enhanced FMAP (CHIP) 85.00%",
       "source": {
@@ -20605,7 +20676,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 83.00%; enhanced FMAP (CHIP) 85.00%",
       "source": {
@@ -20630,7 +20702,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 58.39%; enhanced FMAP (CHIP) 70.87%",
       "source": {
@@ -20655,7 +20728,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 59.68%; enhanced FMAP (CHIP) 71.78%",
       "source": {
@@ -20680,7 +20754,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 67.31%; enhanced FMAP (CHIP) 77.12%",
       "source": {
@@ -20705,7 +20780,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 66.91%; enhanced FMAP (CHIP) 76.84%",
       "source": {
@@ -20730,7 +20806,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 52.91%; enhanced FMAP (CHIP) 67.04%",
       "source": {
@@ -20755,7 +20832,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 51.82%; enhanced FMAP (CHIP) 66.27%",
       "source": {
@@ -20780,7 +20858,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 65.24%; enhanced FMAP (CHIP) 75.67%",
       "source": {
@@ -20805,7 +20884,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 64.74%; enhanced FMAP (CHIP) 75.32%",
       "source": {
@@ -20830,7 +20910,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 63.33%; enhanced FMAP (CHIP) 74.33%",
       "source": {
@@ -20855,7 +20936,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 62.70%; enhanced FMAP (CHIP) 73.89%",
       "source": {
@@ -20880,7 +20962,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 62.50%; enhanced FMAP (CHIP) 73.75%",
       "source": {
@@ -20905,7 +20988,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 60.67%; enhanced FMAP (CHIP) 72.47%",
       "source": {
@@ -20930,7 +21014,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 71.56%; enhanced FMAP (CHIP) 80.09%",
       "source": {
@@ -20955,7 +21040,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 71.41%; enhanced FMAP (CHIP) 79.99%",
       "source": {
@@ -20980,7 +21066,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 68.14%; enhanced FMAP (CHIP) 77.70%",
       "source": {
@@ -21005,7 +21092,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 67.83%; enhanced FMAP (CHIP) 77.48%",
       "source": {
@@ -21030,7 +21118,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 60.62%; enhanced FMAP (CHIP) 72.43%",
       "source": {
@@ -21055,7 +21144,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 61.29%; enhanced FMAP (CHIP) 72.90%",
       "source": {
@@ -21080,7 +21170,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -21105,7 +21196,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -21130,7 +21222,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -21155,7 +21248,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -21180,7 +21274,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 65.70%; enhanced FMAP (CHIP) 75.99%",
       "source": {
@@ -21205,7 +21300,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 65.30%; enhanced FMAP (CHIP) 75.71%",
       "source": {
@@ -21230,7 +21326,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 51.36%; enhanced FMAP (CHIP) 65.95%",
       "source": {
@@ -21255,7 +21352,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 50.68%; enhanced FMAP (CHIP) 65.48%",
       "source": {
@@ -21280,7 +21378,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 77.32%; enhanced FMAP (CHIP) 84.12%",
       "source": {
@@ -21305,7 +21404,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 76.90%; enhanced FMAP (CHIP) 83.83%",
       "source": {
@@ -21330,7 +21430,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 64.58%; enhanced FMAP (CHIP) 75.21%",
       "source": {
@@ -21355,7 +21456,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 64.44%; enhanced FMAP (CHIP) 75.11%",
       "source": {
@@ -21380,7 +21482,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 60.01%; enhanced FMAP (CHIP) 72.01%",
       "source": {
@@ -21405,7 +21508,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 61.47%; enhanced FMAP (CHIP) 73.03%",
       "source": {
@@ -21430,7 +21534,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 54.54%; enhanced FMAP (CHIP) 68.18%",
       "source": {
@@ -21455,7 +21560,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 55.94%; enhanced FMAP (CHIP) 68.05%",
       "source": {
@@ -21480,7 +21586,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 59.31%; enhanced FMAP (CHIP) 71.52%",
       "source": {
@@ -21505,7 +21612,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 59.80%; enhanced FMAP (CHIP) 71.86%",
       "source": {
@@ -21530,7 +21638,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -21555,7 +21664,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -21580,7 +21690,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -21605,7 +21716,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -21630,7 +21742,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 71.47%; enhanced FMAP (CHIP) 80.03%",
       "source": {
@@ -21655,7 +21768,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 71.66%; enhanced FMAP (CHIP) 80.16%",
       "source": {
@@ -21680,7 +21794,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -21705,7 +21820,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -21730,7 +21846,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 64.16%; enhanced FMAP (CHIP) 74.91%",
       "source": {
@@ -21755,7 +21872,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 64.62%; enhanced FMAP (CHIP) 75.23%",
       "source": {
@@ -21780,7 +21898,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 52.91%; enhanced FMAP (CHIP) 67.04%",
       "source": {
@@ -21805,7 +21924,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 50.99%; enhanced FMAP (CHIP) 65.69%",
       "source": {
@@ -21830,7 +21950,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 83.00%; enhanced FMAP (CHIP) 85.00%",
       "source": {
@@ -21855,7 +21976,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 83.00%; enhanced FMAP (CHIP) 85.00%",
       "source": {
@@ -21880,7 +22002,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 65.12%; enhanced FMAP (CHIP) 75.58%",
       "source": {
@@ -21905,7 +22028,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 64.85%; enhanced FMAP (CHIP) 75.40%",
       "source": {
@@ -21930,7 +22054,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 65.86%; enhanced FMAP (CHIP) 76.10%",
       "source": {
@@ -21955,7 +22080,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 66.47%; enhanced FMAP (CHIP) 76.53%",
       "source": {
@@ -21980,7 +22106,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 58.18%; enhanced FMAP (CHIP) 70.73%",
       "source": {
@@ -22005,7 +22132,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 57.75%; enhanced FMAP (CHIP) 70.43%",
       "source": {
@@ -22030,7 +22158,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 57.41%; enhanced FMAP (CHIP) 70.19%",
       "source": {
@@ -22055,7 +22184,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 56.06%; enhanced FMAP (CHIP) 69.24%",
       "source": {
@@ -22080,7 +22210,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 76.00%; enhanced FMAP (CHIP) 83.20%",
       "source": {
@@ -22105,7 +22236,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 76.00%; enhanced FMAP (CHIP) 83.20%",
       "source": {
@@ -22130,7 +22262,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 57.81%; enhanced FMAP (CHIP) 70.47%",
       "source": {
@@ -22155,7 +22288,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 57.50%; enhanced FMAP (CHIP) 70.25%",
       "source": {
@@ -22180,7 +22314,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 69.28%; enhanced FMAP (CHIP) 78.50%",
       "source": {
@@ -22205,7 +22340,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 69.53%; enhanced FMAP (CHIP) 78.67%",
       "source": {
@@ -22230,7 +22366,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 50.56%; enhanced FMAP (CHIP) 65.39%",
       "source": {
@@ -22255,7 +22392,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 51.01%; enhanced FMAP (CHIP) 65.71%",
       "source": {
@@ -22280,7 +22418,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 63.34%; enhanced FMAP (CHIP) 74.34%",
       "source": {
@@ -22305,7 +22444,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 64.16%; enhanced FMAP (CHIP) 74.91%",
       "source": {
@@ -22330,7 +22470,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 58.54%; enhanced FMAP (CHIP) 70.98%",
       "source": {
@@ -22355,7 +22496,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 59.83%; enhanced FMAP (CHIP) 71.88%",
       "source": {
@@ -22380,7 +22522,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 61.95%; enhanced FMAP (CHIP) 73.37%",
       "source": {
@@ -22405,7 +22548,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 62.46%; enhanced FMAP (CHIP) 73.72%",
       "source": {
@@ -22430,7 +22574,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 57.76%; enhanced FMAP (CHIP) 70.43%",
       "source": {
@@ -22455,7 +22600,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 59.01%; enhanced FMAP (CHIP) 71.31%",
       "source": {
@@ -22480,7 +22626,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 83.00%; enhanced FMAP (CHIP) 85.00%",
       "source": {
@@ -22505,7 +22652,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 83.00%; enhanced FMAP (CHIP) 85.00%",
       "source": {
@@ -22530,7 +22678,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 50.02%; enhanced FMAP (CHIP) 65.01%",
       "source": {
@@ -22555,7 +22704,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 50.39%; enhanced FMAP (CHIP) 65.27%",
       "source": {
@@ -22580,7 +22730,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -22605,7 +22756,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -22630,7 +22782,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 74.25%; enhanced FMAP (CHIP) 81.98%",
       "source": {
@@ -22655,7 +22808,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 74.22%; enhanced FMAP (CHIP) 81.95%",
       "source": {
@@ -22680,7 +22834,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 61.23%; enhanced FMAP (CHIP) 72.86%",
       "source": {
@@ -22705,7 +22860,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 60.68%; enhanced FMAP (CHIP) 72.48%",
       "source": {
@@ -22730,7 +22886,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027)",
       "effective": {
-        "from": "2025-11-28"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -22755,7 +22912,8 @@
       "status": "active",
       "title": "FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year)",
       "effective": {
-        "from": "2024-11-29"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "FMAP 50.00%; enhanced FMAP (CHIP) 65.00%",
       "source": {
@@ -22780,7 +22938,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Not expanded as of June 2026",
       "source": {
@@ -22805,7 +22964,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective September 1, 2015",
       "source": {
@@ -22830,7 +22990,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-02-05"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Not an expansion jurisdiction (territory without the adult group)",
       "source": {
@@ -22855,7 +23016,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -22880,7 +23042,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -22905,7 +23068,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -22930,7 +23094,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -22955,7 +23120,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -22980,7 +23146,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -23005,7 +23172,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -23030,7 +23198,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Not expanded as of June 2026",
       "source": {
@@ -23055,7 +23224,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Not expanded as of June 2026",
       "source": {
@@ -23080,7 +23250,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-02-05"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Not an expansion jurisdiction (territory without the adult group)",
       "source": {
@@ -23105,7 +23276,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -23130,7 +23302,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2020",
       "source": {
@@ -23155,7 +23328,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -23180,7 +23354,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective February 1, 2015",
       "source": {
@@ -23205,7 +23380,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -23230,7 +23406,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Not expanded as of June 2026",
       "source": {
@@ -23255,7 +23432,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -23280,7 +23458,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective July 1, 2016",
       "source": {
@@ -23305,7 +23484,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective July 1, 2018 (per CMS dataset note)",
       "source": {
@@ -23330,7 +23510,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -23355,7 +23536,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -23380,7 +23562,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective April 1, 2014",
       "source": {
@@ -23405,7 +23588,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -23430,7 +23614,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Not expanded as of June 2026",
       "source": {
@@ -23455,7 +23640,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective October 1, 2021",
       "source": {
@@ -23480,7 +23666,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2016",
       "source": {
@@ -23505,7 +23692,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective date not confirmed from fetched CMS data",
       "source": {
@@ -23530,7 +23718,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -23555,7 +23744,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective August 15, 2014",
       "source": {
@@ -23580,7 +23770,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -23605,7 +23796,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -23630,7 +23822,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -23655,7 +23848,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective December 1, 2023",
       "source": {
@@ -23680,7 +23874,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -23705,7 +23900,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-02-05"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Not an expansion jurisdiction (territory without the adult group)",
       "source": {
@@ -23730,7 +23926,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -23755,7 +23952,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective July 1, 2021",
       "source": {
@@ -23780,7 +23978,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -23805,7 +24004,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2015",
       "source": {
@@ -23830,7 +24030,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-02-05"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Not an expansion jurisdiction (territory without the adult group)",
       "source": {
@@ -23855,7 +24056,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -23880,7 +24082,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Not expanded as of June 2026",
       "source": {
@@ -23905,7 +24108,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective July 1, 2023",
       "source": {
@@ -23930,7 +24134,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Not expanded as of June 2026",
       "source": {
@@ -23955,7 +24160,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Not expanded as of June 2026",
       "source": {
@@ -23980,7 +24186,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2020",
       "source": {
@@ -24005,7 +24212,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -24030,7 +24238,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-02-05"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective June 1, 2015",
       "source": {
@@ -24055,7 +24264,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2019",
       "source": {
@@ -24080,7 +24290,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -24105,7 +24316,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Expanded; effective January 1, 2014",
       "source": {
@@ -24130,7 +24342,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Not expanded as of June 2026",
       "source": {
@@ -24155,7 +24368,8 @@
       "status": "active",
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
       "effective": {
-        "from": "2026-09-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Not expanded as of June 2026",
       "source": {

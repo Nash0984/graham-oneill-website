@@ -7571,7 +7571,7 @@
       "title": "TAX_PA40: state_tax_rate_pct",
       "effective": {
         "from": "2004-01-01",
-        "to": "2025-12-31"
+        "to": "2024-12-31"
       },
       "value": 3.07,
       "source": {
@@ -7585,7 +7585,7 @@
         "locator": "row 17 (pa.tax_pa40.state_tax_rate_pct)",
         "versionSha256": "fb1f0a6c97c53f37c3d70c6d320ec3901d5c07535a11eac573d8342db2370fb7"
       },
-      "notes": "Ended 2025-12-31; no successor row (Q-009). Labeled approved in source but no evidence (Q-010)."
+      "notes": "Ended 2025-12-31; no successor row (Q-009). Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-01-01); its stated end, 2025-12-31, ran past that start."
     },
     {
       "id": "workbook.yaml.tax_pa40_phl_wage_tax_resident_rate_pct.phl",
@@ -7597,7 +7597,7 @@
       "title": "TAX_PA40: phl_wage_tax_resident_rate_pct",
       "effective": {
         "from": "2024-07-01",
-        "to": "2025-06-30"
+        "to": "2024-12-31"
       },
       "value": 3.74,
       "source": {
@@ -7611,7 +7611,7 @@
         "locator": "row 18 (phl.tax_pa40.phl_wage_tax_resident_rate_pct)",
         "versionSha256": "798578d69ebd487b1546c1837955c39d615b12f8f6a62bfa645ed74e5f8ac7e0"
       },
-      "notes": "Ended 2025-06-30; no successor row (Q-009). Labeled approved in source but no evidence (Q-010)."
+      "notes": "Ended 2025-06-30; no successor row (Q-009). Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-01-01); its stated end, 2025-06-30, ran past that start."
     },
     {
       "id": "workbook.yaml.tax_pa40_phl_wage_tax_nonresident_rate_pct.phl",
@@ -7623,7 +7623,7 @@
       "title": "TAX_PA40: phl_wage_tax_nonresident_rate_pct",
       "effective": {
         "from": "2024-07-01",
-        "to": "2025-06-30"
+        "to": "2024-12-31"
       },
       "value": 3.43,
       "source": {
@@ -7637,7 +7637,7 @@
         "locator": "row 19 (phl.tax_pa40.phl_wage_tax_nonresident_rate_pct)",
         "versionSha256": "c10f0cbb360bb6ee916a7403fd76691255290699d4e3e6039a78debea0c737f1"
       },
-      "notes": "Ended 2025-06-30; no successor row (Q-009). Labeled approved in source but no evidence (Q-010)."
+      "notes": "Ended 2025-06-30; no successor row (Q-009). Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-01-01); its stated end, 2025-06-30, ran past that start."
     },
     {
       "id": "workbook.yaml.tax_caleitc_agi_ceiling_cents.ca",

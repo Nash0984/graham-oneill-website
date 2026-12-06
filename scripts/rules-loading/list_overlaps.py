@@ -77,3 +77,30 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+def list_conflicts(loaded_folder, out_md):
+    """Rules where two of Graham's rows give different values for the same rule, jurisdiction and start date. The
+    later row loads under the same id with .v2, .v3 and so on, so both stay visible."""
+    recs = [r for _, r in rules(loaded_folder)]
+    by = {(r['id'], r['jurisdiction'], r['effective']['from']): r for r in recs}
+    rows = []
+    for r in recs:
+        m = re.match(r'^(.*)\.v(\d+)$', r['id'])
+        if not m:
+            continue
+        base = by.get((m.group(1), r['jurisdiction'], r['effective']['from']))
+        show = lambda x: json.dumps(x.get('value', 'logic rule'))[:60] if x else 'not found'
+        rows.append(f"| `{m.group(1)}` | {r['jurisdiction']} | {show(base)} ({base['origin']['repository'][-45:]}, {base['origin']['locator'][:30]}) "
+                    f"| {show(r)} ({r['origin']['repository'][-45:]}, {r['origin']['locator'][:30]}) |" if base else
+                    f"| `{m.group(1)}` | {r['jurisdiction']} | not found | {show(r)} |")
+    lines = ['# Same rule, different values', '',
+             f'{len(rows)} rules where two rows give a different value for the same rule, jurisdiction and start date. '
+             'Both load; the later row has the same id with .v2 (or .v3 and on).', '',
+             '| Rule | Jurisdiction | First row | Other row |', '|---|---|---|---|'] + sorted(rows)
+    Path(out_md).write_text('\n'.join(lines).replace('|', '|') + '\n', encoding='ascii')
+    print(len(rows), 'conflicts')
+
+
+if __name__ == '__main__' and len(sys.argv) > 4:
+    list_conflicts(sys.argv[2], sys.argv[4])

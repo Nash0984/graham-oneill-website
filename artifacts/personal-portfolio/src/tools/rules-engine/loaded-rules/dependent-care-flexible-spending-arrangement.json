@@ -10,7 +10,8 @@
       "status": "active",
       "title": "Dependent care FSA exclusion limit",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "$5,000 ($2,500 separate return)",
       "source": {
@@ -27,7 +28,7 @@
       "notes": "Prior law. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26 annotation."
     },
     {
-      "id": "drive.fact_register.dependent_care_fsa_exclusion_limit.us.v2",
+      "id": "drive.fact_register.dependent_care_fsa_exclusion_limit.us",
       "jurisdiction": "US",
       "program": "Dependent Care Flexible Spending Arrangement",
       "kind": "parameter",
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "Dependent care FSA exclusion limit",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "$7,500 ($3,750 separate return)",
       "source": {

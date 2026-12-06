@@ -14602,7 +14602,7 @@
       "notes": "Rhode Island SNAP net monthly income must not exceed 100% FPL even under BBCE. Decides: snap_ri_net_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.abawd_weekly_hours_requirement.text.us",
+      "id": "workbook.program_parameters.snap.abawd_weekly_hours_requirement.text.us",
       "jurisdiction": "US",
       "program": "SNAP",
       "kind": "parameter",
@@ -14627,7 +14627,7 @@
       "notes": "sourcePublication: FNS SNAP ABAWD Policy. Workbook source file: seedProgramParameters.ts."
     },
     {
-      "id": "workbook.program_parameters.abawd_monthly_hours_requirement.text.us",
+      "id": "workbook.program_parameters.snap.abawd_monthly_hours_requirement.text.us",
       "jurisdiction": "US",
       "program": "SNAP",
       "kind": "parameter",
@@ -14652,7 +14652,7 @@
       "notes": "sourcePublication: FNS SNAP ABAWD Policy. Workbook source file: seedProgramParameters.ts."
     },
     {
-      "id": "workbook.program_parameters.abawd_quarterly_hours_requirement.text.us",
+      "id": "workbook.program_parameters.snap.abawd_quarterly_hours_requirement.text.us",
       "jurisdiction": "US",
       "program": "SNAP",
       "kind": "parameter",
@@ -14677,7 +14677,7 @@
       "notes": "sourcePublication: FNS SNAP ABAWD Policy. Workbook source file: seedProgramParameters.ts."
     },
     {
-      "id": "workbook.program_parameters.income_variance_threshold_cents.cents.us",
+      "id": "workbook.program_parameters.snap.income_variance_threshold_cents.cents.us",
       "jurisdiction": "US",
       "program": "SNAP",
       "kind": "parameter",
@@ -14702,7 +14702,7 @@
       "notes": "sourcePublication: FNS SNAP Certification Policy. Workbook source file: seedProgramParameters.ts."
     },
     {
-      "id": "workbook.program_parameters.fns_variance_threshold_cents.cents.us",
+      "id": "workbook.program_parameters.snap.fns_variance_threshold_cents.cents.us",
       "jurisdiction": "US",
       "program": "SNAP",
       "kind": "parameter",
@@ -14727,7 +14727,7 @@
       "notes": "sourcePublication: FNS QC Review Standards. Workbook source file: seedProgramParameters.ts."
     },
     {
-      "id": "workbook.program_parameters.gross_income_limit_pct.pct.us",
+      "id": "workbook.program_parameters.snap.gross_income_limit_pct.pct.us",
       "jurisdiction": "US",
       "program": "SNAP",
       "kind": "parameter",
@@ -14752,7 +14752,7 @@
       "notes": "sourcePublication: SNAP Eligibility Regulations. agiBasis: gross_monthly. Workbook source file: seedProgramParameters.ts."
     },
     {
-      "id": "workbook.program_parameters.net_income_limit_pct.pct.us",
+      "id": "workbook.program_parameters.snap.net_income_limit_pct.pct.us",
       "jurisdiction": "US",
       "program": "SNAP",
       "kind": "parameter",
@@ -14777,7 +14777,7 @@
       "notes": "sourcePublication: SNAP Eligibility Regulations. agiBasis: net_monthly. Workbook source file: seedProgramParameters.ts."
     },
     {
-      "id": "workbook.program_parameters.max_allotment_1person.cents.us",
+      "id": "workbook.program_parameters.snap.max_allotment_1person.cents.us",
       "jurisdiction": "US",
       "program": "SNAP",
       "kind": "parameter",
@@ -22977,7 +22977,7 @@
         "locator": "row 2",
         "versionSha256": "44868dfbd08312944b564cda1cf32c7222ef18f4de2756bdda9425ff727a70ea"
       },
-      "notes": "Workbook source file: seedSnapNoticeTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers, row 23."
+      "notes": "Workbook source file: seedSnapNoticeTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
       "id": "workbook.notices.snap_missed_interview.timely_filing_days.us",
@@ -23002,7 +23002,7 @@
         "locator": "row 3",
         "versionSha256": "9908626dca276379ec97fdf7eed865f633ad622deb07244c092f4e45832df317"
       },
-      "notes": "Workbook source file: seedSnapNoticeTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers, row 24."
+      "notes": "Workbook source file: seedSnapNoticeTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
       "id": "workbook.notices.snap_expiration.timely_filing_days.us",
@@ -23027,7 +23027,7 @@
         "locator": "row 4",
         "versionSha256": "d766ac74f74018cd33980176afd2cd6c3af68b98bdd378e4c35f7853e66cd94e"
       },
-      "notes": "Workbook source file: seedSnapNoticeTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers, row 25."
+      "notes": "Workbook source file: seedSnapNoticeTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
       "id": "workbook.notices.snap_required_verification.timely_filing_days.us",
@@ -23052,7 +23052,7 @@
         "locator": "row 5",
         "versionSha256": "1d0e96e01d91d061b1ad9a60bc300b14f9c559e6a4c0bf791cbd3e29d06a8fb8"
       },
-      "notes": "Workbook source file: seedSnapNoticeTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers, row 26."
+      "notes": "Workbook source file: seedSnapNoticeTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
       "id": "workbook.notices.snap_requested_verification.timely_filing_days.us",
@@ -23077,7 +23077,7 @@
         "locator": "row 6",
         "versionSha256": "82fadc688c9fcb99ca0f78483ba81770e5658c03bd3b180dba2950f32d5b2e26"
       },
-      "notes": "Workbook source file: seedSnapNoticeTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers, row 27."
+      "notes": "Workbook source file: seedSnapNoticeTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
       "id": "workbook.notices.snap_general_work_requirements.timely_filing_days.us",
@@ -23102,7 +23102,7 @@
         "locator": "row 7",
         "versionSha256": "143da793547f615c7663dba44c01f49f42f8af8c08df512825218f4283fe82f5"
       },
-      "notes": "Workbook source file: seedSnapNoticeTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers, row 28."
+      "notes": "Workbook source file: seedSnapNoticeTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
       "id": "workbook.notices.snap_adverse_action_termination.timely_filing_days.us",
@@ -23127,7 +23127,7 @@
         "locator": "row 8",
         "versionSha256": "796e727af6edbccb14b5128e89e8897303f701ca486a73478d4d03ee9698deed"
       },
-      "notes": "Workbook source file: seedSnapNoticeTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers, row 29."
+      "notes": "Workbook source file: seedSnapNoticeTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
       "id": "workbook.qc_risk_coefficients.120.multiplier.us",
@@ -25430,7 +25430,7 @@
       "notes": "Workbook source file: jawn_ALL_fns380_elements_54.csv. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.yaml.snap_abawd_monthly_hours_requirement.us.v2",
+      "id": "workbook.yaml.snap_abawd_monthly_hours_requirement.us",
       "jurisdiction": "US",
       "program": "SNAP",
       "kind": "parameter",
@@ -25452,10 +25452,10 @@
         "locator": "row 172, column value_text",
         "versionSha256": "ee7e3b217334f489388b98ff275b6af974528428ea79ab1b2b4408baf73ba14c"
       },
-      "notes": "Source publication: USDA FNS SNAP ABAWD Work Requirement Policy Memo (FY2026); 7 CFR Sec. 273.24(a)(1) - averaged monthly standard. Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: USDA FNS SNAP ABAWD Work Requirement Policy Memo (FY2026); 7 CFR Sec. 273.24(a)(1) - averaged monthly standard. Status in the source: approved."
     },
     {
-      "id": "workbook.yaml.snap_abawd_quarterly_hours_requirement.us.v2",
+      "id": "workbook.yaml.snap_abawd_quarterly_hours_requirement.us",
       "jurisdiction": "US",
       "program": "SNAP",
       "kind": "parameter",
@@ -25477,10 +25477,10 @@
         "locator": "row 173, column value_text",
         "versionSha256": "1eb63286db18e89a831d27a19eb6ed9ef698cee5e11b895eccc657b77f2ea6b4"
       },
-      "notes": "Source publication: USDA FNS SNAP ABAWD Work Requirement Policy Memo (FY2026); derived: 80 hrs/month x 3 months. Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: USDA FNS SNAP ABAWD Work Requirement Policy Memo (FY2026); derived: 80 hrs/month x 3 months. Status in the source: approved."
     },
     {
-      "id": "workbook.yaml.snap_abawd_weekly_hours_requirement.us.v2",
+      "id": "workbook.yaml.snap_abawd_weekly_hours_requirement.us",
       "jurisdiction": "US",
       "program": "SNAP",
       "kind": "parameter",
@@ -25502,7 +25502,7 @@
         "locator": "row 174, column value_text",
         "versionSha256": "70f326ca7a6f35f2117d420be74455645f9de1034e3c520ee7cec7ad9233e5d4"
       },
-      "notes": "Source publication: USDA FNS SNAP ABAWD Work Requirement Policy Memo (FY2026); 7 CFR Sec. 273.24(a)(1). Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: USDA FNS SNAP ABAWD Work Requirement Policy Memo (FY2026); 7 CFR Sec. 273.24(a)(1). Status in the source: approved."
     },
     {
       "id": "workbook.yaml.snap_asset_limit_elderly_disabled_cents.wv",
@@ -25805,7 +25805,7 @@
       "notes": "Source publication: Alabama SNAP Policy Manual - non-BBCE federal resource test (FY2026); 7 CFR Sec. 273.8. Status in the source: approved."
     },
     {
-      "id": "workbook.yaml.snap_fns_variance_threshold_cents.us.v2",
+      "id": "workbook.yaml.snap_fns_variance_threshold_cents.us",
       "jurisdiction": "US",
       "program": "SNAP",
       "kind": "parameter",
@@ -25827,10 +25827,10 @@
         "locator": "row 187, column value_cents",
         "versionSha256": "085af8e897523829b23e7fb2f7ecac07758747ff73a8dce12f46b962ebd06b4d"
       },
-      "notes": "Source publication: USDA FNS SNAP QC Tolerance Floor - $58.00 pre-issuance gate variance threshold (FY2026). Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: USDA FNS SNAP QC Tolerance Floor - $58.00 pre-issuance gate variance threshold (FY2026). Status in the source: approved."
     },
     {
-      "id": "workbook.yaml.snap_gross_income_limit_pct.us.v2",
+      "id": "workbook.yaml.snap_gross_income_limit_pct.us",
       "jurisdiction": "US",
       "program": "SNAP",
       "kind": "parameter",
@@ -25852,10 +25852,10 @@
         "locator": "row 188, column value_percent",
         "versionSha256": "bc8768502128b31518f5ec6c636de5b6aa6ea15488e26239826e80118afa08ce"
       },
-      "notes": "Source publication: USDA FNS SNAP Income Eligibility Standards FY2026 (fns.usda.gov). Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: USDA FNS SNAP Income Eligibility Standards FY2026 (fns.usda.gov). Status in the source: approved."
     },
     {
-      "id": "workbook.yaml.snap_income_variance_threshold_cents.us.v2",
+      "id": "workbook.yaml.snap_income_variance_threshold_cents.us",
       "jurisdiction": "US",
       "program": "SNAP",
       "kind": "parameter",
@@ -25877,7 +25877,7 @@
         "locator": "row 189, column value_cents",
         "versionSha256": "80e0fdb09206c59fe4305b4ae054bbb560f0327326c4413bb40ff8be28b5dd97"
       },
-      "notes": "Source publication: USDA FNS SNAP QC Policy Memo - $50.00 materiality floor for wage discrepancy case action. Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: USDA FNS SNAP QC Policy Memo - $50.00 materiality floor for wage discrepancy case action. Status in the source: approved."
     },
     {
       "id": "workbook.yaml.snap_max_allotment_1person.us",
@@ -25906,7 +25906,7 @@
       "notes": "Source publication: USDA FNS FY2026 SNAP Maximum Allotments and Deductions (fns.usda.gov) - effective Oct 1, 2025. Status in the source: approved. Also in jawn-business-rules-workbook.xlsx, sheet parameters, row 30 (us.snap.max_allotment_1person)."
     },
     {
-      "id": "workbook.yaml.snap_net_income_limit_pct.us.v2",
+      "id": "workbook.yaml.snap_net_income_limit_pct.us",
       "jurisdiction": "US",
       "program": "SNAP",
       "kind": "parameter",
@@ -25928,7 +25928,7 @@
         "locator": "row 191, column value_percent",
         "versionSha256": "46ed942034f19b611bd43621c6c99e97e660897bbc4d6af76710656506e69415"
       },
-      "notes": "Source publication: USDA FNS SNAP Income Eligibility Standards FY2026 (fns.usda.gov). Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: USDA FNS SNAP Income Eligibility Standards FY2026 (fns.usda.gov). Status in the source: approved."
     },
     {
       "id": "workbook.yaml.snap_snap_bbce_gross_income_pct.mi",
@@ -38814,7 +38814,8 @@
       "status": "active",
       "title": "P.L. 119-21 sec. 10105 matching funds tiers - CONFIRMED from enacted text",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2027-10-01",
+        "to": "2028-09-30"
       },
       "value": "PER <6.0% = 0% | 6.0 to <8.0% = 5% | 8.0 to <10.0% = 10% | >=10.0% = 15%. Starts FY2028; FY2028 uses FY2025 or FY2026 PER at the jurisdiction's election; FY2029 on uses the PER from 3 years earlier. Delayed start (FY2029 or FY2030) when PER x 1.5 >= 20%.",
       "source": {
@@ -38829,7 +38830,7 @@
         "locator": "row 17",
         "versionSha256": "98572f38e68fa0e842b6e7fcf4b9fc7e2667d1632717d246a9cb6e9d5dcff171"
       },
-      "notes": "Resolved 2026-10-25. Sec. 10103 is the utility allowance section; the three-tier FY2026 version is removed. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Resolved 2026-10-25. Sec. 10103 is the utility allowance section; the three-tier FY2026 version is removed. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
     },
     {
       "id": "drive.fact_register.snap_excess_shelter_deduction_cap_fy2023_was_mislabeled_as_a_maryland_.us",
@@ -38840,7 +38841,8 @@
       "status": "active",
       "title": "SNAP excess shelter deduction cap, FY2023 (was mislabeled as a Maryland figure)",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2022-10-01",
+        "to": "2023-09-30"
       },
       "value": "$624 for households without an elderly or disabled member (no cap with one) - FY2023 federal cap; FY2026 $744; FY2027 $769",
       "source": {
@@ -38855,7 +38857,7 @@
         "locator": "row 20",
         "versionSha256": "a90ef481a5b18b5c90f56382fcb1fbc3108e25e0a11f8b31aca1846e3372ca4c"
       },
-      "notes": "| 2026-10-25: $624 equals the FY2023 national shelter cap (FNS FY2023 COLA memo), so POLICY_CODEX carried a stale federal figure, not a Maryland option. Superseded by the FY2026 benefit-table row ($744). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "| 2026-10-25: $624 equals the FY2023 national shelter cap (FNS FY2023 COLA memo), so POLICY_CODEX carried a stale federal figure, not a Maryland option. Superseded by the FY2026 benefit-table row ($744). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
     },
     {
       "id": "drive.fact_register.snap_gross_income_bbce_threshold_by_state_4_state_sample.md",
@@ -39120,7 +39122,8 @@
       "status": "active",
       "title": "SNAP FY2026 resource/asset limit - RESOLVED",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$3,000 (standard) / $4,500 (household has member age 60+ or disabled) - unchanged from FY2025",
       "source": {
@@ -39134,7 +39137,7 @@
         "locator": "row 33",
         "versionSha256": "a64ab467fa5eb1ad49487251673157bb5dc58970932b42df1810a016e912cd02"
       },
-      "notes": "RESOLVES 3-way conflict (POLICY_CODEX said $2,750/$4,250; uploaded PDFs said $3,000/$4,500; this register's own fact previously flagged both). $3,000/$4,500 confirmed correct, signed by Ronald Ward, Acting Associate Administrator, FNS, Aug 14 2025. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: n/a - actually fetched USDA FNS FY2026 COLA Memo directly. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "RESOLVES 3-way conflict (POLICY_CODEX said $2,750/$4,250; uploaded PDFs said $3,000/$4,500; this register's own fact previously flagged both). $3,000/$4,500 confirmed correct, signed by Ronald Ward, Acting Associate Administrator, FNS, Aug 14 2025. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: n/a - actually fetched USDA FNS FY2026 COLA Memo directly."
     },
     {
       "id": "drive.fact_register.snap_fy2026_standard_deduction_by_household_size_resolved_corrects_2_p.us",
@@ -39145,7 +39148,8 @@
       "status": "active",
       "title": "SNAP FY2026 standard deduction by household size - RESOLVED, corrects 2 prior errors",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$209 (sizes 1-3) / $223 (4) / $261 (5) / $299 (6+) - 48 states and DC",
       "source": {
@@ -39159,7 +39163,7 @@
         "locator": "row 34",
         "versionSha256": "fed7637cd17880fd0afb029211e8e1350e9209a5fec4cb54c270790605385692"
       },
-      "notes": "RESOLVES conflict in favor of $209 (matches the uploaded PDF figure, NOT POLICY_CODEX's $198). ALSO CORRECTS the sizes-4/5/6+ figures this register previously had wrong ($208/$244/$279 - none of those were right; actual is $223/$261/$299). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: n/a - actually fetched USDA FNS FY2026 COLA Memo directly. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "RESOLVES conflict in favor of $209 (matches the uploaded PDF figure, NOT POLICY_CODEX's $198). ALSO CORRECTS the sizes-4/5/6+ figures this register previously had wrong ($208/$244/$279 - none of those were right; actual is $223/$261/$299). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: n/a - actually fetched USDA FNS FY2026 COLA Memo directly."
     },
     {
       "id": "drive.fact_register.snap_fy2026_full_benefit_table_resolved_corrects_prior_1_person_allotm.us",
@@ -39170,7 +39174,8 @@
       "status": "active",
       "title": "SNAP FY2026 full benefit table - RESOLVED, corrects prior 1-person allotment error",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "Max allotment 1-person: $298 (POLICY_CODEX-sourced fact previously said $292 - wrong) | 2: $546 | 3: $785 | 4: $994 | 5: $1,183 | 6: $1,421 | 7: $1,571 | 8: $1,789 | +$218/additional. Minimum benefit (1-2 person): $24. Shelter cap: $744 (48 states+DC). Max homeless shelter deduction: $198.99.",
       "source": {
@@ -39184,7 +39189,7 @@
         "locator": "row 35",
         "versionSha256": "939f7059c823aca15f90dc12a3c2c6586ad4d157bf1e733b2ed15b78e98167c6"
       },
-      "notes": "Full table also includes AK/HI/Guam/USVI-specific figures, not reproduced here - see source memo. This is now the single authoritative FY2026 benefit-table fact, replacing 3 earlier partial/conflicting entries. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: n/a - actually fetched USDA FNS FY2026 COLA Memo directly (usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Full table also includes AK/HI/Guam/USVI-specific figures, not reproduced here - see source memo. This is now the single authoritative FY2026 benefit-table fact, replacing 3 earlier partial/conflicting entries. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: n/a - actually fetched USDA FNS FY2026 COLA Memo directly (usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf)."
     },
     {
       "id": "drive.fact_register.snap_application_processing_timeliness_apt_standard.us",
@@ -39221,7 +39226,8 @@
       "status": "active",
       "title": "SNAP QC tolerance threshold by year",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2023-10-01",
+        "to": "2024-09-30"
       },
       "value": "FY2019 $37 / FY2022 $48 / FY2023 $54 / FY2024 $56",
       "source": {
@@ -39236,7 +39242,7 @@
         "locator": "row 42",
         "versionSha256": "051ff3e48516e3397f55d02a920327d36e67a5a530832b0974fd21ef3af0c139"
       },
-      "notes": "From FNS PER file footnotes. FY2026 $58 (separate row) remains from Drive sources. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "From FNS PER file footnotes. FY2026 $58 (separate row) remains from Drive sources. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
     },
     {
       "id": "drive.fact_register.snap_federal_share_of_administrative_costs.us",
@@ -39274,7 +39280,8 @@
       "status": "active",
       "title": "SNAP FY2027 maximum allotments (48 states + DC)",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "1: $306 | 2: $562 | 3: $808 | 4: $1,023 | 5: $1,217 | 6: $1,463 | 7: $1,616 | 8: $1,841 | +$225 each additional. Minimum benefit (1-2 persons) $25.",
       "source": {
@@ -39289,7 +39296,7 @@
         "locator": "row 44",
         "versionSha256": "f73173979907d8b184cfbd8a6cabcd646d9fb22255c3554b9015fe1eeb6da692"
       },
-      "notes": "Current fiscal year. Alaska, Hawaii, Guam and Virgin Islands tables are in the memo. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Current fiscal year. Alaska, Hawaii, Guam and Virgin Islands tables are in the memo. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
     },
     {
       "id": "drive.fact_register.snap_fy2027_income_limits_48_states_dc_guam_virgin_islands.us",
@@ -39300,7 +39307,8 @@
       "status": "active",
       "title": "SNAP FY2027 income limits (48 states + DC, Guam, Virgin Islands)",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Gross 130%: 1 $1,729 / 2 $2,345 / 3 $2,960 / 4 $3,575 / 5 $4,191 / 6 $4,806 / 7 $5,421 / 8 $6,037 / +$616. Net 100%: 1 $1,330 / 2 $1,804 / 3 $2,277 / 4 $2,750 / 5 $3,224 / 6 $3,697 / 7 $4,170 / 8 $4,644 / +$474.",
       "source": {
@@ -39315,7 +39323,7 @@
         "locator": "row 45",
         "versionSha256": "f3c4976a1c46697c340051d854e0a1e91bcf9b5619fc7f71efc026a9e2709d7e"
       },
-      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
     },
     {
       "id": "drive.fact_register.snap_fy2027_deductions_and_resource_limits_48_states_dc.us",
@@ -39326,7 +39334,8 @@
       "status": "active",
       "title": "SNAP FY2027 deductions and resource limits (48 states + DC)",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Standard deduction: 1-3 $217 / 4 $229 / 5 $268 / 6+ $308. Excess shelter cap $769. Homeless shelter deduction $205.66. Resource limit $3,000 standard / $4,750 with a member 60+ or disabled.",
       "source": {
@@ -39341,7 +39350,7 @@
         "locator": "row 46",
         "versionSha256": "0bb68c0f48b50fa1b435ee8aab912c1dac4bcc4f6b14971c0d1ad1530d2bb172"
       },
-      "notes": "Elderly/disabled resource limit rose from $4,500 (FY2026) to $4,750. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Elderly/disabled resource limit rose from $4,500 (FY2026) to $4,750. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
     },
     {
       "id": "drive.fact_register.d_snap_emergency_allotment_ceiling.us",
@@ -39402,7 +39411,8 @@
       "status": "active",
       "title": "SNAP-Ed federal funding authorization end",
       "effective": {
-        "from": "2025-07-04"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "Funded for FY2016 through FY2025 only; no authorization for FY2026 onward",
       "source": {
@@ -39867,7 +39877,8 @@
       "status": "active",
       "title": "OBBBA cost-share tier assignment by PER",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "<6% PER = 0% cost-share / 8-10% = 10% / >=10% = 15% (per P.L.119-21 S10103, already in citation register)",
       "source": {
@@ -39881,7 +39892,7 @@
         "locator": "row 7",
         "versionSha256": "d47b201fca3a6222471d879d062205fec9d125f0d31b494b37ac757988f37630"
       },
-      "notes": "The tier THRESHOLDS are law (S10103, in citation register); which STATE falls in which tier is a fact derived from the FY2024 PER measurement Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: snap-medicaid-tanf-rules.md (Drive). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "The tier THRESHOLDS are law (S10103, in citation register); which STATE falls in which tier is a fact derived from the FY2024 PER measurement Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: snap-medicaid-tanf-rules.md (Drive)."
     },
     {
       "id": "drive.snap_medicaid_master_register.states_below_6_per_zero_cost_share_fy2024.sd",
@@ -40100,7 +40111,8 @@
       "status": "active",
       "title": "'Murkowski carve-out' - states exempt from cost-share despite high PER",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2023-10-01",
+        "to": "2024-09-30"
       },
       "value": "AK, DC, GA, FL, NM, MD (all Murkowski-carve-out exempt despite PER well above 10%)",
       "source": {
@@ -40114,7 +40126,7 @@
         "locator": "row 9",
         "versionSha256": "3505fe2de6c6b4bfc77deb681c36dd765b5403bd9782f4a1c500e2a187dc1a1e"
       },
-      "notes": "Informal/colloquial name for a negotiated exemption mechanism - the underlying statutory basis for the carve-out itself was not independently located this pass Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: snap-medicaid-tanf-rules.md (Drive). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Informal/colloquial name for a negotiated exemption mechanism - the underlying statutory basis for the carve-out itself was not independently located this pass Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: snap-medicaid-tanf-rules.md (Drive)."
     },
     {
       "id": "drive.snap_medicaid_master_register.murkowski_carve_out_states_exempt_from_cost_share_despite_high_p",
@@ -40125,7 +40137,8 @@
       "status": "active",
       "title": "'Murkowski carve-out' - states exempt from cost-share despite high PER",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2023-10-01",
+        "to": "2024-09-30"
       },
       "value": "AK, DC, GA, FL, NM, MD (all Murkowski-carve-out exempt despite PER well above 10%)",
       "source": {
@@ -40139,7 +40152,7 @@
         "locator": "row 9",
         "versionSha256": "3505fe2de6c6b4bfc77deb681c36dd765b5403bd9782f4a1c500e2a187dc1a1e"
       },
-      "notes": "Informal/colloquial name for a negotiated exemption mechanism - the underlying statutory basis for the carve-out itself was not independently located this pass Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: snap-medicaid-tanf-rules.md (Drive). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Informal/colloquial name for a negotiated exemption mechanism - the underlying statutory basis for the carve-out itself was not independently located this pass Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: snap-medicaid-tanf-rules.md (Drive)."
     },
     {
       "id": "drive.snap_medicaid_master_register.murkowski_carve_out_states_exempt_from_cost_share_despite_high_p",
@@ -40150,7 +40163,8 @@
       "status": "active",
       "title": "'Murkowski carve-out' - states exempt from cost-share despite high PER",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2023-10-01",
+        "to": "2024-09-30"
       },
       "value": "AK, DC, GA, FL, NM, MD (all Murkowski-carve-out exempt despite PER well above 10%)",
       "source": {
@@ -40164,7 +40178,7 @@
         "locator": "row 9",
         "versionSha256": "3505fe2de6c6b4bfc77deb681c36dd765b5403bd9782f4a1c500e2a187dc1a1e"
       },
-      "notes": "Informal/colloquial name for a negotiated exemption mechanism - the underlying statutory basis for the carve-out itself was not independently located this pass Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: snap-medicaid-tanf-rules.md (Drive). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Informal/colloquial name for a negotiated exemption mechanism - the underlying statutory basis for the carve-out itself was not independently located this pass Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: snap-medicaid-tanf-rules.md (Drive)."
     },
     {
       "id": "drive.snap_medicaid_master_register.murkowski_carve_out_states_exempt_from_cost_share_despite_high_p",
@@ -40175,7 +40189,8 @@
       "status": "active",
       "title": "'Murkowski carve-out' - states exempt from cost-share despite high PER",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2023-10-01",
+        "to": "2024-09-30"
       },
       "value": "AK, DC, GA, FL, NM, MD (all Murkowski-carve-out exempt despite PER well above 10%)",
       "source": {
@@ -40189,7 +40204,7 @@
         "locator": "row 9",
         "versionSha256": "3505fe2de6c6b4bfc77deb681c36dd765b5403bd9782f4a1c500e2a187dc1a1e"
       },
-      "notes": "Informal/colloquial name for a negotiated exemption mechanism - the underlying statutory basis for the carve-out itself was not independently located this pass Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: snap-medicaid-tanf-rules.md (Drive). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Informal/colloquial name for a negotiated exemption mechanism - the underlying statutory basis for the carve-out itself was not independently located this pass Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: snap-medicaid-tanf-rules.md (Drive)."
     },
     {
       "id": "drive.snap_medicaid_master_register.murkowski_carve_out_states_exempt_from_cost_share_despite_high_p",
@@ -40200,7 +40215,8 @@
       "status": "active",
       "title": "'Murkowski carve-out' - states exempt from cost-share despite high PER",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2023-10-01",
+        "to": "2024-09-30"
       },
       "value": "AK, DC, GA, FL, NM, MD (all Murkowski-carve-out exempt despite PER well above 10%)",
       "source": {
@@ -40214,7 +40230,7 @@
         "locator": "row 9",
         "versionSha256": "3505fe2de6c6b4bfc77deb681c36dd765b5403bd9782f4a1c500e2a187dc1a1e"
       },
-      "notes": "Informal/colloquial name for a negotiated exemption mechanism - the underlying statutory basis for the carve-out itself was not independently located this pass Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: snap-medicaid-tanf-rules.md (Drive). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Informal/colloquial name for a negotiated exemption mechanism - the underlying statutory basis for the carve-out itself was not independently located this pass Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: snap-medicaid-tanf-rules.md (Drive)."
     },
     {
       "id": "drive.snap_medicaid_master_register.murkowski_carve_out_states_exempt_from_cost_share_despite_high_p",
@@ -40225,7 +40241,8 @@
       "status": "active",
       "title": "'Murkowski carve-out' - states exempt from cost-share despite high PER",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2023-10-01",
+        "to": "2024-09-30"
       },
       "value": "AK, DC, GA, FL, NM, MD (all Murkowski-carve-out exempt despite PER well above 10%)",
       "source": {
@@ -40239,7 +40256,7 @@
         "locator": "row 9",
         "versionSha256": "3505fe2de6c6b4bfc77deb681c36dd765b5403bd9782f4a1c500e2a187dc1a1e"
       },
-      "notes": "Informal/colloquial name for a negotiated exemption mechanism - the underlying statutory basis for the carve-out itself was not independently located this pass Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: snap-medicaid-tanf-rules.md (Drive). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Informal/colloquial name for a negotiated exemption mechanism - the underlying statutory basis for the carve-out itself was not independently located this pass Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: snap-medicaid-tanf-rules.md (Drive)."
     },
     {
       "id": "drive.snap_medicaid_master_register.idhs_snap_fraud_unit_sfu_organizational_move.il",
@@ -40376,7 +40393,8 @@
       "status": "active",
       "title": "OBBBA Section 10105 state cost-share tier structure - MORE GRANULAR than previously recorded, different section number",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2027-10-01",
+        "to": "2028-09-30"
       },
       "value": "PER <6.0% = 0% match | 6.0-7.99% = 5% match | 8.0-9.99% = 10% match | >=10.0% = 15% match. Effective FY2028; states may elect FY2025 or FY2026 PER for inaugural FY2028 assessment; from FY2029, uses PER from 3 fiscal years prior.",
       "source": {
@@ -40390,7 +40408,7 @@
         "locator": "row 16",
         "versionSha256": "3b24e0d7e346f4d9128a7ca0d11933bd54b0d35f5acb606167a3049f5f47a6e2"
       },
-      "notes": "UNRESOLVED CONFLICT: register also has S10103/eff.Oct2026 for same mechanism. This source also adds a 5% mid-tier missing from the earlier 3-tier version. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 'Red Team Assessment and Accuracy Determination' (Drive, .Applied Policy Systems LLC folder, 2 near-identical copies). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "UNRESOLVED CONFLICT: register also has S10103/eff.Oct2026 for same mechanism. This source also adds a 5% mid-tier missing from the earlier 3-tier version. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 'Red Team Assessment and Accuracy Determination' (Drive, .Applied Policy Systems LLC folder, 2 near-identical copies)."
     },
     {
       "id": "drive.snap_medicaid_master_register.maryland_fy2024_snap_payment_error_rate_conflicting_figure_from_",
@@ -40629,7 +40647,8 @@
       "status": "active",
       "title": "States meeting <6% PER threshold, count over time",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2018-10-01",
+        "to": "2019-09-30"
       },
       "value": "17 states met the <6% standard in FY2019; only 7 states did in FY2022",
       "source": {
@@ -40643,7 +40662,7 @@
         "locator": "row 27",
         "versionSha256": "2b262bff407ee72dcbd7f5e0b45267d632c53a92419b4ec40d5033cc35350f7f"
       },
-      "notes": "Illustrates scale of post-pandemic-unwinding PER spike Kind of fact in the source: not_FY_specific (structural/definitional, does not change year to year). Source document: Master_Compendium...pdf (uploaded). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Illustrates scale of post-pandemic-unwinding PER spike Kind of fact in the source: not_FY_specific (structural/definitional, does not change year to year). Source document: Master_Compendium...pdf (uploaded)."
     },
     {
       "id": "drive.snap_medicaid_master_register.pennsylvania_fy2023_fy2024_qc_dashboard.pa",
@@ -40654,7 +40673,8 @@
       "status": "active",
       "title": "Pennsylvania FY2023/FY2024 QC dashboard",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2022-10-01",
+        "to": "2023-09-30"
       },
       "value": "FY2023: PER 14.82% (12.92% OP + 1.90% UP), CAPER 29.42% (better than US avg), APT 92.06% (above 90% threshold). FY2024: PER improved to 10.76%.",
       "source": {
@@ -40668,7 +40688,7 @@
         "locator": "row 28",
         "versionSha256": "4729eadddeeea99012467e33c4d2274f2f8baf31524772047625430f92b30f04"
       },
-      "notes": "Characterized as 'optimized for speed over accuracy' Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Master_Compendium...pdf (uploaded). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Characterized as 'optimized for speed over accuracy' Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Master_Compendium...pdf (uploaded)."
     },
     {
       "id": "drive.snap_medicaid_master_register.maryland_fy2024_per_composition_underpayment_driven_unusual_prof",
@@ -40807,7 +40827,8 @@
       "status": "active",
       "title": "SNAP FY2026 resource/asset limit - RESOLVED",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$3,000 (standard) / $4,500 (household has member age 60+ or disabled) - unchanged from FY2025",
       "source": {
@@ -40821,7 +40842,7 @@
         "locator": "row 33",
         "versionSha256": "4c87b80b44b07fb74c8a3eb102a68bf60cd1be705a4116bde077bad9a08ac17a"
       },
-      "notes": "RESOLVES 3-way conflict (POLICY_CODEX said $2,750/$4,250; uploaded PDFs said $3,000/$4,500; this register's own fact previously flagged both). $3,000/$4,500 confirmed correct, signed by Ronald Ward, Acting Associate Administrator, FNS, Aug 14 2025. Kind of fact in the source: not_FY_specific (structural/definitional, does not change year to year). Source document: n/a - actually fetched USDA FNS FY2026 COLA Memo directly. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "RESOLVES 3-way conflict (POLICY_CODEX said $2,750/$4,250; uploaded PDFs said $3,000/$4,500; this register's own fact previously flagged both). $3,000/$4,500 confirmed correct, signed by Ronald Ward, Acting Associate Administrator, FNS, Aug 14 2025. Kind of fact in the source: not_FY_specific (structural/definitional, does not change year to year). Source document: n/a - actually fetched USDA FNS FY2026 COLA Memo directly."
     },
     {
       "id": "drive.snap_medicaid_master_register.snap_fy2026_standard_deduction_by_household_size_resolved_correc",
@@ -40832,7 +40853,8 @@
       "status": "active",
       "title": "SNAP FY2026 standard deduction by household size - RESOLVED, corrects 2 prior errors",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$209 (sizes 1-3) / $223 (4) / $261 (5) / $299 (6+) - 48 states and DC",
       "source": {
@@ -40846,7 +40868,7 @@
         "locator": "row 34",
         "versionSha256": "fed7637cd17880fd0afb029211e8e1350e9209a5fec4cb54c270790605385692"
       },
-      "notes": "RESOLVES conflict in favor of $209 (matches the uploaded PDF figure, NOT POLICY_CODEX's $198). ALSO CORRECTS the sizes-4/5/6+ figures this register previously had wrong ($208/$244/$279 - none of those were right; actual is $223/$261/$299). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: n/a - actually fetched USDA FNS FY2026 COLA Memo directly. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "RESOLVES conflict in favor of $209 (matches the uploaded PDF figure, NOT POLICY_CODEX's $198). ALSO CORRECTS the sizes-4/5/6+ figures this register previously had wrong ($208/$244/$279 - none of those were right; actual is $223/$261/$299). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: n/a - actually fetched USDA FNS FY2026 COLA Memo directly."
     },
     {
       "id": "drive.snap_medicaid_master_register.snap_fy2026_full_benefit_table_resolved_corrects_prior_1_person_",
@@ -40857,7 +40879,8 @@
       "status": "active",
       "title": "SNAP FY2026 full benefit table - RESOLVED, corrects prior 1-person allotment error",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "Max allotment 1-person: $298 (POLICY_CODEX-sourced fact previously said $292 - wrong) | 2: $546 | 3: $785 | 4: $994 | 5: $1,183 | 6: $1,421 | 7: $1,571 | 8: $1,789 | +$218/additional. Minimum benefit (1-2 person): $24. Shelter cap: $744 (48 states+DC). Max homeless shelter deduction: $198.99.",
       "source": {
@@ -40871,7 +40894,7 @@
         "locator": "row 35",
         "versionSha256": "939f7059c823aca15f90dc12a3c2c6586ad4d157bf1e733b2ed15b78e98167c6"
       },
-      "notes": "Full table also includes AK/HI/Guam/USVI-specific figures, not reproduced here - see source memo. This is now the single authoritative FY2026 benefit-table fact, replacing 3 earlier partial/conflicting entries. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: n/a - actually fetched USDA FNS FY2026 COLA Memo directly (usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Full table also includes AK/HI/Guam/USVI-specific figures, not reproduced here - see source memo. This is now the single authoritative FY2026 benefit-table fact, replacing 3 earlier partial/conflicting entries. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: n/a - actually fetched USDA FNS FY2026 COLA Memo directly (usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf)."
     },
     {
       "id": "workbook.yaml.snap_abawd_weekly_hours_requirement.us",
@@ -40882,7 +40905,8 @@
       "status": "active",
       "title": "SNAP: abawd_weekly_hours_requirement",
       "effective": {
-        "from": "2018-02-07"
+        "from": "2018-02-07",
+        "to": "2025-09-30"
       },
       "value": "20",
       "source": {
@@ -40896,7 +40920,7 @@
         "locator": "row 25 (us.snap.abawd_weekly_hours_requirement)",
         "versionSha256": "a0549a306e034ccf7a0cfd39139cf9f405c02c2b1bf5350813d86d6e11072220"
       },
-      "notes": "Labeled approved in source but no evidence (Q-010)."
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
       "id": "workbook.yaml.snap_abawd_monthly_hours_requirement.us",
@@ -40907,7 +40931,8 @@
       "status": "active",
       "title": "SNAP: abawd_monthly_hours_requirement",
       "effective": {
-        "from": "2018-02-07"
+        "from": "2018-02-07",
+        "to": "2025-09-30"
       },
       "value": "80",
       "source": {
@@ -40921,7 +40946,7 @@
         "locator": "row 26 (us.snap.abawd_monthly_hours_requirement)",
         "versionSha256": "ac4616829642495ec99d812a1777298162756ea42bfe8a474edf9b3dc22bcab2"
       },
-      "notes": "Labeled approved in source but no evidence (Q-010)."
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
       "id": "workbook.yaml.snap_abawd_quarterly_hours_requirement.us",
@@ -40932,7 +40957,8 @@
       "status": "active",
       "title": "SNAP: abawd_quarterly_hours_requirement",
       "effective": {
-        "from": "2018-02-07"
+        "from": "2018-02-07",
+        "to": "2025-09-30"
       },
       "value": "240",
       "source": {
@@ -40946,7 +40972,7 @@
         "locator": "row 27 (us.snap.abawd_quarterly_hours_requirement)",
         "versionSha256": "17834f79298e27bb8ddccdc41f3e2580c131834ebd32c20e8f477e114f3a9f2f"
       },
-      "notes": "Labeled approved in source but no evidence (Q-010)."
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
       "id": "workbook.yaml.snap_gross_income_limit_pct.us",
@@ -40957,7 +40983,8 @@
       "status": "active",
       "title": "SNAP: gross_income_limit_pct",
       "effective": {
-        "from": "1977-09-29"
+        "from": "1977-09-29",
+        "to": "2025-09-30"
       },
       "value": 130,
       "source": {
@@ -40971,7 +40998,7 @@
         "locator": "row 28 (us.snap.gross_income_limit_pct)",
         "versionSha256": "985905357931557d81e131abee6a49a9385364813185d8ba120b51598304d0e0"
       },
-      "notes": "Citation conflicts with the axiom (Q-006). Labeled approved in source but no evidence (Q-010). Detail: basis: gross_monthly."
+      "notes": "Citation conflicts with the axiom (Q-006). Labeled approved in source but no evidence (Q-010). Detail: basis: gross_monthly. Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
       "id": "workbook.yaml.snap_net_income_limit_pct.us",
@@ -40982,7 +41009,8 @@
       "status": "active",
       "title": "SNAP: net_income_limit_pct",
       "effective": {
-        "from": "1977-09-29"
+        "from": "1977-09-29",
+        "to": "2025-09-30"
       },
       "value": 100,
       "source": {
@@ -40996,7 +41024,7 @@
         "locator": "row 29 (us.snap.net_income_limit_pct)",
         "versionSha256": "ac7745ebe3acd656a7cb14373ee48d5b0c0c1c87303e4b11ea0255e9bdf15737"
       },
-      "notes": "Citation conflicts with the axiom (Q-006). Labeled approved in source but no evidence (Q-010). Detail: basis: net_monthly."
+      "notes": "Citation conflicts with the axiom (Q-006). Labeled approved in source but no evidence (Q-010). Detail: basis: net_monthly. Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
       "id": "workbook.yaml.snap_income_variance_threshold_cents.us",
@@ -41007,7 +41035,8 @@
       "status": "active",
       "title": "SNAP: income_variance_threshold_cents",
       "effective": {
-        "from": "2023-10-01"
+        "from": "2023-10-01",
+        "to": "2025-09-30"
       },
       "value": 5000,
       "source": {
@@ -41021,7 +41050,7 @@
         "locator": "row 31 (us.snap.income_variance_threshold_cents)",
         "versionSha256": "bcf25429f34c24b916f862430dafaedf9da8354821a507793e603e6723c62a0d"
       },
-      "notes": "Labeled approved in source but no evidence (Q-010)."
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
       "id": "workbook.yaml.snap_fns_variance_threshold_cents.us",
@@ -41032,7 +41061,8 @@
       "status": "active",
       "title": "SNAP: fns_variance_threshold_cents",
       "effective": {
-        "from": "2023-10-01"
+        "from": "2023-10-01",
+        "to": "2025-09-30"
       },
       "value": 5800,
       "source": {
@@ -41046,7 +41076,7 @@
         "locator": "row 32 (us.snap.fns_variance_threshold_cents)",
         "versionSha256": "0e51dba9e516cc784f3251a40e054b4f95135d303ccbb24f9647ae18c468901b"
       },
-      "notes": "No end date; threshold changes yearly (Q-017). Labeled approved in source but no evidence (Q-010)."
+      "notes": "No end date; threshold changes yearly (Q-017). Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
       "id": "drive.parameters_json.snap_abawd_time_limit_ages.us",
@@ -42544,7 +42574,7 @@
       "notes": "Status in the source: Approved."
     },
     {
-      "id": "drive.snap_waivers.accept_pre_release_applications_from_institutions.il.v2",
+      "id": "drive.snap_waivers.accept_pre_release_applications_from_institutions.il",
       "jurisdiction": "IL",
       "program": "SNAP",
       "kind": "parameter",
@@ -42566,7 +42596,7 @@
         "locator": "row 46",
         "versionSha256": "8522ba16b7e704ac6f2045ba9b9a8699aefcff674d98546695b587283d4ff759"
       },
-      "notes": "Status in the source: Approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Status in the source: Approved."
     },
     {
       "id": "drive.snap_waivers.accept_pre_release_applications_from_institutions.il",
@@ -42578,7 +42608,7 @@
       "title": "IL SNAP waiver: Accept Pre-Release Applications from Institutions",
       "effective": {
         "from": "2019-08-01",
-        "to": "2026-07-31"
+        "to": "2021-08-31"
       },
       "value": true,
       "source": {
@@ -42591,7 +42621,7 @@
         "locator": "row 47",
         "versionSha256": "d88119e8b3d6f86929847387163a4ce520bb7f72b76e1b86da85ba5f7aae1d0c"
       },
-      "notes": "Status in the source: Approved."
+      "notes": "Status in the source: Approved. Ends the day before the next version starts (2021-09-01); its stated end, 2026-07-31, ran past that start."
     },
     {
       "id": "drive.snap_waivers.deny_applications_before_the_30th_day_early_denial.in",

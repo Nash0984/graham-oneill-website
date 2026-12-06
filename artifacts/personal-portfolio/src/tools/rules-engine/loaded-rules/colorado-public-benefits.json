@@ -10,7 +10,8 @@
       "status": "active",
       "title": "Colorado ADMT law effective date",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "2027-01-01 (SB 26-189 signed 2026-05-14)",
       "source": {

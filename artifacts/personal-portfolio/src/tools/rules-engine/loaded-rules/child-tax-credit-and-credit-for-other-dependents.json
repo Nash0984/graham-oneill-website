@@ -10,7 +10,8 @@
       "status": "active",
       "title": "Child tax credit maximum per qualifying child",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": 220000,
       "source": {
@@ -24,7 +25,33 @@
         "locator": "row 945",
         "versionSha256": "660a78e9e70d231e90776d873e6a9dfde129f9f267a99d98edd399f15ba5c5e7"
       },
-      "notes": "Indexed for taxable years beginning after 2025 under 24(i)(2); Rev. Proc. 2025-32 left it at $2,200 for 2026. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2025-32 (Oct. 2025). Also in fact_register.xlsx, sheet facts, row 946."
+      "notes": "Indexed for taxable years beginning after 2025 under 24(i)(2); Rev. Proc. 2025-32 left it at $2,200 for 2026. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2025-32 (Oct. 2025)."
+    },
+    {
+      "id": "drive.fact_register.child_tax_credit_maximum_per_qualifying_child.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit and Credit for Other Dependents",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Child tax credit maximum per qualifying child",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 220000,
+      "source": {
+        "citation": "26 U.S.C. 24(h)(2); Rev. Proc. 2025-32 secs. 2.03, 4.05",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 946",
+        "versionSha256": "1fdd3dc8817ff81fb55bb127442e6152771c281f31ccc3cc9f5668d8caec23fe"
+      },
+      "notes": "Indexed for taxable years beginning after 2025 under 24(i)(2); Rev. Proc. 2025-32 left it at $2,200 for 2026. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2025-32 (Oct. 2025)."
     },
     {
       "id": "drive.fact_register.refundable_portion_of_ctc_actc_cap_per_qualifying_child.us",
@@ -35,7 +62,8 @@
       "status": "active",
       "title": "Refundable portion of CTC (ACTC) cap per qualifying child",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": 170000,
       "source": {
@@ -49,7 +77,33 @@
         "locator": "row 947",
         "versionSha256": "8a28abcf1001d3fddebb9f4d7c0058c11a906c73bc304303be47007834e19661"
       },
-      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2025-32 (Oct. 2025). Also in fact_register.xlsx, sheet facts, row 948."
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2025-32 (Oct. 2025)."
+    },
+    {
+      "id": "drive.fact_register.refundable_portion_of_ctc_actc_cap_per_qualifying_child.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit and Credit for Other Dependents",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Refundable portion of CTC (ACTC) cap per qualifying child",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 170000,
+      "source": {
+        "citation": "26 U.S.C. 24(h)(5), 24(i)(1); Rev. Proc. 2024-40 sec. 2.05; Rev. Proc. 2025-32 sec. 4.05",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 948",
+        "versionSha256": "2c47b58ba6864791f8e7e8b0c3202d0106f2f0460cfdd6a0c9d4033fb5890071"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2025-32 (Oct. 2025)."
     },
     {
       "id": "drive.fact_register.credit_for_other_dependents_nonrefundable.us",

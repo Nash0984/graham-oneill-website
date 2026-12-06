@@ -852,7 +852,13 @@
             "op": "eq",
             "args": [
               {
-                "fact": "ssi_adjusted_benefit"
+                "op": "mul",
+                "args": [
+                  {
+                    "fact": "ssi_adjusted_benefit"
+                  },
+                  3
+                ]
               },
               {
                 "op": "mul",
@@ -860,13 +866,7 @@
                   {
                     "fact": "federal_benefit_rate"
                   },
-                  {
-                    "op": "div",
-                    "args": [
-                      2,
-                      3
-                    ]
-                  }
+                  2
                 ]
               }
             ]
@@ -890,7 +890,7 @@
         "locator": "row 67 (ssi_living_arrangement)",
         "versionSha256": "e129f6a017c9960c479371a625bc81cbdc8334041d4f12c4f7ca533d98aa8c1a"
       },
-      "notes": "If an individual lives in another person's household and receives both food and shelter from that person, the federal benefit rate is reduced by one-third Decides: ssi_adjusted_benefit_rate. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "If an individual lives in another person's household and receives both food and shelter from that person, the federal benefit rate is reduced by one-third The source divides; the engine divides whole numbers only, so this comparison is written with both sides multiplied by the divisor, which assumes the divisor is above zero. Decides: ssi_adjusted_benefit_rate. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
       "id": "ontology.ssi_representative_payee",
@@ -1140,72 +1140,6 @@
       "notes": "The first $20 per month of any income (earned or unearned) is excluded from countable income for SSI purposes Decides: ssi_after_general_exclusion. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "ontology.ssi_earned_income_exclusion.v2",
-      "jurisdiction": "US",
-      "program": "SSI",
-      "kind": "test",
-      "unit": "bool",
-      "status": "active",
-      "title": "After the $20 general exclusion, the first $65 of earned income plus one-half of the remaining earned income are excluded from countable earned income",
-      "effective": {
-        "from": "2025-10-01"
-      },
-      "expr": {
-        "op": "eq",
-        "args": [
-          {
-            "fact": "ssi_countable_earned_income"
-          },
-          {
-            "op": "max",
-            "args": [
-              0,
-              {
-                "op": "div",
-                "args": [
-                  {
-                    "op": "sub",
-                    "args": [
-                      {
-                        "op": "sub",
-                        "args": [
-                          {
-                            "fact": "earned_income"
-                          },
-                          6500
-                        ]
-                      },
-                      {
-                        "fact": "unused_general"
-                      }
-                    ]
-                  },
-                  2
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "inputs": [
-        "fact:earned_income",
-        "fact:ssi_countable_earned_income",
-        "fact:unused_general"
-      ],
-      "source": {
-        "citation": "20 CFR 416.1112(c)(5); 42 USC 1382a(b)(4)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
-      },
-      "origin": {
-        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
-        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
-        "locator": "row 269 (ssi_earned_income_exclusion)",
-        "versionSha256": "25cbb01cbb37cb887df8ffe9495129e626e6dda50bec98b567e0ec071ff3f3fc"
-      },
-      "notes": "After the $20 general exclusion, the first $65 of earned income plus one-half of the remaining earned income are excluded from countable earned income Decides: ssi_countable_earned_income. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
-    },
-    {
       "id": "ontology.ssi_ism_one_third_reduction",
       "jurisdiction": "US",
       "program": "SSI",
@@ -1257,66 +1191,6 @@
         "versionSha256": "0f22090a65fe9fa7a0336c03ee86d512b045cb61e7d8b34d4d7145d10a616014"
       },
       "notes": "When an SSI recipient lives in another household and receives in-kind support and maintenance (ISM) for food AND shelter, the FBR is reduced by one-third (the Value of the One-Third Reduction rule, VTR) Decides: ssi_vtr_applies. Modality: obligation; domain: benefit. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
-    },
-    {
-      "id": "ontology.ssi_pmv_rule",
-      "jurisdiction": "US",
-      "program": "SSI",
-      "kind": "test",
-      "unit": "bool",
-      "status": "active",
-      "title": "When ISM applies (shelter-based only after Sep 2024), the Presumed Maximum Value (PMV) equals one-third of the FBR plus $20. Actual ISM value may be used if lower and documented (Actual Value Method)",
-      "effective": {
-        "from": "2025-10-01"
-      },
-      "expr": {
-        "op": "eq",
-        "args": [
-          {
-            "fact": "ssi_pmv"
-          },
-          {
-            "op": "min",
-            "args": [
-              {
-                "fact": "ism_shelter_value"
-              },
-              {
-                "op": "add",
-                "args": [
-                  {
-                    "op": "div",
-                    "args": [
-                      {
-                        "fact": "fbr"
-                      },
-                      3
-                    ]
-                  },
-                  2000
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "inputs": [
-        "fact:fbr",
-        "fact:ism_shelter_value",
-        "fact:ssi_pmv"
-      ],
-      "source": {
-        "citation": "20 CFR 416.1140; 42 USC 1382a(a)(2)(A)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
-      },
-      "origin": {
-        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
-        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
-        "locator": "row 272 (ssi_pmv_rule)",
-        "versionSha256": "602c2b14f7e3f6ad9eb176d623fbba469061e590ed6bd3afa17250087a80a42b"
-      },
-      "notes": "When ISM applies (shelter-based only after Sep 2024), the Presumed Maximum Value (PMV) equals one-third of the FBR plus $20. Actual ISM value may be used if lower and documented (Actual Value Method) Decides: ssi_pmv_amount. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
       "id": "ontology.ssi_disability_requirement",
@@ -3365,7 +3239,8 @@
       "status": "active",
       "title": "SSI federal benefit rate, individual (monthly)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "2026: $994; 2027: $1,029",
       "source": {
@@ -3390,7 +3265,8 @@
       "status": "active",
       "title": "SSI federal benefit rate, couple (monthly)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "2026: $1,491; 2027: $1,544",
       "source": {
@@ -3415,7 +3291,8 @@
       "status": "active",
       "title": "SSI essential person amount (monthly)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "2027: $516",
       "source": {
@@ -3440,7 +3317,8 @@
       "status": "active",
       "title": "SSI resource limit",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Individual $2,000; couple $3,000 (not indexed, same in 2026 and 2027)",
       "source": {
@@ -3465,7 +3343,8 @@
       "status": "active",
       "title": "SSI student earned income exclusion",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "2026: $2,410 a month, $9,730 a year; 2027: $2,500 a month, $10,080 a year",
       "source": {
@@ -3490,7 +3369,8 @@
       "status": "active",
       "title": "Cost-of-living adjustment",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "2026: 2.8 percent; 2027: 3.6 percent",
       "source": {
@@ -3515,7 +3395,8 @@
       "status": "active",
       "title": "SGA amount for SSI disability, non-blind and blind (monthly)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "2026: $1,690 non-blind, $2,830 blind; 2027: $1,770 non-blind, $2,950 blind",
       "source": {

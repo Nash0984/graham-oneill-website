@@ -10,7 +10,8 @@
       "status": "active",
       "title": "QMB monthly income limit, 2026 (100 percent FPL plus $20)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "Individual $1,350; couple $1,824 (48 states and DC); Alaska $1,683 and $2,275; Hawaii $1,550 and $2,095",
       "source": {
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "SLMB monthly income limit, 2026 (120 percent FPL plus $20)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "Individual $1,616; couple $2,184 (48 states and DC); Alaska $2,015 and $2,725; Hawaii $1,856 and $2,509",
       "source": {
@@ -60,7 +62,8 @@
       "status": "active",
       "title": "QI monthly income limit, 2026 (135 percent FPL plus $20)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "Individual $1,816; couple $2,455 (48 states and DC); Alaska $2,265 and $3,064; Hawaii $2,086 and $2,821",
       "source": {
@@ -85,7 +88,8 @@
       "status": "active",
       "title": "QDWI monthly income limit, 2026 (200 percent FPL plus $20)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "Individual $5,405; couple $7,299 (48 states and DC); Alaska $6,735 and $9,102; Hawaii $6,205 and $8,382",
       "source": {
@@ -110,7 +114,8 @@
       "status": "active",
       "title": "QMB, SLMB and QI resource limit, 2026",
       "effective": {
-        "from": "2025-12-09"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "Individual $9,950; couple $14,910",
       "source": {
@@ -135,7 +140,8 @@
       "status": "active",
       "title": "QMB, SLMB and QI resource limit, 2025 (prior year)",
       "effective": {
-        "from": "2025-05-01"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "Individual $9,660; couple $14,470",
       "source": {
@@ -185,7 +191,8 @@
       "status": "active",
       "title": "MSP income and resource limits, 2027",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": "Not yet published; income limits follow the 2027 poverty guidelines (January 2027) and resource limits follow the CPI-U (CMS bulletin expected around December 2026)",
       "source": {

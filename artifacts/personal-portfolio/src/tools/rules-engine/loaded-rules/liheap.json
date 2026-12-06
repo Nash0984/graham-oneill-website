@@ -2897,7 +2897,7 @@
       "notes": "New Mexico LIHEAP income limit is 60% of state median income or 150% FPL, whichever is greater; the program prioritizes elderly, disabled, and households with young children Decides: liheap_nm_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.federal_fpl_ceiling_pct.pct.us",
+      "id": "workbook.program_parameters.liheap.federal_fpl_ceiling_pct.pct.us",
       "jurisdiction": "US",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -2905,7 +2905,8 @@
       "status": "active",
       "title": "LIHEAP federal_fpl_ceiling_pct",
       "effective": {
-        "from": "1981-08-13"
+        "from": "1981-08-13",
+        "to": "2025-09-30"
       },
       "value": 150,
       "source": {
@@ -2919,10 +2920,10 @@
         "locator": "row 25, column valuePercent",
         "versionSha256": "1975f68afe6fdf9169c863dd363c8bf39203510ac55640992445784b57db9ba1"
       },
-      "notes": "sourcePublication: LIHEAP Statute. Workbook source file: seedProgramParameters.ts."
+      "notes": "sourcePublication: LIHEAP Statute. Workbook source file: seedProgramParameters.ts. Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
-      "id": "workbook.program_parameters.federal_smi_ceiling_pct.pct.us",
+      "id": "workbook.program_parameters.liheap.federal_smi_ceiling_pct.pct.us",
       "jurisdiction": "US",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -2930,7 +2931,8 @@
       "status": "active",
       "title": "LIHEAP federal_smi_ceiling_pct",
       "effective": {
-        "from": "1981-08-13"
+        "from": "1981-08-13",
+        "to": "2025-09-30"
       },
       "value": 60,
       "source": {
@@ -2944,10 +2946,10 @@
         "locator": "row 26, column valuePercent",
         "versionSha256": "b01b14984c6bd07c450fde0d1caa4b41d4b278f2f3af21f2a1c95bb540276931"
       },
-      "notes": "sourcePublication: LIHEAP Statute. Workbook source file: seedProgramParameters.ts."
+      "notes": "sourcePublication: LIHEAP Statute. Workbook source file: seedProgramParameters.ts. Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
-      "id": "workbook.program_parameters.md_income_limit_fpl_pct.pct.md",
+      "id": "workbook.program_parameters.liheap.md_income_limit_fpl_pct.pct.md",
       "jurisdiction": "MD",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -2972,7 +2974,7 @@
       "notes": "sourcePublication: Maryland OHEP Program Manual. Workbook source file: seedProgramParameters.ts."
     },
     {
-      "id": "workbook.program_parameters.federal_fpl_ceiling_pct.pct.us.v2",
+      "id": "workbook.program_parameters.liheap.federal_fpl_ceiling_pct.pct.us",
       "jurisdiction": "US",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -2994,10 +2996,10 @@
         "locator": "row 37, column valuePercent",
         "versionSha256": "77a02a57c9fb9d1216cd06107677108152f2d06a38bfe9e410912ac3528f5f66"
       },
-      "notes": "sourcePublication: HHS ACF LIHEAP regs. Workbook source file: liheapPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "sourcePublication: HHS ACF LIHEAP regs. Workbook source file: liheapPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.federal_smi_ceiling_pct.pct.us.v2",
+      "id": "workbook.program_parameters.liheap.federal_smi_ceiling_pct.pct.us",
       "jurisdiction": "US",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -3019,10 +3021,10 @@
         "locator": "row 38, column valuePercent",
         "versionSha256": "37a4105423db10431d354094021917e94638901f5b2225c3afeffc0abd36c242"
       },
-      "notes": "sourcePublication: HHS ACF LIHEAP regs. Workbook source file: liheapPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "sourcePublication: HHS ACF LIHEAP regs. Workbook source file: liheapPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.income_limit_fpl_pct.pct.md",
+      "id": "workbook.program_parameters.liheap.income_limit_fpl_pct.pct.md",
       "jurisdiction": "MD",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -3047,7 +3049,7 @@
       "notes": "sourcePublication: MD OHEP State Plan. Workbook source file: liheapPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.income_limit_fpl_pct.pct.ca",
+      "id": "workbook.program_parameters.liheap.income_limit_fpl_pct.pct.ca",
       "jurisdiction": "CA",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -3072,7 +3074,7 @@
       "notes": "sourcePublication: CA DSS LIHEAP State Plan FY2026. Workbook source file: liheapPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.income_limit_fpl_pct.pct.co",
+      "id": "workbook.program_parameters.liheap.income_limit_fpl_pct.pct.co",
       "jurisdiction": "CO",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -3097,7 +3099,7 @@
       "notes": "sourcePublication: CO CEAP State Plan FY2026. Workbook source file: liheapPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.income_limit_fpl_pct.pct.dc",
+      "id": "workbook.program_parameters.liheap.income_limit_fpl_pct.pct.dc",
       "jurisdiction": "DC",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -3122,7 +3124,7 @@
       "notes": "sourcePublication: DC DOEE LIHEAP State Plan FY2026. Workbook source file: liheapPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.income_limit_fpl_pct.pct.il",
+      "id": "workbook.program_parameters.liheap.income_limit_fpl_pct.pct.il",
       "jurisdiction": "IL",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -3147,7 +3149,7 @@
       "notes": "sourcePublication: IL DCEO LIHEAP State Plan FY2026. Workbook source file: liheapPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.income_limit_fpl_pct.pct.nj",
+      "id": "workbook.program_parameters.liheap.income_limit_fpl_pct.pct.nj",
       "jurisdiction": "NJ",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -3172,7 +3174,7 @@
       "notes": "sourcePublication: NJ DCA USF/LIHEAP State Plan FY2026. Workbook source file: liheapPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.income_limit_fpl_pct.pct.oh",
+      "id": "workbook.program_parameters.liheap.income_limit_fpl_pct.pct.oh",
       "jurisdiction": "OH",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -3197,7 +3199,7 @@
       "notes": "sourcePublication: OH HEAP State Plan FY2026. Workbook source file: liheapPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.smi_60pct_fpl_equivalent_pct.pct.us",
+      "id": "workbook.program_parameters.liheap.smi_60pct_fpl_equivalent_pct.pct.us",
       "jurisdiction": "US",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -3322,7 +3324,7 @@
       "notes": "The source row names the field and the comparison but not the amount."
     },
     {
-      "id": "workbook.yaml.liheap_federal_fpl_ceiling_pct.us.v2",
+      "id": "workbook.yaml.liheap_federal_fpl_ceiling_pct.us",
       "jurisdiction": "US",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -3344,10 +3346,10 @@
         "locator": "row 7, column value_percent",
         "versionSha256": "94672869d26189784651602e719bbf1deeda20a21f3d49ab095ca6e3fe5395df"
       },
-      "notes": "Source publication: HHS ACF LIHEAP Program Guidance - federal income eligibility ceiling: max(150% FPL, 60% SMI) (acf.hhs.gov). Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: HHS ACF LIHEAP Program Guidance - federal income eligibility ceiling: max(150% FPL, 60% SMI) (acf.hhs.gov). Status in the source: approved."
     },
     {
-      "id": "workbook.yaml.liheap_federal_smi_ceiling_pct.us.v2",
+      "id": "workbook.yaml.liheap_federal_smi_ceiling_pct.us",
       "jurisdiction": "US",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -3369,7 +3371,7 @@
         "locator": "row 8, column value_percent",
         "versionSha256": "3bbe7357d3d3bd492f4151ebe77e54c555c06abd154945eccd9e04d911ede806"
       },
-      "notes": "Source publication: HHS ACF LIHEAP Program Guidance - federal SMI ceiling: 60% of state median income (acf.hhs.gov). Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: HHS ACF LIHEAP Program Guidance - federal SMI ceiling: 60% of state median income (acf.hhs.gov). Status in the source: approved."
     },
     {
       "id": "workbook.yaml.liheap_income_limit_fpl_pct.us",
@@ -3897,7 +3899,7 @@
       "notes": "Source publication: Vermont DEC LIHEAP State Plan FY2026 - income eligibility: 60% SMI (>=185% FPL) (dec.vermont.gov). Status in the source: approved."
     },
     {
-      "id": "workbook.yaml.liheap_md_income_limit_fpl_pct.md.v2",
+      "id": "workbook.yaml.liheap_md_income_limit_fpl_pct.md",
       "jurisdiction": "MD",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -3919,7 +3921,7 @@
         "locator": "row 30, column value_percent",
         "versionSha256": "5be20887b056f06854acd5c04d72dd5d68fc1bbeeac094aabf0519d81a18cb6a"
       },
-      "notes": "Source publication: Maryland OHEP (Office of Home Energy Programs) - income eligibility: 175% FPL (dhr.maryland.gov). Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: Maryland OHEP (Office of Home Energy Programs) - income eligibility: 175% FPL (dhr.maryland.gov). Status in the source: approved."
     },
     {
       "id": "workbook.liheap_config.income_limit_pct.md",
@@ -8365,7 +8367,8 @@
       "status": "active",
       "title": "150% of poverty guideline, household of four (48 states and DC)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": 4950000,
       "source": {
@@ -8382,7 +8385,7 @@
       "notes": "Mandatory for FY27 LIHEAP; 100% is $33,000; 110% floor is $36,300. One person: 150% = $23,940. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: ACF-OCS-LIHEAP-IM-2026-01."
     },
     {
-      "id": "drive.fact_register.150_of_poverty_guideline_household_of_four_48_states_and_dc.us.v2",
+      "id": "drive.fact_register.150_of_poverty_guideline_household_of_four_48_states_and_dc.us",
       "jurisdiction": "US",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -8390,7 +8393,8 @@
       "status": "active",
       "title": "150% of poverty guideline, household of four (48 states and DC)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": 4822500,
       "source": {
@@ -8515,7 +8519,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$61,426 (state median income for a family of four $102,377)",
       "source": {
@@ -8532,7 +8537,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.al.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.al",
       "jurisdiction": "AL",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -8540,7 +8545,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$59,220 (state median income for a family of four $98,700)",
       "source": {
@@ -8565,7 +8571,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$83,547 (state median income for a family of four $139,246)",
       "source": {
@@ -8582,7 +8589,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ak.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ak",
       "jurisdiction": "AK",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -8590,7 +8597,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$77,190 (state median income for a family of four $128,650)",
       "source": {
@@ -8615,7 +8623,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$67,767 (state median income for a family of four $112,946)",
       "source": {
@@ -8632,7 +8641,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.az.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.az",
       "jurisdiction": "AZ",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -8640,7 +8649,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$64,789 (state median income for a family of four $107,983)",
       "source": {
@@ -8665,7 +8675,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$56,776 (state median income for a family of four $94,627)",
       "source": {
@@ -8682,7 +8693,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ar.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ar",
       "jurisdiction": "AR",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -8690,7 +8701,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$54,168 (state median income for a family of four $90,280)",
       "source": {
@@ -8715,7 +8727,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$79,812 (state median income for a family of four $133,021)",
       "source": {
@@ -8732,7 +8745,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ca.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ca",
       "jurisdiction": "CA",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -8740,7 +8753,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$76,886 (state median income for a family of four $128,144)",
       "source": {
@@ -8765,7 +8779,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$87,106 (state median income for a family of four $145,177)",
       "source": {
@@ -8782,7 +8797,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.co.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.co",
       "jurisdiction": "CO",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -8790,7 +8805,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$83,256 (state median income for a family of four $138,760)",
       "source": {
@@ -8815,7 +8831,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$93,681 (state median income for a family of four $156,135)",
       "source": {
@@ -8832,7 +8849,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ct.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ct",
       "jurisdiction": "CT",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -8840,7 +8857,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$91,854 (state median income for a family of four $153,091)",
       "source": {
@@ -8865,7 +8883,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$77,654 (state median income for a family of four $129,424)",
       "source": {
@@ -8882,7 +8901,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.de.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.de",
       "jurisdiction": "DE",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -8890,7 +8909,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$75,659 (state median income for a family of four $126,099)",
       "source": {
@@ -8915,7 +8935,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$121,200 (state median income for a family of four $202,000)",
       "source": {
@@ -8932,7 +8953,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.dc.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.dc",
       "jurisdiction": "DC",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -8940,7 +8961,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$118,926 (state median income for a family of four $198,211)",
       "source": {
@@ -8965,7 +8987,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$64,873 (state median income for a family of four $108,122)",
       "source": {
@@ -8982,7 +9005,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.fl.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.fl",
       "jurisdiction": "FL",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -8990,7 +9013,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$61,837 (state median income for a family of four $103,063)",
       "source": {
@@ -9015,7 +9039,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$69,070 (state median income for a family of four $115,118)",
       "source": {
@@ -9032,7 +9057,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ga.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ga",
       "jurisdiction": "GA",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9040,7 +9065,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$66,441 (state median income for a family of four $110,736)",
       "source": {
@@ -9065,7 +9091,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$83,077 (state median income for a family of four $138,463)",
       "source": {
@@ -9082,7 +9109,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.hi.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.hi",
       "jurisdiction": "HI",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9090,7 +9117,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$80,656 (state median income for a family of four $134,428)",
       "source": {
@@ -9115,7 +9143,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$65,443 (state median income for a family of four $109,072)",
       "source": {
@@ -9132,7 +9161,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.id.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.id",
       "jurisdiction": "ID",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9140,7 +9169,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$63,145 (state median income for a family of four $105,243)",
       "source": {
@@ -9165,7 +9195,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$79,405 (state median income for a family of four $132,343)",
       "source": {
@@ -9182,7 +9213,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.il.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.il",
       "jurisdiction": "IL",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9190,7 +9221,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$76,884 (state median income for a family of four $128,140)",
       "source": {
@@ -9215,7 +9247,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$66,607 (state median income for a family of four $111,012)",
       "source": {
@@ -9232,7 +9265,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.in.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.in",
       "jurisdiction": "IN",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9240,7 +9273,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$64,533 (state median income for a family of four $107,555)",
       "source": {
@@ -9265,7 +9299,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$73,361 (state median income for a family of four $122,269)",
       "source": {
@@ -9282,7 +9317,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ia.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ia",
       "jurisdiction": "IA",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9290,7 +9325,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$70,686 (state median income for a family of four $117,810)",
       "source": {
@@ -9315,7 +9351,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$70,641 (state median income for a family of four $117,736)",
       "source": {
@@ -9332,7 +9369,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ks.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ks",
       "jurisdiction": "KS",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9340,7 +9377,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$67,751 (state median income for a family of four $112,919)",
       "source": {
@@ -9365,7 +9403,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$62,479 (state median income for a family of four $104,132)",
       "source": {
@@ -9382,7 +9421,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ky.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ky",
       "jurisdiction": "KY",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9390,7 +9429,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$60,554 (state median income for a family of four $100,924)",
       "source": {
@@ -9415,7 +9455,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$60,381 (state median income for a family of four $100,636)",
       "source": {
@@ -9432,7 +9473,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.la.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.la",
       "jurisdiction": "LA",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9440,7 +9481,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$58,882 (state median income for a family of four $98,137)",
       "source": {
@@ -9465,7 +9507,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$73,213 (state median income for a family of four $122,022)",
       "source": {
@@ -9482,7 +9525,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.me.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.me",
       "jurisdiction": "ME",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9490,7 +9533,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$70,839 (state median income for a family of four $118,065)",
       "source": {
@@ -9515,7 +9559,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$94,912 (state median income for a family of four $158,187)",
       "source": {
@@ -9532,7 +9577,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.md.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.md",
       "jurisdiction": "MD",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9540,7 +9585,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$92,470 (state median income for a family of four $154,117)",
       "source": {
@@ -9565,7 +9611,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$103,049 (state median income for a family of four $171,749)",
       "source": {
@@ -9582,7 +9629,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ma.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ma",
       "jurisdiction": "MA",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9590,7 +9637,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$99,573 (state median income for a family of four $165,955)",
       "source": {
@@ -9615,7 +9663,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$71,871 (state median income for a family of four $119,786)",
       "source": {
@@ -9632,7 +9681,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.mi.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.mi",
       "jurisdiction": "MI",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9640,7 +9689,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$70,225 (state median income for a family of four $117,043)",
       "source": {
@@ -9665,7 +9715,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$88,763 (state median income for a family of four $147,939)",
       "source": {
@@ -9682,7 +9733,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.mn.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.mn",
       "jurisdiction": "MN",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9690,7 +9741,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$86,398 (state median income for a family of four $143,998)",
       "source": {
@@ -9715,7 +9767,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$54,015 (state median income for a family of four $90,025)",
       "source": {
@@ -9732,7 +9785,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ms.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ms",
       "jurisdiction": "MS",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9740,7 +9793,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$51,424 (state median income for a family of four $85,708)",
       "source": {
@@ -9765,7 +9819,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$67,882 (state median income for a family of four $113,137)",
       "source": {
@@ -9782,7 +9837,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.mo.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.mo",
       "jurisdiction": "MO",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9790,7 +9845,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$65,537 (state median income for a family of four $109,229)",
       "source": {
@@ -9815,7 +9871,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$69,463 (state median income for a family of four $115,773)",
       "source": {
@@ -9832,7 +9889,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.mt.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.mt",
       "jurisdiction": "MT",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9840,7 +9897,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$64,846 (state median income for a family of four $108,077)",
       "source": {
@@ -9865,7 +9923,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$73,106 (state median income for a family of four $121,844)",
       "source": {
@@ -9882,7 +9941,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ne.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ne",
       "jurisdiction": "NE",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9890,7 +9949,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$70,897 (state median income for a family of four $118,162)",
       "source": {
@@ -9915,7 +9975,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$63,016 (state median income for a family of four $105,027)",
       "source": {
@@ -9932,7 +9993,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.nv.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.nv",
       "jurisdiction": "NV",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9940,7 +10001,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$60,408 (state median income for a family of four $100,681)",
       "source": {
@@ -9965,7 +10027,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$93,680 (state median income for a family of four $156,134)",
       "source": {
@@ -9982,7 +10045,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.nh.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.nh",
       "jurisdiction": "NH",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -9990,7 +10053,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$91,548 (state median income for a family of four $152,580)",
       "source": {
@@ -10015,7 +10079,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$98,602 (state median income for a family of four $164,337)",
       "source": {
@@ -10032,7 +10097,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.nj.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.nj",
       "jurisdiction": "NJ",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10040,7 +10105,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$96,165 (state median income for a family of four $160,276)",
       "source": {
@@ -10065,7 +10131,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$55,489 (state median income for a family of four $92,482)",
       "source": {
@@ -10082,7 +10149,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.nm.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.nm",
       "jurisdiction": "NM",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10090,7 +10157,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$52,677 (state median income for a family of four $87,796)",
       "source": {
@@ -10115,7 +10183,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$82,230 (state median income for a family of four $137,050)",
       "source": {
@@ -10132,7 +10201,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ny.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ny",
       "jurisdiction": "NY",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10140,7 +10209,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$80,165 (state median income for a family of four $133,609)",
       "source": {
@@ -10165,7 +10235,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$67,803 (state median income for a family of four $113,006)",
       "source": {
@@ -10182,7 +10253,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.nc.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.nc",
       "jurisdiction": "NC",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10190,7 +10261,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$65,629 (state median income for a family of four $109,383)",
       "source": {
@@ -10215,7 +10287,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$79,532 (state median income for a family of four $132,554)",
       "source": {
@@ -10232,7 +10305,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.nd.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.nd",
       "jurisdiction": "ND",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10240,7 +10313,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$77,946 (state median income for a family of four $129,911)",
       "source": {
@@ -10265,7 +10339,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$70,686 (state median income for a family of four $117,810)",
       "source": {
@@ -10282,7 +10357,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.oh.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.oh",
       "jurisdiction": "OH",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10290,7 +10365,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$68,755 (state median income for a family of four $114,593)",
       "source": {
@@ -10315,7 +10391,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$57,916 (state median income for a family of four $96,528)",
       "source": {
@@ -10332,7 +10409,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ok.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ok",
       "jurisdiction": "OK",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10340,7 +10417,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$56,362 (state median income for a family of four $93,937)",
       "source": {
@@ -10365,7 +10443,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$77,550 (state median income for a family of four $129,250)",
       "source": {
@@ -10382,7 +10461,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.or.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.or",
       "jurisdiction": "OR",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10390,7 +10469,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$73,816 (state median income for a family of four $123,027)",
       "source": {
@@ -10415,7 +10495,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$77,809 (state median income for a family of four $129,682)",
       "source": {
@@ -10432,7 +10513,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.pa.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.pa",
       "jurisdiction": "PA",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10440,7 +10521,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$75,404 (state median income for a family of four $125,674)",
       "source": {
@@ -10465,7 +10547,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$83,481 (state median income for a family of four $139,136)",
       "source": {
@@ -10482,7 +10565,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ri.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ri",
       "jurisdiction": "RI",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10490,7 +10573,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$81,254 (state median income for a family of four $135,424)",
       "source": {
@@ -10515,7 +10599,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$63,882 (state median income for a family of four $106,470)",
       "source": {
@@ -10532,7 +10617,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.sc.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.sc",
       "jurisdiction": "SC",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10540,7 +10625,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$61,525 (state median income for a family of four $102,542)",
       "source": {
@@ -10565,7 +10651,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$70,801 (state median income for a family of four $118,003)",
       "source": {
@@ -10582,7 +10669,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.sd.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.sd",
       "jurisdiction": "SD",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10590,7 +10677,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$66,709 (state median income for a family of four $111,183)",
       "source": {
@@ -10615,7 +10703,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$63,196 (state median income for a family of four $105,327)",
       "source": {
@@ -10632,7 +10721,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.tn.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.tn",
       "jurisdiction": "TN",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10640,7 +10729,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$61,641 (state median income for a family of four $102,735)",
       "source": {
@@ -10665,7 +10755,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$67,343 (state median income for a family of four $112,239)",
       "source": {
@@ -10682,7 +10773,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.tx.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.tx",
       "jurisdiction": "TX",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10690,7 +10781,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$64,970 (state median income for a family of four $108,284)",
       "source": {
@@ -10715,7 +10807,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$73,444 (state median income for a family of four $122,407)",
       "source": {
@@ -10732,7 +10825,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ut.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.ut",
       "jurisdiction": "UT",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10740,7 +10833,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$70,600 (state median income for a family of four $117,667)",
       "source": {
@@ -10765,7 +10859,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$81,195 (state median income for a family of four $135,326)",
       "source": {
@@ -10782,7 +10877,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.vt.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.vt",
       "jurisdiction": "VT",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10790,7 +10885,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$78,992 (state median income for a family of four $131,654)",
       "source": {
@@ -10815,7 +10911,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$86,109 (state median income for a family of four $143,516)",
       "source": {
@@ -10832,7 +10929,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.va.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.va",
       "jurisdiction": "VA",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10840,7 +10937,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$83,500 (state median income for a family of four $139,167)",
       "source": {
@@ -10865,7 +10963,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$88,089 (state median income for a family of four $146,816)",
       "source": {
@@ -10882,7 +10981,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.wa.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.wa",
       "jurisdiction": "WA",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10890,7 +10989,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$83,587 (state median income for a family of four $139,313)",
       "source": {
@@ -10915,7 +11015,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$58,852 (state median income for a family of four $98,088)",
       "source": {
@@ -10932,7 +11033,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.wv.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.wv",
       "jurisdiction": "WV",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10940,7 +11041,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$56,637 (state median income for a family of four $94,396)",
       "source": {
@@ -10965,7 +11067,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$76,661 (state median income for a family of four $127,769)",
       "source": {
@@ -10982,7 +11085,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.wi.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.wi",
       "jurisdiction": "WI",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -10990,7 +11093,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$73,888 (state median income for a family of four $123,148)",
       "source": {
@@ -11015,7 +11119,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$68,959 (state median income for a family of four $114,932)",
       "source": {
@@ -11032,7 +11137,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.wy.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.wy",
       "jurisdiction": "WY",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -11040,7 +11145,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$68,902 (state median income for a family of four $114,837)",
       "source": {
@@ -11065,7 +11171,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "$26,821 (state median income for a family of four $44,703)",
       "source": {
@@ -11082,7 +11189,7 @@
       "notes": "ACF estimate of state median income; actual limit is the jurisdiction's choice up to the ceiling. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SMI table, mandatory use FY27."
     },
     {
-      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.pr.v2",
+      "id": "drive.fact_register.liheap_60_of_state_median_income_household_of_four.pr",
       "jurisdiction": "PR",
       "program": "LIHEAP",
       "kind": "parameter",
@@ -11090,7 +11197,8 @@
       "status": "active",
       "title": "LIHEAP 60% of state median income, household of four",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "$25,236 (state median income for a family of four $42,061)",
       "source": {
@@ -11115,7 +11223,8 @@
       "status": "active",
       "title": "LIHEAP: federal_fpl_ceiling_pct",
       "effective": {
-        "from": "1981-08-13"
+        "from": "1981-08-13",
+        "to": "2025-09-30"
       },
       "value": 150,
       "source": {
@@ -11129,7 +11238,7 @@
         "locator": "row 14 (us.liheap.federal_fpl_ceiling_pct)",
         "versionSha256": "e0cf2b9a91c1863195ac361f6d23f99dcb887b26879a6358bab232b9bfba21bb"
       },
-      "notes": "Labeled approved in source but no evidence (Q-010)."
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
       "id": "workbook.yaml.liheap_federal_smi_ceiling_pct.us",
@@ -11140,7 +11249,8 @@
       "status": "active",
       "title": "LIHEAP: federal_smi_ceiling_pct",
       "effective": {
-        "from": "1981-08-13"
+        "from": "1981-08-13",
+        "to": "2025-09-30"
       },
       "value": 60,
       "source": {
@@ -11154,7 +11264,7 @@
         "locator": "row 15 (us.liheap.federal_smi_ceiling_pct)",
         "versionSha256": "5399d72fb0600d6b60eed0021a1a27ee5eacc95e44f9f1becf3618066d17d44a"
       },
-      "notes": "Labeled approved in source but no evidence (Q-010)."
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
       "id": "workbook.yaml.liheap_md_income_limit_fpl_pct.md",
@@ -11165,7 +11275,8 @@
       "status": "active",
       "title": "LIHEAP: md_income_limit_fpl_pct",
       "effective": {
-        "from": "2024-07-01"
+        "from": "2024-07-01",
+        "to": "2025-09-30"
       },
       "value": 175,
       "source": {
@@ -11179,7 +11290,7 @@
         "locator": "row 16 (md.liheap.md_income_limit_fpl_pct)",
         "versionSha256": "8394676de31d6aafb6ed4cdc8ce79ac2bf7f9f0577f4d6342900037d56d90b23"
       },
-      "notes": "Labeled approved in source but no evidence (Q-010)."
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
     }
   ]
 }

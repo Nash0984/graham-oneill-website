@@ -7280,17 +7280,17 @@
                 "op": "ge",
                 "args": [
                   {
-                    "op": "div",
+                    "fact": "participating_families"
+                  },
+                  {
+                    "op": "mul",
                     "args": [
-                      {
-                        "fact": "participating_families"
-                      },
+                      0.5,
                       {
                         "fact": "total_tanf_families"
                       }
                     ]
-                  },
-                  0.5
+                  }
                 ]
               }
             ]
@@ -7316,7 +7316,7 @@
         "locator": "row 47 (tanf_work_participation_rate)",
         "versionSha256": "226c93b09d01ac61498d68173260f0220e4468902726feec20a135c06c5cb353"
       },
-      "notes": "Each state must achieve an overall work participation rate of 50 percent for all families receiving TANF assistance Decides: tanf_state_participation_rate_met. Modality: obligation; domain: work_requirements. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Each state must achieve an overall work participation rate of 50 percent for all families receiving TANF assistance The source divides; the engine divides whole numbers only, so this comparison is written with both sides multiplied by the divisor, which assumes the divisor is above zero. Decides: tanf_state_participation_rate_met. Modality: obligation; domain: work_requirements. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
       "id": "ontology.tanf_single_parent_hours",
@@ -14851,7 +14851,7 @@
       "notes": "Rhode Island FIP TANF requires the household to include a dependent child under 18 or a pregnant woman. Decides: tanf_ri_categorical_eligible. Modality: obligation; domain: household_composition. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.federal_work_participation_rate_pct.pct.us",
+      "id": "workbook.program_parameters.tanf.federal_work_participation_rate_pct.pct.us",
       "jurisdiction": "US",
       "program": "TANF",
       "kind": "parameter",
@@ -14876,7 +14876,7 @@
       "notes": "sourcePublication: TANF Work Participation Regulations. Workbook source file: seedProgramParameters.ts."
     },
     {
-      "id": "workbook.program_parameters.federal_two_parent_work_rate_pct.pct.us",
+      "id": "workbook.program_parameters.tanf.federal_two_parent_work_rate_pct.pct.us",
       "jurisdiction": "US",
       "program": "TANF",
       "kind": "parameter",
@@ -15201,7 +15201,7 @@
       "notes": "Source publication: Washington DSHS WorkFirst Policy Manual (dshs.wa.gov) - FY2026. Status in the source: approved."
     },
     {
-      "id": "workbook.yaml.tanf_federal_two_parent_work_rate_pct.us.v2",
+      "id": "workbook.yaml.tanf_federal_two_parent_work_rate_pct.us",
       "jurisdiction": "US",
       "program": "TANF",
       "kind": "parameter",
@@ -15223,10 +15223,10 @@
         "locator": "row 223, column value_percent",
         "versionSha256": "e42ad2860b1396493bb4da2aad583cf5a7d3ba2fd5b37be7dee776494fc96d10"
       },
-      "notes": "Source publication: HHS ACF TANF Work Participation Rate requirements - 90% two-parent rate (acf.hhs.gov). Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: HHS ACF TANF Work Participation Rate requirements - 90% two-parent rate (acf.hhs.gov). Status in the source: approved."
     },
     {
-      "id": "workbook.yaml.tanf_federal_work_participation_rate_pct.us.v2",
+      "id": "workbook.yaml.tanf_federal_work_participation_rate_pct.us",
       "jurisdiction": "US",
       "program": "TANF",
       "kind": "parameter",
@@ -15248,7 +15248,7 @@
         "locator": "row 224, column value_percent",
         "versionSha256": "d1e7583a685df3307beaef21cea95b7717ba091665309a8bcea3842ef058511a"
       },
-      "notes": "Source publication: HHS ACF TANF Work Participation Rate requirements - 50% overall rate (acf.hhs.gov). Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: HHS ACF TANF Work Participation Rate requirements - 50% overall rate (acf.hhs.gov). Status in the source: approved."
     },
     {
       "id": "workbook.yaml.tanf_tanf_eid_flat_cents.tx",
@@ -28453,7 +28453,8 @@
       "status": "active",
       "title": "TANF funding authority end date under latest extension",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "2026-12-31 (Consolidated Appropriations Act, 2026, P.L. 119-75, enacted 2026-02-03)",
       "source": {
@@ -28503,7 +28504,8 @@
       "status": "active",
       "title": "Required work participation rate, all families",
       "effective": {
-        "from": "2026-10-22"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "50 percent for fiscal year 2002 and after",
       "source": {
@@ -28528,7 +28530,8 @@
       "status": "active",
       "title": "Required work participation rate, two-parent families",
       "effective": {
-        "from": "2026-10-22"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "90 percent for fiscal year 1999 and after",
       "source": {
@@ -28553,7 +28556,8 @@
       "status": "active",
       "title": "Weekly hours for a family to count as participating",
       "effective": {
-        "from": "2026-10-22"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "30 hours overall (20 core); 35 hours two-parent (30 core)",
       "source": {
@@ -28578,7 +28582,8 @@
       "status": "active",
       "title": "Caseload reduction credit comparison year",
       "effective": {
-        "from": "2026-10-22"
+        "from": "2026-10-01",
+        "to": "2027-09-30"
       },
       "value": "Fiscal year 2015 (statute); fiscal year 2005 (regulation text)",
       "source": {
@@ -28753,7 +28758,8 @@
       "status": "active",
       "title": "TANF: federal_work_participation_rate_pct",
       "effective": {
-        "from": "1996-08-22"
+        "from": "1996-08-22",
+        "to": "2025-09-30"
       },
       "value": 50,
       "source": {
@@ -28767,7 +28773,7 @@
         "locator": "row 33 (us.tanf.federal_work_participation_rate_pct)",
         "versionSha256": "de337400e41cdb4ea749c6388e4e01485f40e55006c8f1a35454ef61a894af85"
       },
-      "notes": "Labeled approved in source but no evidence (Q-010)."
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
       "id": "workbook.yaml.tanf_federal_two_parent_work_rate_pct.us",
@@ -28778,7 +28784,8 @@
       "status": "active",
       "title": "TANF: federal_two_parent_work_rate_pct",
       "effective": {
-        "from": "1996-08-22"
+        "from": "1996-08-22",
+        "to": "2025-09-30"
       },
       "value": 90,
       "source": {
@@ -28792,7 +28799,7 @@
         "locator": "row 34 (us.tanf.federal_two_parent_work_rate_pct)",
         "versionSha256": "30953e115c34470c7a534f29779e0fda56b469aaa3a5f75e83363d146b51a2b3"
       },
-      "notes": "Labeled approved in source but no evidence (Q-010)."
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
     }
   ]
 }

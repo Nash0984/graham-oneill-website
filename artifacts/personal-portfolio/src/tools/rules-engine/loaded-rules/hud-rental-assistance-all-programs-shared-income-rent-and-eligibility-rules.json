@@ -10,7 +10,8 @@
       "status": "active",
       "title": "Net family assets eligibility limit (public housing, Section 8)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": 10979700,
       "source": {
@@ -27,7 +28,7 @@
       "notes": "Calendar-year HUD value; fiscal_year uses TY for calendar year. Applies only to agencies and owners complying with HOTMA sections 102 and 104. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: HUD CY2027 Inflation-Adjusted Values (Table 1), Revised Amounts and Passbook Rate, effective Jan. 1, 2027."
     },
     {
-      "id": "drive.fact_register.net_family_assets_eligibility_limit_public_housing_section_8.us.v2",
+      "id": "drive.fact_register.net_family_assets_eligibility_limit_public_housing_section_8.us",
       "jurisdiction": "US",
       "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
       "kind": "parameter",
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "Net family assets eligibility limit (public housing, Section 8)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": 10557400,
       "source": {
@@ -60,7 +62,8 @@
       "status": "active",
       "title": "Threshold above which imputed returns on net family assets are calculated; asset self-certification threshold",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": 5489800,
       "source": {
@@ -77,7 +80,7 @@
       "notes": "Calendar-year HUD value; fiscal_year uses TY for calendar year. Applies only to agencies and owners complying with HOTMA sections 102 and 104. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: HUD CY2027 Inflation-Adjusted Values (Table 1)."
     },
     {
-      "id": "drive.fact_register.threshold_above_which_imputed_returns_on_net_family_assets_are_calcula.us.v2",
+      "id": "drive.fact_register.threshold_above_which_imputed_returns_on_net_family_assets_are_calcula.us",
       "jurisdiction": "US",
       "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
       "kind": "parameter",
@@ -85,7 +88,8 @@
       "status": "active",
       "title": "Threshold above which imputed returns on net family assets are calculated; asset self-certification threshold",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": 5278700,
       "source": {
@@ -110,7 +114,8 @@
       "status": "active",
       "title": "Mandatory deduction per dependent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": 52500,
       "source": {
@@ -127,7 +132,7 @@
       "notes": "Calendar-year HUD value; fiscal_year uses TY for calendar year. Applies only to agencies and owners complying with HOTMA sections 102 and 104. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: HUD CY2027 Inflation-Adjusted Values (Table 1)."
     },
     {
-      "id": "drive.fact_register.mandatory_deduction_per_dependent.us.v2",
+      "id": "drive.fact_register.mandatory_deduction_per_dependent.us",
       "jurisdiction": "US",
       "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
       "kind": "parameter",
@@ -135,7 +140,8 @@
       "status": "active",
       "title": "Mandatory deduction per dependent",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": 50000,
       "source": {
@@ -160,7 +166,8 @@
       "status": "active",
       "title": "Mandatory deduction for an elderly or disabled family",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": 57500,
       "source": {
@@ -177,7 +184,7 @@
       "notes": "Calendar-year HUD value; fiscal_year uses TY for calendar year. Applies only to agencies and owners complying with HOTMA sections 102 and 104. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: HUD CY2027 Inflation-Adjusted Values (Table 1)."
     },
     {
-      "id": "drive.fact_register.mandatory_deduction_for_an_elderly_or_disabled_family.us.v2",
+      "id": "drive.fact_register.mandatory_deduction_for_an_elderly_or_disabled_family.us",
       "jurisdiction": "US",
       "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
       "kind": "parameter",
@@ -185,7 +192,8 @@
       "status": "active",
       "title": "Mandatory deduction for an elderly or disabled family",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": 55000,
       "source": {
@@ -210,7 +218,8 @@
       "status": "active",
       "title": "Income exclusion for earned income of a full-time student dependent; exclusion for adoption assistance payments",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": "$525 (2027); $500 (2026)",
       "source": {
@@ -235,7 +244,8 @@
       "status": "active",
       "title": "Passbook savings rate used to impute asset income",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": "0.38% (2027); 0.40% (2026)",
       "source": {
@@ -360,7 +370,8 @@
       "status": "active",
       "title": "Cap on year-to-year change in income limits",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "10 percent absolute cap for FY2026 (twice the 5.045% national median change would be 10.09%)",
       "source": {

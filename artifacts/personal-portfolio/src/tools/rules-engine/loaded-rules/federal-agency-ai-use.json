@@ -10,7 +10,8 @@
       "status": "active",
       "title": "OMB M-25-21 high-impact AI practices due",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "value": "2026-04-03 (365 days after 2025-04-03, computed)",
       "source": {

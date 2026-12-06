@@ -10,7 +10,8 @@
       "status": "active",
       "title": "LIS income limit, 2026 (150 percent of FPL)",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "Individual $23,940; couple $32,460 per year",
       "source": {
@@ -35,7 +36,8 @@
       "status": "active",
       "title": "LIS resource limit, 2026",
       "effective": {
-        "from": "2025-10-31"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "Individual $16,590; couple $33,100; with $1,500 per person burial allowance $18,090 and $36,100",
       "source": {
@@ -60,7 +62,8 @@
       "status": "active",
       "title": "LIS resource limit, 2025 (prior year)",
       "effective": {
-        "from": "2025-10-31"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "Individual $16,100; couple $32,130; with burial allowance $17,600 and $35,130",
       "source": {
@@ -85,7 +88,8 @@
       "status": "active",
       "title": "LIS maximum copayments, 2026",
       "effective": {
-        "from": "2025-10-31"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "Full-benefit duals at or below 100 percent FPL: $1.60 generic, $4.90 brand; others: $5.10 generic, $12.65 brand; institutionalized or HCBS duals $0",
       "source": {
@@ -110,7 +114,8 @@
       "status": "active",
       "title": "LIS maximum copayments, 2027",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": "Up to $5.80 per generic and $14.40 per brand; QMB duals no more than $4.90",
       "source": {
@@ -135,7 +140,8 @@
       "status": "active",
       "title": "Part D out-of-pocket threshold and deductible",
       "effective": {
-        "from": "2026-04-06"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": "2026: threshold $2,100, standard deductible $615; 2027: threshold $2,400, standard deductible $700",
       "source": {
@@ -160,7 +166,8 @@
       "status": "active",
       "title": "LIS resource limit, 2027",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2027-01-01",
+        "to": "2027-12-31"
       },
       "value": "Not yet published; CMS issues an HPMS memo each fall (CY 2026 memo dated October 31, 2025)",
       "source": {

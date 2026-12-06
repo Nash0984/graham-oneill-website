@@ -188,7 +188,7 @@
       "notes": "At least one household member must be a U.S. citizen or eligible non-citizen (24 CFR Sec. 982.201(b)(3)(i)). For mixed-status families, HCV assistance is pro-rated based on the number of eligible members. Non-citizen students on F-1 visas are not eligible; refugees, asylees, and certain other immigration categories qualify. Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: section8Rules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.very_low_ami_pct.pct.us",
+      "id": "workbook.program_parameters.section8.very_low_ami_pct.pct.us",
       "jurisdiction": "US",
       "program": "Section 8 Housing Choice Voucher",
       "kind": "parameter",
@@ -196,7 +196,8 @@
       "status": "active",
       "title": "SECTION8 very_low_ami_pct",
       "effective": {
-        "from": "1974-08-22"
+        "from": "1974-08-22",
+        "to": "2025-09-30"
       },
       "value": 50,
       "source": {
@@ -210,10 +211,10 @@
         "locator": "row 14, column valuePercent",
         "versionSha256": "21555fc86f457567990e4833153a56609998c1ad2cdef9942037061f1e85703d"
       },
-      "notes": "sourcePublication: HUD Housing Choice Voucher Regulations. Workbook source file: seedProgramParameters.ts."
+      "notes": "sourcePublication: HUD Housing Choice Voucher Regulations. Workbook source file: seedProgramParameters.ts. Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
-      "id": "workbook.program_parameters.extremely_low_ami_pct.pct.us",
+      "id": "workbook.program_parameters.section8.extremely_low_ami_pct.pct.us",
       "jurisdiction": "US",
       "program": "Section 8 Housing Choice Voucher",
       "kind": "parameter",
@@ -221,7 +222,8 @@
       "status": "active",
       "title": "SECTION8 extremely_low_ami_pct",
       "effective": {
-        "from": "1998-10-21"
+        "from": "1998-10-21",
+        "to": "2025-09-30"
       },
       "value": 30,
       "source": {
@@ -235,18 +237,19 @@
         "locator": "row 15, column valuePercent",
         "versionSha256": "ccd7e8b17030f17e8e6810b7d4590f7f3f19b6d110beb19a6364fbb4f31310ac"
       },
-      "notes": "sourcePublication: HUD Housing Choice Voucher Regulations. Workbook source file: seedProgramParameters.ts."
+      "notes": "sourcePublication: HUD Housing Choice Voucher Regulations. Workbook source file: seedProgramParameters.ts. Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
-      "id": "workbook.program_parameters.tenant_payment_pct.pct.us",
+      "id": "workbook.program_parameters.section8.tenant_payment_pct.pct.us",
       "jurisdiction": "US",
       "program": "Section 8 Housing Choice Voucher",
       "kind": "parameter",
       "unit": "percent",
       "status": "active",
-      "title": "SECTION8 jurisdiction_payment_pct",
+      "title": "SECTION8 tenant_payment_pct",
       "effective": {
-        "from": "1974-08-22"
+        "from": "1974-08-22",
+        "to": "2025-09-30"
       },
       "value": 30,
       "source": {
@@ -260,10 +263,10 @@
         "locator": "row 16, column valuePercent",
         "versionSha256": "dc16434e56abbdacf004d1c073b3f9bb0d5f3a9b7efad46a97fd0b63b3f132a8"
       },
-      "notes": "sourcePublication: HUD Housing Choice Voucher Regulations. Workbook source file: seedProgramParameters.ts."
+      "notes": "sourcePublication: HUD Housing Choice Voucher Regulations. Workbook source file: seedProgramParameters.ts. Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
-      "id": "workbook.program_parameters.very_low_ami_pct.pct.us.v2",
+      "id": "workbook.program_parameters.section8.very_low_ami_pct.pct.us",
       "jurisdiction": "US",
       "program": "Section 8 Housing Choice Voucher",
       "kind": "parameter",
@@ -285,10 +288,10 @@
         "locator": "row 34, column valuePercent",
         "versionSha256": "65c0bc938311547bdfd97363d6b3ee48781a3f0c585a2bbf2312a61dfedf8d26"
       },
-      "notes": "sourcePublication: HUD Housing Choice Voucher regs. Workbook source file: section8PolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "sourcePublication: HUD Housing Choice Voucher regs. Workbook source file: section8PolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.extremely_low_ami_pct.pct.us.v2",
+      "id": "workbook.program_parameters.section8.extremely_low_ami_pct.pct.us",
       "jurisdiction": "US",
       "program": "Section 8 Housing Choice Voucher",
       "kind": "parameter",
@@ -310,16 +313,16 @@
         "locator": "row 35, column valuePercent",
         "versionSha256": "bce8be7f2061135663987645290a2927b0d6f715c3b3c75a63b97430bc94bde7"
       },
-      "notes": "sourcePublication: HUD Housing Choice Voucher regs. Workbook source file: section8PolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "sourcePublication: HUD Housing Choice Voucher regs. Workbook source file: section8PolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.program_parameters.tenant_payment_pct.pct.us.v2",
+      "id": "workbook.program_parameters.section8.tenant_payment_pct.pct.us",
       "jurisdiction": "US",
       "program": "Section 8 Housing Choice Voucher",
       "kind": "parameter",
       "unit": "percent",
       "status": "active",
-      "title": "SECTION8 jurisdiction_payment_pct",
+      "title": "SECTION8 tenant_payment_pct",
       "effective": {
         "from": "2025-10-01"
       },
@@ -335,7 +338,7 @@
         "locator": "row 36, column valuePercent",
         "versionSha256": "750185b2e6602a9a1daad4bce8816086bdb5493282331a31772dec779cdb054e"
       },
-      "notes": "sourcePublication: HUD Housing Choice Voucher regs. Workbook source file: section8PolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "sourcePublication: HUD Housing Choice Voucher regs. Workbook source file: section8PolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
       "id": "workbook.notices.section_8_submission_next_steps.timely_filing_days.us",
@@ -363,7 +366,7 @@
       "notes": "Workbook source file: seedSubmissionNextStepsTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
-      "id": "workbook.yaml.section8_extremely_low_ami_pct.us.v2",
+      "id": "workbook.yaml.section8_extremely_low_ami_pct.us",
       "jurisdiction": "US",
       "program": "Section 8 Housing Choice Voucher",
       "kind": "parameter",
@@ -385,16 +388,16 @@
         "locator": "row 169, column value_percent",
         "versionSha256": "255255396600b12c377b1d55e33a5e4b50e5860aacd3519438a68bdf4e2e13ac"
       },
-      "notes": "Source publication: HUD Section 8 HCV Program - Extremely Low Income threshold: 30% AMI; 75% of new admissions (hud.gov) FY2026. Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: HUD Section 8 HCV Program - Extremely Low Income threshold: 30% AMI; 75% of new admissions (hud.gov) FY2026. Status in the source: approved."
     },
     {
-      "id": "workbook.yaml.section8_tenant_payment_pct.us.v2",
+      "id": "workbook.yaml.section8_tenant_payment_pct.us",
       "jurisdiction": "US",
       "program": "Section 8 Housing Choice Voucher",
       "kind": "parameter",
       "unit": "percent",
       "status": "active",
-      "title": "SECTION8 jurisdiction_payment_pct",
+      "title": "SECTION8 tenant_payment_pct",
       "effective": {
         "from": "2025-10-01"
       },
@@ -410,10 +413,10 @@
         "locator": "row 170, column value_percent",
         "versionSha256": "502b07ca51953266e22e0b52542d5fe44c651ac626050eaf178e34920c614bde"
       },
-      "notes": "Source publication: HUD Section 8 HCV Program - Jurisdiction payment: 30% of adjusted gross monthly income (hud.gov) FY2026. Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: HUD Section 8 HCV Program - Tenant payment: 30% of adjusted gross monthly income (hud.gov) FY2026. Status in the source: approved."
     },
     {
-      "id": "workbook.yaml.section8_very_low_ami_pct.us.v2",
+      "id": "workbook.yaml.section8_very_low_ami_pct.us",
       "jurisdiction": "US",
       "program": "Section 8 Housing Choice Voucher",
       "kind": "parameter",
@@ -435,7 +438,7 @@
         "locator": "row 171, column value_percent",
         "versionSha256": "1b6bae7045fdf3d8dde625eb3886673a3b1bdda9d938180c4997de1b6f47ed7f"
       },
-      "notes": "Source publication: HUD Section 8 HCV Program - Very Low Income eligibility threshold: 50% AMI (hud.gov) FY2026. Status in the source: approved. Another row in the sources gives a different value for the same dates; both are kept."
+      "notes": "Source publication: HUD Section 8 HCV Program - Very Low Income eligibility threshold: 50% AMI (hud.gov) FY2026. Status in the source: approved."
     },
     {
       "id": "workbook.constants.section8_very_low_ami_pct.us",
@@ -450,7 +453,7 @@
       },
       "value": 50,
       "source": {
-        "citation": "Section 8 (Housing Choice Voucher) federal policy constants. These are the single source of truth for Section 8 income eligibility thresholds and jurisdiction payment calculations across the entire JAWN co",
+        "citation": "Section 8 (Housing Choice Voucher) federal policy constants. These are the single source of truth for Section 8 income eligibility thresholds and tenant payment calculations across the entire JAWN co",
         "tier": 3,
         "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
       },
@@ -475,7 +478,7 @@
       },
       "value": 30,
       "source": {
-        "citation": "Section 8 (Housing Choice Voucher) federal policy constants. These are the single source of truth for Section 8 income eligibility thresholds and jurisdiction payment calculations across the entire JAWN co",
+        "citation": "Section 8 (Housing Choice Voucher) federal policy constants. These are the single source of truth for Section 8 income eligibility thresholds and tenant payment calculations across the entire JAWN co",
         "tier": 3,
         "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
       },
@@ -500,7 +503,7 @@
       },
       "value": 30,
       "source": {
-        "citation": "Section 8 (Housing Choice Voucher) federal policy constants. These are the single source of truth for Section 8 income eligibility thresholds and jurisdiction payment calculations across the entire JAWN co",
+        "citation": "Section 8 (Housing Choice Voucher) federal policy constants. These are the single source of truth for Section 8 income eligibility thresholds and tenant payment calculations across the entire JAWN co",
         "tier": 3,
         "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
       },
@@ -671,7 +674,8 @@
       "status": "active",
       "title": "SECTION8: very_low_ami_pct",
       "effective": {
-        "from": "1974-08-22"
+        "from": "1974-08-22",
+        "to": "2025-09-30"
       },
       "value": 50,
       "source": {
@@ -685,7 +689,7 @@
         "locator": "row 22 (us.section8.very_low_ami_pct)",
         "versionSha256": "8fd78ec90b3c7a3fb02d872621f55d4810f9e557949bbf93fab35a1c5dc8817a"
       },
-      "notes": "Labeled approved in source but no evidence (Q-010)."
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
       "id": "workbook.yaml.section8_extremely_low_ami_pct.us",
@@ -696,7 +700,8 @@
       "status": "active",
       "title": "SECTION8: extremely_low_ami_pct",
       "effective": {
-        "from": "1998-10-21"
+        "from": "1998-10-21",
+        "to": "2025-09-30"
       },
       "value": 30,
       "source": {
@@ -710,7 +715,7 @@
         "locator": "row 23 (us.section8.extremely_low_ami_pct)",
         "versionSha256": "c2228cedf50567e4a921b5c6175e431b848416681eca948a05891c122d54ae34"
       },
-      "notes": "Labeled approved in source but no evidence (Q-010)."
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
     },
     {
       "id": "workbook.yaml.section8_tenant_payment_pct.us",
@@ -719,9 +724,10 @@
       "kind": "parameter",
       "unit": "percent",
       "status": "active",
-      "title": "SECTION8: jurisdiction_payment_pct",
+      "title": "SECTION8: tenant_payment_pct",
       "effective": {
-        "from": "1974-08-22"
+        "from": "1974-08-22",
+        "to": "2025-09-30"
       },
       "value": 30,
       "source": {
@@ -735,7 +741,7 @@
         "locator": "row 24 (us.section8.tenant_payment_pct)",
         "versionSha256": "6dc31083227ca324bf5aba805bb7132fc6ddab64a9ec6ba6847aba20306df9f8"
       },
-      "notes": "Labeled approved in source but no evidence (Q-010)."
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
     }
   ]
 }

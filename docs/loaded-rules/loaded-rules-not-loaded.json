@@ -51,8 +51,18 @@
   },
   {
     "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+    "locator": "row 269 (ssi_earned_income_exclusion)",
+    "reason": "The logic uses a form the engine does not take (real division inside max)."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
     "locator": "row 271 (ssi_ism_food_exclusion_2024)",
     "reason": "The logic uses a form the engine does not take (python node Call)."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+    "locator": "row 272 (ssi_pmv_rule)",
+    "reason": "The logic uses a form the engine does not take (real division inside min)."
   },
   {
     "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",

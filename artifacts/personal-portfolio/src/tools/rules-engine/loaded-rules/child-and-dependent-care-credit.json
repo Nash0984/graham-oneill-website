@@ -143,7 +143,8 @@
       "status": "active",
       "title": "Dependent care credit applicable percentage",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "value": "35% falling to 20% (AGI over $15,000, 1 point per $2,000)",
       "source": {
@@ -160,7 +161,7 @@
       "notes": "Prior-law rule that applies to TY2025. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26 annotation."
     },
     {
-      "id": "drive.fact_register.dependent_care_credit_applicable_percentage.us.v2",
+      "id": "drive.fact_register.dependent_care_credit_applicable_percentage.us",
       "jurisdiction": "US",
       "program": "Child and Dependent Care Credit",
       "kind": "parameter",
@@ -168,7 +169,8 @@
       "status": "active",
       "title": "Dependent care credit applicable percentage",
       "effective": {
-        "from": "2026-10-25"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "value": "50% falling to 35% ($15,000 AGI), then to 20% ($75,000 AGI; $150,000 joint)",
       "source": {
