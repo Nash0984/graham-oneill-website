@@ -1,0 +1,412 @@
+[
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+    "locator": "row 565 (fr_fed_wic_nutritional_risk)",
+    "reason": "The row has no Z3 logic, so there is nothing for the engine to evaluate."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+    "locator": "row 566 (fr_fed_wic_participant_category)",
+    "reason": "The row has no Z3 logic, so there is nothing for the engine to evaluate."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+    "locator": "row 10 (snap_standard_deduction)",
+    "reason": "The logic uses a form the engine does not take (invalid syntax (<unknown>, line 1))."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+    "locator": "row 20 (snap_ssn_requirement)",
+    "reason": "The logic uses a form the engine does not take (python node Call)."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+    "locator": "row 24 (snap_min_benefit)",
+    "reason": "The logic uses a form the engine does not take (python node Call)."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+    "locator": "row 25 (snap_max_allotment)",
+    "reason": "The logic uses a form the engine does not take (python node Call)."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+    "locator": "row 65 (ssi_plan_achieve_self_support)",
+    "reason": "The logic uses a form the engine does not take (python node Call)."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+    "locator": "row 66 (ssi_substantial_gainful_activity)",
+    "reason": "The logic uses a form the engine does not take (invalid syntax (<unknown>, line 1))."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+    "locator": "row 85 (ctc_income_phaseout)",
+    "reason": "The logic uses a form the engine does not take (python node Call)."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+    "locator": "row 178 (md_liheap_crisis_winter)",
+    "reason": "The logic uses a form the engine does not take (invalid syntax. Perhaps you forgot a comma? (<unknown>, line 1))."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+    "locator": "row 271 (ssi_ism_food_exclusion_2024)",
+    "reason": "The logic uses a form the engine does not take (python node Call)."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+    "locator": "row 457 ()",
+    "reason": "The row has no logic."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab State SNAP Options",
+    "locator": "row 59",
+    "reason": "A note row in the sheet, not a rule value."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Config Detail",
+    "locator": "row 17, column bbcePercent",
+    "reason": "Jurisdiction \"None\" is not in the jurisdiction list."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Config Detail",
+    "locator": "row 17, column assetTest",
+    "reason": "Jurisdiction \"None\" is not in the jurisdiction list."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Factcheck Additions",
+    "locator": "row 6",
+    "reason": "A flagged discrepancy note, not a rule value."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+    "locator": "row 35",
+    "reason": "A note row in the sheet, not a rule value."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+    "locator": "row 36",
+    "reason": "A note row in the sheet, not a rule value."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction EITC Table",
+    "locator": "row 36",
+    "reason": "A note row in the sheet, not a rule value."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
+    "locator": "row 19",
+    "reason": "A note row in the sheet, not a rule value."
+  },
+  {
+    "source": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Energy Programs",
+    "locator": "row 47",
+    "reason": "A note row in the sheet, not a rule value."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 2",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 3",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 4",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 5",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 6",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 7",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 8",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 18",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 24",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 26",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 27",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 28",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 29",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 37",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 38",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 39",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 40",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 81",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 244",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 320",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 340",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 754",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 755",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 759",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 762",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 769",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 770",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 785",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 786",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 896",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 913",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 1098",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 1099",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "fact_register.xlsx, sheet facts",
+    "locator": "row 1100",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "SNAP_Medicaid_Master_Register, sheet facts",
+    "locator": "row 2",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "SNAP_Medicaid_Master_Register, sheet facts",
+    "locator": "row 24",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "SNAP_Medicaid_Master_Register, sheet facts",
+    "locator": "row 26",
+    "reason": "A measured outcome (the source labels it \"not a rule/threshold\")."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 3 (RULE-001)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 4 (RULE-002)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 5 (RULE-003)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 6 (RULE-004)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 7 (RULE-005)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 8 (RULE-006)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 9 (RULE-007)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 10 (RULE-008)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 11 (RULE-009)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 12 (RULE-010)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 13 (RULE-011)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 14 (RULE-012)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 15 (RULE-013)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 16 (RULE-014)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 17 (RULE-015)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 18 (RULE-016)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 19 (RULE-017)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 20 (RULE-018)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 21 (RULE-019)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 22 (RULE-020)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 23 (RULE-021)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 24 (RULE-022)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 25 (RULE-023)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  },
+  {
+    "source": "jawn-business-rules-workbook.xlsx, sheet rules",
+    "locator": "row 26 (RULE-024)",
+    "reason": "Written as Given/When/Then text with no expression; the engine needs logic it can evaluate."
+  }
+]

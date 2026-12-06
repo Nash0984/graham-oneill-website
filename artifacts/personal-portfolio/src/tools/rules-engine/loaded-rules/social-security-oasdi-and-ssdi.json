@@ -1,0 +1,282 @@
+{
+  "$comment": "Social Security (OASDI and SSDI) rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.social_security_cost_of_living_adjustment.us",
+      "jurisdiction": "US",
+      "program": "Social Security (OASDI and SSDI)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Social Security cost-of-living adjustment",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "2026: 2.8 percent; 2027: 3.6 percent (benefits payable January 2027)",
+      "source": {
+        "citation": "FR Doc. 2025-19763; FR Doc. 2026-21796",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 70",
+        "versionSha256": "d11d727240dcf3f7cff0bdd9a8918dcc63b13c80b0d2c475be3db859ced07429"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notices."
+    },
+    {
+      "id": "drive.fact_register.oasdi_contribution_and_benefit_base_taxable_maximum.us",
+      "jurisdiction": "US",
+      "program": "Social Security (OASDI and SSDI)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "OASDI contribution and benefit base (taxable maximum)",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "2025: $176,100; 2026: $184,500; 2027: $192,300",
+      "source": {
+        "citation": "FR Doc. 2026-21796",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 71",
+        "versionSha256": "90432ed206928e56fb6b81b7b42cf9f884ddf7d05f5bf1843a8f198b5c34dcd1"
+      },
+      "notes": "2025 value from SSA 2026 COLA fact sheet. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027; SSA 2026 fact sheet for 2025."
+    },
+    {
+      "id": "drive.fact_register.earnings_required_for_one_quarter_of_coverage.us",
+      "jurisdiction": "US",
+      "program": "Social Security (OASDI and SSDI)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Earnings required for one quarter of coverage",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "2025: $1,810; 2026: $1,890; 2027: $1,970",
+      "source": {
+        "citation": "FR Doc. 2026-21796",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 72",
+        "versionSha256": "2e40c1a74bf72411ad22f2f94774136b8fcc5af2a2d6172cd97057f4ad5b806a"
+      },
+      "notes": "2025 value from SSA 2026 fact sheet. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
+    },
+    {
+      "id": "drive.fact_register.retirement_earnings_test_exempt_amount_under_full_retirement_age_annua.us",
+      "jurisdiction": "US",
+      "program": "Social Security (OASDI and SSDI)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Retirement earnings test exempt amount, under full retirement age (annual)",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "2026: $24,480; 2027: $25,560; $1 withheld for every $2 over",
+      "source": {
+        "citation": "FR Doc. 2026-21796; 20 CFR 404.430",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 73",
+        "versionSha256": "e77b0b204450c5053a3adcf7ffc24fec81d9a3faea5a3b60ccdc3118b5e768fe"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
+    },
+    {
+      "id": "drive.fact_register.retirement_earnings_test_exempt_amount_year_reaching_full_retirement_a.us",
+      "jurisdiction": "US",
+      "program": "Social Security (OASDI and SSDI)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Retirement earnings test exempt amount, year reaching full retirement age (annual)",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "2026: $65,160; 2027: $67,920; $1 withheld for every $3 over; none from the month of full retirement age",
+      "source": {
+        "citation": "FR Doc. 2026-21796",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 74",
+        "versionSha256": "9bcfeabd4ad0a211bb1baeec30260855cc07f46abb60e6be9f92af4b1cd936ca"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
+    },
+    {
+      "id": "drive.fact_register.substantial_gainful_activity_amount_non_blind_monthly.us",
+      "jurisdiction": "US",
+      "program": "Social Security (OASDI and SSDI)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Substantial gainful activity amount, non-blind (monthly)",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "2026: $1,690; 2027: $1,770",
+      "source": {
+        "citation": "FR Doc. 2026-21796; 20 CFR 404.1574",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 75",
+        "versionSha256": "017f0ba0013e63ada2954fd8e3bcc85d0e78c55b3e59a11c7ad7ca83b431d82d"
+      },
+      "notes": "2025 value $1,620 (SSA fact sheet). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
+    },
+    {
+      "id": "drive.fact_register.substantial_gainful_activity_amount_blind_monthly.us",
+      "jurisdiction": "US",
+      "program": "Social Security (OASDI and SSDI)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Substantial gainful activity amount, blind (monthly)",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "2026: $2,830; 2027: $2,950",
+      "source": {
+        "citation": "FR Doc. 2026-21796",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 76",
+        "versionSha256": "fa1d072e7b406f0b658c5037cab8181720ee23e5aa33849f157b6ec6340e6be7"
+      },
+      "notes": "2025 value $2,700 (SSA fact sheet). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
+    },
+    {
+      "id": "drive.fact_register.trial_work_period_earnings_threshold_monthly_and_length.us",
+      "jurisdiction": "US",
+      "program": "Social Security (OASDI and SSDI)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Trial work period earnings threshold (monthly) and length",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "2026: $1,210; 2027: $1,270; 9 months within a rolling 60-month window",
+      "source": {
+        "citation": "FR Doc. 2026-21796; 20 CFR 404.1592",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 77",
+        "versionSha256": "7c62d9d2e305ad288392aaf5a68edf475efbdde329fd595ecae4d95b43b8d98c"
+      },
+      "notes": "Rolling-window length is from 404.1592 as commonly applied; the 60-month text was not individually read. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027; eCFR 404.1592."
+    },
+    {
+      "id": "drive.fact_register.full_retirement_age.us",
+      "jurisdiction": "US",
+      "program": "Social Security (OASDI and SSDI)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Full retirement age",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "67 for people reaching early retirement age after December 31, 2021 (born 1960 or later)",
+      "source": {
+        "citation": "42 U.S.C. 416(l)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 78",
+        "versionSha256": "d5e912174c03fd09927826f31c2689904788eb904101137d42073cf008cb3f37"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 42 U.S.C. 416 LII text."
+    },
+    {
+      "id": "drive.fact_register.standard_medicare_part_b_monthly_premium.us",
+      "jurisdiction": "US",
+      "program": "Social Security (OASDI and SSDI)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Standard Medicare Part B monthly premium",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "2025: $185.00; 2026: $202.90; 2027: not yet announced as of 2026-10-25",
+      "source": {
+        "citation": "CMS fact sheet 2026 Medicare Parts A and B premiums and deductibles",
+        "tier": 3,
+        "url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 79",
+        "versionSha256": "50154a131e0e0461a608da7128f2e451da797a16987a525aaff289cae3a45df9"
+      },
+      "notes": "CMS usually announces the next premium in November. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
+    },
+    {
+      "id": "drive.fact_register.maximum_social_security_benefit_for_a_worker_retiring_at_full_retireme.us",
+      "jurisdiction": "US",
+      "program": "Social Security (OASDI and SSDI)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Maximum Social Security benefit for a worker retiring at full retirement age (monthly)",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "2026: $4,152; 2027: $4,188",
+      "source": {
+        "citation": "SSA 2027 COLA fact sheet",
+        "tier": 3,
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2027.html",
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 80",
+        "versionSha256": "ba61ef1bdd309d53aae02feda2109044253f35ccae2d56224cdc2387aa29902c"
+      },
+      "notes": "Fact sheet read through a page summarizer; not in the FR notice excerpt read. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
+    }
+  ]
+}

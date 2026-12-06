@@ -1,0 +1,55 @@
+{
+  "$comment": "All public entity programs rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.ada_title_ii_web_accessibility_compliance_date_population_50_000_or_mo.us",
+      "jurisdiction": "US",
+      "program": "All public entity programs",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "ADA Title II web accessibility compliance date, population 50,000 or more",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "2027-04-26",
+      "source": {
+        "citation": "28 CFR 35.200(b)(1)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 326",
+        "versionSha256": "a11fe6e5f2b84866926e868546132bcf2262e63c4e7f2b3837ca019c806d4020"
+      },
+      "notes": "Prior date was 2026-04-24 before the interim final rule effective 2026-04-20. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR as of 2026-10-22; 91 FR 20902."
+    },
+    {
+      "id": "drive.fact_register.ada_title_ii_web_accessibility_compliance_date_population_under_50_000.us",
+      "jurisdiction": "US",
+      "program": "All public entity programs",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "ADA Title II web accessibility compliance date, population under 50,000 and special districts",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "2028-04-26",
+      "source": {
+        "citation": "28 CFR 35.200(b)(2)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 327",
+        "versionSha256": "acfbcd3726d9cb58977c2944423eceaf27ea9349bc58a7554c63cee005b5774c"
+      },
+      "notes": "Prior date was 2027-04-26. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR as of 2026-10-22; 91 FR 20902."
+    }
+  ]
+}

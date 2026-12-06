@@ -1,0 +1,30 @@
+{
+  "$comment": "HHS-funded programs rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.section_504_web_accessibility_dates_for_recipients.us",
+      "jurisdiction": "US",
+      "program": "HHS-funded programs",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Section 504 web accessibility dates for recipients",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "2027-05-11 (15 or more employees); 2028-05-10 (fewer than 15)",
+      "source": {
+        "citation": "45 CFR 84.84(b)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 328",
+        "versionSha256": "e7db65d0f6c314774d3cfce5d1944cc1d31af9b8098a587a5f80e176c10c5cd5"
+      },
+      "notes": "WCAG 2.1 Level AA. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR as of 2026-10-22."
+    }
+  ]
+}

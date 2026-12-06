@@ -1,0 +1,1455 @@
+{
+  "$comment": "State and Local Refundable Tax Credits rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.california_earned_income_tax_credit_caleitc_amount_or_percent.ca",
+      "jurisdiction": "CA",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "California Earned Income Tax Credit (CalEITC): amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Own formula; maximum $3,756, earned income up to $32,900",
+      "source": {
+        "citation": "Cal. Rev. & Tax. Code 17052",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 963",
+        "versionSha256": "726200201de9522aa6398bc4f590ded45f977e7dbbb21da7adb58574d6f7289c"
+      },
+      "notes": "FTB page: https://www.ftb.ca.gov/file/personal/credits/california-earned-income-tax-credit.html Refundability: Refundable (17052(f)). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17052.)."
+    },
+    {
+      "id": "drive.fact_register.colorado_earned_income_tax_credit_amount_or_percent.co",
+      "jurisdiction": "CO",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Colorado Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "50% of federal EITC",
+      "source": {
+        "citation": "C.R.S. 39-22-123.5",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 964",
+        "versionSha256": "19dcc668eb6e3d3ca06e9a17060f2415b6fed512ce695b2422031b9dd80cf4f7"
+      },
+      "notes": "Page notice says the credit is reduced in TY2026. Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://tax.colorado.gov/income-tax-topics-earned-income-tax-credit)."
+    },
+    {
+      "id": "drive.fact_register.colorado_earned_income_tax_credit_amount_or_percent.co.v2",
+      "jurisdiction": "CO",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Colorado Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "25% of federal EITC (2026 and later)",
+      "source": {
+        "citation": "C.R.S. 39-22-123.5",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 965",
+        "versionSha256": "16d7ee3fe13dd671d3c7763ac67efea8622118213baa5f37aac0867742969616"
+      },
+      "notes": "Page notice says the credit is reduced in TY2026. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://tax.colorado.gov/income-tax-topics-earned-income-tax-credit)."
+    },
+    {
+      "id": "drive.fact_register.connecticut_earned_income_tax_credit_amount_or_percent.ct",
+      "jurisdiction": "CT",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Connecticut Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "40% of federal EITC",
+      "source": {
+        "citation": "Conn. Gen. Stat. 12-704e",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 966",
+        "versionSha256": "a778eff748d97b2dc7e6b5de094171635987713d5ad5caa8e3804b18d6bb0d07"
+      },
+      "notes": "Statute section number taken from the DRS credit schedule family; section text not read. Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.cga.ct.gov/2025/rpt/pdf/2025-R-0093.pdf)."
+    },
+    {
+      "id": "drive.fact_register.connecticut_earned_income_tax_credit_amount_or_percent.ct.v2",
+      "jurisdiction": "CT",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Connecticut Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "40% of federal EITC plus $250 for filers with a qualifying child",
+      "source": {
+        "citation": "Conn. Gen. Stat. 12-704e",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 967",
+        "versionSha256": "bf51685cb5a2f3e8e327bb5284b150046486eec02a3594b19e8923ae2d445198"
+      },
+      "notes": "Statute section number taken from the DRS credit schedule family; section text not read. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.cga.ct.gov/2025/rpt/pdf/2025-R-0093.pdf)."
+    },
+    {
+      "id": "drive.fact_register.delaware_earned_income_tax_credit_amount_or_percent.de",
+      "jurisdiction": "DE",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Delaware Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Choice: 20% nonrefundable, or 4.5% with refundable excess",
+      "source": {
+        "citation": "30 Del. C. 1117",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 968",
+        "versionSha256": "83f37f3f3c75f06de579b6d3da30448fadf16898c51aae5204b0945483c77086"
+      },
+      "notes": "Refundability: Nonrefundable 20% option; 4.5% option refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://delcode.delaware.gov/title30/c011/sc02/index.html)."
+    },
+    {
+      "id": "drive.fact_register.district_of_columbia_earned_income_tax_credit_amount_or_percent.dc",
+      "jurisdiction": "DC",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "District of Columbia Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "85% of federal EITC with qualifying child; childless own formula",
+      "source": {
+        "citation": "D.C. Code 47-1806.04(f)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 969",
+        "versionSha256": "857a2891936d033f33e9d43a9e72274ada066245d4108ea75d0d5876a405bae3"
+      },
+      "notes": "Leads disagree: IRS (Nov 2025) 70 percent, Tax Policy Center 100 percent. Statute text governs. Refundability: Refundable (IRS and NCSL leads). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://code.dccouncil.gov/us/dc/council/code/sections/47-1806.04)."
+    },
+    {
+      "id": "drive.fact_register.district_of_columbia_earned_income_tax_credit_amount_or_percent.dc.v2",
+      "jurisdiction": "DC",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "District of Columbia Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "85% of federal EITC with qualifying child (100% after tax year 2028)",
+      "source": {
+        "citation": "D.C. Code 47-1806.04(f)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 970",
+        "versionSha256": "6a8b05dece322b2999389acbd0c5ff19521e0fd75ec09f5c90c93d97519759f9"
+      },
+      "notes": "Leads disagree: IRS (Nov 2025) 70 percent, Tax Policy Center 100 percent. Statute text governs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://code.dccouncil.gov/us/dc/council/code/sections/47-1806.04)."
+    },
+    {
+      "id": "drive.fact_register.hawaii_earned_income_tax_credit_amount_or_percent.hi",
+      "jurisdiction": "HI",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Hawaii Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "40% of federal EITC",
+      "source": {
+        "citation": "Haw. Rev. Stat. 235-55.75",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 971",
+        "versionSha256": "f40d569b53117b061a267b92770790325a5f017cf975030161bdfa612bad0930"
+      },
+      "notes": "Refundability: Refundable and permanent from TY2023. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://files.hawaii.gov/tax/stats/stats/act107_2017/act107_earnedincome_txcredit_2024.pdf)."
+    },
+    {
+      "id": "drive.fact_register.illinois_earned_income_tax_credit_amount_or_percent.il",
+      "jurisdiction": "IL",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Illinois Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "20% of federal EITC (lead)",
+      "source": {
+        "citation": "35 ILCS 5/212",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 972",
+        "versionSha256": "db5a6159827f7cb507932eefbe4d91d312df07de7b54686ac926b4a5233b0dda"
+      },
+      "notes": "Child Tax Credit for TY2025 is 40% of the Illinois EITC for filers with a child under 12 (revenue page). Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://tax.illinois.gov/programs/eic.html)."
+    },
+    {
+      "id": "drive.fact_register.illinois_child_tax_credit_amount_or_percent.il",
+      "jurisdiction": "IL",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Illinois Child Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "40% of Illinois EITC (child under 12)",
+      "source": {
+        "citation": "35 ILCS 5/212",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 973",
+        "versionSha256": "90fdd04d799d689088c408d1c43ca733600392bbb9c870ebc2106fc3d600c1de"
+      },
+      "notes": "Refundability: Refundable (IL credits page). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://tax.illinois.gov/individuals/credits/child-tax-credit.html)."
+    },
+    {
+      "id": "drive.fact_register.indiana_earned_income_credit_amount_or_percent.in",
+      "jurisdiction": "IN",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Indiana Earned Income Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "10% of federal EITC",
+      "source": {
+        "citation": "Ind. Code 6-3.1-21",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 974",
+        "versionSha256": "d736b47df7942a00406771e990566d2eacff6985c5bd52903d387a410025f9dd"
+      },
+      "notes": "Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://secure.in.gov/dor/files/ib92.pdf)."
+    },
+    {
+      "id": "drive.fact_register.iowa_earned_income_tax_credit_amount_or_percent.ia",
+      "jurisdiction": "IA",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Iowa Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "15% of federal EITC",
+      "source": {
+        "citation": "Iowa Code 422.12B",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 975",
+        "versionSha256": "796d9bc4726671543395eda6b2c124947d1d21820be846320f2c2bd18fbf7da8"
+      },
+      "notes": "Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.legis.iowa.gov/docs/code/422.12B.pdf)."
+    },
+    {
+      "id": "drive.fact_register.kansas_earned_income_tax_credit_amount_or_percent.ks",
+      "jurisdiction": "KS",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Kansas Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "17% of federal EITC",
+      "source": {
+        "citation": "K.S.A. 79-32,205",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 976",
+        "versionSha256": "c6314a1194f2f73ac0d6a23ce6e23d8ccbdf470384f01e07b03dac4f619d3e3d"
+      },
+      "notes": "Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.ksrevisor.gov/statutes/chapters/ch79/079_032_0205.html)."
+    },
+    {
+      "id": "drive.fact_register.louisiana_earned_income_tax_credit_amount_or_percent.la",
+      "jurisdiction": "LA",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Louisiana Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "5% of federal EITC",
+      "source": {
+        "citation": "La. R.S. 47:297.8",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 977",
+        "versionSha256": "e76eb26aafc22c12bea1dc82048d6753fa15cab583b402b05daec5fa88d911b2"
+      },
+      "notes": "Refundability: Refundable (excess is an overpayment). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.legis.la.gov/legis/Law.aspx?d=453085)."
+    },
+    {
+      "id": "drive.fact_register.louisiana_earned_income_tax_credit_amount_or_percent.la.v2",
+      "jurisdiction": "LA",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Louisiana Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "5% of federal EITC (through TY2030; 3.5% after)",
+      "source": {
+        "citation": "La. R.S. 47:297.8",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 978",
+        "versionSha256": "9beb3ed282c9680ec17f8affe55a4aaffbc430d543f0f25046da5cf5d5688151"
+      },
+      "notes": "Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.legis.la.gov/legis/Law.aspx?d=453085)."
+    },
+    {
+      "id": "drive.fact_register.maine_earned_income_credit_amount_or_percent.me",
+      "jurisdiction": "ME",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Maine Earned Income Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "25% of federal EITC (50% with no qualifying child)",
+      "source": {
+        "citation": "36 M.R.S. 5219-S",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 979",
+        "versionSha256": "9087b03e8a9e9b7e7a1a38a1c2ba7fbb0e4a72675740e996c81ab0ceaa3eaa16"
+      },
+      "notes": "Refundability: Refundable for residents and part-year residents. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://legislature.maine.gov/statutes/36/title36sec5219-S.html)."
+    },
+    {
+      "id": "drive.fact_register.maryland_earned_income_credit_amount_or_percent.md",
+      "jurisdiction": "MD",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Maryland Earned Income Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "50% of federal EITC against tax; refund of up to 45% of federal EITC; childless 100%",
+      "source": {
+        "citation": "Md. Code, Tax-Gen. 10-704",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 980",
+        "versionSha256": "b8d09dba80466cd4eed20bad9c9c7b81fc97eada4e6ecfd9ce0fb4da8624b1f4"
+      },
+      "notes": "Counties may add a local credit. Refundability: Refundable (45% refund rate; childless refundable). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-704&enactments=false)."
+    },
+    {
+      "id": "drive.fact_register.massachusetts_earned_income_credit_amount_or_percent.ma",
+      "jurisdiction": "MA",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Massachusetts Earned Income Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "40% of federal EITC",
+      "source": {
+        "citation": "M.G.L. c. 62, 6(h)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 981",
+        "versionSha256": "31a9ab14f1078f82db8338b50b6852bb5dba84b52336eaa051b1c221ba6e9733"
+      },
+      "notes": "Refundability from IRS list, not read in the statute excerpt. Refundability: Refundable (IRS lead). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section6)."
+    },
+    {
+      "id": "drive.fact_register.massachusetts_child_and_family_tax_credit_amount_or_percent.ma",
+      "jurisdiction": "MA",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Massachusetts Child and Family Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "$440 per eligible dependent (TY2024 and later)",
+      "source": {
+        "citation": "M.G.L. c. 62, 6(x)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 982",
+        "versionSha256": "256dcf62cba6607386a84566e0a34da464327a7d8879e701c9f0c73573231ac3"
+      },
+      "notes": "Statute subsection not confirmed. Refundability: Refundable (state page lists refund process). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.mass.gov/info-details/massachusetts-child-and-family-tax-credit)."
+    },
+    {
+      "id": "drive.fact_register.massachusetts_child_and_family_tax_credit_amount_or_percent.ma.v2",
+      "jurisdiction": "MA",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Massachusetts Child and Family Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "$440 per eligible dependent",
+      "source": {
+        "citation": "M.G.L. c. 62, 6(x)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 983",
+        "versionSha256": "52187b7a5a0c364f89a75c2c5c5fd3aaa9a33702464d1a67211747f4bce03f12"
+      },
+      "notes": "Statute subsection not confirmed. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.mass.gov/info-details/massachusetts-child-and-family-tax-credit)."
+    },
+    {
+      "id": "drive.fact_register.michigan_earned_income_tax_credit_for_working_families_amount_or_perce.mi",
+      "jurisdiction": "MI",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Michigan Earned Income Tax Credit for Working Families: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "30% of federal EITC",
+      "source": {
+        "citation": "MCL 206.272",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 984",
+        "versionSha256": "eaef19e604efaded4e1152cc66b0604fe36f3babb8b447671b2fb13970f55742"
+      },
+      "notes": "Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-272)."
+    },
+    {
+      "id": "drive.fact_register.minnesota_working_family_credit_amount_or_percent.mn",
+      "jurisdiction": "MN",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Minnesota Working Family Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "4% of first $9,480 of earned income, maximum $379",
+      "source": {
+        "citation": "Minn. Stat. 290.0671",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 985",
+        "versionSha256": "b9457784647b0ed74ea608015e1fb18511d477001e2170378a2e8877cf66fdba"
+      },
+      "notes": "Maximum amounts from the Department of Revenue schedule M1CWFC (TY2025) and House Research (May 2026). Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.revisor.mn.gov/statutes/cite/290.0671)."
+    },
+    {
+      "id": "drive.fact_register.minnesota_working_family_credit_amount_or_percent.mn.v2",
+      "jurisdiction": "MN",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Minnesota Working Family Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "4% of first $9,690 of earned income, maximum $388 (House Research, indexed)",
+      "source": {
+        "citation": "Minn. Stat. 290.0671",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 986",
+        "versionSha256": "2043cb9d74a9148198266c5d1341794379c6ae09b82ab45994a33bce1a90e4b9"
+      },
+      "notes": "Maximum amounts from the Department of Revenue schedule M1CWFC (TY2025) and House Research (May 2026). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.revisor.mn.gov/statutes/cite/290.0671)."
+    },
+    {
+      "id": "drive.fact_register.minnesota_child_tax_credit_amount_or_percent.mn",
+      "jurisdiction": "MN",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Minnesota Child Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "$1,750 per child under 18",
+      "source": {
+        "citation": "Minn. Stat. 290.0661",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 987",
+        "versionSha256": "7b1c48f1471f9006c8b5632a62dfbf9b7c4a7b57b54eb00b036e9106b368417e"
+      },
+      "notes": "Statute section from the Working Family Credit statute cross-reference. Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.revenue.state.mn.us/child-tax-credit)."
+    },
+    {
+      "id": "drive.fact_register.minnesota_child_tax_credit_amount_or_percent.mn.v2",
+      "jurisdiction": "MN",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Minnesota Child Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "$1,750 per child, indexed from TY2026",
+      "source": {
+        "citation": "Minn. Stat. 290.0661",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 988",
+        "versionSha256": "f0955eb3cf4ba6e4166f9a2d675565cefc3b83752375be2c0af303e79be4cf82"
+      },
+      "notes": "Statute section from the Working Family Credit statute cross-reference. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.revenue.state.mn.us/child-tax-credit)."
+    },
+    {
+      "id": "drive.fact_register.missouri_working_family_tax_credit_amount_or_percent.mo",
+      "jurisdiction": "MO",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Missouri Working Family Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "20% of federal EITC (TY2024 and after)",
+      "source": {
+        "citation": "RSMo 143.177",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 989",
+        "versionSha256": "9d4ed9787e026f61adf6b809e0fe17c4a54b7a1f1eb99b2fa50f7ad79df4f816"
+      },
+      "notes": "Statute caps the percentage at 20; refundability not read in the fetched text. Refundability: Not refundable (Tax Policy Center lead). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://revisor.mo.gov/main/OneSection.aspx?section=143.177)."
+    },
+    {
+      "id": "drive.fact_register.missouri_working_family_tax_credit_amount_or_percent.mo.v2",
+      "jurisdiction": "MO",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Missouri Working Family Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "20% of federal EITC",
+      "source": {
+        "citation": "RSMo 143.177",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 990",
+        "versionSha256": "f6ab1fec2cd97fb2ade31a3ed50719a6307de50f044dda77b9e61cf350a62a67"
+      },
+      "notes": "Statute caps the percentage at 20; refundability not read in the fetched text. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://revisor.mo.gov/main/OneSection.aspx?section=143.177)."
+    },
+    {
+      "id": "drive.fact_register.montana_earned_income_tax_credit_amount_or_percent.mt",
+      "jurisdiction": "MT",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Montana Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "10% of federal EITC",
+      "source": {
+        "citation": "Mont. Code Ann. 15-30-2318",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 991",
+        "versionSha256": "7be5326ef883f9f038a8b6f8b8b51e91209120ad668c218e920a26a26d18c115"
+      },
+      "notes": "Revenue page still shows 10 percent; Tax Policy Center says 20 percent applies from TY2026. Effective date of Ch. 227 not read. Refundability: Refundable (subsection 4). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://leg.mt.gov/bills/mca/title_0150/chapter_0300/part_0230/section_0180/0150-0300-0230-0180.html)."
+    },
+    {
+      "id": "drive.fact_register.montana_earned_income_tax_credit_amount_or_percent.mt.v2",
+      "jurisdiction": "MT",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Montana Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "20% of federal EITC",
+      "source": {
+        "citation": "Mont. Code Ann. 15-30-2318",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 992",
+        "versionSha256": "4e0f3cf73f48e62ef1546238c83f00ee1e379fd5902aca74bc193687bee473db"
+      },
+      "notes": "Revenue page still shows 10 percent; Tax Policy Center says 20 percent applies from TY2026. Effective date of Ch. 227 not read. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://leg.mt.gov/bills/mca/title_0150/chapter_0300/part_0230/section_0180/0150-0300-0230-0180.html)."
+    },
+    {
+      "id": "drive.fact_register.nebraska_earned_income_credit_amount_or_percent.ne",
+      "jurisdiction": "NE",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Nebraska Earned Income Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "10% of federal EITC",
+      "source": {
+        "citation": "Neb. Rev. Stat. 77-2715.07",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 993",
+        "versionSha256": "f831034a9c4331f35866922392c69a6ea026c6c0b8c47d556c20c3d8dd323626"
+      },
+      "notes": "Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://nebraskalegislature.gov/laws/statutes.php?statute=77-2715.07)."
+    },
+    {
+      "id": "drive.fact_register.new_jersey_earned_income_tax_credit_amount_or_percent.nj",
+      "jurisdiction": "NJ",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "New Jersey Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "40% of federal EITC",
+      "source": {
+        "citation": "N.J.S.A. 54A:4-7",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 994",
+        "versionSha256": "97f72b5e53dd36d1451d1eb55e371887d67ddff4c0067e388b88440f6fb1092b"
+      },
+      "notes": "Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.nj.gov/treasury/taxation/eitc/eitcinfo.shtml)."
+    },
+    {
+      "id": "drive.fact_register.new_jersey_child_tax_credit_amount_or_percent.nj",
+      "jurisdiction": "NJ",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "New Jersey Child Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Up to $1,000 per child age 5 or younger",
+      "source": {
+        "citation": "not confirmed",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 995",
+        "versionSha256": "a738e79df0b39fbda1737c1bf82002c7fd045f253e1bf1b94c6e9b7f3a64b73b"
+      },
+      "notes": "Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.nj.gov/treasury/taxation/individuals/childtaxcredit.shtml)."
+    },
+    {
+      "id": "drive.fact_register.new_mexico_working_families_tax_credit_amount_or_percent.nm",
+      "jurisdiction": "NM",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "New Mexico Working Families Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "25% of federal EITC",
+      "source": {
+        "citation": "NMSA 7-2-18.15",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 996",
+        "versionSha256": "824d964f748f78f03518eb2e6059054b465edada5701a92e407d3cc33a46f6bb"
+      },
+      "notes": "HB 296 would raise it to 50 percent; enactment not confirmed. Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.nmlegis.gov/Sessions/26%20Regular/bills/house/HB0296.HTML)."
+    },
+    {
+      "id": "drive.fact_register.new_york_state_earned_income_credit_amount_or_percent.ny",
+      "jurisdiction": "NY",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "New York State Earned Income Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "30% of federal EITC (less household credit)",
+      "source": {
+        "citation": "N.Y. Tax Law 606(d)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 997",
+        "versionSha256": "ab98c1d93e5daad239321927bf9b6f5abe03a1d4396ef2a7475bf5a1e4e71fe8"
+      },
+      "notes": "Refundability: Refundable for full-year residents. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.tax.ny.gov/pit/credits/earned_income_credit.htm)."
+    },
+    {
+      "id": "drive.fact_register.new_york_state_earned_income_credit_amount_or_percent.ny.v2",
+      "jurisdiction": "NY",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "New York State Earned Income Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "30% of federal EITC",
+      "source": {
+        "citation": "N.Y. Tax Law 606(d)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 998",
+        "versionSha256": "08e7a38995b2efded3fc3307808ac773579cb54ec1f765fc2741115f01269529"
+      },
+      "notes": "Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.tax.ny.gov/pit/credits/earned_income_credit.htm)."
+    },
+    {
+      "id": "drive.fact_register.empire_state_child_credit_amount_or_percent.ny",
+      "jurisdiction": "NY",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Empire State Child Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "$1,000 per child under 4; $330 per child 4-16",
+      "source": {
+        "citation": "N.Y. Tax Law 606(c-1)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 999",
+        "versionSha256": "40ce0a345fdb4d3730d1c9bf90d3bc825854bbb25d732b71be51f2bac276a74b"
+      },
+      "notes": "Statute subsection not confirmed. Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.tax.ny.gov/pit/credits/empire_state_child_credit.htm)."
+    },
+    {
+      "id": "drive.fact_register.empire_state_child_credit_amount_or_percent.ny.v2",
+      "jurisdiction": "NY",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Empire State Child Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "$1,000 per child under 4; $500 per child 4-16",
+      "source": {
+        "citation": "N.Y. Tax Law 606(c-1)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1000",
+        "versionSha256": "da4ad02666ef578a2ac66f3146d6b37364847933cafa4473cfe7a82d0701e93e"
+      },
+      "notes": "Statute subsection not confirmed. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.tax.ny.gov/pit/credits/empire_state_child_credit.htm)."
+    },
+    {
+      "id": "drive.fact_register.new_york_city_earned_income_credit_amount_or_percent.nyc",
+      "jurisdiction": "NYC",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "New York City Earned Income Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "10% to 30% of federal EITC by NY AGI",
+      "source": {
+        "citation": "not confirmed (claimed on Form IT-215 under N.Y. Tax Law 606(d))",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1001",
+        "versionSha256": "f2c0c5933e309fc0138463a446031221661561e7ffeed6d003f82fcd20936581"
+      },
+      "notes": "Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.tax.ny.gov/pit/credits/new_york_city_credits.htm)."
+    },
+    {
+      "id": "drive.fact_register.ohio_earned_income_tax_credit_amount_or_percent.oh",
+      "jurisdiction": "OH",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Ohio Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "30% of federal EITC",
+      "source": {
+        "citation": "Ohio Rev. Code 5747.71",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1002",
+        "versionSha256": "188ac3aa9ef7506a4041ed7e7e2583b26a1b960430571de30373ac7fa4c58b6a"
+      },
+      "notes": "S.B. 190 (2025) fiscal note describes a proposed refundable 9-12 percent option; enactment not confirmed. Refundability: Nonrefundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://codes.ohio.gov/ohio-revised-code/section-5747.71)."
+    },
+    {
+      "id": "drive.fact_register.oklahoma_earned_income_credit_amount_or_percent.ok",
+      "jurisdiction": "OK",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Oklahoma Earned Income Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "5% of federal EITC (lead)",
+      "source": {
+        "citation": "not confirmed",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1003",
+        "versionSha256": "bf95a8a2571709f7475633d544aa90926ce76e6c13a7a766440e0acdac346c85"
+      },
+      "notes": "Refundability: Refundable (lead). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://oklahoma.gov/tax.html)."
+    },
+    {
+      "id": "drive.fact_register.oregon_earned_income_credit_amount_or_percent.or",
+      "jurisdiction": "OR",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Oregon Earned Income Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "9% of federal EITC (12% with child under 3)",
+      "source": {
+        "citation": "ORS 315.266",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1004",
+        "versionSha256": "3679e9fb9f89d99388d0f78af0eda75b55dfd896a683531cbdd274e1c3573a91"
+      },
+      "notes": "2026 increase to 14/17 percent not confirmed in the fetched statute. Refundability: Refundable (IRS lead). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.oregonlegislature.gov/bills_laws/ors/ors315.html)."
+    },
+    {
+      "id": "drive.fact_register.oregon_earned_income_credit_amount_or_percent.or.v2",
+      "jurisdiction": "OR",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Oregon Earned Income Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "9% / 12% in statute read; Tax Policy Center lead says 14% / 17% for 2026",
+      "source": {
+        "citation": "ORS 315.266",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1005",
+        "versionSha256": "c99287d1adc77bf4804731f644312c05f21d84fb4c0ded698874d5b77c5387c4"
+      },
+      "notes": "2026 increase to 14/17 percent not confirmed in the fetched statute. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.oregonlegislature.gov/bills_laws/ors/ors315.html)."
+    },
+    {
+      "id": "drive.fact_register.oregon_kids_credit_amount_or_percent.or",
+      "jurisdiction": "OR",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Oregon Kids Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "$1,050 per child (AGI $26,550 or less)",
+      "source": {
+        "citation": "not confirmed",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1006",
+        "versionSha256": "24c072ea16e540efd1f5654fed8983d50b97acf648e375e6fbca4bb39dbc61d0"
+      },
+      "notes": "Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.oregon.gov/dor/programs/individuals/pages/credits.aspx)."
+    },
+    {
+      "id": "drive.fact_register.working_pennsylvanians_tax_credit_amount_or_percent.pa",
+      "jurisdiction": "PA",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Working Pennsylvanians Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "10% of federal EITC, maximum $805 (first claimed TY2025, filing season 2026)",
+      "source": {
+        "citation": "2025-26 budget (signed Nov. 12, 2025); Tax Reform Code section not confirmed",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1007",
+        "versionSha256": "ff62bd7ad9c07b2a928610b4738ff8e55953e4442205c5ed0c269aa088c40e36"
+      },
+      "notes": "Pennsylvania had no state EITC before this credit. Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/working-pennsylvanians-tax-credit)."
+    },
+    {
+      "id": "drive.fact_register.working_pennsylvanians_tax_credit_amount_or_percent.pa.v2",
+      "jurisdiction": "PA",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Working Pennsylvanians Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "10% of federal EITC",
+      "source": {
+        "citation": "2025-26 budget (signed Nov. 12, 2025); Tax Reform Code section not confirmed",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1008",
+        "versionSha256": "41f4ba7917fa25185d6a1bdeb1d6c610d7eccb5180acf4485fe962a279eabc02"
+      },
+      "notes": "Pennsylvania had no state EITC before this credit. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/working-pennsylvanians-tax-credit)."
+    },
+    {
+      "id": "drive.fact_register.rhode_island_earned_income_credit_amount_or_percent.ri",
+      "jurisdiction": "RI",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Rhode Island Earned Income Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "16% of federal EITC",
+      "source": {
+        "citation": "R.I. Gen. Laws 44-30-2.6(c)(3)(N)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1009",
+        "versionSha256": "2a50b140e9315c3f2c8d250fe76719719e785500f49c7b867d96b4a51bcba885"
+      },
+      "notes": "Division of Taxation 2026 legislative summary lists changes to section 44-30-2.6 effective 2027; not read in detail. Refundability: Refundable portion (IRS lead). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://webserver.rilegislature.gov/BillText/BillText26/HouseText26/H7805.htm)."
+    },
+    {
+      "id": "drive.fact_register.rhode_island_earned_income_credit_amount_or_percent.ri.v2",
+      "jurisdiction": "RI",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Rhode Island Earned Income Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "16% of federal EITC (2026 session changes effective 2027 not read)",
+      "source": {
+        "citation": "R.I. Gen. Laws 44-30-2.6(c)(3)(N)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1010",
+        "versionSha256": "3de9109f90efc3d50c129603bbbc2de97ffa47640eed979e79830ac6b1e4d06c"
+      },
+      "notes": "Division of Taxation 2026 legislative summary lists changes to section 44-30-2.6 effective 2027; not read in detail. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://webserver.rilegislature.gov/BillText/BillText26/HouseText26/H7805.htm)."
+    },
+    {
+      "id": "drive.fact_register.south_carolina_earned_income_credit_amount_or_percent.sc",
+      "jurisdiction": "SC",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "South Carolina Earned Income Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "125% of federal EITC",
+      "source": {
+        "citation": "S.C. Code 12-6-3632",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1011",
+        "versionSha256": "931ad32b0a61dd0799cc15185433aae0bd270f4c5708c9a184128ced09c47b3c"
+      },
+      "notes": "Refundability: Nonrefundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://dor.sc.gov/sites/dor/files/Documents/Policy%20Manuals/Legislative%20Update%20for%202020.pdf)."
+    },
+    {
+      "id": "drive.fact_register.utah_earned_income_tax_credit_amount_or_percent.ut",
+      "jurisdiction": "UT",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Utah Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "20% of federal EITC",
+      "source": {
+        "citation": "Utah Code 59-10-1044 (per TC-40 instructions)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1012",
+        "versionSha256": "168a6d9d6f9d5b20bff654d683e18c93daf004b2a696bfacde05f4ef207d6ba6"
+      },
+      "notes": "Section number conflicts with the 2022 enrolled bill that enacted 59-10-1044 as a pass-through entity credit; verify. Refundability: Nonrefundable (Tax Policy Center lead). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://taxsim.nber.org/historical_state_tax_forms/UT/2024/tc-40inst.pdf)."
+    },
+    {
+      "id": "drive.fact_register.vermont_earned_income_tax_credit_amount_or_percent.vt",
+      "jurisdiction": "VT",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Vermont Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "38% (qualifying children); 100% (no qualifying children, expansion for TY2025)",
+      "source": {
+        "citation": "32 V.S.A. 5828b",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1013",
+        "versionSha256": "0a3b9daaacfff93bd0c66936ce0f30b16817026346918e187f614d1886f5c2f8"
+      },
+      "notes": "Refundability: Refundable (IRS lead). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://legislature.vermont.gov/statutes/section/32/151/05828b)."
+    },
+    {
+      "id": "drive.fact_register.vermont_child_tax_credit_amount_or_percent.vt",
+      "jurisdiction": "VT",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Vermont Child Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "up to $1,000 per child under age 6",
+      "source": {
+        "citation": "32 V.S.A. 5830f",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1014",
+        "versionSha256": "0da3e67f7c7795bda518b9ae8782fcee341923b3b8e1f39e9f05ae76894fdeab"
+      },
+      "notes": "Statute section not confirmed. Refundability: Refundable (Vermont release). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://tax.vermont.gov/press-release/commissioner-taxes-announces-vermont-now-accepting-personal-income-tax-returns)."
+    },
+    {
+      "id": "drive.fact_register.virginia_earned_income_tax_credit_amount_or_percent.va",
+      "jurisdiction": "VA",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Virginia Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "20% of federal EITC (refundable)",
+      "source": {
+        "citation": "Va. Code 58.1-339.8(B)(3)(b)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1015",
+        "versionSha256": "4e295f68f9b788bb57093454762e7def92083ad4b17bd91e4e188330925006c1"
+      },
+      "notes": "IRS list (15 percent) is stale. Code section amended by 2025 c.725 and 2026 c.7. Refundability: Refundable (alternative nonrefundable 20% credit). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://law.lis.virginia.gov/vacode/58.1-339.8/)."
+    },
+    {
+      "id": "drive.fact_register.virginia_earned_income_tax_credit_amount_or_percent.va.v2",
+      "jurisdiction": "VA",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Virginia Earned Income Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "20% of federal EITC (refundable; sunsets before Jan. 1, 2027)",
+      "source": {
+        "citation": "Va. Code 58.1-339.8(B)(3)(b)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1016",
+        "versionSha256": "6b7637e64a20a5c84f14c939bad4d4683c2cffd7cf5bf4cd5bf2fc77b59249a1"
+      },
+      "notes": "IRS list (15 percent) is stale. Code section amended by 2025 c.725 and 2026 c.7. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://law.lis.virginia.gov/vacode/58.1-339.8/)."
+    },
+    {
+      "id": "drive.fact_register.working_families_tax_credit_amount_or_percent.wa",
+      "jurisdiction": "WA",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Working Families Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Flat refund $335 / $660 / $995 / $1,330 by 0 / 1 / 2 / 3+ children",
+      "source": {
+        "citation": "RCW 82.08.0206",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1017",
+        "versionSha256": "7533710f1b8727e8fe30e353a45bcae89b12bc3ca85c41eb5e86c198524d6944"
+      },
+      "notes": "TY2025 dollar figures from the Tax Policy Center lead; Washington has no income tax. Refundability: Refundable (remittance of sales tax). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://app.leg.wa.gov/RCW/default.aspx?cite=82.08.0206)."
+    },
+    {
+      "id": "drive.fact_register.working_families_tax_credit_amount_or_percent.wa.v2",
+      "jurisdiction": "WA",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Working Families Tax Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "inflation-adjusted annually",
+      "source": {
+        "citation": "RCW 82.08.0206",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1018",
+        "versionSha256": "d8218207e67c9bf969dc8f21b4103da3bdae87207877c45c997dc1b003860190"
+      },
+      "notes": "TY2025 dollar figures from the Tax Policy Center lead; Washington has no income tax. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://app.leg.wa.gov/RCW/default.aspx?cite=82.08.0206)."
+    },
+    {
+      "id": "drive.fact_register.wisconsin_earned_income_credit_amount_or_percent.wi",
+      "jurisdiction": "WI",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Wisconsin Earned Income Credit: amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "4% / 11% / 34% of federal EITC for 1 / 2 / 3+ children",
+      "source": {
+        "citation": "Wis. Stat. 71.07(9e)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1019",
+        "versionSha256": "25548ee02eaba8f3b6b4cab232b15f179e16f2670bf00a6b06e5a86fb47ab188"
+      },
+      "notes": "No credit for filers without qualifying children. Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.revenue.wi.gov/DOR%20Publications/1114eic.pdf)."
+    },
+    {
+      "id": "drive.fact_register.credito_por_trabajo_earned_income_tax_credit_amount_or_percent.pr",
+      "jurisdiction": "PR",
+      "program": "State and Local Refundable Tax Credits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Credito por Trabajo (Earned Income Tax Credit): amount or percent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Up to $7,774 for 2025 income under $52,623, age 19+",
+      "source": {
+        "citation": "not confirmed",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1020",
+        "versionSha256": "24defcd4b8453c8c95a9bcb2a01b24e05214cb628648537c277f144e6d8f7821"
+      },
+      "notes": "Puerto Rico residents cannot claim the federal EITC; the territorial credit is separate. Refundability: Paid on the return or by check. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://hacienda.pr.gov/credito-por-trabajo-earned-income-tax-credit-o-eitc)."
+    }
+  ]
+}

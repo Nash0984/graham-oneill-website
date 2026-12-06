@@ -1,0 +1,900 @@
+{
+  "ACA Marketplace": {
+    "US": 5
+  },
+  "ACA premium tax credit": {
+    "US": 14
+  },
+  "ACA/PTC": {
+    "US": 9
+  },
+  "Accessibility": {
+    "US": 3
+  },
+  "All Federal benefit programs": {
+    "US": 1
+  },
+  "All Federal programs": {
+    "US": 1
+  },
+  "All programs receiving FTI": {
+    "US": 1
+  },
+  "All public entity programs": {
+    "US": 2
+  },
+  "American Opportunity Tax Credit": {
+    "US": 21
+  },
+  "Basic Health Program": {
+    "US": 2
+  },
+  "CHIP": {
+    "AK": 1,
+    "AL": 1,
+    "AR": 1,
+    "AZ": 2,
+    "CA": 4,
+    "CO": 2,
+    "CT": 1,
+    "DC": 4,
+    "DE": 3,
+    "FL": 1,
+    "GA": 2,
+    "HI": 1,
+    "IA": 1,
+    "ID": 1,
+    "IL": 1,
+    "IN": 2,
+    "KS": 1,
+    "KY": 1,
+    "LA": 1,
+    "MA": 2,
+    "MD": 2,
+    "ME": 1,
+    "MI": 2,
+    "MN": 1,
+    "MO": 1,
+    "MS": 1,
+    "MT": 1,
+    "NC": 2,
+    "ND": 1,
+    "NE": 1,
+    "NH": 1,
+    "NJ": 3,
+    "NM": 4,
+    "NV": 1,
+    "NY": 4,
+    "OH": 1,
+    "OK": 1,
+    "OR": 1,
+    "PA": 5,
+    "PHL": 1,
+    "RI": 1,
+    "SC": 1,
+    "SD": 1,
+    "TN": 2,
+    "TX": 1,
+    "US": 13,
+    "UT": 2,
+    "VA": 2,
+    "VT": 1,
+    "WA": 2,
+    "WI": 1,
+    "WV": 1,
+    "WY": 1
+  },
+  "CSFP": {
+    "US": 6
+  },
+  "Case lifecycle": {
+    "US": 35
+  },
+  "Chicago CityKey": {
+    "CHI": 6
+  },
+  "Chicago Utility Billing Relief": {
+    "CHI": 6
+  },
+  "Chicago emergency aid": {
+    "CHI": 6
+  },
+  "Child Support (IV-D)": {
+    "US": 7
+  },
+  "Child Tax Credit": {
+    "CA": 2,
+    "US": 37
+  },
+  "Child Tax Credit and Credit for Other Dependents": {
+    "US": 6
+  },
+  "Child and Adult Care Food Program": {
+    "US": 6
+  },
+  "Child and Dependent Care Credit": {
+    "US": 6
+  },
+  "Child care assistance (CCDF)": {
+    "AK": 1,
+    "AL": 1,
+    "AR": 1,
+    "AS": 1,
+    "AZ": 5,
+    "CA": 8,
+    "CO": 5,
+    "CT": 1,
+    "DC": 8,
+    "DE": 5,
+    "FL": 4,
+    "GA": 5,
+    "GU": 1,
+    "HI": 1,
+    "IA": 1,
+    "ID": 1,
+    "IL": 4,
+    "IN": 8,
+    "KS": 1,
+    "KY": 1,
+    "LA": 1,
+    "MA": 5,
+    "MD": 9,
+    "ME": 1,
+    "MI": 4,
+    "MN": 1,
+    "MO": 1,
+    "MP": 1,
+    "MS": 1,
+    "MT": 1,
+    "NC": 5,
+    "ND": 1,
+    "NE": 1,
+    "NH": 1,
+    "NJ": 5,
+    "NM": 5,
+    "NV": 1,
+    "NY": 14,
+    "NYC": 2,
+    "OH": 4,
+    "OK": 1,
+    "OR": 1,
+    "PA": 8,
+    "PHL": 2,
+    "PR": 1,
+    "RI": 1,
+    "SC": 1,
+    "SD": 1,
+    "TN": 5,
+    "TX": 4,
+    "US": 31,
+    "UT": 8,
+    "VA": 8,
+    "VI": 1,
+    "VT": 1,
+    "WA": 5,
+    "WI": 1,
+    "WV": 1,
+    "WY": 1
+  },
+  "Colorado public benefits": {
+    "US": 1
+  },
+  "Community Eligibility Provision": {
+    "US": 3
+  },
+  "Cook County disability exemption": {
+    "CHI": 3,
+    "COOK": 3
+  },
+  "Cook County homeowner exemption": {
+    "CHI": 3,
+    "COOK": 3
+  },
+  "Cook County senior exemption": {
+    "CHI": 3,
+    "COOK": 5
+  },
+  "Cook County senior freeze": {
+    "CHI": 3,
+    "COOK": 6
+  },
+  "Cross-program enrollment": {
+    "AK": 1,
+    "CA": 1,
+    "DC": 1,
+    "HI": 1,
+    "MI": 1,
+    "PA": 1,
+    "US": 43,
+    "UT": 1,
+    "VA": 1
+  },
+  "Dependent Care Flexible Spending Arrangement": {
+    "US": 2
+  },
+  "EITC, CTC, AOTC, adoption credit": {
+    "US": 1
+  },
+  "Earned Income Tax Credit": {
+    "CA": 27,
+    "CO": 4,
+    "CT": 4,
+    "DC": 7,
+    "DE": 4,
+    "HI": 4,
+    "IA": 4,
+    "IL": 4,
+    "IN": 7,
+    "KS": 4,
+    "KY": 2,
+    "LA": 4,
+    "MA": 4,
+    "MD": 7,
+    "ME": 4,
+    "MI": 7,
+    "MN": 4,
+    "MO": 4,
+    "MT": 4,
+    "NE": 4,
+    "NJ": 5,
+    "NM": 7,
+    "NY": 5,
+    "OH": 4,
+    "OK": 4,
+    "OR": 4,
+    "PA": 7,
+    "RI": 4,
+    "SC": 4,
+    "US": 301,
+    "UT": 5,
+    "VA": 7,
+    "VT": 4,
+    "WA": 4,
+    "WI": 4
+  },
+  "Emergency Medicaid for Non-Qualified Immigrants": {
+    "US": 3
+  },
+  "Emergency rental and utility shutoff protections": {
+    "US": 1
+  },
+  "FDPIR": {
+    "AK": 1,
+    "US": 3
+  },
+  "FEMA Individuals and Households Program": {
+    "US": 7
+  },
+  "Fair hearings": {
+    "CA": 1,
+    "DC": 1,
+    "FL": 1,
+    "IL": 1,
+    "IN": 1,
+    "MD": 1,
+    "ME": 1,
+    "MI": 1,
+    "NM": 1,
+    "NY": 1,
+    "OH": 1,
+    "PA": 1,
+    "PHL": 1,
+    "TX": 1,
+    "US": 1,
+    "UT": 1,
+    "VA": 1
+  },
+  "Federal Poverty Guidelines (used by Medicaid, CHIP, MSP, LIS, Marketplace)": {
+    "US": 6
+  },
+  "Federal agency AI use": {
+    "US": 1
+  },
+  "Federal poverty guidelines": {
+    "US": 34
+  },
+  "Foster Care and Adoption Assistance (IV-E)": {
+    "AK": 1,
+    "AL": 1,
+    "AR": 1,
+    "AS": 1,
+    "AZ": 1,
+    "CA": 1,
+    "CO": 1,
+    "CT": 1,
+    "DC": 1,
+    "DE": 1,
+    "FL": 1,
+    "GA": 1,
+    "GU": 1,
+    "HI": 1,
+    "IA": 1,
+    "ID": 1,
+    "IL": 1,
+    "IN": 1,
+    "KS": 1,
+    "KY": 1,
+    "LA": 1,
+    "MA": 1,
+    "MD": 1,
+    "ME": 1,
+    "MI": 1,
+    "MN": 1,
+    "MO": 1,
+    "MP": 1,
+    "MS": 1,
+    "MT": 1,
+    "NC": 1,
+    "ND": 1,
+    "NE": 1,
+    "NH": 1,
+    "NJ": 1,
+    "NM": 1,
+    "NV": 1,
+    "NY": 1,
+    "OH": 1,
+    "OK": 1,
+    "OR": 1,
+    "PA": 1,
+    "PR": 1,
+    "RI": 1,
+    "SC": 1,
+    "SD": 1,
+    "TN": 1,
+    "TX": 1,
+    "US": 4,
+    "UT": 1,
+    "VA": 1,
+    "VI": 1,
+    "VT": 1,
+    "WA": 1,
+    "WI": 1,
+    "WV": 1,
+    "WY": 1
+  },
+  "General Assistance": {
+    "US": 1
+  },
+  "HHS-funded programs": {
+    "US": 1
+  },
+  "HUD Housing Choice Voucher": {
+    "US": 7
+  },
+  "HUD Public Housing": {
+    "US": 3
+  },
+  "HUD homeless assistance and HOME (McKinney-Vento, ESG, CoC, HOME)": {
+    "US": 5
+  },
+  "HUD project-based Section 8, Section 202 and Section 811": {
+    "US": 2
+  },
+  "HUD rental assistance (all programs: shared income, rent and eligibility rules)": {
+    "US": 17
+  },
+  "Head Start and Early Head Start": {
+    "US": 8
+  },
+  "IDEA Part C Early Intervention": {
+    "US": 3
+  },
+  "LIHEAP": {
+    "AK": 4,
+    "AL": 4,
+    "AR": 4,
+    "AZ": 5,
+    "CA": 11,
+    "CO": 7,
+    "CT": 5,
+    "DC": 10,
+    "DE": 5,
+    "FL": 7,
+    "GA": 5,
+    "HI": 4,
+    "IA": 4,
+    "ID": 4,
+    "IL": 9,
+    "IN": 11,
+    "KS": 4,
+    "KY": 4,
+    "LA": 4,
+    "MA": 6,
+    "MD": 18,
+    "ME": 5,
+    "MI": 12,
+    "MN": 5,
+    "MO": 4,
+    "MS": 4,
+    "MT": 4,
+    "NC": 5,
+    "ND": 4,
+    "NE": 4,
+    "NH": 5,
+    "NJ": 7,
+    "NM": 8,
+    "NV": 4,
+    "NY": 8,
+    "NYC": 4,
+    "OH": 9,
+    "OK": 4,
+    "OR": 5,
+    "PA": 16,
+    "PHL": 2,
+    "PR": 2,
+    "RI": 5,
+    "SC": 4,
+    "SD": 4,
+    "TN": 7,
+    "TX": 7,
+    "US": 55,
+    "UT": 12,
+    "VA": 13,
+    "VT": 5,
+    "WA": 5,
+    "WI": 4,
+    "WV": 4,
+    "WY": 4
+  },
+  "Lifeline": {
+    "US": 27
+  },
+  "Lifetime Learning Credit": {
+    "US": 16
+  },
+  "Medicaid": {
+    "AK": 17,
+    "AL": 7,
+    "AR": 5,
+    "AS": 3,
+    "AZ": 10,
+    "CA": 22,
+    "CO": 10,
+    "CT": 5,
+    "DC": 23,
+    "DE": 10,
+    "FL": 7,
+    "GA": 10,
+    "GU": 3,
+    "HI": 17,
+    "IA": 5,
+    "ID": 7,
+    "IL": 6,
+    "IN": 14,
+    "KS": 5,
+    "KY": 7,
+    "LA": 7,
+    "MA": 10,
+    "MD": 17,
+    "ME": 9,
+    "MI": 22,
+    "MN": 7,
+    "MO": 7,
+    "MP": 3,
+    "MS": 5,
+    "MT": 9,
+    "NC": 10,
+    "ND": 9,
+    "NE": 5,
+    "NH": 9,
+    "NJ": 10,
+    "NM": 12,
+    "NV": 5,
+    "NY": 5,
+    "NYC": 1,
+    "OH": 7,
+    "OK": 5,
+    "OR": 7,
+    "PA": 22,
+    "PR": 3,
+    "RI": 9,
+    "SC": 7,
+    "SD": 9,
+    "TN": 10,
+    "TX": 59,
+    "US": 152,
+    "UT": 22,
+    "VA": 20,
+    "VI": 3,
+    "VT": 9,
+    "WA": 10,
+    "WI": 7,
+    "WV": 7,
+    "WY": 9
+  },
+  "Medicaid, TANF, SNAP": {
+    "US": 1
+  },
+  "Medicare": {
+    "US": 1
+  },
+  "Medicare Eligibility and Enrollment": {
+    "US": 13
+  },
+  "Medicare Savings Programs": {
+    "US": 8
+  },
+  "National School Lunch Program": {
+    "US": 15
+  },
+  "Notices": {
+    "US": 23
+  },
+  "Part D Low-Income Subsidy": {
+    "US": 7
+  },
+  "Philadelphia Basic Systems Repair Program": {
+    "PHL": 14
+  },
+  "Philadelphia City ID": {
+    "PHL": 3
+  },
+  "Philadelphia City Program": {
+    "US": 5
+  },
+  "Philadelphia Homestead Exemption": {
+    "PHL": 3
+  },
+  "Philadelphia Longtime Owner Occupants Program": {
+    "PHL": 7
+  },
+  "Philadelphia SPLASH utility assistance": {
+    "PHL": 4
+  },
+  "Philadelphia Utility Emergency Services Fund": {
+    "PHL": 3
+  },
+  "Philadelphia property tax freeze": {
+    "PHL": 4
+  },
+  "Philadelphia wage tax refund": {
+    "PHL": 4
+  },
+  "Policy parameters": {
+    "CA": 4,
+    "DC": 4,
+    "NM": 4,
+    "NY": 4,
+    "NYC": 34,
+    "PA": 22,
+    "PHL": 41,
+    "PR": 6,
+    "TX": 3,
+    "US": 119,
+    "VA": 16
+  },
+  "Policy snapshot": {
+    "US": 37
+  },
+  "Refugee Cash and Medical Assistance": {
+    "US": 4
+  },
+  "Regulatory constants": {
+    "US": 19
+  },
+  "SFMNP": {
+    "US": 3
+  },
+  "SHIP": {
+    "US": 1
+  },
+  "SNAP": {
+    "AK": 21,
+    "AL": 19,
+    "AR": 17,
+    "AS": 5,
+    "AZ": 30,
+    "CA": 42,
+    "CO": 26,
+    "CT": 15,
+    "DC": 30,
+    "DE": 19,
+    "FL": 26,
+    "GA": 25,
+    "GU": 15,
+    "HI": 17,
+    "IA": 13,
+    "ID": 16,
+    "IL": 28,
+    "IN": 32,
+    "KS": 15,
+    "KY": 22,
+    "LA": 20,
+    "MA": 27,
+    "MD": 48,
+    "ME": 21,
+    "MI": 44,
+    "MN": 23,
+    "MO": 22,
+    "MP": 5,
+    "MS": 12,
+    "MT": 18,
+    "NC": 29,
+    "ND": 14,
+    "NE": 14,
+    "NH": 19,
+    "NJ": 23,
+    "NM": 30,
+    "NV": 12,
+    "NY": 41,
+    "NYC": 8,
+    "OH": 27,
+    "OK": 16,
+    "OR": 23,
+    "PA": 44,
+    "PHL": 2,
+    "PR": 5,
+    "RI": 17,
+    "SC": 20,
+    "SD": 15,
+    "TN": 23,
+    "TX": 42,
+    "US": 387,
+    "UT": 43,
+    "VA": 26,
+    "VI": 7,
+    "VT": 17,
+    "WA": 28,
+    "WI": 24,
+    "WV": 21,
+    "WY": 16
+  },
+  "SSI": {
+    "AL": 1,
+    "AR": 1,
+    "AZ": 1,
+    "CA": 3,
+    "CO": 1,
+    "DC": 1,
+    "DE": 1,
+    "FL": 1,
+    "GA": 1,
+    "IL": 1,
+    "IN": 1,
+    "KY": 1,
+    "LA": 1,
+    "MA": 3,
+    "MD": 1,
+    "MI": 1,
+    "MN": 1,
+    "MO": 1,
+    "NC": 1,
+    "NJ": 1,
+    "NM": 1,
+    "NY": 3,
+    "OH": 1,
+    "OR": 1,
+    "PA": 3,
+    "SC": 1,
+    "TN": 1,
+    "TX": 1,
+    "US": 70,
+    "UT": 1,
+    "VA": 1,
+    "WA": 1,
+    "WI": 1,
+    "WV": 1
+  },
+  "Saver's Credit": {
+    "US": 2
+  },
+  "Saver's Credit and Saver's Match": {
+    "US": 3
+  },
+  "School Breakfast Program": {
+    "US": 4
+  },
+  "Section 8 Housing Choice Voucher": {
+    "US": 26
+  },
+  "Social Security (OASDI and SSDI)": {
+    "US": 11
+  },
+  "Special Milk Program": {
+    "US": 3
+  },
+  "State and Local Refundable Tax Credits": {
+    "CA": 1,
+    "CO": 2,
+    "CT": 2,
+    "DC": 2,
+    "DE": 1,
+    "HI": 1,
+    "IA": 1,
+    "IL": 2,
+    "IN": 1,
+    "KS": 1,
+    "LA": 2,
+    "MA": 3,
+    "MD": 1,
+    "ME": 1,
+    "MI": 1,
+    "MN": 4,
+    "MO": 2,
+    "MT": 2,
+    "NE": 1,
+    "NJ": 2,
+    "NM": 1,
+    "NY": 4,
+    "NYC": 1,
+    "OH": 1,
+    "OK": 1,
+    "OR": 3,
+    "PA": 2,
+    "PR": 1,
+    "RI": 2,
+    "SC": 1,
+    "UT": 1,
+    "VA": 2,
+    "VT": 2,
+    "WA": 2,
+    "WI": 1
+  },
+  "State median income": {
+    "CA": 8,
+    "DC": 8,
+    "IL": 8,
+    "NM": 8,
+    "NY": 8,
+    "PA": 8,
+    "US": 8,
+    "VA": 8
+  },
+  "Summer EBT": {
+    "AK": 1,
+    "AS": 1,
+    "GU": 1,
+    "HI": 1,
+    "MP": 1,
+    "PR": 1,
+    "US": 25,
+    "VI": 1
+  },
+  "Summer Food Service Program": {
+    "US": 3
+  },
+  "TANF": {
+    "AK": 7,
+    "AL": 13,
+    "AR": 11,
+    "AZ": 18,
+    "CA": 22,
+    "CO": 18,
+    "CT": 2,
+    "DC": 8,
+    "DE": 18,
+    "FL": 24,
+    "GA": 19,
+    "HI": 7,
+    "IA": 2,
+    "ID": 5,
+    "IL": 24,
+    "IN": 33,
+    "KS": 2,
+    "KY": 13,
+    "LA": 13,
+    "MA": 19,
+    "MD": 40,
+    "ME": 8,
+    "MI": 29,
+    "MN": 14,
+    "MO": 13,
+    "MS": 2,
+    "MT": 7,
+    "NC": 18,
+    "ND": 7,
+    "NE": 2,
+    "NH": 7,
+    "NJ": 26,
+    "NM": 8,
+    "NV": 2,
+    "NY": 15,
+    "OH": 24,
+    "OK": 2,
+    "OR": 13,
+    "PA": 38,
+    "RI": 8,
+    "SC": 13,
+    "SD": 7,
+    "TN": 19,
+    "TX": 25,
+    "US": 112,
+    "UT": 29,
+    "VA": 21,
+    "VT": 8,
+    "WA": 25,
+    "WI": 13,
+    "WV": 13,
+    "WY": 8
+  },
+  "TAX_PA40": {
+    "PA": 1,
+    "PHL": 2
+  },
+  "TEFAP": {
+    "US": 5
+  },
+  "Tax Credits": {
+    "PA": 1,
+    "US": 7
+  },
+  "Tax Credits (VITA)": {
+    "US": 5
+  },
+  "Unemployment Insurance": {
+    "AK": 3,
+    "AL": 3,
+    "AR": 3,
+    "AZ": 3,
+    "CA": 3,
+    "CO": 3,
+    "CT": 3,
+    "DC": 3,
+    "DE": 3,
+    "FL": 3,
+    "GA": 3,
+    "HI": 3,
+    "IA": 3,
+    "ID": 3,
+    "IL": 3,
+    "IN": 3,
+    "KS": 3,
+    "KY": 3,
+    "LA": 3,
+    "MA": 3,
+    "MD": 3,
+    "ME": 3,
+    "MI": 3,
+    "MN": 3,
+    "MO": 3,
+    "MS": 3,
+    "MT": 3,
+    "NC": 3,
+    "ND": 3,
+    "NE": 3,
+    "NH": 3,
+    "NJ": 3,
+    "NM": 3,
+    "NV": 3,
+    "NY": 3,
+    "OH": 3,
+    "OK": 3,
+    "OR": 3,
+    "PA": 3,
+    "PR": 3,
+    "RI": 3,
+    "SC": 3,
+    "SD": 3,
+    "TN": 3,
+    "TX": 3,
+    "US": 6,
+    "UT": 3,
+    "VA": 3,
+    "VI": 3,
+    "VT": 3,
+    "WA": 3,
+    "WI": 3,
+    "WV": 3,
+    "WY": 3
+  },
+  "Volunteer Income Tax Assistance": {
+    "US": 9
+  },
+  "WIC": {
+    "AK": 1,
+    "DC": 1,
+    "HI": 1,
+    "MD": 1,
+    "NM": 1,
+    "PA": 1,
+    "US": 42,
+    "VA": 1
+  },
+  "Weatherization Assistance Program": {
+    "US": 7
+  },
+  "tax_pa40": {
+    "PA": 1,
+    "PHL": 2
+  }
+}

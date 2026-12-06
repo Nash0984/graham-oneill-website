@@ -1,0 +1,30 @@
+{
+  "$comment": "Medicaid, TANF, SNAP rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.apd_prior_approval_thresholds.us",
+      "jurisdiction": "US",
+      "program": "Medicaid, TANF, SNAP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "APD prior-approval thresholds",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "HHS: $5,000,000 regular rate, $500,000 enhanced Medicaid, $1,000,000 sole source. SNAP: $6,000,000 competitive, $1,000,000 non-competitive",
+      "source": {
+        "citation": "45 CFR 95.611; 7 CFR 277.18",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 332",
+        "versionSha256": "00f6827b5ef1c045d68efa89dd5e024a9552aea403a51b253286c9205bcc604e"
+      },
+      "notes": "Dollar amounts as printed in the current regulation. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR as of 2026-10-22."
+    }
+  ]
+}

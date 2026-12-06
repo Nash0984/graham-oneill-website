@@ -1,0 +1,30 @@
+{
+  "$comment": "EITC, CTC, AOTC, adoption credit rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.treasury_proposed_rule_comment_close.us",
+      "jurisdiction": "US",
+      "program": "EITC, CTC, AOTC, adoption credit",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Treasury proposed rule comment close",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "2026-10-05",
+      "source": {
+        "citation": "91 FR 53812",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 325",
+        "versionSha256": "cbf0ed37a2bf11fda5991a6c96a2dfe36a941ae3a8cf1739e8dcd2b9ed1db040"
+      },
+      "notes": "Hearing of Oct 14, 2026 cancelled at 91 FR 64631. Final rule applicability: taxable years ending on or after final publication date. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Federal Register 2026-16985."
+    }
+  ]
+}

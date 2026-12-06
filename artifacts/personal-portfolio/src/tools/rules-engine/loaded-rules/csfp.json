@@ -1,0 +1,155 @@
+{
+  "$comment": "CSFP rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.csfp_income_eligibility_limit.us",
+      "jurisdiction": "US",
+      "program": "CSFP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CSFP income eligibility limit",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "At or below 150% of Federal poverty guidelines; age 60 or older",
+      "source": {
+        "citation": "7 CFR 247.9",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 397",
+        "versionSha256": "ea29fc3b2b92fbc7d6e8d798a65efa2a389a27888501dd90ae291d8cd2ca4695"
+      },
+      "notes": "FNS issues annual 150% and 100% guideline tables by memorandum; memo not read. Adjunctive eligibility via SNAP, FDPIR, SSI, LIS, MSP. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 247."
+    },
+    {
+      "id": "drive.fact_register.csfp_adjunctive_income_eligibility.us",
+      "jurisdiction": "US",
+      "program": "CSFP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CSFP adjunctive income eligibility",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Applicants certified for SNAP, FDPIR, SSI, Low Income Subsidy or Medicare Savings Programs may be accepted as income-eligible",
+      "source": {
+        "citation": "7 CFR 247.9(b)(1)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 406",
+        "versionSha256": "c32e6288bb4510efa7857f16ffc328244ac1a6a0f98940ff9e01c3e863dab472"
+      },
+      "notes": "Kind of fact in the source: state_option_override (state's exercise of federal-granted discretion, modifies baseline). Source document: eCFR Title 7 Part 247."
+    },
+    {
+      "id": "drive.fact_register.csfp_participant_age.us",
+      "jurisdiction": "US",
+      "program": "CSFP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CSFP participant age",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "60 years or older",
+      "source": {
+        "citation": "7 CFR 247.9(a)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 407",
+        "versionSha256": "851be7e7140ae3d869b906adadbbc6a6b5f8a8d9f4e5515988f606bc9bf0cb6c"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 247."
+    },
+    {
+      "id": "drive.fact_register.csfp_income_definition.us",
+      "jurisdiction": "US",
+      "program": "CSFP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CSFP income definition",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Gross income before deductions; State may exclude housing allowance for off-base military and in-kind benefits",
+      "source": {
+        "citation": "7 CFR 247.9(d)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 408",
+        "versionSha256": "3f6dad5670fb3d33ed8178fffbbefc935e7f451dd83b572a6072709a63f31104"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 247."
+    },
+    {
+      "id": "drive.fact_register.csfp_authority.us",
+      "jurisdiction": "US",
+      "program": "CSFP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CSFP authority",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "7 U.S.C. 612c note (Pub. L. 93-86 sec. 5 and later acts)",
+      "source": {
+        "citation": "7 CFR Part 247 authority line",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 409",
+        "versionSha256": "228c83b8357badcfd109eaae5443ff8613c4eeb7b3b7c287e7919baf3b73dc47"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 247."
+    },
+    {
+      "id": "drive.fact_register.2026_federal_poverty_guideline_48_states_size_1_and_size_4.us",
+      "jurisdiction": "US",
+      "program": "CSFP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "2026 Federal poverty guideline, 48 States, size 1 and size 4",
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "value": "$15,960 and $33,000 (Alaska $19,950 and $41,250; Hawaii $18,360 and $37,950)",
+      "source": {
+        "citation": "FR Doc. 2026-06842",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 410",
+        "versionSha256": "4c0380098cec43bce875de36ee8afb50eb90307877cb6f646e4c21243491a6df"
+      },
+      "notes": "Base for CSFP 150% and TEFAP 185-300% limits; the 150% and 300% dollar tables were not read from an FNS memo. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Child Nutrition Programs: Income Eligibility Guidelines (2026-27)."
+    }
+  ]
+}

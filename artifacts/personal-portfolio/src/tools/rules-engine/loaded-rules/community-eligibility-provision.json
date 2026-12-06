@@ -1,0 +1,80 @@
+{
+  "$comment": "Community Eligibility Provision rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.cep_minimum_identified_student_percentage.us",
+      "jurisdiction": "US",
+      "program": "Community Eligibility Provision",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CEP minimum identified student percentage",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "25% as of April 1 of the prior school year (group average at least 25%)",
+      "source": {
+        "citation": "7 CFR 245.9(f)(3)(i)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 371",
+        "versionSha256": "5df82e2547b7bdae9a8e76c0f7d78a9386233dec769639a1173a14d10e2d75c2"
+      },
+      "notes": "FNS may specify otherwise. Participating schools must run NSLP and SBP. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 245."
+    },
+    {
+      "id": "drive.fact_register.cep_free_claiming_percentage_multiplier.us",
+      "jurisdiction": "US",
+      "program": "Community Eligibility Provision",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CEP free claiming percentage multiplier",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "1.6 times the identified student percentage, capped at 100%",
+      "source": {
+        "citation": "7 CFR 245.9(f)(4)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 372",
+        "versionSha256": "0aa961b12c1ca3123562186858aca2092d9e067a12d41b27c174929463feb612"
+      },
+      "notes": "The remainder is claimed at the paid rate. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 245."
+    },
+    {
+      "id": "drive.fact_register.cep_election_cycle.us",
+      "jurisdiction": "US",
+      "program": "Community Eligibility Provision",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CEP election cycle",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Four-year cycles; one or more cycles",
+      "source": {
+        "citation": "7 CFR 245.9(f)(2); 42 U.S.C. 1759a(a)(1)(F)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 373",
+        "versionSha256": "d429540677c8d5c1f8e1b4d54e6f7d9528ca1e346273cde1c163b5173d3d88c1"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 245."
+    }
+  ]
+}

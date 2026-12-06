@@ -1,0 +1,880 @@
+{
+  "$comment": "Case lifecycle rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "workbook.case_transitions.base.draft.submit.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from draft to submitted on SUBMIT",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "draft -> SUBMIT -> submitted",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 2 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 2",
+        "versionSha256": "af4d2789e8907c4b91d5db52d398bc5c3ad1d62aa096670dfd4b6e1faddc3d39"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.submitted.intake_accept.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from submitted to under_review on INTAKE_ACCEPT",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "submitted -> INTAKE_ACCEPT -> under_review",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 3 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 3",
+        "versionSha256": "e29b6e8c1b6caa8ed280a50eb66dfa5084b94d4202a7f271fb4cd2a078225579"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.submitted.intake_reject.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from submitted to closed on INTAKE_REJECT",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "submitted -> INTAKE_REJECT -> closed",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 4 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 4",
+        "versionSha256": "22a04a4ee053763c11e9472b8b2add3da08a30897b1816d0655b487c75fd1966"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.submitted.flag.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from submitted to flagged on FLAG",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "submitted -> FLAG -> flagged",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 5 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 5",
+        "versionSha256": "61177ae3c3b7f3c09455a8e927a32bec11a2d35faef3df4123240032f2b9f3b6"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.submitted.flag_for_supervisor.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from submitted to determined on FLAG_FOR_SUPERVISOR",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "submitted -> FLAG_FOR_SUPERVISOR -> determined",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 6 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 6",
+        "versionSha256": "70eae8406a661618a8ec2f2f952a8a5106aa344d105e339b3cff155a353a2b30"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.submitted.submit_appeal.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from submitted to appeal on SUBMIT_APPEAL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "submitted -> SUBMIT_APPEAL -> appeal",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 7 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 7",
+        "versionSha256": "06ab111ba656dcc3113469d9acd16a50fe202530e92df59290c3934fe9ae1b80"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.active.flag.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from active to flagged on FLAG",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "active -> FLAG -> flagged",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 8 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 8",
+        "versionSha256": "35a96f98f37804e5aa0184176b0f61253a9b0a4cd1bda114238e01972e61ba42"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.active.flag_for_supervisor.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from active to determined on FLAG_FOR_SUPERVISOR",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "active -> FLAG_FOR_SUPERVISOR -> determined",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 9 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 9",
+        "versionSha256": "a905ee59084959a94fc0bf4bdfd4f6cb979c356ada868183348a4c21cc57a750"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.active.pend_notice.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from active to pending_notice on PEND_NOTICE",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "active -> PEND_NOTICE -> pending_notice",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 10 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 10",
+        "versionSha256": "9b31a7333fb66253a38d35757d45c5d0e16de8e9013edca10c92d422783b009a"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.active.schedule_renewal.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from active to redetermination_due on SCHEDULE_RENEWAL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "active -> SCHEDULE_RENEWAL -> redetermination_due",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 11 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 11",
+        "versionSha256": "141b1389418956bf1c89c99c5f980a423ec3798052073bbfb5d1a9c3fd0cd57a"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.active.lapse.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from active to expired on LAPSE",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "active -> LAPSE -> expired",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 12 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 12",
+        "versionSha256": "b8e60563097fac885c73dff01fd294eb486b4f4ae44148b4abc6de0e3b62d139"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.active.submit_appeal.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from active to appeal on SUBMIT_APPEAL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "active -> SUBMIT_APPEAL -> appeal",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 13 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 13",
+        "versionSha256": "e132cf10caec394b94a179a53fdf727bfe161ea874512e80acf86222d248f87c"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.active.close.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from active to closed on CLOSE",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "active -> CLOSE -> closed",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 14 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 14",
+        "versionSha256": "eb8698551af8abbca17b59c5902cd2ec3b2a08dcb94598fe8bbe06356b95ea33"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.flagged.clear_flag.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from flagged to under_review on CLEAR_FLAG",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "flagged -> CLEAR_FLAG -> under_review",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 15 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 15",
+        "versionSha256": "25c03f5a83b7999a2a176c64eb9c84c79dc4ce62c96edbf09aeeb6095c13dded"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.flagged.submit_appeal.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from flagged to appeal on SUBMIT_APPEAL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "flagged -> SUBMIT_APPEAL -> appeal",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 16 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 16",
+        "versionSha256": "3fdf9a7a6e257494ff2f8f4374416aeb109979d7250b4ff260c71e82f5d5d847"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.under_review.flag.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from under_review to flagged on FLAG",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "under_review -> FLAG -> flagged",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 17 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 17",
+        "versionSha256": "d382fb11f97baa235a60eae9a4c48f9102ebe47d0ec62d4492a5cccf7ab9e2e9"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.under_review.review_complete.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from under_review to determined on REVIEW_COMPLETE",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "under_review -> REVIEW_COMPLETE -> determined",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 18 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 18",
+        "versionSha256": "c8f8a42b8fc3e1485712627322784cc6cfa0d086c5df5c7e5bdfe5d5646b162f"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.under_review.submit_appeal.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from under_review to appeal on SUBMIT_APPEAL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "under_review -> SUBMIT_APPEAL -> appeal",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 19 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 19",
+        "versionSha256": "53bdbc895c513e1047bb91589df577616a45727cf22c890e6ef92cf297be6970"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.under_review.close.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from under_review to closed on CLOSE",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "under_review -> CLOSE -> closed",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 20 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 20",
+        "versionSha256": "107f2cc468fad9575a435c133594d4b6b3ff497f29e7b59b01b29b2898aae0a5"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.determined.approve.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from determined to active on APPROVE",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "determined -> APPROVE -> active",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 21 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 21",
+        "versionSha256": "7e6f4057ba0bd143f845cdfb016ed57b57905702e1832cf298ad48c3faa1c8ef"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.determined.deny.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from determined to closed on DENY",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "determined -> DENY -> closed",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 22 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 22",
+        "versionSha256": "2b28f44a0c7941397aa750a573b56f20650848c30b60c9b156582cb0d1fae5cc"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.determined.file_appeal.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from determined to appeal on FILE_APPEAL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "determined -> FILE_APPEAL -> appeal",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 23 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 23",
+        "versionSha256": "56983d2cb6186e9ed158563c30de197cdd20d78262feb651341f162513e20552"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.determined.submit_appeal.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from determined to appeal on SUBMIT_APPEAL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "determined -> SUBMIT_APPEAL -> appeal",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 24 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 24",
+        "versionSha256": "c9730c548aa38d269cf9ad5be383461e45f4a970234cf7208336ba8f13a35fd5"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.redetermination_due.renew.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from redetermination_due to active on RENEW",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "redetermination_due -> RENEW -> active",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 25 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 25",
+        "versionSha256": "8e40a6bd7d2b618916c793c178cf8642cf752f7961e00518ebe597447d0100e9"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.redetermination_due.lapse.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from redetermination_due to expired on LAPSE",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "redetermination_due -> LAPSE -> expired",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 26 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 26",
+        "versionSha256": "c4b0851229eb048b094325a5108948ac124d82533a5f4a0e395737cf964207d8"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.redetermination_due.submit_appeal.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from redetermination_due to appeal on SUBMIT_APPEAL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "redetermination_due -> SUBMIT_APPEAL -> appeal",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 27 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 27",
+        "versionSha256": "4351f6a78ca35fec9a679f58251278d385f7ed94557d18a3e7f51e943610b290"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.pending_notice.deny.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from pending_notice to closed on DENY",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "pending_notice -> DENY -> closed",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 28 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 28",
+        "versionSha256": "67ad6c0c48d935cf42e99c9a20f437da0cbf3b412fcb64a5cf61bdebcfb398c6"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.pending_notice.file_appeal.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from pending_notice to appeal on FILE_APPEAL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "pending_notice -> FILE_APPEAL -> appeal",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 29 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 29",
+        "versionSha256": "28ef184bdf9e75632f2d4769e89007fbd46e9e7f2791b068a6f7a2af105aebcf"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.pending_notice.close.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from pending_notice to closed on CLOSE",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "pending_notice -> CLOSE -> closed",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 30 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 30",
+        "versionSha256": "9864450d5be52727150a3c769531d7cfae765d0cf002c9d7b27598d85bd1a8d6"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.appeal.appeal_grant.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from appeal to active on APPEAL_GRANT",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "appeal -> APPEAL_GRANT -> active",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 31 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 31",
+        "versionSha256": "c8d3a34198b7d7055d4da04a3a713e041cb6a2cdabac48f919d4a7b60473e433"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.appeal.appeal_deny.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from appeal to closed on APPEAL_DENY",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "appeal -> APPEAL_DENY -> closed",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 32 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 32",
+        "versionSha256": "d3a81e9142a3da4a36dd5a26131ce0b6a625c6b5c9d4a68054f8f1449be4efe5"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.appeal.resolve_appeal.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from appeal to under_review on RESOLVE_APPEAL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "appeal -> RESOLVE_APPEAL -> under_review",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 33 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 33",
+        "versionSha256": "79d4ebef7fea43eef6a717e51228f8c3a247bf6645c21bfaddad081403fa1fd9"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.closed.file_appeal.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from closed to appeal on FILE_APPEAL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "closed -> FILE_APPEAL -> appeal",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 34 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 34",
+        "versionSha256": "c939a49871a85b0b832b743e59a00d14c6798774a20f78f30597fd31d0920e51"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.closed.submit_appeal.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from closed to appeal on SUBMIT_APPEAL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "closed -> SUBMIT_APPEAL -> appeal",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 35 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 35",
+        "versionSha256": "b684971e6624f2618778b3729d61713268bef46d00de90374ca3b92fac56defd"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_transitions.base.closed.reopen.us",
+      "jurisdiction": "US",
+      "program": "Case lifecycle",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Case moves from closed to submitted on REOPEN",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "closed -> REOPEN -> submitted",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 36 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+        "locator": "row 36",
+        "versionSha256": "9a948d09970d75c5e86eaab26077207604c4b86cc77b9af582954c455b15d9d5"
+      },
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ]
+}

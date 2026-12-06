@@ -1,0 +1,80 @@
+{
+  "$comment": "HUD Public Housing rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.community_service_or_self_sufficiency_requirement_for_adult_public_hou.us",
+      "jurisdiction": "US",
+      "program": "HUD Public Housing",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Community service or self-sufficiency requirement for adult public housing residents",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "8 hours per month; exemptions include age 62 or older and blind or disabled individuals",
+      "source": {
+        "citation": "42 U.S.C. 1437j(c)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 760",
+        "versionSha256": "261e4fa69e4834d2d83b79a6831a582d3f97b8cd0b3a9352daa10e47cbc44981"
+      },
+      "notes": "Public housing only. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 42 U.S.C. 1437j."
+    },
+    {
+      "id": "drive.fact_register.rent_choice.us",
+      "jurisdiction": "US",
+      "program": "HUD Public Housing",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Rent choice",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Agency must offer a yearly choice of flat rent or income-based rent; minimum rent applies either way",
+      "source": {
+        "citation": "24 CFR 960.253",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 761",
+        "versionSha256": "19319b7f2898d9c709b7be7cb1a6b139484366d626468eb9b35a9115d0161ca5"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 24 CFR 960.253."
+    },
+    {
+      "id": "drive.fact_register.grievance_hearing_steps.us",
+      "jurisdiction": "US",
+      "program": "HUD Public Housing",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Grievance hearing steps",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Informal settlement (966.54), hearing before a hearing officer (966.56), written decision with reasons (966.57)",
+      "source": {
+        "citation": "24 CFR 966.50-966.57",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 763",
+        "versionSha256": "cbbf18b30a7ab7a673a15ce2a8252182199fc1caeaa7d73731d572759104d94d"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 24 CFR Part 966 subpart B."
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "$comment": "Medicare Eligibility and Enrollment rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.part_b_standard_monthly_premium_2026.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Part B standard monthly premium, 2026",
+      "effective": {
+        "from": "2025-11-14"
+      },
+      "value": 20290,
+      "source": {
+        "citation": "42 U.S.C. 1395r",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 481",
+        "versionSha256": "35e72c87b81a2a8741bfee2f7ce7ca0ed2fccbf696b92a9407e1479b46957e1b"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Fact Sheet: 2026 Medicare Parts A & B Premiums and Deductibles (November 14, 2025)."
+    },
+    {
+      "id": "drive.fact_register.part_b_standard_monthly_premium_2025_prior_year.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Part B standard monthly premium, 2025 (prior year)",
+      "effective": {
+        "from": "2025-11-14"
+      },
+      "value": 18500,
+      "source": {
+        "citation": "42 U.S.C. 1395r",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 482",
+        "versionSha256": "a2f4593d232b92dcf34c23b74c5b1ad35d155e1e961084ff9abf81917173686e"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Fact Sheet: 2026 Medicare Parts A & B Premiums and Deductibles (November 14, 2025)."
+    },
+    {
+      "id": "drive.fact_register.part_b_annual_deductible_2026.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Part B annual deductible, 2026",
+      "effective": {
+        "from": "2025-11-14"
+      },
+      "value": 28300,
+      "source": {
+        "citation": "42 U.S.C. 1395l(b)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 483",
+        "versionSha256": "3e409a27e3d8258961b337532575778d0d04c59a1b62371db066db44865b0db5"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Fact Sheet: 2026 Medicare Parts A & B Premiums and Deductibles (November 14, 2025)."
+    },
+    {
+      "id": "drive.fact_register.part_b_annual_deductible_2025_prior_year.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Part B annual deductible, 2025 (prior year)",
+      "effective": {
+        "from": "2025-11-14"
+      },
+      "value": 25700,
+      "source": {
+        "citation": "42 U.S.C. 1395l(b)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 484",
+        "versionSha256": "0b0743db0e2144a5c50854c658ce73bd575f3004b44be932338291ca76d79510"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Fact Sheet: 2026 Medicare Parts A & B Premiums and Deductibles (November 14, 2025)."
+    },
+    {
+      "id": "drive.fact_register.part_a_inpatient_hospital_deductible_2026.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Part A inpatient hospital deductible, 2026",
+      "effective": {
+        "from": "2025-11-14"
+      },
+      "value": "$1,736 per benefit period; $434 per day days 61-90; $868 per lifetime reserve day; $217 per SNF day 21-100",
+      "source": {
+        "citation": "42 U.S.C. 1395e",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 485",
+        "versionSha256": "29e92e089e90ea52af48134f23256fe9d13cea9ab282fb91cbf550076488937b"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Fact Sheet: 2026 Medicare Parts A & B Premiums and Deductibles (November 14, 2025)."
+    },
+    {
+      "id": "drive.fact_register.part_a_inpatient_hospital_deductible_2025_prior_year.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Part A inpatient hospital deductible, 2025 (prior year)",
+      "effective": {
+        "from": "2025-11-14"
+      },
+      "value": "$1,676 per benefit period; $419 days 61-90; $838 lifetime reserve; $209.50 SNF days 21-100",
+      "source": {
+        "citation": "42 U.S.C. 1395e",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 486",
+        "versionSha256": "fa2831c4e7a39b7b0304d25c45549ddbd63fac64a5b5a7505d9f879483fe331e"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Fact Sheet: 2026 Medicare Parts A & B Premiums and Deductibles (November 14, 2025)."
+    },
+    {
+      "id": "drive.fact_register.part_a_monthly_premium_2026_fewer_than_40_quarters.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Part A monthly premium, 2026 (fewer than 40 quarters)",
+      "effective": {
+        "from": "2025-11-14"
+      },
+      "value": "$311 (30 to 39 quarters); $565 (fewer than 30 quarters); 2025 was $285 and $518",
+      "source": {
+        "citation": "42 U.S.C. 1395i-2(d)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 487",
+        "versionSha256": "c6fb233949665cce8c561b7112658bf2a7a384f414ee3316174da5a2081f2021"
+      },
+      "notes": "2025 values derived from the stated $26 and $47 increases. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Fact Sheet: 2026 Medicare Parts A & B Premiums and Deductibles (November 14, 2025)."
+    },
+    {
+      "id": "drive.fact_register.part_b_income_related_adjustment_2026_first_bracket.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Part B income-related adjustment, 2026 first bracket",
+      "effective": {
+        "from": "2025-11-14"
+      },
+      "value": "Individual MAGI above $109,000, joint above $218,000: total premium $284.10; top bracket $689.90 at $500,000 individual or $750,000 joint",
+      "source": {
+        "citation": "42 U.S.C. 1395r(i)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 488",
+        "versionSha256": "9b5d617795a8f7ba82f1342ff0075a46fc57a4a3227c507d558dc71996e6d7f9"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Fact Sheet: 2026 Medicare Parts A & B Premiums and Deductibles (November 14, 2025)."
+    },
+    {
+      "id": "drive.fact_register.part_b_and_part_a_premium_and_deductible_2027.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Part B and Part A premium and deductible, 2027",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Not yet announced as of October 25, 2026; CMS normally publishes in November",
+      "source": {
+        "citation": "42 U.S.C. 1395r",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 489",
+        "versionSha256": "e40c9c24c82a0c8f7dbad92e46970cf66cf09e3b0460da773ac0b92c5fc3a7fd"
+      },
+      "notes": "Trustees report projections are not used because they are not official figures. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS newsroom fact sheets."
+    },
+    {
+      "id": "drive.fact_register.part_b_late_enrollment_increase.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Part B late enrollment increase",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "10 percent of the premium for each full 12 months the person could have enrolled but did not",
+      "source": {
+        "citation": "42 U.S.C. 1395r(b); 42 CFR 408.22",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 490",
+        "versionSha256": "f202213ee6985034b1d95e6ba44896010cb9d2daf2efabb9982234efeef85168"
+      },
+      "notes": "Statutory rate; not indexed. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Social Security Act sec. 1839(b), via Cornell LII."
+    },
+    {
+      "id": "drive.fact_register.part_a_late_enrollment_increase.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Part A late enrollment increase",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "10 percent increase, applied for twice the number of full 12-month periods without enrollment",
+      "source": {
+        "citation": "42 U.S.C. 1395i-2",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 491",
+        "versionSha256": "d9fd03333460907c6e430cb60986c5d57b8a49acb31aad91bd3dc375f8594ceb"
+      },
+      "notes": "Statutory rate; not indexed. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Social Security Act sec. 1818, via Cornell LII."
+    },
+    {
+      "id": "drive.fact_register.part_b_initial_enrollment_period_and_general_enrollment_period.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Part B initial enrollment period and general enrollment period",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Initial period starts 3 months before the month of eligibility and ends 7 months later; general enrollment January through March",
+      "source": {
+        "citation": "42 U.S.C. 1395p; 42 CFR 407.15",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 492",
+        "versionSha256": "975b48aed3385bab6d0dbaa2822c3a9d3c858bb859d4ad679dfc9b9cebb5add5"
+      },
+      "notes": "Statutory periods; not indexed. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Social Security Act sec. 1837; 42 CFR 407.15."
+    },
+    {
+      "id": "drive.fact_register.medicare_immigration_status_requirement_effective_for_current_enrollee.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Medicare immigration status requirement, effective for current enrollees",
+      "effective": {
+        "from": "2027-01-04"
+      },
+      "value": "Section 1899C applies to current enrollees 18 months after July 4, 2025, i.e. January 4, 2027 (computed)",
+      "source": {
+        "citation": "42 U.S.C. 1395mmm; P.L. 119-21 sec. 71201",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 493",
+        "versionSha256": "f6733a2338c5bee38646ee7213f2c1b00ecd75aa45b4064c2bc2f2a2ddabaedb"
+      },
+      "notes": "SSA review of current enrollees was due within 1 year of enactment. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Public Law 119-21 (July 4, 2025)."
+    }
+  ]
+}

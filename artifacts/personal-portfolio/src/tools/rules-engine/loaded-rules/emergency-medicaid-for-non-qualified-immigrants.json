@@ -1,0 +1,80 @@
+{
+  "$comment": "Emergency Medicaid for Non-Qualified Immigrants rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.federal_payment_limit_by_immigration_status_effective_date.us",
+      "jurisdiction": "US",
+      "program": "Emergency Medicaid for Non-Qualified Immigrants",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal payment limit by immigration status, effective date",
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "value": "October 1, 2026: federal payment only for citizens, nationals, lawful permanent residents, Cuban and Haitian entrants and Compact of Free Association residents (emergency Medicaid excepted)",
+      "source": {
+        "citation": "42 U.S.C. 1396b(v)(5); P.L. 119-21 sec. 71109",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 450",
+        "versionSha256": "20223c4b7ca604ef60e03596ea2d5f19846ed16895f236eef451bde35ec7f6bb"
+      },
+      "notes": "Residents of the 50 states, DC or a territory. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Public Law 119-21 (July 4, 2025)."
+    },
+    {
+      "id": "drive.fact_register.emergency_medicaid_fmap_cap_effective_date.us",
+      "jurisdiction": "US",
+      "program": "Emergency Medicaid for Non-Qualified Immigrants",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Emergency Medicaid FMAP cap, effective date",
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "value": "October 1, 2026: FMAP for emergency care to aliens under 1903(v)(2) may not exceed the state's regular FMAP",
+      "source": {
+        "citation": "42 U.S.C. 1396d(kk); P.L. 119-21 sec. 71110",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 451",
+        "versionSha256": "d6403b7e91a8bf304b1aeff0a83c0664885cbb217cdc752d04cc762ca778793f"
+      },
+      "notes": "Ends enhanced expansion-rate match for this care. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Public Law 119-21 (July 4, 2025)."
+    },
+    {
+      "id": "drive.fact_register.emergency_medicaid_scope.us",
+      "jurisdiction": "US",
+      "program": "Emergency Medicaid for Non-Qualified Immigrants",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Emergency Medicaid scope",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Care necessary to treat an emergency medical condition for an otherwise eligible alien, excluding organ transplant procedures",
+      "source": {
+        "citation": "42 U.S.C. 1396b(v)(2)-(3); 42 CFR 440.255",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 452",
+        "versionSha256": "5ca8586b088ace7db7353db4cc6eab280e04aa8b693607798b86ecd0ce666638"
+      },
+      "notes": "Statutory scope; not indexed. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Social Security Act sec. 1903(v), via Cornell LII."
+    }
+  ]
+}
