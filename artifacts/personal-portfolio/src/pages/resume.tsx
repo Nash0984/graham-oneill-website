@@ -113,9 +113,9 @@ export default function Resume() {
         </section>
       </div>
 
-      {/* Dec 6, 2026: the boards and committees moved here from the Writing page, so each appears once on the site. */}
+      {/* Dec 6, 2026: the boards and committees moved here from the Writing page; the downloads list the same three. */}
       <section className="resume-section" aria-labelledby="boards">
-        <h2 id="boards" tabIndex={-1}>Boards, committees and networks</h2>
+        <h2 id="boards" tabIndex={-1}>Boards and committees</h2>
         <EntryList items={BOARDS} id="boards" />
       </section>
     </>

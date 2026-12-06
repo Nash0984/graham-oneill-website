@@ -1075,7 +1075,7 @@ test('old Writing and Articles addresses lead to Publications and each note, and
     await page.getByRole('heading', { level: 2, name: 'Notes on this site' }).waitFor();
     assert.equal(new URL(page.url()).hash, '#notes');
     await page.goto(`${baseURL}/resume`);
-    assert.equal(await page.locator('#boards ~ ul > li').count(), 5);
+    assert.equal(await page.locator('#boards ~ ul > li').count(), 3);
   } finally {
     await page.close();
   }

@@ -152,8 +152,8 @@ test('copy uses the owner\'s words for audiences, titles and the network', () =>
   assert.match(contact, /agencies, nonprofits, funders and product teams/);
   const copy = JSON.stringify({ CASES, HOW_I_LEAD, home, work, contact });
   assert.doesNotMatch(copy, /\bstate (?:agencies|benefits office|cash match|approved)|tech teams|state-match|unlocked|charged with/i);
-  const network = BOARDS.find(({ title }) => title === 'Taxpayer Opportunity Network');
-  assert.match(network.meta, /Tax Policy Strategist at Prosperity Now, leading the network, 2022 to 2024. Owner and operator since Prosperity Now stepped back from it/);
+  // Dec 6, 2026: the network lives once, in the Prosperity Now role on Resume, and not in the boards list.
+  assert.ok(!BOARDS.some(({ title }) => /Taxpayer Opportunity|Roundtable/.test(title)));
   const yei = CASES.find(({ id }) => id === 'yei');
   assert.match(yei.figure.label, /in federal refunds and \$7\.2 million in prep fees saved/);
   assert.match(HOW_I_LEAD[2].body, /Code for America six years running/);

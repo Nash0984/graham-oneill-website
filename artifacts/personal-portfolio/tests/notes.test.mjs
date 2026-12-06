@@ -58,7 +58,11 @@ test('Publications keeps published work apart from notes, the boards are on Resu
   const resume = read('../src/pages/resume.tsx');
   assert.match(resume, /<EntryList items=\{BOARDS\} id="boards" \/>/);
   assert.doesNotMatch(resume, /resume\.service/, 'the boards show once on Resume, from one list');
-  assert.equal(BOARDS.length, 5);
+  assert.deepEqual(BOARDS.map(({ title }) => title), [
+    'IRS Electronic Tax Administration Advisory Committee',
+    'National Taxpayers Union Foundation, Taxpayers First advisory board',
+    'New Kensington Community Development Corporation',
+  ]);
   for (const old of ['/articles', '/writing']) assert.equal(PORTFOLIO_METADATA.pages[old], undefined);
   const redirects = read('../public/_redirects');
   assert.match(redirects, /^\/writing \/publications 301$/m);
