@@ -126,7 +126,7 @@ export default function WhereAiTouchesABenefitsCase() {
       <ul>
         <li>Apply: the tax credits and SNAP screening, and benefits by immigration status</li>
         <li>Verify: the medical exemption form checker</li>
-        <li>Interview and decide: the Tax and Benefits Policy System</li>
+        <li>Interview and decide: the Tax and Benefits Policy Navigator</li>
         <li>Notice: the plain language benefits glossary</li>
         <li>Report changes and renew: partner change reporting</li>
         <li>Quality control: QC Platform</li>

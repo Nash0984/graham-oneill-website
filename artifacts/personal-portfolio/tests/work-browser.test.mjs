@@ -307,8 +307,9 @@ test('the Work introduction keeps a space before its link to how I lead', async 
 // Each entry opens a page section through a fragment: by address, or by a jump link on the page.
 const FRAGMENT_ENTRIES = [
   { label: 'Tools by address', path: '/tools#tool-qc-review', target: 'tool-qc-review' },
-  // Dec 5, 2026: the Living Policy Manual became the Tax and Benefits Policy System; its old anchor still lands.
+  // Dec 5 and 6, 2026: the Living Policy Manual became the Tax and Benefits Policy System, then the Policy Navigator; both old anchors still land.
   { label: 'Tools by former address', path: '/tools#tool-policy-manual', target: 'tool-policy-manual' },
+  { label: 'Tools by earlier address', path: '/tools#tool-policy-system', target: 'tool-policy-system' },
   { label: 'Work by address', path: '/work#case-yei', target: 'case-yei' },
   { label: 'Work by link', path: '/work', link: 'link-index-chop', target: 'case-chop' },
   { label: 'Glossary by address', path: '/tools/plain-language-public-benefits-glossary#program-12', target: 'program-12' },

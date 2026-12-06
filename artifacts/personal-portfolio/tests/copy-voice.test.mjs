@@ -187,16 +187,17 @@ test('Work and Writing keep each figure in the source\'s own wording', () => {
   assert.equal(new URL(board.extra.href).hostname, 'www.ntu.org');
 });
 
-test('Tools lists the Tax and Benefits Policy System at its public address and states its limits', () => {
+test('Tools lists the Tax and Benefits Policy Navigator at its public address and states its limits', () => {
   // Nov 30, 2026: Graham added his live policy system to Tools. It opens on its own free host, read-only.
   // Dec 5, 2026: Graham renamed it from the Living Policy Manual to the Tax and Benefits Policy System.
+  // Dec 6, 2026: renamed again, to the Tax and Benefits Policy Navigator. Its hosted address keeps the older name.
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
-  assert.match(tools, /const POLICY_SYSTEM = 'https:\/\/tax-benefits-policy-system\.onrender\.com';/);
-  assert.match(tools, /name: 'Tax and Benefits Policy System',/);
-  assert.match(tools, /action: 'Open the policy system',/);
-  assert.match(tools, /testId: 'link-tool-policy-system-run'/);
-  // Old links to /tools#tool-policy-manual still land on the renamed row.
-  assert.match(tools, /id: 'tool-policy-system',\n\s+formerIds: \['tool-policy-manual'\],/);
+  assert.match(tools, /const POLICY_NAVIGATOR = 'https:\/\/tax-benefits-policy-system\.onrender\.com';/);
+  assert.match(tools, /name: 'Tax and Benefits Policy Navigator',/);
+  assert.match(tools, /action: 'Open the policy navigator',/);
+  assert.match(tools, /testId: 'link-tool-policy-navigator-run'/);
+  // Old links to /tools#tool-policy-system and /tools#tool-policy-manual still land on the renamed row.
+  assert.match(tools, /id: 'tool-policy-navigator',\n\s+formerIds: \['tool-policy-system', 'tool-policy-manual'\],/);
   assert.match(tools, /tool\.formerIds\?\.map\(\(formerId\) => <span key=\{formerId\} id=\{formerId\} \/>\)/);
   assert.match(tools, /Results are estimates; the agency that runs each program\s+decides\./);
   assert.match(tools, /The public copy is read-only/);
