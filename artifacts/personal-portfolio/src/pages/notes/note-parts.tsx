@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Link } from 'wouter';
 import { LinkLabelWithArrow } from '@/components/link-label-with-arrow';
-import { ARTICLES, ARTICLES_CHECKED_ON, article, articlePath, type ArticleSlug, type Reading } from '@/data/articles';
-import './articles.css';
+import { NOTES, NOTES_CHECKED_ON, note, notePath, type NoteSlug, type Reading } from '@/data/notes';
+import './notes.css';
 
 export function Cite({ href, children }: { href: string; children: ReactNode }) {
   return <a href={href}>{children}</a>;
@@ -13,7 +13,7 @@ export function Cite({ href, children }: { href: string; children: ReactNode }) 
  * off screen. The first column is each row's header. The explicit roles keep the table's meaning for screen
  * readers once the phone layout sets the parts to display: block.
  */
-export function ArticleTable({ caption, headers, rows }: { caption: string; headers: string[]; rows: ReactNode[][] }) {
+export function NoteTable({ caption, headers, rows }: { caption: string; headers: string[]; rows: ReactNode[][] }) {
   return (
     <table className="article-table" role="table">
       <caption>{caption}</caption>
@@ -37,26 +37,26 @@ export function ArticleTable({ caption, headers, rows }: { caption: string; head
   );
 }
 
-/** Every article: its head, its body, the full list of sources, related reading and the other pieces. */
-export function ArticlePage({ slug, lede, sources, reading, children }: {
-  slug: ArticleSlug;
-  /** The answer, first: what the article tells the reader. */
+/** Every note: its head, its body, the full list of sources, related reading and the other notes. */
+export function NotePage({ slug, lede, sources, reading, children }: {
+  slug: NoteSlug;
+  /** The answer, first: what the note tells the reader. */
   lede: ReactNode;
   sources: ReactNode[];
-  /** The firm's guides and my tools that go further on the same subject. The other articles are listed below it. */
+  /** The firm's guides and my tools that go further on the same subject. The other notes are listed below it. */
   reading?: readonly Reading[];
   children: ReactNode;
 }) {
-  const current = article(slug);
+  const current = note(slug);
   return (
     <article className="article" aria-labelledby="article-title">
       <header className="page-head">
-        <p className="eyebrow"><Link href="/writing#articles">Writing</Link></p>
+        <p className="eyebrow"><Link href="/publications#notes">Publications</Link></p>
         <h1 id="article-title">{current.title}</h1>
         <p className="lede">{lede}</p>
         <p className="meta article-meta">
           {current.kind}. Based on {current.basedOn.material}, {current.basedOn.date}. Sources checked{' '}
-          {ARTICLES_CHECKED_ON}
+          {NOTES_CHECKED_ON}
         </p>
       </header>
       <div className="article-body">
@@ -81,11 +81,11 @@ export function ArticlePage({ slug, lede, sources, reading, children }: {
         )}
       </div>
       <nav className="article-more" aria-labelledby="article-more-title">
-        <h2 id="article-more-title">More articles</h2>
+        <h2 id="article-more-title">More notes</h2>
         <ul>
-          {ARTICLES.filter((item) => item.slug !== slug).map((item) => (
+          {NOTES.filter((item) => item.slug !== slug).map((item) => (
             <li key={item.slug}>
-              <Link href={articlePath(item.slug)}>{item.title}</Link>
+              <Link href={notePath(item.slug)}>{item.title}</Link>
             </li>
           ))}
         </ul>

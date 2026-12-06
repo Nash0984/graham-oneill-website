@@ -1,28 +1,29 @@
 /**
- * My articles on AI and benefits. The Articles section of Writing lists them in this order; each page lives in
- * src/pages/articles under its slug, at /articles/<slug>. Since Dec 6, 2026 they sit with the rest of my writing,
- * as the first section of the Writing page; /articles itself redirects there. The Applied Policy Systems site keeps the firm's own guides on the same subject and
- * doesn't link to these articles, since that site says less about me. These pages link to its guides, so each
- * text lives on one site and its facts can't drift.
+ * My notes on AI and benefits, written for this site. The Notes on this site section of Publications lists them in
+ * this order; each page lives in src/pages/notes under its slug, at /notes/<slug>. Dec 6, 2026: Graham asked that
+ * work published by others stay apart from what he wrote here, under one Publications tab, so these are notes, not
+ * articles; the old /articles and /writing addresses redirect to /notes. The Applied Policy Systems site keeps the
+ * firm's own guides on the same subject and doesn't link to these notes, since that site says less about me. These
+ * pages link to its guides, so each text lives on one site and its facts can't drift.
  */
-export const ARTICLES_CHECKED_ON = 'December 5, 2026';
+export const NOTES_CHECKED_ON = 'December 5, 2026';
 
-export interface Article {
-  /** Page address under /articles. Kept stable so links keep working; the old /writing addresses redirect. */
+export interface Note {
+  /** Page address under /notes. The old /articles and /writing addresses redirect to it. */
   slug: string;
   title: string;
-  /** What kind of article it is, as the Articles section of Writing says it. */
+  /** What kind of note it is, as the Publications page says it. */
   kind: string;
-  /** One sentence in the Articles section of Writing: what the reader gets. */
+  /** One sentence on the Publications page: what the reader gets. */
   summary: string;
   /**
-   * When the work behind the article was first written, and what that work was. Articles and the page show this
-   * date, not the day the article went up, so each article is dated by its own material.
+   * When the work behind the note was first written, and what that work was. Notes and the page show this
+   * date, not the day the note went up, so each note is dated by its own material.
    */
   basedOn: { date: string; material: string };
 }
 
-export const ARTICLES = [
+export const NOTES = [
   {
     slug: 'where-ai-touches-a-benefits-case',
     title: 'Where AI touches a benefits case',
@@ -58,17 +59,17 @@ export const ARTICLES = [
     // Paradox" and the policy validation PDFs). Its national figures were rechecked against FNS for this piece.
     basedOn: { date: 'May 2026', material: 'my research on SNAP verification and payment error rates' },
   },
-] as const satisfies readonly Article[];
+] as const satisfies readonly Note[];
 
-export type ArticleSlug = (typeof ARTICLES)[number]['slug'];
+export type NoteSlug = (typeof NOTES)[number]['slug'];
 
-export function article(slug: ArticleSlug): Article {
-  const found = ARTICLES.find((item) => item.slug === slug);
-  if (!found) throw new RangeError(`No article ${slug}`);
+export function note(slug: NoteSlug): Note {
+  const found = NOTES.find((item) => item.slug === slug);
+  if (!found) throw new RangeError(`No note ${slug}`);
   return found;
 }
 
-export const articlePath = (slug: ArticleSlug) => `/articles/${slug}` as const;
+export const notePath = (slug: NoteSlug) => `/notes/${slug}` as const;
 
 /** The firm's guides on the Applied Policy Systems site that these pages and Tools link to. */
 const APS_GUIDES = 'https://appliedpolicysystems.com/guides';
@@ -85,9 +86,9 @@ export interface Reading {
   href: string;
 }
 
-export const readingFor = (slug: ArticleSlug): Reading => ({ label: article(slug).title, href: articlePath(slug) });
+export const readingFor = (slug: NoteSlug): Reading => ({ label: note(slug).title, href: notePath(slug) });
 
-/** The official pages the articles cite, one address each, so every article links a source the same way. */
+/** The official pages the notes cite, one address each, so every note links a source the same way. */
 export const SOURCES = {
   fnsAutomation: 'https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-automation-revised-022425.pdf',
   ombM2521: 'https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf',

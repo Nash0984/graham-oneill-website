@@ -3,7 +3,7 @@ import { Link } from 'wouter';
 import { ArrowUpRight } from 'lucide-react';
 import { QcPlatformVideos } from './qc-platform-videos';
 import { RelatedReading } from '@/components/related-reading';
-import { APS_GUIDE, article, articlePath, readingFor, type Reading } from '@/data/articles';
+import { APS_GUIDE, note, notePath, readingFor, type Reading } from '@/data/notes';
 import './tools.css';
 
 const POLICY_NAVIGATOR = 'https://tax-benefits-policy-system.onrender.com';
@@ -151,7 +151,7 @@ const TOOLS: Tool[] = [
 
 /**
  * Related reading under each tool: the firm's guides that the same tool lists on the Applied Policy Systems
- * site, so both Tools pages point to the same guides, plus my articles, which only this site lists.
+ * site, so both Tools pages point to the same guides, plus my notes, which only this site lists.
  */
 const READING = new Map<string, Reading[]>([
   ['tool-screening', [APS_GUIDE.verifyFromData]],
@@ -166,7 +166,7 @@ const READING = new Map<string, Reading[]>([
   ]],
 ]);
 
-const BLUEPRINT = article('where-ai-touches-a-benefits-case');
+const BLUEPRINT = note('where-ai-touches-a-benefits-case');
 
 function ToolLink({ tool, className, testId, children }: { tool: Tool; className?: string; testId?: string; children: ReactNode }) {
   if (tool.external) return <a className={className} href={tool.href} data-testid={testId}>{children}</a>;
@@ -205,7 +205,7 @@ export default function Tools() {
       </ul>
       <p className="tools-blueprint">
         To see where each tool fits in one SNAP or Medicaid case, from application to quality control, read{' '}
-        <Link href={articlePath('where-ai-touches-a-benefits-case')} data-testid="link-tools-blueprint">{BLUEPRINT.title}</Link>.
+        <Link href={notePath('where-ai-touches-a-benefits-case')} data-testid="link-tools-blueprint">{BLUEPRINT.title}</Link>.
       </p>
     </>
   );

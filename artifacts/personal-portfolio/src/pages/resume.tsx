@@ -4,6 +4,8 @@ import { Link } from "wouter";
 import resume from "@/data/resume-data.json";
 import { resolveClaimReferences } from "@workspace/website-claims";
 import { resumeLineSources } from "@/data/resume-sources";
+import { BOARDS } from "@/data/boards";
+import { EntryList } from "@/components/entry-list";
 
 const baseUrl = import.meta.env.BASE_URL;
 const resumeContent = resolveClaimReferences(resume);
@@ -102,14 +104,20 @@ export default function Resume() {
         </section>
 
         <section className="resume-section" aria-labelledby="education-title">
-          <h2 id="education-title">Education, certification and service</h2>
+          <h2 id="education-title">Education and certification</h2>
           <ul>
-            {[...resumeContent.education, ...resumeContent.service].map((item, index) => (
-              <ResumeLine key={item} rawText={[...resume.education, ...resume.service][index]} text={item} />
+            {resumeContent.education.map((item, index) => (
+              <ResumeLine key={item} rawText={resume.education[index]} text={item} />
             ))}
           </ul>
         </section>
       </div>
+
+      {/* Dec 6, 2026: the boards and committees moved here from the Writing page, so each appears once on the site. */}
+      <section className="resume-section" aria-labelledby="boards">
+        <h2 id="boards" tabIndex={-1}>Boards, committees and networks</h2>
+        <EntryList items={BOARDS} id="boards" />
+      </section>
     </>
   );
 }

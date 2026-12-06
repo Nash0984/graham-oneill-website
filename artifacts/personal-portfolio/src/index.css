@@ -210,8 +210,8 @@ p, li { max-width: var(--measure); }
 .entry-section h2 { padding-bottom: .7rem; border-bottom: 2px solid var(--accent); }
 .entry-section-intro { max-width: var(--measure-narrow); color: var(--muted); }
 /* The heading's rule already opens the list, so the first item drops its own top rule. */
-.entry-section .plain-list > li:first-child, .resume-section .resume-roles > li:first-child, .articles-list > li:first-child { border-top: 0; }
-.articles-list .meta { max-width: none; }
+.entry-section .plain-list > li:first-child, .resume-section .resume-roles > li:first-child, .notes-list > li:first-child { border-top: 0; }
+.notes-list .meta { max-width: none; }
 .plain-list { list-style: none; margin: 0; padding: 0; }
 .plain-list > li { max-width: none; padding: 1.1rem 0; border-top: 1px solid var(--rule); }
 .plain-list > li:last-child { border-bottom: 1px solid var(--rule); }
@@ -234,6 +234,8 @@ p, li { max-width: var(--measure); }
 .resume-role-head h3 { margin: 0; font-size: var(--text-base); }
 .resume-role-title { margin: .2rem 0 .4rem; font-weight: 600; }
 .resume-roles ul, .resume-section ul { margin: .4rem 0 0; padding-left: 1.3rem; }
+.resume-section .plain-list { margin: 0; padding-left: 0; }
+.resume-section .plain-list > li:first-child { border-top: 0; }
 .resume-roles li li + li { margin-top: .3rem; }
 .resume-skills { list-style: none; padding-left: 0 !important; }
 .resume-skills li + li { margin-top: .7rem; }

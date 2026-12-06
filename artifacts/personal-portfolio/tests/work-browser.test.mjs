@@ -112,8 +112,8 @@ test('mobile navigation opens, closes with Escape, and remains keyboard accessib
     assert.equal(await menu.evaluate((element) => element === document.activeElement), true);
 
     await menu.press('Enter');
-    await page.getByTestId('link-nav-writing').click();
-    await page.getByRole('heading', { name: 'Writing' }).waitFor();
+    await page.getByTestId('link-nav-publications').click();
+    await page.getByRole('heading', { level: 1, name: 'Publications, talks and notes' }).waitFor();
     await waitForMenuState(page, false, 'main');
     assert.equal(await menu.getAttribute('aria-expanded'), 'false');
     assert.equal(await page.locator('main').evaluate((element) => element === document.activeElement), true);
@@ -406,11 +406,11 @@ test('every page names its menu tab, marks it current, and titles the browser ta
     ['/tools/benefits-by-immigration-status', 'Tools'],
     ['/tools/medical-exemption-form-checker', 'Tools'],
     ['/tools/plain-language-public-benefits-glossary', 'Tools'],
-    ['/writing', 'Writing'],
-    ['/articles/where-ai-touches-a-benefits-case', 'Writing'],
-    ['/articles/five-questions-before-an-ai-tool-touches-a-benefits-case', 'Writing'],
-    ['/articles/missing-is-not-no', 'Writing'],
-    ['/articles/did-the-error-rate-move-or-did-the-ruler', 'Writing'],
+    ['/publications', 'Publications'],
+    ['/notes/where-ai-touches-a-benefits-case', 'Publications'],
+    ['/notes/five-questions-before-an-ai-tool-touches-a-benefits-case', 'Publications'],
+    ['/notes/missing-is-not-no', 'Publications'],
+    ['/notes/did-the-error-rate-move-or-did-the-ruler', 'Publications'],
     ['/resume', 'Resume'],
     ['/contact', 'Contact'],
   ];
@@ -1029,7 +1029,7 @@ test('the retired work hours and income check address leads to Tools', () => {
 test('an AI and benefits piece reads on a phone and Work and Tools link to it', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   try {
-    await page.goto(`${baseURL}/articles/where-ai-touches-a-benefits-case`);
+    await page.goto(`${baseURL}/notes/where-ai-touches-a-benefits-case`);
     await page.getByRole('heading', { level: 1, name: 'Where AI touches a benefits case' }).waitFor();
     // The seven-stage table stacks into labeled blocks, so nothing scrolls sideways.
     assert.equal(await page.locator('.article-table tbody tr').count(), 7);
@@ -1040,7 +1040,7 @@ test('an AI and benefits piece reads on a phone and Work and Tools link to it', 
     await page.goto(`${baseURL}/work`);
     await page.getByTestId('reading-ai-rules').getByRole('link', { name: 'Missing is not no' }).click();
     await page.getByRole('heading', { level: 1, name: 'Missing is not no' }).waitFor();
-    assert.equal(new URL(page.url()).pathname, '/articles/missing-is-not-no');
+    assert.equal(new URL(page.url()).pathname, '/notes/missing-is-not-no');
 
     await page.goto(`${baseURL}/tools`);
     await page.getByTestId('reading-tool-qc-review').waitFor();
@@ -1052,22 +1052,30 @@ test('an AI and benefits piece reads on a phone and Work and Tools link to it', 
   }
 });
 
-// Dec 6, 2026: the articles are the first section of Writing. The old list address lands on that section, and an
-// article's eyebrow leads back to it.
-test('the old Articles address opens the Articles section of Writing, and each article leads back to it', async () => {
+// Dec 6, 2026: Writing became Publications and the articles became notes. Old addresses lead to the new ones, and
+// a note's eyebrow leads back to its section.
+test('old Writing and Articles addresses lead to Publications and each note, and a note leads back', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const here = () => { const url = new URL(page.url()); return `${url.pathname}${url.hash}`; };
   try {
     await page.goto(`${baseURL}/articles`);
-    await page.getByRole('heading', { level: 2, name: 'Articles' }).waitFor();
-    const url = new URL(page.url());
-    assert.equal(`${url.pathname}${url.hash}`, '/writing#articles');
-    assert.equal(await page.locator('#site-nav a[aria-current="page"]').textContent(), 'Writing');
-    assert.equal(await page.locator('#articles ~ ul > li').count(), 4);
-    await page.getByRole('link', { name: 'Missing is not no' }).click();
-    await page.getByRole('heading', { level: 1, name: 'Missing is not no' }).waitFor();
+    await page.getByRole('heading', { level: 2, name: 'Notes on this site' }).waitFor();
+    assert.equal(here(), '/publications#notes');
+    assert.equal(await page.locator('#site-nav a[aria-current="page"]').textContent(), 'Publications');
+    assert.equal(await page.locator('#notes ~ ul > li').count(), 4);
+    await page.goto(`${baseURL}/writing`);
+    await page.getByRole('heading', { level: 1, name: 'Publications, talks and notes' }).waitFor();
+    assert.equal(here(), '/publications');
+    for (const old of ['articles', 'writing']) {
+      await page.goto(`${baseURL}/${old}/missing-is-not-no`);
+      await page.getByRole('heading', { level: 1, name: 'Missing is not no' }).waitFor();
+      assert.equal(here(), '/notes/missing-is-not-no');
+    }
     await page.locator('main .eyebrow a').click();
-    await page.getByRole('heading', { level: 2, name: 'Articles' }).waitFor();
-    assert.equal(new URL(page.url()).hash, '#articles');
+    await page.getByRole('heading', { level: 2, name: 'Notes on this site' }).waitFor();
+    assert.equal(new URL(page.url()).hash, '#notes');
+    await page.goto(`${baseURL}/resume`);
+    assert.equal(await page.locator('#boards ~ ul > li').count(), 5);
   } finally {
     await page.close();
   }

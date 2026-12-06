@@ -1,5 +1,5 @@
 import { claimText } from '@workspace/website-claims';
-import { article } from './articles.ts';
+import { note } from './notes.ts';
 import type { SiteMetadata } from '../../../../lib/website-metadata/page-metadata.ts';
 
 export const SITE_NAME = claimText('identity.founder-name');
@@ -10,9 +10,9 @@ export const NAV = [
   { href: '/', label: 'Home', key: 'home' },
   { href: '/work', label: 'Work', key: 'work' },
   { href: '/tools', label: 'Tools', key: 'tools' },
-  // Dec 6, 2026: Graham asked that everything he has written sit in one tab, so the articles are a section of
-  // Writing and the Writing tab stays current on each article's own page under /articles.
-  { href: '/writing', label: 'Writing', key: 'writing', also: ['/articles'] },
+  // Dec 6, 2026: Graham approved one tab for his published work, talks and the notes he wrote for this site, with
+  // published work kept apart from notes. The tab stays current on each note's own page under /notes.
+  { href: '/publications', label: 'Publications', key: 'publications', also: ['/notes'] },
   { href: '/resume', label: 'Resume', key: 'resume' },
   { href: '/contact', label: 'Contact', key: 'contact' },
 ] as const;
@@ -55,28 +55,28 @@ export const META = {
     description:
       'Find the plain words for a public benefits term and the rule behind it, or check a notice or screen for plain language, each term linked to its source.',
   },
-  writing: {
-    title: 'Writing and service',
+  publications: {
+    title: 'Publications, talks and notes',
     description:
-      'My articles on AI in benefits casework, the reports I wrote, edited or contributed to, and my advisory service, talks and interviews.',
+      'Reports and papers I wrote, edited or contributed to, my talks and interviews, and notes I wrote here on AI in benefits casework.',
   },
   whereAiTouchesABenefitsCase: {
-    title: article('where-ai-touches-a-benefits-case').title,
+    title: note('where-ai-touches-a-benefits-case').title,
     description:
       'Follow one SNAP or Medicaid case from application to quality control and see where AI can help at each stage, with the rule that protects access.',
   },
   fiveQuestionsBeforeAnAiTool: {
-    title: article('five-questions-before-an-ai-tool-touches-a-benefits-case').title,
+    title: note('five-questions-before-an-ai-tool-touches-a-benefits-case').title,
     description:
       'The five questions I ask about any AI tool before it goes near an eligibility decision, each tied to the rule behind it.',
   },
   missingIsNotNo: {
-    title: article('missing-is-not-no').title,
+    title: note('missing-is-not-no').title,
     description:
       'Why a missing record says nothing about whether someone qualifies for Medicaid or SNAP, and the design rule I build eligibility systems to.',
   },
   didTheErrorRateMove: {
-    title: article('did-the-error-rate-move-or-did-the-ruler').title,
+    title: note('did-the-error-rate-move-or-did-the-ruler').title,
     description:
       'Why SNAP payment error rates are hard to compare across years, and how I read them now, with every rate linked to its FNS source.',
   },
@@ -112,11 +112,11 @@ export const PORTFOLIO_METADATA = {
     '/tools/benefits-by-immigration-status': withSiteTitle(META.benefitsByImmigrationStatus),
     '/tools/medical-exemption-form-checker': withSiteTitle(META.medicalExemptionFormChecker),
     '/tools/plain-language-public-benefits-glossary': withSiteTitle(META.plainLanguagePublicBenefitsGlossary),
-    '/articles/where-ai-touches-a-benefits-case': withSiteTitle(META.whereAiTouchesABenefitsCase),
-    '/articles/five-questions-before-an-ai-tool-touches-a-benefits-case': withSiteTitle(META.fiveQuestionsBeforeAnAiTool),
-    '/articles/missing-is-not-no': withSiteTitle(META.missingIsNotNo),
-    '/articles/did-the-error-rate-move-or-did-the-ruler': withSiteTitle(META.didTheErrorRateMove),
-    '/writing': withSiteTitle(META.writing),
+    '/notes/where-ai-touches-a-benefits-case': withSiteTitle(META.whereAiTouchesABenefitsCase),
+    '/notes/five-questions-before-an-ai-tool-touches-a-benefits-case': withSiteTitle(META.fiveQuestionsBeforeAnAiTool),
+    '/notes/missing-is-not-no': withSiteTitle(META.missingIsNotNo),
+    '/notes/did-the-error-rate-move-or-did-the-ruler': withSiteTitle(META.didTheErrorRateMove),
+    '/publications': withSiteTitle(META.publications),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),
   },
