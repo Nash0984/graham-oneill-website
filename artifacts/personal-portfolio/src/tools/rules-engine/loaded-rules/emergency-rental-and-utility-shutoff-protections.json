@@ -15,8 +15,12 @@
       "value": "$25,000,000,000 appropriated for FY2021; funds available through September 30, 2022 (with reallocation extension); program has ended",
       "source": {
         "citation": "15 U.S.C. 9058a",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) In general Out of any money in the Treasury of the United States not otherwise appropriated, there are appropriated for making payments to eligible grantees under this section, $25,000,000,000 for fiscal year 2021. ... (e) Availability (1) In general Funds provided to an eligible grantee under a payment made under this section shall remain available through September 30, 2022. (2) Extension for funds provided pursuant to a reallocation of unused funds ... a 90-day extension",
+        "snippetHash": "7c0c06a54f1957a8905df311aac64fc7ba383b6d76f899d54696ce0f3c7f4a8b",
+        "url": "https://uscode.house.gov/us/usc/t15/s9058a",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

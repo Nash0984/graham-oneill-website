@@ -26,8 +26,12 @@
       ],
       "source": {
         "citation": "MCC Sec. 11-12-545(d)(1)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "In order to become a Participant, a Homeowner must own and occupy the single-family, two-unit, or three-unit residence in the City of Chicago for which participation in the UBR is sought, and must meet the eligibility criteria to participate in the LIHEAP...",
+        "snippetHash": "cda1de2009421fff37001ffb250ba757e121a60203e5286384cecb7564b17c5a",
+        "url": "https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2656985",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -62,8 +66,12 @@
       ],
       "source": {
         "citation": "MCC Sec. 11-12-545(d)(1)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "To qualify for UBR, residents must be the owner of a single-family home, two-flat, or three-flat, reside in the property, and be responsible for their City utility bill.",
+        "snippetHash": "fe0c298dd01e151de7a4ce2b683e46e10087460430be661eb8af7577658bb504",
+        "url": "https://www.chicago.gov/content/dam/city/depts/fin/Utility/UBR%20Annual%20Report%202025.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -114,7 +122,8 @@
       "source": {
         "citation": "MCC Sec. 11-12-565; City of Chicago Ord. O2019-4604",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2656960"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -122,7 +131,7 @@
         "locator": "row 39 (fr_chi_ubr_income_400fpl)",
         "versionSha256": "82f3e6d9f4a14da7145cf92bcbd2f8b998ea5f7da6dd097b8a59479daac895ae"
       },
-      "notes": "Chicago Utility Billing Relief (UBR): household gross monthly income must not exceed 400% of the Federal Poverty Level to qualify for the 50% water and sewer bill discount. Administered by the Chicago Department of Finance. Program is open to all Chicago residents with a City water/sewer account who meet the income test. No resource test applies. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 400 x federalPovertyLevel. Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Chicago Utility Billing Relief (UBR): household gross monthly income must not exceed 400% of the Federal Poverty Level to qualify for the 50% water and sewer bill discount. Administered by the Chicago Department of Finance. Program is open to all Chicago residents with a City water/sewer account who meet the income test. No resource test applies. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 400 x federalPovertyLevel. Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: LIHEAP income criteria (MCC 11-12-545(d)(1)); the City UBR portal lists $3,990 per 30 days for 1 person and $8,250 for 4, about 300% of the 2026 poverty guideline. Quote: \"In order to become a Participant, a Homeowner must own and occupy the single-family, two-unit, or three-unit residence in the City of Chicago for which participation in the UBR is sought, and must meet the eligibility criteria to participate in the LIHEAP with the exception of any United States citi\" (https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2656960). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.hearing_program_config.chi_ubr.hearing_request_window_days.chi",

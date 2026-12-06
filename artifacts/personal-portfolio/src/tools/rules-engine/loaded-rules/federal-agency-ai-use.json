@@ -16,8 +16,12 @@
       "value": "2026-04-03 (365 days after 2025-04-03, computed)",
       "source": {
         "citation": "OMB M-25-21 sec. 4",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Each Agency * Implement the minimum risk management practices for high-impact uses of AI. 4(a)(i) ... 365 days",
+        "snippetHash": "e3a17c6b93def7dd79b084ad6b771c3f3f78e6d22a69090a5a488b83a651c64e",
+        "url": "https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

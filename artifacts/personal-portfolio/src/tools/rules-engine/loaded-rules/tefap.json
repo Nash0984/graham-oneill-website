@@ -15,8 +15,12 @@
       "value": "State-set maximum between 185% and 300% of Federal poverty guidelines; States may propose higher",
       "source": {
         "citation": "7 CFR 251.5(b)(2)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Income-based standards must include a maximum income eligibility threshold at or between 185 percent to 300 percent of the U.S. Federal Poverty Guidelines ... States may propose alternative income-based eligibility standards above this threshold with supporting rationale, subject to approval by FNS",
+        "snippetHash": "3572578480ec0652218e67170675abe42b148365f9f54c98df1831f2e458c874",
+        "url": "https://www.ecfr.gov/current/title-7/section-251.5",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -40,8 +44,12 @@
       "value": "Must serve predominantly needy persons; State agency may set a higher standard",
       "source": {
         "citation": "7 CFR 251.5(a)(2)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(2) Agencies providing prepared meals. Organizations providing prepared meals must demonstrate ... that they serve predominantly needy persons. State agencies may establish a higher standard than \"predominantly\" ...",
+        "snippetHash": "62639460954e1b1a282cb40e252b2d27843e73a547afd1061705b1d520f0dd0b",
+        "url": "https://www.ecfr.gov/current/title-7/section-251.5",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -65,8 +73,12 @@
       "value": "Household must live in the area served; length of residency, address or ID documents may not be an eligibility criterion",
       "source": {
         "citation": "7 CFR 251.5(b)(3)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(3) Include a requirement that the household reside in the geographic location served by the State agency at the time of applying for assistance, and the method for how residency will be determined. Length of residency, address, or identification documents shall not be used as an eligibility criterion.",
+        "snippetHash": "50763e1a2147e08751b8b121ee1e5c1f90b8ac461152c7ac3fbfcf0bf72af461",
+        "url": "https://www.ecfr.gov/current/title-7/section-251.5",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -90,8 +102,12 @@
       "value": "Emergency Food Assistance Act of 1983, 7 U.S.C. 7501-7516",
       "source": {
         "citation": "7 CFR Part 251 authority line",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Authority: 7 U.S.C. 7501-7516; 7 U.S.C. 2011-2036.",
+        "snippetHash": "66bc588d7ae0e3f977ddbda7ebf7df6b9f236765b0ec293c8b23e6e2cf0027d0",
+        "url": "https://www.ecfr.gov/current/title-7/part-251",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -115,8 +131,12 @@
       "value": "Required; rate stated in 7 CFR 251.9",
       "source": {
         "citation": "7 CFR 251.9",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) State matching requirement. The State must provide a cash or in-kind contribution equal to the amount of TEFAP administrative funds received under Sec. 251.8 and retained by the State agency for State-level costs or made available by the State agency directly to eligible recipient agencies that are not emergency feeding organizations",
+        "snippetHash": "03f5acdba722db3042f7b829819bed010d6fbfe5dba6eda5ef2ca9fc61599c0f",
+        "url": "https://www.ecfr.gov/current/title-7/section-251.9",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

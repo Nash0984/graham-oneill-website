@@ -16,8 +16,12 @@
       "value": "2026: 2.8 percent; 2027: 3.6 percent (benefits payable January 2027)",
       "source": {
         "citation": "FR Doc. 2025-19763; FR Doc. 2026-21796",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The cost-of-living increase is 3.6 percent for monthly benefits under title II ... OASDI monthly benefits will increase by 3.6 percent for individuals eligible for December 2026 benefits, payable in January 2027",
+        "snippetHash": "38c0ef84b739d744aee3e5f31a32248c5eb4dc7ea5bd450ee692e754e0e2059f",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -42,8 +46,12 @@
       "value": "2025: $176,100; 2026: $184,500; 2027: $192,300",
       "source": {
         "citation": "FR Doc. 2026-21796",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Social Security (OASDI only) | $176,100 | $184,500",
+        "snippetHash": "8dcc69c6892c330991af0d559d66b89224d7ab8eac8739f68e555f9ada4133ba",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2026.html",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -68,8 +76,12 @@
       "value": "2025: $1,810; 2026: $1,890; 2027: $1,970",
       "source": {
         "citation": "FR Doc. 2026-21796",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Quarter of Coverage | | $1,810 | $1,890",
+        "snippetHash": "f5242cedb0fb3b7a2be706f2a7789e8e0239095f0705112f5ba83cd715ab27fa",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2026.html",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -94,8 +106,12 @@
       "value": "2026: $24,480; 2027: $25,560; $1 withheld for every $2 over",
       "source": {
         "citation": "FR Doc. 2026-21796; 20 CFR 404.430",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Under full retirement age | $24,480/yr. ($2,040/mo.) | $25,560/yr. ($2,130/mo.) | NOTE: One dollar in benefits will be withheld for every $2 in earnings above the limit.",
+        "snippetHash": "a4bac28b75b259afe63ca84cb59a0ad3c1d8ac789420ac4ac6fb6afae201a7c2",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2027.html",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -120,8 +136,12 @@
       "value": "2026: $65,160; 2027: $67,920; $1 withheld for every $3 over; none from the month of full retirement age",
       "source": {
         "citation": "FR Doc. 2026-21796",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The year an individual reaches full retirement age | $65,160/yr. ($5,430/mo.) | $67,920/yr. ($5,660/mo.) | NOTE: Applies only to earnings for months prior to attaining full retirement age. One dollar in benefits will be withheld for every $3 in earnings above the limit.",
+        "snippetHash": "b3d9a008067fa90c4bb1c9acdcf07fdcd10d4f67dbdc702bfb5c7da41dcfb9e6",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2027.html",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -146,8 +166,12 @@
       "value": "2026: $1,690; 2027: $1,770",
       "source": {
         "citation": "FR Doc. 2026-21796; 20 CFR 404.1574",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Because $1,770 exceeds the current amount of $1,690, the monthly SGA amount for non-blind individuals with a determined disability is $1,770 for 2027.",
+        "snippetHash": "a8990977c5e088a865ad8f5b3a7878389c04646f91c1d8ccaf7cc72d3511f87f",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -172,8 +196,12 @@
       "value": "2026: $2,830; 2027: $2,950",
       "source": {
         "citation": "FR Doc. 2026-21796",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Because $2,950 exceeds the current amount of $2,830, the monthly SGA amount for statutorily blind individuals is $2,950 for 2027.",
+        "snippetHash": "edb47ab723bd64d8f7844595d2fdea6afe27517ceb8e96aec9b174520c310d65",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -198,8 +226,12 @@
       "value": "2026: $1,210; 2027: $1,270; 9 months within a rolling 60-month window",
       "source": {
         "citation": "FR Doc. 2026-21796; 20 CFR 404.1592",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "During a trial work period of 9 months in a rolling 60-month period ... In 2027, any month in which earnings exceed $1,270 is considered a month of services ... Because $1,270 exceeds the current amount of $1,210, the monthly earnings threshold is $1,270 for 2027.",
+        "snippetHash": "8da740e26967fdaba20eefe9780d66456f7582846a99672a4b73fdf72d0e6caa",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -223,8 +255,12 @@
       "value": "67 for people reaching early retirement age after December 31, 2021 (born 1960 or later)",
       "source": {
         "citation": "42 U.S.C. 416(l)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(E) with respect to an individual who attains early retirement age after December 31, 2021, 67 years of age.",
+        "snippetHash": "65fce03e3d9c0c68a5809710c9da3b27d2149ec6847f200bbab97b93caf73811",
+        "url": "https://www.ssa.gov/OP_Home/ssact/title02/0216.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -249,9 +285,12 @@
       "value": "2025: $185.00; 2026: $202.90; 2027: not yet announced as of 2026-10-25",
       "source": {
         "citation": "CMS fact sheet 2026 Medicare Parts A and B premiums and deductibles",
-        "tier": 3,
+        "tier": 0,
         "url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The standard monthly premium for Medicare Part B enrollees will be $202.90 for 2026, an increase of $17.90 from $185.00 in 2025.",
+        "snippetHash": "ff6a04b3580e59728bdf047f5a8e529d206a51cce55497b808592b30a2f11948",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -276,9 +315,12 @@
       "value": "2026: $4,152; 2027: $4,188",
       "source": {
         "citation": "SSA 2027 COLA fact sheet",
-        "tier": 3,
+        "tier": 0,
         "url": "https://www.ssa.gov/news/en/cola/factsheets/2027.html",
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Maximum Social Security Benefit: Worker Retiring at Full Retirement Age | | $4,152/mo. | $4,188/mo.",
+        "snippetHash": "039869893c16f355dd9a939f37b3c3618ce4e2c7e664c395036f0518328d4861",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

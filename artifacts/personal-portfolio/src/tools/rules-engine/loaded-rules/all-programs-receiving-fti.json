@@ -15,8 +15,12 @@
       "value": "November 2021",
       "source": {
         "citation": "IRS Pub 1075",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Publication 1075, Tax Information Security Guidelines for Federal, State and Local Agencies PDF (Rev. 11-2021) provides guidance to ensure the policies, practices, controls, and safeguards employed by recipient agencies, agents, or contractors adequately protect the confidentiality of FTI.",
+        "snippetHash": "a7ab55216251e1360e6437466d571f3b22ea87b66fdbaf5f2be5ae8979073dc1",
+        "url": "https://www.irs.gov/uac/safeguards-program",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

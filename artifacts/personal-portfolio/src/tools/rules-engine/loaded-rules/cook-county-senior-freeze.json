@@ -26,8 +26,12 @@
       ],
       "source": {
         "citation": "35 ILCS 200/15-172(a)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(c) Beginning in taxable year 1994, a low-income senior citizens assessment freeze homestead exemption is granted for real property that is improved with a permanent structure that is occupied as a residence by an applicant who (i) is 65 years of age or older during the taxable year, (ii) has a household income that does not exceed the maximum income limitation, (iii) is liable for paying real property taxes on the property...",
+        "snippetHash": "f1e86d38552047e675435ad0ab2a7560de6deae98d718eaefebe3e60f4d800d7",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -62,8 +66,12 @@
       ],
       "source": {
         "citation": "35 ILCS 200/15-172(b)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "\"Residence\" means the principal dwelling place and appurtenant structures used for residential purposes in this State occupied on January 1 of the taxable year by a household...",
+        "snippetHash": "76402bbd5f10660c96c772462432a5d991c75f8e5ac240b125676e9953a655e6",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -98,8 +106,12 @@
       ],
       "source": {
         "citation": "35 ILCS 200/15-172(c)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "\"Base year\" means the taxable year prior to the taxable year for which the applicant first qualifies and applies for the exemption provided that in the prior taxable year the property was improved with a permanent structure that was occupied as a residence by the applicant who was liable for paying real property taxes on the property...",
+        "snippetHash": "7695ec3e0ec73efe5832bcaee66f668c527a44e3b4c5ab7ca48c2c59dc4d5552",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -134,8 +146,12 @@
       ],
       "source": {
         "citation": "35 ILCS 200/15-172(d)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(7) for taxable years 2018 and thereafter, $65,000 for all qualified property.",
+        "snippetHash": "ecc091a8affd461d565bccf1df4c66a7cc1cbe622f8ebd223ab65de67bc5bc27",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -170,8 +186,12 @@
       ],
       "source": {
         "citation": "35 ILCS 200/15-172",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(c) Beginning in taxable year 1994, a low-income senior citizens assessment freeze homestead exemption is granted for real property that is improved with a permanent structure that is occupied as a residence by an applicant who (i) is 65 years of age or older during the taxable year, (ii) has a household income that does not exceed the maximum income limitation, (iii) is liable for paying real property taxes on the property...",
+        "snippetHash": "f1e86d38552047e675435ad0ab2a7560de6deae98d718eaefebe3e60f4d800d7",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -206,8 +226,12 @@
       ],
       "source": {
         "citation": "35 ILCS 200/15-172",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(7) for taxable years 2018 and thereafter, $65,000 for all qualified property.",
+        "snippetHash": "ecc091a8affd461d565bccf1df4c66a7cc1cbe622f8ebd223ab65de67bc5bc27",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",

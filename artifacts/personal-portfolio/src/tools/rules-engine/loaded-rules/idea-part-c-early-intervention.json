@@ -16,8 +16,12 @@
       "value": "Birth to under 3 years",
       "source": {
         "citation": "20 U.S.C. 1432; 34 CFR 303.21",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) Infant or toddler with a disability means an individual under three years of age who needs early intervention services...",
+        "snippetHash": "aa349449116ba6392d9a2fce415a0df004a6c2aa158ce9f55fe19695859ebf40",
+        "url": "https://www.ecfr.gov/current/title-34/section-303.21",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -42,8 +46,12 @@
       "value": 45,
       "source": {
         "citation": "34 CFR 303.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "...the initial evaluation and the initial assessments of the child and family under Sec. 303.321; and the initial IFSP meeting under Sec. 303.342 must be completed within 45 days from the date the lead agency or EIS provider receives the referral of the child.",
+        "snippetHash": "6a856a70dc839cc618b810fdad774307feff34ef1db6b8b03b98e2425e2782f8",
+        "url": "https://www.ecfr.gov/current/title-34/section-303.310",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -67,8 +75,12 @@
       "value": "Governor designates one lead agency; named in application",
       "source": {
         "citation": "20 U.S.C. 1431(b)(10); 34 CFR 303.201",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Each system must include a single line of responsibility in a lead agency designated or established by the Governor ... [303.201] Each application must include the name of the State lead agency, as designated under Sec. 303.120...",
+        "snippetHash": "8021b4a7a1a221e3190acdc654435be4498e187efb7dbb46ec80888c8b796040",
+        "url": "https://www.ecfr.gov/current/title-34/section-303.120",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

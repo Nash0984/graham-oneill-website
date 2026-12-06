@@ -26,8 +26,12 @@
       ],
       "source": {
         "citation": "MCC Sec. 2-176-040, Ord. O2017-1950",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "To qualify for a Chicago CityKey, you must be a resident of the City of Chicago and meet the following document criteria:",
+        "snippetHash": "b4d07e893adb1c75d19d9c182bbd1f0c28a262a6ecac4691dcd30d410ad65ff0",
+        "url": "https://www.chicityclerk.com/sites/default/files/EN_Document%20Guide%3AResidency.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -109,8 +113,12 @@
       "inputs": [],
       "source": {
         "citation": "MCC Sec. 2-8-130; City of Chicago Ord. O2019-2819",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The CityKey is an optional, valid, government-issued photo identification card available to all Chicago residents regardless of a resident's age, housing status, criminal record, immigration status, or gender identity.",
+        "snippetHash": "a4fc4b500cf8f8b1722715505f45e37e62fb2f412053f0ffc18030d3e280beb3",
+        "url": "https://www.chicityclerk.com/about-citykey/citykey-faq",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",

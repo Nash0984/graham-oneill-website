@@ -26,8 +26,12 @@
       ],
       "source": {
         "citation": "35 ILCS 200/15-175(a)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "\"Homestead property\" under this Section includes residential property that is occupied by its owner or owners as his or their principal dwelling place, or that is a leasehold interest on which a single family residence is situated, which is occupied as a residence by a person who has an ownership interest therein...",
+        "snippetHash": "d6ee2c58bd89a30343edce78b1c4f454e131acf702aebf9441fad68c80b582a9",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-175",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -62,8 +66,12 @@
       ],
       "source": {
         "citation": "35 ILCS 200/15-175(b)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "\"Homestead property\" under this Section includes residential property that is occupied by its owner or owners as his or their principal dwelling place, or that is a leasehold interest on which a single family residence is situated, which is occupied as a residence by a person who has an ownership interest therein...",
+        "snippetHash": "d6ee2c58bd89a30343edce78b1c4f454e131acf702aebf9441fad68c80b582a9",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-175",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -101,8 +109,12 @@
       ],
       "source": {
         "citation": "35 ILCS 200/15-175",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "\"Homestead property\" under this Section includes residential property that is occupied by its owner or owners as his or their principal dwelling place, or that is a leasehold interest on which a single family residence is situated, which is occupied as a residence by a person who has an ownership interest therein...",
+        "snippetHash": "d6ee2c58bd89a30343edce78b1c4f454e131acf702aebf9441fad68c80b582a9",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-175",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",

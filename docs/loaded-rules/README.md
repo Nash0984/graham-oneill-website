@@ -10,11 +10,15 @@ Every record uses qc_platform's rule record format (`server/rules/types.ts`), so
 
 1. **Logic rules:** the Z3 assertions in the workbook's Rules (Z3 Axioms) tab become expression trees with the same operator table qc_platform uses for these rows (`server/rules/captured_z3.ts`). The Ontology Rules Logic Layer tab writes its logic in Python Z3 form; it is read as text and never run.
 2. **Values:** each value in a table becomes a parameter, in whole cents, percent, days, months, counts, true or false, dates, or text where the source gives words.
-3. **Evidence tier:** rows from the code-derived workbook and sheets carry tier 3, the tier qc_platform gives these same rows when it captures them, with "checked against the law when the rule went into the JAWN code" from Graham's message of 2026-12-05. Register rows quote their source and carry tier 0. The engine evaluates every tier.
+3. **Evidence tier:** rows from the code-derived workbook and sheets carry tier 3 until a proof quote is attached, the tier qc_platform gives these same rows when it captures them, with "checked against the law when the rule went into the JAWN code" from Graham's message of 2026-12-05. Register rows quote their source and carry tier 0. The engine evaluates every tier.
 4. **Dates:** rows dated `FY2026` in the JAWN code start October 1, 2025 (the constant `FY2026 = new Date('2025-10-01')` in jawnarch). Rows with no date start the same day, and the record says so. Tax year rows cover that calendar year.
 5. **Duplicates and versions:** the same value for the same rule, jurisdiction and dates from two of Graham's sheets is one record that names both sources. When two rows give different values for the same start date, both load and the second takes the id with .v2; `same-rule-different-values.md` lists all 35. When versions start on different dates, each ends the day before the next one starts.
 6. **Division:** the engine divides whole numbers only and rounds down. A source comparison that divides, such as a work participation rate of 50%, is written with both sides multiplied by the divisor.
 7. **Plain text:** the site keeps text in ASCII, so marks such as section signs and dashes are written out, as the qc_platform copy already does.
+
+## Proof against primary sources (2026-12-06)
+
+The proof task checked every loaded rule against its primary source: 3,788 match, 1,629 differ and 514 have no primary source found. 3,161 matching rules now carry the source quote and official link at evidence tier 0. The differing rules keep their loaded values, with what the source says in their notes, until Graham decides. `proof-results.md` gives the counts, and `values-that-differ-from-sources.csv` lists every differing rule.
 
 ## The two changed values
 

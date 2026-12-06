@@ -16,8 +16,12 @@
       "value": "Individual $23,940; couple $32,460 per year",
       "source": {
         "citation": "42 U.S.C. 1395w-114(a)(3)(A); 42 CFR 423.773(b)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "To be eligible for Extra Help, your annual income must be limited to $23,940 for a person ... or $32,460 for a married couple living together.",
+        "snippetHash": "4845ccdace495b2818bc7a60fe8a49b53ec6e2b162f94c8534b0e11a9b00aae1",
+        "url": "https://www.ssa.gov/pubs/EN-05-10508.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -42,8 +46,12 @@
       "value": "Individual $16,590; couple $33,100; with $1,500 per person burial allowance $18,090 and $36,100",
       "source": {
         "citation": "42 U.S.C. 1395w-114(a)(3)(D)-(E); 42 CFR 423.772",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Single $16,590 $18,090 $17,210 $18,710 ... Married $33,100 $36,100 $34,340 $37,340",
+        "snippetHash": "0673100f7b9abb9f9abf3a70c0c6891844b599c4b974b11685a2db8ca2f0e9b9",
+        "url": "https://www.cms.gov/files/document/cy2026-lis-resource-limits-memo.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -68,8 +76,12 @@
       "value": "Individual $16,100; couple $32,130; with burial allowance $17,600 and $35,130",
       "source": {
         "citation": "42 U.S.C. 1395w-114(a)(3)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Applied or eligible for QMB/SLMB/QI or SSI, income at or below 150% FPL and resources <= $16,100 (individuals, 2025) or <= $32,130 (couples, 2025)",
+        "snippetHash": "d513a9b8c1e470e5f6c3f8f3125661007ab6a1c47987e3d5abbdf83944e608c5",
+        "url": "https://www.cms.gov/files/document/2027-announcement.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -94,8 +106,12 @@
       "value": "Full-benefit duals at or below 100 percent FPL: $1.60 generic, $4.90 brand; others: $5.10 generic, $12.65 brand; institutionalized or HCBS duals $0",
       "source": {
         "citation": "42 U.S.C. 1395w-114(a)(1)(D)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Copayments for Institutionalized Beneficiaries [category code 3] $0.00 $0.00 Copayments for Beneficiaries Receiving Home and Community-Based Services] [category code 3] (2) $0.00 $0.00 Maximum Copayments for Non-Institutionalized Beneficiaries Up to or at 100% FPL [category code 2] Up to Out-of-Pocket Threshold Generic/Preferred Multi-Source Drug $1.60 $1.65 Other $4.90 $5.00 Between 100% and 150% of FPL [category code 1] Up to Out-of-Pocket Threshold Generic/Preferred Multi-Source Drug $5.10 $5.80 Other $12.65 $14.40",
+        "snippetHash": "9dc229f64892ee853df15ce24910adb07759a5abd05e5f13c0b05457799d3010",
+        "url": "https://www.cms.gov/files/document/2027-announcement.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -120,8 +136,12 @@
       "value": "Up to $5.80 per generic and $14.40 per brand; QMB duals no more than $4.90",
       "source": {
         "citation": "42 U.S.C. 1395w-114(a)(1)(D)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Up to $5.80 for each generic drug ... Up to $14.40 for each brand-name drug ... If you also get full Medicaid coverage and are in the Qualified Medicare Beneficiary (QMB) program, ... you'll pay no more than $4.90 for each covered drug.",
+        "snippetHash": "9e6a8d7e2bcbe9d67c6c3e40c16dc47aaddcce7eb320850dc154dcce3268bf24",
+        "url": "https://www.medicare.gov/basics/costs/help/drug-costs",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -146,8 +166,12 @@
       "value": "2026: threshold $2,100, standard deductible $615; 2027: threshold $2,400, standard deductible $700",
       "source": {
         "citation": "42 U.S.C. 1395w-102(b)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table V-2. Updated Part D Benefit Parameters for Defined Standard Benefit, Low-Income Subsidy (LIS) and Retiree Drug Subsidy | | 2026 | 2027 | ... | Deductible | $615 | $700 | | Out-of-Pocket Threshold | $2,100 | $2,400 |",
+        "snippetHash": "b560f7d4315da46f501a47d088eb766cd5fabdf15cdd1f7cbda351f061df4679",
+        "url": "https://www.cms.gov/files/document/2027-announcement.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -173,7 +197,8 @@
       "source": {
         "citation": "42 U.S.C. 1395w-114(a)(3)(D)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.cms.gov/files/document/cy2026-lis-resource-limits-memo.pdf"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -181,7 +206,7 @@
         "locator": "row 508",
         "versionSha256": "1ab8b7cc3d99af0c16fed3f9fdb4af05f62a52ca20c661efc5288e7b5970ff74"
       },
-      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS HPMS memos."
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS HPMS memos. Proof task, 2026-12-06: the source differs. Source: CY 2027 LIS resource limits published (HPMS memo Nov 5, 2026): $17,210 single, $34,340 married; $18,710 and $37,340 with burial expenses. Quote: \"The CY 2027 resource limits are $17,210 ($34,340 if married) for the full LIS benefit.\" (https://www.cms.gov/files/document/cy2026-lis-resource-limits-memo.pdf). Value left as loaded until Graham decides."
     }
   ]
 }

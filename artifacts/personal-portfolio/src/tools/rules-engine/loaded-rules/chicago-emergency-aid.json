@@ -26,8 +26,12 @@
       ],
       "source": {
         "citation": "MCC Sec. 2-50-040",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "You live in the City of Chicago",
+        "snippetHash": "9b7a8e497cd8e99220a4caff164ef9fa3bf0766b1880cbcac527d4dc982644d0",
+        "url": "https://www.chicago.gov/city/en/depts/fss/provdrs/serv/svcs/how_to_find_rentalassistanceinchicago.html",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -78,7 +82,8 @@
       "source": {
         "citation": "MCC Sec. 2-200-010 (DFSS enabling ordinance)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.chicago.gov/city/en/depts/fss/provdrs/serv/svcs/how_to_find_rentalassistanceinchicago.html"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -86,7 +91,7 @@
         "locator": "row 41 (fr_chi_emergency_aid_income_200fpl)",
         "versionSha256": "3a3accf038faa5791a510e873f868f8d7381d8808690afcfadf734058968bca1"
       },
-      "notes": "Chicago DFSS Emergency Assistance one-time payment: household gross monthly income must not exceed 200% of the Federal Poverty Level. Program covers rent arrears, utility shutoff prevention, and basic needs for households facing an acute crisis. Administered by the Chicago Department of Family and Support Services (DFSS). Both the income test (this axiom) and the documented-emergency flag (fr_chi_emergency_aid_documented_emergency) must be satisfied for eligibility. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Chicago DFSS Emergency Assistance one-time payment: household gross monthly income must not exceed 200% of the Federal Poverty Level. Program covers rent arrears, utility shutoff prevention, and basic needs for households facing an acute crisis. Administered by the Chicago Department of Family and Support Services (DFSS). Both the income test (this axiom) and the documented-emergency flag (fr_chi_emergency_aid_documented_emergency) must be satisfied for eligibility. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: DFSS Rental Assistance Program: household income at or below 30% AMI. Quote: \"Your household income is at or below 30% of Area Median Income (AMI), as defined by the U.S. Department of Housing and Urban Development (HUD)\" (https://www.chicago.gov/city/en/depts/fss/provdrs/serv/svcs/how_to_find_rentalassistanceinchicago.html). Value left as loaded until Graham decides."
     },
     {
       "id": "fr_chi_emergency_aid_documented_emergency",
@@ -107,8 +112,12 @@
       ],
       "source": {
         "citation": "MCC Sec. 2-200-010 (DFSS enabling ordinance)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Proof of loss of income or proof of another qualifying emergency that led to the inability to pay rent",
+        "snippetHash": "c6a0a3bb7e83ba0d2d00e516afe5c46534488b0a9c576d437ce90fddfc738601",
+        "url": "https://www.chicago.gov/city/en/depts/fss/provdrs/serv/svcs/how_to_find_rentalassistanceinchicago.html",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",

@@ -15,8 +15,12 @@
       "value": "magiIncome lte",
       "source": {
         "citation": "42 U.S.C. Sec. 1396a(e)(14)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(VIII) beginning January 1, 2014, who are under 65 years of age, not pregnant, ... and whose income (as determined under subsection (e)(14)) does not exceed 133 percent of the poverty line",
+        "snippetHash": "c23bffe3c6c342e2583dce8535891a207d09d214ce5549fb5bff0a49cd790917",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXIX-sec1396a.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -40,8 +44,12 @@
       "value": "grossAnnualIncome lte",
       "source": {
         "citation": "24 CFR Sec. 982.201(b)(1)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Very low income family. A family whose annual income does not exceed 50 percent of the median family income for the area, as determined by HUD with adjustments for smaller and larger families",
+        "snippetHash": "475967ad8b0ab36c6466c84afed062e295289dab2e1c2ee3be46a1ec18dd7849",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.603",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -65,8 +73,12 @@
       "value": "grossAnnualIncome lte",
       "source": {
         "citation": "24 CFR Sec. 982.201(b)(2)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(i) Not less than 75 percent of the families admitted to a PHA's HCV program during the PHA fiscal year from the PHA waiting list shall be extremely low income families.",
+        "snippetHash": "a108f73cf590bba82145d09c36ccc29a5c64814d0338c2f21067007479b1f8f3",
+        "url": "https://www.ecfr.gov/current/title-24/section-982.201",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -90,8 +102,12 @@
       "value": "totalTenantPayment eq",
       "source": {
         "citation": "24 CFR Sec. 5.628",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Total tenant payment is the highest of the following amounts, rounded to the nearest dollar: (1) 30 percent of the family's monthly adjusted income; (2) 10 percent of the family's monthly income;",
+        "snippetHash": "75629e0348ebe2178930169df92b1e7bbc1c716e13942e7c03b7deb51f48707d",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.628",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -115,8 +131,12 @@
       "value": "yearsOwned gte",
       "source": {
         "citation": "Philadelphia Code Sec. 19-1303.8(2)(a)(i)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Have been living in your home for at least 10 years.",
+        "snippetHash": "caf29ded001a4d6cecf41c9c8981fc3b5653b404e80899d8668f457d2029889e",
+        "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -140,8 +160,12 @@
       "value": "isPrimaryResidence eq",
       "source": {
         "citation": "Philadelphia Code Sec. 19-1303.8(2)(a)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Have a primary residence with a property assessment that increased by:",
+        "snippetHash": "9e9d45d56199fd576d104fde73679ed7f6dc7664f481d59870207bf8d07a96e6",
+        "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -165,8 +189,12 @@
       "value": "assessedValueCents lte",
       "source": {
         "citation": "Philadelphia Code Sec. 19-1303.8(2)(a)(ii)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "If you quali f y under last year's assessment, your bill is capped at a 50 percent increase or 1.5 times the previous year's amount.",
+        "snippetHash": "b1f643d0a76546946a6f359a269e5f8e26981d04a7d79bbc862db283319df748",
+        "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -190,8 +218,12 @@
       "value": "assessedValueIncreasePct gte",
       "source": {
         "citation": "Philadelphia Code Sec. 19-1303.8(1)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Have a primary residence with a property assessment that increased by: 50% from last year, or 75% in the last five years.",
+        "snippetHash": "9815d209e608fe1fa04f28947aa8bb94c954e59927039aa68fe0a0364b4220df",
+        "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -215,8 +247,12 @@
       "value": "age gte",
       "source": {
         "citation": "Philadelphia Code Sec. 19-1306(2)(a)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "A person aged 65 years or older,",
+        "snippetHash": "daba5f007cb60851c2ed1dc63bd602e5a2f6d771605a1597393330fce93a485a",
+        "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/get-real-estate-tax-relief/tax-freeze/low-income-senior-citizen-real-estate-tax-freeze",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -240,8 +276,12 @@
       "value": "isPrimaryResidence eq",
       "source": {
         "citation": "Philadelphia Code Sec. 19-1306(2)(a)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "You also have to own and live in the Philadelphia property as your primary residence.",
+        "snippetHash": "fc3be34eb91f81a540ad2119e45322a0129443f058edaec865ae3abd55d8515a",
+        "url": "https://www.phila.gov/2026-09-24-philly-seniors-heres-how-to-permanently-freeze-your-property-taxes/",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -265,8 +305,12 @@
       "value": "grossAnnualIncomeCents lte",
       "source": {
         "citation": "Philadelphia Code Sec. 19-1306(2)(b)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Eligible applicant(s) will have a total income of: $33,500 or less for a single person, or $41,500 or less for a married couple.",
+        "snippetHash": "40c72f089d25cf2c277620a942ba6d759fca398afda9d78562fa5028b173cfa4",
+        "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/get-real-estate-tax-relief/tax-freeze/low-income-senior-citizen-real-estate-tax-freeze",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -291,7 +335,8 @@
       "source": {
         "citation": "Philadelphia Code Sec. 9-1703; 24 CFR Sec. 570.208(a)(3)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.phila.gov/departments/division-of-housing-and-community-development/about/income-guidelines/"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -299,7 +344,7 @@
         "locator": "row 40",
         "versionSha256": "961970dd3b84bb4967e148fcbdd147c66c8a341e8979cc593cd1ae3592e10e48"
       },
-      "notes": "The source row names the field and the comparison but not the amount."
+      "notes": "The source row names the field and the comparison but not the amount. Proof task, 2026-12-06: the source differs. Source: 100% AMI (e.g., $122,700 for 4). Quote: \"Basic Systems Repair Program, Philly First Home Program, Turn the Key Program (100% AMI), | $85,900 | $98,200 | $110,500 | $122,700\" (https://www.phila.gov/departments/division-of-housing-and-community-development/about/income-guidelines/). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.policy_snapshot.phl_bsrp_ownership_min.us",
@@ -316,7 +361,8 @@
       "source": {
         "citation": "Philadelphia Code Sec. 9-1703",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://phdcphila.org/repair/basic-systems-repair-program"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -324,7 +370,7 @@
         "locator": "row 41",
         "versionSha256": "c84bf7fc92a2617fda108a5aab153248d0b0645f9a4ffa15d0a52730bb6392e3"
       },
-      "notes": "The source row names the field and the comparison but not the amount."
+      "notes": "The source row names the field and the comparison but not the amount. Proof task, 2026-12-06: the source differs. Source: PHDC lists no minimum years of ownership for BSRP. Quote: \"To be eligible for free emergency repairs you must: Not own any other residential property in Philadelphia; Own and live in the single-family house with the problem; Be current or under current payment agreement for both your property taxes and your water bill; Meet the income guidelines\" (https://phdcphila.org/repair/basic-systems-repair-program). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.policy_snapshot.phl_bsrp_primary_residence.us",
@@ -340,8 +386,12 @@
       "value": "isPrimaryResidence eq",
       "source": {
         "citation": "Philadelphia Code Sec. 9-1703",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Own and live in the single-family house with the problem",
+        "snippetHash": "8d09e7ed94d140dfb37059801c8915b928a80a4a9577ae98bc59ad8d2afe89ae",
+        "url": "https://phdcphila.org/repair/basic-systems-repair-program",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -365,8 +415,12 @@
       "value": "isPhiladelphiaResident eq",
       "source": {
         "citation": "Philadelphia Code Sec. 9-3201(3)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "To qualify for a PHL City ID, you must: Live in Philadelphia.",
+        "snippetHash": "a161b8cbdb27a2b8bf9979a182c12065acff3be3f8d6ad1a69085ebf9059cb70",
+        "url": "https://www.phila.gov/programs/phl-city-id",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -416,7 +470,8 @@
       "source": {
         "citation": "Philadelphia Code Sec. 19-509(3)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.phila.gov/2026-03-30-do-you-qualify-for-phillys-income-based-wage-tax-refund"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -424,7 +479,7 @@
         "locator": "row 45",
         "versionSha256": "a4ef2ab9fd3759a8553c7c0f9650d28b9e206c17ea74377edc9bc69383503d16"
       },
-      "notes": "The source row names the field and the comparison but not the amount."
+      "notes": "The source row names the field and the comparison but not the amount. Proof task, 2026-12-06: the source differs. Source: Income-based Wage Tax refund is open to residents and nonresidents. Quote: \"Residents and nonresidents can benefit from this relief. However, you must first file and be approved for Pennsylvania tax forgiveness.\" (https://www.phila.gov/2026-03-30-do-you-qualify-for-phillys-income-based-wage-tax-refund). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.policy_snapshot.phl_wage_tax_refund_income.us",
@@ -440,8 +495,12 @@
       "value": "grossAnnualIncomeCents lte",
       "source": {
         "citation": "Philadelphia Code Sec. 19-509(3)(a)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Your total eligibility income must be below the limits set by the Pennsylvania tax forgiveness program (40 Schedule SP).",
+        "snippetHash": "97c59b4b91006a8d5a41041e211aef74d380ebd69bb3cd2f7b1608a13d4770a3",
+        "url": "https://www.phila.gov/media/20260128153824/Philadelphia-Income-Based-Wage-Tax-Refund-Petition-form-fillable.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -465,8 +524,12 @@
       "value": "wageTaxPaidCents gt",
       "source": {
         "citation": "Philadelphia Code Sec. 19-509(3)(b)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "To qualify for an Income-based Wage Tax refund, you must pay Philadelphia Wage Tax and meet certain income eligibility requirements based on federal filing status and number of dependents.",
+        "snippetHash": "29cc45702bd7e0fa45005a3055de40c6964f8bb465ab4cbba5bb7a29a2d35909",
+        "url": "https://www.phila.gov/documents/income-based-wage-tax-refund-petition/",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -615,8 +678,12 @@
       "value": "isOwnerOccupied eq",
       "source": {
         "citation": "Phila. Code Sec. 19-1301.1(2)(a); PA Act 72 of 2004",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "If you own your Philadelphia home and live in it as your primary residence, you are eligible for the Homestead Exemption on your Real Estate Tax.",
+        "snippetHash": "ed4274ea4408f93d43887221839d389e5106fd6735d821d585e3af250c5e3288",
+        "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/get-real-estate-tax-relief/get-the-homestead-exemption",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -640,8 +707,12 @@
       "value": "homesteadExemptionCents eq",
       "source": {
         "citation": "Phila. Code Sec. 19-1301.1; Philadelphia Ordinance No. 220730 (eff. TY2023)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "With this exemption, the property's assessed value is reduced by $100,000. Starting in 2025, most homeowners save up to $1,399 a year on their Real Estate Tax bill. The benefit was lower before.",
+        "snippetHash": "226f67d2ad9dc115a08bbff0ea529afba06f2d2d2602179c15057d4d75b700c8",
+        "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/get-real-estate-tax-relief/get-the-homestead-exemption",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -665,8 +736,12 @@
       "value": "monthlyGrossIncome lte",
       "source": {
         "citation": "COMAR 07.03.17.04; 7 CFR 273.2(j)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Maryland | All households are eligible (referral to services on application) | No limit on assets | 200%",
+        "snippetHash": "06c8b0d3fbc260994bad8b8a0ba1143115aeb6291e01f17dac2c392131b4c8d2",
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -691,7 +766,8 @@
       "source": {
         "citation": "COMAR 07.02.11.14; 45 CFR Sec. 261.2",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://dhs.maryland.gov/weathering-tough-times/temporary-cash-assistance"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -699,7 +775,7 @@
         "locator": "row 56",
         "versionSha256": "fe4ebfb24b61eaf818ef668ae59cf30bc919b2dde8e77f4033ae708df8876de6"
       },
-      "notes": "The source row names the field and the comparison but not the amount."
+      "notes": "The source row names the field and the comparison but not the amount. Proof task, 2026-12-06: the source differs. Source: TCA income must not exceed the TCA benefit level for the assistance unit size. Quote: \"Earned and unearned income cannot exceed the benefit level paid for the assistance unit size\" (https://dhs.maryland.gov/weathering-tough-times/temporary-cash-assistance). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.policy_snapshot.md_medassist_magi_138fpl.us",
@@ -715,8 +791,12 @@
       "value": "magiIncome lte",
       "source": {
         "citation": "COMAR 07.09.64.05; 42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VIII)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(VIII) beginning January 1, 2014, who are under 65 years of age, not pregnant, ... and whose income (as determined under subsection (e)(14)) does not exceed 133 percent of the poverty line",
+        "snippetHash": "c23bffe3c6c342e2583dce8535891a207d09d214ce5549fb5bff0a49cd790917",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXIX-sec1396a.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -741,7 +821,8 @@
       "source": {
         "citation": "COMAR 07.01.10.07; 42 U.S.C. Sec. 8624",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "http://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -749,7 +830,7 @@
         "locator": "row 58",
         "versionSha256": "73a9916fe119e7c381f94c2a3d6065121cc48c47348c40999a0c7db9a17ddbd7"
       },
-      "notes": "The source row names the field and the comparison but not the amount."
+      "notes": "The source row names the field and the comparison but not the amount. Proof task, 2026-12-06: the source differs. Source: 200% FPL for households of 1-10; 60% SMI only for households of 11+. Quote: \"EUSP and MEAP Guidelines - 200% FPL ... MEAP Guidelines for HH of 11+ 60% SMI\" (http://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.policy_snapshot.md_ccap_income_300fpl.us",
@@ -766,7 +847,8 @@
       "source": {
         "citation": "COMAR 07.02.25.04; 45 CFR Sec. 98.20",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.mgaleg.maryland.gov/meeting_material/2026/w&m%20-%20134146885147130127%20-%20Briefing%20materials.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -774,7 +856,7 @@
         "locator": "row 59",
         "versionSha256": "78125dfcfc8069057a0b4519775cd173d431ed7704ac2294a10585cd0b0761a2"
       },
-      "notes": "The source row names the field and the comparison but not the amount."
+      "notes": "The source row names the field and the comparison but not the amount. Proof task, 2026-12-06: the source differs. Source: 75% of State Median Income at initial application (85% SMI at continuation). Quote: \"The CCS Program uses the SMI estimates published by the Administration for Children and Families for use in Federal Fiscal Year 2025. Income eligibility thresholds at initial application are set at 75% of SMI.\" (https://www.mgaleg.maryland.gov/meeting_material/2026/w&m%20-%20134146885147130127%20-%20Briefing%20materials.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.policy_snapshot.pa_snap_gross_income_160fpl.us",
@@ -791,7 +873,8 @@
       "source": {
         "citation": "55 Pa. Code Sec. 501.1; 7 CFR 273.2(j)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -799,7 +882,7 @@
         "locator": "row 60",
         "versionSha256": "14a942d0169009e99f107c4ca38a2d2ee1f8df0eabcf658acb0a4e3ed1e7c046"
       },
-      "notes": "The source row names the field and the comparison but not the amount."
+      "notes": "The source row names the field and the comparison but not the amount. Proof task, 2026-12-06: the source differs. Source: 200% FPL. Quote: \"Pennsylvania | All households are eligible (pamphlet) | No limit on assets | 200%\" (https://www.fna.usda.gov/snap/broad-based-categorical-eligibility). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.policy_snapshot.pa_tanf_income_185fpl.us",
@@ -816,7 +899,8 @@
       "source": {
         "citation": "55 Pa. Code Sec. 141.21; 45 CFR Sec. 261.2",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/tanf/tanf-state-plan-effective-october-1-2024.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -824,7 +908,7 @@
         "locator": "row 61",
         "versionSha256": "3800a076b6e905fb9b404bb503e5899bbb9cec09649860a1eafceba375c4a44d"
       },
-      "notes": "The source row names the field and the comparison but not the amount."
+      "notes": "The source row names the field and the comparison but not the amount. Proof task, 2026-12-06: the source differs. Source: PA TANF uses a net income test against the Family Size Allowance (e.g., $403 for 3 in Philadelphia), not 185% FPL. Quote: \"Financial eligibility for TANF, Time-Out and Extended TANF cash assistance is determined by comparing the net countable income for a calendar month to the budget group's Family Size Allowance (FSA), plus any special need allowances. If the income equals or exceeds the FSA plus any special needs allo\" (https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/tanf/tanf-state-plan-effective-october-1-2024.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.policy_snapshot.pa_tanf_lifetime_limit_60.us",
@@ -840,8 +924,12 @@
       "value": "monthsReceived lte",
       "source": {
         "citation": "42 U.S.C. Sec. 608(a)(7); 55 Pa. Code Sec. 141.71",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "A State to which a grant is made under section 603 of this title shall not use any part of the grant to provide assistance to a family that includes an adult who has received assistance under any State program funded under this part attributable to funds provided by the Federal Government, for 60 months (whether or not consecutive)",
+        "snippetHash": "7af9d490aa8eabf56fdeee7f5b15b8bbba0bb3870d1af185456f791dcab8b5d4",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapIV-partA-sec608.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -865,8 +953,12 @@
       "value": "magiIncome lte",
       "source": {
         "citation": "55 Pa. Code Sec. 141 Subch. C; 42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VIII)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(VIII) beginning January 1, 2014, who are under 65 years of age, not pregnant, ... and whose income (as determined under subsection (e)(14)) does not exceed 133 percent of the poverty line",
+        "snippetHash": "c23bffe3c6c342e2583dce8535891a207d09d214ce5549fb5bff0a49cd790917",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXIX-sec1396a.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -891,7 +983,8 @@
       "source": {
         "citation": "55 Pa. Code Sec. 601.1; PA DHS LIHEAP State Plan CY2025",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/heating-assistance_liheap/2026-liheap-state-plan.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -899,7 +992,7 @@
         "locator": "row 64",
         "versionSha256": "f64fc735d480322c47ec1c0633c08b4ea6a1322fc4efd85d40aef203a21c8184"
       },
-      "notes": "The source row names the field and the comparison but not the amount."
+      "notes": "The source row names the field and the comparison but not the amount. Proof task, 2026-12-06: the source differs. Source: 150% of the Federal Poverty Income Guidelines. Quote: \"DHS proposes to establish the income eligibility limit at 150 percent of the FPIGs for the Cash and Crisis components, which will update each January when the annual guidelines are posted.\" (https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/heating-assistance_liheap/2026-liheap-state-plan.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.policy_snapshot.pa_chip_income_300fpl.us",
@@ -916,7 +1009,8 @@
       "source": {
         "citation": "55 Pa. Code Sec. 168; 42 U.S.C. Sec. 1397aa; 42 CFR Sec. 457.310",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "http://services.dpw.state.pa.us/oimpolicymanuals/ma/309_Health_Care_Services_Benefits_for_Children/309_6_Children_s_Health_Insurance_Program_CHIP.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -924,7 +1018,7 @@
         "locator": "row 65",
         "versionSha256": "7392afafcb5eade69e662730855a567d8db7d46889eb31ef511f408d81d0a55f"
       },
-      "notes": "The source row names the field and the comparison but not the amount."
+      "notes": "The source row names the field and the comparison but not the amount. Proof task, 2026-12-06: the source differs. Source: Free CHIP up to 208% FPL; low-cost CHIP up to 314% FPL; full-cost above 314%. Quote: \"Free CHIP is available to children up to age 19 whose family income is 208% or less of the Federal Poverty Income Guidelines (FPIG). Low-cost CHIP is available to children up to age 19 whose family income is 208% to 314% of the FPIG. Full-cost CHIP is available for families with income over 314% FPI\" (http://services.dpw.state.pa.us/oimpolicymanuals/ma/309_Health_Care_Services_Benefits_for_Children/309_6_Children_s_Health_Insurance_Program_CHIP.htm). Value left as loaded until Graham decides."
     }
   ]
 }

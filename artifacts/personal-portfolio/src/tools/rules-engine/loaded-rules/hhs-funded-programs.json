@@ -16,8 +16,12 @@
       "value": "2027-05-11 (15 or more employees); 2028-05-10 (fewer than 15)",
       "source": {
         "citation": "45 CFR 84.84(b)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) Beginning May 11, 2027, a recipient with fifteen or more employees shall ensure that the web content and mobile apps ... comply with Level A and Level AA success criteria and conformance requirements specified in WCAG 2.1 ... (2) Beginning May 10, 2028, a recipient with fewer than fifteen employees shall ensure...",
+        "snippetHash": "75602559a9c23272d04797b6d29b1b4bd886e879113689e39b5e90d461948075",
+        "url": "https://www.ecfr.gov/current/title-45/section-84.84",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

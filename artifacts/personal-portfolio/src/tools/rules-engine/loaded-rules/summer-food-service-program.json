@@ -16,8 +16,12 @@
       "value": "Breakfast $3.1975; lunch or supper $5.60; snack $1.325",
       "source": {
         "citation": "FR Doc. 2026-02216",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| Rural or Self-prep Sites ... Breakfast | 3.1975 ... Lunch/Supper | 5.6000 ... Supplement | 1.3250",
+        "snippetHash": "7a097a0bc74edbbdae3f05250708de0819514404475437e297df49c7499992ed",
+        "url": "https://www.fna.usda.gov/summer/sunmeals/fr-020426",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -42,8 +46,12 @@
       "value": "Breakfast $3.1375; lunch or supper $5.51; snack $1.295",
       "source": {
         "citation": "FR Doc. 2026-02216",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| All Other Types of Sites ... Breakfast | 3.1375 ... Lunch/Supper | 5.5100 ... Supplement | 1.2950",
+        "snippetHash": "17586207c398c5c75b887f835192d23f6be41722f76091b5be8b806f1a4025a3",
+        "url": "https://www.fna.usda.gov/summer/sunmeals/fr-020426",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -67,8 +75,12 @@
       "value": "At least 50% of children in the area eligible for free or reduced price school meals",
       "source": {
         "citation": "7 CFR 225.2",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(2) A geographic area where, based on the most recent census data available or information provided from a department of welfare or zoning commission, at least 50 percent of the children residing in that area are eligible for free or reduced-price school meals under the National School Lunch Program and the School Breakfast Program;",
+        "snippetHash": "148c4496ffbd82f246d5335a6f26f6e5ed5d27376157faae6873b0d475787e65",
+        "url": "https://www.ecfr.gov/current/title-7/section-225.2",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

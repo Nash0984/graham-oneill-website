@@ -15,8 +15,12 @@
       "value": "Over $10,000,000 and 1.5 percent of outlays, or over $100,000,000",
       "source": {
         "citation": "31 U.S.C. 3352(a)(3)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(A) Definition of significant . - In this paragraph, the term \"significant\" means that, in the preceding fiscal year, the sum of a program or activity's improper payments and payments whose propriety cannot be determined ... may have exceeded - (i) $10,000,000 of all reported program or activity payments of the executive agency made during that fiscal year and 1.5 percent of program outlays; or (ii) $100,000,000.",
+        "snippetHash": "2bf8f035e044b53dffe044de188f7a482b437217c9845e2d4c7cdba74bc9bc68",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title31/html/USCODE-2023-title31-subtitleIII-chap33-subchapIV-sec3352.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
