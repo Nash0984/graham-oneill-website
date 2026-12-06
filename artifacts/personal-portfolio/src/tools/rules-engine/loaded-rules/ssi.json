@@ -817,7 +817,8 @@
       "status": "active",
       "title": "A student under age 22 regularly attending school may exclude up to $2,220 per month of earned income, with an annual maximum of $8,950",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2023-01-01",
+        "to": "2023-12-31"
       },
       "expr": {
         "op": "or",
@@ -870,10 +871,13 @@
         "fact:student_exclusion"
       ],
       "source": {
-        "citation": "20 CFR 416.1112(c)(2)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "url": "https://secure.ssa.gov/POMS.nsf/lnx/0500820510"
+        "citation": "SSA 2024 COLA fact sheet (2023 column); 20 CFR 416.1112(c)(3)",
+        "snippet": "SSI Student Exclusion | Monthly limit | $2,220 | $2,290",
+        "snippetHash": "79e1838016548138a0f7cecb3f549f0298a73e162ca8d2a8841c22ce66dff967",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2024.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -881,7 +885,255 @@
         "locator": "row 64 (ssi_student_earned_income)",
         "versionSha256": "c252cb8321c2618747bbca05a2282261bbcaae58ad1c216f09b2f60503ef3e94"
       },
-      "notes": "A student under age 22 regularly attending school may exclude up to $2,220 per month of earned income, with an annual maximum of $8,950 Decides: ssi_student_exclusion_amount. Modality: permission; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,350/month, $9,460/year in 2025; $2,410/month, $9,730/year in 2026. Quote: \"For Year / 2027 / 2026 | Monthly Exclusion / $2,500 / $2,410 | Maximum exclusion for calendar year / $10,080 / $9,730 * 2025 | $2,350 | $9,460 * 2024 | $2,290 | $9,230 * 2023 | $2,220 | $8,950\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides."
+      "notes": "Version for 2023: $2,220 a month, $8,950 a year. The workbook figures, kept for 2023 (official yearly figures 2026-12-06). Graham approved the official yearly figures on 2026-12-06. A student under age 22 regularly attending school may exclude up to $2,220 per month of earned income, with an annual maximum of $8,950 Decides: ssi_student_exclusion_amount. Modality: permission; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,350/month, $9,460/year in 2025; $2,410/month, $9,730/year in 2026. Quote: \"For Year / 2027 / 2026 | Monthly Exclusion / $2,500 / $2,410 | Maximum exclusion for calendar year / $10,080 / $9,730 * 2025 | $2,350 | $9,460 * 2024 | $2,290 | $9,230 * 2023 | $2,220 | $8,950\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "ontology.ssi_student_earned_income",
+      "jurisdiction": "US",
+      "program": "SSI",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "A student under age 22 regularly attending school may exclude up to $2,290 per month of earned income, with an annual maximum of $9,230 (2024)",
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "fact": "age"
+                      },
+                      22
+                    ]
+                  },
+                  {
+                    "fact": "regularly_attending_school"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "fact": "student_exclusion"
+              },
+              {
+                "op": "min",
+                "args": [
+                  {
+                    "fact": "earned_income"
+                  },
+                  2290
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:age",
+        "fact:earned_income",
+        "fact:regularly_attending_school",
+        "fact:student_exclusion"
+      ],
+      "source": {
+        "citation": "SSA 2024 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "SSI Student Exclusion | Monthly limit | $2,220 | $2,290",
+        "snippetHash": "79e1838016548138a0f7cecb3f549f0298a73e162ca8d2a8841c22ce66dff967",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2024.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+        "locator": "row 64 (ssi_student_earned_income)",
+        "versionSha256": "c252cb8321c2618747bbca05a2282261bbcaae58ad1c216f09b2f60503ef3e94"
+      },
+      "notes": "Version for 2024: $2,290 a month, $9,230 a year. The workbook row had $2,220 and $8,950 (the 2023 figures). Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). A student under age 22 regularly attending school may exclude up to $2,220 per month of earned income, with an annual maximum of $8,950 Decides: ssi_student_exclusion_amount. Modality: permission; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,350/month, $9,460/year in 2025; $2,410/month, $9,730/year in 2026. Quote: \"For Year / 2027 / 2026 | Monthly Exclusion / $2,500 / $2,410 | Maximum exclusion for calendar year / $10,080 / $9,730 * 2025 | $2,350 | $9,460 * 2024 | $2,290 | $9,230 * 2023 | $2,220 | $8,950\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "ontology.ssi_student_earned_income",
+      "jurisdiction": "US",
+      "program": "SSI",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "A student under age 22 regularly attending school may exclude up to $2,350 per month of earned income, with an annual maximum of $9,460 (2025)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "fact": "age"
+                      },
+                      22
+                    ]
+                  },
+                  {
+                    "fact": "regularly_attending_school"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "fact": "student_exclusion"
+              },
+              {
+                "op": "min",
+                "args": [
+                  {
+                    "fact": "earned_income"
+                  },
+                  2350
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:age",
+        "fact:earned_income",
+        "fact:regularly_attending_school",
+        "fact:student_exclusion"
+      ],
+      "source": {
+        "citation": "SSA 2025 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "Monthly limit | $2,290 | $2,350",
+        "snippetHash": "6ed9b461ed138a348f23bf4e1b21f799eb41882bbf812e6c0dc4b78d7a921bd9",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2025.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+        "locator": "row 64 (ssi_student_earned_income)",
+        "versionSha256": "c252cb8321c2618747bbca05a2282261bbcaae58ad1c216f09b2f60503ef3e94"
+      },
+      "notes": "Version for 2025: $2,350 a month, $9,460 a year. The workbook row had $2,220 and $8,950 (the 2023 figures). Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). A student under age 22 regularly attending school may exclude up to $2,220 per month of earned income, with an annual maximum of $8,950 Decides: ssi_student_exclusion_amount. Modality: permission; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,350/month, $9,460/year in 2025; $2,410/month, $9,730/year in 2026. Quote: \"For Year / 2027 / 2026 | Monthly Exclusion / $2,500 / $2,410 | Maximum exclusion for calendar year / $10,080 / $9,730 * 2025 | $2,350 | $9,460 * 2024 | $2,290 | $9,230 * 2023 | $2,220 | $8,950\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "ontology.ssi_student_earned_income",
+      "jurisdiction": "US",
+      "program": "SSI",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "A student under age 22 regularly attending school may exclude up to $2,410 per month of earned income, with an annual maximum of $9,730 (2026)",
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "fact": "age"
+                      },
+                      22
+                    ]
+                  },
+                  {
+                    "fact": "regularly_attending_school"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "fact": "student_exclusion"
+              },
+              {
+                "op": "min",
+                "args": [
+                  {
+                    "fact": "earned_income"
+                  },
+                  2410
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:age",
+        "fact:earned_income",
+        "fact:regularly_attending_school",
+        "fact:student_exclusion"
+      ],
+      "source": {
+        "citation": "SSA 2026 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "Monthly limit | $2,350 | $2,410",
+        "snippetHash": "cc69f2b72e964acfa59a137bbc1a0620df68843e5f110f7712ec8ebc5b41a90e",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2026.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+        "locator": "row 64 (ssi_student_earned_income)",
+        "versionSha256": "c252cb8321c2618747bbca05a2282261bbcaae58ad1c216f09b2f60503ef3e94"
+      },
+      "notes": "Version for 2026: $2,410 a month, $9,730 a year. The workbook row had $2,220 and $8,950 (the 2023 figures). Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). A student under age 22 regularly attending school may exclude up to $2,220 per month of earned income, with an annual maximum of $8,950 Decides: ssi_student_exclusion_amount. Modality: permission; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,350/month, $9,460/year in 2025; $2,410/month, $9,730/year in 2026. Quote: \"For Year / 2027 / 2026 | Monthly Exclusion / $2,500 / $2,410 | Maximum exclusion for calendar year / $10,080 / $9,730 * 2025 | $2,350 | $9,460 * 2024 | $2,290 | $9,230 * 2023 | $2,220 | $8,950\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
     },
     {
       "id": "ontology.ssi_living_arrangement",
@@ -1097,9 +1349,10 @@
       "kind": "test",
       "unit": "bool",
       "status": "active",
-      "title": "The federal benefit rate (FBR) is the maximum SSI payment: $943/month for an individual and $1,415/month for an eligible couple (2024 rates). Countable income reduces the FBR dollar-for-dollar below t",
+      "title": "The federal benefit rate (FBR) is the maximum SSI payment: $943/month for an individual and $1,415/month for an eligible couple (2024 rates)",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2024-01-01",
+        "to": "2024-12-31"
       },
       "expr": {
         "op": "eq",
@@ -1153,10 +1406,13 @@
         "fact:ssi_benefit"
       ],
       "source": {
-        "citation": "20 CFR 416.410; 42 USC 1382(b)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "url": "https://www.ssa.gov/oact/cola/SSIamts.html"
+        "citation": "SSA 2024 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "SSI Federal Payment Standard | Individual | $ 914/mo. | $ 943/mo.",
+        "snippetHash": "3ed9e8880f44789e0b7ad4670979edc3c8d5bae372c39adf64e205f13c08312d",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2024.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -1164,7 +1420,175 @@
         "locator": "row 267 (ssi_federal_fbr_ceiling)",
         "versionSha256": "f73e3bafa1229f7806a2cd5da41fc391550ee5591dd556b380e8543477b5997a"
       },
-      "notes": "The federal benefit rate (FBR) is the maximum SSI payment: $943/month for an individual and $1,415/month for an eligible couple (2024 rates). Countable income reduces the FBR dollar-for-dollar below the first-dollar exclusions Decides: ssi_benefit_amount. Modality: obligation; domain: benefit. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $967/$1,450 for 2025; $994/$1,491 for 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
+      "notes": "Version for 2024: $943 individual, $1,415 couple. The workbook figures (2024), kept for that year. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). The federal benefit rate (FBR) is the maximum SSI payment: $943/month for an individual and $1,415/month for an eligible couple (2024 rates). Countable income reduces the FBR dollar-for-dollar below the first-dollar exclusions Decides: ssi_benefit_amount. Modality: obligation; domain: benefit. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $967/$1,450 for 2025; $994/$1,491 for 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "ontology.ssi_federal_fbr_ceiling",
+      "jurisdiction": "US",
+      "program": "SSI",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "The federal benefit rate (FBR) is the maximum SSI payment: $967/month for an individual and $1,450/month for an eligible couple (2025 rates)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "ssi_benefit"
+          },
+          {
+            "op": "if",
+            "args": [
+              {
+                "fact": "eligible_couple"
+              },
+              {
+                "op": "max",
+                "args": [
+                  0,
+                  {
+                    "op": "sub",
+                    "args": [
+                      145000,
+                      {
+                        "fact": "countable_income_cents"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "max",
+                "args": [
+                  0,
+                  {
+                    "op": "sub",
+                    "args": [
+                      96700,
+                      {
+                        "fact": "countable_income_cents"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:countable_income_cents",
+        "fact:eligible_couple",
+        "fact:ssi_benefit"
+      ],
+      "source": {
+        "citation": "SSA 2025 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "SSI Federal Payment Standard | Individual | $ 943/mo. | $ 967/mo.",
+        "snippetHash": "a929cbbfc0bafacb7a0d2b8fa5811a66467fb35ffbb06d2e2acaa36328450169",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2025.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+        "locator": "row 267 (ssi_federal_fbr_ceiling)",
+        "versionSha256": "f73e3bafa1229f7806a2cd5da41fc391550ee5591dd556b380e8543477b5997a"
+      },
+      "notes": "Version for 2025: $967 individual, $1,450 couple. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). The federal benefit rate (FBR) is the maximum SSI payment: $943/month for an individual and $1,415/month for an eligible couple (2024 rates). Countable income reduces the FBR dollar-for-dollar below the first-dollar exclusions Decides: ssi_benefit_amount. Modality: obligation; domain: benefit. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $967/$1,450 for 2025; $994/$1,491 for 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "ontology.ssi_federal_fbr_ceiling",
+      "jurisdiction": "US",
+      "program": "SSI",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "The federal benefit rate (FBR) is the maximum SSI payment: $994/month for an individual and $1,491/month for an eligible couple (2026 rates)",
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "ssi_benefit"
+          },
+          {
+            "op": "if",
+            "args": [
+              {
+                "fact": "eligible_couple"
+              },
+              {
+                "op": "max",
+                "args": [
+                  0,
+                  {
+                    "op": "sub",
+                    "args": [
+                      149100,
+                      {
+                        "fact": "countable_income_cents"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "max",
+                "args": [
+                  0,
+                  {
+                    "op": "sub",
+                    "args": [
+                      99400,
+                      {
+                        "fact": "countable_income_cents"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:countable_income_cents",
+        "fact:eligible_couple",
+        "fact:ssi_benefit"
+      ],
+      "source": {
+        "citation": "SSA 2026 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "SSI Federal Payment Standard | Individual | $ 967/mo. | $ 994/mo.",
+        "snippetHash": "77c957239bc38edac67a53d2c340ee9ebb5be228945006768e38c75d1782aed8",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2026.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+        "locator": "row 267 (ssi_federal_fbr_ceiling)",
+        "versionSha256": "f73e3bafa1229f7806a2cd5da41fc391550ee5591dd556b380e8543477b5997a"
+      },
+      "notes": "Version for 2026: $994 individual, $1,491 couple. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). The federal benefit rate (FBR) is the maximum SSI payment: $943/month for an individual and $1,415/month for an eligible couple (2024 rates). Countable income reduces the FBR dollar-for-dollar below the first-dollar exclusions Decides: ssi_benefit_amount. Modality: obligation; domain: benefit. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $967/$1,450 for 2025; $994/$1,491 for 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
     },
     {
       "id": "ontology.ssi_general_income_exclusion.v2",
@@ -2644,17 +3068,20 @@
       "kind": "parameter",
       "unit": "cents",
       "status": "active",
-      "title": "ssi_federalBenefitRate FY2025",
+      "title": "SSI federal benefit rate, individual, FY2025, October to December 2024",
       "effective": {
         "from": "2024-10-01",
-        "to": "2025-09-30"
+        "to": "2024-12-31"
       },
-      "value": 96700,
+      "value": 94300,
       "source": {
-        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27, row 2, column ssi_federalBenefitRate (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "url": "https://www.ssa.gov/oact/cola/SSIamts.html"
+        "citation": "SSA 2024 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "SSI Federal Payment Standard | Individual | $ 914/mo. | $ 943/mo.",
+        "snippetHash": "3ed9e8880f44789e0b7ad4670979edc3c8d5bae372c39adf64e205f13c08312d",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2024.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27",
@@ -2662,7 +3089,43 @@
         "locator": "row 2, column ssi_federalBenefitRate",
         "versionSha256": "d54b81a690231aa903f3303bcab8e301cf3c05374ed5ab65f005a7aef77be169"
       },
-      "notes": "Source note: FPL: 2024 HHS Poverty Guidelines (89 FR 2961); SSI FBR: 20 CFR Section 416.410-414, 2025 COLA. Workbook source file: federalBenefitTables.ts. Proof task, 2026-12-06: the source differs. Source: $967 effective January 2025; Oct-Dec 2024 amount was $943. Quote: \"For 1984 and later, the amounts were effective for January. ... | 2025 | 2.5% | 967.00 | 1,450.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
+      "notes": "The workbook row (official yearly figures 2026-12-06) gave $967 for all of FY2025; SSI amounts change in January, so FY2025 runs $943 for October to December 2024 and $967 from January 2025. Graham approved the official yearly figures on 2026-12-06. Source note: FPL: 2024 HHS Poverty Guidelines (89 FR 2961); SSI FBR: 20 CFR Section 416.410-414, 2025 COLA. Workbook source file: federalBenefitTables.ts. Proof task, 2026-12-06: the source differs. Source: $967 effective January 2025; Oct-Dec 2024 amount was $943. Quote: \"For 1984 and later, the amounts were effective for January. ... | 2025 | 2.5% | 967.00 | 1,450.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.fiscal_year_config.fy2025.ssi_federalbenefitrate.us",
+      "jurisdiction": "US",
+      "program": "SSI",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "SSI federal benefit rate, individual, FY2025, January to September 2025",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-09-30"
+      },
+      "value": 96700,
+      "source": {
+        "citation": "SSA 2025 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "SSI Federal Payment Standard | Individual | $ 943/mo. | $ 967/mo.",
+        "snippetHash": "a929cbbfc0bafacb7a0d2b8fa5811a66467fb35ffbb06d2e2acaa36328450169",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2025.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_fiscal_year_configs_fy25_27",
+        "locator": "row 2, column ssi_federalBenefitRate",
+        "versionSha256": "d54b81a690231aa903f3303bcab8e301cf3c05374ed5ab65f005a7aef77be169"
+      },
+      "notes": "The workbook row (official yearly figures 2026-12-06) gave $967 for all of FY2025; SSI amounts change in January, so FY2025 runs $943 for October to December 2024 and $967 from January 2025. Graham approved the official yearly figures on 2026-12-06. Source note: FPL: 2024 HHS Poverty Guidelines (89 FR 2961); SSI FBR: 20 CFR Section 416.410-414, 2025 COLA. Workbook source file: federalBenefitTables.ts. Proof task, 2026-12-06: the source differs. Source: $967 effective January 2025; Oct-Dec 2024 amount was $943. Quote: \"For 1984 and later, the amounts were effective for January. ... | 2025 | 2.5% | 967.00 | 1,450.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
     },
     {
       "id": "workbook.fiscal_year_config.fy2025.ssi_federalbenefitratecouple.us",
@@ -2671,17 +3134,20 @@
       "kind": "parameter",
       "unit": "cents",
       "status": "active",
-      "title": "ssi_federalBenefitRateCouple FY2025",
+      "title": "SSI federal benefit rate, couple, FY2025, October to December 2024",
       "effective": {
         "from": "2024-10-01",
-        "to": "2025-09-30"
+        "to": "2024-12-31"
       },
-      "value": 145000,
+      "value": 141500,
       "source": {
-        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27, row 2, column ssi_federalBenefitRateCouple (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "url": "https://www.ssa.gov/oact/cola/SSIamts.html"
+        "citation": "SSA 2024 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "Couple | $1,371/mo. | $1,415/mo.",
+        "snippetHash": "52d17c2c755b292bebc09c8e9af98d4b706d1c3ae7e0c5a210db6775793bc914",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2024.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27",
@@ -2689,7 +3155,43 @@
         "locator": "row 2, column ssi_federalBenefitRateCouple",
         "versionSha256": "d54b81a690231aa903f3303bcab8e301cf3c05374ed5ab65f005a7aef77be169"
       },
-      "notes": "Source note: FPL: 2024 HHS Poverty Guidelines (89 FR 2961); SSI FBR: 20 CFR Section 416.410-414, 2025 COLA. Workbook source file: federalBenefitTables.ts. Proof task, 2026-12-06: the source differs. Source: $1,450 effective January 2025; Oct-Dec 2024 amount was $1,415. Quote: \"For 1984 and later, the amounts were effective for January. ... | 2025 | 2.5% | 967.00 | 1,450.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
+      "notes": "The workbook row (official yearly figures 2026-12-06) gave $1,450 for all of FY2025; SSI amounts change in January, so FY2025 runs $1,415 for October to December 2024 and $1,450 from January 2025. Graham approved the official yearly figures on 2026-12-06. Source note: FPL: 2024 HHS Poverty Guidelines (89 FR 2961); SSI FBR: 20 CFR Section 416.410-414, 2025 COLA. Workbook source file: federalBenefitTables.ts. Proof task, 2026-12-06: the source differs. Source: $1,450 effective January 2025; Oct-Dec 2024 amount was $1,415. Quote: \"For 1984 and later, the amounts were effective for January. ... | 2025 | 2.5% | 967.00 | 1,450.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.fiscal_year_config.fy2025.ssi_federalbenefitratecouple.us",
+      "jurisdiction": "US",
+      "program": "SSI",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "SSI federal benefit rate, couple, FY2025, January to September 2025",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-09-30"
+      },
+      "value": 145000,
+      "source": {
+        "citation": "SSA 2025 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "Couple | $1,415/mo. | $1,450/mo.",
+        "snippetHash": "11c42a13df6afbfe455958ddca48fa42997e44411777d676a353c3c0fefe8a6e",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2025.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_fiscal_year_configs_fy25_27",
+        "locator": "row 2, column ssi_federalBenefitRateCouple",
+        "versionSha256": "d54b81a690231aa903f3303bcab8e301cf3c05374ed5ab65f005a7aef77be169"
+      },
+      "notes": "The workbook row (official yearly figures 2026-12-06) gave $1,450 for all of FY2025; SSI amounts change in January, so FY2025 runs $1,415 for October to December 2024 and $1,450 from January 2025. Graham approved the official yearly figures on 2026-12-06. Source note: FPL: 2024 HHS Poverty Guidelines (89 FR 2961); SSI FBR: 20 CFR Section 416.410-414, 2025 COLA. Workbook source file: federalBenefitTables.ts. Proof task, 2026-12-06: the source differs. Source: $1,450 effective January 2025; Oct-Dec 2024 amount was $1,415. Quote: \"For 1984 and later, the amounts were effective for January. ... | 2025 | 2.5% | 967.00 | 1,450.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
     },
     {
       "id": "workbook.fiscal_year_config.fy2026.ssi_federalbenefitrate.us",
@@ -2698,17 +3200,20 @@
       "kind": "parameter",
       "unit": "cents",
       "status": "active",
-      "title": "ssi_federalBenefitRate FY2026",
+      "title": "SSI federal benefit rate, individual, FY2026, October to December 2025",
       "effective": {
         "from": "2025-10-01",
-        "to": "2026-09-30"
+        "to": "2025-12-31"
       },
-      "value": 99400,
+      "value": 96700,
       "source": {
-        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27, row 3, column ssi_federalBenefitRate (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "url": "https://www.ssa.gov/oact/cola/SSIamts.html"
+        "citation": "SSA 2025 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "SSI Federal Payment Standard | Individual | $ 943/mo. | $ 967/mo.",
+        "snippetHash": "a929cbbfc0bafacb7a0d2b8fa5811a66467fb35ffbb06d2e2acaa36328450169",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2025.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27",
@@ -2716,7 +3221,43 @@
         "locator": "row 3, column ssi_federalBenefitRate",
         "versionSha256": "c3ef36ebaa1da2cf19afeda963f1c00a9b1c99c80a8f0623772cefd8dbaa13b9"
       },
-      "notes": "Source note: FPL: 2025 HHS Poverty Guidelines (90 FR 8824); SSI FBR: 2.8% COLA eff Jan 1 2026 -- RESOLVES prior stale-value finding (was recorded as hardcoded at FY2025 967/1450, correct FY2026 994/1491 confirmed here). Workbook source file: federalBenefitTables.ts. Proof task, 2026-12-06: the source differs. Source: $994 effective January 2026; Oct-Dec 2025 amount was $967. Quote: \"For 1984 and later, the amounts were effective for January. ... | 2026 | 2.8% | 994.00 | 1,491.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
+      "notes": "The workbook row (official yearly figures 2026-12-06) gave $994 for all of FY2026; SSI amounts change in January, so FY2026 runs $967 for October to December 2025 and $994 from January 2026. Graham approved the official yearly figures on 2026-12-06. Source note: FPL: 2025 HHS Poverty Guidelines (90 FR 8824); SSI FBR: 2.8% COLA eff Jan 1 2026 -- RESOLVES prior stale-value finding (was recorded as hardcoded at FY2025 967/1450, correct FY2026 994/1491 confirmed here). Workbook source file: federalBenefitTables.ts. Proof task, 2026-12-06: the source differs. Source: $994 effective January 2026; Oct-Dec 2025 amount was $967. Quote: \"For 1984 and later, the amounts were effective for January. ... | 2026 | 2.8% | 994.00 | 1,491.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.fiscal_year_config.fy2026.ssi_federalbenefitrate.us",
+      "jurisdiction": "US",
+      "program": "SSI",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "SSI federal benefit rate, individual, FY2026, January to September 2026",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-09-30"
+      },
+      "value": 99400,
+      "source": {
+        "citation": "SSA 2026 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "SSI Federal Payment Standard | Individual | $ 967/mo. | $ 994/mo.",
+        "snippetHash": "77c957239bc38edac67a53d2c340ee9ebb5be228945006768e38c75d1782aed8",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2026.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_fiscal_year_configs_fy25_27",
+        "locator": "row 3, column ssi_federalBenefitRate",
+        "versionSha256": "c3ef36ebaa1da2cf19afeda963f1c00a9b1c99c80a8f0623772cefd8dbaa13b9"
+      },
+      "notes": "The workbook row (official yearly figures 2026-12-06) gave $994 for all of FY2026; SSI amounts change in January, so FY2026 runs $967 for October to December 2025 and $994 from January 2026. Graham approved the official yearly figures on 2026-12-06. Source note: FPL: 2025 HHS Poverty Guidelines (90 FR 8824); SSI FBR: 2.8% COLA eff Jan 1 2026 -- RESOLVES prior stale-value finding (was recorded as hardcoded at FY2025 967/1450, correct FY2026 994/1491 confirmed here). Workbook source file: federalBenefitTables.ts. Proof task, 2026-12-06: the source differs. Source: $994 effective January 2026; Oct-Dec 2025 amount was $967. Quote: \"For 1984 and later, the amounts were effective for January. ... | 2026 | 2.8% | 994.00 | 1,491.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
     },
     {
       "id": "workbook.fiscal_year_config.fy2026.ssi_federalbenefitratecouple.us",
@@ -2725,17 +3266,20 @@
       "kind": "parameter",
       "unit": "cents",
       "status": "active",
-      "title": "ssi_federalBenefitRateCouple FY2026",
+      "title": "SSI federal benefit rate, couple, FY2026, October to December 2025",
       "effective": {
         "from": "2025-10-01",
-        "to": "2026-09-30"
+        "to": "2025-12-31"
       },
-      "value": 149100,
+      "value": 145000,
       "source": {
-        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27, row 3, column ssi_federalBenefitRateCouple (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "url": "https://www.ssa.gov/oact/cola/SSIamts.html"
+        "citation": "SSA 2025 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "Couple | $1,415/mo. | $1,450/mo.",
+        "snippetHash": "11c42a13df6afbfe455958ddca48fa42997e44411777d676a353c3c0fefe8a6e",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2025.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27",
@@ -2743,7 +3287,43 @@
         "locator": "row 3, column ssi_federalBenefitRateCouple",
         "versionSha256": "c3ef36ebaa1da2cf19afeda963f1c00a9b1c99c80a8f0623772cefd8dbaa13b9"
       },
-      "notes": "Source note: FPL: 2025 HHS Poverty Guidelines (90 FR 8824); SSI FBR: 2.8% COLA eff Jan 1 2026 -- RESOLVES prior stale-value finding (was recorded as hardcoded at FY2025 967/1450, correct FY2026 994/1491 confirmed here). Workbook source file: federalBenefitTables.ts. Proof task, 2026-12-06: the source differs. Source: $1,491 effective January 2026; Oct-Dec 2025 amount was $1,450. Quote: \"For 1984 and later, the amounts were effective for January. ... | 2026 | 2.8% | 994.00 | 1,491.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
+      "notes": "The workbook row (official yearly figures 2026-12-06) gave $1,491 for all of FY2026; SSI amounts change in January, so FY2026 runs $1,450 for October to December 2025 and $1,491 from January 2026. Graham approved the official yearly figures on 2026-12-06. Source note: FPL: 2025 HHS Poverty Guidelines (90 FR 8824); SSI FBR: 2.8% COLA eff Jan 1 2026 -- RESOLVES prior stale-value finding (was recorded as hardcoded at FY2025 967/1450, correct FY2026 994/1491 confirmed here). Workbook source file: federalBenefitTables.ts. Proof task, 2026-12-06: the source differs. Source: $1,491 effective January 2026; Oct-Dec 2025 amount was $1,450. Quote: \"For 1984 and later, the amounts were effective for January. ... | 2026 | 2.8% | 994.00 | 1,491.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.fiscal_year_config.fy2026.ssi_federalbenefitratecouple.us",
+      "jurisdiction": "US",
+      "program": "SSI",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "SSI federal benefit rate, couple, FY2026, January to September 2026",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-09-30"
+      },
+      "value": 149100,
+      "source": {
+        "citation": "SSA 2026 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "Couple | $1,450/mo. | $1,491/mo.",
+        "snippetHash": "5ffcb0f456a6af57ec7ef3fa61e39c5bd5c46ae57743fe51054fbe07b907171d",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2026.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_fiscal_year_configs_fy25_27",
+        "locator": "row 3, column ssi_federalBenefitRateCouple",
+        "versionSha256": "c3ef36ebaa1da2cf19afeda963f1c00a9b1c99c80a8f0623772cefd8dbaa13b9"
+      },
+      "notes": "The workbook row (official yearly figures 2026-12-06) gave $1,491 for all of FY2026; SSI amounts change in January, so FY2026 runs $1,450 for October to December 2025 and $1,491 from January 2026. Graham approved the official yearly figures on 2026-12-06. Source note: FPL: 2025 HHS Poverty Guidelines (90 FR 8824); SSI FBR: 2.8% COLA eff Jan 1 2026 -- RESOLVES prior stale-value finding (was recorded as hardcoded at FY2025 967/1450, correct FY2026 994/1491 confirmed here). Workbook source file: federalBenefitTables.ts. Proof task, 2026-12-06: the source differs. Source: $1,491 effective January 2026; Oct-Dec 2025 amount was $1,450. Quote: \"For 1984 and later, the amounts were effective for January. ... | 2026 | 2.8% | 994.00 | 1,491.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
     },
     {
       "id": "workbook.constants.ssi_individual_benefit_rate.us",
@@ -2752,16 +3332,20 @@
       "kind": "parameter",
       "unit": "json",
       "status": "active",
-      "title": "SSI_INDIVIDUAL_BENEFIT_RATE",
+      "title": "SSI federal benefit rate, individual, monthly, 2024 ($943)",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2024-01-01",
+        "to": "2024-12-31"
       },
-      "value": 967,
+      "value": 943,
       "source": {
-        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 34 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "url": "https://www.ssa.gov/oact/cola/SSIamts.html"
+        "citation": "SSA 2024 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "SSI Federal Payment Standard | Individual | $ 914/mo. | $ 943/mo.",
+        "snippetHash": "3ed9e8880f44789e0b7ad4670979edc3c8d5bae372c39adf64e205f13c08312d",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2024.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -2769,7 +3353,75 @@
         "locator": "row 34",
         "versionSha256": "569789a8fc552109f49cb085df24f684b9dd2e1dcce3b7f13fa40894948e7e57"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $967 applied Jan to Dec 2025; $994 from January 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
+      "notes": "Version for 2024: $943. The workbook row (official yearly figures 2026-12-06) had 967, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $967 applied Jan to Dec 2025; $994 from January 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.constants.ssi_individual_benefit_rate.us",
+      "jurisdiction": "US",
+      "program": "SSI",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "SSI federal benefit rate, individual, monthly, 2025 ($967)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 967,
+      "source": {
+        "citation": "SSA 2025 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "SSI Federal Payment Standard | Individual | $ 943/mo. | $ 967/mo.",
+        "snippetHash": "a929cbbfc0bafacb7a0d2b8fa5811a66467fb35ffbb06d2e2acaa36328450169",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2025.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 34",
+        "versionSha256": "569789a8fc552109f49cb085df24f684b9dd2e1dcce3b7f13fa40894948e7e57"
+      },
+      "notes": "Version for 2025: $967. The workbook figure, kept for the year it belongs to. The workbook row (official yearly figures 2026-12-06) had 967, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $967 applied Jan to Dec 2025; $994 from January 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.constants.ssi_individual_benefit_rate.us",
+      "jurisdiction": "US",
+      "program": "SSI",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "SSI federal benefit rate, individual, monthly, 2026 ($994)",
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "value": 994,
+      "source": {
+        "citation": "SSA 2026 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "SSI Federal Payment Standard | Individual | $ 967/mo. | $ 994/mo.",
+        "snippetHash": "77c957239bc38edac67a53d2c340ee9ebb5be228945006768e38c75d1782aed8",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2026.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 34",
+        "versionSha256": "569789a8fc552109f49cb085df24f684b9dd2e1dcce3b7f13fa40894948e7e57"
+      },
+      "notes": "Version for 2026: $994. The workbook row (official yearly figures 2026-12-06) had 967, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $967 applied Jan to Dec 2025; $994 from January 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
     },
     {
       "id": "workbook.constants.ssi_couple_benefit_rate.us",
@@ -2778,16 +3430,20 @@
       "kind": "parameter",
       "unit": "json",
       "status": "active",
-      "title": "SSI_COUPLE_BENEFIT_RATE",
+      "title": "SSI federal benefit rate, couple, monthly, 2024 ($1,415)",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2024-01-01",
+        "to": "2024-12-31"
       },
-      "value": 1450,
+      "value": 1415,
       "source": {
-        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 35 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "url": "https://www.ssa.gov/oact/cola/SSIamts.html"
+        "citation": "SSA 2024 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "Couple | $1,371/mo. | $1,415/mo.",
+        "snippetHash": "52d17c2c755b292bebc09c8e9af98d4b706d1c3ae7e0c5a210db6775793bc914",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2024.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -2795,7 +3451,75 @@
         "locator": "row 35",
         "versionSha256": "b2abaa0d8465ee38e844fb86f5935fe622537aa37c0555a0ccf7aa52d9d25de8"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $1,450 applied Jan to Dec 2025; $1,491 from January 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
+      "notes": "Version for 2024: $1,415. The workbook row (official yearly figures 2026-12-06) had 1450, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $1,450 applied Jan to Dec 2025; $1,491 from January 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.constants.ssi_couple_benefit_rate.us",
+      "jurisdiction": "US",
+      "program": "SSI",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "SSI federal benefit rate, couple, monthly, 2025 ($1,450)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 1450,
+      "source": {
+        "citation": "SSA 2025 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "Couple | $1,415/mo. | $1,450/mo.",
+        "snippetHash": "11c42a13df6afbfe455958ddca48fa42997e44411777d676a353c3c0fefe8a6e",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2025.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 35",
+        "versionSha256": "b2abaa0d8465ee38e844fb86f5935fe622537aa37c0555a0ccf7aa52d9d25de8"
+      },
+      "notes": "Version for 2025: $1,450. The workbook figure, kept for the year it belongs to. The workbook row (official yearly figures 2026-12-06) had 1450, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $1,450 applied Jan to Dec 2025; $1,491 from January 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.constants.ssi_couple_benefit_rate.us",
+      "jurisdiction": "US",
+      "program": "SSI",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "SSI federal benefit rate, couple, monthly, 2026 ($1,491)",
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "value": 1491,
+      "source": {
+        "citation": "SSA 2026 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "Couple | $1,450/mo. | $1,491/mo.",
+        "snippetHash": "5ffcb0f456a6af57ec7ef3fa61e39c5bd5c46ae57743fe51054fbe07b907171d",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2026.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 35",
+        "versionSha256": "b2abaa0d8465ee38e844fb86f5935fe622537aa37c0555a0ccf7aa52d9d25de8"
+      },
+      "notes": "Version for 2026: $1,491. The workbook row (official yearly figures 2026-12-06) had 1450, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $1,450 applied Jan to Dec 2025; $1,491 from January 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
     },
     {
       "id": "workbook.constants.ssi_student_earned_income_exclusion_monthly.us",
@@ -2804,16 +3528,20 @@
       "kind": "parameter",
       "unit": "json",
       "status": "active",
-      "title": "SSI_STUDENT_EARNED_INCOME_EXCLUSION_MONTHLY",
+      "title": "SSI student earned income exclusion, monthly limit, 2024 ($2,290)",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2024-01-01",
+        "to": "2024-12-31"
       },
-      "value": 2350,
+      "value": 2290,
       "source": {
-        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 36 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "url": "https://secure.ssa.gov/POMS.nsf/lnx/0500820510"
+        "citation": "SSA 2024 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "SSI Student Exclusion | Monthly limit | $2,220 | $2,290",
+        "snippetHash": "79e1838016548138a0f7cecb3f549f0298a73e162ca8d2a8841c22ce66dff967",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2024.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -2821,7 +3549,75 @@
         "locator": "row 36",
         "versionSha256": "eb4f724a2742f99c7818e37cb12fba3c52281bc879441644aeb8eb7cf8876ca9"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,350 for 2025; $2,410 per month from January 2026. Quote: \"| For Year | Monthly Exclusion | Maximum exclusion for calendar year | | 2026 | $2,410 | $9,730 | | 2025 | $2,350 | $9,460 |\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides."
+      "notes": "Version for 2024: $2,290. The workbook row (official yearly figures 2026-12-06) had 2350, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,350 for 2025; $2,410 per month from January 2026. Quote: \"| For Year | Monthly Exclusion | Maximum exclusion for calendar year | | 2026 | $2,410 | $9,730 | | 2025 | $2,350 | $9,460 |\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.constants.ssi_student_earned_income_exclusion_monthly.us",
+      "jurisdiction": "US",
+      "program": "SSI",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "SSI student earned income exclusion, monthly limit, 2025 ($2,350)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 2350,
+      "source": {
+        "citation": "SSA 2025 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "Monthly limit | $2,290 | $2,350",
+        "snippetHash": "6ed9b461ed138a348f23bf4e1b21f799eb41882bbf812e6c0dc4b78d7a921bd9",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2025.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 36",
+        "versionSha256": "eb4f724a2742f99c7818e37cb12fba3c52281bc879441644aeb8eb7cf8876ca9"
+      },
+      "notes": "Version for 2025: $2,350. The workbook figure, kept for the year it belongs to. The workbook row (official yearly figures 2026-12-06) had 2350, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,350 for 2025; $2,410 per month from January 2026. Quote: \"| For Year | Monthly Exclusion | Maximum exclusion for calendar year | | 2026 | $2,410 | $9,730 | | 2025 | $2,350 | $9,460 |\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.constants.ssi_student_earned_income_exclusion_monthly.us",
+      "jurisdiction": "US",
+      "program": "SSI",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "SSI student earned income exclusion, monthly limit, 2026 ($2,410)",
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "value": 2410,
+      "source": {
+        "citation": "SSA 2026 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "Monthly limit | $2,350 | $2,410",
+        "snippetHash": "cc69f2b72e964acfa59a137bbc1a0620df68843e5f110f7712ec8ebc5b41a90e",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2026.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 36",
+        "versionSha256": "eb4f724a2742f99c7818e37cb12fba3c52281bc879441644aeb8eb7cf8876ca9"
+      },
+      "notes": "Version for 2026: $2,410. The workbook row (official yearly figures 2026-12-06) had 2350, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,350 for 2025; $2,410 per month from January 2026. Quote: \"| For Year | Monthly Exclusion | Maximum exclusion for calendar year | | 2026 | $2,410 | $9,730 | | 2025 | $2,350 | $9,460 |\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
     },
     {
       "id": "workbook.constants.ssi_student_earned_income_exclusion_annual.us",
@@ -2830,16 +3626,20 @@
       "kind": "parameter",
       "unit": "json",
       "status": "active",
-      "title": "SSI_STUDENT_EARNED_INCOME_EXCLUSION_ANNUAL",
+      "title": "SSI student earned income exclusion, annual limit, 2024 ($9,230)",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2024-01-01",
+        "to": "2024-12-31"
       },
-      "value": 9460,
+      "value": 9230,
       "source": {
-        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 37 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "url": "https://secure.ssa.gov/POMS.nsf/lnx/0500820510"
+        "citation": "SSA 2024 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "Annual limit | $8,950 | $9,230",
+        "snippetHash": "d761737e2064c98ad6469fc8a5abad3b258ba419ebe261f44ce0579f281b57c6",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2024.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -2847,7 +3647,75 @@
         "locator": "row 37",
         "versionSha256": "6068fd60c31f4a36dfdda5d66f93f3b06fbe457954d67414bc3159398278a6c0"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $9,460 for 2025; $9,730 for 2026. Quote: \"| For Year | Monthly Exclusion | Maximum exclusion for calendar year | | 2026 | $2,410 | $9,730 | | 2025 | $2,350 | $9,460 |\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides."
+      "notes": "Version for 2024: $9,230. The workbook row (official yearly figures 2026-12-06) had 9460, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $9,460 for 2025; $9,730 for 2026. Quote: \"| For Year | Monthly Exclusion | Maximum exclusion for calendar year | | 2026 | $2,410 | $9,730 | | 2025 | $2,350 | $9,460 |\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.constants.ssi_student_earned_income_exclusion_annual.us",
+      "jurisdiction": "US",
+      "program": "SSI",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "SSI student earned income exclusion, annual limit, 2025 ($9,460)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 9460,
+      "source": {
+        "citation": "SSA 2025 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "Annual limit | $9,230 | $9,460",
+        "snippetHash": "4cb761c55c3ccbb191b4208198575fbe7a7b4ee9325ac8ad31969218f946e015",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2025.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 37",
+        "versionSha256": "6068fd60c31f4a36dfdda5d66f93f3b06fbe457954d67414bc3159398278a6c0"
+      },
+      "notes": "Version for 2025: $9,460. The workbook figure, kept for the year it belongs to. The workbook row (official yearly figures 2026-12-06) had 9460, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $9,460 for 2025; $9,730 for 2026. Quote: \"| For Year | Monthly Exclusion | Maximum exclusion for calendar year | | 2026 | $2,410 | $9,730 | | 2025 | $2,350 | $9,460 |\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.constants.ssi_student_earned_income_exclusion_annual.us",
+      "jurisdiction": "US",
+      "program": "SSI",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "SSI student earned income exclusion, annual limit, 2026 ($9,730)",
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "value": 9730,
+      "source": {
+        "citation": "SSA 2026 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "Annual limit | $9,460 | $9,730",
+        "snippetHash": "4676dd0cdfe0ef5d5ea527cece5c9284ea6ee3bdfb31e31da350ce8e1aa800fb",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2026.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 37",
+        "versionSha256": "6068fd60c31f4a36dfdda5d66f93f3b06fbe457954d67414bc3159398278a6c0"
+      },
+      "notes": "Version for 2026: $9,730. The workbook row (official yearly figures 2026-12-06) had 9460, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $9,460 for 2025; $9,730 for 2026. Quote: \"| For Year | Monthly Exclusion | Maximum exclusion for calendar year | | 2026 | $2,410 | $9,730 | | 2025 | $2,350 | $9,460 |\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
     },
     {
       "id": "workbook.constants.ssi_resource_limit_individual.us",
@@ -3348,16 +4216,20 @@
       "kind": "parameter",
       "unit": "cents",
       "status": "active",
-      "title": "fbr_individual_cents",
+      "title": "SSI federal benefit rate, individual, monthly, 2024 ($943)",
       "effective": {
-        "from": "2025-10-01"
+        "from": "2024-01-01",
+        "to": "2024-12-31"
       },
       "value": 94300,
       "source": {
-        "citation": "**DISCREPANCY** -- $943.00. Does NOT match either the confirmed-correct FY2026 SSI FBR ($994, federalBenefitTables.ts) or the known-stale FY2025 value ($967) found in 4 other locations. This is a SIXTH, previously-unknown data point on the ongoing SSI FBR inconsistency across the codebase -- $943 doesn't correspond to any FY this project has confirmed.",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "url": "https://www.ssa.gov/oact/cola/SSIamts.html"
+        "citation": "SSA 2024 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "SSI Federal Payment Standard | Individual | $ 914/mo. | $ 943/mo.",
+        "snippetHash": "3ed9e8880f44789e0b7ad4670979edc3c8d5bae372c39adf64e205f13c08312d",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2024.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab jawn qc Policy Thresholds",
@@ -3365,7 +4237,75 @@
         "locator": "row 83, column value_cents",
         "versionSha256": "f2a5e12eebaabe28e56ac5698eb284d3b12a301dec96b848b5174b622eb7f655"
       },
-      "notes": "Workbook source file: 0003_qc_policy_control_thresholds.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $967 (Oct-Dec 2025); $994 from Jan 2026. Quote: \"For 1984 and later, the amounts were effective for January. ... 2024 | 3.2% | 943.00 | 1,415.00 ... 2025 | 2.5% | 967.00 | 1,450.00 ... 2026 | 2.8% | 994.00 | 1,491.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
+      "notes": "Version for 2024: $943. The workbook figure, kept for the year it belongs to. The workbook row (official yearly figures 2026-12-06) had $943, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: 0003_qc_policy_control_thresholds.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $967 (Oct-Dec 2025); $994 from Jan 2026. Quote: \"For 1984 and later, the amounts were effective for January. ... 2024 | 3.2% | 943.00 | 1,415.00 ... 2025 | 2.5% | 967.00 | 1,450.00 ... 2026 | 2.8% | 994.00 | 1,491.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.qc_policy_thresholds.ssi.fbr_individual_cents.us",
+      "jurisdiction": "US",
+      "program": "SSI",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "SSI federal benefit rate, individual, monthly, 2025 ($967)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 96700,
+      "source": {
+        "citation": "SSA 2025 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "SSI Federal Payment Standard | Individual | $ 943/mo. | $ 967/mo.",
+        "snippetHash": "a929cbbfc0bafacb7a0d2b8fa5811a66467fb35ffbb06d2e2acaa36328450169",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2025.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab jawn qc Policy Thresholds",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jawn_qc_policy_thresholds",
+        "locator": "row 83, column value_cents",
+        "versionSha256": "f2a5e12eebaabe28e56ac5698eb284d3b12a301dec96b848b5174b622eb7f655"
+      },
+      "notes": "Version for 2025: $967. The workbook row (official yearly figures 2026-12-06) had $943, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: 0003_qc_policy_control_thresholds.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $967 (Oct-Dec 2025); $994 from Jan 2026. Quote: \"For 1984 and later, the amounts were effective for January. ... 2024 | 3.2% | 943.00 | 1,415.00 ... 2025 | 2.5% | 967.00 | 1,450.00 ... 2026 | 2.8% | 994.00 | 1,491.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.qc_policy_thresholds.ssi.fbr_individual_cents.us",
+      "jurisdiction": "US",
+      "program": "SSI",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "SSI federal benefit rate, individual, monthly, 2026 ($994)",
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "value": 99400,
+      "source": {
+        "citation": "SSA 2026 COLA fact sheet; 20 CFR 416.410 and 416.1112(c)(3)",
+        "snippet": "SSI Federal Payment Standard | Individual | $ 967/mo. | $ 994/mo.",
+        "snippetHash": "77c957239bc38edac67a53d2c340ee9ebb5be228945006768e38c75d1782aed8",
+        "url": "https://www.ssa.gov/news/en/cola/factsheets/2026.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab jawn qc Policy Thresholds",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jawn_qc_policy_thresholds",
+        "locator": "row 83, column value_cents",
+        "versionSha256": "f2a5e12eebaabe28e56ac5698eb284d3b12a301dec96b848b5174b622eb7f655"
+      },
+      "notes": "Version for 2026: $994. The workbook row (official yearly figures 2026-12-06) had $943, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: 0003_qc_policy_control_thresholds.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $967 (Oct-Dec 2025); $994 from Jan 2026. Quote: \"For 1984 and later, the amounts were effective for January. ... 2024 | 3.2% | 943.00 | 1,415.00 ... 2025 | 2.5% | 967.00 | 1,450.00 ... 2026 | 2.8% | 994.00 | 1,491.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
     },
     {
       "id": "workbook.qc_policy_thresholds.ssi.resource_limit_individual_cents.us",
