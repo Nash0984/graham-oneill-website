@@ -1,0 +1,184 @@
+{
+  "$comment": "FEMA Individuals and Households Program rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.ihp_maximum_grant_housing_assistance_and_other_needs_assistance_each.us",
+      "jurisdiction": "US",
+      "program": "FEMA Individuals and Households Program",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "IHP maximum grant, housing assistance and other needs assistance (each)",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": 4480000,
+      "source": {
+        "citation": "42 U.S.C. 5174; FR notice 2026-19854",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 915",
+        "versionSha256": "57e23453cfe51a7e12b5110bcafa13a8196b25a6e590c17d24dd5e4012db07a7"
+      },
+      "notes": "Applies to declarations on or after Oct. 1, 2025; CPI up 2.9 percent. No notice for declarations on or after Oct. 1, 2026 was found as of 2026-10-25. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: govinfo FR-2026-09-29."
+    },
+    {
+      "id": "drive.fact_register.ihp_maximum_grant_housing_assistance_and_other_needs_assistance_each.us",
+      "jurisdiction": "US",
+      "program": "FEMA Individuals and Households Program",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "IHP maximum grant, housing assistance and other needs assistance (each)",
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "value": 4360000,
+      "source": {
+        "citation": "42 U.S.C. 5174; FR notice 2024-24700",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 916",
+        "versionSha256": "70c15ee6a6e9d1ebe6a1a53e3ebd6df5f0fbe2f5be661483c45af8f79dfaaf37"
+      },
+      "notes": "Declarations on or after Oct. 1, 2024; prior-year row. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: govinfo FR-2024-10-24."
+    },
+    {
+      "id": "drive.fact_register.serious_needs_assistance_award.us",
+      "jurisdiction": "US",
+      "program": "FEMA Individuals and Households Program",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Serious Needs Assistance award",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": 79000,
+      "source": {
+        "citation": "44 CFR 206.119(b)(1); FR notice 2026-19856",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 917",
+        "versionSha256": "40f421a0eeb567b7305a72faa4d0a5552b8ae945205f60592f1460d98c648468"
+      },
+      "notes": "Declarations on or after Oct. 1, 2025. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: govinfo FR-2026-09-29."
+    },
+    {
+      "id": "drive.fact_register.serious_needs_assistance_award.us",
+      "jurisdiction": "US",
+      "program": "FEMA Individuals and Households Program",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Serious Needs Assistance award",
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "value": 77000,
+      "source": {
+        "citation": "44 CFR 206.119(b)(1); FR notice 2024-24701",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 918",
+        "versionSha256": "9d4011e4b47a65c170e0fd5b71ef1f6ea93b5d7a4ff527c34c25e2abc4ebc924"
+      },
+      "notes": "Declarations on or after Oct. 1, 2024; prior-year row. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: govinfo FR-2024-10-24."
+    },
+    {
+      "id": "drive.fact_register.ihp_registration_period.us",
+      "jurisdiction": "US",
+      "program": "FEMA Individuals and Households Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "IHP registration period",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "60 days after declaration; extendable",
+      "source": {
+        "citation": "44 CFR 206.112",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 919",
+        "versionSha256": "5fa6d5afec97b3a8f59f6de0514e1549ccb31e8148909c1f4aa25f7f0a955e7e"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 44 CFR 206.112."
+    },
+    {
+      "id": "drive.fact_register.ihp_appeal_deadline.us",
+      "jurisdiction": "US",
+      "program": "FEMA Individuals and Households Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "IHP appeal deadline",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "60 days after notice of award or denial",
+      "source": {
+        "citation": "44 CFR 206.115",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 920",
+        "versionSha256": "75d0239ea5c29048908f1b72678ef0a91bb8c283793f45e7aa6ca4b3a81d1443"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 44 CFR 206.115."
+    },
+    {
+      "id": "drive.fact_register.state_administrative_cost_for_other_needs_assistance.us",
+      "jurisdiction": "US",
+      "program": "FEMA Individuals and Households Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "State administrative cost for other needs assistance",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Up to 5 percent of the grant",
+      "source": {
+        "citation": "44 CFR 206.120(a)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 921",
+        "versionSha256": "cff147081788e640c9a6511819bb12fd16601c672748454421d62e3066e66157"
+      },
+      "notes": "State option to administer other needs assistance. Kind of fact in the source: state_option_override (state's exercise of federal-granted discretion, modifies baseline). Source document: 44 CFR 206.120."
+    }
+  ]
+}

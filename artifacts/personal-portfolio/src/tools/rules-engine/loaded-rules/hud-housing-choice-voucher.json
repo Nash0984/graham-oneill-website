@@ -1,0 +1,182 @@
+{
+  "$comment": "HUD Housing Choice Voucher rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.fair_market_rents.us",
+      "jurisdiction": "US",
+      "program": "HUD Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Fair market rents",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Effective October 1, 2026; set at the 40th percentile of gross rent of recent movers; FY2027 not below 90% of FY2026",
+      "source": {
+        "citation": "91 FR 56156",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 764",
+        "versionSha256": "4917fb93a901fbf0b67407cf06e31e7f487a90eb3ae91597b15e44c633970c50"
+      },
+      "notes": "Reevaluation requests may defer specific areas. Dollar FMRs by area are at huduser.gov/portal/datasets/fmr.html (page not fetched). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: govinfo FR-2026-09-01 doc 2026-17891."
+    },
+    {
+      "id": "drive.fact_register.fair_market_rents.us",
+      "jurisdiction": "US",
+      "program": "HUD Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Fair market rents",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": "Effective October 1, 2025; published Aug. 22, 2025",
+      "source": {
+        "citation": "90 FR 41096",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 765",
+        "versionSha256": "a19a3bac4e4e723a16668d6a6c5bcbc5592428c45500e2685cc831674ced5871"
+      },
+      "notes": "Prior-year row. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: govinfo FR-2025-08-22 doc 2025-16060."
+    },
+    {
+      "id": "drive.fact_register.voucher_payment_standard_range.us",
+      "jurisdiction": "US",
+      "program": "HUD Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Voucher payment standard range",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "90% to 110% of FMR (basic range); above 110% needs HUD approval unless an automatic exception to 120% applies",
+      "source": {
+        "citation": "42 U.S.C. 1437f(o)(1)(B); 24 CFR 982.503",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 766",
+        "versionSha256": "49369821486ee660c6ab6e3f7424ebafd9d469cdd7d9b8cf719711906362509d"
+      },
+      "notes": "Agency adopts the actual schedule. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 42 U.S.C. 1437f; 24 CFR 982.503."
+    },
+    {
+      "id": "drive.fact_register.maximum_family_share_at_initial_occupancy.us",
+      "jurisdiction": "US",
+      "program": "HUD Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Maximum family share at initial occupancy",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "40% of adjusted monthly income",
+      "source": {
+        "citation": "24 CFR 982.508",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 767",
+        "versionSha256": "d5828e5c516b1518815d0a99bc0c63cbc475ecb5e395d6dcec6b5f5d613bf05c"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 24 CFR 982.508."
+    },
+    {
+      "id": "drive.fact_register.project_based_voucher_cap.us",
+      "jurisdiction": "US",
+      "program": "HUD Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Project-based voucher cap",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "20 percent of an agency's authorized voucher units, with listed adjustments",
+      "source": {
+        "citation": "24 CFR 983.6",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 768",
+        "versionSha256": "9848906469065882501cded478843e13c5811fb0afa126b5f0eed3daea23e374"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 24 CFR 983.6."
+    },
+    {
+      "id": "drive.fact_register.hcv_informal_hearing.us",
+      "jurisdiction": "US",
+      "program": "HUD Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "HCV informal hearing",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Required for income, utility allowance, unit size and termination decisions; written notice states reasons and request deadline",
+      "source": {
+        "citation": "24 CFR 982.555",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 771",
+        "versionSha256": "c73bf24f6aaf2198cbed62b526777a74ecd2073b6f725c26d7b402d122166d2b"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 24 CFR 982.555."
+    },
+    {
+      "id": "drive.fact_register.hud_vash_administration_notice.us",
+      "jurisdiction": "US",
+      "program": "HUD Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "HUD-VASH administration notice",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Policies for family-based and project-based HCV under HUD-VASH, applicable August 13, 2024; excluded from the pending work requirement proposal",
+      "source": {
+        "citation": "89 FR 65769; 91 FR 10016",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 772",
+        "versionSha256": "d2bf21eb68b0b2b44b13e5ba1df6ddefc9067906eb179fa2a0b2248eb0c81a65"
+      },
+      "notes": "FY2026 or FY2027 HUD-VASH award amounts were not fetched. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: govinfo FR-2024-08-13 doc 2024-17957."
+    }
+  ]
+}

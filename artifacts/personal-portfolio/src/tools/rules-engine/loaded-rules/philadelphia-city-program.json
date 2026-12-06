@@ -1,0 +1,130 @@
+{
+  "$comment": "Philadelphia City Program rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "workbook.case_deadlines.phl_municipal_generic_city_program_base.determinationdays.us",
+      "jurisdiction": "US",
+      "program": "Philadelphia City Program",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Philadelphia City Program: determinationDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "Philadelphia Code",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 18, column determinationDays",
+        "versionSha256": "32ca1cbce7a7a58bafca3b7df119245a6ad7cf98ec50f4d0d8d267113ea12d41"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_deadlines.phl_municipal_generic_city_program_base.renewalperioddays.us",
+      "jurisdiction": "US",
+      "program": "Philadelphia City Program",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Philadelphia City Program: renewalPeriodDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 365,
+      "source": {
+        "citation": "Philadelphia Code",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 18, column renewalPeriodDays",
+        "versionSha256": "32ca1cbce7a7a58bafca3b7df119245a6ad7cf98ec50f4d0d8d267113ea12d41"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_deadlines.phl_municipal_generic_city_program_base.certificationperiodmonths.us",
+      "jurisdiction": "US",
+      "program": "Philadelphia City Program",
+      "kind": "parameter",
+      "unit": "months",
+      "status": "active",
+      "title": "Philadelphia City Program: certificationPeriodMonths",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 12,
+      "source": {
+        "citation": "Philadelphia Code",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 18, column certificationPeriodMonths",
+        "versionSha256": "32ca1cbce7a7a58bafca3b7df119245a6ad7cf98ec50f4d0d8d267113ea12d41"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_deadlines.phl_municipal_generic_city_program_base.changereportingdays.us",
+      "jurisdiction": "US",
+      "program": "Philadelphia City Program",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Philadelphia City Program: changeReportingDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "Philadelphia Code",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 18, column changeReportingDays",
+        "versionSha256": "32ca1cbce7a7a58bafca3b7df119245a6ad7cf98ec50f4d0d8d267113ea12d41"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_deadlines.phl_municipal_generic_city_program_base.hearingrequestdays.us",
+      "jurisdiction": "US",
+      "program": "Philadelphia City Program",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Philadelphia City Program: hearingRequestDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "Philadelphia Board of Revision of Taxes / City admin procedures",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 18, column hearingRequestDays",
+        "versionSha256": "32ca1cbce7a7a58bafca3b7df119245a6ad7cf98ec50f4d0d8d267113ea12d41"
+      },
+      "notes": "Hearing timeframe: 30 days from date of notice of denial (Philadelphia admin procedures). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ]
+}

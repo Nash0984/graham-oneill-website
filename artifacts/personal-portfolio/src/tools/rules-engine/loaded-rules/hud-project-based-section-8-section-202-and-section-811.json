@@ -1,0 +1,55 @@
+{
+  "$comment": "HUD project-based Section 8, Section 202 and Section 811 rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.section_8_project_based_programs.us",
+      "jurisdiction": "US",
+      "program": "HUD project-based Section 8, Section 202 and Section 811",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Section 8 project-based programs",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Part 880 (new construction), 881 (substantial rehabilitation), 883 (state housing agency), 884 (rural new construction), 891 (Sections 202 and 811)",
+      "source": {
+        "citation": "24 CFR Parts 880-884, 891",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 773",
+        "versionSha256": "39047a2ef71063807d8ad9513a25bd570475fb8e4576aecf89b80f264fa25c49"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR."
+    },
+    {
+      "id": "drive.fact_register.minimum_rent_in_other_section_8_programs.us",
+      "jurisdiction": "US",
+      "program": "HUD project-based Section 8, Section 202 and Section 811",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Minimum rent in other Section 8 programs",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": 2500,
+      "source": {
+        "citation": "24 CFR 5.630(a)(3)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 774",
+        "versionSha256": "872eb2274b373831eb0364029760e651fc70f38268af1aeeec71dca66037e96d"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 24 CFR 5.630."
+    }
+  ]
+}
