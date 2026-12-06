@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'wouter';
 import { ArrowUpRight } from 'lucide-react';
+import { PartnerChangeReportingVideos } from './partner-change-reporting-videos';
 import { QcPlatformVideos } from './qc-platform-videos';
 import { RelatedReading } from '@/components/related-reading';
 import { APS_GUIDE, note, notePath, readingFor, type Reading } from '@/data/notes';
@@ -113,14 +114,18 @@ const TOOLS: Tool[] = [
     forWhom: 'Employers, training programs and community organizations that report hours, and the agency staff who review them',
     where: OWN_SITE,
     more: (
-      <details className="tools-tip">
-        <summary>Before you open it</summary>
-        <p id="tool-partner-change-reporting-note">
-          Sample organizations and cases let you send a report and see every check, including the ones that refuse it.
-          The staff screens need an account. It runs on a free host, so the first visit after a quiet spell can take a
-          moment to load.
-        </p>
-      </details>
+      <>
+        <details className="tools-tip">
+          <summary>Before you open it</summary>
+          <p id="tool-partner-change-reporting-note">
+            Sample organizations and cases let you send a report and see every check, including the ones that refuse it.
+            The staff screens need an account, and the person's consent page needs a one-time code from staff, so the
+            videos below show both. It runs on a free host, so the first visit after a quiet spell can take a moment
+            to load.
+          </p>
+        </details>
+        <PartnerChangeReportingVideos />
+      </>
     ),
   },
   {

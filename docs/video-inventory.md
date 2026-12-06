@@ -2,7 +2,7 @@
 
 Taken on 2026-12-04 from `main` (after the tool videos were re-recorded in #51). It lists every video on grahamoneill.com, where it is shown, how it is made and what could change. Lengths and sizes come from `ffprobe` and `du` on the files in `artifacts/personal-portfolio/public/videos`.
 
-The site has 15 videos, about 13.8 MB, all silent MP4 at 25 frames per second. It has no GIFs, WebM files, iframes or embedded players. One external link goes to a video: the 2023 Prosperity Now webinar on YouTube (`src/data/writing.ts`), which is not embedded.
+The site had 15 videos, about 13.8 MB, before the three Partner change reporting walkthroughs below were added (18 videos, about 18.4 MB now), all silent MP4 at 25 frames per second. It has no GIFs, WebM files, iframes or embedded players. One external link goes to a video: the 2023 Prosperity Now webinar on YouTube (`src/data/writing.ts`), which is not embedded.
 
 ## Tool walkthroughs (4)
 
@@ -34,6 +34,18 @@ Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-vi
 | `11-policy-reader` | Policy manual: open and read a source | 24 | 410 KB |
 
 Each has `.jpg` (poster), `.vtt` and `.txt` files. These pages load the `.vtt` as a scene-description track and link the `.txt`.
+
+## Partner change reporting walkthroughs (3)
+
+Added on 2026-12-06. Shown together on `/tools` in the Partner change reporting row through `PartnerChangeReportingVideos` (`src/pages/partner-change-reporting-videos.tsx`). Recorded on the live sample site, https://partner-change-reporting.onrender.com, by `docs/videos/record.mjs` in the `Nash0984/partner-change-reporting` repo (pull requests 16 and 17), then re-encoded here with ffmpeg at 25 frames per second, constant rate factor 30, no sound. 1280 by 720. Each clip starts where that person starts: the partner on the Send a report page, the person on the consent page's sign-in with a one-time code, the caseworker on the staff sign in. The three follow one report on sample case C-1001. Each has `.jpg` (poster), `.vtt` and `.txt` files, loaded as a scene-description track and linked, like the QC videos.
+
+| File | Title on the page | Seconds | Size |
+| --- | --- | --- | --- |
+| `01-send-a-report` | Partner organization: send a report | 98 | 1414 KB |
+| `02-your-consent` | Person: choose who can send your information | 89 | 1366 KB |
+| `03-review-a-report` | Caseworker: review a report and give a code | 121 | 1828 KB |
+
+They show the redesigned pages (pull request 15 in that repo). When a screen changes, record again there and copy the files here. The Applied Policy Systems site keeps its own copies.
 
 ## What each QC video shows
 
