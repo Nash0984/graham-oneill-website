@@ -8,6 +8,7 @@ import './tools.css';
 
 const POLICY_SYSTEM = 'https://tax-benefits-policy-system.onrender.com';
 const QC_PLATFORM = 'https://qc.appliedpolicysystems.com';
+const PARTNER_REPORTING = 'https://partner-change-reporting.onrender.com';
 
 const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
 const OWN_SITE = 'Opens on its own site, on a free host.';
@@ -101,6 +102,28 @@ const TOOLS: Tool[] = [
     ),
   },
   {
+    id: 'tool-partner-change-reporting',
+    name: 'Partner change reporting',
+    href: PARTNER_REPORTING,
+    external: true,
+    action: 'Open partner change reporting',
+    testId: 'link-tool-partner-change-reporting-run',
+    answers: 'Whether an organization\'s report of a person\'s work hours or exemption can count for SNAP or Medicaid, with each check it passed or failed, in order.',
+    purpose: 'H.R. 1 puts more people under SNAP and Medicaid work rules, and many earn their hours at job programs and community groups. This lets those groups send the hours to the agency directly, only with the person\'s yes, so the person doesn\'t carry proof back and forth and staff get a signed record they can check later.',
+    forWhom: 'Employers, training programs and community organizations that report hours, and the agency staff who review them',
+    where: OWN_SITE,
+    more: (
+      <details className="tools-tip">
+        <summary>Before you open it</summary>
+        <p id="tool-partner-change-reporting-note">
+          Sample organizations and cases let you send a report and see every check, including the ones that refuse it.
+          The staff screens need an account. It runs on a free host, so the first visit after a quiet spell can take a
+          moment to load.
+        </p>
+      </details>
+    ),
+  },
+  {
     id: 'tool-qc-review',
     name: 'QC Platform',
     href: QC_PLATFORM,
@@ -134,6 +157,7 @@ const READING = new Map<string, Reading[]>([
   ['tool-screening', [APS_GUIDE.verifyFromData]],
   ['tool-form-checker', [readingFor('missing-is-not-no'), APS_GUIDE.verifyFromData]],
   ['tool-policy-system', [readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'), APS_GUIDE.guardrails]],
+  ['tool-partner-change-reporting', [readingFor('missing-is-not-no')]],
   ['tool-qc-review', [
     readingFor('did-the-error-rate-move-or-did-the-ruler'),
     readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'),
