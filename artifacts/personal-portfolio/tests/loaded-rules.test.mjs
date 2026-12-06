@@ -56,3 +56,40 @@ test('a workbook Z3 rule evaluates in the engine', () => {
   assert.equal(pass(1696), true);
   assert.equal(pass(1697), false);
 });
+
+// The engine runs on the whole loaded set: every rule resolves in its own jurisdiction on its own start date, every
+// parameter evaluates to its stored value, and every logic rule evaluates to true or false from sample facts.
+function sampleFacts(expr, facts = {}, want = 'number') {
+  if (expr === null || typeof expr !== 'object') return facts;
+  if ('fact' in expr) {
+    if (!(expr.fact in facts)) facts[expr.fact] = want === 'bool' ? false : 1;
+    return facts;
+  }
+  const args = expr.args ?? [];
+  if (['and', 'or', 'not'].includes(expr.op)) args.forEach((a) => sampleFacts(a, facts, 'bool'));
+  else if (expr.op === 'if') { sampleFacts(args[0], facts, 'bool'); args.slice(1).forEach((a) => sampleFacts(a, facts, want)); }
+  else if (['eq', 'ne'].includes(expr.op)) {
+    const kind = args.some((a) => typeof a === 'boolean' || ['and', 'or', 'not', 'eq', 'ne', 'lt', 'le', 'gt', 'ge'].includes(a?.op)) ? 'bool' : 'number';
+    args.forEach((a) => sampleFacts(a, facts, kind));
+  } else args.forEach((a) => sampleFacts(a, facts, 'number'));
+  return facts;
+}
+
+test('the engine runs every loaded rule', () => {
+  const rules = loadRuleSetWithLoadedRules();
+  const failed = [];
+  let tests = 0;
+  for (const rule of LOADED_RULE_RECORDS) {
+    const scope = { rulesInForceOn: rule.effective.from, jurisdiction: rule.jurisdiction };
+    try {
+      const facts = rule.kind === 'parameter' ? {} : sampleFacts(rule.expr, {}, 'bool');
+      const value = evaluate(rules, facts, scope, [rule.id]).values[rule.id];
+      if (rule.kind === 'parameter') assert.deepEqual(value, rule.value);
+      else { assert.equal(typeof value, 'boolean'); tests += 1; }
+    } catch (error) {
+      failed.push(`${rule.id} (${rule.jurisdiction}): ${error.message.split('\n')[0]}`);
+    }
+  }
+  assert.deepEqual(failed, []);
+  assert.ok(tests > 1000);
+});

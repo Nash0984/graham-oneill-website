@@ -24,6 +24,9 @@ function listSourceFiles(directory) {
       if (entry.isDirectory()) return listSourceFiles(relativePath);
       if (!/\.(?:ts|tsx|json)$/.test(entry.name)) return [];
       if (relativePath.endsWith("/resume-evidence.json")) return [];
+      // Rule data built from Graham's rules workbook and sheets, not site copy: amounts in the law, such as the
+      // Child Tax Credit's $400,000 phase-out, can match a career figure by chance. No page shows these files.
+      if (relativePath.startsWith("artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/")) return [];
       return [relativePath];
     });
 }

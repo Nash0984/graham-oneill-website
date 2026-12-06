@@ -2,7 +2,7 @@
 
 5,924 rules from Graham O'Neill's rules workbook, quote-attested parameter register and other rule sheets now load into the site's rules engine, next to qc_platform's rules. TANF, LIHEAP, WIC, child care, Medicaid and CHIP load first. Two values changed on Graham's word on 2026-12-05; everything else is loaded as the sources state it.
 
-The rule files are in `artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/`, one file per program. `loaded-rules.js` adds them to qc_platform's rule set, and `tests/loaded-rules.test.mjs` runs qc_platform's own checks on all of them together. No page imports them yet, so no page download grows.
+The rule files are in `artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/`, one file per program. `loaded-rules.js` adds them to qc_platform's rule set, so the engine holds 7,024 rules: qc_platform's 1,100 and these 5,924. `tests/loaded-rules.test.mjs` runs qc_platform's own checks on all of them together and has the engine evaluate every loaded rule: each parameter returns its value and each of the 1,009 logic rules returns true or false. No page imports them yet, so no page download grows. The website claims check skips this folder, because a legal amount such as the Child Tax Credit's $400,000 phase-out can match a career figure by chance.
 
 ## How the rules are written
 
