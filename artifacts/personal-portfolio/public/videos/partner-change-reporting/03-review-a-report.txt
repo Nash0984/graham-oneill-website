@@ -1,0 +1,33 @@
+Review a partner's report as a caseworker
+
+You are a caseworker. Open the console and choose Review reports.
+
+Staff pages ask you to sign in with your own account. Your name goes on everything you approve.
+
+Enter your password and select Sign in.
+
+This is the review queue. Nothing reaches a case until staff approve it. Reports on a case with a Medicaid notice come first.
+
+Here is the report from Eastside Workforce Center: 40 hours of work experience for case C-1001. It is waiting for you.
+
+If the report is complete, select Approve. If something is wrong, select Return.
+
+The page confirms the decision. Approval is saved in the audit log with your name.
+
+Now open Case ledger and choose the case.
+
+Approving a SNAP report adds a row here. Each row needs a documented source and a matching benefit change, or it is flagged.
+
+Open Monthly results and show the case.
+
+Each month has a result for each program: met, short, exempt or unknown. It shows the hours counted and how the result was decided. The agency's own records are checked first, then approved partner reports.
+
+Last, a person may ask to say yes or stop sharing. Open Consent and codes.
+
+Check who the person is, in the office or on a call. Enter their case number and confirm that you checked.
+
+Select Make a code.
+
+Give the person this code. It works once, for 24 hours. They use it on their own consent page.
+
+When you finish, select Sign out.
