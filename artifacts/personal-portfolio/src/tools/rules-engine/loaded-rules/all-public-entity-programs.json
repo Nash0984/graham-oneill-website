@@ -16,8 +16,12 @@
       "value": "2027-04-26",
       "source": {
         "citation": "28 CFR 35.200(b)(1)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Beginning April 26, 2027, a public entity, other than a special district government, with a total population of 50,000 or more shall ensure that the web content and mobile apps ... comply with Level A and Level AA success criteria and conformance requirements specified in WCAG 2.1",
+        "snippetHash": "4f59357f7c237ccbd04b8bf7464e5df44dc40de6d774e19245a9602b23417c99",
+        "url": "https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.200",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -42,8 +46,12 @@
       "value": "2028-04-26",
       "source": {
         "citation": "28 CFR 35.200(b)(2)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Beginning April 26, 2028, a public entity with a total population of less than 50,000 or any public entity that is a special district government shall ensure that the web content and mobile apps ... comply with Level A and Level AA success criteria",
+        "snippetHash": "ad124b015d221b21104617471760bbd4961deb4a910bebd7e6105cf7fea48c23",
+        "url": "https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.200",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

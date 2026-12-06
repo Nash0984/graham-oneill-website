@@ -16,8 +16,12 @@
       "value": 200000,
       "source": {
         "citation": "26 U.S.C. 25B(a)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "applicable to taxable years beginning after Dec. 31, 2026, subsection (a) of this section is amended by striking \"$2,000\" and inserting \"$2,100\".",
+        "snippetHash": "fd7ab78ed59fe59eac78b12492cd26707c022350483ebb9072800cc3328ad360",
+        "url": "https://uscode.house.gov/us/usc/t26/s25B",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -42,8 +46,12 @@
       "value": 210000,
       "source": {
         "citation": "26 U.S.C. 25B(a)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "applicable to taxable years beginning after Dec. 31, 2026, subsection (a) of this section is amended by striking \"$2,000\" and inserting \"$2,100\".",
+        "snippetHash": "fd7ab78ed59fe59eac78b12492cd26707c022350483ebb9072800cc3328ad360",
+        "url": "https://uscode.house.gov/us/usc/t26/s25B",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -68,8 +76,12 @@
       "value": "50% match on up to $2,000 of contributions (maximum $1,000), phased out from $41,000 MAGI (joint)",
       "source": {
         "citation": "26 U.S.C. 6433(a),(b)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "a matching contribution ... equal to the applicable percentage of so much of the qualified retirement savings contributions ... as does not exceed $2,000. ... the applicable percentage is 50 percent. ... the applicable dollar amount is $41,000",
+        "snippetHash": "fb19fdee232ee136c03f2eb90bd9e342b2cf7798118551a5c1fada6d323a3ac5",
+        "url": "https://uscode.house.gov/us/usc/t26/s6433",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

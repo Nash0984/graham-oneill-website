@@ -26,8 +26,12 @@
       ],
       "source": {
         "citation": "IRC Sec. 25B(b)(1); Rev. Proc. 2024-40, Sec. 3.13",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "...the limitation under sections 25B(b)(1)(C) and 25B(b)(1)(D) is increased from $76,500 to $79,000.",
+        "snippetHash": "a75a922ad5471848deff0cf7496a22bb61f2939965240cdac63dd1ba7a5158ef",
+        "url": "https://www.irs.gov/pub/irs-drop/n-24-80.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -62,8 +66,12 @@
       ],
       "source": {
         "citation": "IRC Sec. 25B(c)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The term \"eligible individual\" means any individual if such individual has attained the age of 18 as of the close of the taxable year.",
+        "snippetHash": "9b117b65b03e793e7e9b2adf0255adf947aca7283f51aa00642eae0b68a55cdb",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25B.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",

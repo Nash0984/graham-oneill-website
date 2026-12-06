@@ -16,8 +16,12 @@
       "value": "28.00 cents",
       "source": {
         "citation": "FR Doc. 2026-14252",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For the period July 1, 2026, through June 30, 2027, the rate of reimbursement for a half pint of milk served to a non-needy child in a school or institution that participates in the Special Milk Program is 28.00 cents.",
+        "snippetHash": "90905ac355e0e4337ca25a611723022c6ed57f0f5104bf998795b334a4b059be",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-16/html/2026-14252.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -42,8 +46,12 @@
       "value": "26.75 cents",
       "source": {
         "citation": "FR Doc. 2025-13879",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For the period July 1, 2025, through June 30, 2026, the rate of reimbursement for a half pint of milk served to a non-needy child in a school or institution that participates in the Special Milk Program is 26.75 cents.",
+        "snippetHash": "d912da5365eca6ee7ff9f07323f81303dad0e5dd0b5d47d969e1afabc0642e29",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-24/html/2025-13879.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -67,8 +75,12 @@
       "value": "Same income eligibility guidelines as free school meals (130% FPL)",
       "source": {
         "citation": "42 U.S.C. 1758(b)(1); 7 CFR 215.13a",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The income guidelines for determining eligibility for free lunches shall be 130 percent of the applicable family size income levels contained in the nonfarm income poverty guidelines",
+        "snippetHash": "f325a395e7be44e5324c81ccab024c7ce6a9a9e054af0935872bb5a6612b8b7c",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap13-sec1758.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

@@ -16,8 +16,12 @@
       "value": "Effective October 1, 2026; set at the 40th percentile of gross rent of recent movers; FY2027 not below 90% of FY2026",
       "source": {
         "citation": "91 FR 56156",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Effective Date of FY 2027 FMRs: October 1, 2026, unless HUD receives a valid request for reevaluation ... HUD's FMR calculations represent HUD's best effort to estimate the 40th percentile gross rent paid by recent movers ... For areas where HUD has required the use of Small Area FMRs ... the FY 2027 Small Area FMRs may be no less than 90 percent of the FY 2026 Small Area FMRs.",
+        "snippetHash": "e7c3ae667c1f9a77a1eaf0dba0736394e88932ab6705b80755da9a66174cfd2e",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-09-01/html/2026-17891.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -42,8 +46,12 @@
       "value": "Effective October 1, 2025; published Aug. 22, 2025",
       "source": {
         "citation": "90 FR 41096",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Effective Date of FY 2027 FMRs: October 1, 2026, unless HUD receives a valid request for reevaluation ... HUD's FMR calculations represent HUD's best effort to estimate the 40th percentile gross rent paid by recent movers ... For areas where HUD has required the use of Small Area FMRs ... the FY 2027 Small Area FMRs may be no less than 90 percent of the FY 2026 Small Area FMRs.",
+        "snippetHash": "e7c3ae667c1f9a77a1eaf0dba0736394e88932ab6705b80755da9a66174cfd2e",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-09-01/html/2026-17891.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -67,8 +75,12 @@
       "value": "90% to 110% of FMR (basic range); above 110% needs HUD approval unless an automatic exception to 120% applies",
       "source": {
         "citation": "42 U.S.C. 1437f(o)(1)(B); 24 CFR 982.503",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(c) Basic range payment standard amounts. A basic range payment standard amount is any dollar amount that is in the range from 90 percent up to 110 percent of the published FMR for a unit size. ... (d)(3) A PHA may establish exception payment standard amounts between 110 percent and 120 percent of the applicable FMR ... upon notification to HUD that the PHA meets at least one of the following criteria ... (4) ... the PHA must request approval from HUD to establish an exception payment standard amount that exceeds 110 percent of the applicable FMR.",
+        "snippetHash": "35391fc56b6cd532e49ed2d51ab115fb5a7a4168f4916d165447e4e42b43d54d",
+        "url": "https://www.ecfr.gov/current/title-24/section-982.503",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -92,8 +104,12 @@
       "value": "40% of adjusted monthly income",
       "source": {
         "citation": "24 CFR 982.508",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "...where the gross rent of the unit exceeds the applicable payment standard for the family, the family share must not exceed 40 percent of the family's adjusted monthly income.",
+        "snippetHash": "475931ccfe2d340c81cf59850a44f7b379d5535078c2df3bdc77d423c18cfe82",
+        "url": "https://www.ecfr.gov/current/title-24/section-982.508",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -117,8 +133,12 @@
       "value": "20 percent of an agency's authorized voucher units, with listed adjustments",
       "source": {
         "citation": "24 CFR 983.6",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) In general. Except as provided in paragraphs (d) and (e) of this section, a PHA may commit project-based assistance to no more than 20 percent of its authorized voucher units, as adjusted as provided in paragraph (e) of this section, at the time of commitment.",
+        "snippetHash": "0d80e70ffa772e6923e1b499503cf0d4392cb28d1b5be1b101e1c9968b126112",
+        "url": "https://www.ecfr.gov/current/title-24/section-983.6",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -142,8 +162,12 @@
       "value": "Required for income, utility allowance, unit size and termination decisions; written notice states reasons and request deadline",
       "source": {
         "citation": "24 CFR 982.555",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a)(1) A PHA must give a participant family an opportunity for an informal hearing ... (i) A determination of the family's annual or adjusted income ... (ii) ... utility allowance ... (iii) A determination of the family unit size ... (iv) A determination to terminate assistance ... (c)(2) ... The notice must: (i) Contain a brief statement of reasons for the decision ... (iii) State the deadline for the family to request an informal hearing.",
+        "snippetHash": "b82bada2128a66b17b52f7dbc2634948e793c7ad0229b9bc07f1691f7aa69ff5",
+        "url": "https://www.ecfr.gov/current/title-24/section-982.555",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -167,8 +191,12 @@
       "value": "Policies for family-based and project-based HCV under HUD-VASH, applicable August 13, 2024; excluded from the pending work requirement proposal",
       "source": {
         "citation": "89 FR 65769; 91 FR 10016",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Applicability date: August 13, 2024.",
+        "snippetHash": "307754f3311356a6447c631a9b532e5435725444b719cdf3e0022f06c7b8c3df",
+        "url": "https://www.federalregister.gov/d/2024-17957",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

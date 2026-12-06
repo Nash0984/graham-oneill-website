@@ -16,8 +16,12 @@
       "value": "Free $2.54; reduced price $2.24; paid 42 cents",
       "source": {
         "citation": "FR Doc. 2026-14252",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For schools ``not in severe need'' the payments are: Contiguous States--free breakfast--2 dollars and 54 cents ..., reduced-price breakfast--2 dollars and 24 cents ..., paid breakfast--42 cents",
+        "snippetHash": "d7af0faa628c9d94cd4085b06781244df79d13d7cc85ce851d68f1adbf010856",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-16/html/2026-14252.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -42,8 +46,12 @@
       "value": "Free $3.05; reduced price $2.75; paid 42 cents",
       "source": {
         "citation": "FR Doc. 2026-14252",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For schools in ``severe need'' the payments are: Contiguous States--free breakfast--3 dollars and 5 cents ..., reduced-price breakfast--2 dollars and 75 cents ..., paid breakfast--42 cents",
+        "snippetHash": "bd7404111a1039035e1f403e11f39621d22b9325fe8a06dcd248fb009a062232",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-16/html/2026-14252.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -68,8 +76,12 @@
       "value": "Free $4.09; reduced $3.79; paid 64 cents",
       "source": {
         "citation": "FR Doc. 2026-14252",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Alaska free breakfast--4 dollars and 9 cents (14 cents increase), reduced-price breakfast--3 dollars and 79 cents (14 cents increase), paid breakfast--64 cents",
+        "snippetHash": "6dba5caf40eebfcc29ae570a17683ddb4d9eb30c44e90556e6e21ebf87b89f3b",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-16/html/2026-14252.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -93,8 +105,12 @@
       "value": 95,
       "source": {
         "citation": "7 CFR 245.13(b)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(3) 95% for the school year beginning July 1, 2013, and for each school year thereafter.",
+        "snippetHash": "640e2a2b8f1976589fcc223aa691e787bb97de0a30e1141786808d1dd2c2c990",
+        "url": "https://www.ecfr.gov/current/title-7/section-245.13",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

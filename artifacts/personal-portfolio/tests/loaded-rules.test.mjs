@@ -116,3 +116,13 @@ test('versions of one rule run one after another', () => {
     for (let i = 1; i < versions.length; i += 1) assert.ok(versions[i - 1].effective.to < versions[i].effective.from, key);
   }
 });
+
+test('rules the proof task matched carry the quote and the official link', () => {
+  const quoted = LOADED_RULE_RECORDS.filter((r) => r.source.verifiedBy?.startsWith('Proof task'));
+  assert.ok(quoted.length > 3000);
+  for (const r of quoted) {
+    assert.equal(r.source.tier, 0, r.id);
+    assert.match(r.source.url, /^https?:\/\//, r.id);
+    assert.ok(r.source.snippet && r.source.snippetHash, r.id);
+  }
+});

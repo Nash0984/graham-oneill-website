@@ -15,8 +15,12 @@
       "value": "Default 30 days after notice, unless program law sets another period",
       "source": {
         "citation": "5 U.S.C. 552a(p)(1)(C)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(C)(i) the expiration of any time period established for the program by statute or regulation for the individual to respond to that notice; or (ii) in the case of a program for which no such period is established, the end of the 30-day period beginning on the date on which notice under subparagraph (B) is mailed or otherwise provided to the individual.",
+        "snippetHash": "a756298e491c1d43256c9eab0487b4d66fbddd2b48c866c8aecc877a74ef7ce0",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap5-subchapII-sec552a.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

@@ -41,8 +41,12 @@
       ],
       "source": {
         "citation": "42 U.S.C. Sec. 1758(b)(1)(A); 7 CFR 245.6(b)(1)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The income guidelines for determining eligibility for free lunches shall be 130 percent of the applicable family size income levels contained in the nonfarm income poverty guidelines prescribed by the Office of Management and Budget, as adjusted annually in accordance with subparagraph (B).",
+        "snippetHash": "ac58cdcc4fa0948ccf5ad6826bf3da2dfeec9dbc7d85ddb787f6734003516d70",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap13-sec1758.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -92,8 +96,12 @@
       ],
       "source": {
         "citation": "42 U.S.C. Sec. 1758(b)(1)(B); 7 CFR 245.6(b)(2)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The income guidelines for determining eligibility for reduced price lunches for any school year shall be 185 percent of the applicable family size income levels contained in the nonfarm income poverty guidelines prescribed by the Office of Management and Budget, as adjusted annually in accordance with subparagraph (B).",
+        "snippetHash": "2cb41118bed4756f50c0ba644bed89af44cc508317629562d72102b470e6d21c",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap13-sec1758.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -135,8 +143,12 @@
       ],
       "source": {
         "citation": "7 CFR 245.6(b)(4); 42 U.S.C. Sec. 1758(b)(3)(F)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Categorically eligible means considered income eligible for free meals or free milk, as applicable, based on documentation that a child is a member of a Family, as defined in this section, and one or more children in that family are receiving assistance under SNAP, FDPIR or the TANF program, as defined in this section.",
+        "snippetHash": "8246ca1d0a26b0020ef6f473f7721637e1d4a9dd31fba6151a9ac29e261429d0",
+        "url": "https://www.ecfr.gov/current/title-7/section-245.2",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -174,8 +186,12 @@
       ],
       "source": {
         "citation": "7 CFR 245.2; 42 U.S.C. Sec. 1751",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Section 9 of the National School Lunch Act, as amended, and sections 3 and 4 of the Child Nutrition Act of 1966, as amended, require schools participating in any of the programs and commodity schools to make available, as applicable, free and reduced price lunches, breakfasts, and at the option of the School Food Authority for schools participating only in the Special Milk Program free milk to eligible children.",
+        "snippetHash": "35712af5c7b5ab4f31692125ac2ef889859f973b916163daf030d91c0fa6747d",
+        "url": "https://www.ecfr.gov/current/title-7/section-245.1",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -224,8 +240,12 @@
       "value": "Free lunch and milk at or below 130% FPL; reduced price at or below 185% FPL",
       "source": {
         "citation": "42 U.S.C. 1758(b)(1)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The income guidelines for determining eligibility for free lunches shall be 130 percent ... The income guidelines for determining eligibility for reduced price lunches for any school year shall be 185 percent",
+        "snippetHash": "69179501a71a92549a6250550a0d447552124b56b6f77856e7340c10687baa9d",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap13-sec1758.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -250,8 +270,12 @@
       "value": "1: $20,748; 2: $28,132; 3: $35,516; 4: $42,900; 5: $50,284; 6: $57,668; 7: $65,052; 8: $72,436; each additional +$7,384",
       "source": {
         "citation": "FR Doc. 2026-06842",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| 1 ........ | 15,960 | 29,526 | ... | 20,748 | ... | 2 ........ | 21,640 | 40,034 | ... | 28,132 | ... | 8 ........ | 55,720 | 103,082 | ... | 72,436 | ... | For each additional family member, add | 5,680 | 10,508 | ... | 7,384 |",
+        "snippetHash": "e7d24682c544e3a99460c5eb8e4f8961fa35c9b4876736c7141fa01d650140ef",
+        "url": "https://public-inspection.federalregister.gov/2026-06842.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -276,8 +300,12 @@
       "value": "1: $29,526; 2: $40,034; 3: $50,542; 4: $61,050; 5: $71,558; 6: $82,066; 7: $92,574; 8: $103,082; each additional +$10,508",
       "source": {
         "citation": "FR Doc. 2026-06842",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| 1 ........ | 15,960 | 29,526 | ... | 3 ........ | 27,320 | 50,542 | ... | 4 ........ | 33,000 | 61,050 | ... | 8 ........ | 55,720 | 103,082 | ... | For each additional family member, add | 5,680 | 10,508 |",
+        "snippetHash": "beee3279bf834f3b7cd0b89511991d1b418115d3f34dfd2d1c7d686b5f891d81",
+        "url": "https://public-inspection.federalregister.gov/2026-06842.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -302,8 +330,12 @@
       "value": "Alaska: free $53,625, reduced $76,313 (FPL $41,250); Hawaii: free $49,335, reduced $70,208 (FPL $37,950)",
       "source": {
         "citation": "FR Doc. 2026-06842",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "ALASKA ... | 4 ........ | 41,250 | 76,313 | 6,360 | 3,180 | 2,936 | 1,468 | 53,625 | ... HAWAII ... | 4 ........ | 37,950 | 70,208 | 5,851 | 2,926 | 2,701 | 1,351 | 49,335 |",
+        "snippetHash": "1e886a4d5f758dafe1e76df1f9794b5faf3ad7e91ca717ce97c7bb9c494d5af4",
+        "url": "https://public-inspection.federalregister.gov/2026-06842.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -328,8 +360,12 @@
       "value": "1: $20,345; 2: $27,495; 3: $34,645; 4: $41,795; 5: $48,945; 6: $56,095; 7: $63,245; 8: $70,395; each additional +$7,150",
       "source": {
         "citation": "FR Doc. 2025-03821",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "1 ........ 15,650 28,953 2,413 1,207 1,114 557 20,345 ... 8 ........ 54,150 100,178 8,349 4,175 3,853 1,927 70,395 ... For each add'l family member, add 5,500 10,175 848 424 392 196 7,150",
+        "snippetHash": "b8fedf1cb2ea0c9a05a6bd01843f664d212a3c3a31e54f5c90c69831e504c25f",
+        "url": "https://public-inspection.federalregister.gov/2025-03821.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -354,8 +390,12 @@
       "value": "1: $28,953; 2: $39,128; 3: $49,303; 4: $59,478; 5: $69,653; 6: $79,828; 7: $90,003; 8: $100,178; each additional +$10,175",
       "source": {
         "citation": "FR Doc. 2025-03821",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "1 ........ 15,650 28,953 ... 2 ........ 21,150 39,128 ... 3 ........ 26,650 49,303 ... 4 ........ 32,150 59,478 ... 5 ........ 37,650 69,653 ... 6 ........ 43,150 79,828 ... 7 ........ 48,650 90,003 ... 8 ........ 54,150 100,178 ... For each add'l family member, add 5,500 10,175",
+        "snippetHash": "8c114f678f5a08add27fc506964721e4836be55ca2083c68517395732fce2adf",
+        "url": "https://public-inspection.federalregister.gov/2025-03821.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -380,8 +420,12 @@
       "value": "Free $4.31; reduced price $3.91",
       "source": {
         "citation": "FR Doc. 2026-14252",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Contiguous States- free lunch--4 dollars and 31 cents (15 cents increase from the SY 2025-2026 rate) ... reduced-price lunch--3 dollars and 91 cents (15 cents increase)",
+        "snippetHash": "dc7ef5e2900fa11f62066887dda7551a40df0d25552e512293e5cc84d9edef6d",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-16/html/2026-14252.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -406,8 +450,12 @@
       "value": "45 cents per lunch where under 60% of lunches were free or reduced price in SY2024-25; 47 cents where 60% or more; maximum rate 53 cents; performance-based add-on 9 cents",
       "source": {
         "citation": "FR Doc. 2026-14252",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Contiguous States--paid rate--45 cents (1 cent increase from the 2025-2026 rate) ... maximum rate--53 cents (1 cent increase) ... Contiguous States--paid rate--47 cents (1 cent increase) ... will receive an additional 9 cents (adjusted annually) added to the above amounts",
+        "snippetHash": "7c625889406361bca16f39209d33c4d7976e3c90d4d4db9f368b104f61c58b37",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-16/html/2026-14252.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -432,8 +480,12 @@
       "value": "Section 11 free $4.16, reduced $3.76; section 4 44 cents (under 60%) or 46 cents (60% or more); maximum rate 52 cents",
       "source": {
         "citation": "FR Doc. 2025-13879",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "free lunch--4 dollars and 16 cent (15 cents increase from the SY 2024-2025 rate) ... reduced price lunch--3 dollars and 76 cents (15 cents increase) ... Contiguous States--paid rate--44 cents (2 cents increase from the 2024-2025 rate) ... maximum rate--52 cents ... Contiguous States--paid rate--46 cents (2 cents increase)",
+        "snippetHash": "42a132034f0651c35880bd636cd1061757c0e45f9ff133a7b63bf138dba0f52e",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-24/html/2025-13879.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -458,8 +510,12 @@
       "value": "Free $1.30; reduced price 65 cents; paid 12 cents",
       "source": {
         "citation": "FR Doc. 2026-14252",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Contiguous States--free snack--1 dollar and 30 cents (4 cents increase from the SY 2025-2026) ... reduced-price snack--65 cents (2 cents increase) ... paid snack--12 cents (1 cents increase)",
+        "snippetHash": "5bea7b72222ffcb57350dc5c1d4fc1156027955ab10354a9930fe2e90d1d2b54",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-16/html/2026-14252.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

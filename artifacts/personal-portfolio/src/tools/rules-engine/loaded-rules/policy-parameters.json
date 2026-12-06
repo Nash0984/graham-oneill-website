@@ -29,7 +29,7 @@
         "locator": "row 21 (param-20-us-earned-income-deduction-bps)",
         "versionSha256": "2e10932931c62398842491e97b1180a899e6b921ec9cea2415162cb0c9b6e43c"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.ecfr.gov/current/title-7/section-273.9."
     },
     {
       "id": "register.benefit_reduction_rate_bps.default.us",
@@ -59,7 +59,7 @@
         "locator": "row 22 (param-21-us-benefit-reduction-rate-bps)",
         "versionSha256": "b0cc120710ec9c62c0c39b1bf1eecb43b4dbdacfb8dcfe7dcd4ea8fc8f85a88b"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.ecfr.gov/current/title-7/section-273.10."
     },
     {
       "id": "register.hcsua_cents.default.us",
@@ -89,7 +89,7 @@
         "locator": "row 23 (param-22-us-hcsua-cents)",
         "versionSha256": "1b8bc476f4aa7647d64380800513421048877d275800b17c9cfcb4a1a7ac4da6"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/c-120-supplemental-nutrition-assistance-program."
     },
     {
       "id": "register.earned_income_deduction_bps.default.us",
@@ -119,7 +119,7 @@
         "locator": "row 25 (param-24-us-earned-income-deduction-bps)",
         "versionSha256": "5b27ebfb6acb87fed8389561707163776668f564f1566200eaff52e45ceb322c"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.ecfr.gov/current/title-7/section-273.9."
     },
     {
       "id": "register.benefit_reduction_rate_bps.default.us",
@@ -149,7 +149,7 @@
         "locator": "row 26 (param-25-us-benefit-reduction-rate-bps)",
         "versionSha256": "92cd6fd6cc1790b42a0ed4e257690dc929787a663c125965ee540dde3da7dca0"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.ecfr.gov/current/title-7/section-273.10."
     },
     {
       "id": "register.hcsua_cents.default.us",
@@ -179,7 +179,7 @@
         "locator": "row 27 (param-26-us-hcsua-cents)",
         "versionSha256": "42c7bd1a422d395790d55120d806c6fd2766e0ae778253f4932bc2ee90e47927"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/c-120-supplemental-nutrition-assistance-program."
     },
     {
       "id": "register.standard_deduction_cents.hh_size_1.us",
@@ -209,7 +209,7 @@
         "locator": "row 28 (param-27-us-standard-deduction-cents)",
         "versionSha256": "94159df25278eb3ec39e047efef8328dffa69bbb7182264cb17ac6d45934e098"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.standard_deduction_cents.hh_size_2.us",
@@ -239,7 +239,7 @@
         "locator": "row 29 (param-28-us-standard-deduction-cents)",
         "versionSha256": "adc263ea23b61c086f4860fab10c1666ca3dbbdbf13ff705c6e70059f5cbe68a"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.standard_deduction_cents.hh_size_3.us",
@@ -269,7 +269,7 @@
         "locator": "row 30 (param-29-us-standard-deduction-cents)",
         "versionSha256": "3fd703addcc5c175faccabcaf00e039a31ccbd460dfe6d4977f14fee500e0617"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.standard_deduction_cents.hh_size_4.us",
@@ -299,7 +299,7 @@
         "locator": "row 31 (param-30-us-standard-deduction-cents)",
         "versionSha256": "9deaf2cc7b4b3af5508ab8c4f0ece5f25780d9efdf510fa4e422672ca5e4fc83"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.standard_deduction_cents.hh_size_5.us",
@@ -329,7 +329,7 @@
         "locator": "row 32 (param-31-us-standard-deduction-cents)",
         "versionSha256": "a484a587c5d400c9a09debf4987abc5d7c757b7104aaa66a47002ef918123af3"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.standard_deduction_cents.hh_size_6.us",
@@ -359,7 +359,7 @@
         "locator": "row 33 (param-32-us-standard-deduction-cents)",
         "versionSha256": "5c530dbefbbad6b41a6dd2a6cc511094ef73036250df30a8460d6259c49d3d98"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.standard_deduction_cents.hh_size_1.us",
@@ -389,7 +389,7 @@
         "locator": "row 34 (param-33-us-standard-deduction-cents)",
         "versionSha256": "9cd0690c30c72e8e90a74a45d1bf3fe864affaec494731925d47028c81b11188"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.standard_deduction_cents.hh_size_2.us",
@@ -419,7 +419,7 @@
         "locator": "row 35 (param-34-us-standard-deduction-cents)",
         "versionSha256": "094b21bccdf50f528f6bbed97a5d68026f7b237d1114c769acea59c77a8c5413"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.standard_deduction_cents.hh_size_3.us",
@@ -449,7 +449,7 @@
         "locator": "row 36 (param-35-us-standard-deduction-cents)",
         "versionSha256": "ff3828b25d476d5434d02dd39344fb170b298ae134b27b9866b6527591a0cc7a"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.standard_deduction_cents.hh_size_4.us",
@@ -479,7 +479,7 @@
         "locator": "row 37 (param-36-us-standard-deduction-cents)",
         "versionSha256": "b14659c486041f3a95a62bbe49929d9be2af81384a27065f91063d2530351b1e"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.standard_deduction_cents.hh_size_5.us",
@@ -509,7 +509,7 @@
         "locator": "row 38 (param-37-us-standard-deduction-cents)",
         "versionSha256": "e12a062835b5779b40230e0f940955e51d7c4a00c66ef33d53e078ebe5108694"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.standard_deduction_cents.hh_size_6.us",
@@ -539,7 +539,7 @@
         "locator": "row 39 (param-38-us-standard-deduction-cents)",
         "versionSha256": "5aed303015fcd742dc55def6f2ba9ee4ff2447d198152f765389a9cbcb0efd72"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.excess_shelter_cap_cents.default.us",
@@ -569,7 +569,7 @@
         "locator": "row 40 (param-39-us-excess-shelter-cap-cents)",
         "versionSha256": "510ba71f215a509c72316f02eb352854a37016a059abd6d15e94a29b9d6b9f6b"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.excess_shelter_cap_cents.default.us",
@@ -599,7 +599,7 @@
         "locator": "row 41 (param-40-us-excess-shelter-cap-cents)",
         "versionSha256": "fc5517e192214e719899f6e4e982234bd8167529be7c918766df5094f6e51a75"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.max_allotment_cents.hh_size_1.us",
@@ -629,7 +629,7 @@
         "locator": "row 42 (param-41-us-max-allotment-cents)",
         "versionSha256": "d295a25030354ad63bb522bca4ea8c2a84a0cfb7f91a64f30b480f7543f08167"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.max_allotment_cents.hh_size_2.us",
@@ -659,7 +659,7 @@
         "locator": "row 43 (param-42-us-max-allotment-cents)",
         "versionSha256": "ba58470457dd46c10c421aa62d3e9b1e6480bd2b078e69b07f58db097994eca3"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.max_allotment_cents.hh_size_3.us",
@@ -689,7 +689,7 @@
         "locator": "row 44 (param-43-us-max-allotment-cents)",
         "versionSha256": "cf91c1bd2042c4d39d065792be38fc049053cdc7f039ffcfb399b29517617d53"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.max_allotment_cents.hh_size_4.us",
@@ -719,7 +719,7 @@
         "locator": "row 45 (param-44-us-max-allotment-cents)",
         "versionSha256": "67c7549547e3033a9aeb30060731645234ea4fd8ec4c1baa266029787ad74524"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.max_allotment_cents.hh_size_5.us",
@@ -749,7 +749,7 @@
         "locator": "row 46 (param-45-us-max-allotment-cents)",
         "versionSha256": "734ae6617a7903cb2100dcd2b71150e710d09e0a66bd35e84c3ed14f69648183"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.max_allotment_cents.hh_size_6.us",
@@ -779,7 +779,7 @@
         "locator": "row 47 (param-46-us-max-allotment-cents)",
         "versionSha256": "a02d0cd4bf2aabc05efe358fe7974717723a657bbf1e6db6861c50298358c603"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.max_allotment_cents.hh_size_7.us",
@@ -809,7 +809,7 @@
         "locator": "row 48 (param-47-us-max-allotment-cents)",
         "versionSha256": "6f8d891d5c6f36ed17d0422a35fde5c308e9a4c25c852d958a8ca57a2d3e704f"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.max_allotment_cents.hh_size_8.us",
@@ -839,7 +839,7 @@
         "locator": "row 49 (param-48-us-max-allotment-cents)",
         "versionSha256": "b783a622dbccd7b25546df76f59f2b90a510b3623906b2f65dbfed47ffccc1d6"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.max_allotment_cents.each_additional.us",
@@ -869,7 +869,7 @@
         "locator": "row 50 (param-49-us-max-allotment-cents)",
         "versionSha256": "d7e0a424578e447f1eec1d4f3b8a76005fc02778f87cc499b440f3fc467013f6"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.max_allotment_cents.hh_size_1.us",
@@ -899,7 +899,7 @@
         "locator": "row 51 (param-50-us-max-allotment-cents)",
         "versionSha256": "f8facb72276d45abdad556619a7adf64c98ecd8f70e525a9d38427c1f8d8904d"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.max_allotment_cents.hh_size_2.us",
@@ -929,7 +929,7 @@
         "locator": "row 52 (param-51-us-max-allotment-cents)",
         "versionSha256": "92411f7a5c3d4f01c59f2c4f7a3014afe26d222e614c0ccfa0325bcdd15ae4f3"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.max_allotment_cents.hh_size_3.us",
@@ -959,7 +959,7 @@
         "locator": "row 53 (param-52-us-max-allotment-cents)",
         "versionSha256": "a9a80e7f3119dd6ff43ccde7866874f64f02707a5177d647bb967b769e8e89e1"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.max_allotment_cents.hh_size_4.us",
@@ -989,7 +989,7 @@
         "locator": "row 54 (param-53-us-max-allotment-cents)",
         "versionSha256": "f0bb368fec7d2d37cb432ac91d7dd23e67ce2d649dbd3395b87a35168f6bdce7"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.max_allotment_cents.hh_size_5.us",
@@ -1019,7 +1019,7 @@
         "locator": "row 55 (param-54-us-max-allotment-cents)",
         "versionSha256": "e5deea025146c20c006350bb781d55acb50b9e97ed236ce71724c55d5d23579d"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.max_allotment_cents.hh_size_6.us",
@@ -1049,7 +1049,7 @@
         "locator": "row 56 (param-55-us-max-allotment-cents)",
         "versionSha256": "447c78d6d0ba53c9b29078764faf1ec3cfe8b6573a82ae85dedc7df7f468b71d"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.max_allotment_cents.hh_size_7.us",
@@ -1079,7 +1079,7 @@
         "locator": "row 57 (param-56-us-max-allotment-cents)",
         "versionSha256": "43f5c15129b92b13e870d6be43ba793e7ecd30a172f08bc2b30da72b9355c502"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.max_allotment_cents.hh_size_8.us",
@@ -1109,7 +1109,7 @@
         "locator": "row 58 (param-57-us-max-allotment-cents)",
         "versionSha256": "8e28d4372eb6b8e9a524cf774126baf6d62cdcec308d6da1fcfc563fdab5355a"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.max_allotment_cents.each_additional.us",
@@ -1139,7 +1139,7 @@
         "locator": "row 59 (param-58-us-max-allotment-cents)",
         "versionSha256": "82ab2b7ce85149d93c0cd893db100029753f9433bda413344fe1ef005cc38dd1"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.min_allotment_1_2_cents.default.us",
@@ -1169,7 +1169,7 @@
         "locator": "row 60 (param-59-us-min-allotment-1-2-cents)",
         "versionSha256": "429fc6eb6c3b459088502b55e65856cb01adf22edb51a9cd6e436aa5bf451938"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.min_allotment_1_2_cents.default.us",
@@ -1199,7 +1199,7 @@
         "locator": "row 61 (param-60-us-min-allotment-1-2-cents)",
         "versionSha256": "944f2c586ede2e01bb8889a5d9076d979b27c09d277ecf0a172afc36d02fc2ae"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.hcsua_cents.default.pa",
@@ -1229,7 +1229,7 @@
         "locator": "row 71 (param-70-pa-hcsua-cents)",
         "versionSha256": "d0a52ab7a9312805a0fe99743361b4bb07ee27e23504b7cc0767c6d843336ac9"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/agencies/dhs/resources/snap/hsua."
     },
     {
       "id": "register.hcsua_cents.default.pa",
@@ -1259,7 +1259,7 @@
         "locator": "row 74 (param-73-pa-hcsua-cents)",
         "versionSha256": "6e91addc61068185993056f96ea0d35ccd368ac580f688956f527eb6e7d6eaca"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/agencies/dhs/resources/snap/hsua."
     },
     {
       "id": "register.hcsua_cents.default.ny",
@@ -1289,7 +1289,7 @@
         "locator": "row 77 (param-76-ny-hcsua-cents)",
         "versionSha256": "b0d09cbba8df88c0c10fbbd091bdc15ee2a6bfde1c67bed41bd1b325bc631bf2"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://otda.ny.gov/policy/gis/2025/25DC059.pdf."
     },
     {
       "id": "register.hcsua_cents.default.ny",
@@ -1319,7 +1319,7 @@
         "locator": "row 79 (param-78-ny-hcsua-cents)",
         "versionSha256": "e79aa101a421b6b713bf1a88e5f9177452a2d14c260c53a0b9c4684dc543f78b"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://otda.ny.gov/policy/gis/2025/25DC059.pdf."
     },
     {
       "id": "register.hcsua_cents.default.nyc",
@@ -1349,7 +1349,7 @@
         "locator": "row 82 (param-81-nyc-hcsua-cents)",
         "versionSha256": "bc6ee0d64a0d116fd6636eafe5062af5e9615e34e1c9e1fbcf7e57c1abfc8e15"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://otda.ny.gov/policy/gis/2025/25DC059.pdf."
     },
     {
       "id": "register.hcsua_cents.default.nyc",
@@ -1379,7 +1379,7 @@
         "locator": "row 83 (param-82-nyc-hcsua-cents)",
         "versionSha256": "6e21170bb502039103109a17ec774fdcb4a09c89178c071e4f2e50f986adef56"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://otda.ny.gov/policy/gis/2025/25DC059.pdf."
     },
     {
       "id": "register.hcsua_cents.default.ca",
@@ -1409,7 +1409,7 @@
         "locator": "row 85 (param-84-ca-hcsua-cents)",
         "versionSha256": "82bdb6854919189f7fa0bff6f14be12afbe6e2ce2713cf94529f9aa34f8fb839"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://my.dpss.lacounty.gov/public/en/home/epolicy/program/calfresh/calfresh-cola.html."
     },
     {
       "id": "register.hcsua_cents.default.ca",
@@ -1439,7 +1439,7 @@
         "locator": "row 87 (param-86-ca-hcsua-cents)",
         "versionSha256": "0d99a417baec0c00ada65de9c706cc303781b8e4b9d118c97abccf84b607d47f"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://my.dpss.lacounty.gov/public/en/home/epolicy/program/calfresh/calfresh-cola.html."
     },
     {
       "id": "register.hcsua_cents.hh_size_1.va",
@@ -1469,7 +1469,7 @@
         "locator": "row 91 (param-90-va-hcsua-cents)",
         "versionSha256": "47a1fdc467e81c0e65bedbff6c35f24c909079791b64727f904cb54beb45916c"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf."
     },
     {
       "id": "register.hcsua_cents.hh_size_2.va",
@@ -1499,7 +1499,7 @@
         "locator": "row 92 (param-91-va-hcsua-cents)",
         "versionSha256": "5194e461d03dede7ad25926e2f60d61eb34e0250ceae4bf010727baa9188c260"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf."
     },
     {
       "id": "register.hcsua_cents.hh_size_3.va",
@@ -1529,7 +1529,7 @@
         "locator": "row 93 (param-92-va-hcsua-cents)",
         "versionSha256": "317b9e1513be05f4b213b6346407793d4dba7eda706406098830deb3c127e53e"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf."
     },
     {
       "id": "register.hcsua_cents.hh_size_4.va",
@@ -1559,7 +1559,7 @@
         "locator": "row 94 (param-93-va-hcsua-cents)",
         "versionSha256": "b2213820b40185379c79553f51acdc57081853b29a14673efecd2dfea4d61524"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf."
     },
     {
       "id": "register.hcsua_cents.hh_size_5.va",
@@ -1589,7 +1589,7 @@
         "locator": "row 95 (param-94-va-hcsua-cents)",
         "versionSha256": "0b7191a9676e757ec45f6cc131117ffd9b0a69c9e12a4b33fc805efe04b0cc8d"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf."
     },
     {
       "id": "register.hcsua_cents.hh_size_6.va",
@@ -1619,7 +1619,7 @@
         "locator": "row 96 (param-95-va-hcsua-cents)",
         "versionSha256": "a9184cc4450943dd1e88620213e98f001a7d6a2c13dd827da512d0381be06eb0"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf."
     },
     {
       "id": "register.hcsua_cents.default.va",
@@ -1649,7 +1649,7 @@
         "locator": "row 97 (param-96-va-hcsua-cents)",
         "versionSha256": "5967586d4edb24b3ab0c72cfb3ac5df475fea4b4c90d5387ea61ea8f5ae1a310"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf."
     },
     {
       "id": "register.hcsua_cents.hh_size_1.va",
@@ -1679,7 +1679,7 @@
         "locator": "row 99 (param-98-va-hcsua-cents)",
         "versionSha256": "b51aff73e1c678375f2ec413c18f7191db5e290569755b2961d4fabe894beaea"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf."
     },
     {
       "id": "register.hcsua_cents.hh_size_2.va",
@@ -1709,7 +1709,7 @@
         "locator": "row 100 (param-99-va-hcsua-cents)",
         "versionSha256": "65654cccbd7ce96b86292fb5297f41efc863a7b94759f00f7ef48de2b5a4ed48"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf."
     },
     {
       "id": "register.hcsua_cents.hh_size_3.va",
@@ -1739,7 +1739,7 @@
         "locator": "row 101 (param-100-va-hcsua-cents)",
         "versionSha256": "ccd8d1c31b49b6bf0566bcc339f18356f687512f064f8d1a092e970839469576"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf."
     },
     {
       "id": "register.hcsua_cents.hh_size_4.va",
@@ -1769,7 +1769,7 @@
         "locator": "row 102 (param-101-va-hcsua-cents)",
         "versionSha256": "9d77ceb8ccb7d25554afa08293b83337c7f5ca89d868b4a74dae46a385e47b5b"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf."
     },
     {
       "id": "register.hcsua_cents.hh_size_5.va",
@@ -1799,7 +1799,7 @@
         "locator": "row 103 (param-102-va-hcsua-cents)",
         "versionSha256": "8e499b5672d7ededf64eaa3d6ebacea33f94d97b83896a1cb0abcf58701438dc"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf."
     },
     {
       "id": "register.hcsua_cents.hh_size_6.va",
@@ -1829,7 +1829,7 @@
         "locator": "row 104 (param-103-va-hcsua-cents)",
         "versionSha256": "e1baca24adba324f0b6ffbbc50d1e221abc3549537d19a6d42e10194187a6dc8"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf."
     },
     {
       "id": "register.hcsua_cents.default.va",
@@ -1859,7 +1859,7 @@
         "locator": "row 105 (param-104-va-hcsua-cents)",
         "versionSha256": "723fa84160e930ea6c698fb866a6dc414d0512874e808c28125b706637025c50"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf."
     },
     {
       "id": "register.hcsua_cents.default.dc",
@@ -1889,7 +1889,7 @@
         "locator": "row 107 (param-106-dc-hcsua-cents)",
         "versionSha256": "8bb84b53458e6857ccb414ae8f51e5bf6d66a3c24345611b7518e779a35e2db1"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://dhs.dc.gov/service/snap-eligibility-elderly-and-disabled-residents."
     },
     {
       "id": "register.hcsua_cents.default.dc",
@@ -1919,7 +1919,7 @@
         "locator": "row 110 (param-109-dc-hcsua-cents)",
         "versionSha256": "1ddce63a103119d96fe69b456b3f69d1d54e13601bab372751179885f334dd40"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://dhs.dc.gov/service/snap-eligibility-elderly-and-disabled-residents."
     },
     {
       "id": "register.hcsua_cents.default.nm",
@@ -1949,7 +1949,7 @@
         "locator": "row 116 (param-115-nm-hcsua-cents)",
         "versionSha256": "8b5a4180052bdcfd826aea6f7f551c337c847d9c98dd307c151e8185be07cb0f"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.kanw.org/new-mexico-news/2025-10-10/nm-health-agency-warns-of-upcoming-change-for-some-snap-recipients."
     },
     {
       "id": "register.hcsua_cents.default.nm",
@@ -1979,7 +1979,7 @@
         "locator": "row 118 (param-117-nm-hcsua-cents)",
         "versionSha256": "e73950a38ba5ee28d3fd9aa0787ae6c1ab9dae178267e27b76cb39caaa81f45e"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.kanw.org/new-mexico-news/2025-10-10/nm-health-agency-warns-of-upcoming-change-for-some-snap-recipients."
     },
     {
       "id": "register.tax_refund_resource_shield_mos.default.us",
@@ -2009,7 +2009,7 @@
         "locator": "row 228 (param-227-us-tax-refund-resource-shield-mos)",
         "versionSha256": "5a9e06933546224396aca762a8da451384459d1ca0bed72e9d5b6ac352d6ce5b"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://uscode.house.gov/us/usc/t26/s6409/."
     },
     {
       "id": "register.tax_refund_resource_shield_mos.default.us",
@@ -2039,7 +2039,7 @@
         "locator": "row 234 (param-233-us-tax-refund-resource-shield-mos)",
         "versionSha256": "e57f1a1a59a42e998d94cdfe04598a8605600e082d398588937a86b7d0baa72e"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://uscode.house.gov/us/usc/t26/s6409/."
     },
     {
       "id": "register.state_eitc_match_bps.default.pa",
@@ -2069,7 +2069,7 @@
         "locator": "row 235 (param-234-pa-state-eitc-match-bps)",
         "versionSha256": "67db1c65a62f8990cc19c46e965f8c9a7acd94c957f54dae782f76aa913c6166"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/working-pennsylvanians-tax-credit."
     },
     {
       "id": "register.state_eitc_match_bps.default.pa",
@@ -2099,7 +2099,7 @@
         "locator": "row 236 (param-235-pa-state-eitc-match-bps)",
         "versionSha256": "c5d523b7d51660e4ee43329481e61d9e30f2e86a01425ae921d815116668dde0"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/working-pennsylvanians-tax-credit."
     },
     {
       "id": "register.state_eitc_cap_cents.default.pa",
@@ -2129,7 +2129,7 @@
         "locator": "row 237 (param-236-pa-state-eitc-cap-cents)",
         "versionSha256": "3931578fe5e303730b9d4c2863b4eae9cc52432485154833b99058c88c05e635"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/working-pennsylvanians-tax-credit."
     },
     {
       "id": "register.pa1000_max_base_rebate_cents.default.pa",
@@ -2159,7 +2159,7 @@
         "locator": "row 238 (param-237-pa-pa1000-max-base-rebate-cents)",
         "versionSha256": "63b75991cac42dd9b91bb0cc11a8eeec1d28ad260917610db349ee9c67f57ec3"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/ptrr/documents/2025_pa-1000_inst.pdf."
     },
     {
       "id": "register.pa1000_income_limit_cents.default.pa",
@@ -2189,7 +2189,7 @@
         "locator": "row 239 (param-238-pa-pa1000-income-limit-cents)",
         "versionSha256": "4006e13db284c17666358960569d2d04ed6244d721688a4b8a4a2ea81acb4bb1"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/ptrr/documents/2025_pa-1000_inst.pdf."
     },
     {
       "id": "register.pa1000_max_base_rebate_cents.default.pa",
@@ -2219,7 +2219,7 @@
         "locator": "row 240 (param-239-pa-pa1000-max-base-rebate-cents)",
         "versionSha256": "9bf6866a6c7760987d1c0df6e96a599df6f2f64094f1a326fd44a3f61c615001"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/ptrr/documents/2025_pa-1000_inst.pdf."
     },
     {
       "id": "register.pa1000_income_limit_cents.default.pa",
@@ -2249,7 +2249,7 @@
         "locator": "row 241 (param-240-pa-pa1000-income-limit-cents)",
         "versionSha256": "555b163b22fc5827316cf8f8c32480ab1c43f7c55f6108bad8ec6e2ddb0c325a"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/ptrr/documents/2025_pa-1000_inst.pdf."
     },
     {
       "id": "register.phl_homestead_exemption_cents.default.phl",
@@ -2279,7 +2279,7 @@
         "locator": "row 242 (param-241-phl-phl-homestead-exemption-cents)",
         "versionSha256": "c2f235053de2a8b801b31c132a43f97c7ea6c21479ac08e3de460156902df8be"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/get-real-estate-tax-relief/get-the-homestead-exemption/."
     },
     {
       "id": "register.phl_real_estate_tax_rate_ppm.default.phl",
@@ -2309,7 +2309,7 @@
         "locator": "row 243 (param-242-phl-phl-real-estate-tax-rate-ppm)",
         "versionSha256": "32b968a14c13a5cd78da1a1bf14b4ce111acb3e4c615659b9f16b6871f367f08"
       },
-      "notes": "Unit in the source: ppm. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: ppm. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/real-estate-tax/."
     },
     {
       "id": "register.phl_loop_min_tenure_years.default.phl",
@@ -2339,7 +2339,7 @@
         "locator": "row 244 (param-243-phl-phl-loop-min-tenure-years)",
         "versionSha256": "8c3742c091b052a15d143bef63af8a68a101fd9b211290d7a654398f4fd3cbe0"
       },
-      "notes": "Unit in the source: years. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: years. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_spike_1yr_bps.default.phl",
@@ -2369,7 +2369,7 @@
         "locator": "row 245 (param-244-phl-phl-loop-spike-1yr-bps)",
         "versionSha256": "58ab2ba7af3678e41ba2428cf65cede9972f35828cacf699490fd2620e32bf0a"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_spike_5yr_bps.default.phl",
@@ -2399,7 +2399,7 @@
         "locator": "row 246 (param-245-phl-phl-loop-spike-5yr-bps)",
         "versionSha256": "efffcfedbe1e57b7c0106b1ae5cb728029c59bd33b696421d9f09bbd5d22c8fc"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_1.phl",
@@ -2429,7 +2429,7 @@
         "locator": "row 247 (param-246-phl-phl-loop-income-limit-cents)",
         "versionSha256": "a3144ac812e1a4bde8d831aec8187fe965fbb5548a52dfbde3cb5be664811b1f"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_2.phl",
@@ -2459,7 +2459,7 @@
         "locator": "row 248 (param-247-phl-phl-loop-income-limit-cents)",
         "versionSha256": "0222ab2a1fb91a37ce9f8af28db7ca6100a562a9419129a89f877f1cb99fda3f"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_3.phl",
@@ -2489,7 +2489,7 @@
         "locator": "row 249 (param-248-phl-phl-loop-income-limit-cents)",
         "versionSha256": "035ca7abc31ec268cf1b7e7be4f6cb9c57242d1916d2dd1f740a9c995dcd0407"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_4.phl",
@@ -2519,7 +2519,7 @@
         "locator": "row 250 (param-249-phl-phl-loop-income-limit-cents)",
         "versionSha256": "feb7551ae52fd74ba6bbd55beb91355c796b9f353063b54af6406fb626395c4e"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_5.phl",
@@ -2549,7 +2549,7 @@
         "locator": "row 251 (param-250-phl-phl-loop-income-limit-cents)",
         "versionSha256": "0275de89c34cc671812d8f9a0bebc8311e59c157084e70b940327d4c38470160"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_6.phl",
@@ -2579,7 +2579,7 @@
         "locator": "row 252 (param-251-phl-phl-loop-income-limit-cents)",
         "versionSha256": "ecbc915d3e5301150149483bda14c0e11706fafd652c4d169104698fba633ab3"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_7.phl",
@@ -2609,7 +2609,7 @@
         "locator": "row 253 (param-252-phl-phl-loop-income-limit-cents)",
         "versionSha256": "df4205dd6b969d523b5e22a6ea3363c13c26e09d6ef44d74237e48bfff364e50"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_8.phl",
@@ -2639,7 +2639,7 @@
         "locator": "row 254 (param-253-phl-phl-loop-income-limit-cents)",
         "versionSha256": "ff4343e2e5bc69ec9c49426b387172f247417f3ff0732517debf306d3b589319"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_9.phl",
@@ -2669,7 +2669,7 @@
         "locator": "row 255 (param-254-phl-phl-loop-income-limit-cents)",
         "versionSha256": "e3d0ab4480e2f3ea055ebf39a0149f4820fa22eb81363d355d57b6fc2af297be"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_10.phl",
@@ -2699,7 +2699,7 @@
         "locator": "row 256 (param-255-phl-phl-loop-income-limit-cents)",
         "versionSha256": "1dd1a85bf82b2953e35d5fba1b520397950022842fc75f5983bfbfcb2fa221e5"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_wage_tax_reduced_rate_bps.default.phl",
@@ -2729,7 +2729,7 @@
         "locator": "row 257 (param-256-phl-phl-wage-tax-reduced-rate-bps)",
         "versionSha256": "e8159dba5b9aae1b7dd8bafa7c9c20202fc522d1378316f30c95ac8b762806f4"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/."
     },
     {
       "id": "register.phl_homestead_exemption_cents.default.phl",
@@ -2759,7 +2759,7 @@
         "locator": "row 258 (param-257-phl-phl-homestead-exemption-cents)",
         "versionSha256": "68d2ff067ef776719aaa78f23b9f924685810cd2020eb36e215a6d0256534e6f"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/get-real-estate-tax-relief/get-the-homestead-exemption/."
     },
     {
       "id": "register.phl_real_estate_tax_rate_ppm.default.phl",
@@ -2789,7 +2789,7 @@
         "locator": "row 259 (param-258-phl-phl-real-estate-tax-rate-ppm)",
         "versionSha256": "52e8439f9d3b1c82d9221ae5aed0d6a543826582b92a3aa649ded6051f0b3b6b"
       },
-      "notes": "Unit in the source: ppm. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: ppm. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/real-estate-tax/."
     },
     {
       "id": "register.phl_loop_min_tenure_years.default.phl",
@@ -2819,7 +2819,7 @@
         "locator": "row 260 (param-259-phl-phl-loop-min-tenure-years)",
         "versionSha256": "3025eac7b423bc34eaf837963474febdec698d3b8dd57c3347476afd47ad9727"
       },
-      "notes": "Unit in the source: years. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: years. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_spike_1yr_bps.default.phl",
@@ -2849,7 +2849,7 @@
         "locator": "row 261 (param-260-phl-phl-loop-spike-1yr-bps)",
         "versionSha256": "f4670890c42db4bb3c5de22a64b007030f08257bbe98b55e63cb9503e14cbe9b"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_spike_5yr_bps.default.phl",
@@ -2879,7 +2879,7 @@
         "locator": "row 262 (param-261-phl-phl-loop-spike-5yr-bps)",
         "versionSha256": "8b6b5f8dc5ede35b163f0b9c026b0cd86414433e0c1212a66608bfd679ed1851"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_1.phl",
@@ -2909,7 +2909,7 @@
         "locator": "row 263 (param-262-phl-phl-loop-income-limit-cents)",
         "versionSha256": "0d81a36044dc22855a5ae569c50889844b6bf5e137b393c7c32e685de4743f66"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_2.phl",
@@ -2939,7 +2939,7 @@
         "locator": "row 264 (param-263-phl-phl-loop-income-limit-cents)",
         "versionSha256": "57e680fc4dbef5dda7d7281812cc7be88d9b2f9699f2046a6338b335e1bc5e4b"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_3.phl",
@@ -2969,7 +2969,7 @@
         "locator": "row 265 (param-264-phl-phl-loop-income-limit-cents)",
         "versionSha256": "de13ef07a93071ba1e9e8276986e20a23af7f4466d48de0f4c9cf4e36f72393b"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_4.phl",
@@ -2999,7 +2999,7 @@
         "locator": "row 266 (param-265-phl-phl-loop-income-limit-cents)",
         "versionSha256": "792dd8929c34e150b95f286a4f691761c9cb3932967c8d605e19e326eb756fe4"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_5.phl",
@@ -3029,7 +3029,7 @@
         "locator": "row 267 (param-266-phl-phl-loop-income-limit-cents)",
         "versionSha256": "150b55bcd376b51195b1a3e6311033f7069a046afcc919804801d27983ce7cd8"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_6.phl",
@@ -3059,7 +3059,7 @@
         "locator": "row 268 (param-267-phl-phl-loop-income-limit-cents)",
         "versionSha256": "b3283a0f250d8bb9dc7f5a8c9785c3501d3b1b53f8c1c3a63c85672d08b2e727"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_7.phl",
@@ -3089,7 +3089,7 @@
         "locator": "row 269 (param-268-phl-phl-loop-income-limit-cents)",
         "versionSha256": "ccd96651b458fb3e12d2ca6b921e68534afcd17c84c96aa7ab1f4bb4428b8d55"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_8.phl",
@@ -3119,7 +3119,7 @@
         "locator": "row 270 (param-269-phl-phl-loop-income-limit-cents)",
         "versionSha256": "08d6feff9984c356791ab38afc3920aeb3b01815fd1d191149e7b034416c40f8"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_9.phl",
@@ -3149,7 +3149,7 @@
         "locator": "row 271 (param-270-phl-phl-loop-income-limit-cents)",
         "versionSha256": "77926dd7a48957adf9340f5877c7b660e44efe9618441f0a834b8541593f88f5"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_loop_income_limit_cents.hh_size_10.phl",
@@ -3179,7 +3179,7 @@
         "locator": "row 272 (param-271-phl-phl-loop-income-limit-cents)",
         "versionSha256": "e59d379637f6ac0fc08b1843c94eebcd5cd203bf499d536ab57cb02540b6515a"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
     },
     {
       "id": "register.phl_wage_tax_reduced_rate_bps.default.phl",
@@ -3209,7 +3209,7 @@
         "locator": "row 273 (param-272-phl-phl-wage-tax-reduced-rate-bps)",
         "versionSha256": "d6ddd9039f20410b63188e9bafc9e3f112908e25b3107215e90c526cc8379961"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/."
     },
     {
       "id": "register.state_eitc_match_bps.default.ny",
@@ -3239,7 +3239,7 @@
         "locator": "row 274 (param-273-ny-state-eitc-match-bps)",
         "versionSha256": "4014cad449d8826e27cdd2c6c05ccc5288b3d00ceb7315c176ddd6772a43f52c"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/pit/credits/earned_income_credit.htm."
     },
     {
       "id": "register.nyc_eitc_rate_band_bps.band_under_5000.nyc",
@@ -3269,7 +3269,7 @@
         "locator": "row 275 (param-274-nyc-nyc-eitc-rate-band-bps)",
         "versionSha256": "09a6d51fe417a9fe12adf146bf9223972dac6832f110e91f6186bc3188a34ffd"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_rate_band_bps.band_7500_to_15000.nyc",
@@ -3299,7 +3299,7 @@
         "locator": "row 276 (param-275-nyc-nyc-eitc-rate-band-bps)",
         "versionSha256": "cbe90104e4db0ea5171d1abdda8b57a510703add37a9356b9529fe4f302ce953"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_rate_band_bps.band_17500_to_20000.nyc",
@@ -3329,7 +3329,7 @@
         "locator": "row 277 (param-276-nyc-nyc-eitc-rate-band-bps)",
         "versionSha256": "9b6a1f05e0164008c87aceb0674998127c7b7f5c3e59494a1df65c28739ce328"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_rate_band_bps.band_22500_to_40000.nyc",
@@ -3359,7 +3359,7 @@
         "locator": "row 278 (param-277-nyc-nyc-eitc-rate-band-bps)",
         "versionSha256": "f1d80dee71447f450b1bb22094644ab98b3249e99795a3b53a3129b0b9f6170b"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_rate_band_bps.band_42500_plus.nyc",
@@ -3389,7 +3389,7 @@
         "locator": "row 279 (param-278-nyc-nyc-eitc-rate-band-bps)",
         "versionSha256": "744be030282ce020349bd7dd49c0c48e05b84940d7321512bcf736e9ec4ebf6f"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_band_threshold_cents.t1_5000.nyc",
@@ -3419,7 +3419,7 @@
         "locator": "row 280 (param-279-nyc-nyc-eitc-band-threshold-cents)",
         "versionSha256": "72d2f4bbed1dac2fcb4bc01d814cf803468942ca1d18742b65a3bb5d704a42ef"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_band_threshold_cents.t2_7500.nyc",
@@ -3449,7 +3449,7 @@
         "locator": "row 281 (param-280-nyc-nyc-eitc-band-threshold-cents)",
         "versionSha256": "aeda719d7b142876e8cd3b5f1910c518abe491e568ca28733a95a592bfa4e62f"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_band_threshold_cents.t3_15000.nyc",
@@ -3479,7 +3479,7 @@
         "locator": "row 282 (param-281-nyc-nyc-eitc-band-threshold-cents)",
         "versionSha256": "8928d53e362a18c764e929968f7f9813964ef1bde6f0ad421faccc0585e52395"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_band_threshold_cents.t4_17500.nyc",
@@ -3509,7 +3509,7 @@
         "locator": "row 283 (param-282-nyc-nyc-eitc-band-threshold-cents)",
         "versionSha256": "f9e3d067ebe626c8e7201168dc096793bc8f925ced8d217d737ab4959a7503d3"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_band_threshold_cents.t5_20000.nyc",
@@ -3539,7 +3539,7 @@
         "locator": "row 284 (param-283-nyc-nyc-eitc-band-threshold-cents)",
         "versionSha256": "c9ad85b2639e09371e3e09dea938b334249837d04b663f88c478e44bd46ce381"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_band_threshold_cents.t6_22500.nyc",
@@ -3569,7 +3569,7 @@
         "locator": "row 285 (param-284-nyc-nyc-eitc-band-threshold-cents)",
         "versionSha256": "8e20107201c21f1f768ef502a7deaa8205769f57b74e12da99c009373a925e4a"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_band_threshold_cents.t7_40000.nyc",
@@ -3599,7 +3599,7 @@
         "locator": "row 286 (param-285-nyc-nyc-eitc-band-threshold-cents)",
         "versionSha256": "4f96fc6720cbc35f2130666fd630a58bd0afca37c1d9dd822a5a7c08d718420d"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_band_threshold_cents.t8_42500.nyc",
@@ -3629,7 +3629,7 @@
         "locator": "row 287 (param-286-nyc-nyc-eitc-band-threshold-cents)",
         "versionSha256": "b192937c76cff7d96759ba6a1e8191511434ae4c0ab96a2903937ff5abbc5937"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_ramp_slope_ppm.default.nyc",
@@ -3659,7 +3659,7 @@
         "locator": "row 288 (param-287-nyc-nyc-eitc-ramp-slope-ppm)",
         "versionSha256": "a6845024690e49fbfac7df12d7a736e7433e3c2b98fd6e76e5ac4f904af4b300"
       },
-      "notes": "Unit in the source: ppm. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: ppm. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.state_eitc_match_bps.default.ny",
@@ -3689,7 +3689,7 @@
         "locator": "row 289 (param-288-ny-state-eitc-match-bps)",
         "versionSha256": "41c1bfc22b74f8a1a6772eeff36523f0119c2fa34433ea1740fa5ceae374d984"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/pit/credits/earned_income_credit.htm."
     },
     {
       "id": "register.nyc_eitc_rate_band_bps.band_under_5000.nyc",
@@ -3719,7 +3719,7 @@
         "locator": "row 290 (param-289-nyc-nyc-eitc-rate-band-bps)",
         "versionSha256": "45c051435b4ae67f2d84c8d9dec9986e92375a643428b4d03e7dbe5462f4ac80"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_rate_band_bps.band_7500_to_15000.nyc",
@@ -3749,7 +3749,7 @@
         "locator": "row 291 (param-290-nyc-nyc-eitc-rate-band-bps)",
         "versionSha256": "1433691b90dfd75da0e58c95586e430f87420139c9964f6258329b86cf1c32ba"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_rate_band_bps.band_17500_to_20000.nyc",
@@ -3779,7 +3779,7 @@
         "locator": "row 292 (param-291-nyc-nyc-eitc-rate-band-bps)",
         "versionSha256": "aa6df96fc8073aafd82d83dae6f5804adc65d82a4baf03e5e860277c6a5668c4"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_rate_band_bps.band_22500_to_40000.nyc",
@@ -3809,7 +3809,7 @@
         "locator": "row 293 (param-292-nyc-nyc-eitc-rate-band-bps)",
         "versionSha256": "80fc1b31dc3738f08008ecb25c4b58967c45613714819997cfd7bcf7fadd4bf1"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_rate_band_bps.band_42500_plus.nyc",
@@ -3839,7 +3839,7 @@
         "locator": "row 294 (param-293-nyc-nyc-eitc-rate-band-bps)",
         "versionSha256": "68a32acf4f3ebb69f066ac413ad3eb660e3632f0600e19830915c4f567448f38"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_band_threshold_cents.t1_5000.nyc",
@@ -3869,7 +3869,7 @@
         "locator": "row 295 (param-294-nyc-nyc-eitc-band-threshold-cents)",
         "versionSha256": "e123698c93e861f3dd8748bad12cb8320d1422f902be1c27e89b05dfe23db9eb"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_band_threshold_cents.t2_7500.nyc",
@@ -3899,7 +3899,7 @@
         "locator": "row 296 (param-295-nyc-nyc-eitc-band-threshold-cents)",
         "versionSha256": "f450d06a7b4e27be3358e200d62e41c1a22ea33906908b74b0468b00cf232be1"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_band_threshold_cents.t3_15000.nyc",
@@ -3929,7 +3929,7 @@
         "locator": "row 297 (param-296-nyc-nyc-eitc-band-threshold-cents)",
         "versionSha256": "366bed84ae4a0fa27cf840f82679c14c61513c42219872d1a639e51a00e4d648"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_band_threshold_cents.t4_17500.nyc",
@@ -3959,7 +3959,7 @@
         "locator": "row 298 (param-297-nyc-nyc-eitc-band-threshold-cents)",
         "versionSha256": "5192a3440e539e5c64551fb0cd5bf975a65adb5ab5da19e1c61cf47ce8b4ce0f"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_band_threshold_cents.t5_20000.nyc",
@@ -3989,7 +3989,7 @@
         "locator": "row 299 (param-298-nyc-nyc-eitc-band-threshold-cents)",
         "versionSha256": "042a6bcc7376681daef78e5fe9748ad93263ec82bbfb6d12c5a995227f7eb23f"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_band_threshold_cents.t6_22500.nyc",
@@ -4019,7 +4019,7 @@
         "locator": "row 300 (param-299-nyc-nyc-eitc-band-threshold-cents)",
         "versionSha256": "c08175f0c6dfc86270a3de2afa83340eaef1a6a581ab7a4013bf6db68fd4f3ac"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_band_threshold_cents.t7_40000.nyc",
@@ -4049,7 +4049,7 @@
         "locator": "row 301 (param-300-nyc-nyc-eitc-band-threshold-cents)",
         "versionSha256": "23a75dc25744ac4490e05cafc9cc89eacd4b5e78bfc98c9cf07bc8ee2005a895"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_band_threshold_cents.t8_42500.nyc",
@@ -4079,7 +4079,7 @@
         "locator": "row 302 (param-301-nyc-nyc-eitc-band-threshold-cents)",
         "versionSha256": "962402776fe6c63ab1aa1d1775fcdfe203ea528d948b30d7448de2a0c592ca38"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.nyc_eitc_ramp_slope_ppm.default.nyc",
@@ -4109,7 +4109,7 @@
         "locator": "row 303 (param-302-nyc-nyc-eitc-ramp-slope-ppm)",
         "versionSha256": "a1586855b6509f4c5b8181411c68bcffe62abb0e0b030541380601d7ee91c865"
       },
-      "notes": "Unit in the source: ppm. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: ppm. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
     },
     {
       "id": "register.state_eitc_match_bps.default.va",
@@ -4139,7 +4139,7 @@
         "locator": "row 304 (param-303-va-state-eitc-match-bps)",
         "versionSha256": "88eb03c549b99f016f819f35ac4e40ab58978324810b65ac0af90ced609956cb"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.virginia.gov/low-income-individuals-credit."
     },
     {
       "id": "register.state_eitc_match_bps.default.dc",
@@ -4169,7 +4169,7 @@
         "locator": "row 305 (param-304-dc-state-eitc-match-bps)",
         "versionSha256": "3fd65fb34cb8a2c545ef20ad441306b35786e4caab3a1fdb4e019c5bd053562a"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://otr.cfo.dc.gov/release/district-columbia-tax-changes-take-effect-october1-24."
     },
     {
       "id": "register.state_eitc_match_bps.default.nm",
@@ -4199,7 +4199,7 @@
         "locator": "row 306 (param-305-nm-state-eitc-match-bps)",
         "versionSha256": "403f9b99956134d2eb48f7c2b6d82a5bc4bc59f1267e259fdba78fb907ae6552"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.newmexico.gov/individuals/personal-income-tax-information-overview/."
     },
     {
       "id": "register.tax_refund_resource_shield_mos.default.pr",
@@ -4229,7 +4229,7 @@
         "locator": "row 307 (param-306-pr-tax-refund-resource-shield-mos)",
         "versionSha256": "d06ab314b660addd488b5ab1b08cbd32681c21b1e23aaf708b0d6afad678e2af"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://uscode.house.gov/us/usc/t26/s6409/."
     },
     {
       "id": "register.state_eitc_match_bps.default.va",
@@ -4259,7 +4259,7 @@
         "locator": "row 308 (param-307-va-state-eitc-match-bps)",
         "versionSha256": "b725c84064ef18287c57e118179abe134f28c4fc9ef4b8b5be23d46e609b2205"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.virginia.gov/low-income-individuals-credit."
     },
     {
       "id": "register.state_eitc_match_bps.default.dc",
@@ -4289,7 +4289,7 @@
         "locator": "row 309 (param-308-dc-state-eitc-match-bps)",
         "versionSha256": "3d497eae09fcb9fba2db5688df8258d5051e935d04ebb4430ea2846d25f50695"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://otr.cfo.dc.gov/release/district-columbia-tax-changes-take-effect-october1-24."
     },
     {
       "id": "register.state_eitc_match_bps.default.nm",
@@ -4319,7 +4319,7 @@
         "locator": "row 310 (param-309-nm-state-eitc-match-bps)",
         "versionSha256": "67b895c11994361bf7d25f1c963a491659849014bf27e1871c7286117c22e9f8"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.newmexico.gov/individuals/personal-income-tax-information-overview/."
     },
     {
       "id": "register.tax_refund_resource_shield_mos.default.pr",
@@ -4349,7 +4349,7 @@
         "locator": "row 311 (param-310-pr-tax-refund-resource-shield-mos)",
         "versionSha256": "804ad14382d07abed3c8bf21d39ef88328747a541f2cbc7ed9e768ff6ca2ee24"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://uscode.house.gov/us/usc/t26/s6409/."
     },
     {
       "id": "register.lua_cents.default.nyc",
@@ -4379,7 +4379,7 @@
         "locator": "row 328 (param-327-nyc-lua-cents)",
         "versionSha256": "6124de3680d0d126e555aba4ffefef470208ddaff3eaddbfe63fb4ab6fa70fa5"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://otda.ny.gov/policy/gis/2026/26DC045.pdf."
     },
     {
       "id": "register.tua_cents.default.nyc",
@@ -4409,7 +4409,7 @@
         "locator": "row 329 (param-328-nyc-tua-cents)",
         "versionSha256": "7e3ca67b5a05a133607cd6261f013264714ae39efc190b7f6a24a88dd1f473a9"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://otda.ny.gov/policy/gis/2026/26DC045.pdf."
     },
     {
       "id": "register.lua_cents.default.nyc",
@@ -4439,7 +4439,7 @@
         "locator": "row 346 (param-345-nyc-lua-cents)",
         "versionSha256": "9b09741fa3013b8028446759d0749e433448a905ff54c74597f10e85a867799b"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://otda.ny.gov/policy/gis/2026/26DC045.pdf."
     },
     {
       "id": "register.tua_cents.default.nyc",
@@ -4469,7 +4469,7 @@
         "locator": "row 347 (param-346-nyc-tua-cents)",
         "versionSha256": "7d052687f963c1f5d4d9bfbe05fb3079e7b35be1347e0b64cc7613ff6c6a5e4d"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://otda.ny.gov/policy/gis/2026/26DC045.pdf."
     },
     {
       "id": "register.fed_standard_deduction_cents.single.us",
@@ -4499,7 +4499,7 @@
         "locator": "row 348 (param-347-us-fed-standard-deduction-cents)",
         "versionSha256": "e6de3194bc59cd989d5449ce53f03b95b3caa35184c302c90854054fd6cf7203"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_standard_deduction_cents.hoh.us",
@@ -4529,7 +4529,7 @@
         "locator": "row 349 (param-348-us-fed-standard-deduction-cents)",
         "versionSha256": "71641a0e41265b8fec2442d0713ada0a6d94366db689e048b8efd5ec996aafda"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_standard_deduction_cents.mfj.us",
@@ -4559,7 +4559,7 @@
         "locator": "row 350 (param-349-us-fed-standard-deduction-cents)",
         "versionSha256": "ad99c1cdba2f9472865be5681b9c7622a95ca1fda940d9f9ce2d6b4200f472ef"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_senior_deduction_cents.per_person.us",
@@ -4589,7 +4589,7 @@
         "locator": "row 351 (param-350-us-fed-senior-deduction-cents)",
         "versionSha256": "4df53616077a644d5695fe3a2e2dc9150788cb73e8bba56f7c12f87407b18e17"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/publications/p505."
     },
     {
       "id": "register.fed_senior_deduction_cents.magi_phaseout_single.us",
@@ -4619,7 +4619,7 @@
         "locator": "row 352 (param-351-us-fed-senior-deduction-cents)",
         "versionSha256": "1ef19de473eba8a23f391699b550a054cecc36149b90831ad650e19a0942053c"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/publications/p505."
     },
     {
       "id": "register.fed_senior_deduction_cents.magi_phaseout_mfj.us",
@@ -4649,7 +4649,7 @@
         "locator": "row 353 (param-352-us-fed-senior-deduction-cents)",
         "versionSha256": "3b66a97d7de7707d90d713435cdab98a04ca52432a16c0aac7888cb9077cf880"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/publications/p505."
     },
     {
       "id": "register.fed_tax_bracket_rate_bps.b1.us",
@@ -4679,7 +4679,7 @@
         "locator": "row 354 (param-353-us-fed-tax-bracket-rate-bps)",
         "versionSha256": "f33aeb42d6227028c761f8555aa97c2d1f4d53c7df8903155bd32020c0cba449"
       },
-      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_rate_bps.b2.us",
@@ -4709,7 +4709,7 @@
         "locator": "row 355 (param-354-us-fed-tax-bracket-rate-bps)",
         "versionSha256": "c3536992df3fe686b8039a805db8d02ca0b596d2119b9c52febed4d208472f36"
       },
-      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_rate_bps.b3.us",
@@ -4739,7 +4739,7 @@
         "locator": "row 356 (param-355-us-fed-tax-bracket-rate-bps)",
         "versionSha256": "5b142194f1cc5bdd04e87b76366a189520554fe402430c9d31244a2404ef2d52"
       },
-      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_rate_bps.b4.us",
@@ -4769,7 +4769,7 @@
         "locator": "row 357 (param-356-us-fed-tax-bracket-rate-bps)",
         "versionSha256": "1e60214c8a4df56726ea2c614c236a9def22d4403052813df9c4824696999f72"
       },
-      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_rate_bps.b5.us",
@@ -4799,7 +4799,7 @@
         "locator": "row 358 (param-357-us-fed-tax-bracket-rate-bps)",
         "versionSha256": "fd348aa79c7c615506611e66216633319bf87d426bcbe5b1e12965d1dc27038d"
       },
-      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_rate_bps.b6.us",
@@ -4829,7 +4829,7 @@
         "locator": "row 359 (param-358-us-fed-tax-bracket-rate-bps)",
         "versionSha256": "8db2a647e234b2d79774678e2702965fbbf11622f009071fca08a8dcb9e37b0d"
       },
-      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_rate_bps.b7.us",
@@ -4859,7 +4859,7 @@
         "locator": "row 360 (param-359-us-fed-tax-bracket-rate-bps)",
         "versionSha256": "ddbdf07d101453601a0e1c1e968d9f78e9d2ecbb87e0626b0ea5289c4e49bc0a"
       },
-      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.single_b1.us",
@@ -4889,7 +4889,7 @@
         "locator": "row 361 (param-360-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "a5493f6bc2dc9436215ab2c6065e04a555e469cef2ec4d80ef781990a7fbd67f"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.single_b2.us",
@@ -4919,7 +4919,7 @@
         "locator": "row 362 (param-361-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "0be7024ea4fe62b6f0ade6c74bb8ea1fcb16ef3bf92787ce5af741e609527753"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.single_b3.us",
@@ -4949,7 +4949,7 @@
         "locator": "row 363 (param-362-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "c14459b9bd2b7fa8573f0815e04fe7b67c045af75f96394fce11f53b051b5a63"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.single_b4.us",
@@ -4979,7 +4979,7 @@
         "locator": "row 364 (param-363-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "05f558a7058a0affc21a67211648f4a5185267389f5d2b633e5cbf00b5045152"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.single_b5.us",
@@ -5009,7 +5009,7 @@
         "locator": "row 365 (param-364-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "fb3acd3465b5677c6d03a5b72b9f31be4d92e6479d40ddeffaecac007af9cdca"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.single_b6.us",
@@ -5039,7 +5039,7 @@
         "locator": "row 366 (param-365-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "85f084613501cabb027acd6e82dc83c0eca811613842d1572779222e4ed921f8"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.hoh_b1.us",
@@ -5069,7 +5069,7 @@
         "locator": "row 367 (param-366-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "7a911786f86669589a60d133f0450dca2d104b77d296be393fe8a707dfd594f3"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.hoh_b2.us",
@@ -5099,7 +5099,7 @@
         "locator": "row 368 (param-367-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "8cdafb888c43af3addb56d23d2ac7cac20cdf70eddc50c7ece0a87ef72f00138"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.hoh_b3.us",
@@ -5129,7 +5129,7 @@
         "locator": "row 369 (param-368-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "2aea87214b3c03e49bd5e50d853f250009f5a4064f65d575517d4f13ccc4c095"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.hoh_b4.us",
@@ -5159,7 +5159,7 @@
         "locator": "row 370 (param-369-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "da7eea99da4377034ddcc05ab89a12b5b300e90219e4eff645b6e64a803f4a01"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.hoh_b5.us",
@@ -5189,7 +5189,7 @@
         "locator": "row 371 (param-370-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "0b18b39cd389b8426fdb63eed9e6ffbb1e8e6ec255813b73aa282739dfcd6a7e"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.hoh_b6.us",
@@ -5219,7 +5219,7 @@
         "locator": "row 372 (param-371-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "2fe099e43c0503f652552cd14aec7162eade4b289f47c6ee848c0056c4453506"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.mfj_b1.us",
@@ -5249,7 +5249,7 @@
         "locator": "row 373 (param-372-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "c01cbc4ab8120ec659d434920ca8c298364405b52f79d662fa84df012033b1fd"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.mfj_b2.us",
@@ -5279,7 +5279,7 @@
         "locator": "row 374 (param-373-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "69ce0012d062dc82aa79af427dd3c3a0dacd92082420d4793c048bc4ca482664"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.mfj_b3.us",
@@ -5309,7 +5309,7 @@
         "locator": "row 375 (param-374-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "c3df1e74b793f33cb5390f49fa7b8f061f130f32ec92d3214028fdaf0797c029"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.mfj_b4.us",
@@ -5339,7 +5339,7 @@
         "locator": "row 376 (param-375-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "83cf081db0c07e2069ef258abcbd2d6a052cb5281c6fbed55ebfee731396e6f9"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.mfj_b5.us",
@@ -5369,7 +5369,7 @@
         "locator": "row 377 (param-376-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "254d6a72426b6f66491e38214480df24bede6e8715bbf569ea169d9dd92d986d"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.mfj_b6.us",
@@ -5399,7 +5399,7 @@
         "locator": "row 378 (param-377-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "6ec2905ccf85c87224e5769675001ac7ba34092386a482aa0715638155dbe700"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_standard_deduction_cents.single.us",
@@ -5429,7 +5429,7 @@
         "locator": "row 379 (param-378-us-fed-standard-deduction-cents)",
         "versionSha256": "f1f001ca52f9a21ad11c2d78cd93b787ffe4c8e25fc56d4986e1488bcc14de32"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_standard_deduction_cents.hoh.us",
@@ -5459,7 +5459,7 @@
         "locator": "row 380 (param-379-us-fed-standard-deduction-cents)",
         "versionSha256": "22eb06b196df951bfb6bb442b4673e54f7b8bf58f914d5d151fda7d8b05c7a63"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_standard_deduction_cents.mfj.us",
@@ -5489,7 +5489,7 @@
         "locator": "row 381 (param-380-us-fed-standard-deduction-cents)",
         "versionSha256": "499bd676caee293d2f04d19b9a0eb1a49d372571e3947ad4aafed7f3de6c8784"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_senior_deduction_cents.per_person.us",
@@ -5519,7 +5519,7 @@
         "locator": "row 382 (param-381-us-fed-senior-deduction-cents)",
         "versionSha256": "65939b357d6033f138d9e186ae7f26dbffb161c4f726502ef813b945b3d291ee"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/publications/p505."
     },
     {
       "id": "register.fed_senior_deduction_cents.magi_phaseout_single.us",
@@ -5549,7 +5549,7 @@
         "locator": "row 383 (param-382-us-fed-senior-deduction-cents)",
         "versionSha256": "2143a59a345bfba6a6eb362d311afe5df2d4093ad0d858b40204bd9856288a33"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/publications/p505."
     },
     {
       "id": "register.fed_senior_deduction_cents.magi_phaseout_mfj.us",
@@ -5579,7 +5579,7 @@
         "locator": "row 384 (param-383-us-fed-senior-deduction-cents)",
         "versionSha256": "0fe3494b7b494b625d33a379d787c751f15d10770dd36f0bfbaffbe5354faedd"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/publications/p505."
     },
     {
       "id": "register.fed_tax_bracket_rate_bps.b1.us",
@@ -5609,7 +5609,7 @@
         "locator": "row 385 (param-384-us-fed-tax-bracket-rate-bps)",
         "versionSha256": "5f175e8584ec1c66eccc8a4ab0668f932aaffb8932b9c557ddef2058b978be72"
       },
-      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_rate_bps.b2.us",
@@ -5639,7 +5639,7 @@
         "locator": "row 386 (param-385-us-fed-tax-bracket-rate-bps)",
         "versionSha256": "f0b5626821c0f6c3bcc0af6713ed3e87a244999079c5ab68c4a6b74e858348d1"
       },
-      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_rate_bps.b3.us",
@@ -5669,7 +5669,7 @@
         "locator": "row 387 (param-386-us-fed-tax-bracket-rate-bps)",
         "versionSha256": "95f2eaecb4b409107a21c08fcdec9a7d204119c43143379b62688231589be799"
       },
-      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_rate_bps.b4.us",
@@ -5699,7 +5699,7 @@
         "locator": "row 388 (param-387-us-fed-tax-bracket-rate-bps)",
         "versionSha256": "a824900ee17c4df0c06c65bf343f822c7ce3d7dffedd1be03e3917a4decd388d"
       },
-      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_rate_bps.b5.us",
@@ -5729,7 +5729,7 @@
         "locator": "row 389 (param-388-us-fed-tax-bracket-rate-bps)",
         "versionSha256": "25524360f5bf9ba45addecf74514f788c7faba8de54f95229927738531778419"
       },
-      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_rate_bps.b6.us",
@@ -5759,7 +5759,7 @@
         "locator": "row 390 (param-389-us-fed-tax-bracket-rate-bps)",
         "versionSha256": "727da3898c34cb0eaadd745d62a5a6653fd48cf03c20c36946f06cb6fb4eb0e1"
       },
-      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_rate_bps.b7.us",
@@ -5789,7 +5789,7 @@
         "locator": "row 391 (param-390-us-fed-tax-bracket-rate-bps)",
         "versionSha256": "28b28e3d7e80c293c541b87385e160447c04260a17be5cc910a6f5bc23fec2cd"
       },
-      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.single_b1.us",
@@ -5819,7 +5819,7 @@
         "locator": "row 392 (param-391-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "5f3dfbb1f78b461399d73c28295ddea58fe67321f7f998076215e9e1cc69baef"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.single_b2.us",
@@ -5849,7 +5849,7 @@
         "locator": "row 393 (param-392-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "b2269f4c523e981c4f88afb84449316ef1df6c0ee7ad1a34d0581dc1b4bcff4c"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.single_b3.us",
@@ -5879,7 +5879,7 @@
         "locator": "row 394 (param-393-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "c7c14b67979eaadbf29b7f451783faacbccd925bc1bb41601f26b1ad25f67d31"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.single_b4.us",
@@ -5909,7 +5909,7 @@
         "locator": "row 395 (param-394-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "648b50e34de8eabb38ba7d882450ef52de000af2758a611579288e68ce188234"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.single_b5.us",
@@ -5939,7 +5939,7 @@
         "locator": "row 396 (param-395-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "5ee8fd428ba384336e0aaa5b11cbb5f3e62090f7ea388c164da7e9e5f3a51759"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.single_b6.us",
@@ -5969,7 +5969,7 @@
         "locator": "row 397 (param-396-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "063acf09a75b1ca8ad5aba1c381dd3f51e875867d04cfa4dc19f314f70b534c5"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.hoh_b1.us",
@@ -5999,7 +5999,7 @@
         "locator": "row 398 (param-397-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "92a65db3185b62c53bb79179990c6d99bc6460ca39186757ef11445f6e7cb962"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.hoh_b2.us",
@@ -6029,7 +6029,7 @@
         "locator": "row 399 (param-398-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "1ecdd350a37a59ae176367b45694ff2422845d728f90bd12adfcdc87f1cca626"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.hoh_b3.us",
@@ -6059,7 +6059,7 @@
         "locator": "row 400 (param-399-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "01708ff954dc834b31d462d9b09f94b6fd3266899d8b4d4b8e9001b9268a7c2b"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.hoh_b4.us",
@@ -6089,7 +6089,7 @@
         "locator": "row 401 (param-400-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "5c7beeb4566684d4e509119a123d076ea449fe320428658029467fb06036a66f"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.hoh_b5.us",
@@ -6119,7 +6119,7 @@
         "locator": "row 402 (param-401-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "eb06682a1b270ceea09b155c6188823d7ba4df08e60fb93dfca64ee4c322f5d6"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.hoh_b6.us",
@@ -6149,7 +6149,7 @@
         "locator": "row 403 (param-402-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "6f1d984b0b6855c1561fd2fe11139b6c392b02b32efaecdadb0bffc24892e011"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.mfj_b1.us",
@@ -6179,7 +6179,7 @@
         "locator": "row 404 (param-403-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "c82b99fb3d5526cbdfdf901b8f8ccafc60081500546ea8e2f755b84b380fcdea"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.mfj_b2.us",
@@ -6209,7 +6209,7 @@
         "locator": "row 405 (param-404-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "b08080bd73827f45e4cb0857ec23785e90befe3a78d0d1f162c5416d3a305d7d"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.mfj_b3.us",
@@ -6239,7 +6239,7 @@
         "locator": "row 406 (param-405-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "ab0b92119da582f00a71f5e2bfaf26fc905e4bab4b266abc526fc2270b20d737"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.mfj_b4.us",
@@ -6269,7 +6269,7 @@
         "locator": "row 407 (param-406-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "a70298c88be740856a42287535358b40a925ec7338e4b7b41128da9460060978"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.mfj_b5.us",
@@ -6299,7 +6299,7 @@
         "locator": "row 408 (param-407-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "c0bbccc534eb1e0cd2796b52424b8cea299507e0cc20f965997c36cc7b8deb85"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.fed_tax_bracket_upper_cents.mfj_b6.us",
@@ -6329,7 +6329,7 @@
         "locator": "row 409 (param-408-us-fed-tax-bracket-upper-cents)",
         "versionSha256": "fb9d0520bd850394e5c03042a093ebf4312e0baf235d336747b6050ebe0a80de"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
     },
     {
       "id": "register.pa_pit_rate_bps.default.pa",
@@ -6359,7 +6359,7 @@
         "locator": "row 410 (param-409-pa-pa-pit-rate-bps)",
         "versionSha256": "86bcf66134475cad23d1eb4f8913262f48ef05c436f7ed56847a8a9722772e6e"
       },
-      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/nonresident-withholding."
     },
     {
       "id": "register.pa_sp_base_100_cents.unmarried.pa",
@@ -6389,7 +6389,7 @@
         "locator": "row 411 (param-410-pa-pa-sp-base-100-cents)",
         "versionSha256": "37d315d05287d9d2401043dc4e23064db48f211ac9ba8f977de2f265f6a7b8bd"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/rev-631.pdf."
     },
     {
       "id": "register.pa_sp_base_100_cents.married.pa",
@@ -6419,7 +6419,7 @@
         "locator": "row 412 (param-411-pa-pa-sp-base-100-cents)",
         "versionSha256": "7742e1bb4a9cd474a79c56392bbe0b693a26b32360843a7aa800587555d52367"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/rev-631.pdf."
     },
     {
       "id": "register.pa_sp_dependent_add_cents.default.pa",
@@ -6449,7 +6449,7 @@
         "locator": "row 413 (param-412-pa-pa-sp-dependent-add-cents)",
         "versionSha256": "91ae8d9c9a96642d777139c0bc9a98a88c5904eedfd52a9313aaeae09dcdb66d"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/rev-631.pdf."
     },
     {
       "id": "register.pa_sp_decile_step_cents.default.pa",
@@ -6479,7 +6479,7 @@
         "locator": "row 414 (param-413-pa-pa-sp-decile-step-cents)",
         "versionSha256": "313ac976aee50aed22f6ee160b0c44a287c74a43b553c1ec250c5f84c451659e"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/rev-631.pdf."
     },
     {
       "id": "register.pa_pit_rate_bps.default.pa",
@@ -6509,7 +6509,7 @@
         "locator": "row 415 (param-414-pa-pa-pit-rate-bps)",
         "versionSha256": "f3d641a61f9958ffa7584c84fa2f5f31cef3f9d021206e2f1f3de76c842cb836"
       },
-      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/nonresident-withholding."
     },
     {
       "id": "register.pa_sp_base_100_cents.unmarried.pa",
@@ -6539,7 +6539,7 @@
         "locator": "row 416 (param-415-pa-pa-sp-base-100-cents)",
         "versionSha256": "f93a2aa8d69e53eedb9d0e446a32efb8ca1878d11aba701dfacb23aab5cac309"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/rev-631.pdf."
     },
     {
       "id": "register.pa_sp_base_100_cents.married.pa",
@@ -6569,7 +6569,7 @@
         "locator": "row 417 (param-416-pa-pa-sp-base-100-cents)",
         "versionSha256": "0c672cb499737a2a624e26e72a38ebba6a83faf061cb54d8ecb9369b89b1a419"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/rev-631.pdf."
     },
     {
       "id": "register.pa_sp_dependent_add_cents.default.pa",
@@ -6599,7 +6599,7 @@
         "locator": "row 418 (param-417-pa-pa-sp-dependent-add-cents)",
         "versionSha256": "8ef1b73f0f5dae8d11800710334b3edc3d4badb06d30fa805ddfe082ca4c0fbe"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/rev-631.pdf."
     },
     {
       "id": "register.pa_sp_decile_step_cents.default.pa",
@@ -6629,7 +6629,7 @@
         "locator": "row 419 (param-418-pa-pa-sp-decile-step-cents)",
         "versionSha256": "e74ad8907259aa75b0bb2c42f0799f12b73cc42b85161c460fa1fa0466946447"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/rev-631.pdf."
     },
     {
       "id": "register.phl_wage_tax_standard_rate_ppm.resident.phl",
@@ -6659,7 +6659,7 @@
         "locator": "row 420 (param-419-phl-phl-wage-tax-standard-rate-ppm)",
         "versionSha256": "8017af4cf0e099816182b2d9958d0417b8696631cbddcad6791f035a0e82c9ff"
       },
-      "notes": "Unit in the source: ppm. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: ppm. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/."
     },
     {
       "id": "register.phl_wage_tax_standard_rate_ppm.nonresident.phl",
@@ -6689,7 +6689,7 @@
         "locator": "row 421 (param-420-phl-phl-wage-tax-standard-rate-ppm)",
         "versionSha256": "9085052c48864619e2a6efac6665e036e7dcbb0e38cad19e8596c04e6acd0c6e"
       },
-      "notes": "Unit in the source: ppm. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: ppm. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/."
     },
     {
       "id": "register.phl_wage_tax_standard_rate_ppm.resident.phl",
@@ -6719,7 +6719,7 @@
         "locator": "row 422 (param-421-phl-phl-wage-tax-standard-rate-ppm)",
         "versionSha256": "4640c43fcde505b8cc48dd24d06bab9afcc483ec5c12dc4c3b8f879ee7ba7574"
       },
-      "notes": "Unit in the source: ppm. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: ppm. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/."
     },
     {
       "id": "register.phl_wage_tax_standard_rate_ppm.nonresident.phl",
@@ -6749,7 +6749,7 @@
         "locator": "row 423 (param-422-phl-phl-wage-tax-standard-rate-ppm)",
         "versionSha256": "a848afaf7a65e20db5385ac212ae61ccf3de1ee900408a386f5dfc5ac509d3d0"
       },
-      "notes": "Unit in the source: ppm. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: ppm. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/."
     },
     {
       "id": "register.phl_wage_tax_standard_rate_ppm.resident.phl",
@@ -6779,7 +6779,7 @@
         "locator": "row 424 (param-423-phl-phl-wage-tax-standard-rate-ppm)",
         "versionSha256": "4e1c65ce77fd3a1a12077505ab9b9aaaaa377325ef4c277c38a289f2af2cefda"
       },
-      "notes": "Unit in the source: ppm. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: ppm. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/."
     },
     {
       "id": "register.phl_wage_tax_standard_rate_ppm.nonresident.phl",
@@ -6809,7 +6809,7 @@
         "locator": "row 425 (param-424-phl-phl-wage-tax-standard-rate-ppm)",
         "versionSha256": "742781f7208b8203352c87b8425937b8517df00e71a332f9cd25e83308fc1bc8"
       },
-      "notes": "Unit in the source: ppm. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: ppm. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/."
     },
     {
       "id": "register.doc_cure_window_initial_days.default.us",
@@ -6839,7 +6839,7 @@
         "locator": "row 426 (param-425-us-doc-cure-window-initial-days)",
         "versionSha256": "444322c96d9b6417115db4499cd146db4262955ef754e135b30976910c0f88dd"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-A/section-273.2."
     },
     {
       "id": "register.doc_deductible_expense_max_wait_days.default.us",
@@ -6869,7 +6869,7 @@
         "locator": "row 427 (param-426-us-doc-deductible-expense-max-wait-days)",
         "versionSha256": "25611fb4d6751e031021206f835005c0baf2b0c21fe61e173f8afd5c6b3f5c0d"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-A/section-273.2."
     },
     {
       "id": "register.doc_pay_recency_max_days.default.us",
@@ -6899,7 +6899,7 @@
         "locator": "row 428 (param-427-us-doc-pay-recency-max-days)",
         "versionSha256": "aade0569aca738dec3a021a71122442c872c8341eae0dc0a2309a6d5c6768c78"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-A/section-273.2."
     },
     {
       "id": "register.doc_income_change_verify_threshold_cents.default.us",
@@ -6929,7 +6929,7 @@
         "locator": "row 429 (param-428-us-doc-income-change-verify-threshold-cents)",
         "versionSha256": "cbb07de5cbb9d5d5ea147a0e07186c46fe0f55e386fa4759be371b097ae5e195"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-A/section-273.2."
     },
     {
       "id": "register.doc_expense_change_verify_threshold_cents.default.us",
@@ -6959,7 +6959,7 @@
         "locator": "row 430 (param-429-us-doc-expense-change-verify-threshold-cents)",
         "versionSha256": "4cdf70ed318d7a6e8f9bf2a60f0c67c425e765f704d71d1bb9c4b246d638b936"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-A/section-273.2."
     },
     {
       "id": "register.doc_expedited_max_days.default.us",
@@ -6989,7 +6989,7 @@
         "locator": "row 431 (param-430-us-doc-expedited-max-days)",
         "versionSha256": "c145044f4a971fd4cdbef39b03d15656445058d437d7cb9c26b8f1e1a4c8b2ea"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-A/section-273.2."
     },
     {
       "id": "register.doc_pr_birth_cert_min_issue_year.default.us",
@@ -7019,7 +7019,7 @@
         "locator": "row 432 (param-431-us-doc-pr-birth-cert-min-issue-year)",
         "versionSha256": "00776ddf77afa74b76f7bc37ff13d92ea3782dce417a6d897fd7d87201d85362"
       },
-      "notes": "Unit in the source: years. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: years. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://services.dpw.state.pa.us/oimpolicymanuals/snap/578_Verification_Requirements/578_3_County_Assistance_Office_Responsibility.htm."
     },
     {
       "id": "register.doc_pr_birth_cert_min_issue_month.default.us",
@@ -7049,7 +7049,7 @@
         "locator": "row 433 (param-432-us-doc-pr-birth-cert-min-issue-month)",
         "versionSha256": "1bc220c9a9f662aae9cc8be516c8f42b7e3a5338f4744972deef1caa7b40a703"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://services.dpw.state.pa.us/oimpolicymanuals/snap/578_Verification_Requirements/578_3_County_Assistance_Office_Responsibility.htm."
     },
     {
       "id": "register.doc_pr_birth_cert_min_issue_day.default.us",
@@ -7079,7 +7079,7 @@
         "locator": "row 434 (param-433-us-doc-pr-birth-cert-min-issue-day)",
         "versionSha256": "070e0f19378d940b64085497ed741848a3affd2942cf657a28ebca8decee0b24"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://services.dpw.state.pa.us/oimpolicymanuals/snap/578_Verification_Requirements/578_3_County_Assistance_Office_Responsibility.htm."
     },
     {
       "id": "register.doc_abawd_monthly_hours_min.default.us",
@@ -7109,7 +7109,7 @@
         "locator": "row 435 (param-434-us-doc-abawd-monthly-hours-min)",
         "versionSha256": "ac4d7b3b371a5513517f6620f55032d48cdab78823e1de91ff2df99937a460ee"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.srca.nm.gov/parts/title08/08.139.0410.html."
     },
     {
       "id": "register.doc_abawd_weekly_hours_min.default.us",
@@ -7139,7 +7139,7 @@
         "locator": "row 436 (param-435-us-doc-abawd-weekly-hours-min)",
         "versionSha256": "79c809a5cecc1806d5e01b73c2544b057d44a2ad4851778ea43683852fbd5f26"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.srca.nm.gov/parts/title08/08.139.0410.html."
     },
     {
       "id": "register.doc_medicaid_reasonable_compatibility_enabled.default.us",
@@ -7169,7 +7169,7 @@
         "locator": "row 437 (param-436-us-doc-medicaid-reasonable-compatibility-enabled)",
         "versionSha256": "4c5fb01e514880cdf018211b8ce6dcdaa4f723ee0cc4c36cf9567f4e418c7bdf"
       },
-      "notes": "Unit in the source: boolean_int. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: boolean_int. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/subject-group-ECFRc649656b2ed45a8/section-435.952."
     },
     {
       "id": "register.doc_msp_post_enrollment_cure_days.default.us",
@@ -7199,7 +7199,7 @@
         "locator": "row 438 (param-437-us-doc-msp-post-enrollment-cure-days)",
         "versionSha256": "2d829e4cfc71a156851c94774adecb5857cf88647ad3f875d8f4b5b07a02597f"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/subject-group-ECFRc649656b2ed45a8/section-435.952."
     },
     {
       "id": "register.doc_fti_contractor_notice_days.default.us",
@@ -7229,7 +7229,7 @@
         "locator": "row 439 (param-438-us-doc-fti-contractor-notice-days)",
         "versionSha256": "853b7e6651b2565cd1cb5cb3e520fc0c77730b4674a1c6932add45b22423f8ec"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/privacy-disclosure/protecting-federal-tax-information-fti-in-integrated-eligibility-systems-ies."
     },
     {
       "id": "register.doc_vita_unexpired_photo_id_required.default.us",
@@ -7259,7 +7259,7 @@
         "locator": "row 440 (param-439-us-doc-vita-unexpired-photo-id-required)",
         "versionSha256": "cb9d2b9a2b7a743a25ecf56f70898d04b35ceddd04d39ce49e3a306a33099f4c"
       },
-      "notes": "Unit in the source: boolean_int. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: boolean_int. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/privacy-disclosure/protecting-federal-tax-information-fti-in-integrated-eligibility-systems-ies."
     },
     {
       "id": "register.doc_cure_window_initial_days.default.pa",
@@ -7289,7 +7289,7 @@
         "locator": "row 441 (param-440-pa-doc-cure-window-initial-days)",
         "versionSha256": "e0251baad42f857dfabc1d8660ce2535ae4448e915bb3ac144a0afbddac5ff1c"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://services.dpw.state.pa.us/oimpolicymanuals/snap/578_Verification_Requirements/578_3_County_Assistance_Office_Responsibility.htm."
     },
     {
       "id": "register.doc_cure_window_renewal_days.default.pa",
@@ -7319,7 +7319,7 @@
         "locator": "row 442 (param-441-pa-doc-cure-window-renewal-days)",
         "versionSha256": "2fa006fecc4f6c4cbfe72455a5ee135772f2795e37754a1f301976b15274da6c"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://services.dpw.state.pa.us/oimpolicymanuals/snap/578_Verification_Requirements/578_3_County_Assistance_Office_Responsibility.htm."
     },
     {
       "id": "register.doc_phl_w2_reduced_rate_check_bps.default.phl",
@@ -7349,7 +7349,7 @@
         "locator": "row 443 (param-442-phl-doc-phl-w2-reduced-rate-check-bps)",
         "versionSha256": "a96fe01497bf63c3c92d7f67f1bd7ae1e690acc5d711f54c4068b7df129c5938"
       },
-      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/."
     },
     {
       "id": "register.doc_pay_recency_max_days.default.tx",
@@ -7379,7 +7379,7 @@
         "locator": "row 444 (param-443-tx-doc-pay-recency-max-days)",
         "versionSha256": "bf7b07eb8f7ab3743f06f386e03febc4abd217bce3f624c821ffefe8b0a721fd"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1370-verification-requirements."
     },
     {
       "id": "register.doc_earned_income_lookback_days.default.tx",
@@ -7409,7 +7409,7 @@
         "locator": "row 445 (param-444-tx-doc-earned-income-lookback-days)",
         "versionSha256": "1d2ef04c5334da84bb888fedc9f51ae3506b7fcacd72103273178c3a2386b0c2"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1370-verification-requirements."
     },
     {
       "id": "register.doc_twn_variance_tolerance_cents.default.tx",
@@ -7439,7 +7439,7 @@
         "locator": "row 446 (param-445-tx-doc-twn-variance-tolerance-cents)",
         "versionSha256": "140bb38be9f3bb45491ad2e0694ce6422bc036bdb94e03c820dac2a988b82dd4"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1370-verification-requirements."
     },
     {
       "id": "register.doc_cure_window_initial_days.default.pr",
@@ -7469,7 +7469,7 @@
         "locator": "row 447 (param-446-pr-doc-cure-window-initial-days)",
         "versionSha256": "1fdc914f33e4d76ca20ffeb136a7e256007efae2c7c9c35f22c7784ff1e04fca"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://services.dpw.state.pa.us/oimpolicymanuals/snap/578_Verification_Requirements/578_3_County_Assistance_Office_Responsibility.htm."
     },
     {
       "id": "register.doc_pr_birth_cert_min_issue_year.default.pr",
@@ -7499,7 +7499,7 @@
         "locator": "row 448 (param-447-pr-doc-pr-birth-cert-min-issue-year)",
         "versionSha256": "3ece0001b622bbb9f5a9a1a1ad74ede63163ecdcac80fb17701d25337cdecede"
       },
-      "notes": "Unit in the source: years. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: years. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://services.dpw.state.pa.us/oimpolicymanuals/snap/578_Verification_Requirements/578_3_County_Assistance_Office_Responsibility.htm."
     },
     {
       "id": "register.doc_pr_birth_cert_min_issue_month.default.pr",
@@ -7529,7 +7529,7 @@
         "locator": "row 449 (param-448-pr-doc-pr-birth-cert-min-issue-month)",
         "versionSha256": "eaf47dfa7bc76ad5ccb1bff0810b064da08d13f57181fef70cf3e8cad486218c"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://services.dpw.state.pa.us/oimpolicymanuals/snap/578_Verification_Requirements/578_3_County_Assistance_Office_Responsibility.htm."
     },
     {
       "id": "register.doc_pr_birth_cert_min_issue_day.default.pr",
@@ -7559,7 +7559,7 @@
         "locator": "row 450 (param-449-pr-doc-pr-birth-cert-min-issue-day)",
         "versionSha256": "22b1a9f1b10f933903315ae4a44741d25236ea55e31a21d11477321c644824a4"
       },
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://services.dpw.state.pa.us/oimpolicymanuals/snap/578_Verification_Requirements/578_3_County_Assistance_Office_Responsibility.htm."
     },
     {
       "id": "workbook.yaml.tax_pa40_state_tax_rate_pct.pa",
@@ -7576,8 +7576,12 @@
       "value": 3.07,
       "source": {
         "citation": "Pennsylvania Personal Income Tax Act",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Personal Income Tax Rates * Tax Year | Rate * 2004 - Present | 3.07%",
+        "snippetHash": "04e145e520148c757e3b37a1263ac541c2c31174a444798cfff86490d1516962",
+        "url": "http://www.pa.gov/agencies/revenue/resources/tax-rates/personal-income-tax-rates",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
@@ -7603,7 +7607,8 @@
       "source": {
         "citation": "Philadelphia Revenue Wage Tax Regulations",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history"
       },
       "origin": {
         "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
@@ -7611,7 +7616,7 @@
         "locator": "row 18 (phl.tax_pa40.phl_wage_tax_resident_rate_pct)",
         "versionSha256": "798578d69ebd487b1546c1837955c39d615b12f8f6a62bfa645ed74e5f8ac7e0"
       },
-      "notes": "Ended 2025-06-30; no successor row (Q-009). Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-01-01); its stated end, 2025-06-30, ran past that start."
+      "notes": "Ended 2025-06-30; no successor row (Q-009). Labeled approved in source but no evidence (Q-010). Proof task, 2026-12-06: the source differs. Source: 3.75% for July 1, 2023 to June 30, 2025; 3.74% starts July 1, 2025. Quote: \"July 1, 2025 through June 30, 2026 | 3.74000% on gross wages | 3.43000% on gross wages; July 1, 2023 through June 30, 2025 | 3.75000% on gross wages | 3.44000% on gross wages\" (https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history). Value left as loaded until Graham decides. Ends the day before the next version starts (2025-01-01); its stated end, 2025-06-30, ran past that start."
     },
     {
       "id": "workbook.yaml.tax_pa40_phl_wage_tax_nonresident_rate_pct.phl",
@@ -7629,7 +7634,8 @@
       "source": {
         "citation": "Philadelphia Revenue Wage Tax Regulations",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history"
       },
       "origin": {
         "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
@@ -7637,7 +7643,7 @@
         "locator": "row 19 (phl.tax_pa40.phl_wage_tax_nonresident_rate_pct)",
         "versionSha256": "c10f0cbb360bb6ee916a7403fd76691255290699d4e3e6039a78debea0c737f1"
       },
-      "notes": "Ended 2025-06-30; no successor row (Q-009). Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-01-01); its stated end, 2025-06-30, ran past that start."
+      "notes": "Ended 2025-06-30; no successor row (Q-009). Labeled approved in source but no evidence (Q-010). Proof task, 2026-12-06: the source differs. Source: 3.44% for July 1, 2023 to June 30, 2025; 3.43% starts July 1, 2025. Quote: \"July 1, 2025 through June 30, 2026 | 3.74000% on gross wages | 3.43000% on gross wages; July 1, 2023 through June 30, 2025 | 3.75000% on gross wages | 3.44000% on gross wages\" (https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history). Value left as loaded until Graham decides. Ends the day before the next version starts (2025-01-01); its stated end, 2025-06-30, ran past that start."
     },
     {
       "id": "workbook.yaml.tax_caleitc_agi_ceiling_cents.ca",
@@ -7655,7 +7661,8 @@
       "source": {
         "citation": "jurisdictionEitcTables.ts",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ftb.ca.gov/forms/2024/2024-3514-booklet.html"
       },
       "origin": {
         "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
@@ -7663,7 +7670,7 @@
         "locator": "row 38 (ca.tax_caleitc.agi_ceiling_cents)",
         "versionSha256": "37dbc51434cf869a81f1c9f2e3912ac238aef04353bf52799ba1adbb91a64442"
       },
-      "notes": "Conflicts with another JAWN file (Q-042). Labeled as statutory constants in source; no evidence captured. Detail: $31,137; seedCaPrograms.ts says $31,950 (Q-042).."
+      "notes": "Conflicts with another JAWN file (Q-042). Labeled as statutory constants in source; no evidence captured. Detail: $31,137; seedCaPrograms.ts says $31,950 (Q-042).. Proof task, 2026-12-06: the source differs. Source: $31,950 (AGI and earned income must be less than $31,951). Quote: \"In taxable year 2024, is the amount on federal Form 1040 ... line 11 (federal AGI) less than $31,951? ... Both your earned income and federal adjusted gross income (AGI) must be less than $31,951 to qualify for the California credit.\" (https://www.ftb.ca.gov/forms/2024/2024-3514-booklet.html). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.yaml.tax_yctc_agi_ceiling_cents.ca",
@@ -7681,7 +7688,8 @@
       "source": {
         "citation": "jurisdictionEitcTables.ts",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ftb.ca.gov/forms/2024/2024-3514-booklet.html"
       },
       "origin": {
         "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
@@ -7689,7 +7697,7 @@
         "locator": "row 39 (ca.tax_yctc.agi_ceiling_cents)",
         "versionSha256": "2e9b7d597a4570e0c0e4f17a2d1a8e5c440e708dbadf9e9958e1d42eddb4de33"
       },
-      "notes": "Depends on the CalEITC value (Q-042). Labeled as statutory constants in source; no evidence captured. Detail: Set equal to the CalEITC ceiling in code.."
+      "notes": "Depends on the CalEITC value (Q-042). Labeled as statutory constants in source; no evidence captured. Detail: Set equal to the CalEITC ceiling in code.. Proof task, 2026-12-06: the source differs. Source: $31,950. Quote: \"If your federal AGI exceeds $31,950, check the box on line 23b and stop here, you do not qualify for the credit. ... the credit amount phases out as earned income exceeds the threshold amount of $26,626, and completely phases out at $31,951.\" (https://www.ftb.ca.gov/forms/2024/2024-3514-booklet.html). Value left as loaded until Graham decides."
     }
   ]
 }

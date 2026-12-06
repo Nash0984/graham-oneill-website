@@ -15,8 +15,12 @@
       "value": "54 listed programs: 50 states, DC, Guam, Puerto Rico, U.S. Virgin Islands; none listed for American Samoa or the Northern Mariana Islands",
       "source": {
         "citation": "ACL SHIP program page",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "There are 54 SHIP grantees (one in each of the 50 states, Puerto Rico, Guam, the District of Columbia, ... the U.S. Virgin Islands)",
+        "snippetHash": "cacb951d254135876b031fbfe9e9fc5ad1012fb4efe78cca33f5dc852cbc680a",
+        "url": "https://acl.gov/programs/connecting-people-services/state-health-insurance-assistance-program-ship",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

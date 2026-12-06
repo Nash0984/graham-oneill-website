@@ -16,8 +16,12 @@
       "value": 4480000,
       "source": {
         "citation": "42 U.S.C. 5174; FR notice 2026-19854",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "FEMA gives notice that the maximum amount of IHP financial assistance provided to an individual or household under section 408 of the Stafford Act with respect to any single emergency or major disaster is $44,800 for housing assistance and $44,800 for other needs assistance. The increase in award amount is for any single emergency or major disaster declared on or after October 1, 2025.",
+        "snippetHash": "5e80905048fb0488858eb0272a7c93e8d895f88da38ea7399be70849edf0396e",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-09-29/html/2026-19854.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -43,7 +47,8 @@
       "source": {
         "citation": "42 U.S.C. 5174; FR notice 2024-24700",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-09-29/html/2026-19854.htm"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -51,7 +56,7 @@
         "locator": "row 916",
         "versionSha256": "70c15ee6a6e9d1ebe6a1a53e3ebd6df5f0fbe2f5be661483c45af8f79dfaaf37"
       },
-      "notes": "Declarations on or after Oct. 1, 2024; prior-year row. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: govinfo FR-2024-10-24."
+      "notes": "Declarations on or after Oct. 1, 2024; prior-year row. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: govinfo FR-2024-10-24. Proof task, 2026-12-06: supports, quoting \"FEMA gives notice that the maximum amount of IHP financial assistance provided to an individual or household under section 408 of the Stafford Act with respect to any single emergency or major disaster is $44,800 for housing assistance and $44,800 for other needs assistance. The increase in award am\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
     },
     {
       "id": "drive.fact_register.serious_needs_assistance_award.us",
@@ -68,8 +73,12 @@
       "value": 79000,
       "source": {
         "citation": "44 CFR 206.119(b)(1); FR notice 2026-19856",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "FEMA gives notice that the award amount for SNA provided to an individual or household under section 408 of the Robert T. Stafford Disaster Relief and Emergency Assistance Act with respect to any single emergency or major disaster is $790. The increase in award amount is for any single emergency or major disaster declared on or after October 1, 2025.",
+        "snippetHash": "1e58ceb00a2f3f8fa7a55ddaaaf72684d11984cdaa08f59d75f325a5251d045e",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-09-29/html/2026-19856.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -95,7 +104,8 @@
       "source": {
         "citation": "44 CFR 206.119(b)(1); FR notice 2024-24701",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-09-29/html/2026-19856.htm"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -103,7 +113,7 @@
         "locator": "row 918",
         "versionSha256": "9d4011e4b47a65c170e0fd5b71ef1f6ea93b5d7a4ff527c34c25e2abc4ebc924"
       },
-      "notes": "Declarations on or after Oct. 1, 2024; prior-year row. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: govinfo FR-2024-10-24."
+      "notes": "Declarations on or after Oct. 1, 2024; prior-year row. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: govinfo FR-2024-10-24. Proof task, 2026-12-06: supports, quoting \"FEMA gives notice that the award amount for SNA provided to an individual or household under section 408 of the Robert T. Stafford Disaster Relief and Emergency Assistance Act with respect to any single emergency or major disaster is $790. The increase in award amount is for any single emergency or \"; the quote does not show the stored figure, so the rule keeps its evidence tier."
     },
     {
       "id": "drive.fact_register.ihp_registration_period.us",
@@ -119,8 +129,12 @@
       "value": "60 days after declaration; extendable",
       "source": {
         "citation": "44 CFR 206.112",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) Initial period. The standard FEMA registration period is 60 days following the date that the President declares an incident a major disaster or an emergency. (b) Extension of the registration period. FEMA may extend the registration period when the State requests more time to collect registrations from the affected population.",
+        "snippetHash": "bf05f00e2831fea51d10ef89064e4f90774d48db276a27eae363dc3446e3d91a",
+        "url": "https://www.ecfr.gov/current/title-44/section-206.112",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -144,8 +158,12 @@
       "value": "60 days after notice of award or denial",
       "source": {
         "citation": "44 CFR 206.115",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Applicants must file their appeal within 60 days after the date that we notify the applicant of the award or denial of assistance.",
+        "snippetHash": "cd395f5891cb13eae44f9dcaedd0d2c9027da09b3632a2088be1c88a00c15136",
+        "url": "https://www.ecfr.gov/current/title-44/section-206.115#p-206.115(a)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -169,8 +187,12 @@
       "value": "Up to 5 percent of the grant",
       "source": {
         "citation": "44 CFR 206.120(a)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) State administration of other needs assistance. A State may request a grant from FEMA to provide financial assistance to individuals and households in the State under Sec. 206.119. The State may also expend administrative costs not to exceed 5 percent of the amount of the grant in accordance with section 408(f)(1)(b) of the Stafford Act.",
+        "snippetHash": "7219302dd6a85b9d0c16973c74efc3b3d3572e68e800f5b799f42573fdb2e152",
+        "url": "https://www.ecfr.gov/current/title-44/section-206.120#p-206.120(a)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

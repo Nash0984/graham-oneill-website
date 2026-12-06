@@ -16,8 +16,12 @@
       "value": "$5,000 ($2,500 separate return)",
       "source": {
         "citation": "26 U.S.C. 129(a)(2)(A) before P.L. 119-21",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "SEC. 70404. ENHANCEMENT OF THE DEPENDENT CARE ASSISTANCE PROGRAM. (a) In General.--Section 129(a)(2)(A) is amended by striking ``$5,000 ($2,500'' and inserting ``$7,500 ($3,750''. (b) Effective Date.--The amendment made by this section shall apply to taxable years beginning after December 31, 2025.",
+        "snippetHash": "f6def0602f468d7697551424b244ea55864d8da78cc9410f84ca5eaba0ff7491",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -42,8 +46,12 @@
       "value": "$7,500 ($3,750 separate return)",
       "source": {
         "citation": "26 U.S.C. 129(a)(2)(A); P.L. 119-21 sec. 70404",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "SEC. 70404. ENHANCEMENT OF THE DEPENDENT CARE ASSISTANCE PROGRAM. (a) In General.--Section 129(a)(2)(A) is amended by striking ``$5,000 ($2,500'' and inserting ``$7,500 ($3,750''. (b) Effective Date.--The amendment made by this section shall apply to taxable years beginning after December 31, 2025.",
+        "snippetHash": "f6def0602f468d7697551424b244ea55864d8da78cc9410f84ca5eaba0ff7491",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

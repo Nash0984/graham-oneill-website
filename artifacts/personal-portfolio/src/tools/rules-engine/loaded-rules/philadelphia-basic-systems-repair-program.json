@@ -42,7 +42,8 @@
       "source": {
         "citation": "Philadelphia Code Sec. 9-1703; 24 CFR Sec. 570.208(a)(3)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.phila.gov/departments/division-of-housing-and-community-development/about/income-guidelines/"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -50,7 +51,7 @@
         "locator": "row 312 (fr_phl_bsrp_income_ami80)",
         "versionSha256": "2e5a7134b44d1b8c5fcce0c10b167b83b8ff59b14eb2acfb68411bbee114b073"
       },
-      "notes": "Basic Systems Repair Program (BSRP): gross household income must not exceed 80% of the HUD Area Median Income (AMI) for the Philadelphia MSA. Cross-multiplication form: 100 * grossAnnualIncomeCents <= 80 * ami100PctCents. Both values are integer cents (ADR-006). HUD publishes updated AMI limits annually (typically April). The 80% AMI threshold is a CDBG low-moderate income targeting requirement per 24 CFR Sec. 570.208(a)(3). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Basic Systems Repair Program (BSRP): gross household income must not exceed 80% of the HUD Area Median Income (AMI) for the Philadelphia MSA. Cross-multiplication form: 100 * grossAnnualIncomeCents <= 80 * ami100PctCents. Both values are integer cents (ADR-006). HUD publishes updated AMI limits annually (typically April). The 80% AMI threshold is a CDBG low-moderate income targeting requirement per 24 CFR Sec. 570.208(a)(3). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: BSRP limit is 100% AMI ($85,900 for 1 person, $122,700 for 4). Quote: \"Basic Systems Repair Program, Philly First Home Program, Turn the Key Program (100% AMI), | $85,900 | $98,200 | $110,500 | $122,700 | $132,600 | $142,400 | $152,200 | $162,000 | $9,800\" (https://www.phila.gov/departments/division-of-housing-and-community-development/about/income-guidelines/). Value left as loaded until Graham decides."
     },
     {
       "id": "fr_phl_bsrp_ownership_min",
@@ -113,8 +114,12 @@
       ],
       "source": {
         "citation": "Philadelphia Code Sec. 9-1703",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Owner-occupied homeowners who meet household income guidelines.",
+        "snippetHash": "1ec3ff6c642067d203e48b792bfa7d4a8b87760fba903a67dfb4dfe9936a0aa6",
+        "url": "https://www.phila.gov/services/property-lots-housing/get-home-improvement-help/get-emergency-home-repairs/",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -186,7 +191,8 @@
       "source": {
         "citation": "Philadelphia Code Sec. 9-1703; 24 CFR Part 570 (CDBG); 24 CFR Sec. 570.208(a)(3)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.phila.gov/departments/division-of-housing-and-community-development/about/income-guidelines/"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -194,7 +200,7 @@
         "locator": "row 202 (phl_bsrp_income_ownership)",
         "versionSha256": "97ffc1d6c671e829debf029ef2458040db3b6b8c5b8c6037027cda4e705ba6fb"
       },
-      "notes": "BSRP provides grants up to $24,000 for basic system repairs (roof, plumbing, electrical, heating) for low-income owner-occupants. Gross household income must not exceed 80% AMI for the Philadelphia MSA (HUD Area Median Income, updated annually). Property must be single-family residential, owner-occupied for at least 1 year, and located within Philadelphia city limits. No outstanding municipal liens that are not part of an active payment agreement. Decides: phl_bsrp_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "BSRP provides grants up to $24,000 for basic system repairs (roof, plumbing, electrical, heating) for low-income owner-occupants. Gross household income must not exceed 80% AMI for the Philadelphia MSA (HUD Area Median Income, updated annually). Property must be single-family residential, owner-occupied for at least 1 year, and located within Philadelphia city limits. No outstanding municipal liens that are not part of an active payment agreement. Decides: phl_bsrp_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: BSRP income limit is 100% AMI (e.g., $85,900 for 1 person). Quote: \"Basic Systems Repair Program, Philly First Home Program, Turn the Key Program (100% AMI), | $85,900 | $98,200 | $110,500 | $122,700 | $132,600 | $142,400 | $152,200 | $162,000 | $9,800\" (https://www.phila.gov/departments/division-of-housing-and-community-development/about/income-guidelines/). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.notices.phl_bsrp_denial.timely_filing_days.phl",
@@ -261,7 +267,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PHL BSRP AMI 80pct, row 2, column ami80pct_dollars (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://huduser.gov/portal/datasets/il/il25/Section8-IncomeLimits-FY25.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PHL BSRP AMI 80pct",
@@ -269,7 +276,7 @@
         "locator": "row 2, column ami80pct_dollars",
         "versionSha256": "f6c76a94e74759f4edcb2c14457e5137b1c5dc5d34368e85acbc803f84522ef5"
       },
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- HUD FY2025 Philadelphia-Camden-Wilmington MSA. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- HUD FY2025 Philadelphia-Camden-Wilmington MSA. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $66,850 (HUD FY2025 Section 8 low-income 80% limit, household of 1). Quote: \"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD MS FY 2025 MFI: $119,400 ... LOW-INCOME 66850 76400 85950 95500 103150 110800 118450 126100\" (https://huduser.gov/portal/datasets/il/il25/Section8-IncomeLimits-FY25.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.phl_bsrp_ami_80pct.2.annual_income_limit.phl",
@@ -286,7 +293,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PHL BSRP AMI 80pct, row 3, column ami80pct_dollars (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://huduser.gov/portal/datasets/il/il25/Section8-IncomeLimits-FY25.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PHL BSRP AMI 80pct",
@@ -294,7 +302,7 @@
         "locator": "row 3, column ami80pct_dollars",
         "versionSha256": "faaf22c7e4a6920e68e5133901b24dee443f8e79849da039bb2acfc22a43995a"
       },
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- HUD FY2025 Philadelphia-Camden-Wilmington MSA. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- HUD FY2025 Philadelphia-Camden-Wilmington MSA. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $76,400 (HUD FY2025 Section 8 low-income 80% limit, household of 2). Quote: \"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD MS FY 2025 MFI: $119,400 ... LOW-INCOME 66850 76400 85950 95500 103150 110800 118450 126100\" (https://huduser.gov/portal/datasets/il/il25/Section8-IncomeLimits-FY25.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.phl_bsrp_ami_80pct.3.annual_income_limit.phl",
@@ -311,7 +319,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PHL BSRP AMI 80pct, row 4, column ami80pct_dollars (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://huduser.gov/portal/datasets/il/il25/Section8-IncomeLimits-FY25.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PHL BSRP AMI 80pct",
@@ -319,7 +328,7 @@
         "locator": "row 4, column ami80pct_dollars",
         "versionSha256": "c5ca8976a4fdf9e3cf62ab0666d24c3357ec4d123f1d14113da193920834157e"
       },
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- HUD FY2025 Philadelphia-Camden-Wilmington MSA. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- HUD FY2025 Philadelphia-Camden-Wilmington MSA. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $85,950 (HUD FY2025 Section 8 low-income 80% limit, household of 3). Quote: \"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD MS FY 2025 MFI: $119,400 ... LOW-INCOME 66850 76400 85950 95500 103150 110800 118450 126100\" (https://huduser.gov/portal/datasets/il/il25/Section8-IncomeLimits-FY25.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.phl_bsrp_ami_80pct.4.annual_income_limit.phl",
@@ -336,7 +345,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PHL BSRP AMI 80pct, row 5, column ami80pct_dollars (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://huduser.gov/portal/datasets/il/il25/Section8-IncomeLimits-FY25.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PHL BSRP AMI 80pct",
@@ -344,7 +354,7 @@
         "locator": "row 5, column ami80pct_dollars",
         "versionSha256": "7bdf6c2db166f25af7fd0e50633975edcae636a6203bca95cfd99e6773b74a06"
       },
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- HUD FY2025 Philadelphia-Camden-Wilmington MSA. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- HUD FY2025 Philadelphia-Camden-Wilmington MSA. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $95,500 (HUD FY2025 Section 8 low-income 80% limit, household of 4). Quote: \"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD MS FY 2025 MFI: $119,400 ... LOW-INCOME 66850 76400 85950 95500 103150 110800 118450 126100\" (https://huduser.gov/portal/datasets/il/il25/Section8-IncomeLimits-FY25.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.phl_bsrp_ami_80pct.5.annual_income_limit.phl",
@@ -361,7 +371,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PHL BSRP AMI 80pct, row 6, column ami80pct_dollars (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://huduser.gov/portal/datasets/il/il25/Section8-IncomeLimits-FY25.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PHL BSRP AMI 80pct",
@@ -369,7 +380,7 @@
         "locator": "row 6, column ami80pct_dollars",
         "versionSha256": "411c1ae1e3e390dc5cbedb80edb9ba550a85d8b3d2328006fa4cd27f9a850004"
       },
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- HUD FY2025 Philadelphia-Camden-Wilmington MSA. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- HUD FY2025 Philadelphia-Camden-Wilmington MSA. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $103,150 (HUD FY2025 Section 8 low-income 80% limit, household of 5). Quote: \"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD MS FY 2025 MFI: $119,400 ... LOW-INCOME 66850 76400 85950 95500 103150 110800 118450 126100\" (https://huduser.gov/portal/datasets/il/il25/Section8-IncomeLimits-FY25.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.phl_bsrp_ami_80pct.6.annual_income_limit.phl",
@@ -386,7 +397,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PHL BSRP AMI 80pct, row 7, column ami80pct_dollars (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://huduser.gov/portal/datasets/il/il25/Section8-IncomeLimits-FY25.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PHL BSRP AMI 80pct",
@@ -394,7 +406,7 @@
         "locator": "row 7, column ami80pct_dollars",
         "versionSha256": "1e76d61ca84087c2c4c8c951e493ea4591a195a37846800bd48240e82ba485ee"
       },
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- HUD FY2025 Philadelphia-Camden-Wilmington MSA. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- HUD FY2025 Philadelphia-Camden-Wilmington MSA. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $110,800 (HUD FY2025 Section 8 low-income 80% limit, household of 6). Quote: \"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD MS FY 2025 MFI: $119,400 ... LOW-INCOME 66850 76400 85950 95500 103150 110800 118450 126100\" (https://huduser.gov/portal/datasets/il/il25/Section8-IncomeLimits-FY25.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.phl_bsrp_ami_80pct.7.annual_income_limit.phl",
@@ -411,7 +423,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PHL BSRP AMI 80pct, row 8, column ami80pct_dollars (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://huduser.gov/portal/datasets/il/il25/Section8-IncomeLimits-FY25.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PHL BSRP AMI 80pct",
@@ -419,7 +432,7 @@
         "locator": "row 8, column ami80pct_dollars",
         "versionSha256": "f4327b335e2e4382c13aa0a8279951e83279f58de51ec654e079e8eb9262f0b2"
       },
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- HUD FY2025 Philadelphia-Camden-Wilmington MSA. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- HUD FY2025 Philadelphia-Camden-Wilmington MSA. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $118,450 (HUD FY2025 Section 8 low-income 80% limit, household of 7). Quote: \"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD MS FY 2025 MFI: $119,400 ... LOW-INCOME 66850 76400 85950 95500 103150 110800 118450 126100\" (https://huduser.gov/portal/datasets/il/il25/Section8-IncomeLimits-FY25.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.phl_bsrp_ami_80pct.8.annual_income_limit.phl",
@@ -436,7 +449,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PHL BSRP AMI 80pct, row 9, column ami80pct_dollars (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://huduser.gov/portal/datasets/il/il25/Section8-IncomeLimits-FY25.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PHL BSRP AMI 80pct",
@@ -444,7 +458,7 @@
         "locator": "row 9, column ami80pct_dollars",
         "versionSha256": "916efca73496c588c10c4c1f36bf952662660a622921d1f417ae3ea49b13ef4a"
       },
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- HUD FY2025 Philadelphia-Camden-Wilmington MSA. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- HUD FY2025 Philadelphia-Camden-Wilmington MSA. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $126,100 (HUD FY2025 Section 8 low-income 80% limit, household of 8). Quote: \"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD MS FY 2025 MFI: $119,400 ... LOW-INCOME 66850 76400 85950 95500 103150 110800 118450 126100\" (https://huduser.gov/portal/datasets/il/il25/Section8-IncomeLimits-FY25.pdf). Value left as loaded until Graham decides."
     }
   ]
 }

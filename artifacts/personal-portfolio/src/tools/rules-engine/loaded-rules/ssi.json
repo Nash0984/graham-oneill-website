@@ -29,8 +29,12 @@
       ],
       "source": {
         "citation": "20 CFR 416.1100; 42 U.S.C. Sec. 1382(a)(1)(A)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "If an individual's income or resources go above the limit, the person may not qualify for SSI assistance. The countable income limits for individuals and couples are equal to their respective Federal benefit rates (FBR) and generally increase annually according to changes in the cost of living.",
+        "snippetHash": "7da51235a57a7f92044bf6b3aea557a2a56787050616d012c9dfcd6b0abdfea3",
+        "url": "https://www.ssa.gov/OACT/ssir/SSI25/ssi2025.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -65,8 +69,12 @@
       ],
       "source": {
         "citation": "20 CFR Sec. 416.410; SSA COLA Notice, 89 FR 88130 (Nov 7, 2024)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) The maximum Federal Supplemental Security Income (SSI) monthly payment amounts for 2025 under title XVI of the Act will be $967 for an eligible individual; $1,450 for an eligible individual with an eligible spouse; and $484 for an essential person.",
+        "snippetHash": "291c1311cd7d6006ef86272b82d83d81d08bdd2697cc7440be9d8ce223d69203",
+        "url": "https://www.federalregister.gov/documents/2024/10/25/2024-24871/cost-of-living-increase-and-other-determinations-for-2025",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -101,8 +109,12 @@
       ],
       "source": {
         "citation": "20 CFR Sec. 416.414; SSA COLA Notice, 89 FR 88130 (Nov 7, 2024)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) The maximum Federal Supplemental Security Income (SSI) monthly payment amounts for 2025 under title XVI of the Act will be $967 for an eligible individual; $1,450 for an eligible individual with an eligible spouse; and $484 for an essential person.",
+        "snippetHash": "291c1311cd7d6006ef86272b82d83d81d08bdd2697cc7440be9d8ce223d69203",
+        "url": "https://www.federalregister.gov/documents/2024/10/25/2024-24871/cost-of-living-increase-and-other-determinations-for-2025",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -137,8 +149,12 @@
       ],
       "source": {
         "citation": "20 CFR 416.1201; 42 U.S.C. Sec. 1382b",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(c) Effective January 1, 1985 and later. The resources limits and effective dates for January 1, 1985 and later are as follows: ... Jan. 1, 1989 | 2,000 | $3,000",
+        "snippetHash": "d61fd8f6ae35b5a448e6e4b6768d23395340541cf4d95ef144193e92cf92d83f",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.1205#p-416.1205(c)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -182,8 +198,12 @@
       ],
       "source": {
         "citation": "20 CFR 416.1112; 42 U.S.C. Sec. 1382a(b)(4)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(7) One-half of remaining earned income in a month;",
+        "snippetHash": "ef7f9f0680f82b63cb7817cdfdf769f64614153f236f2cf16a21b814af340889",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.1112#p-416.1112(c)(7)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -218,8 +238,12 @@
       ],
       "source": {
         "citation": "20 CFR Sec. 416.1205; 42 U.S.C. Sec. 1382b",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(c) Effective January 1, 1985 and later. The resources limits and effective dates for January 1, 1985 and later are as follows: ... Jan. 1, 1989 | 2,000 | $3,000",
+        "snippetHash": "d61fd8f6ae35b5a448e6e4b6768d23395340541cf4d95ef144193e92cf92d83f",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.1205#p-416.1205(c)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -254,8 +278,12 @@
       ],
       "source": {
         "citation": "20 CFR Sec. 416.906; 42 U.S.C. Sec. 1382c(a)(3)(A); 20 CFR Sec. 416.920",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) The law defines disability as the inability to do any substantial gainful activity by reason of any medically determinable physical or mental impairment which can be expected to result in death or which has lasted or can be expected to last for a continuous period of not less than 12 months.",
+        "snippetHash": "620446fae93b87221a5e8bc304fcfbd2c3493cc9f7911ddb11e1a6cbc3501077",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.905",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -290,8 +318,12 @@
       ],
       "source": {
         "citation": "20 CFR Sec. 416.981; 42 U.S.C. Sec. 1382c(a)(2)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Statutory blindness is central visual acuity of 20/200 or less in the better eye with the use of a correcting lens. An eye which has a limitation in the field of vision so that the widest diameter of the visual field subtends an angle no greater than 20 degrees is considered to have a central visual acuity of 20/200 or less.",
+        "snippetHash": "b55928f6abb842b317726b20253be611f4b6a2aed8c7c2bf4b8710c0aba4527c",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.981",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -326,8 +358,12 @@
       ],
       "source": {
         "citation": "42 U.S.C. Sec. 1382c(a)(1); 20 CFR Sec. 416.202(a)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "You are eligible for SSI benefits if you meet all of the following requirements: (a) You are - (1) Aged 65 or older (subpart H);",
+        "snippetHash": "fd4caf486299f9ba0fb9f2f2dc23430e6e7228c4bce73f05084ad4193d494f23",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.202",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -389,8 +425,12 @@
       ],
       "source": {
         "citation": "42 USC 1382",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) (1) Each aged, blind, or disabled individual who does not have an eligible spouse and - (A) whose income, other than income excluded pursuant to section 1612(b), is at a rate of not more than $1,752 (or, if greater, the amount determined under section 1617) ... shall be an eligible individual for purposes of this title.",
+        "snippetHash": "fb38988732e09d91114ec2567efd8331fa67561cd2b476139b4d071287dca6f0",
+        "url": "https://www.ssa.gov/OP_Home/ssact/title16b/1611.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -442,8 +482,12 @@
       ],
       "source": {
         "citation": "20 CFR 416.1100",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Generally, the more income you have the less your benefit will be. If you have too much income, you are not eligible for a benefit.",
+        "snippetHash": "44d79c78b48adf40dd69d9926755c283a4402473828b3caa1aa96df44be5445f",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.1100",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -510,8 +554,12 @@
       ],
       "source": {
         "citation": "20 CFR 416.1205",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| Effective date | Individual | Individual and spouse | ... | Jan. 1, 1989 | 2,000 | $3,000 |",
+        "snippetHash": "2fae99be5a037d8db30c51cff67dc97393c252b07a98f2b752fcc18d23b60cf3",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.1205",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -578,8 +626,12 @@
       ],
       "source": {
         "citation": "20 CFR 416.1205",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| Effective date | Individual | Individual and spouse | ... | Jan. 1, 1989 | 2,000 | $3,000 |",
+        "snippetHash": "2fae99be5a037d8db30c51cff67dc97393c252b07a98f2b752fcc18d23b60cf3",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.1205",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -631,8 +683,12 @@
       ],
       "source": {
         "citation": "42 USC 1382c(a)(1)(B)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(B) (i) is a resident of the United States, and is either (I) a citizen or (II) an alien lawfully admitted for permanent residence or otherwise permanently residing in the United States under color of law",
+        "snippetHash": "46db8b7bf30637967785f5de272599d9dbec9c217a097d55322ef30fc81a1446",
+        "url": "https://www.ssa.gov/OP_Home/ssact/title16b/1614.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -688,8 +744,12 @@
       ],
       "source": {
         "citation": "20 CFR 416.1112",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(5) $65 of earned income in a month; ... (7) One-half of remaining earned income in a month;",
+        "snippetHash": "486b634295ae5656cf69eb0d36d9f974883e9f1c097c70c17c7703c6ce2d291c",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.1112",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -733,8 +793,12 @@
       ],
       "source": {
         "citation": "20 CFR 416.1124",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(12) The first $20 of any unearned income in a month other than income in the form of in-kind support and maintenance received in the household of another (see Sec. 416.1131) and income based on need. ... If you have less than $20 of unearned income in a month and you have earned income in that month, we will use the rest of the $20 exclusion to reduce the amount of your countable earned income;",
+        "snippetHash": "f246f316c719e9f10e89846498ffdd7120643da6a140a8ddb325a1fb9e1259e1",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.1124#p-416.1124(c)(12)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -808,7 +872,8 @@
       "source": {
         "citation": "20 CFR 416.1112(c)(2)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://secure.ssa.gov/POMS.nsf/lnx/0500820510"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -816,7 +881,7 @@
         "locator": "row 64 (ssi_student_earned_income)",
         "versionSha256": "c252cb8321c2618747bbca05a2282261bbcaae58ad1c216f09b2f60503ef3e94"
       },
-      "notes": "A student under age 22 regularly attending school may exclude up to $2,220 per month of earned income, with an annual maximum of $8,950 Decides: ssi_student_exclusion_amount. Modality: permission; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "A student under age 22 regularly attending school may exclude up to $2,220 per month of earned income, with an annual maximum of $8,950 Decides: ssi_student_exclusion_amount. Modality: permission; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,350/month, $9,460/year in 2025; $2,410/month, $9,730/year in 2026. Quote: \"For Year / 2027 / 2026 | Monthly Exclusion / $2,500 / $2,410 | Maximum exclusion for calendar year / $10,080 / $9,730 * 2025 | $2,350 | $9,460 * 2024 | $2,290 | $9,230 * 2023 | $2,220 | $8,950\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides."
     },
     {
       "id": "ontology.ssi_living_arrangement",
@@ -881,8 +946,12 @@
       ],
       "source": {
         "citation": "20 CFR 416.1131",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Instead of determining the actual dollar value of in-kind support and maintenance, we count one-third of the Federal benefit rate as additional income if you (or you and your eligible spouse) - (1) Live in another person's household (see Sec. 416.1132) for a full calendar month except for temporary absences (see Sec. 416.1149); and (2) Receive shelter from others living in the household. ... and (3) Others within the household pay for or provide you with all of your meals.",
+        "snippetHash": "92bf28e2c0faf1cbbffeb6ffa685f91819e18054e639f035623afb1671d3bcc4",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.1131",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -944,8 +1013,12 @@
       ],
       "source": {
         "citation": "20 CFR 416.601",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Generally, we appoint a representative payee if we have determined that the beneficiary is not able to manage or direct the management of benefit payments in his or her own interest.",
+        "snippetHash": "aa3e78872e510482da6b2075adb087e178cb31c096bdf09dc1525e5d0e8e7442",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.601",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -1002,8 +1075,12 @@
       ],
       "source": {
         "citation": "20 CFR 416.204",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) We redetermine your eligibility on a scheduled basis at periodic intervals.",
+        "snippetHash": "c862a3b904df6fefaa12843f31cb465911342c41e608bdf51d8dc7188ea0e7c3",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.204#p-416.204(b)(1)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -1078,7 +1155,8 @@
       "source": {
         "citation": "20 CFR 416.410; 42 USC 1382(b)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ssa.gov/oact/cola/SSIamts.html"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -1086,7 +1164,7 @@
         "locator": "row 267 (ssi_federal_fbr_ceiling)",
         "versionSha256": "f73e3bafa1229f7806a2cd5da41fc391550ee5591dd556b380e8543477b5997a"
       },
-      "notes": "The federal benefit rate (FBR) is the maximum SSI payment: $943/month for an individual and $1,415/month for an eligible couple (2024 rates). Countable income reduces the FBR dollar-for-dollar below the first-dollar exclusions Decides: ssi_benefit_amount. Modality: obligation; domain: benefit. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "The federal benefit rate (FBR) is the maximum SSI payment: $943/month for an individual and $1,415/month for an eligible couple (2024 rates). Countable income reduces the FBR dollar-for-dollar below the first-dollar exclusions Decides: ssi_benefit_amount. Modality: obligation; domain: benefit. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $967/$1,450 for 2025; $994/$1,491 for 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
     },
     {
       "id": "ontology.ssi_general_income_exclusion.v2",
@@ -1128,8 +1206,12 @@
       ],
       "source": {
         "citation": "20 CFR 416.1124(c)(12); 42 USC 1382a(b)(1)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(12) The first $20 of any unearned income in a month other than income in the form of in-kind support and maintenance received in the household of another (see Sec. 416.1131) and income based on need. ... If you have less than $20 of unearned income in a month and you have earned income in that month, we will use the rest of the $20 exclusion to reduce the amount of your countable earned income;",
+        "snippetHash": "f246f316c719e9f10e89846498ffdd7120643da6a140a8ddb325a1fb9e1259e1",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.1124#p-416.1124(c)(12)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -1181,8 +1263,12 @@
       ],
       "source": {
         "citation": "20 CFR 416.1131; 42 USC 1382a(a)(2)(A)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "in the case of any individual (and his eligible spouse, if any) living in another person's household and receiving support and maintenance in kind from such person, the dollar amounts otherwise applicable to such individual (and spouse) as specified in subsections (a) and (b) of section 1611 shall be reduced by 33 1/3 percent",
+        "snippetHash": "49a5c14d58f2374528a05cd74a0be8ffc49b8b22cba9fd1ff7e29038d200c4f8",
+        "url": "https://www.ssa.gov/OP_Home/ssact/title16b/1612.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -1259,8 +1345,12 @@
       ],
       "source": {
         "citation": "20 CFR 416.901; 42 USC 1382c(a)(3)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The law defines disability as the inability to do any substantial gainful activity by reason of any medically determinable physical or mental impairment which can be expected to result in death or which has lasted or can be expected to last for a continuous period of not less than 12 months.",
+        "snippetHash": "60d5b3cb72d6accdf2b0e8b83a290d8f64dc745c7c194c6b31473fcc707738ef",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.905#p-416.905(a)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -1309,8 +1399,12 @@
       ],
       "source": {
         "citation": "20 CFR 416.1201; 42 USC 1382(a)(1)(B)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| Effective date | Individual | Individual and spouse | ... | Jan. 1, 1989 | 2,000 | $3,000 |",
+        "snippetHash": "2fae99be5a037d8db30c51cff67dc97393c252b07a98f2b752fcc18d23b60cf3",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.1205",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -1374,8 +1468,12 @@
       ],
       "source": {
         "citation": "20 CFR 416.202; 42 USC 1382c(a)(1)(A)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "You are eligible for SSI benefits if you meet all of the following requirements: (a) You are - (1) Aged 65 or older (subpart H); (2) Blind (subpart I); or (3) Disabled (subpart I).",
+        "snippetHash": "63dcdcd03d0ada7919337d77389fbca899fd77ce5d32854f2943ad4e689f98c8",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.202",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -1439,8 +1537,12 @@
       ],
       "source": {
         "citation": "20 CFR 416.981; 42 USC 1382c(a)(2)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Statutory blindness is central visual acuity of 20/200 or less in the better eye with the use of a correcting lens. An eye which has a limitation in the field of vision so that the widest diameter of the visual field subtends an angle no greater than 20 degrees is considered to have a central visual acuity of 20/200 or less.",
+        "snippetHash": "b55928f6abb842b317726b20253be611f4b6a2aed8c7c2bf4b8710c0aba4527c",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.981",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
@@ -1464,8 +1566,12 @@
       "value": "eligibilityCategory in",
       "source": {
         "citation": "42 U.S.C. Sec. 1382; 20 CFR Sec. 416.202",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) Each aged, blind, or disabled individual who does not have an eligible spouse and -",
+        "snippetHash": "ae0c2ad2fc3e1f1f05eb2573cbba2ff33f76d03d3850d42e8425074dd4655aa7",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXVI-partA-sec1382.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -1489,8 +1595,12 @@
       "value": "countableIncome lte",
       "source": {
         "citation": "20 CFR Sec. 416.1100; SSA COLA CY2025",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| 2025 | 2.5% | 967.00 | 1,450.00 |",
+        "snippetHash": "4eab34988319543d28cb910f6e137c98d8b78edf397dbc9bc721e7cca6b448db",
+        "url": "https://www.ssa.gov/oact/cola/SSIamts.html",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -1514,8 +1624,12 @@
       "value": "countableIncome lte",
       "source": {
         "citation": "20 CFR Sec. 416.1100; SSA COLA CY2025",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| 2025 | 2.5% | 967.00 | 1,450.00 |",
+        "snippetHash": "4eab34988319543d28cb910f6e137c98d8b78edf397dbc9bc721e7cca6b448db",
+        "url": "https://www.ssa.gov/oact/cola/SSIamts.html",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -1539,8 +1653,12 @@
       "value": "countableResources lte",
       "source": {
         "citation": "42 U.S.C. Sec. 1382(a)(3)(A); 20 CFR Sec. 416.1205",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(B) The dollar amount referred to in clause (ii) of paragraph (1)(B), shall be $1,500 prior to January 1, 1985, and shall be increased to ... $2,000 on January 1, 1989.",
+        "snippetHash": "ee657b2f2a6dedd6b26cf38ca7c35e26aa10488b1413fe942deae20a5b868d83",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXVI-partA-sec1382.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -1564,8 +1682,12 @@
       "value": "countableResources lte",
       "source": {
         "citation": "42 U.S.C. Sec. 1382(a)(3)(B); 20 CFR Sec. 416.1205",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(3)(A) The dollar amount referred to in clause (i) of paragraph (1)(B), and in paragraph (2)(B), shall be $2,250 prior to January 1, 1985, and shall be increased to ... $3,000 on January 1, 1989.",
+        "snippetHash": "b6ff71a0ebfd22c184a0f17eef2f80a5687e686a45a95ded65d4e590a6633249",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXVI-partA-sec1382.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
@@ -1590,8 +1712,12 @@
       "value": 99400,
       "source": {
         "citation": "42 U.S.C. Sec. 1382(b); 20 CFR Sec. 416.410",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| 2026 | 2.8% | 994.00 | 1,491.00 |",
+        "snippetHash": "c11887afcb2cb9901309eff87793de688e9da98cdbeb26aede0f89522c67a506",
+        "url": "https://www.ssa.gov/oact/cola/SSIamts.html",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
@@ -1615,8 +1741,12 @@
       "value": 99400,
       "source": {
         "citation": "20 CFR 416.410; SSA COLA Notice (2.8% COLA eff. Jan 1 2026)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| 2026 | 2.8% | 994.00 | 1,491.00 |",
+        "snippetHash": "c11887afcb2cb9901309eff87793de688e9da98cdbeb26aede0f89522c67a506",
+        "url": "https://www.ssa.gov/oact/cola/SSIamts.html",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Factcheck Additions",
@@ -1640,8 +1770,12 @@
       "value": 149100,
       "source": {
         "citation": "20 CFR 416.414; SSA COLA Notice (2.8% COLA eff. Jan 1 2026)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| 2026 | 2.8% | 994.00 | 1,491.00 |",
+        "snippetHash": "c11887afcb2cb9901309eff87793de688e9da98cdbeb26aede0f89522c67a506",
+        "url": "https://www.ssa.gov/oact/cola/SSIamts.html",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Factcheck Additions",
@@ -1740,8 +1874,12 @@
       "value": 1400,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 5, column stateSupplementSSI (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Independent Living/Individual $994.00 $14.00",
+        "snippetHash": "b92cc8ddccc3dc2129f8177bb0f600f1dbbc9f3560af5b442a5e5e26cc5abf73",
+        "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/RF/Public/RFT/248.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
@@ -1766,7 +1904,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 6, column stateSupplementSSI (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "http://services.dpw.state.pa.us/oimpolicymanuals/ma/387_SSI/387_Appendix_A.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
@@ -1774,7 +1913,7 @@
         "locator": "row 6, column stateSupplementSSI",
         "versionSha256": "a5848ab25fe2a493fa885659b4f62f42d5b21466160ed443a827ac45715787fa"
       },
-      "notes": "Pennsylvania uses Broad-Based Cat-El at 200% FPL. DHS administers SNAP. SSI state supplement for aged/blind/disabled. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Pennsylvania uses Broad-Based Cat-El at 200% FPL. DHS administers SNAP. SSI state supplement for aged/blind/disabled. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $22.10 individual, independent living (A living arrangement), 2026. Quote: \"NOTE: The above amounts include the following state supplements: A Living Arrangement $22.10 $33.30\" (http://services.dpw.state.pa.us/oimpolicymanuals/ma/387_SSI/387_Appendix_A.htm). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.snap_tanf_config.ssi_state_supplement.va",
@@ -1816,7 +1955,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 8, column stateSupplementSSI (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415058"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
@@ -1824,7 +1964,7 @@
         "locator": "row 8, column stateSupplementSSI",
         "versionSha256": "1fed6a1364feda278613b2cc08d872e569de53ec1e38baf46463a1e64aeb1e5f"
       },
-      "notes": "California uses Broad-Based Cat-El at 200% FPL. CalFresh program. SSP supplement for SSI recipients. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "California uses Broad-Based Cat-El at 200% FPL. CalFresh program. SSP supplement for SSI recipients. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $239.94 aged/disabled, $324.32 blind (independent living with cooking, Jan 2026). Quote: \"| A | A | Aged | 994.00 | 239.94 | 1233.94 | | | Blind | 994.00 | 324.32 | 1318.32 | | | Disabled | 994.00 | 239.94 | 1233.94 |\" (https://secure.ssa.gov/poms.nsf/lnx/0501415058). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.snap_tanf_config.ssi_state_supplement.dc",
@@ -1840,8 +1980,12 @@
       "value": 0,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 9, column stateSupplementSSI (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| A | A | All | 994.00 | 681.00 | 1675.00 | | B | All | 994.00 | 791.00 | 1785.00 | | Z | All | 994.00 | 0.00 | 994.00 |",
+        "snippetHash": "3162e101661f76a3cfa71144efa438a941c236f57de3404f1d7db02cf3c1ecfb",
+        "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415058",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
@@ -1915,8 +2059,12 @@
       "value": 8700,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 12, column stateSupplementSSI (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "A | A | Living Alone | $994 | $87 | $1,081",
+        "snippetHash": "3cabe905e613dab2b2af754fba4a3be6b746aba0e83a85947c7adb66999627dd",
+        "url": "https://opwdd.ny.gov/system/files/documents/2025/11/25-inf-06-attachment-1.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
@@ -2041,7 +2189,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 17, column stateSupplementSSI (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-478-0055"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
@@ -2049,7 +2198,7 @@
         "locator": "row 17, column stateSupplementSSI",
         "versionSha256": "e9253d881274e726eb5c8cca573c8ba6ebe8ab38c91145e396929a8812b068ea"
       },
-      "notes": "Washington uses Broad-Based Cat-El at 200% FPL. DSHS administers SNAP (EBT). SSP supplement $88/month (WAC 388-835-0030). WA TANF (WorkFirst) income limit approx. 30% FPL per WAC 388-478-0020. Payment schedule @verified 2026-05-27 from WAC 388-478-0020, WSR 23-23-054 eff. 1/1/2024. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Washington uses Broad-Based Cat-El at 200% FPL. DSHS administers SNAP (EBT). SSP supplement $88/month (WAC 388-835-0030). WA TANF (WorkFirst) income limit approx. 30% FPL per WAC 388-478-0020. Payment schedule @verified 2026-05-27 from WAC 388-478-0020, WSR 23-23-054 eff. 1/1/2024. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $33.00 (from July 1, 2026; $35.50 from April 1, 2024 to June 30, 2026). Quote: \"(2) Monthly SSP rate standards for eligible persons as described in WAC 388-474-0012 are: (a) $33.00 for: (i) Individuals with an ineligible spouse; (ii) Aged 65 and older; (iii) Blind as determined by SSA; or (iv) Disabled as determined by SSA.\" (https://app.leg.wa.gov/wac/default.aspx?cite=388-478-0055). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.snap_tanf_config.ssi_state_supplement.co",
@@ -2091,7 +2240,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 19, column stateSupplementSSI (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415058"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
@@ -2099,7 +2249,7 @@
         "locator": "row 19, column stateSupplementSSI",
         "versionSha256": "42226f62ae1aca744be2df028284a8ab51df4fe6fe328fc2485de39349d4f013"
       },
-      "notes": "New Jersey uses Broad-Based Cat-El at 185% FPL. DHS administers SNAP (EBT). SSI state supplement $26/month. NJ TANF (WorkFirst NJ) income limit approx. 30% FPL per N.J.A.C. 10:90-3.3. Payment schedule @verified 2026-05-27 from N.J.A.C. 10:90-3.3 Schedule II, Admin. Change eff. 7/10/2023. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "New Jersey uses Broad-Based Cat-El at 185% FPL. DHS administers SNAP (EBT). SSI state supplement $26/month. NJ TANF (WorkFirst NJ) income limit approx. 30% FPL per N.J.A.C. 10:90-3.3. Payment schedule @verified 2026-05-27 from N.J.A.C. 10:90-3.3 Schedule II, Admin. Change eff. 7/10/2023. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $31.25 (OS code B, living alone or with others, Jan 2026). Quote: \"| A | A | All | 994.00 | 150.05 | 1144.05 | | B | All | 994.00 | 31.25 | 1025.25 |\" (https://secure.ssa.gov/poms.nsf/lnx/0501415058). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.snap_tanf_config.ssi_state_supplement.de",
@@ -2115,8 +2265,12 @@
       "value": 0,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 20, column stateSupplementSSI (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| A | A | All | 994.00 | 140.00 | 1134.00 | | Z | All | 994.00 | 0.00 | 994.00 |",
+        "snippetHash": "8ec2f46db1ace3e664622b7b50515a74aa9e33aa15c246d71020d1def3e11654",
+        "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415058",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
@@ -2141,7 +2295,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 21, column stateSupplementSSI (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.mass.gov/doc/federal-and-state-payment-levels-for-calendar-year-cy-2026/download"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
@@ -2149,7 +2304,7 @@
         "locator": "row 21, column stateSupplementSSI",
         "versionSha256": "80a9503938b866948e982d00bf38528907f5cbdb27a2fe1c49773a07d2785cf7"
       },
-      "notes": "Massachusetts uses Broad-Based Cat-El at 200% FPL. DTA administers SNAP (EBT). SSI supplement $174/month (highest in 24-jurisdiction set). MA TANF (TAFDC) income limit approx. 115% FPL per 106 CMR 704.410. Payment schedule @verified 2026-05-27 from mass.gov TAFDC table, Column A (No Rent), after 10% FY25 increase eff. April 2025. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Massachusetts uses Broad-Based Cat-El at 200% FPL. DTA administers SNAP (EBT). SSI supplement $174/month (highest in 24-jurisdiction set). MA TANF (TAFDC) income limit approx. 115% FPL per 106 CMR 704.410. Payment schedule @verified 2026-05-27 from mass.gov TAFDC table, Column A (No Rent), after 10% FY25 increase eff. April 2025. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $128.82 aged individual, full cost of living (SLA A), CY2026; other categories differ ($149.74, $114.39). Quote: \"Individual | $994.00 | $128.82 | $1,122.82\" (https://www.mass.gov/doc/federal-and-state-payment-levels-for-calendar-year-cy-2026/download). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.snap_tanf_config.ssi_state_supplement.nc",
@@ -2191,7 +2346,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 23, column stateSupplementSSI (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ssa.gov/ssi/text-benefits-ussi.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
@@ -2199,7 +2355,7 @@
         "locator": "row 23, column stateSupplementSSI",
         "versionSha256": "b795c24a6b5794cba05cb7b44f081cc7ab91141cabe64ad0ab51d6d014502032"
       },
-      "notes": "Tennessee does not use Broad-Based Cat-El (standard 130% FPL). DHS administers SNAP. No SSI state supplement. No Medicaid expansion (categorically eligible only). TN TANF (Families First) income limit 17% FPL per Tenn. Code Ann. Sec. 71-3-124. Payment schedule @verified 2026-05-27 from TN DHS Families First Income Standards & Allotments PDF, FF Grant column, eff. 7/1/2021. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Tennessee does not use Broad-Based Cat-El (standard 130% FPL). DHS administers SNAP. No SSI state supplement. No Medicaid expansion (categorically eligible only). TN TANF (Families First) income limit 17% FPL per Tenn. Code Ann. Sec. 71-3-124. Payment schedule @verified 2026-05-27 from TN DHS Families First Income Standards & Allotments PDF, FF Grant column, eff. 7/1/2021. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"The following States or territories do not pay a supplement to people who receive SSI: Arizona, Northern Mariana Islands, Arkansas, Tennessee, Mississippi, West Virginia, North Dakota\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
     },
     {
       "id": "workbook.snap_tanf_config.ssi_state_supplement.az",
@@ -2216,7 +2372,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 24, column stateSupplementSSI (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ssa.gov/ssi/text-benefits-ussi.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
@@ -2224,7 +2381,7 @@
         "locator": "row 24, column stateSupplementSSI",
         "versionSha256": "4777d37baedfa7b97bc497d37c2efeac852ec9c925c6dc3bd2925f03538e863c"
       },
-      "notes": "Arizona uses Broad-Based Cat-El at 185% FPL. DES administers SNAP (EBT). No SSI state supplement. Medicaid expansion via AHCCCS. CCDF threshold 100% FPL - most restrictive in 24-jurisdiction set. AZ TANF (EMPOWER) income limit approx. 46% FPL per A.R.S. Sec. 46-292. Payment schedule @verified 2026-05-27 from AZ DES EMPOWER (with shelter, A.R.S. Sec. 46-292), confirmed via az.db101.org. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Arizona uses Broad-Based Cat-El at 185% FPL. DES administers SNAP (EBT). No SSI state supplement. Medicaid expansion via AHCCCS. CCDF threshold 100% FPL - most restrictive in 24-jurisdiction set. AZ TANF (EMPOWER) income limit approx. 46% FPL per A.R.S. Sec. 46-292. Payment schedule @verified 2026-05-27 from AZ DES EMPOWER (with shelter, A.R.S. Sec. 46-292), confirmed via az.db101.org. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"The following States or territories do not pay a supplement to people who receive SSI: Arizona, Northern Mariana Islands, Arkansas, Tennessee, Mississippi, West Virginia, North Dakota\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
     },
     {
       "id": "workbook.snap_tanf_config.ssi_state_supplement.mn",
@@ -2241,7 +2398,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 25, column stateSupplementSSI (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-073585.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
@@ -2249,7 +2407,7 @@
         "locator": "row 25, column stateSupplementSSI",
         "versionSha256": "d0177153e53c800750660a3e37d062e6dc9c2609425c8f3eec4811a64cefef66"
       },
-      "notes": "Minnesota uses Broad-Based Cat-El at 165% FPL (Minn. Stat. Sec. 256D.024). DHS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Minnesota uses Broad-Based Cat-El at 165% FPL (Minn. Stat. Sec. 256D.024). DHS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: MSA living-alone standard $1,055 (grant for SSI recipient living alone about $81 = $1,055 - ($994 - $20)). Quote: \"2026 MSA MONTHLY ASSISTANCE STANDARDS Person living alone $1,055.00 Person living with others $755.33\" (https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-073585.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.snap_tanf_config.ssi_state_supplement.wi",
@@ -2266,7 +2424,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 26, column stateSupplementSSI (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.dhs.wisconsin.gov/ssi/benefits.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
@@ -2274,7 +2433,7 @@
         "locator": "row 26, column stateSupplementSSI",
         "versionSha256": "4b67bdc543d50d7168edcbf9e9c84202b0a9984b8e07f8c4b08c96c716e13a57"
       },
-      "notes": "Wisconsin uses Broad-Based Cat-El at 200% FPL (Wis. Admin. Code DHS Sec. 37.18). DHS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Wisconsin uses Broad-Based Cat-El at 200% FPL (Wis. Admin. Code DHS Sec. 37.18). DHS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $92.16 state payment, eligible individual, 2026. Quote: \"Eligible Individual | $994.00 | $92.16 | $1,086.16\" (https://www.dhs.wisconsin.gov/ssi/benefits.htm). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.snap_tanf_config.ssi_state_supplement.or",
@@ -2316,7 +2475,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 28, column stateSupplementSSI (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ssa.gov/ssi/text-benefits-ussi.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
@@ -2324,7 +2484,7 @@
         "locator": "row 28, column stateSupplementSSI",
         "versionSha256": "715d2b830bdc7033cb8897369f9e6e721afa0e36075278c990b11eb25d3d3924"
       },
-      "notes": "West Virginia does not use Broad-Based Cat-El (standard 130% FPL). DHHR administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "West Virginia does not use Broad-Based Cat-El (standard 130% FPL). DHHR administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"The following States or territories do not pay a supplement to people who receive SSI: Arizona, Northern Mariana Islands, Arkansas, Tennessee, Mississippi, West Virginia, North Dakota\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
     },
     {
       "id": "workbook.snap_tanf_config.ssi_state_supplement.ky",
@@ -2466,7 +2626,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 34, column stateSupplementSSI (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ssa.gov/ssi/text-benefits-ussi.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
@@ -2474,7 +2635,7 @@
         "locator": "row 34, column stateSupplementSSI",
         "versionSha256": "ec272078cca7086a8b6cff43e5f3c622b6704b00fa5fbcf7d675c1ab7bbbe369"
       },
-      "notes": "Arkansas does not use Broad-Based Cat-El (standard 130% FPL). DHS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Arkansas does not use Broad-Based Cat-El (standard 130% FPL). DHS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"The following States or territories do not pay a supplement to people who receive SSI: Arizona, Northern Mariana Islands, Arkansas, Tennessee, Mississippi, West Virginia, North Dakota\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
     },
     {
       "id": "workbook.fiscal_year_config.fy2025.ssi_federalbenefitrate.us",
@@ -2492,7 +2653,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27, row 2, column ssi_federalBenefitRate (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ssa.gov/oact/cola/SSIamts.html"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27",
@@ -2500,7 +2662,7 @@
         "locator": "row 2, column ssi_federalBenefitRate",
         "versionSha256": "d54b81a690231aa903f3303bcab8e301cf3c05374ed5ab65f005a7aef77be169"
       },
-      "notes": "Source note: FPL: 2024 HHS Poverty Guidelines (89 FR 2961); SSI FBR: 20 CFR Section 416.410-414, 2025 COLA. Workbook source file: federalBenefitTables.ts."
+      "notes": "Source note: FPL: 2024 HHS Poverty Guidelines (89 FR 2961); SSI FBR: 20 CFR Section 416.410-414, 2025 COLA. Workbook source file: federalBenefitTables.ts. Proof task, 2026-12-06: the source differs. Source: $967 effective January 2025; Oct-Dec 2024 amount was $943. Quote: \"For 1984 and later, the amounts were effective for January. ... | 2025 | 2.5% | 967.00 | 1,450.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.fiscal_year_config.fy2025.ssi_federalbenefitratecouple.us",
@@ -2518,7 +2680,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27, row 2, column ssi_federalBenefitRateCouple (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ssa.gov/oact/cola/SSIamts.html"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27",
@@ -2526,7 +2689,7 @@
         "locator": "row 2, column ssi_federalBenefitRateCouple",
         "versionSha256": "d54b81a690231aa903f3303bcab8e301cf3c05374ed5ab65f005a7aef77be169"
       },
-      "notes": "Source note: FPL: 2024 HHS Poverty Guidelines (89 FR 2961); SSI FBR: 20 CFR Section 416.410-414, 2025 COLA. Workbook source file: federalBenefitTables.ts."
+      "notes": "Source note: FPL: 2024 HHS Poverty Guidelines (89 FR 2961); SSI FBR: 20 CFR Section 416.410-414, 2025 COLA. Workbook source file: federalBenefitTables.ts. Proof task, 2026-12-06: the source differs. Source: $1,450 effective January 2025; Oct-Dec 2024 amount was $1,415. Quote: \"For 1984 and later, the amounts were effective for January. ... | 2025 | 2.5% | 967.00 | 1,450.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.fiscal_year_config.fy2026.ssi_federalbenefitrate.us",
@@ -2544,7 +2707,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27, row 3, column ssi_federalBenefitRate (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ssa.gov/oact/cola/SSIamts.html"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27",
@@ -2552,7 +2716,7 @@
         "locator": "row 3, column ssi_federalBenefitRate",
         "versionSha256": "c3ef36ebaa1da2cf19afeda963f1c00a9b1c99c80a8f0623772cefd8dbaa13b9"
       },
-      "notes": "Source note: FPL: 2025 HHS Poverty Guidelines (90 FR 8824); SSI FBR: 2.8% COLA eff Jan 1 2026 -- RESOLVES prior stale-value finding (was recorded as hardcoded at FY2025 967/1450, correct FY2026 994/1491 confirmed here). Workbook source file: federalBenefitTables.ts."
+      "notes": "Source note: FPL: 2025 HHS Poverty Guidelines (90 FR 8824); SSI FBR: 2.8% COLA eff Jan 1 2026 -- RESOLVES prior stale-value finding (was recorded as hardcoded at FY2025 967/1450, correct FY2026 994/1491 confirmed here). Workbook source file: federalBenefitTables.ts. Proof task, 2026-12-06: the source differs. Source: $994 effective January 2026; Oct-Dec 2025 amount was $967. Quote: \"For 1984 and later, the amounts were effective for January. ... | 2026 | 2.8% | 994.00 | 1,491.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.fiscal_year_config.fy2026.ssi_federalbenefitratecouple.us",
@@ -2570,7 +2734,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27, row 3, column ssi_federalBenefitRateCouple (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ssa.gov/oact/cola/SSIamts.html"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27",
@@ -2578,7 +2743,7 @@
         "locator": "row 3, column ssi_federalBenefitRateCouple",
         "versionSha256": "c3ef36ebaa1da2cf19afeda963f1c00a9b1c99c80a8f0623772cefd8dbaa13b9"
       },
-      "notes": "Source note: FPL: 2025 HHS Poverty Guidelines (90 FR 8824); SSI FBR: 2.8% COLA eff Jan 1 2026 -- RESOLVES prior stale-value finding (was recorded as hardcoded at FY2025 967/1450, correct FY2026 994/1491 confirmed here). Workbook source file: federalBenefitTables.ts."
+      "notes": "Source note: FPL: 2025 HHS Poverty Guidelines (90 FR 8824); SSI FBR: 2.8% COLA eff Jan 1 2026 -- RESOLVES prior stale-value finding (was recorded as hardcoded at FY2025 967/1450, correct FY2026 994/1491 confirmed here). Workbook source file: federalBenefitTables.ts. Proof task, 2026-12-06: the source differs. Source: $1,491 effective January 2026; Oct-Dec 2025 amount was $1,450. Quote: \"For 1984 and later, the amounts were effective for January. ... | 2026 | 2.8% | 994.00 | 1,491.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.constants.ssi_individual_benefit_rate.us",
@@ -2595,7 +2760,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 34 (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ssa.gov/oact/cola/SSIamts.html"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -2603,7 +2769,7 @@
         "locator": "row 34",
         "versionSha256": "569789a8fc552109f49cb085df24f684b9dd2e1dcce3b7f13fa40894948e7e57"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $967 applied Jan to Dec 2025; $994 from January 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.constants.ssi_couple_benefit_rate.us",
@@ -2620,7 +2786,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 35 (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ssa.gov/oact/cola/SSIamts.html"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -2628,7 +2795,7 @@
         "locator": "row 35",
         "versionSha256": "b2abaa0d8465ee38e844fb86f5935fe622537aa37c0555a0ccf7aa52d9d25de8"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $1,450 applied Jan to Dec 2025; $1,491 from January 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.constants.ssi_student_earned_income_exclusion_monthly.us",
@@ -2645,7 +2812,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 36 (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://secure.ssa.gov/POMS.nsf/lnx/0500820510"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -2653,7 +2821,7 @@
         "locator": "row 36",
         "versionSha256": "eb4f724a2742f99c7818e37cb12fba3c52281bc879441644aeb8eb7cf8876ca9"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,350 for 2025; $2,410 per month from January 2026. Quote: \"| For Year | Monthly Exclusion | Maximum exclusion for calendar year | | 2026 | $2,410 | $9,730 | | 2025 | $2,350 | $9,460 |\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.constants.ssi_student_earned_income_exclusion_annual.us",
@@ -2670,7 +2838,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 37 (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://secure.ssa.gov/POMS.nsf/lnx/0500820510"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -2678,7 +2847,7 @@
         "locator": "row 37",
         "versionSha256": "6068fd60c31f4a36dfdda5d66f93f3b06fbe457954d67414bc3159398278a6c0"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $9,460 for 2025; $9,730 for 2026. Quote: \"| For Year | Monthly Exclusion | Maximum exclusion for calendar year | | 2026 | $2,410 | $9,730 | | 2025 | $2,350 | $9,460 |\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.constants.ssi_resource_limit_individual.us",
@@ -2694,8 +2863,12 @@
       "value": 2000,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 38 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| Effective date | Individual | Individual and spouse | ... | Jan. 1, 1989 | 2,000 | $3,000 |",
+        "snippetHash": "2fae99be5a037d8db30c51cff67dc97393c252b07a98f2b752fcc18d23b60cf3",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.1205",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -2719,8 +2892,12 @@
       "value": 3000,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 39 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| Effective date | Individual | Individual and spouse | ... | Jan. 1, 1989 | 2,000 | $3,000 |",
+        "snippetHash": "2fae99be5a037d8db30c51cff67dc97393c252b07a98f2b752fcc18d23b60cf3",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.1205",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -2744,8 +2921,12 @@
       "value": 65,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 40 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(A) is 65 years of age or older, is blind (as determined under paragraph (2)), or is disabled (as determined under paragraph (3)), and",
+        "snippetHash": "202df9652920546a1538ee84bb4f023c598aa88cd88a645932e526d866eba584",
+        "url": "https://www.ssa.gov/OP_Home/ssact/title16b/1614.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -2770,7 +2951,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 69 (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ssa.gov/ssi/text-disable-ussi.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -2778,7 +2960,7 @@
         "locator": "row 69",
         "versionSha256": "2f36e1f43cbb9b9cbf8a5ce76287a130d083e4eb3a2679ea5f6212ce883ff7b6"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 6 to 8 months. Quote: \"HOW LONG DOES THE MEDICAL DECISION TAKE? The timeframe can vary widely, but the decision usually takes six to eight months from the date of application.\" (https://www.ssa.gov/ssi/text-disable-ussi.htm). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.constants.ssi_decision_citation.us",
@@ -2794,8 +2976,12 @@
       "value": "'20 CFR Sec. 416.1400'",
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 70 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) Explanation of the administrative review process. This subpart explains the procedures we follow in determining your rights under title XVI of the Social Security Act.",
+        "snippetHash": "df7da7de155b50de6e060e7fe03efde417338b1dc2c51a8d5bf33a41d882454b",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.1400",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -2820,7 +3006,8 @@
       "source": {
         "citation": "W&I Code Sec. 12200 (California SSP)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415058"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SSI State Supplements",
@@ -2828,7 +3015,7 @@
         "locator": "row 2, column individual",
         "versionSha256": "bd3d266b57e122f8517afe8d895027bb8833a5914154dc69bc79728fc247fb28"
       },
-      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $239.94 (aged/disabled individual, independent living, Jan 2026). Quote: \"The following charts display the coding and monthly payment levels for California effective January 1, 2026: ... | A | A | Aged | 994.00 | 239.94 | 1233.94 | ... | Disabled | 994.00 | 239.94 | 1233.94 |\" (https://secure.ssa.gov/poms.nsf/lnx/0501415058). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.ssi_state_supplement.couple.ca",
@@ -2845,7 +3032,8 @@
       "source": {
         "citation": "W&I Code Sec. 12200 (California SSP)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415058"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SSI State Supplements",
@@ -2853,7 +3041,7 @@
         "locator": "row 2, column couple",
         "versionSha256": "bd3d266b57e122f8517afe8d895027bb8833a5914154dc69bc79728fc247fb28"
       },
-      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $607.83 (aged/disabled couple, independent living, Jan 2026). Quote: \"b. Couple payment levels for California ... | A | A | Aged/Aged | 1491.00 | 607.83 | 2098.83 | ... | Disabled/Disabled | 1491.00 | 607.83 | 2098.83 |\" (https://secure.ssa.gov/poms.nsf/lnx/0501415058). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.ssi_state_supplement.individual.ny",
@@ -2869,8 +3057,12 @@
       "value": 8700,
       "source": {
         "citation": "SSL Sec. 209 (New York SSP)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2026 SSI and SSP Maximum Monthly Benefit Levels Chart ... A A Living Alone $994 $87 $1,081",
+        "snippetHash": "eb4df2a5800c54d51c67de8bdfd21cfdcb9409d4b86081586c3f52e9247ea836",
+        "url": "https://opwdd.ny.gov/system/files/documents/2025/11/25-inf-06-attachment-1.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SSI State Supplements",
@@ -2895,7 +3087,8 @@
       "source": {
         "citation": "SSL Sec. 209 (New York SSP)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://opwdd.ny.gov/system/files/documents/2025/11/25-inf-06-attachment-1.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SSI State Supplements",
@@ -2903,7 +3096,7 @@
         "locator": "row 3, column couple",
         "versionSha256": "d95f608fe15b76b6428f1679a0c7464639c452c381bbbfbc385ac223df3ae038"
       },
-      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $104 state supplement for a couple living alone (2026). Quote: \"A A Living Alone $994 $87 $1,081 $1,491 $104 $1,595\" (https://opwdd.ny.gov/system/files/documents/2025/11/25-inf-06-attachment-1.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.ssi_state_supplement.individual.ma",
@@ -2919,8 +3112,12 @@
       "value": 11439,
       "source": {
         "citation": "MGL c. 118A (Massachusetts SSP)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Massachusetts State Supplement Calendar Year 2026 Payment Levels ... Individual $994.00 $114.39 $1,108.39",
+        "snippetHash": "46c4b686799d6c57beeb0e451cb095b76f8d4fec525cc4a09bbfcc56bf8d4f76",
+        "url": "https://www.mass.gov/doc/federal-and-state-payment-levels-for-calendar-year-cy-2026/download",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SSI State Supplements",
@@ -2945,7 +3142,8 @@
       "source": {
         "citation": "MGL c. 118A (Massachusetts SSP)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.mass.gov/doc/federal-and-state-payment-levels-for-calendar-year-cy-2026/download"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SSI State Supplements",
@@ -2953,7 +3151,7 @@
         "locator": "row 4, column couple",
         "versionSha256": "6c2836df48a60dcd898796ea3946c128c14db9d7ea14953a39cadf4fde8abb01"
       },
-      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $90.03 state supplement per spouse (Disabled, SLA A); $100.86 per Aged spouse. Quote: \"Massachusetts State Supplement Calendar Year 2026 Payment Levels ... Spouse $745.50 $90.03 $835.53\" (https://www.mass.gov/doc/federal-and-state-payment-levels-for-calendar-year-cy-2026/download). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.ssi_state_supplement.individual.pa",
@@ -2970,7 +3168,8 @@
       "source": {
         "citation": "62 P.S. Sec. 1721 (Pennsylvania SSP)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "http://services.dpw.state.pa.us/oimpolicymanuals/ma/387_SSI/387_Appendix_A.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SSI State Supplements",
@@ -2978,7 +3177,7 @@
         "locator": "row 5, column individual",
         "versionSha256": "ab364a114b78478aed973e422272dbbc4e3e5df0ee5c77102b91cb300e8aa422"
       },
-      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $22.10 individual, A living arrangement. Quote: \"Effective January 1, 2026 ... NOTE: The above amounts include the following state supplements: | A Living Arrangement | | $22.10 | $33.30 |\" (http://services.dpw.state.pa.us/oimpolicymanuals/ma/387_SSI/387_Appendix_A.htm). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.ssi_state_supplement.couple.pa",
@@ -2995,7 +3194,8 @@
       "source": {
         "citation": "62 P.S. Sec. 1721 (Pennsylvania SSP)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "http://services.dpw.state.pa.us/oimpolicymanuals/ma/387_SSI/387_Appendix_A.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SSI State Supplements",
@@ -3003,7 +3203,7 @@
         "locator": "row 5, column couple",
         "versionSha256": "ab364a114b78478aed973e422272dbbc4e3e5df0ee5c77102b91cb300e8aa422"
       },
-      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $33.30 couple, A living arrangement. Quote: \"Effective January 1, 2026 ... NOTE: The above amounts include the following state supplements: | A Living Arrangement | | $22.10 | $33.30 |\" (http://services.dpw.state.pa.us/oimpolicymanuals/ma/387_SSI/387_Appendix_A.htm). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.case_deadlines.ssi.determinationdays.us",
@@ -3020,7 +3220,8 @@
       "source": {
         "citation": "20 CFR Sec. 416.330",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.330"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
@@ -3028,7 +3229,7 @@
         "locator": "row 7, column determinationDays",
         "versionSha256": "c689e7d7c40c3ac27b684f5d073e3c38aebe796e637b793d80ea4eb2e4d06cfb"
       },
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No determination deadline in 416.330. Quote: \"...the application will remain in effect from the date it is filed until we make a final determination on your application, unless there is a hearing decision on your application.\" (https://www.ecfr.gov/current/title-20/section-416.330). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.case_deadlines.ssi.renewalperioddays.us",
@@ -3045,7 +3246,8 @@
       "source": {
         "citation": "20 CFR Sec. 416.204",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.204"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
@@ -3053,7 +3255,7 @@
         "locator": "row 7, column renewalPeriodDays",
         "versionSha256": "c689e7d7c40c3ac27b684f5d073e3c38aebe796e637b793d80ea4eb2e4d06cfb"
       },
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No fixed interval; varies by case. Quote: \"(1) We redetermine your eligibility on a scheduled basis at periodic intervals. The length of time between scheduled redeterminations varies depending on the likelihood that your situation may change ...\" (https://www.ecfr.gov/current/title-20/section-416.204). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.case_deadlines.ssi.certificationperiodmonths.us",
@@ -3070,7 +3272,8 @@
       "source": {
         "citation": "20 CFR Sec. 416.204",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.204"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
@@ -3078,7 +3281,7 @@
         "locator": "row 7, column certificationPeriodMonths",
         "versionSha256": "c689e7d7c40c3ac27b684f5d073e3c38aebe796e637b793d80ea4eb2e4d06cfb"
       },
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No fixed interval; varies by case. Quote: \"(1) We redetermine your eligibility on a scheduled basis at periodic intervals. The length of time between scheduled redeterminations varies depending on the likelihood that your situation may change ...\" (https://www.ecfr.gov/current/title-20/section-416.204). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.case_deadlines.ssi.changereportingdays.us",
@@ -3094,8 +3297,12 @@
       "value": 10,
       "source": {
         "citation": "20 CFR Sec. 416.714",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "If you do not report within 10 days after the close of the month in which the event happens, your report will be late.",
+        "snippetHash": "a92bb30c56e32b5382056ee55563b9e8bb45b28d311d29a934b3fed2d262d3dc",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.714",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
@@ -3119,8 +3326,12 @@
       "value": 60,
       "source": {
         "citation": "20 CFR Sec. 416.1400",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) We shall reconsider an initial determination if you or any other party to the reconsideration files a written request at one of our offices within 60 days after the date you receive notice of the initial determination ...",
+        "snippetHash": "cdc48df62b79cd3131863f54a8c26469dbdaa756d45db50cdff3361c4d2e3fb2",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.1409",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
@@ -3145,7 +3356,8 @@
       "source": {
         "citation": "**DISCREPANCY** -- $943.00. Does NOT match either the confirmed-correct FY2026 SSI FBR ($994, federalBenefitTables.ts) or the known-stale FY2025 value ($967) found in 4 other locations. This is a SIXTH, previously-unknown data point on the ongoing SSI FBR inconsistency across the codebase -- $943 doesn't correspond to any FY this project has confirmed.",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ssa.gov/oact/cola/SSIamts.html"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab jawn qc Policy Thresholds",
@@ -3153,7 +3365,7 @@
         "locator": "row 83, column value_cents",
         "versionSha256": "f2a5e12eebaabe28e56ac5698eb284d3b12a301dec96b848b5174b622eb7f655"
       },
-      "notes": "Workbook source file: 0003_qc_policy_control_thresholds.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: 0003_qc_policy_control_thresholds.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $967 (Oct-Dec 2025); $994 from Jan 2026. Quote: \"For 1984 and later, the amounts were effective for January. ... 2024 | 3.2% | 943.00 | 1,415.00 ... 2025 | 2.5% | 967.00 | 1,450.00 ... 2026 | 2.8% | 994.00 | 1,491.00\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.qc_policy_thresholds.ssi.resource_limit_individual_cents.us",
@@ -3169,8 +3381,12 @@
       "value": 200000,
       "source": {
         "citation": "20 CFR 416, correct/stable value ($2,000)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| Effective date | Individual | Individual and spouse | ... | Jan. 1, 1989 | 2,000 | $3,000 |",
+        "snippetHash": "2fae99be5a037d8db30c51cff67dc97393c252b07a98f2b752fcc18d23b60cf3",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.1205",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab jawn qc Policy Thresholds",
@@ -3194,8 +3410,12 @@
       "value": 300000,
       "source": {
         "citation": "20 CFR 416, correct/stable value ($3,000)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| Effective date | Individual | Individual and spouse | ... | Jan. 1, 1989 | 2,000 | $3,000 |",
+        "snippetHash": "2fae99be5a037d8db30c51cff67dc97393c252b07a98f2b752fcc18d23b60cf3",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.1205",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab jawn qc Policy Thresholds",
@@ -3245,8 +3465,12 @@
       "value": "2026: $994; 2027: $1,029",
       "source": {
         "citation": "FR Doc. 2026-21796; FR Doc. 2025-19763",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For 2026, we determined the monthly payment amounts to be --$994 for an eligible individual ... the respective monthly amounts for 2027--$1,029, $1,544, and $516.",
+        "snippetHash": "6facf37d0acf755b939d74e55e2df4a4d7abf4ea4b71346fb47b5455864f05b4",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -3271,8 +3495,12 @@
       "value": "2026: $1,491; 2027: $1,544",
       "source": {
         "citation": "FR Doc. 2026-21796",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For 2026, we determined the monthly payment amounts to be --$994 for an eligible individual, $1,491 for an eligible individual with an eligible spouse ... the respective monthly amounts for 2027--$1,029, $1,544, and $516.",
+        "snippetHash": "37e730477a42c06e346e5f76b61b7196d065424acb9145ff2e1f05b6572191b5",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -3297,8 +3525,12 @@
       "value": "2027: $516",
       "source": {
         "citation": "FR Doc. 2026-21796",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The maximum Federal Supplemental Security Income (SSI) monthly payment amounts for 2027 ... will be $1,029 for an eligible individual; $1,544 for an eligible individual with an eligible spouse; and $516 for an essential person.",
+        "snippetHash": "fd1d028df7361336c8b46b59dcdf8d60c925be5749157e85fa785e51e465e5fb",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -3323,8 +3555,12 @@
       "value": "Individual $2,000; couple $3,000 (not indexed, same in 2026 and 2027)",
       "source": {
         "citation": "42 U.S.C. 1382(a)(3)(B); 20 CFR 416.1205",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| Jan. 1, 1989 | 2,000 | $3,000 |",
+        "snippetHash": "c6fc1affff1a2b31129b888eb4d64319aa0abdd35461dc29e9575693f122199d",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.1205",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -3349,8 +3585,12 @@
       "value": "2026: $2,410 a month, $9,730 a year; 2027: $2,500 a month, $10,080 a year",
       "source": {
         "citation": "FR Doc. 2026-21796; FR Doc. 2025-19763",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The maximum amount of such income that we may exclude in 2026 is $2,410 per month, but not more than $9,730 in all of 2026. ... the maximum amount of the income exclusion applicable to a student in 2027 is $2,500 per month, but not more than $10,080 in all of 2027.",
+        "snippetHash": "12635fd5e26daec0bf514878e04e3413188c0a820e9203dad012821ef1aef454",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -3375,8 +3615,12 @@
       "value": "2026: 2.8 percent; 2027: 3.6 percent",
       "source": {
         "citation": "FR Doc. 2025-19763; FR Doc. 2026-21796",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The cost-of-living increase is 3.6 percent for monthly benefits under title II and for monthly payments under title XVI of the Act.",
+        "snippetHash": "4b8362847601765228cc91a422852c792be6b7336d7ce958b7e1207f0232d85e",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -3401,8 +3645,12 @@
       "value": "2026: $1,690 non-blind, $2,830 blind; 2027: $1,770 non-blind, $2,950 blind",
       "source": {
         "citation": "FR Doc. 2026-21796; 20 CFR 416.974",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Because $2,950 exceeds the current amount of $2,830, the monthly SGA amount for statutorily blind individuals is $2,950 for 2027. ... Because $1,770 exceeds the current amount of $1,690, the monthly SGA amount for non-blind individuals with a determined disability is $1,770 for 2027.",
+        "snippetHash": "9b64a44a3640e30944c79fef3ab81c12b7fd8c684b278aed361f92cb80404c62",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -3426,8 +3674,12 @@
       "value": "50 States, DC, Northern Mariana Islands",
       "source": {
         "citation": "20 CFR 416.215",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "By United States, we mean the 50 States, the District of Columbia, and the Northern Mariana Islands.",
+        "snippetHash": "7f66955160feb57b2f04a50d948740d7dfcee358ff98eaa573185b38d73ce7a9",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.215",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -3451,8 +3703,12 @@
       "value": "California, Delaware, District of Columbia, Hawaii, Iowa, Michigan, Montana, Nevada, New Jersey, Pennsylvania, Rhode Island, Vermont",
       "source": {
         "citation": "SSA Annual Statistical Supplement 2025, Table 7.B3",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 7.B3 State supplementation Number: California 1,113,713; Delaware 511; District of Columbia 937; Hawaii 2,074; Iowa 777; Michigan 10,384; Montana 512; Nevada 17,051; New Jersey 163,567; Pennsylvania 3,475; Rhode Island 353; Vermont 13,476 (all other States '. . .')",
+        "snippetHash": "255fe3024c80a1da680db8fd1a1dab1fcf8589634b72df9256e5158cd019e62d",
+        "url": "https://www.ssa.gov/policy/docs/statcomps/supplement/2025/7b.html",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -3476,8 +3732,12 @@
       "value": "Optional; a jurisdiction with an SSA administration agreement must pass along federal increases",
       "source": {
         "citation": "42 U.S.C. 1382e; 20 CFR 416.2095",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The States must have an agreement to \"pass-along\" increases in Federal SSI benefits. A State passes along an increase when it maintains (rather than decreases) the levels of all its supplementary payments after a Federal benefit increase has occurred.",
+        "snippetHash": "b5f1187ff1a6d2372987bfba4571473fd79f5a27e5b14812becadba31e5e2e18",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.2095",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -3501,8 +3761,12 @@
       "value": "60 days from receipt of notice",
       "source": {
         "citation": "20 CFR 416.1409(a)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) We shall reconsider an initial determination if you or any other party to the reconsideration files a written request at one of our offices within 60 days after the date you receive notice of the initial determination",
+        "snippetHash": "17c24883f7ce18caa0d0a0a07060200d5ae7a0e71950888d0e4e531ec7688559",
+        "url": "https://www.ecfr.gov/current/title-20/section-416.1409",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

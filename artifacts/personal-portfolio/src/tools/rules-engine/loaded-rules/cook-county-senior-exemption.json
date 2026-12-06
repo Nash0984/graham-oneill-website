@@ -26,8 +26,12 @@
       ],
       "source": {
         "citation": "35 ILCS 200/15-170(a)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "...is granted for property that is occupied as a residence by a person 65 years of age or older who is liable for paying real estate taxes on the property and is an owner of record of the property or has a legal or equitable interest therein as evidenced by a written instrument...",
+        "snippetHash": "7b00468bc84f99f4f7ceb3fd98b85e53a3d6bc36ccbfb20667f8e6f268fd8c1a",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-170",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -62,8 +66,12 @@
       ],
       "source": {
         "citation": "35 ILCS 200/15-170(b)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "...is granted for property that is occupied as a residence by a person 65 years of age or older who is liable for paying real estate taxes on the property and is an owner of record of the property or has a legal or equitable interest therein as evidenced by a written instrument...",
+        "snippetHash": "7b00468bc84f99f4f7ceb3fd98b85e53a3d6bc36ccbfb20667f8e6f268fd8c1a",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-170",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -99,7 +107,8 @@
       "source": {
         "citation": "35 ILCS 200/15-170(c)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.cookcountyassessoril.gov/senior-citizen-exemption"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -107,7 +116,7 @@
         "locator": "row 32 (fr_chi_cook_senior_exemption_income)",
         "versionSha256": "a41bf408164148fa219398b910703698466c123ae70d43105ad3732ea71d9059"
       },
-      "notes": "Cook County Senior Exemption: total gross annual household income must not exceed $65,000 (grossAnnualIncomeCents <= 6500000). This is the same statutory dollar threshold as the Senior Freeze (35 ILCS 200/15-172(d)) but encoded as a separate axiom (fr_chi_cook_senior_exemption_income) with its own solver_runs entry so that income violations are attributed to the correct program in the audit trail. Integer-cent convention per ADR-006. 35 ILCS 200/15-170(c). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Cook County Senior Exemption: total gross annual household income must not exceed $65,000 (grossAnnualIncomeCents <= 6500000). This is the same statutory dollar threshold as the Senior Freeze (35 ILCS 200/15-172(d)) but encoded as a separate axiom (fr_chi_cook_senior_exemption_income) with its own solver_runs entry so that income violations are attributed to the correct program in the audit trail. Integer-cent convention per ADR-006. 35 ILCS 200/15-170(c). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No income limit for the Senior Exemption; 35 ILCS 200/15-170 contains no income test. $65,000 applies only to the Senior Freeze (15-172).. Quote: \"Most senior homeowners are eligible for this exemption if they are 65 years of age or older (born in 1960 or prior) and own and occupy their property as their principal place of residence.\" (https://www.cookcountyassessoril.gov/senior-citizen-exemption). Value left as loaded until Graham decides."
     },
     {
       "id": "fr_cook_senior_exemption_eligibility",
@@ -143,8 +152,12 @@
       ],
       "source": {
         "citation": "35 ILCS 200/15-170",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "...is granted for property that is occupied as a residence by a person 65 years of age or older who is liable for paying real estate taxes on the property and is an owner of record of the property or has a legal or equitable interest therein as evidenced by a written instrument...",
+        "snippetHash": "7b00468bc84f99f4f7ceb3fd98b85e53a3d6bc36ccbfb20667f8e6f268fd8c1a",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-170",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -180,7 +193,8 @@
       "source": {
         "citation": "35 ILCS 200/15-170(c)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.cookcountyassessoril.gov/senior-citizen-exemption"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -188,7 +202,7 @@
         "locator": "row 45 (fr_cook_senior_exemption_income_cap)",
         "versionSha256": "b65bd0de974f7f1c480ac1c8d7c0a2f8768f59990e73ee4d4b10500e03a372bd"
       },
-      "notes": "Cook County Senior Exemption income test: annual household income must not exceed $65,000. This is a flat dollar cap per 35 ILCS 200/15-170(c) - NOT an FPL percentage. Encoded in cents per ADR-006 integer-math mandate (6,500,000 cents = $65,000.00). Both this income-cap axiom (fr_cook_senior_exemption_income_cap) and the categorical axiom (fr_cook_senior_exemption_eligibility) must be simultaneously satisfied (SAT). Z3 assertion: annualHouseholdIncomeCents <= 6,500,000 (integer comparison; cents). Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Cook County Senior Exemption income test: annual household income must not exceed $65,000. This is a flat dollar cap per 35 ILCS 200/15-170(c) - NOT an FPL percentage. Encoded in cents per ADR-006 integer-math mandate (6,500,000 cents = $65,000.00). Both this income-cap axiom (fr_cook_senior_exemption_income_cap) and the categorical axiom (fr_cook_senior_exemption_eligibility) must be simultaneously satisfied (SAT). Z3 assertion: annualHouseholdIncomeCents <= 6,500,000 (integer comparison; cents). Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: No income limit for the Senior Exemption; 15-170 has no income test. $65,000 is the Senior Freeze limit (15-172).. Quote: \"Most senior homeowners are eligible for this exemption if they are 65 years of age or older (born in 1960 or prior) and own and occupy their property as their principal place of residence.\" (https://www.cookcountyassessoril.gov/senior-citizen-exemption). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.hearing_program_config.cook_senior_exemption.hearing_request_window_days.chi",

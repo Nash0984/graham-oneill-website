@@ -15,8 +15,12 @@
       "value": 90,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 2, column appealDeadlineDays (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
@@ -40,8 +44,12 @@
       "value": 90,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 3, column appealDeadlineDays (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
@@ -65,8 +73,12 @@
       "value": 90,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 4, column appealDeadlineDays (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
@@ -90,8 +102,12 @@
       "value": 90,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 5, column appealDeadlineDays (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
@@ -115,8 +131,12 @@
       "value": 90,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 6, column appealDeadlineDays (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
@@ -141,7 +161,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 7, column appealDeadlineDays (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter275/s275.3.html"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
@@ -149,7 +170,7 @@
         "locator": "row 7, column appealDeadlineDays",
         "versionSha256": "5ac1323585d281669b27b60b75349d43ed222d7fe7e7d2ca2ded84ca1cc91d39"
       },
-      "notes": "source_note: dhs.pa.gov - 55 Pa. Code Sec. 275.3; 7 CFR Sec. 273.15. Workbook source file: jurisdictionContacts.ts."
+      "notes": "source_note: dhs.pa.gov - 55 Pa. Code Sec. 275.3; 7 CFR Sec. 273.15. Workbook source file: jurisdictionContacts.ts. Proof task, 2026-12-06: supports, quoting \"(1) Thirty days from the date of written notice of a decision or action by a County Assistance Office, administering agency or service provider except for food stamps which time limits are indicated in paragraph (4).\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
     },
     {
       "id": "workbook.jurisdiction_contacts.appeal_deadline_days.phl",
@@ -166,7 +187,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 8, column appealDeadlineDays (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter275/s275.3.html"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
@@ -174,7 +196,7 @@
         "locator": "row 8, column appealDeadlineDays",
         "versionSha256": "3e4d4a25a4c54191f0c58bfe9705d1f9082355e5fa25e965b1fcdc79f6963a88"
       },
-      "notes": "source_note: phila.gov/departments/department-of-human-services - 55 Pa. Code Sec. 275.3. Workbook source file: jurisdictionContacts.ts."
+      "notes": "source_note: phila.gov/departments/department-of-human-services - 55 Pa. Code Sec. 275.3. Workbook source file: jurisdictionContacts.ts. Proof task, 2026-12-06: supports, quoting \"(1) Thirty days from the date of written notice of a decision or action by a County Assistance Office, administering agency or service provider except for food stamps which time limits are indicated in paragraph (4).\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
     },
     {
       "id": "workbook.jurisdiction_contacts.appeal_deadline_days.va",
@@ -190,8 +212,12 @@
       "value": 90,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 9, column appealDeadlineDays (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
@@ -215,8 +241,12 @@
       "value": 90,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 10, column appealDeadlineDays (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
@@ -240,8 +270,12 @@
       "value": 90,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 11, column appealDeadlineDays (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
@@ -265,8 +299,12 @@
       "value": 90,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 12, column appealDeadlineDays (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
@@ -290,8 +328,12 @@
       "value": 90,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 13, column appealDeadlineDays (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
@@ -315,8 +357,12 @@
       "value": 60,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 14, column appealDeadlineDays (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "If you receive a notice that tells you that your Public Assistance or Medical Assistance or Services has been denied, will be stopped or will be reduced, you may ask for a Fair Hearing within 60 days from the date of the notice.",
+        "snippetHash": "fc5620d67a798b11e6fd4d05f490c8a81630b83c2eb55d5ed48a46d80ea800db",
+        "url": "https://otda.ny.gov/hearings/faq.asp",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
@@ -340,8 +386,12 @@
       "value": 90,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 15, column appealDeadlineDays (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
@@ -365,8 +415,12 @@
       "value": 60,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 16, column appealDeadlineDays (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "If you are appealing a decision about cash assistance or Medicaid, you must appeal within 60 days. If you are appealing a decision about SNAP benefits, you must appeal within 90 days.",
+        "snippetHash": "793a9b6b5c91cd3f71c70b9f0974e2d6dbf83b018a2c4ee059a0bc49f47e6b4d",
+        "url": "https://www.dhs.state.il.us/?item=32119",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
@@ -391,7 +445,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 17, column appealDeadlineDays (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://codes.ohio.gov/ohio-administrative-code/rule-5101:6-3-02"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
@@ -399,7 +454,7 @@
         "locator": "row 17, column appealDeadlineDays",
         "versionSha256": "c3c4e4fb7905d12ccb10ac07eac975c904a3712fc57822a7730bb136faf3b130"
       },
-      "notes": "source_note: benefits.ohio.gov - Ohio Admin. Code Sec. 5101:4-2-07; 7 CFR Sec. 273.15. Workbook source file: jurisdictionContacts.ts."
+      "notes": "source_note: benefits.ohio.gov - Ohio Admin. Code Sec. 5101:4-2-07; 7 CFR Sec. 273.15. Workbook source file: jurisdictionContacts.ts. Proof task, 2026-12-06: the source differs. Source: 90 days. Quote: \"(1) The individual shall be allowed ninety calendar days to request a hearing on any action or inaction.\" (https://codes.ohio.gov/ohio-administrative-code/rule-5101:6-3-02). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.jurisdiction_contacts.appeal_deadline_days.me",
@@ -415,8 +470,12 @@
       "value": 90,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 18, column appealDeadlineDays (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
