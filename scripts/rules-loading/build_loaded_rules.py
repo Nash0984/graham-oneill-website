@@ -1541,6 +1541,9 @@ def main():
     load_waivers(b, src)
     apply_approved_changes(b)
     proof = apply_proof(b, Path(sys.argv[4])) if len(sys.argv) > 4 else None
+    # The federal batch of official yearly figures Graham approved on 2026-12-06 (official_yearly_figures.py).
+    from official_yearly_figures import apply_official_yearly_figures
+    apply_official_yearly_figures(b.records)
 
     # Versions of one rule in one jurisdiction run one after another: an open version ends the day before the next one
     # starts, as qc_platform's lint asks. Versions that start the same day already have their own ids.

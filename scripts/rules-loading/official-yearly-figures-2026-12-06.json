@@ -1,0 +1,599 @@
+{
+ "$comment": "Official yearly figures read from the primary sources on 2026-12-06, for the federal batch Graham approved on 2026-12-06 (official_yearly_figures.py). Whole dollars unless named.",
+ "snap": {
+  "FY2024": {
+   "effective_from": "2023-10-01",
+   "effective_to": "2024-09-30",
+   "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.FY24-SNAP-COLA-Memo_0.pdf",
+   "landing_page": "https://www.fns.usda.gov/snap/fy-2024-cola (redirects to https://www.fna.usda.gov/snap/fy-2024-cola, which links the PDF)",
+   "gross_monthly_income_limit_130": {
+    "1": 1580,
+    "2": 2137,
+    "3": 2694,
+    "4": 3250,
+    "5": 3807,
+    "6": 4364,
+    "7": 4921,
+    "8": 5478,
+    "each_additional": 557
+   },
+   "net_monthly_income_limit_100": {
+    "1": 1215,
+    "2": 1644,
+    "3": 2072,
+    "4": 2500,
+    "5": 2929,
+    "6": 3357,
+    "7": 3785,
+    "8": 4214,
+    "each_additional": 429
+   },
+   "maximum_allotment": {
+    "1": 291,
+    "2": 535,
+    "3": 766,
+    "4": 973,
+    "5": 1155,
+    "6": 1386,
+    "7": 1532,
+    "8": 1751,
+    "each_additional": 219
+   },
+   "standard_deduction": {
+    "1-3": 198,
+    "4": 208,
+    "5": 244,
+    "6+": 279
+   },
+   "excess_shelter_deduction_cap": 672,
+   "minimum_benefit_1_2_person": 23,
+   "homeless_shelter_deduction": 179.66,
+   "quotes": [
+    "Subject: Fiscal Year 2024 Cost-of-Living Adjustments",
+    "In accordance with the Food and Nutrition Act of 2008, the COLAs are effective as of October 1, 2023.",
+    "1 $1,580 $1,973 $1,817",
+    "Each additional person $557 $697 $641",
+    "1 $1,215 $1,518 $1,398",
+    "Each additional person $429 $536 $493",
+    "Each additional person $219",
+    "48 States and DC $198 $198 $208 $244 $279",
+    "48 States and DC $672",
+    "48 States and DC $179.66",
+    "OCTOBER 1, 2023, TO SEPTEMBER 30, 2024",
+    "1 \u2013 2 $23 $34 $30 $30 $38 $46 $42"
+   ],
+   "notes": "Memo dated August 3, 2023. Homeless shelter deduction kept unrounded ($179.66).",
+   "missing": []
+  },
+  "FY2025": {
+   "effective_from": "2024-10-01",
+   "effective_to": "2025-09-30",
+   "url": "https://www.usda.gov/sites/default/files/guidance-documents/FNS.snap-colafy25.pdf",
+   "landing_page": "https://www.fns.usda.gov/snap/fy-2025-cola",
+   "gross_monthly_income_limit_130": {
+    "1": 1632,
+    "2": 2215,
+    "3": 2798,
+    "4": 3380,
+    "5": 3963,
+    "6": 4546,
+    "7": 5129,
+    "8": 5712,
+    "each_additional": 583
+   },
+   "net_monthly_income_limit_100": {
+    "1": 1255,
+    "2": 1704,
+    "3": 2152,
+    "4": 2600,
+    "5": 3049,
+    "6": 3497,
+    "7": 3945,
+    "8": 4394,
+    "each_additional": 449
+   },
+   "maximum_allotment": {
+    "1": 292,
+    "2": 536,
+    "3": 768,
+    "4": 975,
+    "5": 1158,
+    "6": 1390,
+    "7": 1536,
+    "8": 1756,
+    "each_additional": 220
+   },
+   "standard_deduction": {
+    "1-3": 204,
+    "4": 217,
+    "5": 254,
+    "6+": 291
+   },
+   "excess_shelter_deduction_cap": 712,
+   "minimum_benefit_1_2_person": 23,
+   "homeless_shelter_deduction": 190.3,
+   "quotes": [
+    "SNAP \u2013 Fiscal Year 2025 Cost-of-Living Adjustments",
+    "In accordance with the Food and Nutrition Act of 2008, the COLAs are effective as of October 1, 2024.",
+    "1 $1,632",
+    "Each additional member $583",
+    "1 $1,255",
+    "Each additional member $449",
+    "Each additional person $220",
+    "48 States and DC $204 $204 $217 $254 $291",
+    "48 States and DC $712",
+    "48 States and DC $190.30",
+    "1 \u2013 2 $23 $35 $30 $30 $39 $47 $41"
+   ],
+   "notes": "Memo dated August 2, 2024. Homeless shelter deduction kept unrounded ($190.30).",
+   "missing": []
+  },
+  "FY2026": {
+   "effective_from": "2025-10-01",
+   "effective_to": "2026-09-30",
+   "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf",
+   "landing_page": "https://www.fns.usda.gov/snap/allotment/cola/fy26 (redirects to https://www.fna.usda.gov/snap/allotment/cola/fy26, which links the PDF)",
+   "gross_monthly_income_limit_130": {
+    "1": 1696,
+    "2": 2292,
+    "3": 2888,
+    "4": 3483,
+    "5": 4079,
+    "6": 4675,
+    "7": 5271,
+    "8": 5867,
+    "each_additional": 596
+   },
+   "net_monthly_income_limit_100": {
+    "1": 1305,
+    "2": 1763,
+    "3": 2221,
+    "4": 2680,
+    "5": 3138,
+    "6": 3596,
+    "7": 4055,
+    "8": 4513,
+    "each_additional": 459
+   },
+   "maximum_allotment": {
+    "1": 298,
+    "2": 546,
+    "3": 785,
+    "4": 994,
+    "5": 1183,
+    "6": 1421,
+    "7": 1571,
+    "8": 1789,
+    "each_additional": 218
+   },
+   "standard_deduction": {
+    "1-3": 209,
+    "4": 223,
+    "5": 261,
+    "6+": 299
+   },
+   "excess_shelter_deduction_cap": 744,
+   "minimum_benefit_1_2_person": 24,
+   "homeless_shelter_deduction": 198.99,
+   "quotes": [
+    "SUBJECT: SNAP \u2013 Fiscal Year 2026 Cost-of-Living Adjustments",
+    "In accordance with the Food and Nutrition Act of 2008, the COLAs are effective as of October 1, 2025.",
+    "1 $1,696 $2,118 $1,949",
+    "Each additional member $596 $746 $686",
+    "1 $1,305 $1,630 $1,500",
+    "Each additional member $459 $574 $528",
+    "Each additional person $218",
+    "48 States and D.C. $209 $209 $223 $261 $299",
+    "48 States and D.C. $744",
+    "48 States and D.C. $198.99",
+    "1 \u2013 2 $24 $35 $31 $31 $39 $48 $41"
+   ],
+   "notes": "Homeless shelter deduction is dollars and cents ($198.99), kept unrounded. Memo date from signature block: 2025-08-14.",
+   "missing": []
+  },
+  "FY2027": {
+   "effective_from": "2026-10-01",
+   "effective_to": "2027-09-30",
+   "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf",
+   "gross_monthly_income_limit_130": {
+    "1": 1729,
+    "2": 2345,
+    "3": 2960,
+    "4": 3575,
+    "5": 4191,
+    "6": 4806,
+    "7": 5421,
+    "8": 6037,
+    "each_additional": 616
+   },
+   "net_monthly_income_limit_100": {
+    "1": 1330,
+    "2": 1804,
+    "3": 2277,
+    "4": 2750,
+    "5": 3224,
+    "6": 3697,
+    "7": 4170,
+    "8": 4644,
+    "each_additional": 474
+   },
+   "maximum_allotment": {
+    "1": 306,
+    "2": 562,
+    "3": 808,
+    "4": 1023,
+    "5": 1217,
+    "6": 1463,
+    "7": 1616,
+    "8": 1841,
+    "each_additional": 225,
+    "household_18_plus_total": 3887
+   },
+   "standard_deduction": {
+    "1-3": 217,
+    "4": 229,
+    "5": 268,
+    "6+": 308
+   },
+   "excess_shelter_deduction_cap": 769,
+   "minimum_benefit_1_2_person": 25,
+   "homeless_shelter_deduction": 205.66,
+   "quotes": [
+    "SUBJECT: SNAP \u2013 Fiscal Year 2027 Cost-of-Living Adjustments",
+    "the COLAs are effective as of October 1, 2026.",
+    "1 $1,729 $2,162 $1,989",
+    "Each additional member $616",
+    "Each additional member $474",
+    "8 $1,841",
+    "9-17 $225 per additional person",
+    "18+ $3,887",
+    "48 States and D.C. $217 $217 $229 $268 $308",
+    "48 States and D.C. $769",
+    "48 States and D.C. $205.66",
+    "1 \u2013 2 $25 $36 $32 $31 $40 $49 $40"
+   ],
+   "notes": "Memo dated August 21, 2026. New allotment rule for 9+ person households under Act section 3(u)(2): each person past 8 adds 22 percent of the 4-person maximum ($225), and the total for those added persons is capped at 200 percent of the 4-person maximum, so households of 18 or more get a flat $3,887. FY2026 and earlier used a flat each-additional-person amount with no cap. Homeless shelter deduction kept unrounded ($205.66).",
+   "missing": []
+  }
+ },
+ "fpl": {
+  "note": "HHS poverty guidelines, 48 contiguous States and DC, annual income, whole dollars. In each Federal Register notice the first table is the 48-contiguous-States-and-DC table (the notice's HTML drops table captions); ASPE's prior-guidelines table confirms first person and increment for each year.",
+  "2024": {
+   "household_size": {
+    "1": 15060,
+    "2": 20440,
+    "3": 25820,
+    "4": 31200,
+    "5": 36580,
+    "6": 41960,
+    "7": 47340,
+    "8": 52720
+   },
+   "each_additional_person": 5380,
+   "federal_register": {
+    "citation": "89 FR 2961",
+    "volume": 89,
+    "pages": "2961-2963",
+    "published": "2024-01-17",
+    "document_number": "2024-00796"
+   },
+   "applies_from": "2024-01-11",
+   "url": "https://www.federalregister.gov/documents/2024/01/17/2024-00796/annual-update-of-the-hhs-poverty-guidelines",
+   "quotes": [
+    "Published Document: 2024-00796 (89 FR 2961)",
+    "Applicable Date: January 11, 2024 unless an office administering a program using the guidelines specifies a different applicable date for that particular program.",
+    "| 1 | $15,060 |",
+    "| 8 | 52,720 |",
+    "For families/households with more than 8 persons, add $5,380 for each additional person."
+   ]
+  },
+  "2025": {
+   "household_size": {
+    "1": 15650,
+    "2": 21150,
+    "3": 26650,
+    "4": 32150,
+    "5": 37650,
+    "6": 43150,
+    "7": 48650,
+    "8": 54150
+   },
+   "each_additional_person": 5500,
+   "federal_register": {
+    "citation": "90 FR 5917",
+    "volume": 90,
+    "pages": "5917-5918",
+    "published": "2025-01-17",
+    "document_number": "2025-01377"
+   },
+   "applies_from": "2025-01-15",
+   "url": "https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines",
+   "quotes": [
+    "Published Document: 2025-01377 (90 FR 5917)",
+    "DATES: January 15, 2025 unless an office administering a program using the guidelines specifies a different effective date for that particular program.",
+    "| 1 | $15,650 |",
+    "| 8 | 54,150 |",
+    "For families/households with more than 8 persons, add $5,500 for each additional person."
+   ]
+  },
+  "2026": {
+   "household_size": {
+    "1": 15960,
+    "2": 21640,
+    "3": 27320,
+    "4": 33000,
+    "5": 38680,
+    "6": 44360,
+    "7": 50040,
+    "8": 55720
+   },
+   "each_additional_person": 5680,
+   "federal_register": {
+    "citation": "91 FR 1797",
+    "volume": 91,
+    "pages": "1797-1798",
+    "published": "2026-01-15",
+    "document_number": "2026-00755"
+   },
+   "applies_from": "2026-01-13",
+   "url": "https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines",
+   "quotes": [
+    "Published Document: 2026-00755 (91 FR 1797)",
+    "Effective Date: January 13, 2026 unless an office administering a program using the guidelines specifies a different effective date for that particular program.",
+    "| 1 | $15,960 |",
+    "| 8 | 55,720 |",
+    "For families/households with more than 8 persons, add $5,680 for each additional person."
+   ]
+  },
+  "cross_check": [
+   {
+    "url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines",
+    "quotes": [
+     "2026 POVERTY GUIDELINES FOR THE 48 CONTIGUOUS STATES AND THE DISTRICT OF COLUMBIA",
+     "| 1 | $15,960 |",
+     "For families/households with more than 8 persons, add $5,680 for each additional person."
+    ]
+   },
+   {
+    "url": "https://www.aspe.hhs.gov/prior-hhs-poverty-guidelines-and-federal-register-references",
+    "quotes": [
+     "Poverty guidelines since 1982 for the 48 contiguous states and the District of Columbia can be calculated by addition using the figures shown below.",
+     "| 2026 | $15,960 | $5,680 | $33,000 |",
+     "| 2025 | $15,650 | $5,500 | ($32,150) |",
+     "| 2024 | $15,060 | $5,380 | ($31,200) |"
+    ]
+   }
+  ]
+ },
+ "ssi": {
+  "note": "Monthly federal benefit rate (FBR) and student earned income exclusion (SEIE), whole dollars.",
+  "2024": {
+   "fbr_individual_monthly": 943,
+   "fbr_couple_monthly": 1415,
+   "seie_monthly_limit": 2290,
+   "seie_annual_limit": 9230,
+   "url": "https://www.ssa.gov/news/en/cola/factsheets/2024.html",
+   "quotes": [
+    "SSI Federal Payment Standard | Individual | $ 914/mo. | $ 943/mo.",
+    "Couple | $1,371/mo. | $1,415/mo.",
+    "SSI Student Exclusion | Monthly limit | $2,220 | $2,290",
+    "Annual limit | $8,950 | $9,230"
+   ]
+  },
+  "2025": {
+   "fbr_individual_monthly": 967,
+   "fbr_couple_monthly": 1450,
+   "seie_monthly_limit": 2350,
+   "seie_annual_limit": 9460,
+   "url": "https://www.ssa.gov/news/en/cola/factsheets/2025.html",
+   "quotes": [
+    "SSI Federal Payment Standard | Individual | $ 943/mo. | $ 967/mo.",
+    "Couple | $1,415/mo. | $1,450/mo.",
+    "Monthly limit | $2,290 | $2,350",
+    "Annual limit | $9,230 | $9,460"
+   ]
+  },
+  "2026": {
+   "fbr_individual_monthly": 994,
+   "fbr_couple_monthly": 1491,
+   "seie_monthly_limit": 2410,
+   "seie_annual_limit": 9730,
+   "url": "https://www.ssa.gov/news/en/cola/factsheets/2026.html",
+   "quotes": [
+    "SSI Federal Payment Standard | Individual | $ 967/mo. | $ 994/mo.",
+    "Couple | $1,450/mo. | $1,491/mo.",
+    "Monthly limit | $2,350 | $2,410",
+    "Annual limit | $9,460 | $9,730"
+   ]
+  },
+  "cross_check": [
+   {
+    "url": "https://www.ssa.gov/oact/cola/SSIamts.html",
+    "quotes": [
+     "For 1984 and later, the amounts were effective for January.",
+     "|2024 |3.2% |943.00 |1,415.00 |",
+     "|2025 |2.5% |967.00 |1,450.00 |",
+     "|2026 |2.8% |994.00 |1,491.00 |"
+    ]
+   },
+   {
+    "url": "https://www.ssa.gov/oact/cola/studentEIE.html",
+    "quotes": [
+     "The maximum amount of the income exclusion applicable to a student in 2026 is $2,410 per month but not more than $9,730 in 2026."
+    ]
+   },
+   {
+    "url": "https://secure.ssa.gov/poms.nsf/lnx/0500820510",
+    "quotes": [
+     "SI 00820.510 Student Earned Income Exclusion",
+     "2025 | $2,350 | $9,460",
+     "2024 | $2,290 | $9,230"
+    ]
+   }
+  ],
+  "effective": "January of each year (SSA: 'For 1984 and later, the amounts were effective for January.')"
+ },
+ "eitc": {
+  "note": "Federal EITC under IRC section 32(b), keyed by number of qualifying children. 'All other filers' also covers married-not-filing-jointly taxpayers who meet the separated-spouse rules in section 32(d).",
+  "2024": {
+   "source": "Rev. Proc. 2023-34, 2023-48 I.R.B. 1287, section 3.06",
+   "by_qualifying_children": {
+    "0": {
+     "earned_income_amount": 8260,
+     "maximum_credit": 632,
+     "threshold_phaseout_married_filing_jointly": 17250,
+     "completed_phaseout_married_filing_jointly": 25511,
+     "threshold_phaseout_all_other_filers": 10330,
+     "completed_phaseout_all_other_filers": 18591
+    },
+    "1": {
+     "earned_income_amount": 12390,
+     "maximum_credit": 4213,
+     "threshold_phaseout_married_filing_jointly": 29640,
+     "completed_phaseout_married_filing_jointly": 56004,
+     "threshold_phaseout_all_other_filers": 22720,
+     "completed_phaseout_all_other_filers": 49084
+    },
+    "2": {
+     "earned_income_amount": 17400,
+     "maximum_credit": 6960,
+     "threshold_phaseout_married_filing_jointly": 29640,
+     "completed_phaseout_married_filing_jointly": 62688,
+     "threshold_phaseout_all_other_filers": 22720,
+     "completed_phaseout_all_other_filers": 55768
+    },
+    "3_or_more": {
+     "earned_income_amount": 17400,
+     "maximum_credit": 7830,
+     "threshold_phaseout_married_filing_jointly": 29640,
+     "completed_phaseout_married_filing_jointly": 66819,
+     "threshold_phaseout_all_other_filers": 22720,
+     "completed_phaseout_all_other_filers": 59899
+    }
+   },
+   "investment_income_limit": 11600,
+   "url": "https://www.irs.gov/irb/2023-48_IRB",
+   "quotes": [
+    "Rev. Proc. 2023-34, page 1287.",
+    "For taxable years beginning in 2024, the following amounts are used to determine the earned income credit under \u00a7 32(b).",
+    "| Maximum Amount of Credit | $4,213 | $6,960 | $7,830 | $632 |",
+    "| Completed Phaseout Amount (All other filing statuses) | $49,084 | $55,768 | $59,899 | $18,591 |",
+    "For taxable years beginning in 2024, the earned income tax credit is not allowed under \u00a7 32(i) if the aggregate amount of certain investment income exceeds $11,600."
+   ]
+  },
+  "2025": {
+   "source": "Rev. Proc. 2024-40, 2024-45 I.R.B. 1100, section 2.06",
+   "by_qualifying_children": {
+    "0": {
+     "earned_income_amount": 8490,
+     "maximum_credit": 649,
+     "threshold_phaseout_married_filing_jointly": 17730,
+     "completed_phaseout_married_filing_jointly": 26214,
+     "threshold_phaseout_all_other_filers": 10620,
+     "completed_phaseout_all_other_filers": 19104
+    },
+    "1": {
+     "earned_income_amount": 12730,
+     "maximum_credit": 4328,
+     "threshold_phaseout_married_filing_jointly": 30470,
+     "completed_phaseout_married_filing_jointly": 57554,
+     "threshold_phaseout_all_other_filers": 23350,
+     "completed_phaseout_all_other_filers": 50434
+    },
+    "2": {
+     "earned_income_amount": 17880,
+     "maximum_credit": 7152,
+     "threshold_phaseout_married_filing_jointly": 30470,
+     "completed_phaseout_married_filing_jointly": 64430,
+     "threshold_phaseout_all_other_filers": 23350,
+     "completed_phaseout_all_other_filers": 57310
+    },
+    "3_or_more": {
+     "earned_income_amount": 17880,
+     "maximum_credit": 8046,
+     "threshold_phaseout_married_filing_jointly": 30470,
+     "completed_phaseout_married_filing_jointly": 68675,
+     "threshold_phaseout_all_other_filers": 23350,
+     "completed_phaseout_all_other_filers": 61555
+    }
+   },
+   "investment_income_limit": 11950,
+   "url": "https://www.irs.gov/irb/2024-45_IRB",
+   "quotes": [
+    "For taxable years beginning in 2025, the following amounts are used to determine the earned income credit under \u00a7 32(b).",
+    "| Maximum Amount of Credit | $4,328 | $7,152 | $8,046 | $649 |",
+    "| Completed Phaseout Amount (All other filing statuses) | $50,434 | $57,310 | $61,555 | $19,104 |",
+    "For taxable years beginning in 2025, the earned income tax credit is not allowed under \u00a7 32(i) if the aggregate amount of certain investment income exceeds $11,950."
+   ]
+  },
+  "2026": {
+   "source": "Rev. Proc. 2025-32, 2025-45 I.R.B. 695, section 4.06",
+   "by_qualifying_children": {
+    "0": {
+     "earned_income_amount": 8680,
+     "maximum_credit": 664,
+     "threshold_phaseout_married_filing_jointly": 18140,
+     "completed_phaseout_married_filing_jointly": 26820,
+     "threshold_phaseout_all_other_filers": 10860,
+     "completed_phaseout_all_other_filers": 19540
+    },
+    "1": {
+     "earned_income_amount": 13020,
+     "maximum_credit": 4427,
+     "threshold_phaseout_married_filing_jointly": 31160,
+     "completed_phaseout_married_filing_jointly": 58863,
+     "threshold_phaseout_all_other_filers": 23890,
+     "completed_phaseout_all_other_filers": 51593
+    },
+    "2": {
+     "earned_income_amount": 18290,
+     "maximum_credit": 7316,
+     "threshold_phaseout_married_filing_jointly": 31160,
+     "completed_phaseout_married_filing_jointly": 65899,
+     "threshold_phaseout_all_other_filers": 23890,
+     "completed_phaseout_all_other_filers": 58629
+    },
+    "3_or_more": {
+     "earned_income_amount": 18290,
+     "maximum_credit": 8231,
+     "threshold_phaseout_married_filing_jointly": 31160,
+     "completed_phaseout_married_filing_jointly": 70244,
+     "threshold_phaseout_all_other_filers": 23890,
+     "completed_phaseout_all_other_filers": 62974
+    }
+   },
+   "investment_income_limit": 12200,
+   "url": "https://www.irs.gov/irb/2025-45_IRB",
+   "quotes": [
+    "Rev. Proc. 2025-32, page 695.",
+    "For taxable years beginning in 2026, the following amounts are used to determine the earned income credit under \u00a7 32(b).",
+    "| Maximum Amount of Credit | $4,427 | $7,316 | $8,231 | $664 |",
+    "| Completed Phaseout Amount (All other filing statuses) | $51,593 | $58,629 | $62,974 | $19,540 |",
+    "For taxable years beginning in 2026, the earned income tax credit is not allowed under \u00a7 32(i) if the aggregate amount of certain investment income exceeds $12,200."
+   ]
+  },
+  "obbba_p_l_119_21": {
+   "finding": "No change to any EITC figure. Rev. Proc. 2025-32 modifies Rev. Proc. 2024-40 for the OBBBA, but its section 3 removes only section 2.15(1) (standard deduction) and section 2.25 (section 179 expensing) of Rev. Proc. 2024-40, so the 2025 EITC figures in section 2.06 stand. Its section 2 list of OBBBA changes names no section 32 amendment. The 2026 EITC figures are ordinary inflation adjustments.",
+   "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+   "quotes": [
+    "This revenue procedure modifies certain sections of Rev. Proc. 2024-40, 2024-45 I.R.B. 1100, to reflect the amendments to the Internal Revenue Code (Code) by Public Law 119-21, 139 Stat. 72 (July 4, 2025), commonly known as the One, Big, Beautiful Bill Act (OBBBA).",
+    ".01 Removal of Section 2.15(1) of Rev. Proc. 2024-40.",
+    ".02 Removal of Section 2.25 of Rev. Proc. 2024-40.",
+    "Rev. Proc. 2024-40 is modified."
+   ],
+   "caveat": "Rev. Proc. 2025-32 states it reflects the Code 'as in effect on October 9, 2025'; later legislation is not covered."
+  }
+ },
+ "california_caleitc_yctc_max_income": {
+  "note": "FTB CalEITC eligibility page: one maximum income for CalEITC, YCTC and FYTC each tax year.",
+  "url": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html",
+  "2024": {
+   "max_income": 31950,
+   "quote": "| None | $31,950 | $294 | $0 | $1,154 | $632 |"
+  },
+  "2025": {
+   "max_income": 32900,
+   "quote": "Have earned income of at least $1 and not more than $32,900."
+  }
+ }
+}

@@ -125,7 +125,7 @@
       "kind": "test",
       "unit": "bool",
       "status": "active",
-      "title": "California Young Child Tax Credit - AGI Ceiling $${(CA_YCTC_AGI_CEILING_CENTS / 100).toLocaleString()} (Cal. Rev. & Tax. Code Sec. 17052.1)",
+      "title": "California Young Child Tax Credit - AGI Ceiling $31,950, tax year 2024 (Cal. Rev. & Tax. Code Sec. 17052.1)",
       "effective": {
         "from": "2024-01-01",
         "to": "2024-12-31"
@@ -136,17 +136,20 @@
           {
             "fact": "adjustedGrossIncome"
           },
-          3113700
+          3195000
         ]
       },
       "inputs": [
         "fact:adjustedGrossIncome"
       ],
       "source": {
-        "citation": "Cal. Rev. & Tax. Code Sec. 17052.1; Cal. Rev. & Tax. Code Sec. 17052(b)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "url": "https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html"
+        "citation": "Cal. Rev. & Tax. Code Sec. 17052 and 17052.1; FTB CalEITC eligibility page, tax year 2024",
+        "snippet": "| None | $31,950 | $294 | $0 | $1,154 | $632 |",
+        "snippetHash": "37b211a8dc43cabe31cd30c737af0a06101fbf4f2c553cee39c62ead3c96a5f2",
+        "url": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -154,7 +157,54 @@
         "locator": "row 373 (fr_state_ca_tax_ctc_yctc_agi_ceiling)",
         "versionSha256": "bd003fcddecead01e39618b8073c03c172dcf1182a38862c09e60c6beaae85a6"
       },
-      "notes": "California Young Child Tax Credit: adjusted gross income must not exceed $${(CA_YCTC_AGI_CEILING_CENTS / 100).toLocaleString()} for TY${JURISDICTION_EITC_TAX_YEAR}. This ceiling mirrors the CalEITC income limit and is independent of the federal Child Tax Credit (IRC Sec. 24) phase-out threshold ($200,000/$400,000). Credit: $1,117 per qualifying child under age 6, fully refundable. Threshold: ${CA_YCTC_AGI_CEILING_CENTS.toLocaleString()} cents. Variable: adjustedGrossIncome (cents integer, lowercased from AdjustedGrossIncome predicate). The row names the constant CA_YCTC_AGI_CEILING_CENTS; its value, 3113700 cents, comes from the workbook tab Superseded EITC TY2024 File, so this version covers tax year 2024. z3Logic uses a template-interpolated constant defined outside db.zip (config/jurisdictionEitcTables.ts) - numeric value not resolvable from this archive Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Credit fully phases out at $32,901 earned income for TY2025 (FTB: earned income of $32,900 or less). Quote: \"For the current taxable year, the maximum amount of credit allowable for a qualified taxpayer is $1,189 and the credit amount phases out as earned income exceeds the threshold amount of $27,425, and completely phases out at $32,901.\" (https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html). Value left as loaded until Graham decides."
+      "notes": "Version for tax year 2024: $31,950, the FTB maximum income shared by CalEITC, YCTC and FYTC. The workbook row named the limit with unfilled template text and held $31,137 for tax year 2024. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06).",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "fr_state_ca_tax_ctc_yctc_agi_ceiling",
+      "jurisdiction": "CA",
+      "program": "Child Tax Credit",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "California Young Child Tax Credit - AGI Ceiling $32,900, tax year 2025 (Cal. Rev. & Tax. Code Sec. 17052.1)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "adjustedGrossIncome"
+          },
+          3290000
+        ]
+      },
+      "inputs": [
+        "fact:adjustedGrossIncome"
+      ],
+      "source": {
+        "citation": "Cal. Rev. & Tax. Code Sec. 17052 and 17052.1; FTB CalEITC eligibility page, tax year 2025",
+        "snippet": "Have earned income of at least $1 and not more than $32,900.",
+        "snippetHash": "5f5f579625ffaf6009237116407c066f5acbdb7eaca05c92af7a8fa292d6bb76",
+        "url": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 373 (fr_state_ca_tax_ctc_yctc_agi_ceiling)",
+        "versionSha256": "bd003fcddecead01e39618b8073c03c172dcf1182a38862c09e60c6beaae85a6"
+      },
+      "notes": "Version for tax year 2025: $32,900, the FTB maximum income shared by CalEITC, YCTC and FYTC. The workbook row named the limit with unfilled template text and held $31,137 for tax year 2024. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06).",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
     },
     {
       "id": "workbook.program_parameters.tax_ctc.amount_per_child_dollars.cents.us",

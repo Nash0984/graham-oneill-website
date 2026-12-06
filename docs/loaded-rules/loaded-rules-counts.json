@@ -103,7 +103,7 @@
     "US": 7
   },
   "Child Tax Credit": {
-    "CA": 2,
+    "CA": 3,
     "US": 37
   },
   "Child Tax Credit and Credit for Other Dependents": {
@@ -216,7 +216,7 @@
     "US": 1
   },
   "Earned Income Tax Credit": {
-    "CA": 27,
+    "CA": 28,
     "CO": 4,
     "CT": 4,
     "DC": 7,
@@ -245,7 +245,7 @@
     "PA": 7,
     "RI": 4,
     "SC": 4,
-    "US": 301,
+    "US": 306,
     "UT": 5,
     "VA": 7,
     "VT": 4,
@@ -629,7 +629,7 @@
     "SD": 15,
     "TN": 23,
     "TX": 42,
-    "US": 387,
+    "US": 513,
     "UT": 43,
     "VA": 26,
     "VI": 7,
@@ -668,7 +668,7 @@
     "SC": 1,
     "TN": 1,
     "TX": 1,
-    "US": 68,
+    "US": 87,
     "UT": 1,
     "VA": 1,
     "WA": 1,

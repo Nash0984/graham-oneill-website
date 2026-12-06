@@ -49,6 +49,69 @@ test('WIC income limit for one person is $2,461 from July 1, 2026', () => {
   assert.equal(value('2026-07-01'), 246100);
 });
 
+// The federal batch of official yearly figures Graham approved on 2026-12-06 (scripts/rules-loading/official_yearly_figures.py):
+// each figure is checked on a fixed date, so a later edit that moves a figure or a date fails here.
+const valueOn = (rules, id, day, facts = {}) => evaluate(rules, facts, { rulesInForceOn: day, jurisdiction: 'US' }, [id]).values[id];
+
+test('SNAP gross income limit for one person follows the FNS COLA memo each fiscal year', () => {
+  const rules = loadRuleSetWithLoadedRules();
+  const id = 'workbook.zen_decision_table.gross_hh1.us';
+  assert.equal(valueOn(rules, id, '2024-09-30'), 158000);
+  assert.equal(valueOn(rules, id, '2025-09-30'), 163200);
+  assert.equal(valueOn(rules, id, '2026-09-30'), 169600);
+  assert.equal(valueOn(rules, id, '2026-10-01'), 172900);
+});
+
+test('FY2027 SNAP maximum allotments are the FNS figures, not $0 placeholders', () => {
+  const rules = loadRuleSetWithLoadedRules();
+  const want = [30600, 56200, 80800, 102300, 121700, 146300, 161600];
+  want.forEach((cents, i) => assert.equal(valueOn(rules, `workbook.fiscal_year_config.fy2027.max_allotment.hh${i + 1}.us`, '2026-12-06'), cents));
+});
+
+test('100% of the poverty guideline differs for households of 6, 7 and 8', () => {
+  const rules = loadRuleSetWithLoadedRules();
+  const at = (n) => valueOn(rules, `workbook.qc_policy_thresholds.general.fpl_100_monthly_cents_hh${n}.us`, '2026-12-06');
+  assert.deepEqual([at(6), at(7), at(8)], [369667, 417000, 464333]);
+});
+
+test('SSI federal benefit rate changes in January, inside the fiscal year', () => {
+  const rules = loadRuleSetWithLoadedRules();
+  const id = 'workbook.fiscal_year_config.fy2026.ssi_federalbenefitrate.us';
+  assert.equal(valueOn(rules, id, '2025-12-31'), 96700);
+  assert.equal(valueOn(rules, id, '2026-01-01'), 99400);
+});
+
+test('federal EITC figures match the IRS revenue procedures', () => {
+  const rules = loadRuleSetWithLoadedRules();
+  assert.equal(valueOn(rules, 'workbook.eitc_bracket_params.2026.1.max_credit.us', '2026-06-30'), 442700);
+  assert.equal(valueOn(rules, 'workbook.yaml.tax_eitc_max_credit_3plus_children_cents.us', '2025-06-30'), 804600);
+  const ceiling = (agi) => valueOn(rules, 'fr_tax_eitc_agi_ceiling', '2025-06-30', { adjustedGrossIncome: agi });
+  assert.equal(ceiling(6155500), true);
+  assert.equal(ceiling(6155600), false);
+  assert.equal(valueOn(rules, 'fr_tax_eitc_agi_ceiling', '2024-06-30', { adjustedGrossIncome: 5989900 }), true);
+});
+
+test('California CalEITC and YCTC limits name their figure, and no rule title holds template text', () => {
+  const rules = loadRuleSetWithLoadedRules();
+  const ca = (id, agi, day) => evaluate(rules, { adjustedGrossIncome: agi }, { rulesInForceOn: day, jurisdiction: 'CA' }, [id]).values[id];
+  assert.equal(ca('fr_state_ca_tax_eitc_agi_ceiling', 3290000, '2025-06-30'), true);
+  assert.equal(ca('fr_state_ca_tax_eitc_agi_ceiling', 3290100, '2025-06-30'), false);
+  assert.equal(ca('fr_state_ca_tax_ctc_yctc_agi_ceiling', 3195000, '2024-06-30'), true);
+  const caLimits = ['fr_state_ca_tax_eitc_agi_ceiling', 'fr_state_ca_tax_ctc_yctc_agi_ceiling'];
+  const templated = LOADED_RULE_RECORDS.filter((r) => /\$\{/.test(r.title) || (caLimits.includes(r.id) && /\$\{/.test(r.notes ?? '')));
+  assert.deepEqual(templated.map((r) => r.id), []);
+});
+
+test('every version from the official yearly figures quotes its primary source at tier 0', () => {
+  const added = LOADED_RULE_RECORDS.filter((r) => (r.notes ?? '').includes('official yearly figures 2026-12-06'));
+  assert.ok(added.length > 300);
+  for (const r of added) {
+    assert.equal(r.source.tier, 0, r.id);
+    assert.ok(r.source.snippet && r.source.url.startsWith('https://'), r.id);
+    assert.equal(r.changedAt, '2026-12-06', r.id);
+  }
+});
+
 test('a workbook Z3 rule evaluates in the engine', () => {
   const rules = loadRuleSetWithLoadedRules();
   const scope = { rulesInForceOn: '2026-01-15', jurisdiction: 'AL' };

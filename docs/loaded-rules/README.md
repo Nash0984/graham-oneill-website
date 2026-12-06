@@ -1,8 +1,8 @@
 # Rules loaded from Graham's rules workbook, register and rule sheets
 
-5,931 rules from Graham O'Neill's rules workbook, quote-attested parameter register and other rule sheets now load into the site's rules engine, next to qc_platform's rules. TANF, LIHEAP, WIC, child care, Medicaid and CHIP load first. Two values changed on Graham's word on 2026-12-05; everything else is loaded as the sources state it.
+6,083 rule records from Graham O'Neill's rules workbook, quote-attested parameter register and other rule sheets now load into the site's rules engine, next to qc_platform's rules. TANF, LIHEAP, WIC, child care, Medicaid and CHIP load first. Two values changed on Graham's word on 2026-12-05, and 155 federal EITC, poverty guideline, SSI and SNAP rules took the official yearly figures on his word on 2026-12-06 (`official-yearly-figures-2026-12-06.md`); everything else is loaded as the sources state it.
 
-The rule files are in `artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/`, one file per program. `loaded-rules.js` adds them to qc_platform's rule set, so the engine holds 7,031 rules: qc_platform's 1,100 and these 5,931. `tests/loaded-rules.test.mjs` runs qc_platform's own checks on all of them together and has the engine evaluate every loaded rule: each parameter returns its value and each of the 1,007 logic rules returns true or false. No page imports them yet, so no page download grows. The website claims check skips this folder, because a legal amount such as the Child Tax Credit's $400,000 phase-out can match a career figure by chance.
+The rule files are in `artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/`, one file per program. `loaded-rules.js` adds them to qc_platform's rule set, so the engine holds 7,183 rule records: qc_platform's 1,100 and these 6,083. `tests/loaded-rules.test.mjs` runs qc_platform's own checks on all of them together and has the engine evaluate every loaded rule: each parameter returns its value and each of the 1,017 logic rule records returns true or false. No page imports them yet, so no page download grows. The website claims check skips this folder, because a legal amount such as the Child Tax Credit's $400,000 phase-out can match a career figure by chance.
 
 ## How the rules are written
 
@@ -18,7 +18,7 @@ Every record uses qc_platform's rule record format (`server/rules/types.ts`), so
 
 ## Proof against primary sources (2026-12-06)
 
-The proof task checked every loaded rule against its primary source: 3,788 match, 1,629 differ and 514 have no primary source found. 3,161 matching rules now carry the source quote and official link at evidence tier 0. The differing rules keep their loaded values, with what the source says in their notes, until Graham decides. `proof-results.md` gives the counts, and `values-that-differ-from-sources.csv` lists every differing rule.
+The proof task checked every loaded rule against its primary source: 3,788 match, 1,629 differ and 514 have no primary source found. 3,161 matching rules now carry the source quote and official link at evidence tier 0. On 2026-12-06 Graham approved the official yearly figures for 155 federal EITC, poverty guideline, SSI and SNAP rules (`official-yearly-figures-2026-12-06.md`). The other 1,474 differing rules keep their loaded values, with what the source says in their notes, until Graham decides. `proof-results.md` gives the counts, and `values-that-differ-from-sources.csv` lists the 1,474 still open.
 
 ## The two changed values
 

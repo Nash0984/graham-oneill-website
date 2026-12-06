@@ -13,20 +13,23 @@
         "from": "2025-10-01"
       },
       "value": [
-        15060,
-        20440,
-        25820,
-        31200,
-        36580,
-        41960,
-        47340,
-        52720
+        15650,
+        21150,
+        26650,
+        32150,
+        37650,
+        43150,
+        48650,
+        54150
       ],
       "source": {
-        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 2 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm"
+        "citation": "HHS poverty guidelines 2025, 90 FR 5917 (2025-01-17), 48 contiguous States and DC",
+        "snippet": "| 1 | $15,650 |",
+        "snippetHash": "394a82aba5f617fd5879fa7680e468a1ac76096e2f61fc86443b94576a5385cc",
+        "url": "https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -34,7 +37,10 @@
         "locator": "row 2",
         "versionSha256": "1f8d9f8ac1a25317cee5c4ee40c0a6e3f34b4ee3ca33c9afee7a6e79301be064"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 2025 guidelines: [15650, 21150, 26650, 32150, 37650, 43150, 48650, 54150]. Quote: \"2025 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,650 2 ... 21,150 3 ... 26,650 4 ... 32,150 5 ... 37,650 6 ... 43,150 7 ... 48,650 8 ... 54,150\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides."
+      "notes": "Changed to the official 2025 poverty guideline figure (official yearly figures 2026-12-06); the workbook row had [15060, 20440, 25820, 31200, 36580, 41960, 47340, 52720]. Graham approved this on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 2025 guidelines: [15650, 21150, 26650, 32150, 37650, 43150, 48650, 54150]. Quote: \"2025 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,650 2 ... 21,150 3 ... 26,650 4 ... 32,150 5 ... 37,650 6 ... 43,150 7 ... 48,650 8 ... 54,150\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
     },
     {
       "id": "workbook.constants.fpl_2025_additional_person.us",
@@ -47,12 +53,15 @@
       "effective": {
         "from": "2025-10-01"
       },
-      "value": 5380,
+      "value": 5500,
       "source": {
-        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 3 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm"
+        "citation": "HHS poverty guidelines 2025, 90 FR 5917 (2025-01-17), 48 contiguous States and DC",
+        "snippet": "For families/households with more than 8 persons, add $5,500 for each additional person.",
+        "snippetHash": "7870873aa609bb00b81344c72040689b06d316c5d2d089c5a00ee93c41f530c7",
+        "url": "https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -60,7 +69,10 @@
         "locator": "row 3",
         "versionSha256": "5793ab85e7d7b0620a81e45408c7ce268543a2c22b854e9bb97decaaacb9dafb"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $5,500 (2025); $5,380 is the 2024 figure. Quote: \"For families/households with more than 8 persons, add $5,500 for each additional person.\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides."
+      "notes": "Changed to the official 2025 poverty guideline figure (official yearly figures 2026-12-06); the workbook row had 5380. Graham approved this on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $5,500 (2025); $5,380 is the 2024 figure. Quote: \"For families/households with more than 8 persons, add $5,500 for each additional person.\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
     },
     {
       "id": "workbook.constants.fpl_citation.us",
@@ -195,12 +207,15 @@
       "effective": {
         "from": "2025-10-01"
       },
-      "value": "'90 FR 8824 (Jan 31, 2025) - Annual Update of HHS Poverty Guidelines'",
+      "value": "90 FR 5917 (Jan 17, 2025) - Annual Update of HHS Poverty Guidelines",
       "source": {
-        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 8 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm"
+        "citation": "HHS poverty guidelines 2025, 90 FR 5917 (2025-01-17), 48 contiguous States and DC",
+        "snippet": "DATES: January 15, 2025 unless an office administering a program using the guidelines specifies a different effective date for that particular program.",
+        "snippetHash": "cd121442abb3421eeb335b6bff9216b31859880a2363c46dfa91fb9450642328",
+        "url": "https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -208,7 +223,10 @@
         "locator": "row 8",
         "versionSha256": "b23b0c54d8f18227e54dddbc8c6fd21e6bd7659546169a017d8e8501624aa048"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 90 FR 5917 (Jan. 17, 2025). Quote: \"[Federal Register Volume 90, Number 11 (Friday, January 17, 2025)] [Notices] [Pages 5917-5918] ... Annual Update of the HHS Poverty Guidelines\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides."
+      "notes": "Changed to the official 2025 poverty guideline figure (official yearly figures 2026-12-06); the workbook row had '90 FR 8824 (Jan 31, 2025) - Annual Update of HHS Poverty Guidelines'. Graham approved this on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 90 FR 5917 (Jan. 17, 2025). Quote: \"[Federal Register Volume 90, Number 11 (Friday, January 17, 2025)] [Notices] [Pages 5917-5918] ... Annual Update of the HHS Poverty Guidelines\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
     },
     {
       "id": "workbook.constants.fpl_cy2025_effective_date.us",
@@ -369,12 +387,15 @@
       "effective": {
         "from": "2025-10-01"
       },
-      "value": "[ 1255, // 1 person (15,060 / 12) 1703, // 2 persons (20,440 / 12) 2152, // 3 persons (25,820 / 12) 2600, // 4 persons (31,200 / 12) 3049, // 5 persons (36,580 / 12) 3497, // 6 persons (41,960 / 12) 3946, // 7 persons (47,340 / 12) 4394, // 8 persons (52,720 / 12) ]",
+      "value": "[ 1305, // 1 person (15,650 / 12, rounded up) 1763, // 2 persons (21,150 / 12, rounded up) 2221, // 3 persons (26,650 / 12, rounded up) 2680, // 4 persons (32,150 / 12, rounded up) 3138, // 5 persons (37,650 / 12, rounded up) 3596, // 6 persons (43,150 / 12, rounded up) 4055, // 7 persons (48,650 / 12, rounded up) 4513, // 8 persons (54,150 / 12, rounded up) ]",
       "source": {
-        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 22 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm"
+        "citation": "HHS poverty guidelines 2025, 90 FR 5917 (2025-01-17), 48 contiguous States and DC",
+        "snippet": "DATES: January 15, 2025 unless an office administering a program using the guidelines specifies a different effective date for that particular program.",
+        "snippetHash": "cd121442abb3421eeb335b6bff9216b31859880a2363c46dfa91fb9450642328",
+        "url": "https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -382,7 +403,10 @@
         "locator": "row 22",
         "versionSha256": "1dfa1c454e48bf787197872529e32125da0f31caf06eac6cf5131f84ca1efae3"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 2025 annual guidelines / 12: 1304, 1763, 2221, 2679, 3138, 3596, 4054, 4513 (approx.). Quote: \"2025 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,650 2 ... 21,150 3 ... 26,650 4 ... 32,150 5 ... 37,650 6 ... 43,150 7 ... 48,650 8 ... 54,150\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides."
+      "notes": "Changed to the official 2025 poverty guideline figure (official yearly figures 2026-12-06); the workbook row had [ 1255, // 1 person (15,060 / 12) 1703, // 2 persons (20,440 / 12) 2152, // 3 persons (25,820 / 12) 2600, // 4 persons (31,200 / 12) 3049, // 5 persons (36,580 / 12) 3497, // 6 persons (41,960 / 12) 3946, // 7 persons (47,340 / 12) 4394, // 8 persons (52,720 / 12) ]. Graham approved this on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 2025 annual guidelines / 12: 1304, 1763, 2221, 2679, 3138, 3596, 4054, 4513 (approx.). Quote: \"2025 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,650 2 ... 21,150 3 ... 26,650 4 ... 32,150 5 ... 37,650 6 ... 43,150 7 ... 48,650 8 ... 54,150\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
     },
     {
       "id": "workbook.constants.fpl_2025_monthly_additional_person.us",
@@ -395,12 +419,15 @@
       "effective": {
         "from": "2025-10-01"
       },
-      "value": 449,
+      "value": 459,
       "source": {
-        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 23 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm"
+        "citation": "HHS poverty guidelines 2025, 90 FR 5917 (2025-01-17), 48 contiguous States and DC",
+        "snippet": "DATES: January 15, 2025 unless an office administering a program using the guidelines specifies a different effective date for that particular program.",
+        "snippetHash": "cd121442abb3421eeb335b6bff9216b31859880a2363c46dfa91fb9450642328",
+        "url": "https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -408,7 +435,10 @@
         "locator": "row 23",
         "versionSha256": "f67b6d8c55e9f7d53b378a13d04c437788bdf0d8528635003726328c85b0a2a4"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $5,500/12 = about $458 for 2025; $449 is $5,380/12 (2024) rounded up. Quote: \"For families/households with more than 8 persons, add $5,500 for each additional person.\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides."
+      "notes": "Changed to the official 2025 poverty guideline figure (official yearly figures 2026-12-06); the workbook row had 449. Graham approved this on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $5,500/12 = about $458 for 2025; $449 is $5,380/12 (2024) rounded up. Quote: \"For families/households with more than 8 persons, add $5,500 for each additional person.\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
     },
     {
       "id": "workbook.constants.fpl_2025_annual_single.us",
@@ -421,12 +451,15 @@
       "effective": {
         "from": "2025-10-01"
       },
-      "value": 15060,
+      "value": 15650,
       "source": {
-        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 24 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm"
+        "citation": "HHS poverty guidelines 2025, 90 FR 5917 (2025-01-17), 48 contiguous States and DC",
+        "snippet": "| 1 | $15,650 |",
+        "snippetHash": "394a82aba5f617fd5879fa7680e468a1ac76096e2f61fc86443b94576a5385cc",
+        "url": "https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -434,7 +467,10 @@
         "locator": "row 24",
         "versionSha256": "74532a610da5fb73667d1297cfc297e19f594f5d04a2003080455b053d1b08bf"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $15,650 (2025); $15,060 is the 2024 figure. Quote: \"2025 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,650 2 ... 21,150 3 ... 26,650 4 ... 32,150 5 ... 37,650 6 ... 43,150 7 ... 48,650 8 ... 54,150\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides."
+      "notes": "Changed to the official 2025 poverty guideline figure (official yearly figures 2026-12-06); the workbook row had 15060. Graham approved this on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $15,650 (2025); $15,060 is the 2024 figure. Quote: \"2025 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,650 2 ... 21,150 3 ... 26,650 4 ... 32,150 5 ... 37,650 6 ... 43,150 7 ... 48,650 8 ... 54,150\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
     },
     {
       "id": "workbook.constants.fpl_2025_annual_per_person.us",
@@ -447,12 +483,15 @@
       "effective": {
         "from": "2025-10-01"
       },
-      "value": 5380,
+      "value": 5500,
       "source": {
-        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 25 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm"
+        "citation": "HHS poverty guidelines 2025, 90 FR 5917 (2025-01-17), 48 contiguous States and DC",
+        "snippet": "For families/households with more than 8 persons, add $5,500 for each additional person.",
+        "snippetHash": "7870873aa609bb00b81344c72040689b06d316c5d2d089c5a00ee93c41f530c7",
+        "url": "https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -460,7 +499,10 @@
         "locator": "row 25",
         "versionSha256": "5f2cf7542ff4597a5b3e335f1612d9ad56271f8b092da659bc0efc7c644d6ca6"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $5,500 (2025); $5,380 is the 2024 figure. Quote: \"For families/households with more than 8 persons, add $5,500 for each additional person.\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides."
+      "notes": "Changed to the official 2025 poverty guideline figure (official yearly figures 2026-12-06); the workbook row had 5380. Graham approved this on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $5,500 (2025); $5,380 is the 2024 figure. Quote: \"For families/households with more than 8 persons, add $5,500 for each additional person.\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
     },
     {
       "id": "register.fpl_100_monthly_cents.hh_size_1.us",

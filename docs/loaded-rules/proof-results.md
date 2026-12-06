@@ -10,11 +10,11 @@ The proof task checked all 5,931 loaded rules against primary sources on 2026-12
 4. **Differs:** 1,629 rules keep their loaded value. Each one's notes give what the source says, the quote and the link.
 5. **No source:** 514 rules are unchanged.
 
-No value changed. Each differing value waits on Graham.
+No value changed in the proof. On 2026-12-06 Graham approved the official yearly figures for 155 federal EITC, poverty guideline, SSI and SNAP rules (`official-yearly-figures-2026-12-06.md`); the other 1,474 differing values wait on him.
 
 ## The differing values
 
-`values-that-differ-from-sources.csv` lists all of them with the stored value, what the source says, the quote and the link. The proof task's Google Sheet holds the same rows.
+`values-that-differ-from-sources.csv` lists the 1,474 still open with the stored value, what the source says, the quote and the link. The proof task's Google Sheet holds all 1,629.
 
 | Kind of difference (sorted by words in the proof notes) | Rules |
 |---|---|
