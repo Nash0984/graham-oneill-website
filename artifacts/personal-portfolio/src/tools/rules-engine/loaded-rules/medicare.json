@@ -1,0 +1,31 @@
+{
+  "$comment": "Medicare rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.medicare_status_restriction_for_people_already_enrolled.us",
+      "jurisdiction": "US",
+      "program": "Medicare",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Medicare status restriction for people already enrolled",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Applies 18 months after July 4, 2025 enactment (2027-01-04, computed)",
+      "source": {
+        "citation": "Pub. L. 119-21 sec. 71201",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 323",
+        "versionSha256": "e366c3698a51c7b9907b9c240aee2b95a63221e8669f1f56c5186971a0481f1e"
+      },
+      "notes": "New enrollees are covered by 1899C(a) from enactment; SSA review due within 1 year. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Public Law 119-21 text."
+    }
+  ]
+}

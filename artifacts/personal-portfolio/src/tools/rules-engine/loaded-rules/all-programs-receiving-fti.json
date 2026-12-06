@@ -1,0 +1,30 @@
+{
+  "$comment": "All programs receiving FTI rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.irs_publication_1075_current_revision.us",
+      "jurisdiction": "US",
+      "program": "All programs receiving FTI",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "IRS Publication 1075 current revision",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "November 2021",
+      "source": {
+        "citation": "IRS Pub 1075",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 330",
+        "versionSha256": "376f269c410ae2d5ba8c4182eb46b6c75c69d4da5e4d335a19f26afc66d313dc"
+      },
+      "notes": "Section 4 maps to NIST SP 800-53 Rev. 5. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: irs.gov/pub/irs-pdf/p1075.pdf."
+    }
+  ]
+}

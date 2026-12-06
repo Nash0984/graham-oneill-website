@@ -1,0 +1,700 @@
+{
+  "rules": [
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.hcsua",
+      "kind": "parameter",
+      "title": "Full standard utility allowance (FSUA, heating/cooling) (FFY2024)",
+      "unit": "cents",
+      "value": 101100,
+      "effective": {
+        "from": "2023-10-01",
+        "to": "2024-09-30"
+      },
+      "source": {
+        "citation": "Maine 10-144 CMR ch. 301 s. 999-3, Chart 8 (FFY 2024)",
+        "snippet": "ffy 2024 10/1/23 - $672 $1,011 $341 $58 $179.66 9/30/24",
+        "snippetHash": "1475fe779c0b8d199041b4a0c021b0ed3ca0fd1e1288e4f12eb998ad2bab62fa",
+        "tier": 0,
+        "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-05/SNAP%20244A%20Rule%20Pages%20%28Clean%29.pdf",
+        "governing": [
+          {
+            "identity": "me-snap-rule-244a-pages",
+            "citation": "Maine SNAP Rule #244A, 10-144 CMR ch. 301 s. 999-3",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-05/SNAP%20244A%20Rule%20Pages%20%28Clean%29.pdf",
+            "sha256": "sha256:3315fac8fd3463611c8ba36777eb10a2cca6a5b9fd3be6b5c8be11667b0e8104",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "establishes_requirement",
+            "roleExplanation": "Chart 8 of the adopted Maine rule sets the standard utility allowances by federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Maine's 'Full Standard Utility Allowance' is the heating/cooling allowance. This is a historical row in the current chart; the adopting filing for that year is not held. "
+    },
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.sua",
+      "kind": "parameter",
+      "title": "Non-heat utility allowance (NHUA) (FFY2024)",
+      "unit": "cents",
+      "value": 34100,
+      "effective": {
+        "from": "2023-10-01",
+        "to": "2024-09-30"
+      },
+      "source": {
+        "citation": "Maine 10-144 CMR ch. 301 s. 999-3, Chart 8 (FFY 2024)",
+        "snippet": "ffy 2024 10/1/23 - $672 $1,011 $341 $58 $179.66 9/30/24",
+        "snippetHash": "1475fe779c0b8d199041b4a0c021b0ed3ca0fd1e1288e4f12eb998ad2bab62fa",
+        "tier": 0,
+        "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-05/SNAP%20244A%20Rule%20Pages%20%28Clean%29.pdf",
+        "governing": [
+          {
+            "identity": "me-snap-rule-244a-pages",
+            "citation": "Maine SNAP Rule #244A, 10-144 CMR ch. 301 s. 999-3",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-05/SNAP%20244A%20Rule%20Pages%20%28Clean%29.pdf",
+            "sha256": "sha256:3315fac8fd3463611c8ba36777eb10a2cca6a5b9fd3be6b5c8be11667b0e8104",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "establishes_requirement",
+            "roleExplanation": "Chart 8 of the adopted Maine rule sets the standard utility allowances by federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Maine's 'Non-Heat Utility Allowance'; the engine's limited-allowance slot. This is a historical row in the current chart; the adopting filing for that year is not held. "
+    },
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.phone_allowance",
+      "kind": "parameter",
+      "title": "Phone-only utility allowance (PhUA) (FFY2024)",
+      "unit": "cents",
+      "value": 5800,
+      "effective": {
+        "from": "2023-10-01",
+        "to": "2024-09-30"
+      },
+      "source": {
+        "citation": "Maine 10-144 CMR ch. 301 s. 999-3, Chart 8 (FFY 2024)",
+        "snippet": "ffy 2024 10/1/23 - $672 $1,011 $341 $58 $179.66 9/30/24",
+        "snippetHash": "1475fe779c0b8d199041b4a0c021b0ed3ca0fd1e1288e4f12eb998ad2bab62fa",
+        "tier": 0,
+        "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-05/SNAP%20244A%20Rule%20Pages%20%28Clean%29.pdf",
+        "governing": [
+          {
+            "identity": "me-snap-rule-244a-pages",
+            "citation": "Maine SNAP Rule #244A, 10-144 CMR ch. 301 s. 999-3",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-05/SNAP%20244A%20Rule%20Pages%20%28Clean%29.pdf",
+            "sha256": "sha256:3315fac8fd3463611c8ba36777eb10a2cca6a5b9fd3be6b5c8be11667b0e8104",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "establishes_requirement",
+            "roleExplanation": "Chart 8 of the adopted Maine rule sets the standard utility allowances by federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Maine's 'Phone Only Utility Allowance'. This is a historical row in the current chart; the adopting filing for that year is not held. "
+    },
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.hcsua",
+      "kind": "parameter",
+      "title": "Full standard utility allowance (FSUA, heating/cooling) (FFY2025)",
+      "unit": "cents",
+      "value": 104700,
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "source": {
+        "citation": "Maine 10-144 CMR ch. 301 s. 999-3, Chart 8 (FFY 2025)",
+        "snippet": "ffy 2025 10/1/24 - $712 $1,047 $353 $60 $190.30 9/30/25",
+        "snippetHash": "5698327731e761a11df566901ff0ab44d29d615814e84550646fb11c564087cf",
+        "tier": 0,
+        "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-05/SNAP%20244A%20Rule%20Pages%20%28Clean%29.pdf",
+        "governing": [
+          {
+            "identity": "me-snap-rule-244a-pages",
+            "citation": "Maine SNAP Rule #244A, 10-144 CMR ch. 301 s. 999-3",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-05/SNAP%20244A%20Rule%20Pages%20%28Clean%29.pdf",
+            "sha256": "sha256:3315fac8fd3463611c8ba36777eb10a2cca6a5b9fd3be6b5c8be11667b0e8104",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "establishes_requirement",
+            "roleExplanation": "Chart 8 of the adopted Maine rule sets the standard utility allowances by federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Maine's 'Full Standard Utility Allowance' is the heating/cooling allowance. This is a historical row in the current chart; the adopting filing for that year is not held. "
+    },
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.sua",
+      "kind": "parameter",
+      "title": "Non-heat utility allowance (NHUA) (FFY2025)",
+      "unit": "cents",
+      "value": 35300,
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "source": {
+        "citation": "Maine 10-144 CMR ch. 301 s. 999-3, Chart 8 (FFY 2025)",
+        "snippet": "ffy 2025 10/1/24 - $712 $1,047 $353 $60 $190.30 9/30/25",
+        "snippetHash": "5698327731e761a11df566901ff0ab44d29d615814e84550646fb11c564087cf",
+        "tier": 0,
+        "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-05/SNAP%20244A%20Rule%20Pages%20%28Clean%29.pdf",
+        "governing": [
+          {
+            "identity": "me-snap-rule-244a-pages",
+            "citation": "Maine SNAP Rule #244A, 10-144 CMR ch. 301 s. 999-3",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-05/SNAP%20244A%20Rule%20Pages%20%28Clean%29.pdf",
+            "sha256": "sha256:3315fac8fd3463611c8ba36777eb10a2cca6a5b9fd3be6b5c8be11667b0e8104",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "establishes_requirement",
+            "roleExplanation": "Chart 8 of the adopted Maine rule sets the standard utility allowances by federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Maine's 'Non-Heat Utility Allowance'; the engine's limited-allowance slot. This is a historical row in the current chart; the adopting filing for that year is not held. "
+    },
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.phone_allowance",
+      "kind": "parameter",
+      "title": "Phone-only utility allowance (PhUA) (FFY2025)",
+      "unit": "cents",
+      "value": 6000,
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "source": {
+        "citation": "Maine 10-144 CMR ch. 301 s. 999-3, Chart 8 (FFY 2025)",
+        "snippet": "ffy 2025 10/1/24 - $712 $1,047 $353 $60 $190.30 9/30/25",
+        "snippetHash": "5698327731e761a11df566901ff0ab44d29d615814e84550646fb11c564087cf",
+        "tier": 0,
+        "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-05/SNAP%20244A%20Rule%20Pages%20%28Clean%29.pdf",
+        "governing": [
+          {
+            "identity": "me-snap-rule-244a-pages",
+            "citation": "Maine SNAP Rule #244A, 10-144 CMR ch. 301 s. 999-3",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-05/SNAP%20244A%20Rule%20Pages%20%28Clean%29.pdf",
+            "sha256": "sha256:3315fac8fd3463611c8ba36777eb10a2cca6a5b9fd3be6b5c8be11667b0e8104",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "establishes_requirement",
+            "roleExplanation": "Chart 8 of the adopted Maine rule sets the standard utility allowances by federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Maine's 'Phone Only Utility Allowance'. This is a historical row in the current chart; the adopting filing for that year is not held. "
+    },
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.hcsua",
+      "kind": "parameter",
+      "title": "Full standard utility allowance (FSUA, heating/cooling) (FFY2026)",
+      "unit": "cents",
+      "value": 109600,
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "Maine 10-144 CMR ch. 301 s. 999-3, Chart 8 (FFY 2026)",
+        "snippet": "ffy 2026 $744 $1,096 $598 $114 $198.99 10/1/25 -",
+        "snippetHash": "40a3f912b8f52bda696f38fd99366a5f072c520266f35b412b69fd496872eed0",
+        "tier": 0,
+        "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-05/SNAP%20244A%20Rule%20Pages%20%28Clean%29.pdf",
+        "governing": [
+          {
+            "identity": "me-snap-rule-244a-pages",
+            "citation": "Maine SNAP Rule #244A, 10-144 CMR ch. 301 s. 999-3",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-05/SNAP%20244A%20Rule%20Pages%20%28Clean%29.pdf",
+            "sha256": "sha256:3315fac8fd3463611c8ba36777eb10a2cca6a5b9fd3be6b5c8be11667b0e8104",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "establishes_requirement",
+            "roleExplanation": "Chart 8 of the adopted Maine rule sets the standard utility allowances by federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Maine's 'Full Standard Utility Allowance' is the heating/cooling allowance. Adopted by Rule #244A (effective May 17, 2026), retroactive to October 1, 2025. The Basis Statement says FNS approved the Maine utility allowances on April 21, 2026, and that the allowances are reset every 5 years from typical low-income Maine utility expenses and indexed to the CPI for fuel and utilities in the years between. The FFY2026 non-heat and phone figures are far above the FFY2025 ones ($598 vs $353, $114 vs $60); the rule gives no reason. "
+    },
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.sua",
+      "kind": "parameter",
+      "title": "Non-heat utility allowance (NHUA) (FFY2026)",
+      "unit": "cents",
+      "value": 59800,
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "Maine 10-144 CMR ch. 301 s. 999-3, Chart 8 (FFY 2026)",
+        "snippet": "ffy 2026 $744 $1,096 $598 $114 $198.99 10/1/25 -",
+        "snippetHash": "40a3f912b8f52bda696f38fd99366a5f072c520266f35b412b69fd496872eed0",
+        "tier": 0,
+        "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-05/SNAP%20244A%20Rule%20Pages%20%28Clean%29.pdf",
+        "governing": [
+          {
+            "identity": "me-snap-rule-244a-pages",
+            "citation": "Maine SNAP Rule #244A, 10-144 CMR ch. 301 s. 999-3",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-05/SNAP%20244A%20Rule%20Pages%20%28Clean%29.pdf",
+            "sha256": "sha256:3315fac8fd3463611c8ba36777eb10a2cca6a5b9fd3be6b5c8be11667b0e8104",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "establishes_requirement",
+            "roleExplanation": "Chart 8 of the adopted Maine rule sets the standard utility allowances by federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Maine's 'Non-Heat Utility Allowance'; the engine's limited-allowance slot. Adopted by Rule #244A (effective May 17, 2026), retroactive to October 1, 2025. The Basis Statement says FNS approved the Maine utility allowances on April 21, 2026, and that the allowances are reset every 5 years from typical low-income Maine utility expenses and indexed to the CPI for fuel and utilities in the years between. The FFY2026 non-heat and phone figures are far above the FFY2025 ones ($598 vs $353, $114 vs $60); the rule gives no reason. "
+    },
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.phone_allowance",
+      "kind": "parameter",
+      "title": "Phone-only utility allowance (PhUA) (FFY2026)",
+      "unit": "cents",
+      "value": 11400,
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "Maine 10-144 CMR ch. 301 s. 999-3, Chart 8 (FFY 2026)",
+        "snippet": "ffy 2026 $744 $1,096 $598 $114 $198.99 10/1/25 -",
+        "snippetHash": "40a3f912b8f52bda696f38fd99366a5f072c520266f35b412b69fd496872eed0",
+        "tier": 0,
+        "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-05/SNAP%20244A%20Rule%20Pages%20%28Clean%29.pdf",
+        "governing": [
+          {
+            "identity": "me-snap-rule-244a-pages",
+            "citation": "Maine SNAP Rule #244A, 10-144 CMR ch. 301 s. 999-3",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-05/SNAP%20244A%20Rule%20Pages%20%28Clean%29.pdf",
+            "sha256": "sha256:3315fac8fd3463611c8ba36777eb10a2cca6a5b9fd3be6b5c8be11667b0e8104",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "establishes_requirement",
+            "roleExplanation": "Chart 8 of the adopted Maine rule sets the standard utility allowances by federal fiscal year"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Maine's 'Phone Only Utility Allowance'. Adopted by Rule #244A (effective May 17, 2026), retroactive to October 1, 2025. The Basis Statement says FNS approved the Maine utility allowances on April 21, 2026, and that the allowances are reset every 5 years from typical low-income Maine utility expenses and indexed to the CPI for fuel and utilities in the years between. The FFY2026 non-heat and phone figures are far above the FFY2025 ones ($598 vs $353, $114 vs $60); the rule gives no reason. "
+    },
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "draft",
+      "id": "snap.state.hcsua",
+      "kind": "parameter",
+      "title": "Full standard utility allowance (FSUA, heating/cooling) (FFY2027)",
+      "unit": "cents",
+      "value": 118300,
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "source": {
+        "citation": "Maine 10-144 CMR ch. 301 s. 999-3, Chart 8 (FFY 2027)",
+        "snippet": "ffy 2027 $769 $1,183 $646 $123 $205.66 10/1/26 -",
+        "snippetHash": "acfce6858e3f338856d8a81573f64532d7c1a840364f133b22e936275fea2510",
+        "tier": 0,
+        "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-09/SNAP%20248%20Rule%20Pages%20%28TC%29.pdf",
+        "governing": [
+          {
+            "identity": "me-snap-rule-248p-pages",
+            "citation": "Maine SNAP Rule #248P (proposed), 10-144 CMR ch. 301 s. 999-3",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-09/SNAP%20248%20Rule%20Pages%20%28TC%29.pdf",
+            "sha256": "sha256:5aa1c31eb0670eb084f15f9ce03abfcdb49cf110a02f78716fd30132081a1a62",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The proposed rule would add the FFY 2027 row to Chart 8, effective October 1, 2026"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Maine's 'Full Standard Utility Allowance' is the heating/cooling allowance. DRAFT: PROPOSED Rule #248P (posted 2026-09-30, comments to 2026-11-02, no hearing), not yet adopted. It would be retroactive to October 1, 2026 and says the allowances are based on CPI increases and approved by FNS. Make active when the adoption notice and filing number are found. "
+    },
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "draft",
+      "id": "snap.state.sua",
+      "kind": "parameter",
+      "title": "Non-heat utility allowance (NHUA) (FFY2027)",
+      "unit": "cents",
+      "value": 64600,
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "source": {
+        "citation": "Maine 10-144 CMR ch. 301 s. 999-3, Chart 8 (FFY 2027)",
+        "snippet": "ffy 2027 $769 $1,183 $646 $123 $205.66 10/1/26 -",
+        "snippetHash": "acfce6858e3f338856d8a81573f64532d7c1a840364f133b22e936275fea2510",
+        "tier": 0,
+        "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-09/SNAP%20248%20Rule%20Pages%20%28TC%29.pdf",
+        "governing": [
+          {
+            "identity": "me-snap-rule-248p-pages",
+            "citation": "Maine SNAP Rule #248P (proposed), 10-144 CMR ch. 301 s. 999-3",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-09/SNAP%20248%20Rule%20Pages%20%28TC%29.pdf",
+            "sha256": "sha256:5aa1c31eb0670eb084f15f9ce03abfcdb49cf110a02f78716fd30132081a1a62",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The proposed rule would add the FFY 2027 row to Chart 8, effective October 1, 2026"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Maine's 'Non-Heat Utility Allowance'; the engine's limited-allowance slot. DRAFT: PROPOSED Rule #248P (posted 2026-09-30, comments to 2026-11-02, no hearing), not yet adopted. It would be retroactive to October 1, 2026 and says the allowances are based on CPI increases and approved by FNS. Make active when the adoption notice and filing number are found. "
+    },
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "draft",
+      "id": "snap.state.phone_allowance",
+      "kind": "parameter",
+      "title": "Phone-only utility allowance (PhUA) (FFY2027)",
+      "unit": "cents",
+      "value": 12300,
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "source": {
+        "citation": "Maine 10-144 CMR ch. 301 s. 999-3, Chart 8 (FFY 2027)",
+        "snippet": "ffy 2027 $769 $1,183 $646 $123 $205.66 10/1/26 -",
+        "snippetHash": "acfce6858e3f338856d8a81573f64532d7c1a840364f133b22e936275fea2510",
+        "tier": 0,
+        "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-09/SNAP%20248%20Rule%20Pages%20%28TC%29.pdf",
+        "governing": [
+          {
+            "identity": "me-snap-rule-248p-pages",
+            "citation": "Maine SNAP Rule #248P (proposed), 10-144 CMR ch. 301 s. 999-3",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-09/SNAP%20248%20Rule%20Pages%20%28TC%29.pdf",
+            "sha256": "sha256:5aa1c31eb0670eb084f15f9ce03abfcdb49cf110a02f78716fd30132081a1a62",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The proposed rule would add the FFY 2027 row to Chart 8, effective October 1, 2026"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Maine's 'Phone Only Utility Allowance'. DRAFT: PROPOSED Rule #248P (posted 2026-09-30, comments to 2026-11-02, no hearing), not yet adopted. It would be retroactive to October 1, 2026 and says the allowances are based on CPI increases and approved by FNS. Make active when the adoption notice and filing number are found. "
+    },
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.me.standard_deduction_hh4",
+      "kind": "parameter",
+      "title": "Maine standard deduction for a household of 4 (FFY2026): $223 (the adopted Chart 7 prints $233 in error)",
+      "unit": "cents",
+      "value": 22300,
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "Maine DHHS Rule #248P fact sheet (posted 2026-09-30); FNS FY2026 standard deduction table; Maine 10-144 CMR ch. 301 s. 999-3, Chart 7",
+        "snippet": "corrects FFY 2026 for a Household Size of 4 to $223 from $233",
+        "snippetHash": "2048681ea0d8878a212ef878f77d181ab5dce131787eb070864a233245601cff",
+        "tier": 0,
+        "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-09/SNAP%20248%20Fact%20Sheet.pdf",
+        "governing": [
+          {
+            "identity": "me-snap-rule-248p-fact-sheet",
+            "citation": "Maine DHHS SNAP Rule #248P fact sheet",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-09/SNAP%20248%20Fact%20Sheet.pdf",
+            "sha256": "sha256:8a981d0282360c859ab4a2b38146628b86c7e6beb55e6ab10c53a6953c25e3b3",
+            "retrievedAt": "2026-10-14",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "establishes_requirement",
+            "roleExplanation": "Maine says the adopted FFY2026 Chart 7 figure for a household of 4 is wrong and should be $223"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "The adopted Chart 7 prints $233 for a household of 4 in FFY2026; that is a typographical error. The FNS FY2026 table (stored) gives $223 and Maine's own Rule #248P fact sheet says it corrects the figure to $223. The $233 is kept here only as this record of what was printed. Rule #248P is still proposed (comments to 2026-11-02), so the correction is not yet adopted. Approved by Graham O'Neill 2026-10-14 (rule-change approval given in session)."
+    },
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "draft",
+      "id": "snap.state.me.standard_deduction_hh4",
+      "kind": "parameter",
+      "title": "Maine standard deduction for a household of 4 (FFY2027)",
+      "unit": "cents",
+      "value": 22900,
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "source": {
+        "citation": "Maine 10-144 CMR ch. 301 s. 999-3, Chart 7 (FFY 2027), as proposed by Rule #248P",
+        "snippet": "FFY 2027 $217 $229 $268 $308 10/1/26 -",
+        "tier": 1,
+        "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-09/SNAP%20248%20Rule%20Pages%20%28TC%29.pdf",
+        "governing": [
+          {
+            "identity": "me-snap-rule-248p-pages",
+            "citation": "Maine SNAP Rule #248P (proposed), 10-144 CMR ch. 301 s. 999-3",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-09/SNAP%20248%20Rule%20Pages%20%28TC%29.pdf",
+            "sha256": "sha256:5aa1c31eb0670eb084f15f9ce03abfcdb49cf110a02f78716fd30132081a1a62",
+            "retrievedAt": "2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The proposed rule would add the FFY 2027 row to Chart 7, effective October 1, 2026",
+            "reviewedBy": "Claude, read of the stored Rule #248P pages on 2026-10-19; approved by Graham O'Neill 2026-11-29"
+          }
+        ],
+        "snippetHash": "f4f57b1d6ee18a4a8c4e2a24cc72f4b74aed9e7a8d51ae39b6b3ae4d20015830"
+      },
+      "notes": "DRAFT: Chart 7 FFY 2027 row of PROPOSED Rule #248P (posted 2026-09-30, comments to 2026-11-02), not yet adopted. $229 for a household of 4 matches the FNS FY2027 COLA memo. Make active when the adoption notice is found. Tier 1: not yet signed off through the rule-change flow."
+    },
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.me.recert_interview_waived_elderly_disabled",
+      "kind": "parameter",
+      "title": "Maine: no interview at annual eligibility review for households with no earned income and only elderly or disabled adults",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2020-01-01"
+      },
+      "source": {
+        "citation": "10-144 CMR ch. 301 s. 666-9 (Redetermination), para. 1.C(2)",
+        "snippet": "Households which have no earned income and in which all adult members are elderly and/or have disabilities will not be required to complete an interview at annual eligibility review unless",
+        "snippetHash": "4ab0607c805a990de474616e4114d46218b759dc2476358727a0ed00efe68b5b",
+        "tier": 0,
+        "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c301-2026-217-AMD.docx",
+        "governing": [
+          {
+            "identity": "me-snap-ch301-2026-217",
+            "citation": "10-144 C.M.R. ch. 301 (filing 2026-217)",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c301-2026-217-AMD.docx",
+            "sha256": "sha256:6d8cfd7414d5cd54c195be9e20de4ca3678c4d51f6241d2af282655a17cc61c5",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "authorizes_exception",
+            "roleExplanation": "Maine waives the recertification interview for these households, with the stated exceptions"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "START DATE APPROXIMATE (2020-01-01), not proven: set by instruction as a plausible past date from a round date chosen by Graham's instruction; nothing in the stored text dates the paragraph. Replace it when the real adoption date is found. Authority: FNS WAIVER (7 CFR 272.3(c)); the FNS State Options Report 17th ed. lists Maine under the 'Elderly/disabled recertification interview waiver'. The interview is otherwise required by 7 CFR 273.14, so the State cannot drop it without the waiver. Exceptions: unclear renewal form information, or a result of ineligibility; the interview is held if the household asks.  Effective date is the date of the stored chapter text (amended 2026-10-10, filing 2026-217); the chapter does not date each section, so the provision may be older. "
+    },
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.me.six_month_report_exempt_elderly_disabled",
+      "kind": "parameter",
+      "title": "Maine: no six-month report for households whose adults are all elderly or disabled and who had no earned income at certification",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2020-01-01"
+      },
+      "source": {
+        "citation": "10-144 CMR ch. 301 s. 666-6 (Changes During the Certification Period), para. 2.A",
+        "snippet": "Households in which all adult members are elderly or have disabilities with no earned income at certification are not required to complete a six-month report.",
+        "snippetHash": "6fd9563de97959e8a7beb168bf7a2cd4abadd800cb22488b3c32fa2eb13080a7",
+        "tier": 0,
+        "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c301-2026-217-AMD.docx",
+        "governing": [
+          {
+            "identity": "me-snap-ch301-2026-217",
+            "citation": "10-144 C.M.R. ch. 301 (filing 2026-217)",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c301-2026-217-AMD.docx",
+            "sha256": "sha256:6d8cfd7414d5cd54c195be9e20de4ca3678c4d51f6241d2af282655a17cc61c5",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "Maine's simplified reporting applies a six-month report to all other households"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "START DATE APPROXIMATE (2020-01-01), not proven: set by instruction as a plausible past date from a round date chosen by Graham's instruction; nothing in the stored text dates the paragraph. Replace it when the real adoption date is found. Authority: STATE OPTION, reporting system (Food and Nutrition Act s. 6(c); 7 CFR 273.12(a)(5)). The FNS State Options Report lists Maine as 'Simplified reporting only'. All other Maine households must file a six-month report, due before the end of the fifth month; failing to return it by the end of the sixth month closes the case.  Effective date is the date of the stored chapter text (amended 2026-10-10, filing 2026-217); the chapter does not date each section, so the provision may be older. "
+    },
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.me.state_funded_snap_over_asset_limit",
+      "kind": "parameter",
+      "title": "Maine: households that fail only the asset limit are eligible for State-funded SNAP",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2020-01-01"
+      },
+      "source": {
+        "citation": "10-144 CMR ch. 301 s. 333-1 (Maximum Allowable Assets), para. D",
+        "snippet": "Households that do not qualify as Categorically Eligible Households and would be eligible for federally funded SNAP except that their countable assets exceed the limit are eligible for state funded SNAP.",
+        "snippetHash": "c241c1b7a2604dab1d9e744c961724c513937f2890d6c05687761482f8b851fb",
+        "tier": 0,
+        "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c301-2026-217-AMD.docx",
+        "governing": [
+          {
+            "identity": "me-snap-ch301-2026-217",
+            "citation": "10-144 C.M.R. ch. 301 (filing 2026-217)",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c301-2026-217-AMD.docx",
+            "sha256": "sha256:6d8cfd7414d5cd54c195be9e20de4ca3678c4d51f6241d2af282655a17cc61c5",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "Maine pays for the benefit from State money when the only barrier is the federal asset limit"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "START DATE APPROXIMATE (2020-01-01), not proven: set by instruction as a plausible past date from a round date chosen by Graham's instruction; nothing in the stored text dates the paragraph. Replace it when the real adoption date is found. Authority: STATE-ONLY (State-funded benefit outside federal SNAP). The federal asset limits and the federal rules for a federally funded case do not change; only who pays does. Federal QC covers the federally funded caseload, so a State-funded case should not be in the federal QC universe: needs a check against how the case file marks funding.  Effective date is the date of the stored chapter text (amended 2026-10-10, filing 2026-217); the chapter does not date each section, so the provision may be older. "
+    },
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.me.fsua_liheap_requires_elderly_disabled",
+      "kind": "parameter",
+      "title": "Maine: the LIHEAP payment of more than $20 qualifies a household for the Full Standard Utility Allowance only if a member is elderly or has a disability",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2020-01-01"
+      },
+      "source": {
+        "citation": "10-144 CMR ch. 301 s. 555-5 (Deductions), para. 7.B(1)(a)",
+        "snippet": "is eligible for the FSUA if at least one household member is elderly or has a disabling condition",
+        "snippetHash": "4cfd791f4b855367951d81d44d579dc5e56ce22b5145f3046710bed4a0b1f61c",
+        "tier": 0,
+        "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c301-2026-217-AMD.docx",
+        "governing": [
+          {
+            "identity": "me-snap-ch301-2026-217",
+            "citation": "10-144 C.M.R. ch. 301 (filing 2026-217)",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c301-2026-217-AMD.docx",
+            "sha256": "sha256:6d8cfd7414d5cd54c195be9e20de4ca3678c4d51f6241d2af282655a17cc61c5",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "Maine's rule mirrors the federal limit on the energy-assistance route to the heating/cooling allowance"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "START DATE APPROXIMATE (2020-01-01), not proven: set by instruction as a plausible past date from a round date chosen by Graham's instruction; nothing in the stored text dates the paragraph. Replace it when the real adoption date is found. Authority: FEDERAL MANDATORY (7 U.S.C. 2014(e)(6)(C)(iv)(I), as amended by P.L. 119-21); the State has no option to widen it. This is a restatement. It matters for QC because a household with a LIHEAP payment and no elderly or disabled member cannot use the FSUA by that route, and may still qualify on its actual heating or cooling costs (para. 7.B(1)(b)).  Effective date is the date of the stored chapter text (amended 2026-10-10, filing 2026-217); the chapter does not date each section, so the provision may be older. "
+    },
+    {
+      "jurisdiction": "ME",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.me.supplement_days",
+      "kind": "parameter",
+      "title": "Maine: days to authorize a supplemental allotment after a reported change",
+      "unit": "days",
+      "value": 5,
+      "effective": {
+        "from": "2020-01-01"
+      },
+      "source": {
+        "citation": "10-144 CMR ch. 301 s. 666-6, para. 4 (State Mandated Supplements)",
+        "snippet": "The Department shall authorize supplements no later than 5 days after the change is reported and if necessary verified, whichever is later.",
+        "snippetHash": "2d6d31de86448a14da98573fdd2504f2ec8203946b6f717e2d2bb5c2f2536f5a",
+        "tier": 0,
+        "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c301-2026-217-AMD.docx",
+        "governing": [
+          {
+            "identity": "me-snap-ch301-2026-217",
+            "citation": "10-144 C.M.R. ch. 301 (filing 2026-217)",
+            "documentType": "regulation",
+            "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c301-2026-217-AMD.docx",
+            "sha256": "sha256:6d8cfd7414d5cd54c195be9e20de4ca3678c4d51f6241d2af282655a17cc61c5",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "Maine sets its own deadline for supplements when a reported change would have raised the month's benefit"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "START DATE APPROXIMATE (2020-01-01), not proven: set by instruction as a plausible past date from a round date chosen by Graham's instruction; nothing in the stored text dates the paragraph. Replace it when the real adoption date is found. Authority: STATE-ONLY procedure (the section is headed 'State Mandated Supplements'). Where it is too late to adjust the next month's allotment, the federal rule (7 CFR 273.12) lets the State provide the increase by the 10th day of the following month or the normal issuance cycle, whichever is later; Maine's 5-day limit is stricter, so it binds Maine staff but not the federal QC standard.  Effective date is the date of the stored chapter text (amended 2026-10-10, filing 2026-217); the chapter does not date each section, so the provision may be older. "
+    }
+  ]
+}

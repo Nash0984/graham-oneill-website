@@ -1,0 +1,82 @@
+{
+  "$comment": "IDEA Part C Early Intervention rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.idea_part_c_eligibility_age.us",
+      "jurisdiction": "US",
+      "program": "IDEA Part C Early Intervention",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "IDEA Part C eligibility age",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Birth to under 3 years",
+      "source": {
+        "citation": "20 U.S.C. 1432; 34 CFR 303.21",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1096",
+        "versionSha256": "c6fc0797224a91b38028b2b92f543e282827e1b026f370bdab80590d7b536cb9"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code and eCFR."
+    },
+    {
+      "id": "drive.fact_register.idea_part_c_referral_to_ifsp_timeline.us",
+      "jurisdiction": "US",
+      "program": "IDEA Part C Early Intervention",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "IDEA Part C referral-to-IFSP timeline",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": 45,
+      "source": {
+        "citation": "34 CFR 303.310",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1097",
+        "versionSha256": "b1717960830c53e79207cc3081d5637686fba1b54cf96e272464f672e73a85f9"
+      },
+      "notes": "Exceptions for family circumstances. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR title 34 part 303."
+    },
+    {
+      "id": "drive.fact_register.part_c_lead_agency_designation.us",
+      "jurisdiction": "US",
+      "program": "IDEA Part C Early Intervention",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Part C lead agency designation",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Governor designates one lead agency; named in application",
+      "source": {
+        "citation": "20 U.S.C. 1431(b)(10); 34 CFR 303.201",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1101",
+        "versionSha256": "d80bdcc49832d7620968fab863ae2c8363471e84de3833ca00f506fb938057df"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code and eCFR."
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "rules": [
+    {
+      "id": "snap.mail.filing",
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "kind": "parameter",
+      "title": "Paper SNAP filing requires a signed application received by the appropriate SNAP office",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2026-10-07"
+      },
+      "source": {
+        "citation": "7 CFR 273.2(c)(1), (g)(1)",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(g)(1)",
+        "snippet": "An application is filed the day the appropriate SNAP office receives an application containing the applicant's name and address, which is signed by either a responsible member of the household or the household's authorized representative.",
+        "snippetHash": "6ce30e438da0f86ade5ca2f77e45c45d3c2bc27f13fcf6425c3db37e73d1efcf",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-273",
+            "citation": "7 CFR Part 273",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-273",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "defines_procedure",
+            "roleExplanation": "Establishes the minimum filing information and receipt by the appropriate SNAP office.",
+            "sha256": "sha256:92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Mailroom coverage starts at the verified rule baseline. An earlier event or a missing local procedure requires manual policy review."
+    },
+    {
+      "id": "snap.mail.after_hours",
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "kind": "parameter",
+      "title": "SNAP filing after normal business hours",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2026-10-07"
+      },
+      "source": {
+        "citation": "7 CFR 273.2(c)(1)(iv)",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(c)(1)(iv)",
+        "snippet": "If the application is received outside normal business hours the State agency will consider the date of application the next business day.",
+        "snippetHash": "495844c889901677d4a1cf8ca23d6edd4fbcd98f0834a61f64136015bf8a41ff",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-273",
+            "citation": "7 CFR Part 273",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-273",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "defines_procedure",
+            "roleExplanation": "Defines which business day applies to after-hours receipt.",
+            "sha256": "sha256:92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    {
+      "id": "snap.mail.institutional_release",
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "kind": "parameter",
+      "title": "Filing on release for a qualifying institutional application",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2026-10-07"
+      },
+      "source": {
+        "citation": "7 CFR 273.2(c)(1)(vi)(A), (g)(1), (i)(3)(i); 7 CFR 273.11(i)",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(i)(3)(i)",
+        "snippet": "the date of filing of his/her SNAP application is the date of release of the applicant from the institution",
+        "snippetHash": "5db4ad8395cc2d44c01cf4208a3b7ef0dddb9fe1dac27de5c2fefb0c925de742",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-273",
+            "citation": "7 CFR Part 273",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-273",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "authorizes_exception",
+            "roleExplanation": "Makes release the filing date for qualifying prerelease applications.",
+            "sha256": "sha256:92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      },
+      "notes": "Applies to a resident of a public institution who applies before release under 7 CFR 273.11(i) and is entitled to expedited service (273.2(i)(3)(i)), and to a resident of an institution who applies jointly for SSI and SNAP before release (273.2(c)(1)(vi)(A)). Other applicants keep the ordinary filing date."
+    },
+    {
+      "id": "snap.mail.screen_at_filing",
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "kind": "parameter",
+      "title": "Screen SNAP applications for expedited service at filing",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2026-10-07"
+      },
+      "source": {
+        "citation": "7 CFR 273.2(i)(2)",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(i)(2)",
+        "snippet": "The State agency's application procedures shall be designed to identify households eligible for expedited service at the time the household requests assistance.",
+        "snippetHash": "3323740b7dbbb2bffaf5d31c058aebcbbc2f4548bab6de7658947d04efe7af0b",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-273",
+            "citation": "7 CFR Part 273",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-273",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Requires application prescreening for expedited processing at filing.",
+            "sha256": "sha256:92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    {
+      "id": "snap.mail.late_discovery",
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "kind": "parameter",
+      "title": "Expedited delivery after a late determination",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2026-10-07"
+      },
+      "source": {
+        "citation": "7 CFR 273.2(i)(3)(iv)",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(i)(3)(iv)",
+        "snippet": "the processing standard shall be calculated from the date the State agency discovers the household is entitled to expedited service",
+        "snippetHash": "4e42dc5fa2f3f10d9a7adf5ee85c23b6bc6d9b744dbedcc55a4f37fa959f0358",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-273",
+            "citation": "7 CFR Part 273",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-273",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "authorizes_exception",
+            "roleExplanation": "Changes the delivery calculation when prescreening missed a household entitled to expedited service.",
+            "sha256": "sha256:92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$comment": "SHIP rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.ship_coverage.us",
+      "jurisdiction": "US",
+      "program": "SHIP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "SHIP coverage",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "54 listed programs: 50 states, DC, Guam, Puerto Rico, U.S. Virgin Islands; none listed for American Samoa or the Northern Mariana Islands",
+      "source": {
+        "citation": "ACL SHIP program page",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 520",
+        "versionSha256": "24b19ba1a6e0ed0a26a5c7ad830be3945792b94737c6ad3ba897ce22f61d36e6"
+      },
+      "notes": "Program names recorded in the administration file. Directory count, not an indexed parameter. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: SHIP TA Center state pages (shiphelp.org/ships/)."
+    }
+  ]
+}

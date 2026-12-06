@@ -1,0 +1,365 @@
+{
+  "rules": [
+    {
+      "jurisdiction": "NJ",
+      "program": "SNAP",
+      "status": "draft",
+      "id": "snap.state.nj.resource_limit_general",
+      "kind": "parameter",
+      "title": "New Jersey regulation: resource limit, general household",
+      "unit": "cents",
+      "value": 200000,
+      "effective": {
+        "from": "2012-02-06"
+      },
+      "source": {
+        "citation": "N.J.A.C. 10:87-4.11",
+        "snippet": "shall not exceed $ 2,000 for the household",
+        "snippetHash": "a8ed6f725c8c9cc331ca724e406c4144fe7f3f4b59c4bad5c96ba2034f6ee5f4",
+        "tier": 0,
+        "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+        "governing": [
+          {
+            "identity": "njac-10-87",
+            "citation": "N.J.A.C. 10:87",
+            "documentType": "regulation",
+            "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+            "sha256": "sha256:59d489abcb990fb5107d64a41440d05c6fe8a8d993ee4191deddd08e5416282b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from the official nj.gov posting 2026-10-12",
+            "role": "establishes_requirement",
+            "roleExplanation": "The State manual prints its own resource limit"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from the official nj.gov posting 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "CONFLICT, not used by the engine (status draft). The printed $2,000 is the older federal figure; the federal limit is indexed (7 U.S.C. 2014(g), stored) and New Jersey households that are categorically eligible face no asset test (FNA BBCE chart). Effective date is the 2012-02-06 adoption of Subchapter 4 (operative 2012-03-07), not the 2022-11-16 chapter readoption. The federal indexed limit ($3,000 / $4,500 FFY2026; $3,000 / $4,750 FFY2027) is what applies to households not categorically eligible; no New Jersey statement of a different limit was found. "
+    },
+    {
+      "jurisdiction": "NJ",
+      "program": "SNAP",
+      "status": "draft",
+      "id": "snap.state.nj.resource_limit_elderly",
+      "kind": "parameter",
+      "title": "New Jersey regulation: resource limit, household with a member aged 60 or over",
+      "unit": "cents",
+      "value": 300000,
+      "effective": {
+        "from": "2012-02-06"
+      },
+      "source": {
+        "citation": "N.J.A.C. 10:87-4.11",
+        "snippet": "such resources shall not exceed $ 3,000",
+        "snippetHash": "e68244b005a6d51b0694879739c22557f49df959cc6359a3439234bebfb1803e",
+        "tier": 0,
+        "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+        "governing": [
+          {
+            "identity": "njac-10-87",
+            "citation": "N.J.A.C. 10:87",
+            "documentType": "regulation",
+            "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+            "sha256": "sha256:59d489abcb990fb5107d64a41440d05c6fe8a8d993ee4191deddd08e5416282b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from the official nj.gov posting 2026-10-12",
+            "role": "establishes_requirement",
+            "roleExplanation": "The State manual prints its own resource limit for households with an elderly member"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from the official nj.gov posting 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "CONFLICT, not used by the engine (status draft); see the general-household rule. Effective date is the 2012-02-06 adoption of Subchapter 4 (operative 2012-03-07), not the 2022-11-16 chapter readoption. The federal indexed limit ($3,000 / $4,500 FFY2026; $3,000 / $4,750 FFY2027) is what applies to households not categorically eligible; no New Jersey statement of a different limit was found. "
+    },
+    {
+      "jurisdiction": "NJ",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.nj.simplified_reporting_cert_months",
+      "kind": "parameter",
+      "title": "New Jersey: certification period for simplified reporting households",
+      "unit": "months",
+      "value": 12,
+      "effective": {
+        "from": "2022-11-16"
+      },
+      "source": {
+        "citation": "N.J.A.C. 10:87-9.5(a)",
+        "snippet": "The certification period is for 12 months with a six-month interim contact.",
+        "snippetHash": "6e2d2713a06c2be8938b1a478e904f2a7209e6bb22bd8f1ef48590d7e6ba70a4",
+        "tier": 0,
+        "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+        "governing": [
+          {
+            "identity": "njac-10-87",
+            "citation": "N.J.A.C. 10:87",
+            "documentType": "regulation",
+            "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+            "sha256": "sha256:59d489abcb990fb5107d64a41440d05c6fe8a8d993ee4191deddd08e5416282b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from the official nj.gov posting 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "New Jersey assigns simplified-reporting households a 12-month period with a six-month interim contact"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from the official nj.gov posting 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Effective date is the chapter's 2022-11-16 readoption date from the chapter notes; the section may have been last amended earlier or later (see the section's history in the stored text). "
+    },
+    {
+      "jurisdiction": "NJ",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.nj.simplified_reporting_elderly_cert_months",
+      "kind": "parameter",
+      "title": "New Jersey: certification period for elderly or disabled households with only unearned income",
+      "unit": "months",
+      "value": 24,
+      "effective": {
+        "from": "2022-11-16"
+      },
+      "source": {
+        "citation": "N.J.A.C. 10:87-9.5(a)",
+        "snippet": "the certification period is for 24 months with a 12-month interim contact",
+        "snippetHash": "387bf18d81aa16821bf5d626e8f29056ea8c3ca95ceed14afa791e75d52b7152",
+        "tier": 0,
+        "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+        "governing": [
+          {
+            "identity": "njac-10-87",
+            "citation": "N.J.A.C. 10:87",
+            "documentType": "regulation",
+            "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+            "sha256": "sha256:59d489abcb990fb5107d64a41440d05c6fe8a8d993ee4191deddd08e5416282b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from the official nj.gov posting 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "New Jersey assigns elderly or disabled households with only unearned income a 24-month period"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from the official nj.gov posting 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Effective date is the chapter's 2022-11-16 readoption date from the chapter notes; the section may have been last amended earlier or later (see the section's history in the stored text). Excludes WFNJ recipients and households above 185 percent of the poverty level that are not required to meet a gross income test."
+    },
+    {
+      "jurisdiction": "NJ",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.nj.interim_unearned_change_cents",
+      "kind": "parameter",
+      "title": "New Jersey: change in gross unearned income that must be reported on the interim report",
+      "unit": "cents",
+      "value": 5000,
+      "effective": {
+        "from": "2022-11-16"
+      },
+      "source": {
+        "citation": "N.J.A.C. 10:87-9.5(a)2",
+        "snippet": "a change of gross unearned income of more than $ 50.00",
+        "snippetHash": "bab4530365bad758b269e0048f46c7fd8c0f257f02d9c968e08bf7754bdfc3df",
+        "tier": 0,
+        "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+        "governing": [
+          {
+            "identity": "njac-10-87",
+            "citation": "N.J.A.C. 10:87",
+            "documentType": "regulation",
+            "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+            "sha256": "sha256:59d489abcb990fb5107d64a41440d05c6fe8a8d993ee4191deddd08e5416282b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from the official nj.gov posting 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The manual sets the unearned-income change that triggers a report on the interim form"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from the official nj.gov posting 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Effective date is the chapter's 2022-11-16 readoption date from the chapter notes; the section may have been last amended earlier or later (see the section's history in the stored text). "
+    },
+    {
+      "jurisdiction": "NJ",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.nj.interim_earned_change_cents",
+      "kind": "parameter",
+      "title": "New Jersey: change in gross earned income that must be reported on the interim report",
+      "unit": "cents",
+      "value": 10000,
+      "effective": {
+        "from": "2022-11-16"
+      },
+      "source": {
+        "citation": "N.J.A.C. 10:87-9.5(a)2",
+        "snippet": "a change in gross earned income of $ 100.00 or more",
+        "snippetHash": "adc5278ae753d12211c90291dce3f0af4a49ca2902da04a5b6994f588e40c1a2",
+        "tier": 0,
+        "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+        "governing": [
+          {
+            "identity": "njac-10-87",
+            "citation": "N.J.A.C. 10:87",
+            "documentType": "regulation",
+            "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+            "sha256": "sha256:59d489abcb990fb5107d64a41440d05c6fe8a8d993ee4191deddd08e5416282b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from the official nj.gov posting 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The manual sets the earned-income change that triggers a report on the interim form"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from the official nj.gov posting 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Effective date is the chapter's 2022-11-16 readoption date from the chapter notes; the section may have been last amended earlier or later (see the section's history in the stored text). "
+    },
+    {
+      "jurisdiction": "NJ",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.nj.change_report_days",
+      "kind": "parameter",
+      "title": "New Jersey: days to report a reportable change",
+      "unit": "days",
+      "value": 10,
+      "effective": {
+        "from": "2022-11-16"
+      },
+      "source": {
+        "citation": "N.J.A.C. 10:87-9.5(a)1iii",
+        "snippet": "Certified households are required to report changes within 10 days",
+        "snippetHash": "9bec1d65a7827dacd9778742a9c306d904bbaea3396c765905a8a557b9ee16bc",
+        "tier": 0,
+        "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+        "governing": [
+          {
+            "identity": "njac-10-87",
+            "citation": "N.J.A.C. 10:87",
+            "documentType": "regulation",
+            "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+            "sha256": "sha256:59d489abcb990fb5107d64a41440d05c6fe8a8d993ee4191deddd08e5416282b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from the official nj.gov posting 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "The manual sets the days allowed to report a change"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from the official nj.gov posting 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Effective date is the chapter's 2022-11-16 readoption date from the chapter notes; the section may have been last amended earlier or later (see the section's history in the stored text). "
+    },
+    {
+      "jurisdiction": "NJ",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.nj.cert_period_min_months",
+      "kind": "parameter",
+      "title": "New Jersey: default minimum certification period for stable households",
+      "unit": "months",
+      "value": 12,
+      "effective": {
+        "from": "2022-11-16"
+      },
+      "source": {
+        "citation": "N.J.A.C. 10:87-6.21(a)1",
+        "snippet": "Households should be assigned certification periods of at least 12 months",
+        "snippetHash": "d9b2c528ba72ed561a81fb92afe631b26d3a071e88dcbd104a71c8adc6e2ee72",
+        "tier": 0,
+        "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+        "governing": [
+          {
+            "identity": "njac-10-87",
+            "citation": "N.J.A.C. 10:87",
+            "documentType": "regulation",
+            "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+            "sha256": "sha256:59d489abcb990fb5107d64a41440d05c6fe8a8d993ee4191deddd08e5416282b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from the official nj.gov posting 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The manual sets the default minimum period, except for unstable households or those with an ABAWD"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from the official nj.gov posting 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Effective date is the chapter's 2022-11-16 readoption date from the chapter notes; the section may have been last amended earlier or later (see the section's history in the stored text). Households with unstable circumstances or an ABAWD member: generally no less than three months (6.21(a)2)."
+    },
+    {
+      "jurisdiction": "NJ",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.nj.sua_update_method",
+      "kind": "parameter",
+      "title": "New Jersey: method for updating the standard utility allowances (HCSUA, LUA, UTA)",
+      "unit": "text",
+      "value": "Annual: June CPI-U for the category compared with the index two years earlier; the percent change is applied to the prior year's base amount; a negative change keeps the prior year's amount. Categories: Fuels and Utilities (HCSUA), All Items (LUA), Telephone Services (UTA).",
+      "effective": {
+        "from": "2022-11-16"
+      },
+      "source": {
+        "citation": "N.J.A.C. 10:87-12.1(c)",
+        "snippet": "The current year's index for June shall be compared to the index two years earlier",
+        "snippetHash": "cc4ca2f776fb09c4fb4a07257d3b868559ac473869d84b3783d78e68211af141",
+        "tier": 0,
+        "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+        "governing": [
+          {
+            "identity": "njac-10-87",
+            "citation": "N.J.A.C. 10:87",
+            "documentType": "regulation",
+            "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+            "sha256": "sha256:59d489abcb990fb5107d64a41440d05c6fe8a8d993ee4191deddd08e5416282b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from the official nj.gov posting 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "The manual sets how each allowance is recomputed each year; it prints no dollar amounts"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from the official nj.gov posting 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Effective date is the chapter's 2022-11-16 readoption date from the chapter notes; the section may have been last amended earlier or later (see the section's history in the stored text). The dollar amounts are not in the chapter; the current New Jersey figures must come from the State notice (not yet located)."
+    },
+    {
+      "jurisdiction": "NJ",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.nj.liheap_route_without_elderly_disabled",
+      "kind": "parameter",
+      "title": "New Jersey (stale against P.L. 119-21)",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2024-05-20",
+        "to": "2025-07-03"
+      },
+      "source": {
+        "citation": "N.J.A.C. 10:87-5.10(a), para. iv(1) (Income deductions)",
+        "snippet": "to households that have received a Low Income Home Energy Assistance Program (LIHEAP) benefit of greater than $ 20.00 in the past 12 months",
+        "snippetHash": "f1c5e1ee68985440dcf378bc0c5b19e13636ea994b43a03c891f8f391bce3945",
+        "tier": 0,
+        "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+        "governing": [
+          {
+            "identity": "njac-10-87",
+            "citation": "N.J.A.C. 10:87",
+            "documentType": "regulation",
+            "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+            "sha256": "sha256:59d489abcb990fb5107d64a41440d05c6fe8a8d993ee4191deddd08e5416282b",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-13; sign-off pending",
+            "role": "establishes_requirement",
+            "roleExplanation": "New Jersey as the stored text is written"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-13; sign-off pending",
+        "verifiedAt": "2026-10-13"
+      },
+      "notes": "ACTIVE FOR THE PAST ONLY: the State text was the rule until 2025-07-03; from 2025-07-04 (P.L. 119-21 s. 10103) federal law governs and this rule ends, so it can never override the current federal rule. Since P.L. 119-21 s. 10103 (7 U.S.C. 2014(e)(6)(C)(iv)(I), stored source usc-7-2014), an energy-assistance payment qualifies a household for the heating/cooling allowance only if a member is elderly or disabled; FNS memo of 2025-08-29 says the change was effective on enactment, 2025-07-04, and CDSS ACL 25-68 (stored) quotes that date. The stored State text predates the change and still reads as if every household with the payment qualifies. Federal law governs: the resolver follows snap.sua.liheap_requires_elderly_disabled, not this rule. The State has not elected a separate allowance for these households in the stored text. The stored manual is the 10.14.25 edition and does not date each paragraph; 2026-10-12 is the date the text was stored. Reviewer: confirm whether the State has since amended this provision. Start date 2024-05-20 is EARLIEST PROVEN, not the adoption date: it is the latest amendment date of the section (N.J.A.C. 10:87-5.10 as printed (latest amendment, R.2024 d.045, effective 2024-05-20)); the paragraph's own date is not visible in the stored text and may be earlier. "
+    }
+  ]
+}

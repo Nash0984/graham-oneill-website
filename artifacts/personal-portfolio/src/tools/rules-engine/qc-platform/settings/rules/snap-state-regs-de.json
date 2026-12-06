@@ -1,0 +1,335 @@
+{
+  "rules": [
+    {
+      "jurisdiction": "DE",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.de.cert_max_months",
+      "kind": "parameter",
+      "title": "Delaware: longest certification period (general)",
+      "unit": "months",
+      "value": 12,
+      "effective": {
+        "from": "2004-07-01"
+      },
+      "source": {
+        "citation": "DSSM 9068",
+        "snippet": "The certification periods for all households shall not exceed 12 months, except households listed in DSSM 9068.2.",
+        "snippetHash": "4e0b8a76399a1d9905e4704c0e8cbc38d1410e1b3b10a5c42cd026a0ccdaa0ce",
+        "tier": 0,
+        "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+        "governing": [
+          {
+            "identity": "de-dssm-9000",
+            "citation": "DSSM 9000",
+            "documentType": "regulation",
+            "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+            "sha256": "sha256:4c4a8d517aba0b1df906cf0f73dda99401038ece727f2a328bd58c0ebd6d8927",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "Delaware caps the general certification period at 12 months"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "START DATE APPROXIMATE (2004-07-01), not proven: set by instruction as a plausible past date from the only dated entry in the stored DSSM 9000 history (the 9068.1 note, effective 2004-07-01). Replace it when the real adoption date is found. ",
+      "floorId": "snap.cert.max_months_standard"
+    },
+    {
+      "jurisdiction": "DE",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.de.cert_elderly_disabled_months",
+      "kind": "parameter",
+      "title": "Delaware: certification period for households where all members are elderly or disabled with no earned income",
+      "unit": "months",
+      "value": 24,
+      "effective": {
+        "from": "2004-07-01"
+      },
+      "source": {
+        "citation": "DSSM 9068.2",
+        "snippet": "Assign a 24-month certification period to households where all members are elderly or disabled and have no earned income.",
+        "snippetHash": "29ad86d506fd5cea1feb9516d8751b8890322081d414f9e0d84c0b9566cdf356",
+        "tier": 0,
+        "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+        "governing": [
+          {
+            "identity": "de-dssm-9000",
+            "citation": "DSSM 9000",
+            "documentType": "regulation",
+            "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+            "sha256": "sha256:4c4a8d517aba0b1df906cf0f73dda99401038ece727f2a328bd58c0ebd6d8927",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "Delaware assigns these households a 24-month period with an interim report in month 12"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "START DATE APPROXIMATE (2004-07-01), not proven: set by instruction as a plausible past date from the only dated entry in the stored DSSM 9000 history (the 9068.1 note, effective 2004-07-01). Replace it when the real adoption date is found. ",
+      "floorId": "snap.cert.max_months_elderly_disabled"
+    },
+    {
+      "jurisdiction": "DE",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.de.interim_report_month_12mo",
+      "kind": "parameter",
+      "title": "Delaware: month of the interim report for a 12-month certification period",
+      "unit": "count",
+      "value": 6,
+      "effective": {
+        "from": "2004-07-01"
+      },
+      "source": {
+        "citation": "DSSM 9068.1",
+        "snippet": "Households assigned a 12-month certification period are required to complete and return an interim report in the 6th month of the certification period.",
+        "snippetHash": "a218e83e986c0f607b107d81eec03704d9ce47ec8a53b04c8f5b8428ea3bdc3e",
+        "tier": 0,
+        "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+        "governing": [
+          {
+            "identity": "de-dssm-9000",
+            "citation": "DSSM 9000",
+            "documentType": "regulation",
+            "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+            "sha256": "sha256:4c4a8d517aba0b1df906cf0f73dda99401038ece727f2a328bd58c0ebd6d8927",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "Delaware requires the interim report in the sixth month"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Adopted 2004-07-01 per the section history (8 DE Reg. 114)."
+    },
+    {
+      "jurisdiction": "DE",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.de.unstable_cert_min_months",
+      "kind": "parameter",
+      "title": "Delaware: shortest certification period for households with unstable circumstances",
+      "unit": "months",
+      "value": 4,
+      "effective": {
+        "from": "2004-07-01"
+      },
+      "source": {
+        "citation": "DSSM 9068.3",
+        "snippet": "but no less than 4 months",
+        "snippetHash": "13a74d5929abbcaa257d7b389e9baeae015a6b3eefc4fbb11f4c6442c28afc45",
+        "tier": 0,
+        "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+        "governing": [
+          {
+            "identity": "de-dssm-9000",
+            "citation": "DSSM 9000",
+            "documentType": "regulation",
+            "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+            "sha256": "sha256:4c4a8d517aba0b1df906cf0f73dda99401038ece727f2a328bd58c0ebd6d8927",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "Delaware sets a four-month floor for unstable households"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "START DATE APPROXIMATE (2004-07-01), not proven: set by instruction as a plausible past date from the only dated entry in the stored DSSM 9000 history (the 9068.1 note, effective 2004-07-01). Replace it when the real adoption date is found. "
+    },
+    {
+      "jurisdiction": "DE",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.de.income_report_days",
+      "kind": "parameter",
+      "title": "Delaware: days after month-end to report income over 130 percent of the poverty guideline",
+      "unit": "days",
+      "value": 10,
+      "effective": {
+        "from": "2004-07-01"
+      },
+      "source": {
+        "citation": "DSSM 9085",
+        "snippet": "within ten days after the end of the month that the household determines the income is over the 130 percent amount",
+        "snippetHash": "8c38fb726df4094cf617ff40a50392ddb45e2d0f660f7925a6fe80e59591ffa5",
+        "tier": 0,
+        "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+        "governing": [
+          {
+            "identity": "de-dssm-9000",
+            "citation": "DSSM 9000",
+            "documentType": "regulation",
+            "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+            "sha256": "sha256:4c4a8d517aba0b1df906cf0f73dda99401038ece727f2a328bd58c0ebd6d8927",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+            "role": "implements_requirement",
+            "roleExplanation": "Delaware sets the deadline for the one income-change report that simplified-reporting households must make"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "START DATE APPROXIMATE (2004-07-01), not proven: set by instruction as a plausible past date from the only dated entry in the stored DSSM 9000 history (the 9068.1 note, effective 2004-07-01). Replace it when the real adoption date is found. ",
+      "floorId": "snap.change.report_days"
+    },
+    {
+      "jurisdiction": "DE",
+      "program": "SNAP",
+      "status": "retired",
+      "id": "snap.state.de.resource_limit_general",
+      "kind": "parameter",
+      "title": "Delaware regulation: resource limit, general household",
+      "unit": "cents",
+      "value": 200000,
+      "effective": {
+        "from": "2008-10-01"
+      },
+      "source": {
+        "citation": "DSSM 9045",
+        "snippet": "may not exceed $2,000, except that, for households including a member(s) age 60 or over or disabled",
+        "snippetHash": "20c4f5ccac5acfb9b1a7acc5f4390f0966b33b8408f99fb39e6f4e60204e6e71",
+        "tier": 0,
+        "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+        "governing": [
+          {
+            "identity": "de-dssm-9000",
+            "citation": "DSSM 9000",
+            "documentType": "regulation",
+            "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+            "sha256": "sha256:4c4a8d517aba0b1df906cf0f73dda99401038ece727f2a328bd58c0ebd6d8927",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+            "role": "establishes_requirement",
+            "roleExplanation": "The State manual prints its own resource limit"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "The 2004-07-01 date used before was wrong: it came from an unrelated order (8 DE Reg 113, certification period length, effective 2004-07-10). NO PROVEN ADOPTION DATE. 2008-10-01 is the date federal indexing of the resource limit began (7 CFR 273.8(b)); it is used only as the date from which the printed figure stopped matching federal law, not as an adoption date. About eight Register orders from 2004 to 2014 were checked and none amends DSSM 9045. CONFLICT, not used by the engine (status draft). The printed $2,000 is the older federal figure; the federal limit is indexed (7 U.S.C. 2014(g), stored). The section itself exempts categorically eligible households from the resource test. Retired 2026-12-05: Delaware uses the higher federal figure held in snap.param.resource_limit, which the engine reads. The printed figure stays here as evidence of what the manual says. Approved by Graham O'Neill 2026-12-05 (rule-change approval given in session).",
+      "floorId": "snap.param.resource_limit"
+    },
+    {
+      "jurisdiction": "DE",
+      "program": "SNAP",
+      "status": "retired",
+      "id": "snap.state.de.resource_limit_elderly_disabled",
+      "kind": "parameter",
+      "title": "Delaware regulation: resource limit, household with a member aged 60 or over or disabled",
+      "unit": "cents",
+      "value": 300000,
+      "effective": {
+        "from": "2008-10-01"
+      },
+      "source": {
+        "citation": "DSSM 9045",
+        "snippet": "such resources will not exceed $3,000",
+        "snippetHash": "15023f2a51138ddf96251b037b10336c0c4171d81593ef982668f77897c149fe",
+        "tier": 0,
+        "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+        "governing": [
+          {
+            "identity": "de-dssm-9000",
+            "citation": "DSSM 9000",
+            "documentType": "regulation",
+            "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+            "sha256": "sha256:4c4a8d517aba0b1df906cf0f73dda99401038ece727f2a328bd58c0ebd6d8927",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+            "role": "establishes_requirement",
+            "roleExplanation": "The State manual prints its own resource limit for households with an elderly or disabled member"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "The 2004-07-01 date used before was wrong: it came from an unrelated order (8 DE Reg 113, certification period length, effective 2004-07-10). NO PROVEN ADOPTION DATE. 2008-10-01 is the date federal indexing began (7 CFR 273.8(b)); used only as the date the printed figure stopped matching federal law, not as an adoption date. CONFLICT, not used by the engine (status draft); see the general-household rule. Retired 2026-12-05: Delaware uses the higher federal figure held in snap.param.resource_limit_ed, which the engine reads. The printed figure stays here as evidence of what the manual says. Approved by Graham O'Neill 2026-12-05 (rule-change approval given in session).",
+      "floorId": "snap.param.resource_limit_ed"
+    },
+    {
+      "jurisdiction": "DE",
+      "program": "SNAP",
+      "status": "retired",
+      "id": "snap.state.de.homeless_shelter_deduction",
+      "kind": "parameter",
+      "title": "Delaware regulation: homeless shelter deduction as printed",
+      "unit": "cents",
+      "value": 14300,
+      "effective": {
+        "from": "2010-05-10"
+      },
+      "source": {
+        "citation": "DSSM 9060(E)",
+        "snippet": "homeless shelter deduction of one hundred forty-three dollars ($143.00)",
+        "snippetHash": "2f82a201515024b5e03b33cd1ca2068594ac98568953948f73d98d5221861aed",
+        "tier": 0,
+        "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+        "governing": [
+          {
+            "identity": "de-dssm-9000",
+            "citation": "DSSM 9000",
+            "documentType": "regulation",
+            "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+            "sha256": "sha256:4c4a8d517aba0b1df906cf0f73dda99401038ece727f2a328bd58c0ebd6d8927",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "The State manual prints a fixed homeless shelter deduction"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "The 2004-07-01 date used before was wrong: it came from an unrelated order (8 DE Reg 113, certification period length, effective 2004-07-10). Adopted as new policy by Final Order #10-12, 13 DE Reg 1464, 'final effective May 10, 2010', and re-adopted unchanged by Final Order #14-36, 18 DE Reg 231, effective 2014-09-10. The printed $143 is below the FNS-indexed amount ($198.99 FFY2026), so which figure Delaware pays is unverified. CONFLICT, not used by the engine (status draft). The federal homeless shelter deduction is held separately (snap.param.homeless_ded) and is adjusted each year. Retired 2026-12-05: Delaware uses the higher federal figure held in snap.param.homeless_ded, which the engine reads. The printed figure stays here as evidence of what the manual says. Approved by Graham O'Neill 2026-12-05 (rule-change approval given in session).",
+      "floorId": "snap.param.homeless_ded"
+    },
+    {
+      "jurisdiction": "DE",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.de.liheap_route_without_elderly_disabled",
+      "kind": "parameter",
+      "title": "Delaware (stale against P.L. 119-21)",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2004-07-01",
+        "to": "2025-07-03"
+      },
+      "source": {
+        "citation": "DSSM 9060 G.1 (Determining the mandatory utility and phone allowance)",
+        "snippet": "Households receiving energy payments under the Low Income Home Energy Assistance Program (LIHEAP) in the current month or in the immediately preceding twelve (12) months of an amount greater than twenty dollars ($20.00)",
+        "snippetHash": "57c28b3ca24cecea051718cd88c50485a6d61cc19101babcc9e2e5c859a8020c",
+        "tier": 0,
+        "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+        "governing": [
+          {
+            "identity": "de-dssm-9000",
+            "citation": "DSSM 9000",
+            "documentType": "regulation",
+            "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+            "sha256": "sha256:4c4a8d517aba0b1df906cf0f73dda99401038ece727f2a328bd58c0ebd6d8927",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-13; sign-off pending",
+            "role": "establishes_requirement",
+            "roleExplanation": "Delaware as the stored text is written"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-13; sign-off pending",
+        "verifiedAt": "2026-10-13"
+      },
+      "notes": "ACTIVE FOR THE PAST ONLY: the State text was the rule until 2025-07-03; from 2025-07-04 (P.L. 119-21 s. 10103) federal law governs and this rule ends, so it can never override the current federal rule. START DATE APPROXIMATE (2004-07-01), not proven: set by instruction as a plausible past date from the only dated entry in the stored DSSM 9000 history (the 9068.1 note, effective 2004-07-01). Replace it when the real adoption date is found. Since P.L. 119-21 s. 10103 (7 U.S.C. 2014(e)(6)(C)(iv)(I), stored source usc-7-2014), an energy-assistance payment qualifies a household for the heating/cooling allowance only if a member is elderly or disabled; FNS memo of 2025-08-29 says the change was effective on enactment, 2025-07-04, and CDSS ACL 25-68 (stored) quotes that date. The stored State text predates the change and still reads as if every household with the payment qualifies. Federal law governs: the resolver follows snap.sua.liheap_requires_elderly_disabled, not this rule. The State has not elected a separate allowance for these households in the stored text. The manual does not date each paragraph; 2026-10-12 is the date the text was stored. Reviewer: confirm whether the State has since amended this provision."
+    }
+  ]
+}

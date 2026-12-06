@@ -1,0 +1,31 @@
+{
+  "$comment": "Colorado public benefits rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.colorado_admt_law_effective_date.us",
+      "jurisdiction": "US",
+      "program": "Colorado public benefits",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Colorado ADMT law effective date",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "2027-01-01 (SB 26-189 signed 2026-05-14)",
+      "source": {
+        "citation": "C.R.S. 6-1-1701 et seq.",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 329",
+        "versionSha256": "a4a5db1a077d4a9de219f7694da95ba0af3646b0dbf4fe19587c9d1c5c0dfcb6"
+      },
+      "notes": "Replaces SB 24-205. Attorney General rules due on or before 2027-01-01. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: SB26-189 signed act, leg.colorado.gov."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "$comment": "Saver's Credit and Saver's Match rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.saver_s_credit_contribution_cap.us",
+      "jurisdiction": "US",
+      "program": "Saver's Credit and Saver's Match",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Saver's credit contribution cap",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 200000,
+      "source": {
+        "citation": "26 U.S.C. 25B(a)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 960",
+        "versionSha256": "50ffa098943c5b7be12695980deb14bb2a8f0812896497209adfa6eeac751958"
+      },
+      "notes": "Rises to $2,100 for TY2027 (P.L. 119-21 sec. 70116(b)). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26."
+    },
+    {
+      "id": "drive.fact_register.saver_s_credit_contribution_cap.us",
+      "jurisdiction": "US",
+      "program": "Saver's Credit and Saver's Match",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Saver's credit contribution cap",
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "value": 210000,
+      "source": {
+        "citation": "26 U.S.C. 25B(a)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 961",
+        "versionSha256": "f12c5cdacc21aa0880388334e42b970f3eb6e85a4912fd8523b561801d122cf4"
+      },
+      "notes": "Only ABLE contributions count from TY2027. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26."
+    },
+    {
+      "id": "drive.fact_register.saver_s_match.us",
+      "jurisdiction": "US",
+      "program": "Saver's Credit and Saver's Match",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Saver's Match",
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "value": "50% match on up to $2,000 of contributions (maximum $1,000), phased out from $41,000 MAGI (joint)",
+      "source": {
+        "citation": "26 U.S.C. 6433(a),(b)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 962",
+        "versionSha256": "a1c6df32b70bc13abc48a830f4c5c319c1ef008355e83f0d0476169b78e6439d"
+      },
+      "notes": "Deposited into the retirement account; applies to taxable years beginning after 2026. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26."
+    }
+  ]
+}

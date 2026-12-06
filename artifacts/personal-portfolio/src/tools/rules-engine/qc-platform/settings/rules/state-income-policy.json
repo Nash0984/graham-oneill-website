@@ -1,0 +1,1242 @@
+{
+  "rules": [
+    {
+      "jurisdiction": "GA",
+      "program": "CHIP",
+      "effective": {
+        "from": "2026-11-21",
+        "to": "2026-12-31"
+      },
+      "source": {
+        "citation": "Georgia Department of Community Health, PeachCare for Kids Eligibility Criteria",
+        "url": "https://dch.georgia.gov/peachcare-kids/eligibility-criteria",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "ga-dch-peachcare-eligibility",
+            "citation": "Georgia Department of Community Health, PeachCare for Kids Eligibility Criteria",
+            "documentType": "guidance",
+            "url": "https://dch.georgia.gov/peachcare-kids/eligibility-criteria",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "The administering agency states the 247% ceiling for PeachCare children and separately excludes Medicaid-eligible children.",
+            "sha256": "sha256:150b62e65ef8a141b5c2238eeeda78b151fb0e5b70936c932445194eaf3ebba6"
+          }
+        ],
+        "snippet": "Income amounts are based on 247 percent of the Federal Poverty Guidelines and are updated annually.",
+        "snippetHash": "c17d544b330a2629afee4d2d03cd7ef594435e3b2466e257163694b73b28fcdf"
+      },
+      "origin": {
+        "repository": "qc_platform",
+        "sourceId": "portal/assets/georgia-peachcare-renewal-income.json",
+        "locator": "https://dch.georgia.gov/peachcare-kids/eligibility-criteria",
+        "versionSha256": "b3531a3933f3c17ea650f52950ce68e51da6565fa5c00fe98f298097958c077d",
+        "sourcePayloadSha256": "68c3401fb9c3555fe8c7df0e21e84829cf4c283b05cd220724d27cb9bd7d7ee9"
+      },
+      "status": "draft",
+      "id": "chip.ga.income_limit_percent.peachcare_children",
+      "kind": "parameter",
+      "title": "GA CHIP income ceiling: PeachCare for Kids (children through age 18)",
+      "description": "Maximum countable income as a percentage of the federal poverty guideline for PeachCare for Kids (children through age 18).",
+      "unit": "percent",
+      "value": 247,
+      "notes": "Checks the published percentage ceiling only for an established Georgia PeachCare for Kids child group. It does not set the household's MAGI, use the undated dollar table from the web page, decide Medicaid eligibility, or test age, other coverage or continuous eligibility. The dates delimit this checked edition rather than establishing when Georgia first adopted the standard. The source dates identify the checked edition, not when Georgia first adopted the standard."
+    },
+    {
+      "jurisdiction": "GA",
+      "program": "CHIP",
+      "effective": {
+        "from": "2026-11-21",
+        "to": "2026-12-31"
+      },
+      "source": {
+        "citation": "Georgia Department of Community Health, PeachCare for Kids Eligibility Criteria",
+        "url": "https://dch.georgia.gov/peachcare-kids/eligibility-criteria",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "ga-dch-peachcare-eligibility",
+            "citation": "Georgia Department of Community Health, PeachCare for Kids Eligibility Criteria",
+            "documentType": "guidance",
+            "url": "https://dch.georgia.gov/peachcare-kids/eligibility-criteria",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "The administering agency states the 247% ceiling for PeachCare children and separately excludes Medicaid-eligible children.",
+            "sha256": "sha256:150b62e65ef8a141b5c2238eeeda78b151fb0e5b70936c932445194eaf3ebba6"
+          }
+        ],
+        "snippet": "Income amounts are based on 247 percent of the Federal Poverty Guidelines and are updated annually.",
+        "snippetHash": "c17d544b330a2629afee4d2d03cd7ef594435e3b2466e257163694b73b28fcdf"
+      },
+      "origin": {
+        "repository": "qc_platform",
+        "sourceId": "portal/assets/georgia-peachcare-renewal-income.json",
+        "locator": "https://dch.georgia.gov/peachcare-kids/eligibility-criteria",
+        "versionSha256": "b3531a3933f3c17ea650f52950ce68e51da6565fa5c00fe98f298097958c077d",
+        "sourcePayloadSha256": "68c3401fb9c3555fe8c7df0e21e84829cf4c283b05cd220724d27cb9bd7d7ee9"
+      },
+      "status": "draft",
+      "kind": "test",
+      "unit": "bool",
+      "description": "Compares an already verified program-group income percentage with that group's sourced ceiling. This is not a full eligibility decision.",
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "ne",
+            "args": [
+              {
+                "fact": "verifiedCoverageGroupCode"
+              },
+              "peachcare_children"
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "fact": "countableIncomePercentOfFPL"
+              },
+              {
+                "ref": "chip.ga.income_limit_percent.peachcare_children"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:verifiedCoverageGroupCode",
+        "fact:countableIncomePercentOfFPL",
+        "chip.ga.income_limit_percent.peachcare_children"
+      ],
+      "notes": "Checks the published percentage ceiling only for an established Georgia PeachCare for Kids child group. It does not set the household's MAGI, use the undated dollar table from the web page, decide Medicaid eligibility, or test age, other coverage or continuous eligibility. The dates delimit this checked edition rather than establishing when Georgia first adopted the standard. The source dates identify the checked edition, not when Georgia first adopted the standard. Applies only when the reviewer has established the named coverage group and verified the countable income percentage using that program's applicable disregards and income period.",
+      "id": "chip.ga.income_screen.peachcare_children",
+      "title": "GA CHIP income screen: PeachCare for Kids (children through age 18)"
+    },
+    {
+      "jurisdiction": "MN",
+      "program": "CHIP",
+      "effective": {
+        "from": "2026-11-21",
+        "to": "2026-12-31"
+      },
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.2.1.2 and CMS-approved MN-24-0026",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_2_1_2.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-2-1-2",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.2.1.2, published February 6, 2026",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_2_1_2.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the 278% income standard and no spenddown for the CHIP-funded pregnancy group.",
+            "sha256": "sha256:01e3ecabe64fff2430c18b8f778cee0a50c5c6aadc5bb21de1a8a64168ea1bb2"
+          },
+          {
+            "identity": "cms-mn-24-0026",
+            "citation": "CMS-approved Minnesota CHIP State Plan Amendment MN-24-0026",
+            "documentType": "state_plan_amendment",
+            "url": "https://www.medicaid.gov/CHIP/Downloads/MN-24-0026.pdf",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Identifies the population as Minnesota's separate CHIP from-conception-to-end-of-pregnancy group and establishes its continuous eligibility protections; does not establish the income figure.",
+            "sha256": "sha256:9b0e0613fa2baecb2a0b534f8dcdcf501a07e6f67eb40018c3468265d9254da2"
+          }
+        ],
+        "snippet": "Has income at or below 278% FPG. There is no spenddown eligibility under CHIP-funded MA.",
+        "snippetHash": "b3fdb297ca5b7237dce2cc758552e340db028d41908037d83f273f36c9373eda"
+      },
+      "origin": {
+        "repository": "qc_platform",
+        "sourceId": "portal/assets/minnesota-chip-fcep-renewal-income.json",
+        "locator": "https://hcopub.dhs.state.mn.us/epm/2_2_2_1_2.htm",
+        "versionSha256": "9c3c608aca9e5c98e6ae5933ee2afcaa36a5de7ffd0f0ff1bee3ae4e32957465",
+        "sourcePayloadSha256": "b78557f01652a1d27197117f07e55f9013ed657168da7e4e2522a272a293ab41"
+      },
+      "status": "draft",
+      "id": "chip.mn.income_limit_percent.fcep",
+      "kind": "parameter",
+      "title": "MN CHIP income ceiling: From conception to end of pregnancy",
+      "description": "Maximum countable income as a percentage of the federal poverty guideline for From conception to end of pregnancy.",
+      "unit": "percent",
+      "value": 278,
+      "notes": "Checks only the base income ceiling for Minnesota's separate CHIP from-conception-to-end-of-pregnancy population. Minnesota administers this coverage as CHIP-funded Medical Assistance. This does not apply to the Title XIX MA pregnancy group, CHIP-funded Medicaid infant category, other insurance exclusions, spenddown, or termination during a continuous-eligibility period. The dates delimit this checked edition rather than establishing when Minnesota first adopted the standard. The source dates identify the checked edition, not when Minnesota first adopted the standard."
+    },
+    {
+      "jurisdiction": "MN",
+      "program": "CHIP",
+      "effective": {
+        "from": "2026-11-21",
+        "to": "2026-12-31"
+      },
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.2.1.2 and CMS-approved MN-24-0026",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_2_1_2.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-2-1-2",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.2.1.2, published February 6, 2026",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_2_1_2.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the 278% income standard and no spenddown for the CHIP-funded pregnancy group.",
+            "sha256": "sha256:01e3ecabe64fff2430c18b8f778cee0a50c5c6aadc5bb21de1a8a64168ea1bb2"
+          },
+          {
+            "identity": "cms-mn-24-0026",
+            "citation": "CMS-approved Minnesota CHIP State Plan Amendment MN-24-0026",
+            "documentType": "state_plan_amendment",
+            "url": "https://www.medicaid.gov/CHIP/Downloads/MN-24-0026.pdf",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Identifies the population as Minnesota's separate CHIP from-conception-to-end-of-pregnancy group and establishes its continuous eligibility protections; does not establish the income figure.",
+            "sha256": "sha256:9b0e0613fa2baecb2a0b534f8dcdcf501a07e6f67eb40018c3468265d9254da2"
+          }
+        ],
+        "snippet": "Has income at or below 278% FPG. There is no spenddown eligibility under CHIP-funded MA.",
+        "snippetHash": "b3fdb297ca5b7237dce2cc758552e340db028d41908037d83f273f36c9373eda"
+      },
+      "origin": {
+        "repository": "qc_platform",
+        "sourceId": "portal/assets/minnesota-chip-fcep-renewal-income.json",
+        "locator": "https://hcopub.dhs.state.mn.us/epm/2_2_2_1_2.htm",
+        "versionSha256": "9c3c608aca9e5c98e6ae5933ee2afcaa36a5de7ffd0f0ff1bee3ae4e32957465",
+        "sourcePayloadSha256": "b78557f01652a1d27197117f07e55f9013ed657168da7e4e2522a272a293ab41"
+      },
+      "status": "draft",
+      "kind": "test",
+      "unit": "bool",
+      "description": "Compares an already verified program-group income percentage with that group's sourced ceiling. This is not a full eligibility decision.",
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "ne",
+            "args": [
+              {
+                "fact": "verifiedCoverageGroupCode"
+              },
+              "fcep"
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "fact": "countableIncomePercentOfFPL"
+              },
+              {
+                "ref": "chip.mn.income_limit_percent.fcep"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:verifiedCoverageGroupCode",
+        "fact:countableIncomePercentOfFPL",
+        "chip.mn.income_limit_percent.fcep"
+      ],
+      "notes": "Checks only the base income ceiling for Minnesota's separate CHIP from-conception-to-end-of-pregnancy population. Minnesota administers this coverage as CHIP-funded Medical Assistance. This does not apply to the Title XIX MA pregnancy group, CHIP-funded Medicaid infant category, other insurance exclusions, spenddown, or termination during a continuous-eligibility period. The dates delimit this checked edition rather than establishing when Minnesota first adopted the standard. The source dates identify the checked edition, not when Minnesota first adopted the standard. Applies only when the reviewer has established the named coverage group and verified the countable income percentage using that program's applicable disregards and income period.",
+      "id": "chip.mn.income_screen.fcep",
+      "title": "MN CHIP income screen: From conception to end of pregnancy"
+    },
+    {
+      "jurisdiction": "MN",
+      "program": "Medicaid",
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3 and DHS-3461A, July 2026-June 2027 MA income guideline edition",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-3-3",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the base percentage for each group and the five-point disregard procedure.",
+            "sha256": "sha256:30e607f4219225228eb8186f0dee7e07485b1366c4adc343cf26766c356dca4d"
+          },
+          {
+            "identity": "mn-dhs-3461a",
+            "citation": "Minnesota DHS-3461A, MA income guidelines effective July 1, 2026 through June 30, 2027",
+            "documentType": "manual",
+            "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Corroborates the published group percentages and guideline period. Its approximate dollar amounts are not used.",
+            "sha256": "sha256:df0fbeff5cb01797bea934709cdbc40a4c51d38631a0d7a5b6801ebb653e514d"
+          },
+          {
+            "identity": "42cfr435-603",
+            "citation": "42 CFR 435.603(d)(4)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Sets the federal MAGI disregard and limits when it applies; an unadjusted percentage is not interchangeable with the verified countable percentage.",
+            "sha256": "sha256:5a9a6de00621bac2e9ef580b213e31ea2bd04b2de87c22d6cb9f12230751ba33"
+          }
+        ],
+        "snippet": "Infants under 2: less than or equal to 283% FPG",
+        "snippetHash": "b335dd52d032178297af025a40f87b6eedbea9aed6552e263e9ee4c7f4052fd8"
+      },
+      "origin": {
+        "repository": "qc_platform",
+        "sourceId": "portal/assets/minnesota-medicaid-renewal-income.json",
+        "locator": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "versionSha256": "ab52298311826da3f0cb5936d6355ae05ab9469b6186f8c79b2c539e092e65bc",
+        "sourcePayloadSha256": "9aa70acf125efde94af7871cb32af1d0c3f53497eec2444653de36c9ca277881"
+      },
+      "status": "active",
+      "id": "medicaid.mn.income_limit_percent.infants_under_2",
+      "kind": "parameter",
+      "title": "MN Medicaid income ceiling: Infants under 2",
+      "description": "Maximum countable income as a percentage of the federal poverty guideline for Infants under 2.",
+      "unit": "percent",
+      "value": 283,
+      "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here. The cited MA income guideline edition provides an explicit July 2026 through June 2027 applicability period."
+    },
+    {
+      "jurisdiction": "MN",
+      "program": "Medicaid",
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3 and DHS-3461A, July 2026-June 2027 MA income guideline edition",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-3-3",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the base percentage for each group and the five-point disregard procedure.",
+            "sha256": "sha256:30e607f4219225228eb8186f0dee7e07485b1366c4adc343cf26766c356dca4d"
+          },
+          {
+            "identity": "mn-dhs-3461a",
+            "citation": "Minnesota DHS-3461A, MA income guidelines effective July 1, 2026 through June 30, 2027",
+            "documentType": "manual",
+            "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Corroborates the published group percentages and guideline period. Its approximate dollar amounts are not used.",
+            "sha256": "sha256:df0fbeff5cb01797bea934709cdbc40a4c51d38631a0d7a5b6801ebb653e514d"
+          },
+          {
+            "identity": "42cfr435-603",
+            "citation": "42 CFR 435.603(d)(4)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Sets the federal MAGI disregard and limits when it applies; an unadjusted percentage is not interchangeable with the verified countable percentage.",
+            "sha256": "sha256:5a9a6de00621bac2e9ef580b213e31ea2bd04b2de87c22d6cb9f12230751ba33"
+          }
+        ],
+        "snippet": "Infants under 2: less than or equal to 283% FPG",
+        "snippetHash": "b335dd52d032178297af025a40f87b6eedbea9aed6552e263e9ee4c7f4052fd8"
+      },
+      "origin": {
+        "repository": "qc_platform",
+        "sourceId": "portal/assets/minnesota-medicaid-renewal-income.json",
+        "locator": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "versionSha256": "ab52298311826da3f0cb5936d6355ae05ab9469b6186f8c79b2c539e092e65bc",
+        "sourcePayloadSha256": "9aa70acf125efde94af7871cb32af1d0c3f53497eec2444653de36c9ca277881"
+      },
+      "status": "active",
+      "kind": "test",
+      "unit": "bool",
+      "description": "Compares an already verified program-group income percentage with that group's sourced ceiling. This is not a full eligibility decision.",
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "ne",
+            "args": [
+              {
+                "fact": "verifiedCoverageGroupCode"
+              },
+              "infants_under_2"
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "fact": "countableIncomePercentOfFPL"
+              },
+              {
+                "ref": "medicaid.mn.income_limit_percent.infants_under_2"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:verifiedCoverageGroupCode",
+        "fact:countableIncomePercentOfFPL",
+        "medicaid.mn.income_limit_percent.infants_under_2"
+      ],
+      "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here. The cited MA income guideline edition provides an explicit July 2026 through June 2027 applicability period. Applies only when the reviewer has established the named coverage group and verified the countable income percentage using that program's applicable disregards and income period.",
+      "id": "medicaid.mn.income_screen.infants_under_2",
+      "title": "MN Medicaid income screen: Infants under 2"
+    },
+    {
+      "jurisdiction": "MN",
+      "program": "Medicaid",
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3 and DHS-3461A, July 2026-June 2027 MA income guideline edition",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-3-3",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the base percentage for each group and the five-point disregard procedure.",
+            "sha256": "sha256:30e607f4219225228eb8186f0dee7e07485b1366c4adc343cf26766c356dca4d"
+          },
+          {
+            "identity": "mn-dhs-3461a",
+            "citation": "Minnesota DHS-3461A, MA income guidelines effective July 1, 2026 through June 30, 2027",
+            "documentType": "manual",
+            "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Corroborates the published group percentages and guideline period. Its approximate dollar amounts are not used.",
+            "sha256": "sha256:df0fbeff5cb01797bea934709cdbc40a4c51d38631a0d7a5b6801ebb653e514d"
+          },
+          {
+            "identity": "42cfr435-603",
+            "citation": "42 CFR 435.603(d)(4)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Sets the federal MAGI disregard and limits when it applies; an unadjusted percentage is not interchangeable with the verified countable percentage.",
+            "sha256": "sha256:5a9a6de00621bac2e9ef580b213e31ea2bd04b2de87c22d6cb9f12230751ba33"
+          }
+        ],
+        "snippet": "Children 2 through 18: less than or equal to 275% FPG",
+        "snippetHash": "e3102dab8d18730157ed7ef902459d7d8d9e56d30e752af8fc536c37d2fd5dab"
+      },
+      "origin": {
+        "repository": "qc_platform",
+        "sourceId": "portal/assets/minnesota-medicaid-renewal-income.json",
+        "locator": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "versionSha256": "87946e49fe9b458a5f263bb51d3cee5e63cd9a4a5742a37856e8a3565b6536d6",
+        "sourcePayloadSha256": "9aa70acf125efde94af7871cb32af1d0c3f53497eec2444653de36c9ca277881"
+      },
+      "status": "active",
+      "id": "medicaid.mn.income_limit_percent.children_2_to_18",
+      "kind": "parameter",
+      "title": "MN Medicaid income ceiling: Children ages 2 through 18",
+      "description": "Maximum countable income as a percentage of the federal poverty guideline for Children ages 2 through 18.",
+      "unit": "percent",
+      "value": 275,
+      "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here. The cited MA income guideline edition provides an explicit July 2026 through June 2027 applicability period."
+    },
+    {
+      "jurisdiction": "MN",
+      "program": "Medicaid",
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3 and DHS-3461A, July 2026-June 2027 MA income guideline edition",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-3-3",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the base percentage for each group and the five-point disregard procedure.",
+            "sha256": "sha256:30e607f4219225228eb8186f0dee7e07485b1366c4adc343cf26766c356dca4d"
+          },
+          {
+            "identity": "mn-dhs-3461a",
+            "citation": "Minnesota DHS-3461A, MA income guidelines effective July 1, 2026 through June 30, 2027",
+            "documentType": "manual",
+            "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Corroborates the published group percentages and guideline period. Its approximate dollar amounts are not used.",
+            "sha256": "sha256:df0fbeff5cb01797bea934709cdbc40a4c51d38631a0d7a5b6801ebb653e514d"
+          },
+          {
+            "identity": "42cfr435-603",
+            "citation": "42 CFR 435.603(d)(4)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Sets the federal MAGI disregard and limits when it applies; an unadjusted percentage is not interchangeable with the verified countable percentage.",
+            "sha256": "sha256:5a9a6de00621bac2e9ef580b213e31ea2bd04b2de87c22d6cb9f12230751ba33"
+          }
+        ],
+        "snippet": "Children 2 through 18: less than or equal to 275% FPG",
+        "snippetHash": "e3102dab8d18730157ed7ef902459d7d8d9e56d30e752af8fc536c37d2fd5dab"
+      },
+      "origin": {
+        "repository": "qc_platform",
+        "sourceId": "portal/assets/minnesota-medicaid-renewal-income.json",
+        "locator": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "versionSha256": "87946e49fe9b458a5f263bb51d3cee5e63cd9a4a5742a37856e8a3565b6536d6",
+        "sourcePayloadSha256": "9aa70acf125efde94af7871cb32af1d0c3f53497eec2444653de36c9ca277881"
+      },
+      "status": "active",
+      "kind": "test",
+      "unit": "bool",
+      "description": "Compares an already verified program-group income percentage with that group's sourced ceiling. This is not a full eligibility decision.",
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "ne",
+            "args": [
+              {
+                "fact": "verifiedCoverageGroupCode"
+              },
+              "children_2_to_18"
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "fact": "countableIncomePercentOfFPL"
+              },
+              {
+                "ref": "medicaid.mn.income_limit_percent.children_2_to_18"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:verifiedCoverageGroupCode",
+        "fact:countableIncomePercentOfFPL",
+        "medicaid.mn.income_limit_percent.children_2_to_18"
+      ],
+      "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here. The cited MA income guideline edition provides an explicit July 2026 through June 2027 applicability period. Applies only when the reviewer has established the named coverage group and verified the countable income percentage using that program's applicable disregards and income period.",
+      "id": "medicaid.mn.income_screen.children_2_to_18",
+      "title": "MN Medicaid income screen: Children ages 2 through 18"
+    },
+    {
+      "jurisdiction": "MN",
+      "program": "Medicaid",
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3 and DHS-3461A, July 2026-June 2027 MA income guideline edition",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-3-3",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the base percentage for each group and the five-point disregard procedure.",
+            "sha256": "sha256:30e607f4219225228eb8186f0dee7e07485b1366c4adc343cf26766c356dca4d"
+          },
+          {
+            "identity": "mn-dhs-3461a",
+            "citation": "Minnesota DHS-3461A, MA income guidelines effective July 1, 2026 through June 30, 2027",
+            "documentType": "manual",
+            "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Corroborates the published group percentages and guideline period. Its approximate dollar amounts are not used.",
+            "sha256": "sha256:df0fbeff5cb01797bea934709cdbc40a4c51d38631a0d7a5b6801ebb653e514d"
+          },
+          {
+            "identity": "42cfr435-603",
+            "citation": "42 CFR 435.603(d)(4)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Sets the federal MAGI disregard and limits when it applies; an unadjusted percentage is not interchangeable with the verified countable percentage.",
+            "sha256": "sha256:5a9a6de00621bac2e9ef580b213e31ea2bd04b2de87c22d6cb9f12230751ba33"
+          }
+        ],
+        "snippet": "Pregnant people: less than or equal to 278% FPG",
+        "snippetHash": "27ca7ca54f2e52dcb266ae3ad297a9e03e7a78d64beae690b6c42e5f1a310cab"
+      },
+      "origin": {
+        "repository": "qc_platform",
+        "sourceId": "portal/assets/minnesota-medicaid-renewal-income.json",
+        "locator": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "versionSha256": "0ecd640c66e3b22c5486cc2c58eefc2aa1b45045eb144ca2b3b13c5f3245a2bf",
+        "sourcePayloadSha256": "9aa70acf125efde94af7871cb32af1d0c3f53497eec2444653de36c9ca277881"
+      },
+      "status": "active",
+      "id": "medicaid.mn.income_limit_percent.pregnant",
+      "kind": "parameter",
+      "title": "MN Medicaid income ceiling: Pregnant people",
+      "description": "Maximum countable income as a percentage of the federal poverty guideline for Pregnant people.",
+      "unit": "percent",
+      "value": 278,
+      "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here. The cited MA income guideline edition provides an explicit July 2026 through June 2027 applicability period."
+    },
+    {
+      "jurisdiction": "MN",
+      "program": "Medicaid",
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3 and DHS-3461A, July 2026-June 2027 MA income guideline edition",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-3-3",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the base percentage for each group and the five-point disregard procedure.",
+            "sha256": "sha256:30e607f4219225228eb8186f0dee7e07485b1366c4adc343cf26766c356dca4d"
+          },
+          {
+            "identity": "mn-dhs-3461a",
+            "citation": "Minnesota DHS-3461A, MA income guidelines effective July 1, 2026 through June 30, 2027",
+            "documentType": "manual",
+            "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Corroborates the published group percentages and guideline period. Its approximate dollar amounts are not used.",
+            "sha256": "sha256:df0fbeff5cb01797bea934709cdbc40a4c51d38631a0d7a5b6801ebb653e514d"
+          },
+          {
+            "identity": "42cfr435-603",
+            "citation": "42 CFR 435.603(d)(4)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Sets the federal MAGI disregard and limits when it applies; an unadjusted percentage is not interchangeable with the verified countable percentage.",
+            "sha256": "sha256:5a9a6de00621bac2e9ef580b213e31ea2bd04b2de87c22d6cb9f12230751ba33"
+          }
+        ],
+        "snippet": "Pregnant people: less than or equal to 278% FPG",
+        "snippetHash": "27ca7ca54f2e52dcb266ae3ad297a9e03e7a78d64beae690b6c42e5f1a310cab"
+      },
+      "origin": {
+        "repository": "qc_platform",
+        "sourceId": "portal/assets/minnesota-medicaid-renewal-income.json",
+        "locator": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "versionSha256": "0ecd640c66e3b22c5486cc2c58eefc2aa1b45045eb144ca2b3b13c5f3245a2bf",
+        "sourcePayloadSha256": "9aa70acf125efde94af7871cb32af1d0c3f53497eec2444653de36c9ca277881"
+      },
+      "status": "active",
+      "kind": "test",
+      "unit": "bool",
+      "description": "Compares an already verified program-group income percentage with that group's sourced ceiling. This is not a full eligibility decision.",
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "ne",
+            "args": [
+              {
+                "fact": "verifiedCoverageGroupCode"
+              },
+              "pregnant"
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "fact": "countableIncomePercentOfFPL"
+              },
+              {
+                "ref": "medicaid.mn.income_limit_percent.pregnant"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:verifiedCoverageGroupCode",
+        "fact:countableIncomePercentOfFPL",
+        "medicaid.mn.income_limit_percent.pregnant"
+      ],
+      "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here. The cited MA income guideline edition provides an explicit July 2026 through June 2027 applicability period. Applies only when the reviewer has established the named coverage group and verified the countable income percentage using that program's applicable disregards and income period.",
+      "id": "medicaid.mn.income_screen.pregnant",
+      "title": "MN Medicaid income screen: Pregnant people"
+    },
+    {
+      "jurisdiction": "MN",
+      "program": "Medicaid",
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3 and DHS-3461A, July 2026-June 2027 MA income guideline edition",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-3-3",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the base percentage for each group and the five-point disregard procedure.",
+            "sha256": "sha256:30e607f4219225228eb8186f0dee7e07485b1366c4adc343cf26766c356dca4d"
+          },
+          {
+            "identity": "mn-dhs-3461a",
+            "citation": "Minnesota DHS-3461A, MA income guidelines effective July 1, 2026 through June 30, 2027",
+            "documentType": "manual",
+            "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Corroborates the published group percentages and guideline period. Its approximate dollar amounts are not used.",
+            "sha256": "sha256:df0fbeff5cb01797bea934709cdbc40a4c51d38631a0d7a5b6801ebb653e514d"
+          },
+          {
+            "identity": "42cfr435-603",
+            "citation": "42 CFR 435.603(d)(4)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Sets the federal MAGI disregard and limits when it applies; an unadjusted percentage is not interchangeable with the verified countable percentage.",
+            "sha256": "sha256:5a9a6de00621bac2e9ef580b213e31ea2bd04b2de87c22d6cb9f12230751ba33"
+          }
+        ],
+        "snippet": "Children 19 and 20: less than or equal to133% FPG",
+        "snippetHash": "272762b0bb0cf70e490486c87cab970177a7e497a60ee7d8aa51941761db3460"
+      },
+      "origin": {
+        "repository": "qc_platform",
+        "sourceId": "portal/assets/minnesota-medicaid-renewal-income.json",
+        "locator": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "versionSha256": "566a80f33824915e4e633f49be222235863d87f4e055a0c7f46033ddb59440e5",
+        "sourcePayloadSha256": "9aa70acf125efde94af7871cb32af1d0c3f53497eec2444653de36c9ca277881"
+      },
+      "status": "active",
+      "id": "medicaid.mn.income_limit_percent.young_adults_19_to_20",
+      "kind": "parameter",
+      "title": "MN Medicaid income ceiling: Ages 19 through 20",
+      "description": "Maximum countable income as a percentage of the federal poverty guideline for Ages 19 through 20.",
+      "unit": "percent",
+      "value": 133,
+      "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here. The cited MA income guideline edition provides an explicit July 2026 through June 2027 applicability period."
+    },
+    {
+      "jurisdiction": "MN",
+      "program": "Medicaid",
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3 and DHS-3461A, July 2026-June 2027 MA income guideline edition",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-3-3",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the base percentage for each group and the five-point disregard procedure.",
+            "sha256": "sha256:30e607f4219225228eb8186f0dee7e07485b1366c4adc343cf26766c356dca4d"
+          },
+          {
+            "identity": "mn-dhs-3461a",
+            "citation": "Minnesota DHS-3461A, MA income guidelines effective July 1, 2026 through June 30, 2027",
+            "documentType": "manual",
+            "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Corroborates the published group percentages and guideline period. Its approximate dollar amounts are not used.",
+            "sha256": "sha256:df0fbeff5cb01797bea934709cdbc40a4c51d38631a0d7a5b6801ebb653e514d"
+          },
+          {
+            "identity": "42cfr435-603",
+            "citation": "42 CFR 435.603(d)(4)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Sets the federal MAGI disregard and limits when it applies; an unadjusted percentage is not interchangeable with the verified countable percentage.",
+            "sha256": "sha256:5a9a6de00621bac2e9ef580b213e31ea2bd04b2de87c22d6cb9f12230751ba33"
+          }
+        ],
+        "snippet": "Children 19 and 20: less than or equal to133% FPG",
+        "snippetHash": "272762b0bb0cf70e490486c87cab970177a7e497a60ee7d8aa51941761db3460"
+      },
+      "origin": {
+        "repository": "qc_platform",
+        "sourceId": "portal/assets/minnesota-medicaid-renewal-income.json",
+        "locator": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "versionSha256": "566a80f33824915e4e633f49be222235863d87f4e055a0c7f46033ddb59440e5",
+        "sourcePayloadSha256": "9aa70acf125efde94af7871cb32af1d0c3f53497eec2444653de36c9ca277881"
+      },
+      "status": "active",
+      "kind": "test",
+      "unit": "bool",
+      "description": "Compares an already verified program-group income percentage with that group's sourced ceiling. This is not a full eligibility decision.",
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "ne",
+            "args": [
+              {
+                "fact": "verifiedCoverageGroupCode"
+              },
+              "young_adults_19_to_20"
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "fact": "countableIncomePercentOfFPL"
+              },
+              {
+                "ref": "medicaid.mn.income_limit_percent.young_adults_19_to_20"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:verifiedCoverageGroupCode",
+        "fact:countableIncomePercentOfFPL",
+        "medicaid.mn.income_limit_percent.young_adults_19_to_20"
+      ],
+      "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here. The cited MA income guideline edition provides an explicit July 2026 through June 2027 applicability period. Applies only when the reviewer has established the named coverage group and verified the countable income percentage using that program's applicable disregards and income period.",
+      "id": "medicaid.mn.income_screen.young_adults_19_to_20",
+      "title": "MN Medicaid income screen: Ages 19 through 20"
+    },
+    {
+      "jurisdiction": "MN",
+      "program": "Medicaid",
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3 and DHS-3461A, July 2026-June 2027 MA income guideline edition",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-3-3",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the base percentage for each group and the five-point disregard procedure.",
+            "sha256": "sha256:30e607f4219225228eb8186f0dee7e07485b1366c4adc343cf26766c356dca4d"
+          },
+          {
+            "identity": "mn-dhs-3461a",
+            "citation": "Minnesota DHS-3461A, MA income guidelines effective July 1, 2026 through June 30, 2027",
+            "documentType": "manual",
+            "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Corroborates the published group percentages and guideline period. Its approximate dollar amounts are not used.",
+            "sha256": "sha256:df0fbeff5cb01797bea934709cdbc40a4c51d38631a0d7a5b6801ebb653e514d"
+          },
+          {
+            "identity": "42cfr435-603",
+            "citation": "42 CFR 435.603(d)(4)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Sets the federal MAGI disregard and limits when it applies; an unadjusted percentage is not interchangeable with the verified countable percentage.",
+            "sha256": "sha256:5a9a6de00621bac2e9ef580b213e31ea2bd04b2de87c22d6cb9f12230751ba33"
+          }
+        ],
+        "snippet": "Parent and caretaker relatives: less than or equal to 133% FPG",
+        "snippetHash": "2be57fbc089bae56d5411344201ff97b1fab05afb811ade3d655e47d2d618a80"
+      },
+      "origin": {
+        "repository": "qc_platform",
+        "sourceId": "portal/assets/minnesota-medicaid-renewal-income.json",
+        "locator": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "versionSha256": "0854e7b04fabc42edf01d83ac066af742c2feb1617cc36e128cadcf2c156dc88",
+        "sourcePayloadSha256": "9aa70acf125efde94af7871cb32af1d0c3f53497eec2444653de36c9ca277881"
+      },
+      "status": "active",
+      "id": "medicaid.mn.income_limit_percent.parent_caretaker",
+      "kind": "parameter",
+      "title": "MN Medicaid income ceiling: Parents and caretaker relatives",
+      "description": "Maximum countable income as a percentage of the federal poverty guideline for Parents and caretaker relatives.",
+      "unit": "percent",
+      "value": 133,
+      "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here. The cited MA income guideline edition provides an explicit July 2026 through June 2027 applicability period."
+    },
+    {
+      "jurisdiction": "MN",
+      "program": "Medicaid",
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3 and DHS-3461A, July 2026-June 2027 MA income guideline edition",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-3-3",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the base percentage for each group and the five-point disregard procedure.",
+            "sha256": "sha256:30e607f4219225228eb8186f0dee7e07485b1366c4adc343cf26766c356dca4d"
+          },
+          {
+            "identity": "mn-dhs-3461a",
+            "citation": "Minnesota DHS-3461A, MA income guidelines effective July 1, 2026 through June 30, 2027",
+            "documentType": "manual",
+            "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Corroborates the published group percentages and guideline period. Its approximate dollar amounts are not used.",
+            "sha256": "sha256:df0fbeff5cb01797bea934709cdbc40a4c51d38631a0d7a5b6801ebb653e514d"
+          },
+          {
+            "identity": "42cfr435-603",
+            "citation": "42 CFR 435.603(d)(4)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Sets the federal MAGI disregard and limits when it applies; an unadjusted percentage is not interchangeable with the verified countable percentage.",
+            "sha256": "sha256:5a9a6de00621bac2e9ef580b213e31ea2bd04b2de87c22d6cb9f12230751ba33"
+          }
+        ],
+        "snippet": "Parent and caretaker relatives: less than or equal to 133% FPG",
+        "snippetHash": "2be57fbc089bae56d5411344201ff97b1fab05afb811ade3d655e47d2d618a80"
+      },
+      "origin": {
+        "repository": "qc_platform",
+        "sourceId": "portal/assets/minnesota-medicaid-renewal-income.json",
+        "locator": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "versionSha256": "0854e7b04fabc42edf01d83ac066af742c2feb1617cc36e128cadcf2c156dc88",
+        "sourcePayloadSha256": "9aa70acf125efde94af7871cb32af1d0c3f53497eec2444653de36c9ca277881"
+      },
+      "status": "active",
+      "kind": "test",
+      "unit": "bool",
+      "description": "Compares an already verified program-group income percentage with that group's sourced ceiling. This is not a full eligibility decision.",
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "ne",
+            "args": [
+              {
+                "fact": "verifiedCoverageGroupCode"
+              },
+              "parent_caretaker"
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "fact": "countableIncomePercentOfFPL"
+              },
+              {
+                "ref": "medicaid.mn.income_limit_percent.parent_caretaker"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:verifiedCoverageGroupCode",
+        "fact:countableIncomePercentOfFPL",
+        "medicaid.mn.income_limit_percent.parent_caretaker"
+      ],
+      "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here. The cited MA income guideline edition provides an explicit July 2026 through June 2027 applicability period. Applies only when the reviewer has established the named coverage group and verified the countable income percentage using that program's applicable disregards and income period.",
+      "id": "medicaid.mn.income_screen.parent_caretaker",
+      "title": "MN Medicaid income screen: Parents and caretaker relatives"
+    },
+    {
+      "jurisdiction": "MN",
+      "program": "Medicaid",
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3 and DHS-3461A, July 2026-June 2027 MA income guideline edition",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-3-3",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the base percentage for each group and the five-point disregard procedure.",
+            "sha256": "sha256:30e607f4219225228eb8186f0dee7e07485b1366c4adc343cf26766c356dca4d"
+          },
+          {
+            "identity": "mn-dhs-3461a",
+            "citation": "Minnesota DHS-3461A, MA income guidelines effective July 1, 2026 through June 30, 2027",
+            "documentType": "manual",
+            "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Corroborates the published group percentages and guideline period. Its approximate dollar amounts are not used.",
+            "sha256": "sha256:df0fbeff5cb01797bea934709cdbc40a4c51d38631a0d7a5b6801ebb653e514d"
+          },
+          {
+            "identity": "42cfr435-603",
+            "citation": "42 CFR 435.603(d)(4)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Sets the federal MAGI disregard and limits when it applies; an unadjusted percentage is not interchangeable with the verified countable percentage.",
+            "sha256": "sha256:5a9a6de00621bac2e9ef580b213e31ea2bd04b2de87c22d6cb9f12230751ba33"
+          }
+        ],
+        "snippet": "Adults without children: less than or equal to 133% FPG",
+        "snippetHash": "9466382df7c6d2da4389cd6f744032bd1bea3bffd303ae034d63e6e141153b9e"
+      },
+      "origin": {
+        "repository": "qc_platform",
+        "sourceId": "portal/assets/minnesota-medicaid-renewal-income.json",
+        "locator": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "versionSha256": "be7a90c7793eb1ebfed3905e3d475b843a547f8a0dfc85e46ec2d8978ac76ec6",
+        "sourcePayloadSha256": "9aa70acf125efde94af7871cb32af1d0c3f53497eec2444653de36c9ca277881"
+      },
+      "status": "active",
+      "id": "medicaid.mn.income_limit_percent.adult_without_children",
+      "kind": "parameter",
+      "title": "MN Medicaid income ceiling: Adults without children",
+      "description": "Maximum countable income as a percentage of the federal poverty guideline for Adults without children.",
+      "unit": "percent",
+      "value": 133,
+      "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here. The cited MA income guideline edition provides an explicit July 2026 through June 2027 applicability period."
+    },
+    {
+      "jurisdiction": "MN",
+      "program": "Medicaid",
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3 and DHS-3461A, July 2026-June 2027 MA income guideline edition",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-3-3",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the base percentage for each group and the five-point disregard procedure.",
+            "sha256": "sha256:30e607f4219225228eb8186f0dee7e07485b1366c4adc343cf26766c356dca4d"
+          },
+          {
+            "identity": "mn-dhs-3461a",
+            "citation": "Minnesota DHS-3461A, MA income guidelines effective July 1, 2026 through June 30, 2027",
+            "documentType": "manual",
+            "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Corroborates the published group percentages and guideline period. Its approximate dollar amounts are not used.",
+            "sha256": "sha256:df0fbeff5cb01797bea934709cdbc40a4c51d38631a0d7a5b6801ebb653e514d"
+          },
+          {
+            "identity": "42cfr435-603",
+            "citation": "42 CFR 435.603(d)(4)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Sets the federal MAGI disregard and limits when it applies; an unadjusted percentage is not interchangeable with the verified countable percentage.",
+            "sha256": "sha256:5a9a6de00621bac2e9ef580b213e31ea2bd04b2de87c22d6cb9f12230751ba33"
+          }
+        ],
+        "snippet": "Adults without children: less than or equal to 133% FPG",
+        "snippetHash": "9466382df7c6d2da4389cd6f744032bd1bea3bffd303ae034d63e6e141153b9e"
+      },
+      "origin": {
+        "repository": "qc_platform",
+        "sourceId": "portal/assets/minnesota-medicaid-renewal-income.json",
+        "locator": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "versionSha256": "be7a90c7793eb1ebfed3905e3d475b843a547f8a0dfc85e46ec2d8978ac76ec6",
+        "sourcePayloadSha256": "9aa70acf125efde94af7871cb32af1d0c3f53497eec2444653de36c9ca277881"
+      },
+      "status": "active",
+      "kind": "test",
+      "unit": "bool",
+      "description": "Compares an already verified program-group income percentage with that group's sourced ceiling. This is not a full eligibility decision.",
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "ne",
+            "args": [
+              {
+                "fact": "verifiedCoverageGroupCode"
+              },
+              "adult_without_children"
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "fact": "countableIncomePercentOfFPL"
+              },
+              {
+                "ref": "medicaid.mn.income_limit_percent.adult_without_children"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:verifiedCoverageGroupCode",
+        "fact:countableIncomePercentOfFPL",
+        "medicaid.mn.income_limit_percent.adult_without_children"
+      ],
+      "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here. The cited MA income guideline edition provides an explicit July 2026 through June 2027 applicability period. Applies only when the reviewer has established the named coverage group and verified the countable income percentage using that program's applicable disregards and income period.",
+      "id": "medicaid.mn.income_screen.adult_without_children",
+      "title": "MN Medicaid income screen: Adults without children"
+    }
+  ]
+}

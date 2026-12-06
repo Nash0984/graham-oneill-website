@@ -1,0 +1,30 @@
+{
+  "$comment": "All Federal benefit programs rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.matching_program_adverse_action_wait.us",
+      "jurisdiction": "US",
+      "program": "All Federal benefit programs",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Matching-program adverse action wait",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Default 30 days after notice, unless program law sets another period",
+      "source": {
+        "citation": "5 U.S.C. 552a(p)(1)(C)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 335",
+        "versionSha256": "5d9abbf1e5c6084fd24d42bef961046d38153d7eed5dbc98671a147d0f2ffe8a"
+      },
+      "notes": "Independent verification and notice also required. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Cornell LII."
+    }
+  ]
+}

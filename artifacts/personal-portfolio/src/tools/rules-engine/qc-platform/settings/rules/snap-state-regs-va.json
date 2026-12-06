@@ -1,0 +1,582 @@
+{
+  "rules": [
+    {
+      "jurisdiction": "VA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.hcsua.hh1_3",
+      "kind": "parameter",
+      "title": "Virginia standard utility allowance, households of 1 to 3 (FFY2026)",
+      "unit": "cents",
+      "value": 37500,
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "Virginia SNAP Manual Part X, Utility Standard",
+        "snippet": "Number of Persons Utility Standard 1-3 $375 4 or more $476",
+        "snippetHash": "cc858e19b68ca7bbb2d925e5d912c1fd9fc701e74851a02629984e46c1ae8043",
+        "tier": 0,
+        "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Entire-Manual-eff-10012025.pdf",
+        "governing": [
+          {
+            "identity": "va-snap-manual-2025-10",
+            "citation": "Virginia DSS SNAP Manual, Vol. V (eff. 10/1/2025)",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Entire-Manual-eff-10012025.pdf",
+            "sha256": "sha256:03928e2be13bb542cfea24d54d0c47a4d58be9d1bc824c96a143acf4f8f579df",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "The manual sets the one statewide standard utility allowance by household size (1-3, 4 or more), in force for applications and actions from October 1, 2025"
+          },
+          {
+            "identity": "va-snap-transmittal-36",
+            "citation": "Virginia DSS SNAP Manual Transmittal #36",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf",
+            "sha256": "sha256:ea169ac67dcec17f36a88214b89cf1721d748f39b92b053570b54b266eb9bec8",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "Transmittal 36 announced the change of the standards from $369 and $467 to $375 and $476 and of the telephone standard to $54, effective October 1, 2025"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Virginia has one standard utility allowance (no separate limited allowance). A household may use it only if it has a heating or cooling expense or receives energy assistance; from November 1, 2025 energy assistance qualifies a household only if it has an elderly or disabled member (P.L. 119-21, Transmittal 36). The separately posted Part X PDF still showed $369 and $467 on 2026-10-12; the entire manual effective 10/1/2025 and Transmittal 36 agree on $375 and $476. FFY2027: Virginia had not posted a Transmittal 37 on 2026-10-12."
+    },
+    {
+      "jurisdiction": "VA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.hcsua.hh4plus",
+      "kind": "parameter",
+      "title": "Virginia standard utility allowance, households of 4 or more (FFY2026)",
+      "unit": "cents",
+      "value": 47600,
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "Virginia SNAP Manual Part X, Utility Standard",
+        "snippet": "Number of Persons Utility Standard 1-3 $375 4 or more $476",
+        "snippetHash": "cc858e19b68ca7bbb2d925e5d912c1fd9fc701e74851a02629984e46c1ae8043",
+        "tier": 0,
+        "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Entire-Manual-eff-10012025.pdf",
+        "governing": [
+          {
+            "identity": "va-snap-manual-2025-10",
+            "citation": "Virginia DSS SNAP Manual, Vol. V (eff. 10/1/2025)",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Entire-Manual-eff-10012025.pdf",
+            "sha256": "sha256:03928e2be13bb542cfea24d54d0c47a4d58be9d1bc824c96a143acf4f8f579df",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "The manual sets the one statewide standard utility allowance by household size (1-3, 4 or more), in force for applications and actions from October 1, 2025"
+          },
+          {
+            "identity": "va-snap-transmittal-36",
+            "citation": "Virginia DSS SNAP Manual Transmittal #36",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf",
+            "sha256": "sha256:ea169ac67dcec17f36a88214b89cf1721d748f39b92b053570b54b266eb9bec8",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "Transmittal 36 announced the change of the standards from $369 and $467 to $375 and $476 and of the telephone standard to $54, effective October 1, 2025"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Virginia has one standard utility allowance (no separate limited allowance). A household may use it only if it has a heating or cooling expense or receives energy assistance; from November 1, 2025 energy assistance qualifies a household only if it has an elderly or disabled member (P.L. 119-21, Transmittal 36). The separately posted Part X PDF still showed $369 and $467 on 2026-10-12; the entire manual effective 10/1/2025 and Transmittal 36 agree on $375 and $476. FFY2027: Virginia had not posted a Transmittal 37 on 2026-10-12."
+    },
+    {
+      "jurisdiction": "VA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.phone_allowance",
+      "kind": "parameter",
+      "title": "Virginia telephone standard (FFY2026)",
+      "unit": "cents",
+      "value": 5400,
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "Virginia SNAP Manual Part X, telephone standard",
+        "snippet": "must use a telephone standard of $54, or the appropriate percentage of the standard",
+        "snippetHash": "d6bdce8eba1b57e8a54564cb4bd0806a46880f631b2d9c908d8f2ba83a360b73",
+        "tier": 0,
+        "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Entire-Manual-eff-10012025.pdf",
+        "governing": [
+          {
+            "identity": "va-snap-manual-2025-10",
+            "citation": "Virginia DSS SNAP Manual, Vol. V (eff. 10/1/2025)",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Entire-Manual-eff-10012025.pdf",
+            "sha256": "sha256:03928e2be13bb542cfea24d54d0c47a4d58be9d1bc824c96a143acf4f8f579df",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "The manual sets the telephone standard for a household that uses actual utility costs and has a basic telephone expense"
+          },
+          {
+            "identity": "va-snap-transmittal-36",
+            "citation": "Virginia DSS SNAP Manual Transmittal #36",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf",
+            "sha256": "sha256:ea169ac67dcec17f36a88214b89cf1721d748f39b92b053570b54b266eb9bec8",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "Transmittal 36 announced the change of the standards from $369 and $467 to $375 and $476 and of the telephone standard to $54, effective October 1, 2025"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "The utility standard includes the basic telephone fee, so the telephone standard applies only to households using actual utility costs."
+    },
+    {
+      "jurisdiction": "VA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.hcsua.hh1_3",
+      "kind": "parameter",
+      "title": "Virginia standard utility allowance, households of 1 to 3 (FFY2025)",
+      "unit": "cents",
+      "value": 36900,
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "source": {
+        "citation": "Virginia SNAP Manual Part X (10/24), Utility Standard",
+        "snippet": "Number of Persons Utility Standard 1-3 $369 4 or more $467",
+        "snippetHash": "11e260745e8894aba9348ba29f7cc200d038cafb8bb283d9c9e745bf67ebe59e",
+        "tier": 0,
+        "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Part_x.pdf",
+        "governing": [
+          {
+            "identity": "va-snap-part-x-2024-10",
+            "citation": "Virginia DSS SNAP Manual, Vol. V, Part X (10/24)",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Part_x.pdf",
+            "sha256": "sha256:c798c4cf312717faa0880ea313ffb9f9d3d7b464c940bc3d32f3c0ee6e3d6173",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "Part X (Transmittal 35, 10/24) sets the one statewide standard utility allowance by household size, in force from October 1, 2024 until the October 1, 2025 update"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "FFY2025 value, kept so cases with a sample month from October 2024 to September 2025 are read against the allowance in force then. Superseded October 1, 2025 (Transmittal 36)."
+    },
+    {
+      "jurisdiction": "VA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.hcsua.hh4plus",
+      "kind": "parameter",
+      "title": "Virginia standard utility allowance, households of 4 or more (FFY2025)",
+      "unit": "cents",
+      "value": 46700,
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "source": {
+        "citation": "Virginia SNAP Manual Part X (10/24), Utility Standard",
+        "snippet": "Number of Persons Utility Standard 1-3 $369 4 or more $467",
+        "snippetHash": "11e260745e8894aba9348ba29f7cc200d038cafb8bb283d9c9e745bf67ebe59e",
+        "tier": 0,
+        "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Part_x.pdf",
+        "governing": [
+          {
+            "identity": "va-snap-part-x-2024-10",
+            "citation": "Virginia DSS SNAP Manual, Vol. V, Part X (10/24)",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Part_x.pdf",
+            "sha256": "sha256:c798c4cf312717faa0880ea313ffb9f9d3d7b464c940bc3d32f3c0ee6e3d6173",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "Part X (Transmittal 35, 10/24) sets the one statewide standard utility allowance by household size, in force from October 1, 2024 until the October 1, 2025 update"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "FFY2025 value, kept so cases with a sample month from October 2024 to September 2025 are read against the allowance in force then. Superseded October 1, 2025 (Transmittal 36)."
+    },
+    {
+      "jurisdiction": "VA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.phone_allowance",
+      "kind": "parameter",
+      "title": "Virginia telephone standard (FFY2025)",
+      "unit": "cents",
+      "value": 5200,
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "source": {
+        "citation": "Virginia SNAP Manual Part X (10/24), telephone standard",
+        "snippet": "must use a telephone standard of $52, or the appropriate percentage of the standard",
+        "snippetHash": "17aacfd9caec1650378d4a21dcfd39a76683d472d5ef41e3b9dc00f2bcb4606c",
+        "tier": 0,
+        "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Part_x.pdf",
+        "governing": [
+          {
+            "identity": "va-snap-part-x-2024-10",
+            "citation": "Virginia DSS SNAP Manual, Vol. V, Part X (10/24)",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Part_x.pdf",
+            "sha256": "sha256:c798c4cf312717faa0880ea313ffb9f9d3d7b464c940bc3d32f3c0ee6e3d6173",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "Part X (Transmittal 35, 10/24) sets the telephone standard for households using actual utility costs"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "FFY2025 value, kept so cases with a sample month from October 2024 to September 2025 are read against the allowance in force then. Superseded October 1, 2025 (Transmittal 36)."
+    },
+    {
+      "jurisdiction": "VA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.va.medical_standard_deduction",
+      "kind": "parameter",
+      "title": "Virginia medical standard deduction (FFY2025)",
+      "unit": "cents",
+      "value": 20000,
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "source": {
+        "citation": "Virginia SNAP Manual Part X (10/24), Medical Expenses",
+        "snippet": "A medical standard deduction of $200 has been established",
+        "snippetHash": "3d5361cd29116c4683400628d477bb0a42caa89a021b8a7765b0b238bda1a2af",
+        "tier": 0,
+        "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Part_x.pdf",
+        "governing": [
+          {
+            "identity": "va-snap-part-x-2024-10",
+            "citation": "Virginia DSS SNAP Manual, Vol. V, Part X (10/24)",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Part_x.pdf",
+            "sha256": "sha256:c798c4cf312717faa0880ea313ffb9f9d3d7b464c940bc3d32f3c0ee6e3d6173",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "Part X sets the medical standard deduction for households with an elderly or disabled member who verify more than $35 of monthly medical expenses"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Households with more than $235 a month in allowable medical expenses may opt out and claim actual expenses. Text of Virginia Part X (10/24)."
+    },
+    {
+      "jurisdiction": "VA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.va.medical_standard_deduction",
+      "kind": "parameter",
+      "title": "Virginia medical standard deduction (FFY2026)",
+      "unit": "cents",
+      "value": 20000,
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "Virginia SNAP Manual Part X, Medical Expenses (eff. 10/1/2025)",
+        "snippet": "A medical standard deduction of $235 has been established. Households must verify that eligible members incur more than $35 in allowable medical expenses per month to get a medical deduction of $200.",
+        "snippetHash": "e4c11cef25f2688b8820c98e1eabf78da64bfe9d704a0e2e02e08fadb6d118be",
+        "tier": 0,
+        "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Entire-Manual-eff-10012025.pdf",
+        "governing": [
+          {
+            "identity": "va-snap-manual-2025-10",
+            "citation": "Virginia DSS SNAP Manual, Vol. V (eff. 10/1/2025)",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Entire-Manual-eff-10012025.pdf",
+            "sha256": "sha256:03928e2be13bb542cfea24d54d0c47a4d58be9d1bc824c96a143acf4f8f579df",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "The manual sets the medical standard deduction ($200 once more than $35 is verified) and the $235 opt-out threshold"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "The deduction is $200. The manual (eff. 10/1/2025) says a standard of $235 has been established, that a household must verify more than $35 of monthly medical expenses to get a medical deduction of $200, and that a household with more than $235 may opt out and claim actual expenses; $235 is the opt-out threshold, not a second deduction, as in the 10/24 text. Written confirmation from Virginia DSS has not been received. Approved by Graham O'Neill 2026-10-14 (rule-change approval given in session)."
+    },
+    {
+      "jurisdiction": "VA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.va.medical_opt_out_threshold",
+      "kind": "parameter",
+      "title": "Virginia medical expenses above which a household may opt out of the standard deduction",
+      "unit": "cents",
+      "value": 23500,
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "source": {
+        "citation": "Virginia SNAP Manual Part X, Medical Expenses",
+        "snippet": "Households that incur more than $235 in allowable medical expenses per month may opt out of using the medical standard deduction",
+        "snippetHash": "12d6e0497120e4933a21de93646461d0dc7ccdc5c64a5d5f2b705278d2c31707",
+        "tier": 0,
+        "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Part_x.pdf",
+        "governing": [
+          {
+            "identity": "va-snap-part-x-2024-10",
+            "citation": "Virginia DSS SNAP Manual, Vol. V, Part X (10/24)",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Part_x.pdf",
+            "sha256": "sha256:c798c4cf312717faa0880ea313ffb9f9d3d7b464c940bc3d32f3c0ee6e3d6173",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "Part X (10/24) sets the threshold"
+          },
+          {
+            "identity": "va-snap-manual-2025-10",
+            "citation": "Virginia DSS SNAP Manual, Vol. V (eff. 10/1/2025)",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Entire-Manual-eff-10012025.pdf",
+            "sha256": "sha256:03928e2be13bb542cfea24d54d0c47a4d58be9d1bc824c96a143acf4f8f579df",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "The entire manual effective 10/1/2025 repeats the same threshold"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Same sentence in the 10/24 Part X and the 10/1/2025 manual."
+    },
+    {
+      "jurisdiction": "VA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.va.qc_scar_response_days",
+      "kind": "parameter",
+      "title": "Virginia local department days to file a SNAP Corrective Action Report disagreeing with a QC error finding",
+      "unit": "days",
+      "value": 10,
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "source": {
+        "citation": "Virginia SNAP Manual Part XXVI, Time Frame for Responding",
+        "snippet": "The local department has ten (10) days from the email notification sent date",
+        "snippetHash": "9e911c51fc953e76edade634efe7831c9a4e4b32bdf8000b6a49f17d5158c522",
+        "tier": 0,
+        "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Entire-Manual-eff-10012025.pdf",
+        "governing": [
+          {
+            "identity": "va-snap-manual-2025-10",
+            "citation": "Virginia DSS SNAP Manual, Vol. V (eff. 10/1/2025)",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Entire-Manual-eff-10012025.pdf",
+            "sha256": "sha256:03928e2be13bb542cfea24d54d0c47a4d58be9d1bc824c96a143acf4f8f579df",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "Part XXVI sets the state's internal timeline for a local department to dispute a QC error finding"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "State internal procedure, not a federal rule. Failure to respond within the time frame defaults to concurrence with the error finding."
+    },
+    {
+      "jurisdiction": "VA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.va.qc_error_committee_decision_days",
+      "kind": "parameter",
+      "title": "Virginia SNAP Error Committee days to give a formal decision on a disputed QC error finding",
+      "unit": "days",
+      "value": 30,
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "source": {
+        "citation": "Virginia SNAP Manual Part XXVI, Resolution of a Disagreement",
+        "snippet": "The SNAP Error Committee will provide a formal decision within 30 days",
+        "snippetHash": "1bc4cc89ed05dbbb3b12fc7ef6394260ac2efe8bc5ab7cea18d5bbb1c38469af",
+        "tier": 0,
+        "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Entire-Manual-eff-10012025.pdf",
+        "governing": [
+          {
+            "identity": "va-snap-manual-2025-10",
+            "citation": "Virginia DSS SNAP Manual, Vol. V (eff. 10/1/2025)",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Entire-Manual-eff-10012025.pdf",
+            "sha256": "sha256:03928e2be13bb542cfea24d54d0c47a4d58be9d1bc824c96a143acf4f8f579df",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "Part XXVI sets the state's internal timeline for the SNAP Error Committee"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "State internal procedure. The committee is the SNAP Corrective Action Coordinator, the QC Supervisor, Benefit Programs Training staff and other designated staff."
+    },
+    {
+      "jurisdiction": "VA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.va.vacap_high_benefit",
+      "kind": "parameter",
+      "title": "Virginia Combined Application Project (VaCAP) high benefit",
+      "unit": "cents",
+      "value": 19800,
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "source": {
+        "citation": "Virginia SNAP Manual Part II, Appendix II (VaCAP allotment)",
+        "snippet": "High benefit - $198 - shelter expenses total $500 or more",
+        "snippetHash": "ad15a0a232824c80e8f6f9a73628834777f483da94205f49751f8bb5d442087c",
+        "tier": 0,
+        "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Entire-Manual-eff-10012025.pdf",
+        "governing": [
+          {
+            "identity": "va-snap-manual-2025-10",
+            "citation": "Virginia DSS SNAP Manual, Vol. V (eff. 10/1/2025)",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Entire-Manual-eff-10012025.pdf",
+            "sha256": "sha256:03928e2be13bb542cfea24d54d0c47a4d58be9d1bc824c96a143acf4f8f579df",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "The manual sets the VaCAP benefit by declared monthly shelter expense"
+          },
+          {
+            "identity": "va-snap-transmittal-36",
+            "citation": "Virginia DSS SNAP Manual Transmittal #36",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf",
+            "sha256": "sha256:ea169ac67dcec17f36a88214b89cf1721d748f39b92b053570b54b266eb9bec8",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "Transmittal 36 announced the change of the standards from $369 and $467 to $375 and $476 and of the telephone standard to $54, effective October 1, 2025"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Transmittal 36 raised the VaCAP amounts from $87 and $157 to $128 and $198 for October 1, 2025. VaCAP participants receive a set benefit, not a computed allotment."
+    },
+    {
+      "jurisdiction": "VA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.va.vacap_low_benefit",
+      "kind": "parameter",
+      "title": "Virginia Combined Application Project (VaCAP) low benefit",
+      "unit": "cents",
+      "value": 12800,
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "source": {
+        "citation": "Virginia SNAP Manual Part II, Appendix II (VaCAP allotment)",
+        "snippet": "Low benefit - $128 - shelter expenses total $499 or less",
+        "snippetHash": "a749d66fe6341f8f9309f0edb378a40bb5055d963c97518bdd09241a0e84edd4",
+        "tier": 0,
+        "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Entire-Manual-eff-10012025.pdf",
+        "governing": [
+          {
+            "identity": "va-snap-manual-2025-10",
+            "citation": "Virginia DSS SNAP Manual, Vol. V (eff. 10/1/2025)",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Entire-Manual-eff-10012025.pdf",
+            "sha256": "sha256:03928e2be13bb542cfea24d54d0c47a4d58be9d1bc824c96a143acf4f8f579df",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "The manual sets the VaCAP benefit by declared monthly shelter expense"
+          },
+          {
+            "identity": "va-snap-transmittal-36",
+            "citation": "Virginia DSS SNAP Manual Transmittal #36",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf",
+            "sha256": "sha256:ea169ac67dcec17f36a88214b89cf1721d748f39b92b053570b54b266eb9bec8",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "Transmittal 36 announced the change of the standards from $369 and $467 to $375 and $476 and of the telephone standard to $54, effective October 1, 2025"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Transmittal 36 raised the VaCAP amounts from $87 and $157 to $128 and $198 for October 1, 2025. VaCAP participants receive a set benefit, not a computed allotment."
+    },
+    {
+      "jurisdiction": "VA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.va.liheap_requires_elderly_disabled",
+      "kind": "parameter",
+      "title": "Virginia: energy assistance qualifies a household for the utility standard only if a member is 60 or older or disabled",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2025-11-01"
+      },
+      "source": {
+        "citation": "Virginia SNAP Manual Vol. V, Part X, p. 3 (Transmittal 36)",
+        "snippet": "Recipients of Low-Income Home Energy Assistance payments may claim the utility standard, even if they do not incur direct utility costs, if: 1) they received energy assistance at the current residence during the previous 12 months; and 2) the SNAP household contains a household member who is 60 years of age or older or is disabled",
+        "snippetHash": "62237a308cf523f51124bce74d80e57d4e25e70584b72bcb21cb59a70029d29a",
+        "tier": 0,
+        "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf",
+        "governing": [
+          {
+            "identity": "va-snap-transmittal-36",
+            "citation": "Virginia DSS SNAP Manual Transmittal #36",
+            "documentType": "manual",
+            "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf",
+            "sha256": "sha256:ea169ac67dcec17f36a88214b89cf1721d748f39b92b053570b54b266eb9bec8",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-13; promotion to tier 0 approved by Graham O'Neill 2026-10-13",
+            "role": "implements_requirement",
+            "roleExplanation": "Virginia's manual applies the federal limit from 2025-11-01, the date Transmittal 36 gives for the P.L. 119-21 provisions"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-13; promotion to tier 0 approved by Graham O'Neill 2026-10-13",
+        "verifiedAt": "2026-10-13"
+      },
+      "notes": "Authority: FEDERAL MANDATORY (7 U.S.C. 2014(e)(6)(C)(iv)(I), as amended by P.L. 119-21); this is a restatement, not an override. Transmittal 36 says P.L. 119-21 provisions are effective 2025-11-01 for Virginia, after FNS's 2025-07-04 date (the 120-day hold-harmless ended 2025-11-01). The manual words the first test as energy assistance 'at the current residence during the previous 12 months'; the federal test is a payment in the current month or the preceding 12 months, and the manual wording is narrower. Reviewer: confirm whether that residence condition is Virginia policy or stale wording."
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "$comment": "Philadelphia SPLASH utility assistance rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_phl_splash_income_150fpl",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia SPLASH utility assistance",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "PHL SPLASH - 150% FPL Income Test (Philadelphia Code Sec. 14-306)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              100,
+              {
+                "fact": "grossMonthlyIncomeCents"
+              }
+            ]
+          },
+          {
+            "op": "mul",
+            "args": [
+              150,
+              {
+                "fact": "fplMonthlyCents"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:fplMonthlyCents",
+        "fact:grossMonthlyIncomeCents"
+      ],
+      "source": {
+        "citation": "Philadelphia Code Sec. 14-306; Philadelphia Water Revenue Code Sec. 19-1602",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 320 (fr_phl_splash_income_150fpl)",
+        "versionSha256": "b0450be5848957ec84d5628fe50d02854798f50064df098bf9c66e62dd290006"
+      },
+      "notes": "SPLASH (Stormwater, Property, Lateral, And Sewer Household) low-income assistance: gross household monthly income must not exceed 150% of the federal poverty level. Cross-multiplication form (ADR-006): 100 * grossMonthlyIncomeCents <= 150 * fplMonthlyCents. Both values are integer cents. Philadelphia Water Department (PWD) administers SPLASH; maximum discount is 25% on the fixed charge. Philadelphia Code Sec. 14-306. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_phl_splash_pwd_account",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia SPLASH utility assistance",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "PHL SPLASH - PWD Account Holder Requirement (Philadelphia Water Revenue Code Sec. 19-1602)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "isPwdAccountHolder"
+          },
+          true
+        ]
+      },
+      "inputs": [
+        "fact:isPwdAccountHolder"
+      ],
+      "source": {
+        "citation": "Philadelphia Water Revenue Code Sec. 19-1602",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 321 (fr_phl_splash_pwd_account)",
+        "versionSha256": "d369604147006686654497ce254115b37695d5ab6962103e0431d51254c56a3f"
+      },
+      "notes": "SPLASH: the applicant must be the Philadelphia Water Department (PWD) account holder for the service address (isPwdAccountHolder = true). Assistance is applied as a credit to the PWD bill; applicants who are not the account holder cannot receive the credit. Philadelphia Water Revenue Code Sec. 19-1602. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_phl_splash_residency",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia SPLASH utility assistance",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "PHL SPLASH - Philadelphia Residency Requirement (Philadelphia Code Sec. 14-306)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "isPhiladelphiaResident"
+          },
+          true
+        ]
+      },
+      "inputs": [
+        "fact:isPhiladelphiaResident"
+      ],
+      "source": {
+        "citation": "Philadelphia Code Sec. 14-306",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 322 (fr_phl_splash_residency)",
+        "versionSha256": "04dbb0673cbeb2daae58a71587839f39561b16e6b74a5ac6dd6183b1b0d17ac9"
+      },
+      "notes": "SPLASH: the applicant must be a Philadelphia resident (isPhiladelphiaResident = true). The program is limited to residents served by the Philadelphia Water Department. Philadelphia Code Sec. 14-306. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "ontology.phl_splash_income",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia SPLASH utility assistance",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "SPLASH (Stormwater, Property, Lateral, And Sewer Household) low-income assistance program provides discounts on Philadelphia Water Department (PWD) bills. Household gross income must not exceed 150% o",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "fact": "gross_income_cents"
+                      },
+                      {
+                        "fact": "fpl_150_pct_cents"
+                      }
+                    ]
+                  },
+                  {
+                    "fact": "is_pwd_account_holder"
+                  },
+                  {
+                    "fact": "is_phl_resident"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "phl_splash_eligible"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:fpl_150_pct_cents",
+        "fact:gross_income_cents",
+        "fact:is_phl_resident",
+        "fact:is_pwd_account_holder",
+        "fact:phl_splash_eligible"
+      ],
+      "source": {
+        "citation": "Philadelphia Code Sec. 14-306; Philadelphia Water Revenue Code Sec. 19-1602",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+        "locator": "row 205 (phl_splash_income)",
+        "versionSha256": "24cba392ca1042cf5573b7f2ee3c81a7b66cd3421d0e53cf211de26b5f18c655"
+      },
+      "notes": "SPLASH (Stormwater, Property, Lateral, And Sewer Household) low-income assistance program provides discounts on Philadelphia Water Department (PWD) bills. Household gross income must not exceed 150% of the federal poverty level. Applicant must be the PWD account holder and a Philadelphia resident. Renters with separate PWD accounts are eligible. Maximum discount is 25% on the water/sewer fixed charge. Decides: phl_splash_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ]
+}

@@ -78,6 +78,9 @@
     {"id": "WI", "name": "Wisconsin", "type": "state", "parents": ["US"]},
     {"id": "WV", "name": "West Virginia", "type": "state", "parents": ["US"]},
     {"id": "WY", "name": "Wyoming", "type": "state", "parents": ["US"]},
-    {"id": "NYC", "name": "New York City", "type": "city", "parents": ["NY"]}
+    {"id": "NYC", "name": "New York City", "type": "city", "parents": ["NY"]},
+    {"id": "CHI", "name": "Chicago", "type": "city", "parents": ["IL"]},
+    {"id": "COOK", "name": "Cook County", "type": "county", "parents": ["IL"]},
+    {"id": "PHL", "name": "Philadelphia", "type": "city", "parents": ["PA"]}
   ]
 }

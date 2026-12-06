@@ -1,0 +1,30 @@
+{
+  "$comment": "General Assistance rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.federal_baseline_for_general_assistance.us",
+      "jurisdiction": "US",
+      "program": "General Assistance",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal baseline for general assistance",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "None: no federal statute or regulation sets general assistance cash programs",
+      "source": {
+        "citation": "none",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 319",
+        "versionSha256": "c339ceb552e2d36e568cafb91f6693beccc955d7457d78bd41c4315dd47d5445"
+      },
+      "notes": "No federal agency publishes an official list of jurisdictions that run general assistance. No official list was fetched, so no jurisdiction rows were written. Kind of fact in the source: not_FY_specific (structural/definitional, does not change year to year). Source document: none found."
+    }
+  ]
+}

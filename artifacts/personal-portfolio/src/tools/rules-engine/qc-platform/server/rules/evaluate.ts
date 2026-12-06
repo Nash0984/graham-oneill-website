@@ -78,6 +78,8 @@ export interface Recorded {
   targets: string[];
   values: Record<string, unknown>;
   trace?: TraceEntry[];
+  /** The scope the question was asked under, so a caller that asks several scopes can have the solver use the same one. */
+  scope?: Scope;
 }
 
 /** Evaluates `targets` (and only what they depend on) against `facts` under the rules in force at `scope.rulesInForceOn`. Pure and deterministic. */
@@ -152,6 +154,7 @@ export function evaluate(
         reads: seen,
         citation: rule.source.citation,
         tier: rule.source.tier,
+        verifiedBy: rule.source.verifiedBy,
         belowTier: below,
         overrides: overrides.map(o => ({
           jurisdiction: o.jurisdiction,
@@ -168,6 +171,7 @@ export function evaluate(
     targets,
     values: Object.fromEntries(targets.map(t => [t, values[t]])),
     trace,
+    scope,
   });
   return {values, trace};
 }

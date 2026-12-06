@@ -1,0 +1,130 @@
+{
+  "$comment": "Tax Credits (VITA) rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "workbook.case_deadlines.tax_credits_generic_vita.determinationdays.us",
+      "jurisdiction": "US",
+      "program": "Tax Credits (VITA)",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Tax Credits (VITA): determinationDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "IRS Pub 4012; IRC Sec. 32; IRC Sec. 24",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 15, column determinationDays",
+        "versionSha256": "ffab1c43d1d03cf61e5f0269dd98a36df32fa4df528e646bc562984c6138611a"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_deadlines.tax_credits_generic_vita.renewalperioddays.us",
+      "jurisdiction": "US",
+      "program": "Tax Credits (VITA)",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Tax Credits (VITA): renewalPeriodDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 365,
+      "source": {
+        "citation": "Annual filing (IRC Sec. 6072)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 15, column renewalPeriodDays",
+        "versionSha256": "ffab1c43d1d03cf61e5f0269dd98a36df32fa4df528e646bc562984c6138611a"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_deadlines.tax_credits_generic_vita.certificationperiodmonths.us",
+      "jurisdiction": "US",
+      "program": "Tax Credits (VITA)",
+      "kind": "parameter",
+      "unit": "months",
+      "status": "active",
+      "title": "Tax Credits (VITA): certificationPeriodMonths",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 12,
+      "source": {
+        "citation": "Annual filing (IRC Sec. 6072)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 15, column certificationPeriodMonths",
+        "versionSha256": "ffab1c43d1d03cf61e5f0269dd98a36df32fa4df528e646bc562984c6138611a"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_deadlines.tax_credits_generic_vita.changereportingdays.us",
+      "jurisdiction": "US",
+      "program": "Tax Credits (VITA)",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Tax Credits (VITA): changeReportingDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "IRC Sec. 6213",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 15, column changeReportingDays",
+        "versionSha256": "ffab1c43d1d03cf61e5f0269dd98a36df32fa4df528e646bc562984c6138611a"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_deadlines.tax_credits_generic_vita.hearingrequestdays.us",
+      "jurisdiction": "US",
+      "program": "Tax Credits (VITA)",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Tax Credits (VITA): hearingRequestDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "IRS Pub 4012; IRS Taxpayer Bill of Rights",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 15, column hearingRequestDays",
+        "versionSha256": "ffab1c43d1d03cf61e5f0269dd98a36df32fa4df528e646bc562984c6138611a"
+      },
+      "notes": "Hearing timeframe: Refund claims within 3 years of filing or 2 years of payment. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ]
+}

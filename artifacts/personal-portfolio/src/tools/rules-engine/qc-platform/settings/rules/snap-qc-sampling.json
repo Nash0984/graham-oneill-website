@@ -1,0 +1,621 @@
+{
+  "$comment": "SNAP QC sample sizes, 7 CFR 275.11(b). Tier 2: read from the stored regulation text by the build, awaiting a person's sign-off through the rule change gate (HG-7). Bands are inclusive whole-household caseload ranges.",
+  "rules": [
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.active.standard",
+      "kind": "parameter",
+      "title": "Minimum annual active-case sample size, standard formula (7 CFR 275.11(b)(1)(ii))",
+      "unit": "json",
+      "value": {
+        "bands": [
+          {
+            "from": 0,
+            "to": 9999,
+            "fixed": 300
+          },
+          {
+            "from": 10000,
+            "to": 59999,
+            "base": 300,
+            "slope": 0.042,
+            "offset": 10000
+          },
+          {
+            "from": 60000,
+            "fixed": 2400
+          }
+        ]
+      },
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.11(b), stored text settings/sources/ecfr-7cfr-275.xml (eCFR, retrieved 2026-10-07). Read from the stored text; not yet signed off by a person.",
+        "snippet": "60,000 and over n = 2400 10,000 to 59,999 n = 300 + [0.042(N-10,000)] under 10,000 n = 300",
+        "snippetHash": "4876768a709c0bef6efca6a1dc91fea92530aa803050c29763d21347465c35a6",
+        "tier": 0,
+        "url": "https://www.ecfr.gov/current/title-7/part-275",
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30",
+            "role": "establishes_requirement",
+            "roleExplanation": "The regulation sets the sampling requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "n is the average monthly reviewable caseload. Effective date is not stated in the stored text; set to the earliest date and to be confirmed. Result is rounded up, since the rule states a minimum number of cases. Effective date 2000-01-01 is a placeholder: 7 CFR 272.1(g)(68)(ii) says the 275.11(b) sample sizes took effect at the start of fiscal year 1984."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.active.reduced",
+      "kind": "parameter",
+      "title": "Minimum annual active-case sample size, reduced formula with reliability certification (7 CFR 275.11(b)(1)(iii))",
+      "unit": "json",
+      "value": {
+        "bands": [
+          {
+            "from": 0,
+            "to": 12941,
+            "fixed": 300
+          },
+          {
+            "from": 12942,
+            "to": 59999,
+            "base": 300,
+            "slope": 0.0153,
+            "offset": 12941
+          },
+          {
+            "from": 60000,
+            "fixed": 1020
+          }
+        ]
+      },
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.11(b), stored text settings/sources/ecfr-7cfr-275.xml (eCFR, retrieved 2026-10-07). Read from the stored text; not yet signed off by a person.",
+        "snippet": "60,000 and over n = 1020 12,942 to 59,999 n = 300 + [0.0153(N-12,941)] under 12,942 n = 300",
+        "snippetHash": "effb49510c3af717e96ace42d318986fd9ba7f1699496769881812adba25f38b",
+        "tier": 0,
+        "url": "https://www.ecfr.gov/current/title-7/part-275",
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30",
+            "role": "establishes_requirement",
+            "roleExplanation": "The regulation sets the sampling requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "Allowed only when the sampling plan carries the statement in 275.11(a)(2)(iii). Effective date is not stated in the stored text; set to the earliest date and to be confirmed. Result is rounded up, since the rule states a minimum number of cases. Effective date 2000-01-01 is a placeholder: 7 CFR 272.1(g)(68)(ii) says the 275.11(b) sample sizes took effect at the start of fiscal year 1984."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.negative.standard",
+      "kind": "parameter",
+      "title": "Minimum annual negative-case sample size, standard formula (7 CFR 275.11(b)(2)(i))",
+      "unit": "json",
+      "value": {
+        "bands": [
+          {
+            "from": 0,
+            "to": 499,
+            "fixed": 150
+          },
+          {
+            "from": 500,
+            "to": 4999,
+            "base": 150,
+            "slope": 0.144,
+            "offset": 500
+          },
+          {
+            "from": 5000,
+            "fixed": 800
+          }
+        ]
+      },
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.11(b), stored text settings/sources/ecfr-7cfr-275.xml (eCFR, retrieved 2026-10-07). Read from the stored text; not yet signed off by a person.",
+        "snippet": "5,000 and over n = 800 500 to 4,999 n = 150 + [0.144(N-500)] under 500 n = 150",
+        "snippetHash": "49943bf1fe87bfa4c4cca38b16eef0fa293c35ad954daabd313dde66921c73d2",
+        "tier": 0,
+        "url": "https://www.ecfr.gov/current/title-7/part-275",
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30",
+            "role": "establishes_requirement",
+            "roleExplanation": "The regulation sets the sampling requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "n is the average monthly reviewable negative caseload. Effective date is not stated in the stored text; set to the earliest date and to be confirmed. Result is rounded up, since the rule states a minimum number of cases. Effective date 2000-01-01 is a placeholder: 7 CFR 272.1(g)(68)(ii) says the 275.11(b) sample sizes took effect at the start of fiscal year 1984."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.negative.reduced",
+      "kind": "parameter",
+      "title": "Minimum annual negative-case sample size, reduced formula with reliability certification (7 CFR 275.11(b)(2)(ii))",
+      "unit": "json",
+      "value": {
+        "bands": [
+          {
+            "from": 0,
+            "to": 683,
+            "fixed": 150
+          },
+          {
+            "from": 684,
+            "to": 4999,
+            "base": 150,
+            "slope": 0.1224,
+            "offset": 683
+          },
+          {
+            "from": 5000,
+            "fixed": 680
+          }
+        ]
+      },
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.11(b), stored text settings/sources/ecfr-7cfr-275.xml (eCFR, retrieved 2026-10-07). Read from the stored text; not yet signed off by a person.",
+        "snippet": "5,000 and over n = 680 684 to 4,999 n = 150 + [ 0.1224(N-683)] under 684 n = 150",
+        "snippetHash": "4b17d8885d8ebd1a7285bba407018d98354c811d4ba32c7118a8a2a7efe5e86f",
+        "tier": 0,
+        "url": "https://www.ecfr.gov/current/title-7/part-275",
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30",
+            "role": "establishes_requirement",
+            "roleExplanation": "The regulation sets the sampling requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "Allowed only when the sampling plan carries the statement in 275.11(a)(2)(iv). Effective date is not stated in the stored text; set to the earliest date and to be confirmed. Result is rounded up, since the rule states a minimum number of cases. Effective date 2000-01-01 is a placeholder: 7 CFR 272.1(g)(68)(ii) says the 275.11(b) sample sizes took effect at the start of fiscal year 1984."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.caseload_change_tolerance_pct",
+      "kind": "parameter",
+      "title": "Caseload growth above the estimate that requires a larger sample (7 CFR 275.11(b)(3))",
+      "unit": "percent",
+      "value": 20,
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.11(b)(3), eCFR text checked 2026-11-10.",
+        "snippet": "if the actual caseload is more than 20 percent larger than the estimated caseload",
+        "snippetHash": "a94c9b7b65b02c94987173225686bcd58bc4bbca59ca6cbcd4220c68d658ef02",
+        "tier": 0,
+        "url": "https://www.ecfr.gov/current/title-7/part-275/section/275.11",
+        "verifiedBy": "Graham O'Neill, approved 2026-12-05; checked against official eCFR text",
+        "verifiedAt": "2026-11-10",
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR 275.11 (official eCFR text)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-11-10",
+            "reviewedBy": "Graham O'Neill, approved 2026-12-05; compared with official eCFR text",
+            "role": "defines_procedure",
+            "roleExplanation": "This regulation sets the caseload threshold recorded in this rule."
+          }
+        ]
+      },
+      "notes": "Effective date to be confirmed."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.draws_per_year",
+      "kind": "parameter",
+      "title": "Months in the annual review period in which a sample is drawn, separately for active and negative cases (7 CFR 275.11(c))",
+      "unit": "count",
+      "value": 12,
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.11(c), eCFR text checked 2026-11-10.",
+        "snippet": "Each month each State agency shall select for review approximately one-twelfth of its required sample, unless FNS has approved other numbers of cases specified in the sampling plan.",
+        "snippetHash": "748f3e33bc4b17f97b14ee04d6a08f7d89f85859b21a403a9badd78ad86935f0",
+        "tier": 0,
+        "url": "https://www.ecfr.gov/current/title-7/part-275/section-275.11",
+        "verifiedBy": "Graham O'Neill, approved 2026-12-05; checked against official eCFR text",
+        "verifiedAt": "2026-11-10",
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR 275.11 (official eCFR text)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-11-10",
+            "reviewedBy": "Graham O'Neill, approved 2026-12-05; compared with official eCFR text",
+            "role": "defines_procedure",
+            "roleExplanation": "This regulation sets the annual sample-draw frequency recorded in this rule."
+          }
+        ]
+      },
+      "notes": "One draw per month, each for active and negative. Approximately one-twelfth of the required sample unless FNS approved other numbers in the plan. Effective date is not stated in the stored text; set to the earliest date and to be confirmed."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.substitution_allowed",
+      "kind": "parameter",
+      "title": "Whether a selected household may be replaced by another (7 CFR 275.11(c)(1))",
+      "unit": "bool",
+      "value": false,
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.11(c)(1), stored text settings/sources/ecfr-7cfr-275.xml (eCFR, retrieved 2026-10-07). Read from the stored text; not yet signed off by a person.",
+        "snippet": "Once a household has been identified for inclusion in the sample by a predesigned sampling procedure, substitutions are not acceptable.",
+        "snippetHash": "064d40d0913f3f87669a8ce5352a8de350e977464afc0d78f60fd0199175f217",
+        "tier": 0,
+        "url": "https://www.ecfr.gov/current/title-7/part-275",
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30",
+            "role": "establishes_requirement",
+            "roleExplanation": "The regulation sets the sampling requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "Effective date is not stated in the stored text; set to the earliest date and to be confirmed. Effective date 2000-01-01 is a placeholder: 7 CFR 272.1(g)(68)(ii) says the 275.11(b) sample sizes took effect at the start of fiscal year 1984."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.reselected_case_reviewed_each_time",
+      "kind": "parameter",
+      "title": "Whether a household selected more than once is reviewed each time (7 CFR 275.11(c)(1))",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.11(c)(1), stored text settings/sources/ecfr-7cfr-275.xml (eCFR, retrieved 2026-10-07). Read from the stored text; not yet signed off by a person.",
+        "snippet": "An active case must be reviewed each time it is selected for the sample.",
+        "snippetHash": "6e500a611ddd333b9f208c62b39cde1333a504d9e0689c923e46cb183d64ed28",
+        "tier": 0,
+        "url": "https://www.ecfr.gov/current/title-7/part-275",
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30",
+            "role": "establishes_requirement",
+            "roleExplanation": "The regulation sets the sampling requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "Negative actions: a household selected more than once for separate and distinct denial, suspension or termination instances is also reviewed each time. Effective date is not stated in the stored text; set to the earliest date and to be confirmed. Effective date 2000-01-01 is a placeholder: 7 CFR 272.1(g)(68)(ii) says the 275.11(b) sample sizes took effect at the start of fiscal year 1984."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.undersampling_correction_required",
+      "kind": "parameter",
+      "title": "Whether excessive undersampling must be corrected within the annual review period (7 CFR 275.11(c)(2))",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.11(c)(2), stored text settings/sources/ecfr-7cfr-275.xml (eCFR, retrieved 2026-10-07). Read from the stored text; not yet signed off by a person.",
+        "snippet": "Excessive undersampling must be corrected during the annual review period.",
+        "snippetHash": "df60138ffa9743a5fb495ce031909bf55e33fae7d0a0b1d56f146284283bc7c5",
+        "tier": 0,
+        "url": "https://www.ecfr.gov/current/title-7/part-275",
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30",
+            "role": "establishes_requirement",
+            "roleExplanation": "The regulation sets the sampling requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "Cases added to compensate must be randomly selected from the entire frame. Effective date is not stated in the stored text; set to the earliest date and to be confirmed. Effective date 2000-01-01 is a placeholder: 7 CFR 272.1(g)(68)(ii) says the 275.11(b) sample sizes took effect at the start of fiscal year 1984."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.oversampling_correction_optional",
+      "kind": "parameter",
+      "title": "Whether correcting excessive oversampling is at the State agency option (7 CFR 275.11(c)(2))",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.11(c)(2), stored text settings/sources/ecfr-7cfr-275.xml (eCFR, retrieved 2026-10-07). Read from the stored text; not yet signed off by a person.",
+        "snippet": "Excessive oversampling may be corrected at the State agency's option.",
+        "snippetHash": "2e1c019601f12e2268a98b43ad564cf4fa3f14d499a806c849a3cca660c7cb56",
+        "tier": 0,
+        "url": "https://www.ecfr.gov/current/title-7/part-275",
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30",
+            "role": "establishes_requirement",
+            "roleExplanation": "The regulation sets the sampling requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "Cases dropped must be a random subsample of all cases selected and reported as not subject to review; every adjustment must be documented for FNS review. Effective date is not stated in the stored text; set to the earliest date and to be confirmed. Effective date 2000-01-01 is a placeholder: 7 CFR 272.1(g)(68)(ii) says the 275.11(b) sample sizes took effect at the start of fiscal year 1984."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.reduced_active_statement_required",
+      "kind": "parameter",
+      "title": "Reduced active sample requires the plan to state the State will not challenge error rates on sample size (7 CFR 275.11(a)(2)(iii))",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.11(a)(2)(iii), stored text settings/sources/ecfr-7cfr-275.xml (eCFR, retrieved 2026-10-07). Read from the stored text; not yet signed off by a person.",
+        "snippet": "the State agency will not use the size of the sample chosen as a basis for challenging the resulting error rates.",
+        "snippetHash": "51de9e4808b5f07c236c3462bc5004449cbbe3cffebadf457fa5e0114ce663bc",
+        "tier": 0,
+        "url": "https://www.ecfr.gov/current/title-7/part-275",
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30",
+            "role": "establishes_requirement",
+            "roleExplanation": "The regulation sets the sampling requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "Effective date is not stated in the stored text; set to the earliest date and to be confirmed. Effective date 2000-01-01 is a placeholder: 7 CFR 272.1(g)(68)(ii) says the 275.11(b) sample sizes took effect at the start of fiscal year 1984."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.alternative_design_requires_fns_approval",
+      "kind": "parameter",
+      "title": "Whether an alternative sample design needs FNS approval (7 CFR 275.11(b)(4))",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "source": {
+        "citation": "7 CFR 275.11(b)(4), stored text settings/sources/ecfr-7cfr-275.xml (eCFR, retrieved 2026-10-07). Read from the stored text; not yet signed off by a person.",
+        "snippet": "may use an alternative design with FNS approval.",
+        "snippetHash": "c85d6dcfff01fd100107bf31fe2104222bb6e7cd0def68fd7e6a86f9bfe4c56c",
+        "tier": 0,
+        "url": "https://www.ecfr.gov/current/title-7/part-275",
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30",
+            "role": "establishes_requirement",
+            "roleExplanation": "The regulation sets the sampling requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "The proposal must show equal-or-better predicted precision than simple random samples of the required sizes. Effective date is not stated in the stored text; set to the earliest date and to be confirmed. Effective date 2000-01-01 is a placeholder: 7 CFR 272.1(g)(68)(ii) says the 275.11(b) sample sizes took effect at the start of fiscal year 1984."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.plan_initial_or_major_change_days",
+      "kind": "parameter",
+      "title": "Days before implementation by which an initial sampling plan or a major change is submitted to FNS (7 CFR 272.2(e)(4)(ii))",
+      "unit": "days",
+      "value": 60,
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "source": {
+        "citation": "7 CFR 272.2(e)(4)(ii), eCFR text checked 2026-11-10.",
+        "snippet": "Initial submissions of and major changes to sampling plans and changes in sampling plans resulting from general changes in procedure shall be submitted to FNS for approval at least 60 days prior to implementation.",
+        "snippetHash": "4db7fdfb69ec451e98c62b88741d9bfc1f90caab60311721db59f80034f68df2",
+        "tier": 0,
+        "url": "https://www.ecfr.gov/current/title-7/part-272/section-272.2",
+        "verifiedBy": "Graham O'Neill, approved 2026-12-05; checked against official eCFR text",
+        "verifiedAt": "2026-11-10",
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-272",
+            "citation": "7 CFR 272.2 (official eCFR text)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-272",
+            "sha256": "sha256:0136b5a6307701a55a8964686f64b043f01c4aadf241221c1c370a8eb8b90560",
+            "retrievedAt": "2026-11-10",
+            "reviewedBy": "Graham O'Neill, approved 2026-12-05; compared with official eCFR text",
+            "role": "defines_procedure",
+            "roleExplanation": "This regulation sets the initial and major-change deadline recorded in this rule."
+          }
+        ]
+      },
+      "notes": "Effective date is not stated in the stored text; set to the earliest date and to be confirmed."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.plan_minor_change_days",
+      "kind": "parameter",
+      "title": "Days before implementation by which a minor change to an approved sampling plan is submitted to FNS (7 CFR 272.2(e)(4)(ii))",
+      "unit": "days",
+      "value": 30,
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "source": {
+        "citation": "7 CFR 272.2(e)(4)(ii), eCFR text checked 2026-11-10.",
+        "snippet": "Minor changes to approved sampling plans shall be submitted at least 30 days prior to implementation.",
+        "snippetHash": "f9e85608cdc7ccc42fef54660885796fd97e54e2e3a1a72bca8c6f03268bea9f",
+        "tier": 0,
+        "url": "https://www.ecfr.gov/current/title-7/part-272/section-272.2",
+        "verifiedBy": "Graham O'Neill, approved 2026-12-05; checked against official eCFR text",
+        "verifiedAt": "2026-11-10",
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-272",
+            "citation": "7 CFR 272.2 (official eCFR text)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-272",
+            "sha256": "sha256:0136b5a6307701a55a8964686f64b043f01c4aadf241221c1c370a8eb8b90560",
+            "retrievedAt": "2026-11-10",
+            "reviewedBy": "Graham O'Neill, approved 2026-12-05; compared with official eCFR text",
+            "role": "defines_procedure",
+            "roleExplanation": "This regulation sets the minor-change deadline recorded in this rule."
+          }
+        ]
+      },
+      "notes": "Effective date is not stated in the stored text; set to the earliest date and to be confirmed."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.plan_annual_submission_required",
+      "kind": "parameter",
+      "title": "Whether each State submits plan changes, or a no-change statement, before each annual review period (7 CFR 272.2(e)(4))",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "source": {
+        "citation": "7 CFR 272.2(e)(4), stored text settings/sources/ecfr-7cfr-272.txt (eCFR, retrieved 2026-10-11). Read from the stored text; not yet signed off by a person.",
+        "snippet": "prior to each annual review period each State agency shall submit any changes in their sampling plan for FNS approval or submit a statement that there are no such changes.",
+        "snippetHash": "9a9daeade9425c67c62791e1ebf259bc8fbdfae7ac6a157efa9ca6dc66de6ddc",
+        "tier": 0,
+        "url": "https://www.ecfr.gov/current/title-7/part-272",
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-272",
+            "citation": "7 CFR Part 272",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-272",
+            "sha256": "sha256:0136b5a6307701a55a8964686f64b043f01c4aadf241221c1c370a8eb8b90560",
+            "retrievedAt": "2026-10-11",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30",
+            "role": "establishes_requirement",
+            "roleExplanation": "The regulation sets the sampling requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "Effective date is not stated in the stored text; set to the earliest date and to be confirmed. Effective date 2000-01-01 is a placeholder: 7 CFR 272.1(g)(68)(ii) says the 275.11(b) sample sizes took effect at the start of fiscal year 1984."
+    }
+  ]
+}
