@@ -1,0 +1,389 @@
+{
+  "$comment": "Medicare Eligibility and Enrollment rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.part_b_standard_monthly_premium_2026.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Part B standard monthly premium, 2026",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 20290,
+      "source": {
+        "citation": "42 U.S.C. 1395r",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The standard monthly premium for Medicare Part B enrollees will be $202.90 for 2026",
+        "snippetHash": "5af6fa16c4ff780d2e66b00fbfc6e63a48a4c6c76643adfecebf253bb5142157",
+        "url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 481",
+        "versionSha256": "35e72c87b81a2a8741bfee2f7ce7ca0ed2fccbf696b92a9407e1479b46957e1b"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Fact Sheet: 2026 Medicare Parts A & B Premiums and Deductibles (November 14, 2025)."
+    },
+    {
+      "id": "drive.fact_register.part_b_standard_monthly_premium_2025_prior_year.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Part B standard monthly premium, 2025 (prior year)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 18500,
+      "source": {
+        "citation": "42 U.S.C. 1395r",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "an increase of $17.90 from $185.00 in 2025",
+        "snippetHash": "39f8b4711bfc2ccc540f8d9a6da2ca1da8653f25a891f06d5143e768930fb5a2",
+        "url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 482",
+        "versionSha256": "a2f4593d232b92dcf34c23b74c5b1ad35d155e1e961084ff9abf81917173686e"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Fact Sheet: 2026 Medicare Parts A & B Premiums and Deductibles (November 14, 2025)."
+    },
+    {
+      "id": "drive.fact_register.part_b_annual_deductible_2026.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Part B annual deductible, 2026",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 28300,
+      "source": {
+        "citation": "42 U.S.C. 1395l(b)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The annual deductible for all Medicare Part B beneficiaries will be $283 in 2026",
+        "snippetHash": "407b712d1f2540f561a37846b88dd3218a20bf0d64821e2120bc62d2d1548a4f",
+        "url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 483",
+        "versionSha256": "3e409a27e3d8258961b337532575778d0d04c59a1b62371db066db44865b0db5"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Fact Sheet: 2026 Medicare Parts A & B Premiums and Deductibles (November 14, 2025)."
+    },
+    {
+      "id": "drive.fact_register.part_b_annual_deductible_2025_prior_year.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Part B annual deductible, 2025 (prior year)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 25700,
+      "source": {
+        "citation": "42 U.S.C. 1395l(b)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "an increase of $26 from the annual deductible of $257 in 2025",
+        "snippetHash": "01ffebd3b921b4b4a6adbc79ddebb1d7bb624396599701c7f327966959ebcc3f",
+        "url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 484",
+        "versionSha256": "0b0743db0e2144a5c50854c658ce73bd575f3004b44be932338291ca76d79510"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Fact Sheet: 2026 Medicare Parts A & B Premiums and Deductibles (November 14, 2025)."
+    },
+    {
+      "id": "drive.fact_register.part_a_inpatient_hospital_deductible_2026.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Part A inpatient hospital deductible, 2026",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "$1,736 per benefit period; $434 per day days 61-90; $868 per lifetime reserve day; $217 per SNF day 21-100",
+      "source": {
+        "citation": "42 U.S.C. 1395e",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "will be $1,736 in 2026, an increase of $60 from $1,676 in 2025 ... beneficiaries must pay a coinsurance amount of $434 per day for the 61st through 90th day of a hospitalization ... $868 per day for lifetime reserve days ($838 in 2025) ... will be $217.00 in 2026 ($209.50 in 2025)",
+        "snippetHash": "e9412b92bce95d964a1a158498ae40ab2730a49565d1993ad67ab5dfbb8a79c6",
+        "url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 485",
+        "versionSha256": "29e92e089e90ea52af48134f23256fe9d13cea9ab282fb91cbf550076488937b"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Fact Sheet: 2026 Medicare Parts A & B Premiums and Deductibles (November 14, 2025)."
+    },
+    {
+      "id": "drive.fact_register.part_a_inpatient_hospital_deductible_2025_prior_year.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Part A inpatient hospital deductible, 2025 (prior year)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": "$1,676 per benefit period; $419 days 61-90; $838 lifetime reserve; $209.50 SNF days 21-100",
+      "source": {
+        "citation": "42 U.S.C. 1395e",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "will be $1,736 in 2026, an increase of $60 from $1,676 in 2025 ... Daily hospital coinsurance for 61st-90th day | $419 ... $868 per day for lifetime reserve days ($838 in 2025) ... will be $217.00 in 2026 ($209.50 in 2025)",
+        "snippetHash": "dc998a3bd97fefbc8acbfe58218192700789d7f461f13d93bcdfdb0424bd4319",
+        "url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 486",
+        "versionSha256": "fa2831c4e7a39b7b0304d25c45549ddbd63fac64a5b5a7505d9f879483fe331e"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Fact Sheet: 2026 Medicare Parts A & B Premiums and Deductibles (November 14, 2025)."
+    },
+    {
+      "id": "drive.fact_register.part_a_monthly_premium_2026_fewer_than_40_quarters.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Part A monthly premium, 2026 (fewer than 40 quarters)",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "$311 (30 to 39 quarters); $565 (fewer than 30 quarters); 2025 was $285 and $518",
+      "source": {
+        "citation": "42 U.S.C. 1395i-2(d)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "may buy into Part A at a reduced monthly premium rate, which will be $311 in 2026, a $26 increase from 2025 ... will pay the full premium, which will be $565 a month in 2026, a $47 increase from 2025",
+        "snippetHash": "0b8fded1ffe64705b28c9043c7c3855efdc9f49d8e83ebbd2c87de2be24098a6",
+        "url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 487",
+        "versionSha256": "c6fb233949665cce8c561b7112658bf2a7a384f414ee3316174da5a2081f2021"
+      },
+      "notes": "2025 values derived from the stated $26 and $47 increases. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Fact Sheet: 2026 Medicare Parts A & B Premiums and Deductibles (November 14, 2025)."
+    },
+    {
+      "id": "drive.fact_register.part_b_income_related_adjustment_2026_first_bracket.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Part B income-related adjustment, 2026 first bracket",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "Individual MAGI above $109,000, joint above $218,000: total premium $284.10; top bracket $689.90 at $500,000 individual or $750,000 joint",
+      "source": {
+        "citation": "42 U.S.C. 1395r(i)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Greater than $109,000 and less than or equal to $137,000 | Greater than $218,000 and less than or equal to $274,000 | $81.20 | $284.10 ... Greater than or equal to $500,000 | Greater than or equal to $750,000 | $487.00 | $689.90",
+        "snippetHash": "4a6bf6767afe97c32655756c2f7abafc9e0d3506dc05d48d939b0bbd46199d53",
+        "url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 488",
+        "versionSha256": "9b5d617795a8f7ba82f1342ff0075a46fc57a4a3227c507d558dc71996e6d7f9"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Fact Sheet: 2026 Medicare Parts A & B Premiums and Deductibles (November 14, 2025)."
+    },
+    {
+      "id": "drive.fact_register.part_b_and_part_a_premium_and_deductible_2027.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Part B and Part A premium and deductible, 2027",
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "value": "Not yet announced as of October 25, 2026; CMS normally publishes in November",
+      "source": {
+        "citation": "42 U.S.C. 1395r",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://public-inspection.federalregister.gov/2026-23601.pdf"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 489",
+        "versionSha256": "e40c9c24c82a0c8f7dbad92e46970cf66cf09e3b0460da773ac0b92c5fc3a7fd"
+      },
+      "notes": "Trustees report projections are not used because they are not official figures. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS newsroom fact sheets. Proof task, 2026-12-06: the source differs. Source: 2027 Part B premium $209.40 and deductible $292.00, announced in CMS notice for publication Nov 19, 2026. Quote: \"The standard monthly Part B premium rate for all enrollees for 2027 is $209.40, ... The Part B deductible for 2027 is $292.00 for all Part B beneficiaries.\" (https://public-inspection.federalregister.gov/2026-23601.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "drive.fact_register.part_b_late_enrollment_increase.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Part B late enrollment increase",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "10 percent of the premium for each full 12 months the person could have enrolled but did not",
+      "source": {
+        "citation": "42 U.S.C. 1395r(b); 42 CFR 408.22",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For an individual who enrolls after expiration of his or her initial enrollment period or reenrolls after termination of a coverage period, the standard monthly premium determined under Sec. 408.20 is increased by ten percent for each full twelve months in the periods specified in Secs. 408.24 and 408.25.",
+        "snippetHash": "a246bba50c859cbe2dae786512cb2d8b6d1c75eea7e39e33f8b0588bbc3d090f",
+        "url": "https://www.ecfr.gov/current/title-42/section-408.22",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 490",
+        "versionSha256": "f202213ee6985034b1d95e6ba44896010cb9d2daf2efabb9982234efeef85168"
+      },
+      "notes": "Statutory rate; not indexed. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Social Security Act sec. 1839(b), via Cornell LII."
+    },
+    {
+      "id": "drive.fact_register.part_a_late_enrollment_increase.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Part A late enrollment increase",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "10 percent increase, applied for twice the number of full 12-month periods without enrollment",
+      "source": {
+        "citation": "42 U.S.C. 1395i-2",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "any percent increase effected under section 1395r(b) of this title in an individual's monthly premium ... may not exceed 10 percent ... shall only apply to premiums paid during a period equal to twice the number of months in the full 12-month periods",
+        "snippetHash": "13da33e586c270ca4d45b529130b3202e971dbbbd549ed4e7178163cedffc622",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXVIII-partA-sec1395i-2.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 491",
+        "versionSha256": "d9fd03333460907c6e430cb60986c5d57b8a49acb31aad91bd3dc375f8594ceb"
+      },
+      "notes": "Statutory rate; not indexed. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Social Security Act sec. 1818, via Cornell LII."
+    },
+    {
+      "id": "drive.fact_register.part_b_initial_enrollment_period_and_general_enrollment_period.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Part B initial enrollment period and general enrollment period",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Initial period starts 3 months before the month of eligibility and ends 7 months later; general enrollment January through March",
+      "source": {
+        "citation": "42 U.S.C. 1395p; 42 CFR 407.15",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) The initial enrollment period is the 7-month period that begins 3 months before the month an individual first meets the eligibility requirements of Sec. 407.10 and ends 3 months after that first month of eligibility.",
+        "snippetHash": "8fcd7fc64cc0dd6ebe126f0d6c4eafc9cc25f8ce56b49227c70c99e9370babf1",
+        "url": "https://www.ecfr.gov/current/title-42/section-407.14",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 492",
+        "versionSha256": "975b48aed3385bab6d0dbaa2822c3a9d3c858bb859d4ad679dfc9b9cebb5add5"
+      },
+      "notes": "Statutory periods; not indexed. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Social Security Act sec. 1837; 42 CFR 407.15."
+    },
+    {
+      "id": "drive.fact_register.medicare_immigration_status_requirement_effective_for_current_enrollee.us",
+      "jurisdiction": "US",
+      "program": "Medicare Eligibility and Enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Medicare immigration status requirement, effective for current enrollees",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Section 1899C applies to current enrollees 18 months after July 4, 2025, i.e. January 4, 2027 (computed)",
+      "source": {
+        "citation": "42 U.S.C. 1395mmm; P.L. 119-21 sec. 71201",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "In the case of an individual who is entitled to, or enrolled for, benefits under this title as of the date of the enactment of this section, subsection (a) shall apply beginning on the date that is 18 months after such date of enactment.",
+        "snippetHash": "8af1141134ecfa325209a0eb37cb2a6717c40290123e58d9a178dca4fe34238a",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 493",
+        "versionSha256": "f6733a2338c5bee38646ee7213f2c1b00ecd75aa45b4064c2bc2f2a2ddabaedb"
+      },
+      "notes": "SSA review of current enrollees was due within 1 year of enactment. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Public Law 119-21 (July 4, 2025)."
+    }
+  ]
+}

@@ -2,14 +2,15 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { CASES } from '../src/data/cases.ts';
-import { COMMITTEES, PUBLICATIONS, TALKS } from '../src/data/writing.ts';
+import { PUBLICATIONS, TALKS } from '../src/data/publications.ts';
+import { BOARDS } from '../src/data/boards.ts';
 import { FEATURED_CASE_IDS, HOW_I_LEAD } from '../src/data/home.ts';
 import { EMAIL, META, PORTFOLIO_METADATA } from '../src/data/site.ts';
 import { getClaim } from '@workspace/website-claims';
 
 const home = readFileSync(new URL('../src/pages/home.tsx', import.meta.url), 'utf8');
 const work = readFileSync(new URL('../src/pages/work.tsx', import.meta.url), 'utf8');
-const writing = readFileSync(new URL('../src/pages/writing.tsx', import.meta.url), 'utf8');
+const publications = readFileSync(new URL('../src/pages/publications.tsx', import.meta.url), 'utf8');
 const resume = readFileSync(new URL('../src/pages/resume.tsx', import.meta.url), 'utf8');
 const contact = readFileSync(new URL('../src/pages/contact.tsx', import.meta.url), 'utf8');
 const guide = readFileSync(new URL('../../../docs/website-voice.md', import.meta.url), 'utf8');
@@ -35,10 +36,10 @@ test('portfolio narrative uses first person and keeps the approved positioning',
   for (const id of FEATURED_CASE_IDS) assert.ok(CASES.some((c) => c.id === id), `featured case ${id} exists on Work`);
   assert.doesNotMatch(home, /className="actions stagger"/);
   assert.match(work, /Each example separates what I did from what teams and partners delivered/);
-  assert.match(writing, /Each entry identifies my role/);
+  assert.match(publications, /Each entry identifies my role/);
   // Dec 5, 2026: Graham said "I" was used way too many times. "What I did" heads each list, so its lines start with a verb, the resume convention.
   assert.ok(CASES.every((study) => study.did.every((action) => /^[A-Z][a-z]+ /.test(action) && !/^I /.test(action))));
-  for (const page of ['home', 'work', 'writing', 'resume', 'contact']) {
+  for (const page of ['home', 'work', 'publications', 'resume', 'contact']) {
     assert.match(META[page].description, /\b(?:I|me|my)\b/i, `${page} metadata should describe Graham's work in first person`);
   }
 });
@@ -76,7 +77,7 @@ test('public VITA references distinguish an acknowledgment from webinar hosting'
 
 test('the portfolio page list preserves distinct metadata descriptions', () => {
   const descriptions = Object.values(PORTFOLIO_METADATA.pages).map(({ description }) => description);
-  assert.deepEqual(descriptions, ['home', 'work', 'tools', 'taxCreditsAndBenefitsScreening', 'benefitsByImmigrationStatus', 'medicalExemptionFormChecker', 'plainLanguagePublicBenefitsGlossary', 'articles', 'whereAiTouchesABenefitsCase', 'fiveQuestionsBeforeAnAiTool', 'missingIsNotNo', 'didTheErrorRateMove', 'writing', 'resume', 'contact'].map((page) => META[page].description));
+  assert.deepEqual(descriptions, ['home', 'work', 'tools', 'taxCreditsAndBenefitsScreening', 'benefitsByImmigrationStatus', 'medicalExemptionFormChecker', 'plainLanguagePublicBenefitsGlossary', 'whereAiTouchesABenefitsCase', 'fiveQuestionsBeforeAnAiTool', 'missingIsNotNo', 'didTheErrorRateMove', 'publications', 'resume', 'contact'].map((page) => META[page].description));
   assert.equal(PORTFOLIO_METADATA.notFound.description, META.notFound.description);
 });
 
@@ -97,7 +98,7 @@ test('portfolio shows only the public contact address', () => {
   assert.equal(EMAIL, 'contact@grahamoneill.com');
   assert.equal(resumeData.contact.email, EMAIL);
   const site = readFileSync(new URL('../src/data/site.ts', import.meta.url), 'utf8');
-  for (const [name, source] of Object.entries({ home, work, writing, resume, contact, site, resumeData: JSON.stringify(resumeData) })) {
+  for (const [name, source] of Object.entries({ home, work, publications, resume, contact, site, resumeData: JSON.stringify(resumeData) })) {
     for (const [address] of source.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)) {
       assert.equal(address, EMAIL, `${name} shows ${address}`);
     }
@@ -147,12 +148,12 @@ test('Work lists the case studies most recent first as one plain list', () => {
 
 test('copy uses the owner\'s words for audiences, titles and the network', () => {
   // Owner rules: "agency" or "jurisdiction", never "state" as the general idea; "product teams", not "tech teams".
-  assert.match(contact, /<h2>What I can help with<\/h2>/);
+  assert.match(contact, /<h2>Who I work with<\/h2>/);
   assert.match(contact, /agencies, nonprofits, funders and product teams/);
   const copy = JSON.stringify({ CASES, HOW_I_LEAD, home, work, contact });
   assert.doesNotMatch(copy, /\bstate (?:agencies|benefits office|cash match|approved)|tech teams|state-match|unlocked|charged with/i);
-  const network = COMMITTEES.find(({ title }) => title === 'Taxpayer Opportunity Network');
-  assert.match(network.meta, /Tax Policy Strategist at Prosperity Now, leading the network, 2022 to 2024. Owner and operator since Prosperity Now stepped back from it/);
+  // Dec 6, 2026: the network lives once, in the Prosperity Now role on Resume, and not in the boards list.
+  assert.ok(!BOARDS.some(({ title }) => /Taxpayer Opportunity|Roundtable/.test(title)));
   const yei = CASES.find(({ id }) => id === 'yei');
   assert.match(yei.figure.label, /in federal refunds and \$7\.2 million in prep fees saved/);
   assert.match(HOW_I_LEAD[2].body, /Code for America six years running/);
@@ -168,7 +169,7 @@ test('payment accuracy is one case among many and claims no error-rate result', 
   assert.doesNotMatch(pages, /can't claim|still in progress|another bureau|same call/);
 });
 
-test('Work and Writing keep each figure in the source\'s own wording', () => {
+test('Work and Publications keep each figure in the source\'s own wording', () => {
   // Nov 30, 2026 review: one style per figure; sentences that quote a source use its figure.
   const sunbucks = CASES.find(({ id }) => id === 'sunbucks');
   assert.match(sunbucks.outcome, /delivered texts to 170,700 phone numbers/);
@@ -182,21 +183,42 @@ test('Work and Writing keep each figure in the source\'s own wording', () => {
   assert.match(HOW_I_LEAD[2].body, /Code for America six years running, on GetYourRefund, the IRS Direct File briefing/);
   const lagToLeap = PUBLICATIONS.find(({ title }) => title === 'From Lag to Leap');
   assert.match(lagToLeap.meta, /Tax Policy Strategist at Prosperity Now/);
-  const board = COMMITTEES.find(({ title }) => /Taxpayers First/.test(title));
+  const board = BOARDS.find(({ title }) => /Taxpayers First/.test(title));
   assert.equal(board.meta, 'Member since 2023');
   assert.equal(new URL(board.extra.href).hostname, 'www.ntu.org');
 });
 
-test('Tools lists the Living Policy Manual at its public address and states its limits', () => {
-  // Nov 30, 2026: Graham added his live policy manual to Tools. It opens on its own free host, read-only.
+test('Tools lists the Tax and Benefits Policy Navigator at its public address and states its limits', () => {
+  // Nov 30, 2026: Graham added his live policy system to Tools. It opens on its own free host, read-only.
+  // Dec 5, 2026: Graham renamed it from the Living Policy Manual to the Tax and Benefits Policy System.
+  // Dec 6, 2026: renamed again, to the Tax and Benefits Policy Navigator. Its hosted address keeps the older name.
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
-  assert.match(tools, /const POLICY_MANUAL = 'https:\/\/tax-benefits-policy-system\.onrender\.com';/);
-  assert.match(tools, /testId: 'link-tool-policy-manual-run'/);
+  assert.match(tools, /const POLICY_NAVIGATOR = 'https:\/\/tax-benefits-policy-system\.onrender\.com';/);
+  assert.match(tools, /name: 'Tax and Benefits Policy Navigator',/);
+  assert.match(tools, /action: 'Open the policy navigator',/);
+  assert.match(tools, /testId: 'link-tool-policy-navigator-run'/);
+  // Old links to /tools#tool-policy-system and /tools#tool-policy-manual still land on the renamed row.
+  assert.match(tools, /id: 'tool-policy-navigator',\n\s+formerIds: \['tool-policy-system', 'tool-policy-manual'\],/);
+  assert.match(tools, /tool\.formerIds\?\.map\(\(formerId\) => <span key=\{formerId\} id=\{formerId\} \/>\)/);
   assert.match(tools, /Results are estimates; the agency that runs each program\s+decides\./);
   assert.match(tools, /The public copy is read-only/);
   assert.match(tools, /first visit after a\s+quiet spell can take a moment to load/);
   assert.doesNotMatch(tools, /\bdemos?\b|synthetic|Maryland/i);
   assert.match(META.tools.description, /look up tax and benefit rules with their sources/);
+});
+
+test('Tools lists partner change reporting at its public address and names no JAWN', () => {
+  // Dec 6, 2026: Graham asked to add partner change reporting to both sites ("Add it to both sites").
+  // The app runs on Render; the repository is private, so Tools links the running app and never the repo.
+  const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
+  assert.match(tools, /const PARTNER_REPORTING = 'https:\/\/partner-change-reporting\.onrender\.com';/);
+  assert.match(tools, /name: 'Partner change reporting',/);
+  assert.match(tools, /testId: 'link-tool-partner-change-reporting-run'/);
+  assert.match(tools, /The staff screens need an account/);
+  assert.doesNotMatch(tools, /github\.com\/Nash0984\/partner-change-reporting|vercel\.app/);
+  assert.doesNotMatch(tools, /\bJAWN\b|\btenant\b/i);
+  const blueprint = readFileSync(new URL('../src/pages/notes/where-ai-touches-a-benefits-case.tsx', import.meta.url), 'utf8');
+  assert.match(blueprint, /<li>Report changes and renew: partner change reporting<\/li>/);
 });
 
 test('Tools gives every tool a plain purpose line, and the form checker centers on the least paperwork', () => {

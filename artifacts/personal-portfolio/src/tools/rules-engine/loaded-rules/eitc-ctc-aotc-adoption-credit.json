@@ -1,0 +1,35 @@
+{
+  "$comment": "EITC, CTC, AOTC, adoption credit rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.treasury_proposed_rule_comment_close.us",
+      "jurisdiction": "US",
+      "program": "EITC, CTC, AOTC, adoption credit",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Treasury proposed rule comment close",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "2026-10-05",
+      "source": {
+        "citation": "91 FR 53812",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "DATES: Written or electronic comments must be received by October 5, 2026. A public hearing on this proposed regulation has been scheduled for October 14, 2026.",
+        "snippetHash": "0da42ab4b6869cd310a27d3623ac69b7106d1a1cded74d5edb9dd291997d3826",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 325",
+        "versionSha256": "cbf0ed37a2bf11fda5991a6c96a2dfe36a941ae3a8cf1739e8dcd2b9ed1db040"
+      },
+      "notes": "Hearing of Oct 14, 2026 cancelled at 91 FR 64631. Final rule applicability: taxable years ending on or after final publication date. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Federal Register 2026-16985."
+    }
+  ]
+}

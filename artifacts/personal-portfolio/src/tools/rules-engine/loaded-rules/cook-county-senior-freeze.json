@@ -1,0 +1,320 @@
+{
+  "$comment": "Cook County senior freeze rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_chi_cook_senior_freeze_age",
+      "jurisdiction": "COOK",
+      "program": "Cook County senior freeze",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cook County Senior Freeze - Age Test (35 ILCS 200/15-172(a))",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "ge",
+        "args": [
+          {
+            "fact": "age"
+          },
+          65
+        ]
+      },
+      "inputs": [
+        "fact:age"
+      ],
+      "source": {
+        "citation": "35 ILCS 200/15-172(a)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(c) Beginning in taxable year 1994, a low-income senior citizens assessment freeze homestead exemption is granted for real property that is improved with a permanent structure that is occupied as a residence by an applicant who (i) is 65 years of age or older during the taxable year, (ii) has a household income that does not exceed the maximum income limitation, (iii) is liable for paying real property taxes on the property...",
+        "snippetHash": "f1e86d38552047e675435ad0ab2a7560de6deae98d718eaefebe3e60f4d800d7",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 33 (fr_chi_cook_senior_freeze_age)",
+        "versionSha256": "cd27ec08b1b8c40ef936ea14542a00ae8176c5f2a1b67621c6ceef8a293b63a0"
+      },
+      "notes": "Cook County Senior Freeze Exemption: the applicant must be age 65 or older as of January 1 of the assessment year (age >= 65). The Freeze locks the EAV at the prior Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_chi_cook_senior_freeze_primary_residence",
+      "jurisdiction": "COOK",
+      "program": "Cook County senior freeze",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cook County Senior Freeze - Primary Residence Test (35 ILCS 200/15-172(b))",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "isPrimaryResidence"
+          },
+          true
+        ]
+      },
+      "inputs": [
+        "fact:isPrimaryResidence"
+      ],
+      "source": {
+        "citation": "35 ILCS 200/15-172(b)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "\"Residence\" means the principal dwelling place and appurtenant structures used for residential purposes in this State occupied on January 1 of the taxable year by a household...",
+        "snippetHash": "76402bbd5f10660c96c772462432a5d991c75f8e5ac240b125676e9953a655e6",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 34 (fr_chi_cook_senior_freeze_primary_residence)",
+        "versionSha256": "30818b611252c1349d78fdd4b4f6cbb0065720ac7165366df8738a2b387a31c7"
+      },
+      "notes": "Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_chi_cook_senior_freeze_years",
+      "jurisdiction": "COOK",
+      "program": "Cook County senior freeze",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cook County Senior Freeze - Residency Duration Test (35 ILCS 200/15-172(c))",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "ge",
+        "args": [
+          {
+            "fact": "yearsAtResidence"
+          },
+          1
+        ]
+      },
+      "inputs": [
+        "fact:yearsAtResidence"
+      ],
+      "source": {
+        "citation": "35 ILCS 200/15-172(c)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "\"Base year\" means the taxable year prior to the taxable year for which the applicant first qualifies and applies for the exemption provided that in the prior taxable year the property was improved with a permanent structure that was occupied as a residence by the applicant who was liable for paying real property taxes on the property...",
+        "snippetHash": "7695ec3e0ec73efe5832bcaee66f668c527a44e3b4c5ab7ca48c2c59dc4d5552",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 35 (fr_chi_cook_senior_freeze_years)",
+        "versionSha256": "b94c5b4fd4a435e6cad92d505c74fa54ef2e89aada9f06e93a4cdeb07b73d778"
+      },
+      "notes": "Cook County Senior Freeze Exemption: the applicant must have owned and occupied the property as a primary residence for at least one consecutive year (yearsAtResidence >= 1). First-year owners do not qualify. Integer-math: yearsAtResidence is a whole-number count. 35 ILCS 200/15-172(c). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_chi_cook_senior_freeze_income",
+      "jurisdiction": "COOK",
+      "program": "Cook County senior freeze",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cook County Senior Freeze - Income Limit $65,000 (35 ILCS 200/15-172(d))",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "grossAnnualIncomeCents"
+          },
+          6500000
+        ]
+      },
+      "inputs": [
+        "fact:grossAnnualIncomeCents"
+      ],
+      "source": {
+        "citation": "35 ILCS 200/15-172(d)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(7) for taxable years 2018 and thereafter, $65,000 for all qualified property.",
+        "snippetHash": "ecc091a8affd461d565bccf1df4c66a7cc1cbe622f8ebd223ab65de67bc5bc27",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 36 (fr_chi_cook_senior_freeze_income)",
+        "versionSha256": "89b3279dff8eeb66a3bf25a1b56adca6e714d273898ee88d8fed21e8d5012971"
+      },
+      "notes": "Cook County Senior Freeze Exemption: total gross household income for the prior calendar year must not exceed $65,000 (grossAnnualIncomeCents <= 6500000). This is a fixed statutory dollar cap - not an FPL-based percentage - encoded as 6500000 cents per ADR-006 integer-cent convention. 35 ILCS 200/15-172(d). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_cook_senior_freeze_age_65",
+      "jurisdiction": "COOK",
+      "program": "Cook County senior freeze",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cook County Senior Freeze - Age 65+ Requirement (35 ILCS 200/15-172)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "ge",
+        "args": [
+          {
+            "fact": "applicantAge"
+          },
+          65
+        ]
+      },
+      "inputs": [
+        "fact:applicantAge"
+      ],
+      "source": {
+        "citation": "35 ILCS 200/15-172",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(c) Beginning in taxable year 1994, a low-income senior citizens assessment freeze homestead exemption is granted for real property that is improved with a permanent structure that is occupied as a residence by an applicant who (i) is 65 years of age or older during the taxable year, (ii) has a household income that does not exceed the maximum income limitation, (iii) is liable for paying real property taxes on the property...",
+        "snippetHash": "f1e86d38552047e675435ad0ab2a7560de6deae98d718eaefebe3e60f4d800d7",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 46 (fr_cook_senior_freeze_age_65)",
+        "versionSha256": "2fe828c6345c176754ec474acdd89844cc77c844a5a6f16b5522c2990f180d80"
+      },
+      "notes": "Cook County Senior Freeze Exemption freezes the EAV of a primary residence to prevent property tax increases for qualifying low-income seniors. Age requirement: applicant must be at least 65 years old as of January 1 of the tax year. Both this age axiom (fr_cook_senior_freeze_age_65) and the income cap axiom (fr_cook_senior_freeze_income_cap) must be simultaneously satisfied (SAT). Additional requirements (primary residency, minimum one-year ownership) are verified at the application layer before Z3 invocation. Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    },
+    {
+      "id": "fr_cook_senior_freeze_income_cap",
+      "jurisdiction": "COOK",
+      "program": "Cook County senior freeze",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cook County Senior Freeze - Annual Household Income Cap ($65,000; 35 ILCS 200/15-172)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "annualHouseholdIncomeCents"
+          },
+          6500000
+        ]
+      },
+      "inputs": [
+        "fact:annualHouseholdIncomeCents"
+      ],
+      "source": {
+        "citation": "35 ILCS 200/15-172",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(7) for taxable years 2018 and thereafter, $65,000 for all qualified property.",
+        "snippetHash": "ecc091a8affd461d565bccf1df4c66a7cc1cbe622f8ebd223ab65de67bc5bc27",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 47 (fr_cook_senior_freeze_income_cap)",
+        "versionSha256": "89f1713f7dcff25f7bd956e49830a96dbdf13029345e213ba35ebd10c4d8ecea"
+      },
+      "notes": "Cook County Senior Freeze Exemption income test: annual household income must not exceed $65,000. This is a flat dollar cap, NOT an FPL percentage - encoded in cents per ADR-006 integer-math mandate (6,500,000 cents = $65,000.00). Authority: 35 ILCS 200/15-172. Both this income-cap axiom (fr_cook_senior_freeze_income_cap) and the age axiom (fr_cook_senior_freeze_age_65) must be simultaneously satisfied (SAT). Z3 assertion: annualHouseholdIncomeCents <= 6,500,000 (integer comparison; cents). Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    },
+    {
+      "id": "workbook.hearing_program_config.cook_senior_freeze.hearing_request_window_days.chi",
+      "jurisdiction": "CHI",
+      "program": "Cook County senior freeze",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "COOK_SENIOR_FREEZE hearing: statutoryWindowDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 35,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config, row 7, column statutoryWindowDays (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chicago_hearing_program_config",
+        "locator": "row 7, column statutoryWindowDays",
+        "versionSha256": "eb419d85050ac042e45b2afba6dde273425b25b5b3c3e3be466e7ed3082fa8d5"
+      },
+      "notes": "Workbook source file: seedChiHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.hearing_program_config.cook_senior_freeze.max_continuances.chi",
+      "jurisdiction": "CHI",
+      "program": "Cook County senior freeze",
+      "kind": "parameter",
+      "unit": "count",
+      "status": "active",
+      "title": "COOK_SENIOR_FREEZE hearing: maxContinuances",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 2,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config, row 7, column maxContinuances (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chicago_hearing_program_config",
+        "locator": "row 7, column maxContinuances",
+        "versionSha256": "eb419d85050ac042e45b2afba6dde273425b25b5b3c3e3be466e7ed3082fa8d5"
+      },
+      "notes": "Workbook source file: seedChiHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.hearing_program_config.cook_senior_freeze.separate_decider_required.chi",
+      "jurisdiction": "CHI",
+      "program": "Cook County senior freeze",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "COOK_SENIOR_FREEZE hearing: requireSeparateDecider",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": true,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config, row 7, column requireSeparateDecider (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chicago_hearing_program_config",
+        "locator": "row 7, column requireSeparateDecider",
+        "versionSha256": "eb419d85050ac042e45b2afba6dde273425b25b5b3c3e3be466e7ed3082fa8d5"
+      },
+      "notes": "Workbook source file: seedChiHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ]
+}

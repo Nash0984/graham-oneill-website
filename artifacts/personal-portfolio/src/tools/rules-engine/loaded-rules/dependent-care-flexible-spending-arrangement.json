@@ -1,0 +1,65 @@
+{
+  "$comment": "Dependent Care Flexible Spending Arrangement rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.dependent_care_fsa_exclusion_limit.us",
+      "jurisdiction": "US",
+      "program": "Dependent Care Flexible Spending Arrangement",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Dependent care FSA exclusion limit",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": "$5,000 ($2,500 separate return)",
+      "source": {
+        "citation": "26 U.S.C. 129(a)(2)(A) before P.L. 119-21",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "SEC. 70404. ENHANCEMENT OF THE DEPENDENT CARE ASSISTANCE PROGRAM. (a) In General.--Section 129(a)(2)(A) is amended by striking ``$5,000 ($2,500'' and inserting ``$7,500 ($3,750''. (b) Effective Date.--The amendment made by this section shall apply to taxable years beginning after December 31, 2025.",
+        "snippetHash": "f6def0602f468d7697551424b244ea55864d8da78cc9410f84ca5eaba0ff7491",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 956",
+        "versionSha256": "f730b5af166ce60d3eb2398beb49e0123468f7ff9b97b056a24725810e11a81d"
+      },
+      "notes": "Prior law. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26 annotation."
+    },
+    {
+      "id": "drive.fact_register.dependent_care_fsa_exclusion_limit.us",
+      "jurisdiction": "US",
+      "program": "Dependent Care Flexible Spending Arrangement",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Dependent care FSA exclusion limit",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "$7,500 ($3,750 separate return)",
+      "source": {
+        "citation": "26 U.S.C. 129(a)(2)(A); P.L. 119-21 sec. 70404",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "SEC. 70404. ENHANCEMENT OF THE DEPENDENT CARE ASSISTANCE PROGRAM. (a) In General.--Section 129(a)(2)(A) is amended by striking ``$5,000 ($2,500'' and inserting ``$7,500 ($3,750''. (b) Effective Date.--The amendment made by this section shall apply to taxable years beginning after December 31, 2025.",
+        "snippetHash": "f6def0602f468d7697551424b244ea55864d8da78cc9410f84ca5eaba0ff7491",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 957",
+        "versionSha256": "439ea3abca779f5bb5b46a5824e29b25208919b14cf423b0f991eb67c86ec1a0"
+      },
+      "notes": "Applies to taxable years beginning after Dec. 31, 2025. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26."
+    }
+  ]
+}

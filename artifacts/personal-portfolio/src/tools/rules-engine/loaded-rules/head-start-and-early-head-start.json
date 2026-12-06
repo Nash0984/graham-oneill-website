@@ -1,0 +1,241 @@
+{
+  "$comment": "Head Start and Early Head Start rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.head_start_income_eligibility.us",
+      "jurisdiction": "US",
+      "program": "Head Start and Early Head Start",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Head Start income eligibility",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "At or below 100% of poverty line (categorical: TANF/SSI-type public assistance, homeless, foster care)",
+      "source": {
+        "citation": "45 CFR 1302.12(c)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(c) Eligibility requirements. (1) A pregnant woman or a child is eligible if: (i) The family's income is equal to or below the poverty line; or, (ii) The family is eligible for or, in the absence of child care, would be potentially eligible for public assistance; including TANF child-only payments; or, (iii) The child is homeless, as defined in part 1305; or, (iv) The child is in foster care.",
+        "snippetHash": "c98eeea35e8889b805923eddf07de82c85f4175d6387864f45e9a881786e95ef",
+        "url": "https://www.ecfr.gov/current/title-45/section-1302.12",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1088",
+        "versionSha256": "1612c54cfb380f0922630de9adf3b49900f0e0487d18e67aba66c8a76158897c"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR title 45 part 1302."
+    },
+    {
+      "id": "drive.fact_register.head_start_over_income_allowance.us",
+      "jurisdiction": "US",
+      "program": "Head Start and Early Head Start",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Head Start over-income allowance",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Up to 35% of participants between 100% and 130% of poverty; up to 10% of enrollment others who would benefit",
+      "source": {
+        "citation": "45 CFR 1302.12(c)(2),(d); 42 U.S.C. 9840",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(2) If the family does not meet a criterion under paragraph (c)(1) of this section, a program may enroll a child who would benefit from services, provided that these participants only make up to 10 percent of a program's enrollment ... (d)(1) A program may enroll an additional 35 percent of participants whose families do not meet a criterion described in paragraph (c) of this section and whose incomes are below 130 percent of the poverty line",
+        "snippetHash": "0a0a544e00f978e557c7c5cad0b279f47fef326371c06318db21f74e2746ad4c",
+        "url": "https://www.ecfr.gov/current/title-45/section-1302.12",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1089",
+        "versionSha256": "d85eec783ffd0f20c34774cd85e40a6165427a41dd745b0d31ab66c239489de7"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR title 45 part 1302."
+    },
+    {
+      "id": "drive.fact_register.hhs_poverty_guideline_1_person_48_states_and_dc.us",
+      "jurisdiction": "US",
+      "program": "Head Start and Early Head Start",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "HHS poverty guideline, 1 person (48 states and DC)",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 1596000,
+      "source": {
+        "citation": "91 FR 1797",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2026 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,960",
+        "snippetHash": "28c2ddea2c291e0ab4b4741e86bf56e347a71ad18826a177d075810ecda9e33d",
+        "url": "https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1090",
+        "versionSha256": "55b2fd51ec0f192288279a4e6e16b6346bb19c27a4a4518220d7897cfb91ab26"
+      },
+      "notes": "Effective 2026-01-13. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 91 FR 1797 (HHS Poverty Guidelines 2026)."
+    },
+    {
+      "id": "drive.fact_register.hhs_poverty_guideline_family_of_4_48_states_and_dc.us",
+      "jurisdiction": "US",
+      "program": "Head Start and Early Head Start",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "HHS poverty guideline, family of 4 (48 states and DC)",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 3300000,
+      "source": {
+        "citation": "91 FR 1797",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2026 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 4 ... 33,000",
+        "snippetHash": "dd65636f05ac259381ef806a1a23c8552779da76bbaeaaf52dbdee080a2351fe",
+        "url": "https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1091",
+        "versionSha256": "531f0ae8faa2b4c464f7e703d9731f37d65ae45997c5c9568b43fa5f4aefd5cf"
+      },
+      "notes": "100% line for a family of four. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 91 FR 1797 (HHS Poverty Guidelines 2026)."
+    },
+    {
+      "id": "drive.fact_register.hhs_poverty_guideline_each_additional_person_48_states_and_dc.us",
+      "jurisdiction": "US",
+      "program": "Head Start and Early Head Start",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "HHS poverty guideline, each additional person (48 states and DC)",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 568000,
+      "source": {
+        "citation": "91 FR 1797",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For families/households with more than 8 persons, add $5,680 for each additional person.",
+        "snippetHash": "b9aa36b7070b4557d419dc327ab7dc4a18e28465df8cb542564292b0403e88c6",
+        "url": "https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1092",
+        "versionSha256": "ddaaa0e35552717b00d0f34a011d8b28685024e86715c6a9da25e29cd81812ae"
+      },
+      "notes": "Family of eight is $55,720. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 91 FR 1797 (HHS Poverty Guidelines 2026)."
+    },
+    {
+      "id": "drive.fact_register.head_start_130_of_poverty_income_family_of_4_derived.us",
+      "jurisdiction": "US",
+      "program": "Head Start and Early Head Start",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Head Start 130% of poverty income, family of 4 (derived)",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 4290000,
+      "source": {
+        "citation": "45 CFR 1302.12(d); 91 FR 1797",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1093",
+        "versionSha256": "db3f46b893057c565f715a635b0dccbe402039e8d7e3674596cf98878c74b847"
+      },
+      "notes": "Computed as 1.3 x $33,000. Alaska and Hawaii use higher guidelines (not recorded). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 91 FR 1797 (HHS Poverty Guidelines 2026). Proof task, 2026-12-06: supports, quoting \"4 ... 33,000 [2026 poverty guideline, 48 states and DC] ... 45 CFR 1302.12(d)(1): whose incomes are below 130 percent of the poverty line\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "drive.fact_register.head_start_classified_as_federal_public_benefit_hhs_prwora_notice.us",
+      "jurisdiction": "US",
+      "program": "Head Start and Early Head Start",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Head Start classified as federal public benefit (HHS PRWORA notice)",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Yes, per HHS interpretation effective 2025-07-14 (item 33)",
+      "source": {
+        "citation": "90 FR 31232",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "HHS now identifies the following additional HHS programs as providing \"Federal public benefit[s]\": (32) Title X Family Planning Program; (33) Head Start; ... this interpretation is effective immediately.",
+        "snippetHash": "793a8bce4306ca1ddd6760ae098a3762851360b9c3d5c7bed2da8d23ed0b652c",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-14/html/2025-13118.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1094",
+        "versionSha256": "1548c0362772a2d11d192f87669634591a5bfdf97ef09cc961f6faba67ecd75a"
+      },
+      "notes": "Challenged in W.D. Wash. 2:25-cv-00781 and D.R.I. 1:25-cv-00196; outcome not confirmed. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Federal Register notice."
+    },
+    {
+      "id": "drive.fact_register.head_start_performance_standards_rewrite.us",
+      "jurisdiction": "US",
+      "program": "Head Start and Early Head Start",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Head Start Performance Standards rewrite",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "NPRM published 2026-08-07; comments closed 2026-10-06",
+      "source": {
+        "citation": "91 FR 51248",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Please submit comments on this NPRM by October 6, 2026.",
+        "snippetHash": "af9ef8ca29a2e177f0d044942de26aa6872dc7f212cc712cbc3db5b2b73ba93c",
+        "url": "https://www.federalregister.gov/d/2026-16134",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1095",
+        "versionSha256": "9b4d936cfc8f3c2d1fe544db79fdb95a5d931b6926d19d829f0ddc86e66dfef0"
+      },
+      "notes": "No final rule found as of 2026-10-25. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Federal Register NPRM."
+    }
+  ]
+}

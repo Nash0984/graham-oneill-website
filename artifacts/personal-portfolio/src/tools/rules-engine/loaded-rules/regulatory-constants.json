@@ -1,0 +1,512 @@
+{
+  "$comment": "Regulatory constants rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "workbook.constants.alaska_fpl_multiplier.us",
+      "jurisdiction": "US",
+      "program": "Regulatory constants",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "ALASKA_FPL_MULTIPLIER",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1.25,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 14 (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2026 Poverty Guidelines for Alaska ... 1 ... $19,950 ... For families/households with more than 8 persons, add $7,100 for each additional person.",
+        "snippetHash": "95dcf51a6da28e29779a000ef60dd6b588eb78d458fece74562572cadbe4b287",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 14",
+        "versionSha256": "8e4158615b8ec1428d7bff8a6ff11d8ce745a746b559f1d5db9f3a06c88767dd"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.hawaii_fpl_multiplier.us",
+      "jurisdiction": "US",
+      "program": "Regulatory constants",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "HAWAII_FPL_MULTIPLIER",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1.15,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 15 (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2026 Poverty Guidelines for Hawaii ... 1 ... $18,360 ... For families/households with more than 8 persons, add $6,530 for each additional person.",
+        "snippetHash": "b03e5f91a72b8db8f16cfe42aaa223e24a67239e455aa99b9fb823ca096f0285",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 15",
+        "versionSha256": "baf469bdf88731985596ac1f1d4136e276f0d0fefa6a8d90e7b06e9a39368f39"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.statutory_hierarchy_levels.us",
+      "jurisdiction": "US",
+      "program": "Regulatory constants",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "STATUTORY_HIERARCHY_LEVELS",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "['federal', 'state', 'local']",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 16 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 16",
+        "versionSha256": "4037991c9fafe2947c095bca7f004eebea7bd3d2fbfa277704034c70d09e2957"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.income_discrepancy_tolerance_percent.us",
+      "jurisdiction": "US",
+      "program": "Regulatory constants",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "INCOME_DISCREPANCY_TOLERANCE_PERCENT",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 10,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 17 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 17",
+        "versionSha256": "b5ab45d0ff5224fda78a5425307d26b1783b409389181c8ab93a0f885982ec00"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.income_discrepancy_tolerance_absolute.us",
+      "jurisdiction": "US",
+      "program": "Regulatory constants",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "INCOME_DISCREPANCY_TOLERANCE_ABSOLUTE",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 50,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 18 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 18",
+        "versionSha256": "647755141e67908046909b417b873bf07aae4377bf719c0131eba8c3560ee345"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.policy_engine_variance_tolerance_percent.us",
+      "jurisdiction": "US",
+      "program": "Regulatory constants",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "POLICY_ENGINE_VARIANCE_TOLERANCE_PERCENT",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 2,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 19 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 19",
+        "versionSha256": "faca23b610242cc70e53e15c66f892e1574c17d3c18946a2a1383f4d1f77cdfa"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.current_fiscal_year.us",
+      "jurisdiction": "US",
+      "program": "Regulatory constants",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "CURRENT_FISCAL_YEAR",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 2026,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 58 (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The fiscal year of the Treasury begins on October 1 of each year and ends on September 30 of the following year.",
+        "snippetHash": "80407872e1c693f38f1bbc78557c5729c3b9b506a495d45f60319b2f26995c38",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title31/html/USCODE-2023-title31-subtitleII-chap11-sec1102.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 58",
+        "versionSha256": "705c0b5cada9f006c3396f173cf7d6d58f2a78185dbd1149a3b667d6ef49e3b6"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.fiscal_year_start_month.us",
+      "jurisdiction": "US",
+      "program": "Regulatory constants",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "FISCAL_YEAR_START_MONTH",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 10,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 59 (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The fiscal year of the Treasury begins on October 1 of each year and ends on September 30 of the following year.",
+        "snippetHash": "80407872e1c693f38f1bbc78557c5729c3b9b506a495d45f60319b2f26995c38",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title31/html/USCODE-2023-title31-subtitleII-chap11-sec1102.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 59",
+        "versionSha256": "4a184e81dcecb54e224845265be8415d4b2058977970b8ee70cffb7690441c96"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.current_tax_year.us",
+      "jurisdiction": "US",
+      "program": "Regulatory constants",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "CURRENT_TAX_YEAR",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 2025,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 60 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 60",
+        "versionSha256": "004844ff1ccaecb10ac5aec044205bc7245696d7339622620b2aa6a7d60a076a"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.federal_program_decision_windows.us",
+      "jurisdiction": "US",
+      "program": "Regulatory constants",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "FEDERAL_PROGRAM_DECISION_WINDOWS",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "[ { programCode: 'SNAP', decisionDays: SNAP_DECISION_WINDOW_DAYS, legalCitation: SNAP_DECISION_CITATION, }, { programCode: 'MEDICAID', decisionDays: MEDICAID_DECISION_WINDOW_DAYS, legalCitation: MEDICAID_DECISION_CITATION, }, { programCode: 'SSI', decisionDays: SSI_DECISION_WINDOW_DAYS, legalCitation: SSI_DECISION_CITATION, }, ]",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 71 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 71",
+        "versionSha256": "cb69051214d037194976bbd9ba4d7c03a5596b07f2b57b3ed72c865fcf26d364"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.tax_table_year.us",
+      "jurisdiction": "US",
+      "program": "Regulatory constants",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "TAX_TABLE_YEAR",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 2025,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 75 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 75",
+        "versionSha256": "f608eb99c6da6ff5f2c3d121c813198824db3cb8f24eabe051f6171f1d70c8b3"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.tax_table_source.us",
+      "jurisdiction": "US",
+      "program": "Regulatory constants",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "TAX_TABLE_SOURCE",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "'IRS Rev. Proc. 2024-61 (TY2025)'",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 76 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 76",
+        "versionSha256": "4951638c2d3c077eb20f8103d20744522bdf9daef066caf198df8289c25088df"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Rev. Proc. 2024-40 sets the TY2025 tax tables. Quote: \"This revenue procedure sets forth inflation-adjusted items for 2025 for various Code provisions as in effect on October 22, 2024.\" (https://www.irs.gov/pub/irs-drop/rp-24-40.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.constants.supported_state_tax_years.us",
+      "jurisdiction": "US",
+      "program": "Regulatory constants",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "SUPPORTED_STATE_TAX_YEARS",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": [
+        2023,
+        2024,
+        2025
+      ],
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 77 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 77",
+        "versionSha256": "fff6fe0aa3054dfe0632dd6a0fae1cfd2711dfee3eca93ccb506726a0872c29d"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.obbba_abawd_age_floor.us",
+      "jurisdiction": "US",
+      "program": "Regulatory constants",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "OBBBA_ABAWD_AGE_FLOOR",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 17,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 78 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbABAWDexceptionsImplementation-revised.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 78",
+        "versionSha256": "59e929047e16e63d25103a097c8c057180ea922be4de6283ecca3e3a97a910c8"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 18 (exception for those under 18). Quote: \"The OBBB increases the age of those subject to the time limit to age 64. Therefore, individuals aged 18 to 64 are now subject to the time limit, unless they meet another exception.\" (https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbABAWDexceptionsImplementation-revised.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.constants.obbba_abawd_age_ceiling.us",
+      "jurisdiction": "US",
+      "program": "Regulatory constants",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "OBBBA_ABAWD_AGE_CEILING",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 64,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 79 (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The OBBB increases the age of those subject to the time limit to age 64. Therefore, individuals aged 18 to 64 are now subject to the time limit, unless they meet another exception.",
+        "snippetHash": "095facb40b814ee94fcbbd6166fe06ea2dcc7ec0460a06b3011d9479778ffc5d",
+        "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbABAWDexceptionsImplementation-revised.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 79",
+        "versionSha256": "76751dfc937a6ad83b4c209bd703bf02d39b5a3b91f332901bb34060e08c5356"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.obbba_abawd_citation.us",
+      "jurisdiction": "US",
+      "program": "Regulatory constants",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "OBBBA_ABAWD_CITATION",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "'P.L. 119-21 Sec. 2001; 7 CFR Sec. 273.24 (as amended); USDA FNS Implementation Memorandum (July 2025)'",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 80 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 80",
+        "versionSha256": "b7ef5eb584f647a86db9869a3cd49e11e4c47cb32718b30e1bbc92f107d4b159"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: P.L. 119-21 Sec. 10102; FNS implementation memo dated October 3, 2025 (revised). Quote: \"SEC. 10102. MODIFICATIONS TO SNAP WORK REQUIREMENTS FOR ABLE-BODIED ADULTS. (a) Exceptions.--Section 6(o) of the Food and Nutrition Act of 2008 (7 U.S.C. 2015(o)) is amended by striking paragraph (3)...\" (https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.constants.obbba_abawd_hours_per_month.us",
+      "jurisdiction": "US",
+      "program": "Regulatory constants",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "OBBBA_ABAWD_HOURS_PER_MONTH",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 80,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 81 (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(i) Working 20 hours per week, averaged monthly; for purposes of this provision, 20 hours a week averaged monthly means 80 hours a month;",
+        "snippetHash": "d3c4ce0361a32a76ce60ea6b456c1d8316497ce46e869c6f8027798396c05a51",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.24#p-273.24(a)(1)(i)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 81",
+        "versionSha256": "df5b20f61d377205b1ce6fe958b77e9a98c4c30236b6005d6d9add311dbe1471"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.obbba_snap_exemptions.us",
+      "jurisdiction": "US",
+      "program": "Regulatory constants",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "OBBBA_SNAP_EXEMPTIONS",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "[ 'Medically frail or have a disability', 'Pregnant or recently postpartum', 'Caring for a child under 14', 'American Indian, Alaska Native, or tribal member', 'Veteran of the U.S. armed forces', 'Experiencing homelessness', 'Recently aging out of foster care', ]",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 82 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbABAWDexceptionsImplementation-revised.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 82",
+        "versionSha256": "89ab40ef3b384d53c89b20cb46a116d86a26d1870fab29290ff9f46aeccf5ac7"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Exceptions are: under 18 or over 64; medically unfit for work; responsible for child under 14; exempt under 6(d)(2); pregnant; Indian, Urban Indian or California Indian. Veteran, homeless and foster-youth exceptions were removed.. Quote: \"The OBBB removes the temporary exceptions for the following populations, which were added by the Fiscal Responsibility Act of 2023 (FRA): 1. Homeless individuals; 2. Veterans; and 3. Individuals aged 24 or younger and in foster care on their 18th birthday...\" (https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbABAWDexceptionsImplementation-revised.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.constants.application_max_household_size.us",
+      "jurisdiction": "US",
+      "program": "Regulatory constants",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "APPLICATION_MAX_HOUSEHOLD_SIZE",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 20,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 92 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 92",
+        "versionSha256": "ef1f32862fe970299ea2533b9a905a6b916ca91aef9ba26a21313e02e7f04b4e"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ]
+}

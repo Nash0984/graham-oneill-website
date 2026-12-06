@@ -1,0 +1,187 @@
+{
+  "$comment": "Philadelphia Utility Emergency Services Fund rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_phl_uesf_income_175fpl",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia Utility Emergency Services Fund",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "PHL UESF - 175% FPL Income Test OR Categorical Eligibility (UESF Operating Agreement; 52 Pa. Code Sec. 56)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "fact": "receivesSnapTanfSsi"
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  100,
+                  {
+                    "fact": "grossMonthlyIncomeCents"
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  175,
+                  {
+                    "fact": "fplMonthlyCents"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:fplMonthlyCents",
+        "fact:grossMonthlyIncomeCents",
+        "fact:receivesSnapTanfSsi"
+      ],
+      "source": {
+        "citation": "UESF Operating Agreement (PECO/PGW/PURA); 52 Pa. Code Sec. 56.1 et seq.",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://uesfacts.org/our-programs/utility-grant-program/"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 323 (fr_phl_uesf_income_175fpl)",
+        "versionSha256": "7ae4905f199f050106b1b0d4e70bf5d4c869594cb399e61336941e65c2b70412"
+      },
+      "notes": "Utility Emergency Services Fund (UESF): household is income-eligible if gross monthly income does not exceed 175% of the federal poverty level, OR if the household is categorically eligible via receipt of SNAP, TANF, or SSI (receivesSnapTanfSsi = true). Z3 disjunction: (or receivesSnapTanfSsi (<= (* 100 grossMonthlyIncomeCents) (* 175 fplMonthlyCents))). Cross-multiplication form (ADR-006) used for the income branch. UESF is administered under the PECO/PGW/PURA operating agreement; 52 Pa. Code Sec. 56.1 governs the utility shutoff protections underpinning the program. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 150% FPL for PECO grants, 300% FPL for PWD grants; no SNAP/TANF/SSI categorical path stated. Quote: \"To be eligible for a utility grant, your total household income must be at or below 150% percent for Peco assistance and 300% percent of the current federal poverty guidelines for PWD assistance.\" (https://uesfacts.org/our-programs/utility-grant-program/). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "fr_phl_uesf_shutoff_emergency",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia Utility Emergency Services Fund",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "PHL UESF - Utility Shutoff Emergency Pre-condition (UESF Agreement; 52 Pa. Code Sec. 56)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "fact": "hasShutoffNotice"
+          },
+          {
+            "fact": "utilityServiceTerminated"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:hasShutoffNotice",
+        "fact:utilityServiceTerminated"
+      ],
+      "source": {
+        "citation": "UESF Operating Agreement; 52 Pa. Code Sec. 56.81",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://uesfacts.org/our-programs/utility-grant-program/"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 324 (fr_phl_uesf_shutoff_emergency)",
+        "versionSha256": "3595e91d471b97286cd5e6b672e0148d9115fbca8fc385850c18401f418fa75f"
+      },
+      "notes": "UESF requires a documented imminent shutoff threat or existing service termination. Z3 disjunction: (or hasShutoffNotice utilityServiceTerminated). The boolean variables represent a shutoff notice on file from the utility (hasShutoffNotice) or an already- terminated service account (utilityServiceTerminated). UESF grants are limited to once per 12-month period per household. 52 Pa. Code Sec. 56.81 governs the shutoff procedure. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: PECO: termination notice or off service. Water: termination notice or $75 or more behind. Repeat limit: 24 months for water, 12 months for PECO. Quote: \"Have a notice of termination or be off service for PECO. Have a notice of termination or be behind $75 or more. ... Have not received a UGP grant in the past 24 months for water and 12 months for Peco.\" (https://uesfacts.org/our-programs/utility-grant-program/). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "ontology.phl_uesf_income_shutoff",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia Utility Emergency Services Fund",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "UESF provides one-time emergency grants to Philadelphia households facing utility shutoff or service termination. Household gross income must not exceed 175% FPL. Household must face a documented immi",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "or",
+                    "args": [
+                      {
+                        "op": "le",
+                        "args": [
+                          {
+                            "fact": "gross_income_cents"
+                          },
+                          {
+                            "fact": "fpl_175_pct_cents"
+                          }
+                        ]
+                      },
+                      {
+                        "fact": "receives_snap_tanf_ssi"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "or",
+                    "args": [
+                      {
+                        "fact": "has_shutoff_notice"
+                      },
+                      {
+                        "fact": "utility_service_terminated"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "phl_uesf_eligible"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:fpl_175_pct_cents",
+        "fact:gross_income_cents",
+        "fact:has_shutoff_notice",
+        "fact:phl_uesf_eligible",
+        "fact:receives_snap_tanf_ssi",
+        "fact:utility_service_terminated"
+      ],
+      "source": {
+        "citation": "UESF Operating Agreement (PECO/PGW/PURA); 52 Pa. Code Sec. 56.1 et seq.; 42 U.S.C. Sec. 8624 (LIHEAP - UESF administered as a sub-fund)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://uesfacts.org/our-programs/utility-grant-program"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+        "locator": "row 206 (phl_uesf_income_shutoff)",
+        "versionSha256": "49e8f94d0ad907737ec70600af167cf87e0d1c3d9b00aeb7852b8e9a4a605f9c"
+      },
+      "notes": "UESF provides one-time emergency grants to Philadelphia households facing utility shutoff or service termination. Household gross income must not exceed 175% FPL. Household must face a documented imminent shutoff threat or have service already terminated. Grants are limited to once per 12-month period per household. Income test uses the same LIHEAP categorical eligibility pathway (55 Pa. Code Sec. 153.44): households receiving SNAP, TANF, or SSI are categorically eligible. Decides: phl_uesf_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 150% FPL for PECO grants, 300% FPL for PWD grants; PECO MEAF 200% FPL. Quote: \"To be eligible for a utility grant, your total household income must be at or below 150% percent for Peco assistance and 300% percent of the current federal poverty guidelines for PWD assistance.\" (https://uesfacts.org/our-programs/utility-grant-program). Value left as loaded until Graham decides."
+    }
+  ]
+}

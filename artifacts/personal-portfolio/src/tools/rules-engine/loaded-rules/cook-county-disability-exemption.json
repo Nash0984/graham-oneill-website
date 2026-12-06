@@ -1,0 +1,203 @@
+{
+  "$comment": "Cook County disability exemption rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_chi_cook_disability_exemption_owner_occupied",
+      "jurisdiction": "COOK",
+      "program": "Cook County disability exemption",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cook County Disability Exemption - Owner-Occupancy Test (35 ILCS 200/15-168(a))",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "isOwnerOccupied"
+          },
+          true
+        ]
+      },
+      "inputs": [
+        "fact:isOwnerOccupied"
+      ],
+      "source": {
+        "citation": "35 ILCS 200/15-168(a)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The person with a disability shall receive the homestead exemption upon meeting the following requirements: (1) The property must be occupied as the primary residence by the person with a disability. (2) The person with a disability must be liable for paying the real estate taxes on the property. (3) The person with a disability must be an owner of record of the property or have a legal or equitable interest in the property as evidenced by a written instrument.",
+        "snippetHash": "d9ce90ea4047c2d94ebe132ccc6054a417fe7f7897ef76eaaa725ecb3fd423cd",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-168",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 37 (fr_chi_cook_disability_exemption_owner_occupied)",
+        "versionSha256": "a6d4169881e98b6fdf951439ae037a7ab7be32b65a70cff3c3cc2ca7c349fbeb"
+      },
+      "notes": "Cook County Person with Disabilities Exemption: the property must be owner-occupied by the applicant (isOwnerOccupied = true). This exemption reduces the EAV by $2,000. The owner must reside in the property; landlord-owned rental properties do not qualify. 35 ILCS 200/15-168(a). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_chi_cook_disability_exemption_primary_residence",
+      "jurisdiction": "COOK",
+      "program": "Cook County disability exemption",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cook County Disability Exemption - Primary Residence Test (35 ILCS 200/15-168(b))",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "isPrimaryResidence"
+          },
+          true
+        ]
+      },
+      "inputs": [
+        "fact:isPrimaryResidence"
+      ],
+      "source": {
+        "citation": "35 ILCS 200/15-168(b)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The person with a disability shall receive the homestead exemption upon meeting the following requirements: (1) The property must be occupied as the primary residence by the person with a disability. (2) The person with a disability must be liable for paying the real estate taxes on the property. (3) The person with a disability must be an owner of record of the property or have a legal or equitable interest in the property as evidenced by a written instrument.",
+        "snippetHash": "d9ce90ea4047c2d94ebe132ccc6054a417fe7f7897ef76eaaa725ecb3fd423cd",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-168",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 38 (fr_chi_cook_disability_exemption_primary_residence)",
+        "versionSha256": "d542d6892acbb41bc2888a0c33c839fd71b7be1b48b5e3b41eea5ab0343649f1"
+      },
+      "notes": "Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_cook_disability_exemption_eligibility",
+      "jurisdiction": "COOK",
+      "program": "Cook County disability exemption",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cook County Person with Disabilities Exemption - Qualifying Disability and Primary-Residence Test (35 ILCS 200/15-168)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "hasQualifyingDisability"
+          },
+          {
+            "fact": "isPrimaryResidence"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:hasQualifyingDisability",
+        "fact:isPrimaryResidence"
+      ],
+      "source": {
+        "citation": "35 ILCS 200/15-168",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The person with a disability shall receive the homestead exemption upon meeting the following requirements: (1) The property must be occupied as the primary residence by the person with a disability. (2) The person with a disability must be liable for paying the real estate taxes on the property. (3) The person with a disability must be an owner of record of the property or have a legal or equitable interest in the property as evidenced by a written instrument.",
+        "snippetHash": "d9ce90ea4047c2d94ebe132ccc6054a417fe7f7897ef76eaaa725ecb3fd423cd",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-168",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 48 (fr_cook_disability_exemption_eligibility)",
+        "versionSha256": "da452c14de8f13e929ca668a2c169ec96a000a5967186eeab80a77f10b14dac5"
+      },
+      "notes": "Cook County Person with Disabilities Exemption reduces the EAV of a primary residence by $2,000 for homeowners with a qualifying disability as defined under 35 ILCS 200/15-168. Eligibility requires both: (1) applicant has a qualifying disability (documented via SSA disability award letter, VA disability rating, or physician certification per 35 ILCS 200/15-168), and (2) the property is the Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    },
+    {
+      "id": "workbook.hearing_program_config.cook_disability_exemption.hearing_request_window_days.chi",
+      "jurisdiction": "CHI",
+      "program": "Cook County disability exemption",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "COOK_DISABILITY_EXEMPTION hearing: statutoryWindowDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 35,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config, row 8, column statutoryWindowDays (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chicago_hearing_program_config",
+        "locator": "row 8, column statutoryWindowDays",
+        "versionSha256": "39e7621d25d110296867fa09edc75824bb8ef381ad6dfefe9ec14e2e0daaedfc"
+      },
+      "notes": "Workbook source file: seedChiHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.hearing_program_config.cook_disability_exemption.max_continuances.chi",
+      "jurisdiction": "CHI",
+      "program": "Cook County disability exemption",
+      "kind": "parameter",
+      "unit": "count",
+      "status": "active",
+      "title": "COOK_DISABILITY_EXEMPTION hearing: maxContinuances",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 2,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config, row 8, column maxContinuances (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chicago_hearing_program_config",
+        "locator": "row 8, column maxContinuances",
+        "versionSha256": "39e7621d25d110296867fa09edc75824bb8ef381ad6dfefe9ec14e2e0daaedfc"
+      },
+      "notes": "Workbook source file: seedChiHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.hearing_program_config.cook_disability_exemption.separate_decider_required.chi",
+      "jurisdiction": "CHI",
+      "program": "Cook County disability exemption",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "COOK_DISABILITY_EXEMPTION hearing: requireSeparateDecider",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": true,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config, row 8, column requireSeparateDecider (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chicago_hearing_program_config",
+        "locator": "row 8, column requireSeparateDecider",
+        "versionSha256": "39e7621d25d110296867fa09edc75824bb8ef381ad6dfefe9ec14e2e0daaedfc"
+      },
+      "notes": "Workbook source file: seedChiHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$comment": "Federal agency AI use rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.omb_m_25_21_high_impact_ai_practices_due.us",
+      "jurisdiction": "US",
+      "program": "Federal agency AI use",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "OMB M-25-21 high-impact AI practices due",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": "2026-04-03 (365 days after 2025-04-03, computed)",
+      "source": {
+        "citation": "OMB M-25-21 sec. 4",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Each Agency * Implement the minimum risk management practices for high-impact uses of AI. 4(a)(i) ... 365 days",
+        "snippetHash": "e3a17c6b93def7dd79b084ad6b771c3f3f78e6d22a69090a5a488b83a651c64e",
+        "url": "https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 337",
+        "versionSha256": "e74965fe5fa9f10e70142b251ca696602dc60028793d1f9ab50215ffac8781a2"
+      },
+      "notes": "Applies to Federal agencies. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: OMB memorandum."
+    }
+  ]
+}

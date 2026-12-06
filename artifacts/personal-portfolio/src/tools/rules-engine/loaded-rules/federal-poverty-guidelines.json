@@ -1,0 +1,1048 @@
+{
+  "$comment": "Federal poverty guidelines rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "workbook.constants.fpl_2025_base_amounts.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "FPL_2025_BASE_AMOUNTS",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": [
+        15650,
+        21150,
+        26650,
+        32150,
+        37650,
+        43150,
+        48650,
+        54150
+      ],
+      "source": {
+        "citation": "HHS poverty guidelines 2025, 90 FR 5917 (2025-01-17), 48 contiguous States and DC",
+        "snippet": "| 1 | $15,650 |",
+        "snippetHash": "394a82aba5f617fd5879fa7680e468a1ac76096e2f61fc86443b94576a5385cc",
+        "url": "https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 2",
+        "versionSha256": "1f8d9f8ac1a25317cee5c4ee40c0a6e3f34b4ee3ca33c9afee7a6e79301be064"
+      },
+      "notes": "Changed to the official 2025 poverty guideline figure (official yearly figures 2026-12-06); the workbook row had [15060, 20440, 25820, 31200, 36580, 41960, 47340, 52720]. Graham approved this on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 2025 guidelines: [15650, 21150, 26650, 32150, 37650, 43150, 48650, 54150]. Quote: \"2025 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,650 2 ... 21,150 3 ... 26,650 4 ... 32,150 5 ... 37,650 6 ... 43,150 7 ... 48,650 8 ... 54,150\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.constants.fpl_2025_additional_person.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "FPL_2025_ADDITIONAL_PERSON",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 5500,
+      "source": {
+        "citation": "HHS poverty guidelines 2025, 90 FR 5917 (2025-01-17), 48 contiguous States and DC",
+        "snippet": "For families/households with more than 8 persons, add $5,500 for each additional person.",
+        "snippetHash": "7870873aa609bb00b81344c72040689b06d316c5d2d089c5a00ee93c41f530c7",
+        "url": "https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 3",
+        "versionSha256": "5793ab85e7d7b0620a81e45408c7ce268543a2c22b854e9bb97decaaacb9dafb"
+      },
+      "notes": "Changed to the official 2025 poverty guideline figure (official yearly figures 2026-12-06); the workbook row had 5380. Graham approved this on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $5,500 (2025); $5,380 is the 2024 figure. Quote: \"For families/households with more than 8 persons, add $5,500 for each additional person.\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.constants.fpl_citation.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "FPL_CITATION",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "'89 FR 2961 (Jan 17, 2024) - Annual Update of HHS Poverty Guidelines'",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 4 (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "[Federal Register Volume 89, Number 11 (Wednesday, January 17, 2024)] [Notices] [Pages 2961-2963] ... Annual Update of the HHS Poverty Guidelines",
+        "snippetHash": "a92482d9de8ae7875b2a48793ae993324bc42f80683f9d56ee034f90b2d46025",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-01-17/html/2024-00796.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 4",
+        "versionSha256": "5becdac70ba5f9b0b71dc444a6c3f2eb04e6d179214fc05289cd131816a9bb25"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.fpl_effective_date.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "FPL_EFFECTIVE_DATE",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "'2024-01-17'",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 5 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-01-17/html/2024-00796.htm"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 5",
+        "versionSha256": "a9a611d6dc87ded5f5888af373c84dc06c20b89081a21854aae596a4ca044423"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: January 11, 2024 (applicable date); January 17, 2024 is the publication date. Quote: \"DATES: Applicable Date: January 11, 2024 unless an office administering a program using the guidelines specifies a different applicable date for that particular program.\" (https://www.govinfo.gov/content/pkg/FR-2024-01-17/html/2024-00796.htm). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.constants.fpl_cy2025_base_amounts.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "FPL_CY2025_BASE_AMOUNTS",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": [
+        15650,
+        21150,
+        26650,
+        32150,
+        37650,
+        43150,
+        48650,
+        54150
+      ],
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 6 (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2025 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,650 2 ... 21,150 3 ... 26,650 4 ... 32,150 5 ... 37,650 6 ... 43,150 7 ... 48,650 8 ... 54,150",
+        "snippetHash": "4f1123f59096275e0a295970041463167447f3dd7f3e06086ebb6e727bfa4bdc",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 6",
+        "versionSha256": "ee9bb809006a18accd7ba31e4a007a77cda34bf7b201c5f6d5db37f74407a91f"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.fpl_cy2025_additional_person.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "FPL_CY2025_ADDITIONAL_PERSON",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 5500,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 7 (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For families/households with more than 8 persons, add $5,500 for each additional person.",
+        "snippetHash": "7870873aa609bb00b81344c72040689b06d316c5d2d089c5a00ee93c41f530c7",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 7",
+        "versionSha256": "3be49dc3bf66101a87c80199f61d3d9520a782ba900abf69c2256ba43c9cb6ea"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.fpl_cy2025_citation.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "FPL_CY2025_CITATION",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "90 FR 5917 (Jan 17, 2025) - Annual Update of HHS Poverty Guidelines",
+      "source": {
+        "citation": "HHS poverty guidelines 2025, 90 FR 5917 (2025-01-17), 48 contiguous States and DC",
+        "snippet": "DATES: January 15, 2025 unless an office administering a program using the guidelines specifies a different effective date for that particular program.",
+        "snippetHash": "cd121442abb3421eeb335b6bff9216b31859880a2363c46dfa91fb9450642328",
+        "url": "https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 8",
+        "versionSha256": "b23b0c54d8f18227e54dddbc8c6fd21e6bd7659546169a017d8e8501624aa048"
+      },
+      "notes": "Changed to the official 2025 poverty guideline figure (official yearly figures 2026-12-06); the workbook row had '90 FR 8824 (Jan 31, 2025) - Annual Update of HHS Poverty Guidelines'. Graham approved this on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 90 FR 5917 (Jan. 17, 2025). Quote: \"[Federal Register Volume 90, Number 11 (Friday, January 17, 2025)] [Notices] [Pages 5917-5918] ... Annual Update of the HHS Poverty Guidelines\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.constants.fpl_cy2025_effective_date.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "FPL_CY2025_EFFECTIVE_DATE",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "'2025-01-31'",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 9 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 9",
+        "versionSha256": "96788f962c8e43870cc344574d5a8501d292ac1cd8dddb5e52130923a7462359"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: January 15, 2025 (unless a program sets its own date). Quote: \"DATES: January 15, 2025 unless an office administering a program using the guidelines specifies a different effective date for that particular program.\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.constants.fpl_cy2026_base_amounts.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "FPL_CY2026_BASE_AMOUNTS",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": [
+        15960,
+        21640,
+        27320,
+        33000,
+        38680,
+        44360,
+        50040,
+        55720
+      ],
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 10 (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2026 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,960 2 ... 21,640 3 ... 27,320 4 ... 33,000 5 ... 38,680 6 ... 44,360 7 ... 50,040 8 ... 55,720",
+        "snippetHash": "804f7ac87af44f9328245588a9cdaf0fcdc66d6e3ceb809d4f2a15a11b7046bd",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 10",
+        "versionSha256": "5a721fca5d0b97d360afa926235d0d94d59025d4aef49c37e42f4cb668a5603e"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.fpl_cy2026_additional_person.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "FPL_CY2026_ADDITIONAL_PERSON",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 5680,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 11 (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For families/households with more than 8 persons, add $5,680 for each additional person.",
+        "snippetHash": "b9aa36b7070b4557d419dc327ab7dc4a18e28465df8cb542564292b0403e88c6",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 11",
+        "versionSha256": "21b69f3fa236b34b1dc707ea6639aa63b83fa30fe96eb7298350e053ca80d854"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.fpl_cy2026_citation.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "FPL_CY2026_CITATION",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "'91 FR 1797 (Jan. 15, 2026) - Annual Update of HHS Poverty Guidelines'",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 12 (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "[Federal Register Volume 91, Number 10 (Thursday, January 15, 2026)] [Notices] [Pages 1797-1798] ... Annual Update of the HHS Poverty Guidelines",
+        "snippetHash": "3e9aa6011180434e8d84c1b4dd277cf1d9d0257bedb443163b7bc4257b062f59",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 12",
+        "versionSha256": "082f19d67b99d2b5440d12e96f77328a7d8ab113454f53a43ee63065f3289a1c"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.fpl_cy2026_effective_date.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "FPL_CY2026_EFFECTIVE_DATE",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "'2026-10-01'",
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 13 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 13",
+        "versionSha256": "7c51273907fc8f8ef5774b81191eb1601cbd1fb645226a581246a591fa4ae5c8"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: January 13, 2026 (unless a program sets its own date). Quote: \"DATES: Effective Date: January 13, 2026 unless an office administering a program using the guidelines specifies a different effective date for that particular program.\" (https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.constants.fpl_2025_monthly_base_amounts.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "FPL_2025_MONTHLY_BASE_AMOUNTS",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "[ 1305, // 1 person (15,650 / 12, rounded up) 1763, // 2 persons (21,150 / 12, rounded up) 2221, // 3 persons (26,650 / 12, rounded up) 2680, // 4 persons (32,150 / 12, rounded up) 3138, // 5 persons (37,650 / 12, rounded up) 3596, // 6 persons (43,150 / 12, rounded up) 4055, // 7 persons (48,650 / 12, rounded up) 4513, // 8 persons (54,150 / 12, rounded up) ]",
+      "source": {
+        "citation": "HHS poverty guidelines 2025, 90 FR 5917 (2025-01-17), 48 contiguous States and DC",
+        "snippet": "DATES: January 15, 2025 unless an office administering a program using the guidelines specifies a different effective date for that particular program.",
+        "snippetHash": "cd121442abb3421eeb335b6bff9216b31859880a2363c46dfa91fb9450642328",
+        "url": "https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 22",
+        "versionSha256": "1dfa1c454e48bf787197872529e32125da0f31caf06eac6cf5131f84ca1efae3"
+      },
+      "notes": "Changed to the official 2025 poverty guideline figure (official yearly figures 2026-12-06); the workbook row had [ 1255, // 1 person (15,060 / 12) 1703, // 2 persons (20,440 / 12) 2152, // 3 persons (25,820 / 12) 2600, // 4 persons (31,200 / 12) 3049, // 5 persons (36,580 / 12) 3497, // 6 persons (41,960 / 12) 3946, // 7 persons (47,340 / 12) 4394, // 8 persons (52,720 / 12) ]. Graham approved this on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 2025 annual guidelines / 12: 1304, 1763, 2221, 2679, 3138, 3596, 4054, 4513 (approx.). Quote: \"2025 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,650 2 ... 21,150 3 ... 26,650 4 ... 32,150 5 ... 37,650 6 ... 43,150 7 ... 48,650 8 ... 54,150\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.constants.fpl_2025_monthly_additional_person.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "FPL_2025_MONTHLY_ADDITIONAL_PERSON",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 459,
+      "source": {
+        "citation": "HHS poverty guidelines 2025, 90 FR 5917 (2025-01-17), 48 contiguous States and DC",
+        "snippet": "DATES: January 15, 2025 unless an office administering a program using the guidelines specifies a different effective date for that particular program.",
+        "snippetHash": "cd121442abb3421eeb335b6bff9216b31859880a2363c46dfa91fb9450642328",
+        "url": "https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 23",
+        "versionSha256": "f67b6d8c55e9f7d53b378a13d04c437788bdf0d8528635003726328c85b0a2a4"
+      },
+      "notes": "Changed to the official 2025 poverty guideline figure (official yearly figures 2026-12-06); the workbook row had 449. Graham approved this on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $5,500/12 = about $458 for 2025; $449 is $5,380/12 (2024) rounded up. Quote: \"For families/households with more than 8 persons, add $5,500 for each additional person.\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.constants.fpl_2025_annual_single.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "FPL_2025_ANNUAL_SINGLE",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 15650,
+      "source": {
+        "citation": "HHS poverty guidelines 2025, 90 FR 5917 (2025-01-17), 48 contiguous States and DC",
+        "snippet": "| 1 | $15,650 |",
+        "snippetHash": "394a82aba5f617fd5879fa7680e468a1ac76096e2f61fc86443b94576a5385cc",
+        "url": "https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 24",
+        "versionSha256": "74532a610da5fb73667d1297cfc297e19f594f5d04a2003080455b053d1b08bf"
+      },
+      "notes": "Changed to the official 2025 poverty guideline figure (official yearly figures 2026-12-06); the workbook row had 15060. Graham approved this on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $15,650 (2025); $15,060 is the 2024 figure. Quote: \"2025 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,650 2 ... 21,150 3 ... 26,650 4 ... 32,150 5 ... 37,650 6 ... 43,150 7 ... 48,650 8 ... 54,150\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.constants.fpl_2025_annual_per_person.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "FPL_2025_ANNUAL_PER_PERSON",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 5500,
+      "source": {
+        "citation": "HHS poverty guidelines 2025, 90 FR 5917 (2025-01-17), 48 contiguous States and DC",
+        "snippet": "For families/households with more than 8 persons, add $5,500 for each additional person.",
+        "snippetHash": "7870873aa609bb00b81344c72040689b06d316c5d2d089c5a00ee93c41f530c7",
+        "url": "https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 25",
+        "versionSha256": "5f2cf7542ff4597a5b3e335f1612d9ad56271f8b092da659bc0efc7c644d6ca6"
+      },
+      "notes": "Changed to the official 2025 poverty guideline figure (official yearly figures 2026-12-06); the workbook row had 5380. Graham approved this on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $5,500 (2025); $5,380 is the 2024 figure. Quote: \"For families/households with more than 8 persons, add $5,500 for each additional person.\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "register.fpl_100_monthly_cents.hh_size_1.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US fpl_100_monthly_cents (hh_size:1)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": 133000,
+      "source": {
+        "citation": "USDA FNS FY 2027 SNAP COLA Memo (Net Monthly Income Eligibility Standards, 100% FPL, 48 States & DC)",
+        "tier": 0,
+        "snippet": "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States and DC, hh_size:1: $1,330",
+        "snippetHash": "9289f74f0db3d2a249843029a802029aa26006b34a013cf25c84d7b102f94ee6",
+        "url": "https://www.fna.usda.gov/snap/allotment/cola",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 2 (param-1-us-fpl-100-monthly-cents)",
+        "versionSha256": "10ec20bef70f36b2f7bf907aba5a70144178ddad184eaef4c87de85206eb2bb6"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
+    },
+    {
+      "id": "register.fpl_100_monthly_cents.hh_size_2.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US fpl_100_monthly_cents (hh_size:2)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": 180400,
+      "source": {
+        "citation": "USDA FNS FY 2027 SNAP COLA Memo (Net Monthly Income Eligibility Standards, 100% FPL, 48 States & DC)",
+        "tier": 0,
+        "snippet": "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States and DC, hh_size:2: $1,804",
+        "snippetHash": "e7bb72cbc94c50f08d344ee3f17b22bfcf3408725ba80b3c76308c4f6d83099e",
+        "url": "https://www.fna.usda.gov/snap/allotment/cola",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 3 (param-2-us-fpl-100-monthly-cents)",
+        "versionSha256": "0c801be38135c947cac000d42b9d862ad286ed9ea56072d766048edc573d926c"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
+    },
+    {
+      "id": "register.fpl_100_monthly_cents.hh_size_3.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US fpl_100_monthly_cents (hh_size:3)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": 227700,
+      "source": {
+        "citation": "USDA FNS FY 2027 SNAP COLA Memo (Net Monthly Income Eligibility Standards, 100% FPL, 48 States & DC)",
+        "tier": 0,
+        "snippet": "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States and DC, hh_size:3: $2,277",
+        "snippetHash": "90648f662f4f69d52e9aaccf271ba64d14b9beb6b6147e95c102b0293ff7386a",
+        "url": "https://www.fna.usda.gov/snap/allotment/cola",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 4 (param-3-us-fpl-100-monthly-cents)",
+        "versionSha256": "e24aaf0cd0b271164915249b2c46d719c024a7f041a9398d069fe816b00dfd9b"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
+    },
+    {
+      "id": "register.fpl_100_monthly_cents.hh_size_4.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US fpl_100_monthly_cents (hh_size:4)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": 275000,
+      "source": {
+        "citation": "USDA FNS FY 2027 SNAP COLA Memo (Net Monthly Income Eligibility Standards, 100% FPL, 48 States & DC)",
+        "tier": 0,
+        "snippet": "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States and DC, hh_size:4: $2,750",
+        "snippetHash": "02ebbe87933270ce2810ba17a30327028d1d6ac2d0a81ffc69c6a48f72da5a08",
+        "url": "https://www.fna.usda.gov/snap/allotment/cola",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 5 (param-4-us-fpl-100-monthly-cents)",
+        "versionSha256": "d400499c60b220cafd1bbd591be52c93ed7d419c169d383e8e829642187d6950"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
+    },
+    {
+      "id": "register.fpl_100_monthly_cents.hh_size_5.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US fpl_100_monthly_cents (hh_size:5)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": 322400,
+      "source": {
+        "citation": "USDA FNS FY 2027 SNAP COLA Memo (Net Monthly Income Eligibility Standards, 100% FPL, 48 States & DC)",
+        "tier": 0,
+        "snippet": "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States and DC, hh_size:5: $3,224",
+        "snippetHash": "660e8af72b6ff1d9b5775894725972e0f720368ecbd4dcf25ef68357aa99a5a9",
+        "url": "https://www.fna.usda.gov/snap/allotment/cola",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 6 (param-5-us-fpl-100-monthly-cents)",
+        "versionSha256": "452fb99aa52b637845c300b99eb110f4f726685c0fae20d9b02fd4c7ae368d93"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
+    },
+    {
+      "id": "register.fpl_100_monthly_cents.hh_size_6.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US fpl_100_monthly_cents (hh_size:6)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": 369700,
+      "source": {
+        "citation": "USDA FNS FY 2027 SNAP COLA Memo (Net Monthly Income Eligibility Standards, 100% FPL, 48 States & DC)",
+        "tier": 0,
+        "snippet": "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States and DC, hh_size:6: $3,697",
+        "snippetHash": "e4a2df64d9dcca9c9878d21138b8e1a9be3180b5abe59983eb4e4760a8509413",
+        "url": "https://www.fna.usda.gov/snap/allotment/cola",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 7 (param-6-us-fpl-100-monthly-cents)",
+        "versionSha256": "f79ae9381cd402eecde67cb292b9e97b6d012d75ec497f7c6b496ddcd569d6dc"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
+    },
+    {
+      "id": "register.fpl_100_monthly_cents.hh_size_7.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US fpl_100_monthly_cents (hh_size:7)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": 417000,
+      "source": {
+        "citation": "USDA FNS FY 2027 SNAP COLA Memo (Net Monthly Income Eligibility Standards, 100% FPL, 48 States & DC)",
+        "tier": 0,
+        "snippet": "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States and DC, hh_size:7: $4,170",
+        "snippetHash": "55825c546f22905e42325c8b5be7d65c6090201d991e02bc8958908415525da5",
+        "url": "https://www.fna.usda.gov/snap/allotment/cola",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 8 (param-7-us-fpl-100-monthly-cents)",
+        "versionSha256": "c0f9c8803b9a0130a89af351880cb7fc614cac683412ab2a80fddaa8b1888202"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
+    },
+    {
+      "id": "register.fpl_100_monthly_cents.hh_size_8.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US fpl_100_monthly_cents (hh_size:8)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": 464400,
+      "source": {
+        "citation": "USDA FNS FY 2027 SNAP COLA Memo (Net Monthly Income Eligibility Standards, 100% FPL, 48 States & DC)",
+        "tier": 0,
+        "snippet": "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States and DC, hh_size:8: $4,644",
+        "snippetHash": "13de534d37b9f6581febe371d062bf34378466cf4625ace24c7b2cb4340bb385",
+        "url": "https://www.fna.usda.gov/snap/allotment/cola",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 9 (param-8-us-fpl-100-monthly-cents)",
+        "versionSha256": "e99ae22083da27679ee8f17d37e05ca00236bdcb9e3bc51b599f020906df0fca"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
+    },
+    {
+      "id": "register.fpl_100_monthly_cents.each_additional.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US fpl_100_monthly_cents (each_additional)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": 47400,
+      "source": {
+        "citation": "USDA FNS FY 2027 SNAP COLA Memo (Net Monthly Income Eligibility Standards, 100% FPL, 48 States & DC)",
+        "tier": 0,
+        "snippet": "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States and DC, each_additional: $474",
+        "snippetHash": "67f3312f5e4c9f99cacaa8d6ab555e5d3986e8b5a76b17df211652ffc8bdc224",
+        "url": "https://www.fna.usda.gov/snap/allotment/cola",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 10 (param-9-us-fpl-100-monthly-cents)",
+        "versionSha256": "cf631574f1716e50c39f0ae9a7aa94e878621ffdc566460ae6c8e35d9e36b1e5"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
+    },
+    {
+      "id": "register.fpl_100_monthly_cents.hh_size_1.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US fpl_100_monthly_cents (hh_size:1)",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": 130500,
+      "source": {
+        "citation": "USDA FNS FY 2026 SNAP COLA Memo (Net Monthly Income Eligibility Standards, 100% FPL, 48 States & DC)",
+        "tier": 0,
+        "snippet": "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States and DC, hh_size:1: $1,305",
+        "snippetHash": "1af6b531fc2c08d00064674a3d66cff2490a5be87ddfca97e76894990c19a457",
+        "url": "https://www.fna.usda.gov/snap/allotment/cola/fy26",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 11 (param-10-us-fpl-100-monthly-cents)",
+        "versionSha256": "e3709a48b961c54ccbec4a0301ce817a74e321ebb01c6a93fe4251f8fb3a699a"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
+    },
+    {
+      "id": "register.fpl_100_monthly_cents.hh_size_2.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US fpl_100_monthly_cents (hh_size:2)",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": 176300,
+      "source": {
+        "citation": "USDA FNS FY 2026 SNAP COLA Memo (Net Monthly Income Eligibility Standards, 100% FPL, 48 States & DC)",
+        "tier": 0,
+        "snippet": "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States and DC, hh_size:2: $1,763",
+        "snippetHash": "2b2bf2c319f72554a4943c4ae943110f7bae3fa29b21489b24789b08fa169379",
+        "url": "https://www.fna.usda.gov/snap/allotment/cola/fy26",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 12 (param-11-us-fpl-100-monthly-cents)",
+        "versionSha256": "f643d76c42bfdddf3e43f039a1431a7e3f1c6432832ca760e32c656c641a2cf8"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
+    },
+    {
+      "id": "register.fpl_100_monthly_cents.hh_size_3.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US fpl_100_monthly_cents (hh_size:3)",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": 222100,
+      "source": {
+        "citation": "USDA FNS FY 2026 SNAP COLA Memo (Net Monthly Income Eligibility Standards, 100% FPL, 48 States & DC)",
+        "tier": 0,
+        "snippet": "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States and DC, hh_size:3: $2,221",
+        "snippetHash": "846dcd9b05ae62cffb8e74a6742829538d9d9c8c62fcb2b39f998c4ac2f625ca",
+        "url": "https://www.fna.usda.gov/snap/allotment/cola/fy26",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 13 (param-12-us-fpl-100-monthly-cents)",
+        "versionSha256": "d81a6c6fe33aef3b6f20004b35ec4c98965a567f2d550cd013ca128aa649f984"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
+    },
+    {
+      "id": "register.fpl_100_monthly_cents.hh_size_4.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US fpl_100_monthly_cents (hh_size:4)",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": 268000,
+      "source": {
+        "citation": "USDA FNS FY 2026 SNAP COLA Memo (Net Monthly Income Eligibility Standards, 100% FPL, 48 States & DC)",
+        "tier": 0,
+        "snippet": "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States and DC, hh_size:4: $2,680",
+        "snippetHash": "dae08662d9d2f82c6fe407a3925ccb4d27a5394d02d77b54edbc028dcbe5bf5f",
+        "url": "https://www.fna.usda.gov/snap/allotment/cola/fy26",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 14 (param-13-us-fpl-100-monthly-cents)",
+        "versionSha256": "7abdcc80373058c45388015732034e52cb79043c180dc30cc8c8c5582727465d"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
+    },
+    {
+      "id": "register.fpl_100_monthly_cents.hh_size_5.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US fpl_100_monthly_cents (hh_size:5)",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": 313800,
+      "source": {
+        "citation": "USDA FNS FY 2026 SNAP COLA Memo (Net Monthly Income Eligibility Standards, 100% FPL, 48 States & DC)",
+        "tier": 0,
+        "snippet": "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States and DC, hh_size:5: $3,138",
+        "snippetHash": "ba6866969f0839238d121e15d76ac0ce65ebd7b52dfbb42de4537b645aff4bc6",
+        "url": "https://www.fna.usda.gov/snap/allotment/cola/fy26",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 15 (param-14-us-fpl-100-monthly-cents)",
+        "versionSha256": "6658ade50d5e3574e5c7a9e3ce98796bc3456b666212d3d3af3d31fe90501f12"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
+    },
+    {
+      "id": "register.fpl_100_monthly_cents.hh_size_6.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US fpl_100_monthly_cents (hh_size:6)",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": 359600,
+      "source": {
+        "citation": "USDA FNS FY 2026 SNAP COLA Memo (Net Monthly Income Eligibility Standards, 100% FPL, 48 States & DC)",
+        "tier": 0,
+        "snippet": "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States and DC, hh_size:6: $3,596",
+        "snippetHash": "efca5c02764d760b26f85cc6629fd11d90f21e0b3f028cd0b2dcaefa7c57921d",
+        "url": "https://www.fna.usda.gov/snap/allotment/cola/fy26",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 16 (param-15-us-fpl-100-monthly-cents)",
+        "versionSha256": "e55b2f60475526c738e139dfbd1e1e7de383cbfaf5e97023dd424d3183af9904"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
+    },
+    {
+      "id": "register.fpl_100_monthly_cents.hh_size_7.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US fpl_100_monthly_cents (hh_size:7)",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": 405500,
+      "source": {
+        "citation": "USDA FNS FY 2026 SNAP COLA Memo (Net Monthly Income Eligibility Standards, 100% FPL, 48 States & DC)",
+        "tier": 0,
+        "snippet": "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States and DC, hh_size:7: $4,055",
+        "snippetHash": "456400ede6fcca5d88f581e98b6e2a76708549c4f9b7deb7d73cc119c7c30ba9",
+        "url": "https://www.fna.usda.gov/snap/allotment/cola/fy26",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 17 (param-16-us-fpl-100-monthly-cents)",
+        "versionSha256": "d264f247915f82c929b53a98ef3a32344a51950ca98fe7464df8703ee958e401"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
+    },
+    {
+      "id": "register.fpl_100_monthly_cents.hh_size_8.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US fpl_100_monthly_cents (hh_size:8)",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": 451300,
+      "source": {
+        "citation": "USDA FNS FY 2026 SNAP COLA Memo (Net Monthly Income Eligibility Standards, 100% FPL, 48 States & DC)",
+        "tier": 0,
+        "snippet": "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States and DC, hh_size:8: $4,513",
+        "snippetHash": "78a935fd1ba595bc65b168716d6b3c294e7876354ce14a569eff09085ab79361",
+        "url": "https://www.fna.usda.gov/snap/allotment/cola/fy26",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 18 (param-17-us-fpl-100-monthly-cents)",
+        "versionSha256": "19c151e4f1c531a17fe2353083d073b9f7618f40dd9a3996137440f033d3abad"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
+    },
+    {
+      "id": "register.fpl_100_monthly_cents.each_additional.us",
+      "jurisdiction": "US",
+      "program": "Federal poverty guidelines",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US fpl_100_monthly_cents (each_additional)",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": 45900,
+      "source": {
+        "citation": "USDA FNS FY 2026 SNAP COLA Memo (Net Monthly Income Eligibility Standards, 100% FPL, 48 States & DC)",
+        "tier": 0,
+        "snippet": "Net Monthly Income Eligibility Standards (100 Percent of Poverty Level), 48 States and DC, each_additional: $459",
+        "snippetHash": "18ef1e763d809337b651d9ca80eb85549c8877c5b395e851af6b70924b9e6155",
+        "url": "https://www.fna.usda.gov/snap/allotment/cola/fy26",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 19 (param-18-us-fpl-100-monthly-cents)",
+        "versionSha256": "9d667edc61acf78a3c62e6cc86b4a108a90b913a4b86a322ca8cf019597b61b8"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
+    }
+  ]
+}

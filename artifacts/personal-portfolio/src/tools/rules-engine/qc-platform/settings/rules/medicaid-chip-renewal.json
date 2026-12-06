@@ -1,0 +1,1744 @@
+{
+  "$comment": "Generated from the reviewed Medicaid and CHIP proposal assets and shared rule transforms. Historical 2023 CMS snapshots are excluded.",
+  "rules": [
+    {
+      "id": "medicaid.qc.renewal.ex_parte",
+      "jurisdiction": "US",
+      "program": "Medicaid",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Review available data before Medicaid renewal contact",
+      "effective": {
+        "from": "2024-11-26"
+      },
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "reliable_data_checked"
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "fact": "could_renew_from_data"
+              },
+              {
+                "fact": "renewed_without_contact"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:reliable_data_checked",
+        "fact:could_renew_from_data",
+        "fact:renewed_without_contact"
+      ],
+      "notes": "A limited renewal process check. Could renew means verified information was sufficient to support continued eligibility, not merely that a data source responded. The review version starts with the CMS guidance date, not the first date of the underlying obligation.",
+      "source": {
+        "citation": "42 CFR 435.916(a)(2), (b); CMS CIB, November 26, 2024",
+        "snippet": "The agency must make a redetermination of eligibility without requiring information from the individual if able to do so based on reliable information contained in the individual's account or other more current information available to the agency",
+        "snippetHash": "55c48254029b759d6fc540cc2c9c2cc281744e266c4a98a5e77791be5852b9b0",
+        "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "42cfr435-916",
+            "citation": "42 CFR 435.916(a)(2), (b)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Establishes the use of reliable available data for renewal.",
+            "sha256": "sha256:5653ce7d467b115b01a13f0868b01495b42e656afc1ec9a4148bf94127ada88c"
+          },
+          {
+            "identity": "cms-2024-11-26",
+            "citation": "CMS CIB, November 26, 2024",
+            "documentType": "memo",
+            "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11262024.pdf",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Explains applying the renewal check to each beneficiary.",
+            "sha256": "sha256:5d7f8f32647d7b079e2a980b78dcfd1d8083185f0544443ee7dcb72833d9c11b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chip.qc.renewal.ex_parte",
+      "jurisdiction": "US",
+      "program": "CHIP",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Review available data before separate CHIP renewal contact",
+      "effective": {
+        "from": "2024-11-26"
+      },
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "reliable_data_checked"
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "fact": "could_renew_from_data"
+              },
+              {
+                "fact": "renewed_without_contact"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:reliable_data_checked",
+        "fact:could_renew_from_data",
+        "fact:renewed_without_contact"
+      ],
+      "notes": "Applies to separate CHIP. Verification must follow CHIP's own rules. Not a check of cross-program screening or eligibility.",
+      "source": {
+        "citation": "42 CFR 457.343, 435.916(a)(2); CMS CIB, November 26, 2024",
+        "snippet": "The renewal procedures described in section 435.916 of this chapter apply equally to the State in administering a separate CHIP",
+        "snippetHash": "349e8e391bc30f200d86cd83b533e0fbdedadf3241f2f21159aa5994eb649fea",
+        "url": "https://www.ecfr.gov/current/title-42/section-457.343",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "42cfr457-343",
+            "citation": "42 CFR 457.343",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-457.343",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Applies Medicaid renewal procedures with separate CHIP verification and notice provisions.",
+            "sha256": "sha256:a0b4f8621de2acdb4d53d7bcfcf63c5da69d8170ff1e485d16026ec43abc5d04"
+          },
+          {
+            "identity": "42cfr435-916",
+            "citation": "42 CFR 435.916(a)(2)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Specifies the available-information renewal requirement incorporated by CHIP.",
+            "sha256": "sha256:5653ce7d467b115b01a13f0868b01495b42e656afc1ec9a4148bf94127ada88c"
+          },
+          {
+            "identity": "cms-2024-11-26",
+            "citation": "CMS CIB, November 26, 2024",
+            "documentType": "memo",
+            "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11262024.pdf",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Explains individual-level ex parte renewal across both programs.",
+            "sha256": "sha256:5d7f8f32647d7b079e2a980b78dcfd1d8083185f0544443ee7dcb72833d9c11b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "medicaid.qc.renewal.form.magi",
+      "jurisdiction": "US",
+      "program": "Medicaid",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "MAGI Medicaid renewal form and response window",
+      "effective": {
+        "from": "2024-12-20"
+      },
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "prepopulated"
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "response_days"
+              },
+              30
+            ]
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "closed_before_due"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:prepopulated",
+        "fact:response_days",
+        "fact:closed_before_due"
+      ],
+      "notes": "MAGI renewal unable to complete using available information. Does not encode reconsideration, notice after expiration, or non-MAGI implementation.",
+      "source": {
+        "citation": "42 CFR 435.916(a)(3)(i); CMS CIB, December 20, 2024",
+        "snippet": "At least 30 days from the date of the renewal form to respond and provide any necessary information",
+        "snippetHash": "5d988bffde0ee33044a0e59c7c9a87035537046320277a22fc57586d18487389",
+        "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "42cfr435-916",
+            "citation": "42 CFR 435.916(a)(3)(i)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Requires prepopulated forms and time to respond for MAGI renewals.",
+            "sha256": "sha256:5653ce7d467b115b01a13f0868b01495b42e656afc1ec9a4148bf94127ada88c"
+          },
+          {
+            "identity": "cms-2024-12-20",
+            "citation": "CMS CIB, December 20, 2024",
+            "documentType": "memo",
+            "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib-12202024.pdf",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Explains providing, prepopulating, and accepting renewal forms.",
+            "sha256": "sha256:ba87e9cf932b32c419c5f89d401ca8007b8e81b1ca7f4427a2f964b9a7305b7e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chip.qc.renewal.form",
+      "jurisdiction": "US",
+      "program": "CHIP",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Separate CHIP renewal form and response window",
+      "effective": {
+        "from": "2024-12-20"
+      },
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "prepopulated"
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "response_days"
+              },
+              30
+            ]
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "closed_before_due"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:prepopulated",
+        "fact:response_days",
+        "fact:closed_before_due"
+      ],
+      "notes": "The form check follows the incorporated renewal procedure. Separate CHIP verification, notice, and screening rules still apply.",
+      "source": {
+        "citation": "42 CFR 457.343, 435.916(a)(3)(i); CMS CIB, December 20, 2024",
+        "snippet": "At least 30 days from the date of the renewal form to respond and provide any necessary information",
+        "snippetHash": "5d988bffde0ee33044a0e59c7c9a87035537046320277a22fc57586d18487389",
+        "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "42cfr457-343",
+            "citation": "42 CFR 457.343",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-457.343",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Incorporates the Medicaid renewal form procedures for separate CHIP.",
+            "sha256": "sha256:a0b4f8621de2acdb4d53d7bcfcf63c5da69d8170ff1e485d16026ec43abc5d04"
+          },
+          {
+            "identity": "42cfr435-916",
+            "citation": "42 CFR 435.916(a)(3)(i)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Specifies the form and response period incorporated for CHIP.",
+            "sha256": "sha256:5653ce7d467b115b01a13f0868b01495b42e656afc1ec9a4148bf94127ada88c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "medicaid.qc.renewal.notice",
+      "jurisdiction": "US",
+      "program": "Medicaid",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Standard Medicaid termination notice",
+      "effective": {
+        "from": "2024-11-26"
+      },
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "notice_days"
+              },
+              10
+            ]
+          },
+          {
+            "fact": "notice_basis"
+          },
+          {
+            "fact": "notice_rights"
+          },
+          {
+            "fact": "notice_authority"
+          },
+          {
+            "fact": "notice_continuation"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:notice_days",
+        "fact:notice_basis",
+        "fact:notice_rights",
+        "fact:notice_authority",
+        "fact:notice_continuation"
+      ],
+      "notes": "Checks standard advance notice only; shorter notice or changes in law require separate review. The effective date must be stated in the notice.",
+      "source": {
+        "citation": "42 CFR 431.210 and 431.211",
+        "snippet": "The State or local agency must send a notice at least 10 days before the date of action, except as permitted under sections 431.213 and 431.214.",
+        "snippetHash": "ead90419bb3a46be6fb0390e61701b9b0e29ade92b484f2fbf5233aaa86ff7c7",
+        "url": "https://www.ecfr.gov/current/title-42/section-431.211",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "42cfr431-211",
+            "citation": "42 CFR 431.211",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-431.211",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Sets minimum advance days for the ordinary notice path.",
+            "sha256": "sha256:5081cca1d6303c748172534f15b64d3ebac7e0425e818c649a770f7c306afd54"
+          },
+          {
+            "identity": "42cfr431-210",
+            "citation": "42 CFR 431.210",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-431.210",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "defines_procedure",
+            "roleExplanation": "Defines the required content of a Medicaid adverse action notice.",
+            "sha256": "sha256:8bc59aa2d06efed8cc580ed1d8f7b09e8149e30cfab51db3053c88f30fce9a70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chip.qc.renewal.notice",
+      "jurisdiction": "US",
+      "program": "CHIP",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Separate CHIP termination notice content",
+      "effective": {
+        "from": "2024-11-26"
+      },
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "notice_days"
+              },
+              0
+            ]
+          },
+          {
+            "fact": "notice_basis"
+          },
+          {
+            "fact": "notice_rights"
+          }
+        ]
+      },
+      "inputs": ["fact:notice_days", "fact:notice_basis", "fact:notice_rights"],
+      "notes": "Checks the action date, reason, and review information, and flags notice sent after action. A match does not establish timeliness, accessibility, or jurisdiction-specific language requirements.",
+      "source": {
+        "citation": "42 CFR 457.340(e)(1)(ii)(A)-(B)",
+        "snippet": "The basis supporting the action and the effective date,",
+        "snippetHash": "ae9706e9279daf0138af3e6b700d65a16751e42486b300a6e00dc96ba6e357e9",
+        "url": "https://www.ecfr.gov/current/title-42/section-457.340",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "42cfr457-340",
+            "citation": "42 CFR 457.340(e)(1)(ii)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-457.340",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Requires a separate CHIP notice with the basis, date, and review rights.",
+            "sha256": "sha256:3c735aed99ef43bb0c505f0a8472b846e3f710912e1df51cce0ec01f58c173fd"
+          },
+          {
+            "identity": "42cfr457-1180",
+            "citation": "42 CFR 457.1180",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-457.1180",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "defines_procedure",
+            "roleExplanation": "Defines information about the right to a separate CHIP review.",
+            "sha256": "sha256:99c45c15224816ac31d623d60a7de5f92de4716ed9b7353d8b27893dbfd7cdeb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "medicaid.qc.renewal.continuation",
+      "jurisdiction": "US",
+      "program": "Medicaid",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Medicaid coverage while a pre-action hearing is pending",
+      "effective": {
+        "from": "2024-11-26"
+      },
+      "expr": {
+        "fact": "coverage_continued"
+      },
+      "inputs": ["fact:coverage_continued"],
+      "notes": "Run only for standard notice and a request before the effective date, when no exception applies. Not a check of reinstatement, fair hearing filing limits, or a hearing decision.",
+      "source": {
+        "citation": "42 CFR 431.230(a)",
+        "snippet": "the agency may not terminate or reduce services until a decision is rendered after the hearing unless-",
+        "snippetHash": "29f6daa442f4bc5891d705bcb80f7c845f698e8761328a7cd52e324ce5e69bbb",
+        "url": "https://www.ecfr.gov/current/title-42/section-431.230",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "42cfr431-230",
+            "citation": "42 CFR 431.230(a)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-431.230",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Requires continued services for the specified pre-action hearing path, with exceptions.",
+            "sha256": "sha256:5090524a94924aa0a8c4e501cfb393c507d6b6f40fe0b43566df6cbc2d65a8b9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chip.qc.renewal.continuation",
+      "jurisdiction": "US",
+      "program": "CHIP",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Separate CHIP option to continue enrollment while termination review is pending",
+      "effective": {
+        "from": "2024-11-26"
+      },
+      "expr": {
+        "fact": "continuation_offered"
+      },
+      "inputs": ["fact:continuation_offered"],
+      "notes": "Uses the pre-amendment rule for an opportunity to continue enrollment pending suspension or termination review. Does not apply the 2024 amendment on untimely determinations or presume the enrollee accepted continuation. See CMS's November 18, 2025 bulletin on the statutory moratorium.",
+      "source": {
+        "citation": "42 CFR 457.1170 (June 2, 2024 edition)",
+        "snippet": "A State must ensure the opportunity for continuation of enrollment pending the completion of review of a suspension or termination of enrollment, including a decision to disenroll for failure to pay cost sharing.",
+        "snippetHash": "4cac2c1b4ee5758f7d71449b3722440da282e16b6fcc046260d86ffc80c88cb7",
+        "url": "https://www.ecfr.gov/on/2024-06-02/title-42/chapter-IV/subchapter-D/part-457/subpart-K/section-457.1170",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "42cfr457-1170-2024-06-02",
+            "citation": "42 CFR 457.1170 (June 2, 2024 edition)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/on/2024-06-02/title-42/chapter-IV/subchapter-D/part-457/subpart-K/section-457.1170",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Requires the opportunity for continued enrollment pending termination review.",
+            "sha256": "sha256:e5b4661dd150e6ec83cc1fbfc880f4e74597844264ab7e2996974547a46b85e2"
+          },
+          {
+            "identity": "cms-2025-11-18",
+            "citation": "CMS CIB, November 18, 2025, section 71102 and Appendix F",
+            "documentType": "memo",
+            "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11182025.pdf",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Explains non-enforcement of amendments with future compliance dates under the statutory moratorium.",
+            "sha256": "sha256:43c8eb89db2b02d07e60549fc73b881ce6af8d33330fbd96c240e2261e554fb8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "medicaid.qc.renewal.limit.children",
+      "jurisdiction": "AL",
+      "program": "Medicaid",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "Alabama Medicaid children's maximum monthly income, whole dollars",
+      "effective": {
+        "from": "2026-02-01",
+        "to": "2026-12-31"
+      },
+      "value": {
+        "1": 1942,
+        "2": 2633,
+        "3": 3324,
+        "4": 4015,
+        "5": 4707,
+        "6": 5398,
+        "7": 6089,
+        "8": 6780
+      },
+      "notes": "Reviewed only for the published 2026 chart and listed family sizes; do not clamp a larger household or assume that the policy ends on the last supported date. No stored copy of the Alabama Medicaid income limits PDF: medicaid.alabama.gov did not answer on 2026-11-29 (503, then no connection). The owner approved the figures from the earlier online read.",
+      "source": {
+        "citation": "Alabama Medicaid Agency, Medicaid Income Limits for 2026; ADPH ALL Kids Monthly Income Guidelines, effective February 1, 2026",
+        "snippet": "Income after deductions cannot exceed $1,942 per month for a family of 1.",
+        "snippetHash": "82f53a798a0fdcf04e5a16e063f1bd6e9c20da602e1bd477fa8d3834c01f9adc",
+        "url": "https://medicaid.alabama.gov/documents/3.0_Apply/3.2_Qualifying_Medicaid/3.2_Medicaid_Income_Limits_2026_3-11-26.pdf",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "al-medicaid-2026",
+            "citation": "Alabama Medicaid Agency, Medicaid Income Limits for 2026",
+            "documentType": "manual",
+            "url": "https://medicaid.alabama.gov/documents/3.0_Apply/3.2_Qualifying_Medicaid/3.2_Medicaid_Income_Limits_2026_3-11-26.pdf",
+            "readOnline": true,
+            "retrievedAt": "2026-11-20",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Publishes the state's children's MAGI income guideline for February 2026."
+          },
+          {
+            "identity": "al-all-kids-2026",
+            "citation": "ADPH ALL Kids Monthly Income Guidelines, effective February 1, 2026",
+            "documentType": "manual",
+            "url": "https://www.alabamapublichealth.gov/ALLKIDS/income.html",
+            "readOnline": true,
+            "retrievedAt": "2026-11-20",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Publishes the Medicaid and separate CHIP dollar bands by family size."
+          }
+        ]
+      }
+    },
+    {
+      "id": "medicaid.qc.renewal.income.magi.children",
+      "jurisdiction": "AL",
+      "program": "Medicaid",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Alabama Medicaid children's published income screen",
+      "effective": {
+        "from": "2026-02-01",
+        "to": "2026-12-31"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "monthly_income_dollars"
+          },
+          {
+            "op": "lookup",
+            "table": "medicaid.qc.renewal.limit.children",
+            "key": {
+              "fact": "household_size"
+            }
+          }
+        ]
+      },
+      "inputs": [
+        "fact:monthly_income_dollars",
+        "fact:household_size",
+        "medicaid.qc.renewal.limit.children"
+      ],
+      "notes": "Use verified countable monthly income, after applicable deductions, in the whole-dollar units of the published guide. This is not a MAGI calculation, a determination, or an age/household-composition check. No stored copy of the Alabama Medicaid income limits PDF: medicaid.alabama.gov did not answer on 2026-11-29 (503, then no connection). The owner approved the figures from the earlier online read.",
+      "source": {
+        "citation": "Alabama Medicaid Agency, Medicaid Income Limits for 2026",
+        "snippet": "Income after deductions cannot exceed $1,942 per month for a family of 1.",
+        "snippetHash": "82f53a798a0fdcf04e5a16e063f1bd6e9c20da602e1bd477fa8d3834c01f9adc",
+        "url": "https://medicaid.alabama.gov/documents/3.0_Apply/3.2_Qualifying_Medicaid/3.2_Medicaid_Income_Limits_2026_3-11-26.pdf",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "al-medicaid-2026",
+            "citation": "Alabama Medicaid Agency, Medicaid Income Limits for 2026",
+            "documentType": "manual",
+            "url": "https://medicaid.alabama.gov/documents/3.0_Apply/3.2_Qualifying_Medicaid/3.2_Medicaid_Income_Limits_2026_3-11-26.pdf",
+            "readOnline": true,
+            "retrievedAt": "2026-11-20",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Publishes that the child's countable income cannot exceed the applicable guideline."
+          }
+        ]
+      }
+    },
+    {
+      "id": "chip.qc.renewal.limit.children",
+      "jurisdiction": "AL",
+      "program": "CHIP",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "Alabama ALL Kids maximum monthly income, whole dollars",
+      "effective": {
+        "from": "2026-02-01",
+        "to": "2026-12-31"
+      },
+      "value": {
+        "1": 4217,
+        "2": 5717,
+        "3": 7218,
+        "4": 8718,
+        "5": 10218,
+        "6": 11719,
+        "7": 13219,
+        "8": 14720
+      },
+      "notes": "The upper end of the fee band, not a premium calculation. Only family sizes and dates covered by this reviewed chart are available.",
+      "source": {
+        "citation": "ADPH ALL Kids Monthly Income Guidelines, effective February 1, 2026",
+        "snippet": "ALL Kids Monthly Income Guidelines Effective 2/1/2026",
+        "snippetHash": "6fb6aba36311bf545bb51cf75b89ecc77a00566893beb08e2564d0bdd387223c",
+        "url": "https://www.alabamapublichealth.gov/ALLKIDS/income.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "al-all-kids-2026",
+            "citation": "ADPH ALL Kids Monthly Income Guidelines, effective February 1, 2026",
+            "documentType": "manual",
+            "url": "https://www.alabamapublichealth.gov/ALLKIDS/income.html",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Publishes the upper ends of Alabama's ALL Kids income bands.",
+            "sha256": "sha256:a7a434d991b63159e2147b9fd93ded61b253e919ff6084ebb16f599f6588e596"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chip.qc.renewal.income.children",
+      "jurisdiction": "AL",
+      "program": "CHIP",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Alabama ALL Kids published income screen",
+      "effective": {
+        "from": "2026-02-01",
+        "to": "2026-12-31"
+      },
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "gt",
+            "args": [
+              {
+                "fact": "monthly_income_dollars"
+              },
+              {
+                "op": "lookup",
+                "table": "medicaid.qc.renewal.limit.children",
+                "key": {
+                  "fact": "household_size"
+                }
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "fact": "monthly_income_dollars"
+              },
+              {
+                "op": "lookup",
+                "table": "chip.qc.renewal.limit.children",
+                "key": {
+                  "fact": "household_size"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:monthly_income_dollars",
+        "fact:household_size",
+        "medicaid.qc.renewal.limit.children",
+        "chip.qc.renewal.limit.children"
+      ],
+      "notes": "Uses the separate CHIP income band for listed family sizes. Income alone cannot determine Medicaid or CHIP eligibility or routing.",
+      "source": {
+        "citation": "ADPH ALL Kids Monthly Income Guidelines, effective February 1, 2026",
+        "snippet": "ALL Kids Monthly Income Guidelines Effective 2/1/2026",
+        "snippetHash": "6fb6aba36311bf545bb51cf75b89ecc77a00566893beb08e2564d0bdd387223c",
+        "url": "https://www.alabamapublichealth.gov/ALLKIDS/income.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "al-all-kids-2026",
+            "citation": "ADPH ALL Kids Monthly Income Guidelines, effective February 1, 2026",
+            "documentType": "manual",
+            "url": "https://www.alabamapublichealth.gov/ALLKIDS/income.html",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Publishes distinct Medicaid and ALL Kids bands for the same family sizes.",
+            "sha256": "sha256:a7a434d991b63159e2147b9fd93ded61b253e919ff6084ebb16f599f6588e596"
+          }
+        ]
+      }
+    },
+    {
+      "id": "medicaid.qc.renewal.role.eligibility_agency",
+      "jurisdiction": "US",
+      "program": "Medicaid",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Medicaid eligibility decision made by state agency or under documented delegation",
+      "effective": {
+        "from": "2024-06-03"
+      },
+      "inputs": ["fact:state_medicaid_agency", "fact:delegation_documented"],
+      "expr": {
+        "op": "if",
+        "args": [
+          {
+            "fact": "state_medicaid_agency"
+          },
+          true,
+          {
+            "fact": "delegation_documented"
+          }
+        ]
+      },
+      "notes": "Partial evidence check: a recorded delegation must be supported by the approved state plan and written agreement for this agency and eligibility group. Does not establish that the delegation satisfies all federal conditions, does not cover hearing delegation, and does not authorize a local agency to issue Medicaid policy. June 3, 2024 is the start of this encoded edition, not the first day of federal delegation authority.",
+      "source": {
+        "citation": "42 CFR 431.10(c)(1)(i), (d), (e), June 3, 2024 edition",
+        "snippet": "The plan must provide for written agreements between the Medicaid agency and the Exchange or any other State or local agency that has been delegated authority under paragraph (c)(1)(i) of this section to determine Medicaid eligibility",
+        "snippetHash": "8b5bf632820812ab3720232a92f72cdd4872b758d5433c6e3d024e644ea79bc0",
+        "url": "https://www.ecfr.gov/on/2024-06-03/title-42/section-431.10",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "ecfr-431-10-2024-06-03",
+            "citation": "42 CFR 431.10(c), (d), (e)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/on/2024-06-03/title-42/section-431.10",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Requires eligibility delegation and its scope to be set in the approved state plan and supported by an agreement; reserves policy authority to the state Medicaid agency.",
+            "sha256": "sha256:9418fb0299b5882ddaa7bf915ca496dfb06ac43b4d43497ead9f9ad6ac2bcdce"
+          }
+        ]
+      }
+    },
+    {
+      "id": "medicaid.qc.renewal.role.hearing_official",
+      "jurisdiction": "US",
+      "program": "Medicaid",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Medicaid fair hearing conducted by an impartial official",
+      "effective": {
+        "from": "2024-06-03"
+      },
+      "inputs": ["fact:independent_reviewer"],
+      "expr": {
+        "fact": "independent_reviewer"
+      },
+      "notes": "Checks independence only, not the hearing official's appointment, delegation, hearing procedures, timing, or merits. This encoded edition starts June 3, 2024; the requirement predates that date.",
+      "source": {
+        "citation": "42 CFR 431.240(a)(3), June 3, 2024 edition",
+        "snippet": "By one or more impartial officials or other individuals who have not been directly involved in the initial determination of the action in question.",
+        "snippetHash": "900482ed3e69cf67c07b8f65bce3a48859551e3b50ce98ad672dfa86ef1f285a",
+        "url": "https://www.ecfr.gov/on/2024-06-03/title-42/section-431.240",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "ecfr-431-240-2024-06-03",
+            "citation": "42 CFR 431.240(a)(3)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/on/2024-06-03/title-42/section-431.240",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Requires an impartial hearing official without direct participation in the action under review.",
+            "sha256": "sha256:0dc4cf5e7c217a4612e0b7f2e40e586955989d00c2bb27fcbb3f5ffacb19c411"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chip.qc.renewal.role.program_specific_reviewer",
+      "jurisdiction": "US",
+      "program": "CHIP",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Separate CHIP program-specific eligibility review conducted by an impartial reviewer",
+      "effective": {
+        "from": "2024-06-03"
+      },
+      "inputs": ["fact:independent_reviewer"],
+      "expr": {
+        "fact": "independent_reviewer"
+      },
+      "notes": "Applies only when the separate CHIP plan uses the program-specific review option. Does not apply this standard to statewide-standard review; that process requires its own governing authority. This encoded edition starts June 3, 2024; the requirement predates that date.",
+      "source": {
+        "citation": "42 CFR 457.1120(a)(1), 457.1140(a), and 457.1150(a), June 3, 2024 edition",
+        "snippet": "must be conducted by a person or entity who has not been directly involved in the matter under review.",
+        "snippetHash": "01bc40662f665302fb9be23f2aad9da9f2e0a1826298fac77b6c73f28d56cb00",
+        "url": "https://www.ecfr.gov/on/2024-06-03/title-42/section-457.1150",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "ecfr-457-1150-2024-06-03",
+            "citation": "42 CFR 457.1150(a)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/on/2024-06-03/title-42/section-457.1150",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Requires an impartial reviewer for program-specific eligibility or enrollment reviews.",
+            "sha256": "sha256:23c83d460ca7e29bd33ad5c4a5846a8aab1146682cc4c9b47725e912af197453"
+          },
+          {
+            "identity": "ecfr-457-1120-2024-06-03",
+            "citation": "42 CFR 457.1120(a)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/on/2024-06-03/title-42/section-457.1120",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Distinguishes the program-specific and statewide-standard review pathways.",
+            "sha256": "sha256:5d0e9e7337ef350b60fbb999a393695a3544ee53e3c1bfc503fd30890cfb46ec"
+          }
+        ]
+      }
+    },
+    {
+      "id": "medicaid.qc.renewal.role.appeal_referral",
+      "jurisdiction": "MN",
+      "program": "Medicaid",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Minnesota servicing agency forwarded the appeal to the DHS Appeals Office",
+      "effective": {
+        "from": "2026-11-20"
+      },
+      "inputs": ["fact:referred_to_hearing_office"],
+      "expr": {
+        "fact": "referred_to_hearing_office"
+      },
+      "notes": "Covers only referral of a Medicaid appeal received by a servicing agency, not forwarding timeliness, a directly filed appeal, or local conference. The start is the verified current edition used for this check; older cases need a separately confirmed edition.",
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 1.3.1.1 and Minn. Stat. section 256B.05, subd. 1",
+        "snippet": "County, tribal and state servicing agencies must forward appeals for MHCP coverage to the DHS Appeals Office.",
+        "snippetHash": "3ca54f32012b617526e6f3363a6e49e95856738d8369089d9bd68c6a7d5e8ac8",
+        "url": "https://hcopub.dhs.state.mn.us/epm/1_3_1_1.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-1-3-1-1",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 1.3.1.1",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/1_3_1_1.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Assigns the responsibility for forwarding appeals to the servicing agency.",
+            "sha256": "sha256:375d3ad97a257bd203a3383f16657290069f7d06cfe2b638d46b31eae696cc30"
+          },
+          {
+            "identity": "mn-256b-05-2026",
+            "citation": "Minn. Stat. section 256B.05, subd. 1 (2026)",
+            "documentType": "statute",
+            "url": "https://www.revisor.mn.gov/statutes/2026/cite/256B.05",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Provides that county agencies administer Medical Assistance under state supervision.",
+            "sha256": "sha256:414322ead976e245072ea21ed7841801045637cfcc5628cb49d9efd094aaff3f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "medicaid.qc.renewal.income.magi.infants_under_2",
+      "jurisdiction": "MN",
+      "program": "Medicaid",
+      "title": "Infants under 2 - published Medicaid income screen",
+      "status": "active",
+      "kind": "test",
+      "unit": "bool",
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here.",
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3 and DHS-3461A, July 2026-June 2027 MA income guideline edition",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-3-3",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the base percentage for each group and the five-point disregard procedure.",
+            "sha256": "sha256:30e607f4219225228eb8186f0dee7e07485b1366c4adc343cf26766c356dca4d"
+          },
+          {
+            "identity": "mn-dhs-3461a",
+            "citation": "Minnesota DHS-3461A, MA income guidelines effective July 1, 2026 through June 30, 2027",
+            "documentType": "manual",
+            "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Corroborates the published group percentages and guideline period. Its approximate dollar amounts are not used.",
+            "sha256": "sha256:df0fbeff5cb01797bea934709cdbc40a4c51d38631a0d7a5b6801ebb653e514d"
+          },
+          {
+            "identity": "42cfr435-603",
+            "citation": "42 CFR 435.603(d)(4)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Sets the federal MAGI disregard and limits when it applies; an unadjusted percentage is not interchangeable with the verified countable percentage.",
+            "sha256": "sha256:5a9a6de00621bac2e9ef580b213e31ea2bd04b2de87c22d6cb9f12230751ba33"
+          }
+        ],
+        "snippet": "Infants under 2: less than or equal to 283% FPG",
+        "snippetHash": "b335dd52d032178297af025a40f87b6eedbea9aed6552e263e9ee4c7f4052fd8"
+      },
+      "inputs": ["fact:countable_income_fpl_percent"],
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "countable_income_fpl_percent"
+          },
+          283
+        ]
+      }
+    },
+    {
+      "id": "medicaid.qc.renewal.income.magi.children_2_to_18",
+      "jurisdiction": "MN",
+      "program": "Medicaid",
+      "title": "Children ages 2 through 18 - published Medicaid income screen",
+      "status": "active",
+      "kind": "test",
+      "unit": "bool",
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here.",
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3 and DHS-3461A, July 2026-June 2027 MA income guideline edition",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-3-3",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the base percentage for each group and the five-point disregard procedure.",
+            "sha256": "sha256:30e607f4219225228eb8186f0dee7e07485b1366c4adc343cf26766c356dca4d"
+          },
+          {
+            "identity": "mn-dhs-3461a",
+            "citation": "Minnesota DHS-3461A, MA income guidelines effective July 1, 2026 through June 30, 2027",
+            "documentType": "manual",
+            "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Corroborates the published group percentages and guideline period. Its approximate dollar amounts are not used.",
+            "sha256": "sha256:df0fbeff5cb01797bea934709cdbc40a4c51d38631a0d7a5b6801ebb653e514d"
+          },
+          {
+            "identity": "42cfr435-603",
+            "citation": "42 CFR 435.603(d)(4)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Sets the federal MAGI disregard and limits when it applies; an unadjusted percentage is not interchangeable with the verified countable percentage.",
+            "sha256": "sha256:5a9a6de00621bac2e9ef580b213e31ea2bd04b2de87c22d6cb9f12230751ba33"
+          }
+        ],
+        "snippet": "Children 2 through 18: less than or equal to 275% FPG",
+        "snippetHash": "e3102dab8d18730157ed7ef902459d7d8d9e56d30e752af8fc536c37d2fd5dab"
+      },
+      "inputs": ["fact:countable_income_fpl_percent"],
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "countable_income_fpl_percent"
+          },
+          275
+        ]
+      }
+    },
+    {
+      "id": "medicaid.qc.renewal.income.magi.pregnant",
+      "jurisdiction": "MN",
+      "program": "Medicaid",
+      "title": "Pregnant people - published Medicaid income screen",
+      "status": "active",
+      "kind": "test",
+      "unit": "bool",
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here.",
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3 and DHS-3461A, July 2026-June 2027 MA income guideline edition",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-3-3",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the base percentage for each group and the five-point disregard procedure.",
+            "sha256": "sha256:30e607f4219225228eb8186f0dee7e07485b1366c4adc343cf26766c356dca4d"
+          },
+          {
+            "identity": "mn-dhs-3461a",
+            "citation": "Minnesota DHS-3461A, MA income guidelines effective July 1, 2026 through June 30, 2027",
+            "documentType": "manual",
+            "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Corroborates the published group percentages and guideline period. Its approximate dollar amounts are not used.",
+            "sha256": "sha256:df0fbeff5cb01797bea934709cdbc40a4c51d38631a0d7a5b6801ebb653e514d"
+          },
+          {
+            "identity": "42cfr435-603",
+            "citation": "42 CFR 435.603(d)(4)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Sets the federal MAGI disregard and limits when it applies; an unadjusted percentage is not interchangeable with the verified countable percentage.",
+            "sha256": "sha256:5a9a6de00621bac2e9ef580b213e31ea2bd04b2de87c22d6cb9f12230751ba33"
+          }
+        ],
+        "snippet": "Pregnant people: less than or equal to 278% FPG",
+        "snippetHash": "27ca7ca54f2e52dcb266ae3ad297a9e03e7a78d64beae690b6c42e5f1a310cab"
+      },
+      "inputs": ["fact:countable_income_fpl_percent"],
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "countable_income_fpl_percent"
+          },
+          278
+        ]
+      }
+    },
+    {
+      "id": "medicaid.qc.renewal.income.magi.young_adults_19_to_20",
+      "jurisdiction": "MN",
+      "program": "Medicaid",
+      "title": "Ages 19 through 20 - published Medicaid income screen",
+      "status": "active",
+      "kind": "test",
+      "unit": "bool",
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here.",
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3 and DHS-3461A, July 2026-June 2027 MA income guideline edition",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-3-3",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the base percentage for each group and the five-point disregard procedure.",
+            "sha256": "sha256:30e607f4219225228eb8186f0dee7e07485b1366c4adc343cf26766c356dca4d"
+          },
+          {
+            "identity": "mn-dhs-3461a",
+            "citation": "Minnesota DHS-3461A, MA income guidelines effective July 1, 2026 through June 30, 2027",
+            "documentType": "manual",
+            "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Corroborates the published group percentages and guideline period. Its approximate dollar amounts are not used.",
+            "sha256": "sha256:df0fbeff5cb01797bea934709cdbc40a4c51d38631a0d7a5b6801ebb653e514d"
+          },
+          {
+            "identity": "42cfr435-603",
+            "citation": "42 CFR 435.603(d)(4)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Sets the federal MAGI disregard and limits when it applies; an unadjusted percentage is not interchangeable with the verified countable percentage.",
+            "sha256": "sha256:5a9a6de00621bac2e9ef580b213e31ea2bd04b2de87c22d6cb9f12230751ba33"
+          }
+        ],
+        "snippet": "Children 19 and 20: less than or equal to133% FPG",
+        "snippetHash": "272762b0bb0cf70e490486c87cab970177a7e497a60ee7d8aa51941761db3460"
+      },
+      "inputs": ["fact:countable_income_fpl_percent"],
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "countable_income_fpl_percent"
+          },
+          133
+        ]
+      }
+    },
+    {
+      "id": "medicaid.qc.renewal.income.magi.parent_caretaker",
+      "jurisdiction": "MN",
+      "program": "Medicaid",
+      "title": "Parents and caretaker relatives - published Medicaid income screen",
+      "status": "active",
+      "kind": "test",
+      "unit": "bool",
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here.",
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3 and DHS-3461A, July 2026-June 2027 MA income guideline edition",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-3-3",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the base percentage for each group and the five-point disregard procedure.",
+            "sha256": "sha256:30e607f4219225228eb8186f0dee7e07485b1366c4adc343cf26766c356dca4d"
+          },
+          {
+            "identity": "mn-dhs-3461a",
+            "citation": "Minnesota DHS-3461A, MA income guidelines effective July 1, 2026 through June 30, 2027",
+            "documentType": "manual",
+            "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Corroborates the published group percentages and guideline period. Its approximate dollar amounts are not used.",
+            "sha256": "sha256:df0fbeff5cb01797bea934709cdbc40a4c51d38631a0d7a5b6801ebb653e514d"
+          },
+          {
+            "identity": "42cfr435-603",
+            "citation": "42 CFR 435.603(d)(4)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Sets the federal MAGI disregard and limits when it applies; an unadjusted percentage is not interchangeable with the verified countable percentage.",
+            "sha256": "sha256:5a9a6de00621bac2e9ef580b213e31ea2bd04b2de87c22d6cb9f12230751ba33"
+          }
+        ],
+        "snippet": "Parent and caretaker relatives: less than or equal to 133% FPG",
+        "snippetHash": "2be57fbc089bae56d5411344201ff97b1fab05afb811ade3d655e47d2d618a80"
+      },
+      "inputs": ["fact:countable_income_fpl_percent"],
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "countable_income_fpl_percent"
+          },
+          133
+        ]
+      }
+    },
+    {
+      "id": "medicaid.qc.renewal.income.magi.adult_without_children",
+      "jurisdiction": "MN",
+      "program": "Medicaid",
+      "title": "Adults without children - published Medicaid income screen",
+      "status": "active",
+      "kind": "test",
+      "unit": "bool",
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here.",
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3 and DHS-3461A, July 2026-June 2027 MA income guideline edition",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-3-3",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.3.3",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the base percentage for each group and the five-point disregard procedure.",
+            "sha256": "sha256:30e607f4219225228eb8186f0dee7e07485b1366c4adc343cf26766c356dca4d"
+          },
+          {
+            "identity": "mn-dhs-3461a",
+            "citation": "Minnesota DHS-3461A, MA income guidelines effective July 1, 2026 through June 30, 2027",
+            "documentType": "manual",
+            "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "interprets_requirement",
+            "roleExplanation": "Corroborates the published group percentages and guideline period. Its approximate dollar amounts are not used.",
+            "sha256": "sha256:df0fbeff5cb01797bea934709cdbc40a4c51d38631a0d7a5b6801ebb653e514d"
+          },
+          {
+            "identity": "42cfr435-603",
+            "citation": "42 CFR 435.603(d)(4)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Sets the federal MAGI disregard and limits when it applies; an unadjusted percentage is not interchangeable with the verified countable percentage.",
+            "sha256": "sha256:5a9a6de00621bac2e9ef580b213e31ea2bd04b2de87c22d6cb9f12230751ba33"
+          }
+        ],
+        "snippet": "Adults without children: less than or equal to 133% FPG",
+        "snippetHash": "9466382df7c6d2da4389cd6f744032bd1bea3bffd303ae034d63e6e141153b9e"
+      },
+      "inputs": ["fact:countable_income_fpl_percent"],
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "countable_income_fpl_percent"
+          },
+          133
+        ]
+      }
+    },
+    {
+      "id": "chip.qc.renewal.income.peachcare_children",
+      "jurisdiction": "GA",
+      "program": "CHIP",
+      "title": "PeachCare for Kids (children through age 18) - published CHIP income screen",
+      "status": "active",
+      "kind": "test",
+      "unit": "bool",
+      "effective": {
+        "from": "2026-11-21",
+        "to": "2026-12-31"
+      },
+      "notes": "Checks the published percentage ceiling only for an established Georgia PeachCare for Kids child group. It does not set the household's MAGI, use the undated dollar table from the web page, decide Medicaid eligibility, or test age, other coverage or continuous eligibility. The dates delimit this checked edition rather than establishing when Georgia first adopted the standard.",
+      "source": {
+        "citation": "Georgia Department of Community Health, PeachCare for Kids Eligibility Criteria",
+        "url": "https://dch.georgia.gov/peachcare-kids/eligibility-criteria",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "ga-dch-peachcare-eligibility",
+            "citation": "Georgia Department of Community Health, PeachCare for Kids Eligibility Criteria",
+            "documentType": "guidance",
+            "url": "https://dch.georgia.gov/peachcare-kids/eligibility-criteria",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "The administering agency states the 247% ceiling for PeachCare children and separately excludes Medicaid-eligible children.",
+            "sha256": "sha256:150b62e65ef8a141b5c2238eeeda78b151fb0e5b70936c932445194eaf3ebba6"
+          }
+        ],
+        "snippet": "Income amounts are based on 247 percent of the Federal Poverty Guidelines and are updated annually.",
+        "snippetHash": "c17d544b330a2629afee4d2d03cd7ef594435e3b2466e257163694b73b28fcdf"
+      },
+      "inputs": ["fact:countable_income_fpl_percent"],
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "countable_income_fpl_percent"
+          },
+          247
+        ]
+      }
+    },
+    {
+      "id": "chip.qc.renewal.income.fcep",
+      "jurisdiction": "MN",
+      "program": "CHIP",
+      "title": "From conception to end of pregnancy - published CHIP income screen",
+      "status": "active",
+      "kind": "test",
+      "unit": "bool",
+      "effective": {
+        "from": "2026-11-21",
+        "to": "2026-12-31"
+      },
+      "notes": "Checks only the base income ceiling for Minnesota's separate CHIP from-conception-to-end-of-pregnancy population. Minnesota administers this coverage as CHIP-funded Medical Assistance. This does not apply to the Title XIX MA pregnancy group, CHIP-funded Medicaid infant category, other insurance exclusions, spenddown, or termination during a continuous-eligibility period. The dates delimit this checked edition rather than establishing when Minnesota first adopted the standard.",
+      "source": {
+        "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.2.1.2 and CMS-approved MN-24-0026",
+        "url": "https://hcopub.dhs.state.mn.us/epm/2_2_2_1_2.htm",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "mn-epm-2-2-2-1-2",
+            "citation": "Minnesota DHS Eligibility Policy Manual section 2.2.2.1.2, published February 6, 2026",
+            "documentType": "manual",
+            "url": "https://hcopub.dhs.state.mn.us/epm/2_2_2_1_2.htm",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Specifies the 278% income standard and no spenddown for the CHIP-funded pregnancy group.",
+            "sha256": "sha256:01e3ecabe64fff2430c18b8f778cee0a50c5c6aadc5bb21de1a8a64168ea1bb2"
+          },
+          {
+            "identity": "cms-mn-24-0026",
+            "citation": "CMS-approved Minnesota CHIP State Plan Amendment MN-24-0026",
+            "documentType": "state_plan_amendment",
+            "url": "https://www.medicaid.gov/CHIP/Downloads/MN-24-0026.pdf",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "establishes_requirement",
+            "roleExplanation": "Identifies the population as Minnesota's separate CHIP from-conception-to-end-of-pregnancy group and establishes its continuous eligibility protections; does not establish the income figure.",
+            "sha256": "sha256:9b0e0613fa2baecb2a0b534f8dcdcf501a07e6f67eb40018c3468265d9254da2"
+          }
+        ],
+        "snippet": "Has income at or below 278% FPG. There is no spenddown eligibility under CHIP-funded MA.",
+        "snippetHash": "b3fdb297ca5b7237dce2cc758552e340db028d41908037d83f273f36c9373eda"
+      },
+      "inputs": ["fact:countable_income_fpl_percent"],
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "countable_income_fpl_percent"
+          },
+          278
+        ]
+      }
+    },
+    {
+      "jurisdiction": "AL",
+      "effective": {
+        "from": "2025-06-03"
+      },
+      "program": "CHIP",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "authority": "option",
+      "id": "chip.qc.renewal.review_path",
+      "title": "Separate CHIP review process selected in the state plan",
+      "notes": "Applies to separate CHIP only, not CHIP-funded Medicaid.",
+      "inputs": ["fact:chip_review_path"],
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "chip_review_path"
+          },
+          "program_specific"
+        ]
+      },
+      "source": {
+        "citation": "CMS-approved Alabama CHIP State Plan, AL-25-0033-NPP / AL-25-0033-NPPR, section 12.1",
+        "url": "https://www.medicaid.gov/CHIP/Downloads/AL-25-0033-NPP-NPPR.pdf",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "cms-chip-al-25-0033-npp-section-12-1",
+            "citation": "AL-25-0033-NPP / AL-25-0033-NPPR, Alabama CHIP State Plan section 12.1, pp. 12-13",
+            "documentType": "state_plan",
+            "url": "https://www.medicaid.gov/CHIP/Downloads/AL-25-0033-NPP-NPPR.pdf",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Selects program-specific review and sets the sequence and deadlines for ALL Kids eligibility and enrollment review requests.",
+            "sha256": "sha256:80446b5ca7c675b576a52ae84edbbbf84d57fd2816db90661b6b02f78bd1ac0d"
+          }
+        ],
+        "snippet": "Alabama's review process meets the requirements of the Program Specific Review as outlined in CFR.457.1120 - 457.1180. The review process for children enrolled in a CHIP Medicaid expansion is the same as the review process for children enrolled in other Medicaid full service children's programs.",
+        "snippetHash": "4083cc46ea40301a22c279c28912d18a3e6de48a1e04b7223466634afcd83817"
+      }
+    },
+    {
+      "jurisdiction": "AL",
+      "effective": {
+        "from": "2025-06-03"
+      },
+      "program": "CHIP",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "authority": "option",
+      "id": "chip.qc.renewal.review_request.informal",
+      "title": "Informal review requested within 60 days of the original decision",
+      "notes": "Standard request only. Use the actual decision date from the immediately preceding stage and the request date specified in the source. Does not rule on exceptions, expedited review, the merits, or whether coverage must continue.",
+      "source": {
+        "citation": "CMS-approved Alabama CHIP State Plan, AL-25-0033-NPP / AL-25-0033-NPPR, section 12.1",
+        "url": "https://www.medicaid.gov/CHIP/Downloads/AL-25-0033-NPP-NPPR.pdf",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "cms-chip-al-25-0033-npp-section-12-1",
+            "citation": "AL-25-0033-NPP / AL-25-0033-NPPR, Alabama CHIP State Plan section 12.1, pp. 12-13",
+            "documentType": "state_plan",
+            "url": "https://www.medicaid.gov/CHIP/Downloads/AL-25-0033-NPP-NPPR.pdf",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Selects program-specific review and sets the sequence and deadlines for ALL Kids eligibility and enrollment review requests.",
+            "sha256": "sha256:80446b5ca7c675b576a52ae84edbbbf84d57fd2816db90661b6b02f78bd1ac0d"
+          }
+        ],
+        "snippet": "The applicant can initiate an Informal Review by contacting the ALL Kids office by telephone, e-mail, or letter. This request must be made to ALL Kids within 60 days of the date of the decision with which the applicant is dissatisfied.",
+        "snippetHash": "5fd0fd5f1febf7f2079990306df0cbd2c1ad1659f4e32f7ac992d68f424d11a6"
+      },
+      "inputs": ["fact:chip_review_path", "fact:days_since_prior_decision"],
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "fact": "chip_review_path"
+              },
+              "program_specific"
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "days_since_prior_decision"
+              },
+              0
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "fact": "days_since_prior_decision"
+              },
+              60
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "jurisdiction": "AL",
+      "effective": {
+        "from": "2025-06-03"
+      },
+      "program": "CHIP",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "authority": "option",
+      "id": "chip.qc.renewal.review_request.administrative",
+      "title": "Written administrative review request received within 10 days of the informal decision",
+      "notes": "Standard request only. Use the actual decision date from the immediately preceding stage and the request date specified in the source. Does not rule on exceptions, expedited review, the merits, or whether coverage must continue.",
+      "source": {
+        "citation": "CMS-approved Alabama CHIP State Plan, AL-25-0033-NPP / AL-25-0033-NPPR, section 12.1",
+        "url": "https://www.medicaid.gov/CHIP/Downloads/AL-25-0033-NPP-NPPR.pdf",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "cms-chip-al-25-0033-npp-section-12-1",
+            "citation": "AL-25-0033-NPP / AL-25-0033-NPPR, Alabama CHIP State Plan section 12.1, pp. 12-13",
+            "documentType": "state_plan",
+            "url": "https://www.medicaid.gov/CHIP/Downloads/AL-25-0033-NPP-NPPR.pdf",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Selects program-specific review and sets the sequence and deadlines for ALL Kids eligibility and enrollment review requests.",
+            "sha256": "sha256:80446b5ca7c675b576a52ae84edbbbf84d57fd2816db90661b6b02f78bd1ac0d"
+          }
+        ],
+        "snippet": "A written request for Administrative Review must be received within ten days of the final decision from the Informal Review.",
+        "snippetHash": "7e401e3f234db0966b65e2ed5f71dedf4526befcd4041dae57c6d0ff55d87c69"
+      },
+      "inputs": [
+        "fact:chip_review_path",
+        "fact:days_since_prior_decision",
+        "fact:written_request"
+      ],
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "fact": "chip_review_path"
+              },
+              "program_specific"
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "days_since_prior_decision"
+              },
+              0
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "fact": "days_since_prior_decision"
+              },
+              10
+            ]
+          },
+          {
+            "fact": "written_request"
+          }
+        ]
+      }
+    },
+    {
+      "jurisdiction": "AL",
+      "effective": {
+        "from": "2025-06-03"
+      },
+      "program": "CHIP",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "authority": "option",
+      "id": "chip.qc.renewal.review_request.formal",
+      "title": "Written formal review request submitted within 10 days of the administrative decision",
+      "notes": "Standard request only. Use the actual decision date from the immediately preceding stage and the request date specified in the source. Does not rule on exceptions, expedited review, the merits, or whether coverage must continue.",
+      "source": {
+        "citation": "CMS-approved Alabama CHIP State Plan, AL-25-0033-NPP / AL-25-0033-NPPR, section 12.1",
+        "url": "https://www.medicaid.gov/CHIP/Downloads/AL-25-0033-NPP-NPPR.pdf",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29",
+        "verifiedAt": "2026-11-29",
+        "governing": [
+          {
+            "identity": "cms-chip-al-25-0033-npp-section-12-1",
+            "citation": "AL-25-0033-NPP / AL-25-0033-NPPR, Alabama CHIP State Plan section 12.1, pp. 12-13",
+            "documentType": "state_plan",
+            "url": "https://www.medicaid.gov/CHIP/Downloads/AL-25-0033-NPP-NPPR.pdf",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29",
+            "role": "implements_requirement",
+            "roleExplanation": "Selects program-specific review and sets the sequence and deadlines for ALL Kids eligibility and enrollment review requests.",
+            "sha256": "sha256:80446b5ca7c675b576a52ae84edbbbf84d57fd2816db90661b6b02f78bd1ac0d"
+          }
+        ],
+        "snippet": "To be considered by the State Health Officer or designee, a written request for a Formal Review must be submitted to the ALL Kids office within ten days of the final decision of the Administrative Review Committee.",
+        "snippetHash": "ed2c1eb919589b18b438017f7e783782bf2495c966d7ce14c381e5fcbc880c0e"
+      },
+      "inputs": [
+        "fact:chip_review_path",
+        "fact:days_since_prior_decision",
+        "fact:written_request"
+      ],
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "fact": "chip_review_path"
+              },
+              "program_specific"
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "days_since_prior_decision"
+              },
+              0
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "fact": "days_since_prior_decision"
+              },
+              10
+            ]
+          },
+          {
+            "fact": "written_request"
+          }
+        ]
+      }
+    }
+  ]
+}

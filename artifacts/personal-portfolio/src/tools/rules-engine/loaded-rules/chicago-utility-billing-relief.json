@@ -1,0 +1,212 @@
+{
+  "$comment": "Chicago Utility Billing Relief rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_chi_ubr_residency",
+      "jurisdiction": "CHI",
+      "program": "Chicago Utility Billing Relief",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CHI UBR - Chicago Residency Requirement (MCC Sec. 11-12-545(d)(1))",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "isChicagoResident"
+          },
+          true
+        ]
+      },
+      "inputs": [
+        "fact:isChicagoResident"
+      ],
+      "source": {
+        "citation": "MCC Sec. 11-12-545(d)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "In order to become a Participant, a Homeowner must own and occupy the single-family, two-unit, or three-unit residence in the City of Chicago for which participation in the UBR is sought, and must meet the eligibility criteria to participate in the LIHEAP...",
+        "snippetHash": "cda1de2009421fff37001ffb250ba757e121a60203e5286384cecb7564b17c5a",
+        "url": "https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2656985",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 23 (fr_chi_ubr_residency)",
+        "versionSha256": "dd752fffbcb26cf062c8734fe2133fddce358296da082f1607bbced88a7bb1f8"
+      },
+      "notes": "Chicago Utility Billing Relief (UBR): the applicant must be a current City of Chicago resident (isChicagoResident = true). Residency is verified against City of Chicago utility billing records and DWM account data. MCC Sec. 11-12-545(d)(1). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_chi_ubr_account_holder",
+      "jurisdiction": "CHI",
+      "program": "Chicago Utility Billing Relief",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CHI UBR - Water/Sewer Account Holder Requirement (MCC Sec. 11-12-545(d)(1))",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "hasWaterSewerAccount"
+          },
+          true
+        ]
+      },
+      "inputs": [
+        "fact:hasWaterSewerAccount"
+      ],
+      "source": {
+        "citation": "MCC Sec. 11-12-545(d)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "To qualify for UBR, residents must be the owner of a single-family home, two-flat, or three-flat, reside in the property, and be responsible for their City utility bill.",
+        "snippetHash": "fe0c298dd01e151de7a4ce2b683e46e10087460430be661eb8af7577658bb504",
+        "url": "https://www.chicago.gov/content/dam/city/depts/fin/Utility/UBR%20Annual%20Report%202025.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 24 (fr_chi_ubr_account_holder)",
+        "versionSha256": "2d71cd7582eb8694b8e8af70e55b3ab601e34557c9374b3973e57adb4a6150d2"
+      },
+      "notes": "Chicago Utility Billing Relief (UBR): the applicant must be the City of Chicago Department of Water Management water/sewer account holder or co-applicant of record (hasWaterSewerAccount = true). Third-party payers not on the account are ineligible. MCC Sec. 11-12-545(d)(1). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_chi_ubr_income_400fpl",
+      "jurisdiction": "CHI",
+      "program": "Chicago Utility Billing Relief",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CHI UBR - Gross Income Test (400% FPL; MCC Sec. 11-12-565; City of Chicago Ord. O2019-4604)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              100,
+              {
+                "fact": "monthlyGrossIncome"
+              }
+            ]
+          },
+          {
+            "op": "mul",
+            "args": [
+              400,
+              {
+                "fact": "federalPovertyLevel"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:federalPovertyLevel",
+        "fact:monthlyGrossIncome"
+      ],
+      "source": {
+        "citation": "MCC Sec. 11-12-565; City of Chicago Ord. O2019-4604",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2656960"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 39 (fr_chi_ubr_income_400fpl)",
+        "versionSha256": "82f3e6d9f4a14da7145cf92bcbd2f8b998ea5f7da6dd097b8a59479daac895ae"
+      },
+      "notes": "Chicago Utility Billing Relief (UBR): household gross monthly income must not exceed 400% of the Federal Poverty Level to qualify for the 50% water and sewer bill discount. Administered by the Chicago Department of Finance. Program is open to all Chicago residents with a City water/sewer account who meet the income test. No resource test applies. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 400 x federalPovertyLevel. Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: LIHEAP income criteria (MCC 11-12-545(d)(1)); the City UBR portal lists $3,990 per 30 days for 1 person and $8,250 for 4, about 300% of the 2026 poverty guideline. Quote: \"In order to become a Participant, a Homeowner must own and occupy the single-family, two-unit, or three-unit residence in the City of Chicago for which participation in the UBR is sought, and must meet the eligibility criteria to participate in the LIHEAP with the exception of any United States citi\" (https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2656960). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.hearing_program_config.chi_ubr.hearing_request_window_days.chi",
+      "jurisdiction": "CHI",
+      "program": "Chicago Utility Billing Relief",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "CHI_UBR hearing: statutoryWindowDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 35,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config, row 2, column statutoryWindowDays (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chicago_hearing_program_config",
+        "locator": "row 2, column statutoryWindowDays",
+        "versionSha256": "62e59e697f2e49e5e7396fb47fba9223f3263498a7565f8e86822ae731aca763"
+      },
+      "notes": "Workbook source file: seedChiHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.hearing_program_config.chi_ubr.max_continuances.chi",
+      "jurisdiction": "CHI",
+      "program": "Chicago Utility Billing Relief",
+      "kind": "parameter",
+      "unit": "count",
+      "status": "active",
+      "title": "CHI_UBR hearing: maxContinuances",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 2,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config, row 2, column maxContinuances (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chicago_hearing_program_config",
+        "locator": "row 2, column maxContinuances",
+        "versionSha256": "62e59e697f2e49e5e7396fb47fba9223f3263498a7565f8e86822ae731aca763"
+      },
+      "notes": "Workbook source file: seedChiHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.hearing_program_config.chi_ubr.separate_decider_required.chi",
+      "jurisdiction": "CHI",
+      "program": "Chicago Utility Billing Relief",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "CHI_UBR hearing: requireSeparateDecider",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": true,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config, row 2, column requireSeparateDecider (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chicago_hearing_program_config",
+        "locator": "row 2, column requireSeparateDecider",
+        "versionSha256": "62e59e697f2e49e5e7396fb47fba9223f3263498a7565f8e86822ae731aca763"
+      },
+      "notes": "Workbook source file: seedChiHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ]
+}

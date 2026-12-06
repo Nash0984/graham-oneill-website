@@ -1,0 +1,203 @@
+{
+  "$comment": "Cook County homeowner exemption rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_chi_cook_homeowner_exemption_owner_occupied",
+      "jurisdiction": "COOK",
+      "program": "Cook County homeowner exemption",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cook County Homeowner Exemption - Owner-Occupancy Test (35 ILCS 200/15-175(a))",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "isOwnerOccupied"
+          },
+          true
+        ]
+      },
+      "inputs": [
+        "fact:isOwnerOccupied"
+      ],
+      "source": {
+        "citation": "35 ILCS 200/15-175(a)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "\"Homestead property\" under this Section includes residential property that is occupied by its owner or owners as his or their principal dwelling place, or that is a leasehold interest on which a single family residence is situated, which is occupied as a residence by a person who has an ownership interest therein...",
+        "snippetHash": "d6ee2c58bd89a30343edce78b1c4f454e131acf702aebf9441fad68c80b582a9",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-175",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 28 (fr_chi_cook_homeowner_exemption_owner_occupied)",
+        "versionSha256": "1f568926807a3071c96131fe34601e580ebb437fc433c239aeeea1827fe36c27"
+      },
+      "notes": "Cook County Homeowner Exemption: the property must be owner-occupied by the applicant (isOwnerOccupied = true). This exemption reduces the Equalized Assessed Value (EAV) by $10,000. Rental properties, commercial properties, and properties not occupied by the owner are ineligible. 35 ILCS 200/15-175(a). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_chi_cook_homeowner_exemption_primary_residence",
+      "jurisdiction": "COOK",
+      "program": "Cook County homeowner exemption",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cook County Homeowner Exemption - Primary Residence Test (35 ILCS 200/15-175(b))",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "isPrimaryResidence"
+          },
+          true
+        ]
+      },
+      "inputs": [
+        "fact:isPrimaryResidence"
+      ],
+      "source": {
+        "citation": "35 ILCS 200/15-175(b)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "\"Homestead property\" under this Section includes residential property that is occupied by its owner or owners as his or their principal dwelling place, or that is a leasehold interest on which a single family residence is situated, which is occupied as a residence by a person who has an ownership interest therein...",
+        "snippetHash": "d6ee2c58bd89a30343edce78b1c4f454e131acf702aebf9441fad68c80b582a9",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-175",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 29 (fr_chi_cook_homeowner_exemption_primary_residence)",
+        "versionSha256": "21483b63408976d3385aa00516a0ee77cb6640f789fa91ff2007d13171f9d222"
+      },
+      "notes": "Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_cook_homeowner_exemption_eligibility",
+      "jurisdiction": "COOK",
+      "program": "Cook County homeowner exemption",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cook County Homeowner Exemption - Owner-Occupancy Test (35 ILCS 200/15-175)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "isHomeowner"
+          },
+          {
+            "fact": "isPrimaryResidence"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:isHomeowner",
+        "fact:isPrimaryResidence"
+      ],
+      "source": {
+        "citation": "35 ILCS 200/15-175",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "\"Homestead property\" under this Section includes residential property that is occupied by its owner or owners as his or their principal dwelling place, or that is a leasehold interest on which a single family residence is situated, which is occupied as a residence by a person who has an ownership interest therein...",
+        "snippetHash": "d6ee2c58bd89a30343edce78b1c4f454e131acf702aebf9441fad68c80b582a9",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-175",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 43 (fr_cook_homeowner_exemption_eligibility)",
+        "versionSha256": "e33198af66b4b2092cf827e003b3e3d956b2e92bb765847e3789b039dcbedfd2"
+      },
+      "notes": "Cook County Homeowner Exemption reduces the equalized assessed value (EAV) of an owner-occupied primary residence by $10,000, lowering the property tax bill. Eligibility requires both: (1) applicant is the homeowner of record, and Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    },
+    {
+      "id": "workbook.hearing_program_config.cook_homeowner_exemption.hearing_request_window_days.chi",
+      "jurisdiction": "CHI",
+      "program": "Cook County homeowner exemption",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "COOK_HOMEOWNER_EXEMPTION hearing: statutoryWindowDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 35,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config, row 5, column statutoryWindowDays (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chicago_hearing_program_config",
+        "locator": "row 5, column statutoryWindowDays",
+        "versionSha256": "37508f5af612b782cdfb9f7c7a54028da5707785f5d20b428b15cfbad613fc18"
+      },
+      "notes": "Workbook source file: seedChiHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.hearing_program_config.cook_homeowner_exemption.max_continuances.chi",
+      "jurisdiction": "CHI",
+      "program": "Cook County homeowner exemption",
+      "kind": "parameter",
+      "unit": "count",
+      "status": "active",
+      "title": "COOK_HOMEOWNER_EXEMPTION hearing: maxContinuances",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 2,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config, row 5, column maxContinuances (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chicago_hearing_program_config",
+        "locator": "row 5, column maxContinuances",
+        "versionSha256": "37508f5af612b782cdfb9f7c7a54028da5707785f5d20b428b15cfbad613fc18"
+      },
+      "notes": "Workbook source file: seedChiHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.hearing_program_config.cook_homeowner_exemption.separate_decider_required.chi",
+      "jurisdiction": "CHI",
+      "program": "Cook County homeowner exemption",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "COOK_HOMEOWNER_EXEMPTION hearing: requireSeparateDecider",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": true,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config, row 5, column requireSeparateDecider (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chicago_hearing_program_config",
+        "locator": "row 5, column requireSeparateDecider",
+        "versionSha256": "37508f5af612b782cdfb9f7c7a54028da5707785f5d20b428b15cfbad613fc18"
+      },
+      "notes": "Workbook source file: seedChiHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ]
+}

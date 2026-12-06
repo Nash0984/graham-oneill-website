@@ -7,9 +7,7 @@ import { fileURLToPath } from 'node:url';
 // The owner keeps site text free of accented letters and typographic marks: curly quotes and
 // apostrophes, en and em dashes, ellipses, middle dots, bullets, arrows, section signs and the minus
 // sign. This test fails on any character outside ASCII in site text, video captions and the link-preview
-// image source, so a mark that returns is caught. One folder stays out of scope: src/tools/rules-engine is
-// copied unchanged from Nash0984/qc_platform at the commit in src/tools/shared-files.json. The link-preview
-// PNG is rendered from src/assets/og-image.svg, so change both together.
+// image source, so a mark that returns is caught. The link-preview PNG is rendered from src/assets/og-image.svg, so change both together.
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const repo = path.resolve(root, '..', '..');
@@ -20,7 +18,7 @@ const scanned = [
   path.join(repo, 'lib', 'website-claims', 'src'),
   path.join(repo, 'lib', 'website-metadata', 'src'),
 ];
-const skipped = [path.join(root, 'src', 'tools', 'rules-engine')];
+const skipped = [];
 const extensions = new Set(['.ts', '.tsx', '.js', '.mjs', '.json', '.html', '.css', '.svg', '.vtt', '.txt', '.xml']);
 const marks = /[^\x00-\x7f]/u;
 

@@ -1,0 +1,494 @@
+{
+  "$comment": "HUD rental assistance (all programs: shared income, rent and eligibility rules) rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.net_family_assets_eligibility_limit_public_housing_section_8.us",
+      "jurisdiction": "US",
+      "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Net family assets eligibility limit (public housing, Section 8)",
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "value": 10979700,
+      "source": {
+        "citation": "24 CFR 5.618(a)(1)(i)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.huduser.gov/portal/sites/default/files/datasets/inflationary-adjustments/CY2026-Revised-Amounts-And-Passbook-Rate.pdf"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 740",
+        "versionSha256": "6baaf35eaefd0c7cc116102b69e64f3917392291693b28aba96da2fed94f60ee"
+      },
+      "notes": "Calendar-year HUD value; fiscal_year uses TY for calendar year. Applies only to agencies and owners complying with HOTMA sections 102 and 104. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: HUD CY2027 Inflation-Adjusted Values (Table 1), Revised Amounts and Passbook Rate, effective Jan. 1, 2027. Proof task, 2026-12-06: supports, quoting \"2026 HUD Inflation-Adjusted Values (Table 1): Effective January 1, 2026 ... Eligibility restriction on net family assets | 24 CFR Sec. 5.618(a)(1)(i) | $105,574\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "drive.fact_register.net_family_assets_eligibility_limit_public_housing_section_8.us",
+      "jurisdiction": "US",
+      "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Net family assets eligibility limit (public housing, Section 8)",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 10557400,
+      "source": {
+        "citation": "24 CFR 5.618(a)(1)(i)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2026 HUD Inflation-Adjusted Values (Table 1): Effective January 1, 2026 ... Eligibility restriction on net family assets | 24 CFR Sec. 5.618(a)(1)(i) | $105,574",
+        "snippetHash": "8f6ba899e98f85a6c593902ef98cb887dc54e9c5c0697f287c20d9a5dcba8e00",
+        "url": "https://www.huduser.gov/portal/sites/default/files/datasets/inflationary-adjustments/CY2026-Revised-Amounts-And-Passbook-Rate.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 741",
+        "versionSha256": "4c2a652d32218009a296ef9ccfc0c4d13c04d11da658449611579fc024a82824"
+      },
+      "notes": "Calendar-year HUD value; fiscal_year uses TY for calendar year. Applies only to agencies and owners complying with HOTMA sections 102 and 104. Base figure in the regulation is $100,000. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: HUD CY2026 Inflation-Adjusted Values (Table 1), effective Jan. 1, 2026."
+    },
+    {
+      "id": "drive.fact_register.threshold_above_which_imputed_returns_on_net_family_assets_are_calcula.us",
+      "jurisdiction": "US",
+      "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Threshold above which imputed returns on net family assets are calculated; asset self-certification threshold",
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "value": 5489800,
+      "source": {
+        "citation": "24 CFR 5.609(a)(2), 5.603(b), 5.618(b)(1)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.huduser.gov/portal/sites/default/files/datasets/inflationary-adjustments/CY2026-Revised-Amounts-And-Passbook-Rate.pdf"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 742",
+        "versionSha256": "121ed9d4d147524ae4bcc9aea315e88bbf8a4bbec54daee0e4633d23ef3564d1"
+      },
+      "notes": "Calendar-year HUD value; fiscal_year uses TY for calendar year. Applies only to agencies and owners complying with HOTMA sections 102 and 104. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: HUD CY2027 Inflation-Adjusted Values (Table 1). Proof task, 2026-12-06: supports, quoting \"2026 HUD Inflation-Adjusted Values (Table 1): Effective January 1, 2026 ... Threshold above which imputed returns must be calculated on net family assets | 24 CFR Secs. 5.609(a)(2) and (b)(1) | $52,787\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "drive.fact_register.threshold_above_which_imputed_returns_on_net_family_assets_are_calcula.us",
+      "jurisdiction": "US",
+      "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Threshold above which imputed returns on net family assets are calculated; asset self-certification threshold",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 5278700,
+      "source": {
+        "citation": "24 CFR 5.609(a)(2), 5.603(b), 5.618(b)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2026 HUD Inflation-Adjusted Values (Table 1): Effective January 1, 2026 ... Threshold above which imputed returns must be calculated on net family assets | 24 CFR Secs. 5.609(a)(2) and (b)(1) | $52,787",
+        "snippetHash": "0fb9d1ea1f59cb9924b4c6baf009caa090ce25b10a6288fd223f8b307b9f67ae",
+        "url": "https://www.huduser.gov/portal/sites/default/files/datasets/inflationary-adjustments/CY2026-Revised-Amounts-And-Passbook-Rate.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 743",
+        "versionSha256": "44a39e549e456ea6ee47425d3a5fd4c54357772496f53667f68c4f61e530eb68"
+      },
+      "notes": "Calendar-year HUD value; fiscal_year uses TY for calendar year. Applies only to agencies and owners complying with HOTMA sections 102 and 104. Base figure in the regulation is $50,000. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: HUD CY2026 Inflation-Adjusted Values (Table 1)."
+    },
+    {
+      "id": "drive.fact_register.mandatory_deduction_per_dependent.us",
+      "jurisdiction": "US",
+      "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Mandatory deduction per dependent",
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "value": 52500,
+      "source": {
+        "citation": "24 CFR 5.611(a)(1)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.huduser.gov/portal/sites/default/files/datasets/inflationary-adjustments/CY2026-Revised-Amounts-And-Passbook-Rate.pdf"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 744",
+        "versionSha256": "aa249999855f457c66d5ea197a957f13169d647e06519609c203d1424c38664e"
+      },
+      "notes": "Calendar-year HUD value; fiscal_year uses TY for calendar year. Applies only to agencies and owners complying with HOTMA sections 102 and 104. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: HUD CY2027 Inflation-Adjusted Values (Table 1). Proof task, 2026-12-06: supports, quoting \"2026 HUD Inflation-Adjusted Values (Table 1): Effective January 1, 2026 ... Mandatory deduction for a dependent | 24 CFR Sec. 5.611(a)(1) | $500\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "drive.fact_register.mandatory_deduction_per_dependent.us",
+      "jurisdiction": "US",
+      "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Mandatory deduction per dependent",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 50000,
+      "source": {
+        "citation": "24 CFR 5.611(a)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2026 HUD Inflation-Adjusted Values (Table 1): Effective January 1, 2026 ... Mandatory deduction for a dependent | 24 CFR Sec. 5.611(a)(1) | $500",
+        "snippetHash": "06864e86e5437e3961003f8a6fbe429b1e18c7f0daf27b238da91d96f7f34d9a",
+        "url": "https://www.huduser.gov/portal/sites/default/files/datasets/inflationary-adjustments/CY2026-Revised-Amounts-And-Passbook-Rate.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 745",
+        "versionSha256": "d89a3f32978e32cc550bca119afccfd487524ff62857e3370b22f0cb88f4059d"
+      },
+      "notes": "Calendar-year HUD value; fiscal_year uses TY for calendar year. Applies only to agencies and owners complying with HOTMA sections 102 and 104. Base figure in the regulation is $480. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: HUD CY2026 Inflation-Adjusted Values (Table 1)."
+    },
+    {
+      "id": "drive.fact_register.mandatory_deduction_for_an_elderly_or_disabled_family.us",
+      "jurisdiction": "US",
+      "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Mandatory deduction for an elderly or disabled family",
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "value": 57500,
+      "source": {
+        "citation": "24 CFR 5.611(a)(2)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.huduser.gov/portal/sites/default/files/datasets/inflationary-adjustments/CY2026-Revised-Amounts-And-Passbook-Rate.pdf"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 746",
+        "versionSha256": "149413424b1c35185b7a8a91bde9d136da7199ccc8bdf7845f283de1882021f8"
+      },
+      "notes": "Calendar-year HUD value; fiscal_year uses TY for calendar year. Applies only to agencies and owners complying with HOTMA sections 102 and 104. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: HUD CY2027 Inflation-Adjusted Values (Table 1). Proof task, 2026-12-06: supports, quoting \"2026 HUD Inflation-Adjusted Values (Table 1): Effective January 1, 2026 ... Mandatory deduction for elderly and disabled families | 24 CFR Sec. 5.611(a)(2) | $550\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "drive.fact_register.mandatory_deduction_for_an_elderly_or_disabled_family.us",
+      "jurisdiction": "US",
+      "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Mandatory deduction for an elderly or disabled family",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 55000,
+      "source": {
+        "citation": "24 CFR 5.611(a)(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2026 HUD Inflation-Adjusted Values (Table 1): Effective January 1, 2026 ... Mandatory deduction for elderly and disabled families | 24 CFR Sec. 5.611(a)(2) | $550",
+        "snippetHash": "b7adef8aab92791f5f92a1c2bc5025ed6bc9b853a6f9f9e5d4d88e7afde5e796",
+        "url": "https://www.huduser.gov/portal/sites/default/files/datasets/inflationary-adjustments/CY2026-Revised-Amounts-And-Passbook-Rate.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 747",
+        "versionSha256": "a8365fb42b4fa87524181b4e3cc42640b6425d360b8fa5fbaabeb23d1b969501"
+      },
+      "notes": "Calendar-year HUD value; fiscal_year uses TY for calendar year. Applies only to agencies and owners complying with HOTMA sections 102 and 104. Base figure in the regulation is $525. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: HUD CY2026 Inflation-Adjusted Values (Table 1)."
+    },
+    {
+      "id": "drive.fact_register.income_exclusion_for_earned_income_of_a_full_time_student_dependent_ex.us",
+      "jurisdiction": "US",
+      "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Income exclusion for earned income of a full-time student dependent; exclusion for adoption assistance payments",
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "value": "$525 (2027); $500 (2026)",
+      "source": {
+        "citation": "24 CFR 5.609(b)(14) and (b)(15)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Income exclusion for earned income of dependent full-time students 24 CFR Sec. 5.609(b)(14) $525 ... Income exclusion for adoption assistance payments 24 CFR Sec. 5.609(b)(15) $525",
+        "snippetHash": "7a69d73e80710f535b5f0b9e19e48fa913579aa55e2e233c9d830d8b1869e068",
+        "url": "https://www.huduser.gov/portal/sites/default/files/datasets/inflationary-adjustments/CY2027-Revised-Amounts-And-Passbook-Rate.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 748",
+        "versionSha256": "8ce643dde6791a5a2d3e48e168676c54aba4f9752caafd224281d0b052ca62cf"
+      },
+      "notes": "Both amounts are indexed together. 2026 value is the prior-year figure. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: HUD CY2027 Inflation-Adjusted Values (Table 1) and HUD CY2026 Inflation-Adjusted Values (Table 1)."
+    },
+    {
+      "id": "drive.fact_register.passbook_savings_rate_used_to_impute_asset_income.us",
+      "jurisdiction": "US",
+      "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Passbook savings rate used to impute asset income",
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "value": "0.38% (2027); 0.40% (2026)",
+      "source": {
+        "citation": "24 CFR 5.609(a)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2027 HUD Passbook Savings Rate (Table 2): Effective January 1, 2027 ... Passbook Savings Rate 24 CFR 5.609(a) 0.38%",
+        "snippetHash": "39648287197769c36d0d8f3ee26c0531508ddc6fa98a0d32f235fc1cf048f4d5",
+        "url": "https://www.huduser.gov/portal/sites/default/files/datasets/inflationary-adjustments/CY2027-Revised-Amounts-And-Passbook-Rate.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 749",
+        "versionSha256": "fb8d7dfa772c73b9ca96c94d2fd9d2e04fe5cf6641867cf9a93adc9def04412d"
+      },
+      "notes": "2026 value 0.40% is the prior-year figure. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: HUD CY2027 Inflation-Adjusted Values (Table 1) and HUD CY2026 Inflation-Adjusted Values (Table 1)."
+    },
+    {
+      "id": "drive.fact_register.medical_and_disability_expense_deduction_threshold.us",
+      "jurisdiction": "US",
+      "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Medical and disability expense deduction threshold",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Expenses above 10 percent of annual income",
+      "source": {
+        "citation": "24 CFR 5.611(a)(3)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(3) The sum of the following, to the extent the sum exceeds ten percent of annual income: (i) Unreimbursed health and medical care expenses of any elderly family or disabled family; and (ii) Unreimbursed reasonable attendant care and auxiliary apparatus expenses...",
+        "snippetHash": "5b59f5620171d58b64581f3cd99299c9c41861a820434d815654d5e70358176a",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.611",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 750",
+        "versionSha256": "deffd357f7bdab02385be1ed3f1045dd7d55f7c10258ed20fe6ffd4623ddcb7a"
+      },
+      "notes": "Statutory percentage, not indexed. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 24 CFR 5.611."
+    },
+    {
+      "id": "drive.fact_register.family_payment_ttp_rule.us",
+      "jurisdiction": "US",
+      "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Family payment (TTP) rule",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Highest of 30% of monthly adjusted income, 10% of monthly income, welfare-designated housing portion, minimum rent, or (public housing) alternative non-public housing rent",
+      "source": {
+        "citation": "24 CFR 5.628; 42 U.S.C. 1437a",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Total tenant payment is the highest of the following amounts, rounded to the nearest dollar: (1) 30 percent of the family's monthly adjusted income; (2) 10 percent of the family's monthly income; (3) ... the portion of those payments which is so designated; (4) The minimum rent ...; or (5) For public housing only, the alternative non-public housing rent...",
+        "snippetHash": "9775444ceaacd959b9f61abe4db9a7e9240a3a5266ee44f9248c4210dbb9d572",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.628",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 751",
+        "versionSha256": "be43105c5ae470e27c63c1f999129f04cacedc8e964b04c7cef68f7337d103c9"
+      },
+      "notes": "Statutory formula; vouchers use a separate subsidy formula under 1437f(o). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 24 CFR 5.628."
+    },
+    {
+      "id": "drive.fact_register.maximum_minimum_rent.us",
+      "jurisdiction": "US",
+      "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Maximum minimum rent",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "$50 for public housing, vouchers and moderate rehabilitation; $25 for other Section 8",
+      "source": {
+        "citation": "24 CFR 5.630(a)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(2) For the public housing program and the section 8 moderate rehabilitation or voucher programs, the PHA may establish a minimum rent of up to $50. (3) For other section 8 programs, the minimum rent is $25.",
+        "snippetHash": "00c30f828de062a979f14dd8a4cefdea5adcb73de4ce661302a20ba28c45dac0",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.630",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 752",
+        "versionSha256": "7616ee85413e0ef9a1ba5253af7d884cfe5c055c789be9bdb96b64d75e9b1741"
+      },
+      "notes": "Agency sets the actual amount up to the cap; hardship exemption required. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 24 CFR 5.630."
+    },
+    {
+      "id": "drive.fact_register.income_limit_definitions_statute.us",
+      "jurisdiction": "US",
+      "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Income limit definitions (statute)",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Low-income: 80% of area median; very low-income: 50%; extremely low-income: greater of 30% of area median or the poverty guideline (capped by the very low limit)",
+      "source": {
+        "citation": "42 U.S.C. 1437a(b)(2); HUD FY2026 Income Limits Methodology",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(2)(A) The term \"low-income families\" means those families whose incomes do not exceed 80 per centum of the median income for the area ... (B) The term \"very low-income families\" means low-income families whose incomes do not exceed 50 per centum ... (C) The term extremely low-income families means very low-income families whose incomes do not exceed the higher of- (i) the poverty guidelines ... or (ii) 30 percent of the median family income for the area",
+        "snippetHash": "afac00f7d279af4bb591f6149765eaa35d05721dc122585ab9fbfc926e7803df",
+        "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1437a&num=0&edition=prelim",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 753",
+        "versionSha256": "32ee54f0fef2a07ce02e77c63a094ec17ebd8e431c59c3313af2156de75c978f"
+      },
+      "notes": "Percentages are set by statute; HUD publishes area dollar limits each year. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 42 U.S.C. 1437a; HUD methodology."
+    },
+    {
+      "id": "drive.fact_register.cap_on_year_to_year_change_in_income_limits.us",
+      "jurisdiction": "US",
+      "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Cap on year-to-year change in income limits",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": "10 percent absolute cap for FY2026 (twice the 5.045% national median change would be 10.09%)",
+      "source": {
+        "citation": "HUD Notice PDR-2026-01",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For 2026, the annual change measured by the ACS from 2023 to 2024 is approximately 5.045 percent. Twice this change is approximately 10.09 percent, which exceeds the ten percent absolute cap. So, for FY 2026, the income limits \"cap\" is 10.0 percent.",
+        "snippetHash": "c021c2e0c658c3ec32a10863d40bfc4be88ddbabb1bd800b4691f8f787f10dc8",
+        "url": "http://www.huduser.gov/portal/datasets/il/il26/Medians-FY26-Notice.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 756",
+        "versionSha256": "eaf696de459d3f9aaf318a92d4eb088edece602b459350463af2d257b9879054"
+      },
+      "notes": "HUD cap rule: decreases limited to 5 percent; increases to the greater of 5 percent or twice national change, with a 10 percent absolute cap since FY2024. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Medians-FY26-Notice.pdf."
+    },
+    {
+      "id": "drive.fact_register.pending_hud_proposal_on_work_requirements_and_term_limits.us",
+      "jurisdiction": "US",
+      "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Pending HUD proposal on work requirements and term limits",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Optional for agencies and owners: work requirement up to 40 hours per week; term limit no shorter than two years; proposed rule only, comments closed May 1, 2026, no final rule found",
+      "source": {
+        "citation": "91 FR 10016",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "HUD proposes to allow PHAs and Owners to require work-eligible adults to engage in work activities for up to 40 hours per week ... The proposed rule would also allow PHAs and Owners to establish term limits of no less than two years ... Comment due date: May 1, 2026.",
+        "snippetHash": "b8f12bd45f2f13d55061a6f1a41aca942cca791fdb0b826a3deb25e9f26eccfc",
+        "url": "https://www.federalregister.gov/d/2026-04095",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 757",
+        "versionSha256": "e456ef5734729177bd205023fe3c1ce00394e23e310d800f62951e553739cf46"
+      },
+      "notes": "Not in force. Status check 2026-10-25 via Federal Register search. HUD estimates about 750 agencies and 3,504 owners would adopt a policy. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: govinfo FR-2026-03-02 doc 2026-04095."
+    },
+    {
+      "id": "drive.fact_register.pending_hud_proposal_on_section_214_verification.us",
+      "jurisdiction": "US",
+      "program": "HUD rental assistance (all programs: shared income, rent and eligibility rules)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Pending HUD proposal on Section 214 verification",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Verify citizenship or eligible status for all applicants and recipients of any age; prorated assistance becomes temporary; proposed rule, comments closed April 21, 2026, no final rule found",
+      "source": {
+        "citation": "91 FR 8151",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.federalregister.gov/d/2026-23003"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 758",
+        "versionSha256": "039c99abcda7a1628bdac681adb7c7e118cb2ffd6c746b9149e7a21f0ca455b6"
+      },
+      "notes": "Not in force. Status check 2026-10-25. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: govinfo FR-2026-02-20 doc 2026-03405. Proof task, 2026-12-06: the source differs. Source: Final rule published 2026-11-12 (91 FR 72978, FR Doc. 2026-23003), effective 2026-12-14; no longer only a proposal.. Quote: \"This final rule revises HUD's Section 214 regulations to require the verification of U.S. citizenship or the eligible immigration status of all applicants and recipients of assistance under a covered program regardless of age. The rule will also make prorated assistance a temporary condition pending\" (https://www.federalregister.gov/d/2026-23003). Value left as loaded until Graham decides."
+    }
+  ]
+}

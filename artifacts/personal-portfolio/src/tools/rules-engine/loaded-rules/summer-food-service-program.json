@@ -1,0 +1,94 @@
+{
+  "$comment": "Summer Food Service Program rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.sfsp_combined_reimbursement_per_meal_rural_or_self_prep_sites_all_stat.us",
+      "jurisdiction": "US",
+      "program": "Summer Food Service Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "SFSP combined reimbursement per meal, rural or self-prep sites, all States except Alaska and Hawaii",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "Breakfast $3.1975; lunch or supper $5.60; snack $1.325",
+      "source": {
+        "citation": "FR Doc. 2026-02216",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| Rural or Self-prep Sites ... Breakfast | 3.1975 ... Lunch/Supper | 5.6000 ... Supplement | 1.3250",
+        "snippetHash": "7a097a0bc74edbbdae3f05250708de0819514404475437e297df49c7499992ed",
+        "url": "https://www.fna.usda.gov/summer/sunmeals/fr-020426",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 393",
+        "versionSha256": "eb3089803c74b569281782aa2436693b8ad53e4282f22e1e56366c9bcccbc343"
+      },
+      "notes": "Increases over 2025: 11 cents, 19.75 cents, 4.5 cents. Effective Jan 1 to Dec 31, 2026. CY2027 rates not yet published. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Summer Food Service Program: 2026 Reimbursement Rates, FR Doc. 2026-02216, published 2026-02-04."
+    },
+    {
+      "id": "drive.fact_register.sfsp_combined_reimbursement_per_meal_other_types_of_sites_all_states_e.us",
+      "jurisdiction": "US",
+      "program": "Summer Food Service Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "SFSP combined reimbursement per meal, other types of sites, all States except Alaska and Hawaii",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "Breakfast $3.1375; lunch or supper $5.51; snack $1.295",
+      "source": {
+        "citation": "FR Doc. 2026-02216",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| All Other Types of Sites ... Breakfast | 3.1375 ... Lunch/Supper | 5.5100 ... Supplement | 1.2950",
+        "snippetHash": "17586207c398c5c75b887f835192d23f6be41722f76091b5be8b806f1a4025a3",
+        "url": "https://www.fna.usda.gov/summer/sunmeals/fr-020426",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 394",
+        "versionSha256": "bfdad904b98042eac9845e86f8c047b942c3e46ec0a63ea87603f5d5a54b68b1"
+      },
+      "notes": "Alaska rural or self-prep: breakfast $5.1775, lunch/supper $9.08, snack $2.1525. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR Doc. 2026-02216."
+    },
+    {
+      "id": "drive.fact_register.sfsp_area_eligibility_threshold.us",
+      "jurisdiction": "US",
+      "program": "Summer Food Service Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "SFSP area eligibility threshold",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "At least 50% of children in the area eligible for free or reduced price school meals",
+      "source": {
+        "citation": "7 CFR 225.2",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(2) A geographic area where, based on the most recent census data available or information provided from a department of welfare or zoning commission, at least 50 percent of the children residing in that area are eligible for free or reduced-price school meals under the National School Lunch Program and the School Breakfast Program;",
+        "snippetHash": "148c4496ffbd82f246d5335a6f26f6e5ed5d27376157faae6873b0d475787e65",
+        "url": "https://www.ecfr.gov/current/title-7/section-225.2",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 395",
+        "versionSha256": "2ae432ff9e414fc35c11418a0432eed9df86459cb2fc91a0524530ada3fa552f"
+      },
+      "notes": "Closed enrolled sites also need 50% of enrolled children eligible. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 225."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "$comment": "IDEA Part C Early Intervention rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.idea_part_c_eligibility_age.us",
+      "jurisdiction": "US",
+      "program": "IDEA Part C Early Intervention",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "IDEA Part C eligibility age",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Birth to under 3 years",
+      "source": {
+        "citation": "20 U.S.C. 1432; 34 CFR 303.21",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) Infant or toddler with a disability means an individual under three years of age who needs early intervention services...",
+        "snippetHash": "aa349449116ba6392d9a2fce415a0df004a6c2aa158ce9f55fe19695859ebf40",
+        "url": "https://www.ecfr.gov/current/title-34/section-303.21",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1096",
+        "versionSha256": "c6fc0797224a91b38028b2b92f543e282827e1b026f370bdab80590d7b536cb9"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code and eCFR."
+    },
+    {
+      "id": "drive.fact_register.idea_part_c_referral_to_ifsp_timeline.us",
+      "jurisdiction": "US",
+      "program": "IDEA Part C Early Intervention",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "IDEA Part C referral-to-IFSP timeline",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": 45,
+      "source": {
+        "citation": "34 CFR 303.310",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "...the initial evaluation and the initial assessments of the child and family under Sec. 303.321; and the initial IFSP meeting under Sec. 303.342 must be completed within 45 days from the date the lead agency or EIS provider receives the referral of the child.",
+        "snippetHash": "6a856a70dc839cc618b810fdad774307feff34ef1db6b8b03b98e2425e2782f8",
+        "url": "https://www.ecfr.gov/current/title-34/section-303.310",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1097",
+        "versionSha256": "b1717960830c53e79207cc3081d5637686fba1b54cf96e272464f672e73a85f9"
+      },
+      "notes": "Exceptions for family circumstances. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR title 34 part 303."
+    },
+    {
+      "id": "drive.fact_register.part_c_lead_agency_designation.us",
+      "jurisdiction": "US",
+      "program": "IDEA Part C Early Intervention",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Part C lead agency designation",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Governor designates one lead agency; named in application",
+      "source": {
+        "citation": "20 U.S.C. 1431(b)(10); 34 CFR 303.201",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Each system must include a single line of responsibility in a lead agency designated or established by the Governor ... [303.201] Each application must include the name of the State lead agency, as designated under Sec. 303.120...",
+        "snippetHash": "8021b4a7a1a221e3190acdc654435be4498e187efb7dbb46ec80888c8b796040",
+        "url": "https://www.ecfr.gov/current/title-34/section-303.120",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 1101",
+        "versionSha256": "d80bdcc49832d7620968fab863ae2c8363471e84de3833ca00f506fb938057df"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code and eCFR."
+    }
+  ]
+}

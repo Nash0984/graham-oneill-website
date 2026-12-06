@@ -1,0 +1,390 @@
+{
+  "$comment": "ACA premium tax credit rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "workbook.program_parameters.aca_aptc.medicaid_fpl_floor_pct.pct.us",
+      "jurisdiction": "US",
+      "program": "ACA premium tax credit",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "ACA_APTC medicaid_fpl_floor_pct",
+      "effective": {
+        "from": "2014-01-01",
+        "to": "2025-09-30"
+      },
+      "value": 100,
+      "source": {
+        "citation": "26 U.S.C. Sec. 36B(c)(1)(B)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The term \"applicable taxpayer\" means, with respect to any taxable year, a taxpayer whose household income for the taxable year equals or exceeds 100 percent but does not exceed 400 percent of an amount equal to the poverty line for a family of the size involved.",
+        "snippetHash": "8aef3a0a0ae2e83b02513bc168ed740aa4bcd629d279525808176703bdfbea23",
+        "url": "https://uscode.house.gov/us/usc/t26/s36B",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 23, column valuePercent",
+        "versionSha256": "159bbc22a8691df9913cfb3f484e5176deafcd658ebba2db7a6598653ac245ab"
+      },
+      "notes": "sourcePublication: IRS Rev. Proc. 2024-35; ARP/IRA Extension. Workbook source file: seedProgramParameters.ts. Ends the day before the next version starts (2025-10-01); its stated end, 2025-12-31, ran past that start."
+    },
+    {
+      "id": "workbook.program_parameters.aca_aptc.medicaid_fpl_floor_pct.pct.us",
+      "jurisdiction": "US",
+      "program": "ACA premium tax credit",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "ACA_APTC medicaid_fpl_floor_pct",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 100,
+      "source": {
+        "citation": "26 U.S.C. Sec. 36B(c)(1)(B)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The term \"applicable taxpayer\" means, with respect to any taxable year, a taxpayer whose household income for the taxable year equals or exceeds 100 percent but does not exceed 400 percent of an amount equal to the poverty line for a family of the size involved.",
+        "snippetHash": "8aef3a0a0ae2e83b02513bc168ed740aa4bcd629d279525808176703bdfbea23",
+        "url": "https://uscode.house.gov/us/usc/t26/s36B",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 49, column valuePercent",
+        "versionSha256": "8f0cde93b1fa6a3a11e72190858c3727a4776449048d1338fcc1e7c54bd119fa"
+      },
+      "notes": "sourcePublication: IRS/CMS ACA APTC regs. Workbook source file: acaPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.program_parameters.aca_aptc.max_applicable_pct.text.us",
+      "jurisdiction": "US",
+      "program": "ACA premium tax credit",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "ACA_APTC max_applicable_pct",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "8.5",
+      "source": {
+        "citation": "IRS Rev. Proc. 2024-35",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For taxable years beginning in calendar year 2025, the Applicable Percentage Table ... At least 400% and higher 8.50% 8.50%",
+        "snippetHash": "b7cb8187db488bcfeb54bb48ed01f79c1a789dfe951a87d141707fe7fd7bafd5",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-24-35.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 50, column valueText",
+        "versionSha256": "320577428fe27cb9e99eb4dadbe4499edd1c6e9596cb7472916f7246c4f32aed"
+      },
+      "notes": "sourcePublication: IRS Rev. Proc. 2024-35. agiBasis: None. Workbook source file: acaPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.yaml.aca_aptc_medicaid_fpl_floor_pct.us",
+      "jurisdiction": "US",
+      "program": "ACA premium tax credit",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "ACA_APTC medicaid_fpl_floor_pct",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 100,
+      "source": {
+        "citation": "26 U.S.C. Sec. 36B(c)(1)(B); 42 CFR Sec. 435.603; IRS Rev. Proc. 2024-35",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The term \"applicable taxpayer\" means, with respect to any taxable year, a taxpayer whose household income for the taxable year equals or exceeds 100 percent but does not exceed 400 percent of an amount equal to the poverty line for a family of the size involved.",
+        "snippetHash": "8aef3a0a0ae2e83b02513bc168ed740aa4bcd629d279525808176703bdfbea23",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec36B.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+        "locator": "row 2, column value_percent",
+        "versionSha256": "0e64b60f6415f8a0bc8cace8aa2ccc29c347454b1f74913140a564da7ad08945"
+      },
+      "notes": "Source publication: IRS Rev. Proc. 2024-35 - 2025 Applicable Percentage Table; CMS ACA Marketplace Eligibility FY2026. Status in the source: approved."
+    },
+    {
+      "id": "workbook.yaml.aca_aptc_income_ceiling_fpl_pct.us",
+      "jurisdiction": "US",
+      "program": "ACA premium tax credit",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "ACA_APTC income_ceiling_fpl_pct (400% FPL subsidy cliff)",
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "value": 400,
+      "source": {
+        "citation": "26 U.S.C. Sec. 36B(c)(1)(A)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The term \"applicable taxpayer\" means, with respect to any taxable year, a taxpayer whose household income for the taxable year equals or exceeds 100 percent but does not exceed 400 percent of an amount equal to the poverty line for a family of the size involved.",
+        "snippetHash": "8aef3a0a0ae2e83b02513bc168ed740aa4bcd629d279525808176703bdfbea23",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec36B.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Factcheck Additions",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_factcheck_additions",
+        "locator": "row 4",
+        "versionSha256": "ab2ac52535379a91bd774823603b3974f53d0cd1649b1d2c0bf4a2df7f6b4412"
+      },
+      "notes": "ADDED 2026-09-06: this parameter was confirmed COMPLETELY ABSENT from the superset despite being the single most consequential 2026 ACA subsidy change. Only a bare citation-text mention existed (Format 68), with no dated, usable value. This addition does not overwrite the historical no-ceiling period (2021-2025 under ARPA/IRA) - that period's absence of a ceiling is a separate historical fact that could also be added as its own dated row if needed. Source publication: CRS Report R48290 (Enhanced Premium Tax Credit and 2026 Exchange Premiums); confirms ARPA (2021) / IRA-extended enhanced subsidies expired 2025-12-31, restoring the statutory 400% FPL hard ceiling effective 2026-01-01. Above this income, PTC = $0.."
+    },
+    {
+      "id": "workbook.aca_applicable_pct.0.100.applicable_pct.us",
+      "jurisdiction": "US",
+      "program": "ACA premium tax credit",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "ACA applicable percentage, 0-100% FPL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 0,
+      "source": {
+        "citation": "IRS Rev. Proc. 2024-35; 26 CFR Sec. 1.36B-3(g); P.L. 117-2 (ARP) Sec.9661; P.L. 117-169 (IRA) Sec.12001",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-24-35.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab ACA APTC Pct Table",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_aca_aptc_pct_table",
+        "locator": "row 2, column applicable_pct",
+        "versionSha256": "fca11ff5b3cd76bae2e9861880cdf6145697fb902f0d8d1bfd0d5da46fc16c60"
+      },
+      "notes": "Workbook source file: acaPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"Less than 150% 0.00% 0.00%\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.aca_applicable_pct.100.133.applicable_pct.us",
+      "jurisdiction": "US",
+      "program": "ACA premium tax credit",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "ACA applicable percentage, 100-133% FPL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 2,
+      "source": {
+        "citation": "IRS Rev. Proc. 2024-35; 26 CFR Sec. 1.36B-3(g); P.L. 117-2 (ARP) Sec.9661; P.L. 117-169 (IRA) Sec.12001",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-24-35.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab ACA APTC Pct Table",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_aca_aptc_pct_table",
+        "locator": "row 3, column applicable_pct",
+        "versionSha256": "12668f3cdd17ace2e8c9fb5e818609473d80a1b3e623bc7672bdcfe1fc719c34"
+      },
+      "notes": "Workbook source file: acaPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 0.00% (2025 table, under 150% FPL). Quote: \"Less than 150% 0.00% 0.00%\" (https://www.irs.gov/pub/irs-drop/rp-24-35.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.aca_applicable_pct.133.150.applicable_pct.us",
+      "jurisdiction": "US",
+      "program": "ACA premium tax credit",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "ACA applicable percentage, 133-150% FPL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 3,
+      "source": {
+        "citation": "IRS Rev. Proc. 2024-35; 26 CFR Sec. 1.36B-3(g); P.L. 117-2 (ARP) Sec.9661; P.L. 117-169 (IRA) Sec.12001",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-24-35.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab ACA APTC Pct Table",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_aca_aptc_pct_table",
+        "locator": "row 4, column applicable_pct",
+        "versionSha256": "3475deed24d8775974e0ecef2177f5027e840bd1293b973f6d767468e44272cc"
+      },
+      "notes": "Workbook source file: acaPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 0.00% (2025 table, under 150% FPL). Quote: \"Less than 150% 0.00% 0.00%\" (https://www.irs.gov/pub/irs-drop/rp-24-35.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.aca_applicable_pct.150.200.applicable_pct.us",
+      "jurisdiction": "US",
+      "program": "ACA premium tax credit",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "ACA applicable percentage, 150-200% FPL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 4,
+      "source": {
+        "citation": "IRS Rev. Proc. 2024-35; 26 CFR Sec. 1.36B-3(g); P.L. 117-2 (ARP) Sec.9661; P.L. 117-169 (IRA) Sec.12001",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-24-35.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab ACA APTC Pct Table",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_aca_aptc_pct_table",
+        "locator": "row 5, column applicable_pct",
+        "versionSha256": "1d6d31b4386b4fd52726f814ea9d6df95faf2e3188430644d9cde90b47ddffa9"
+      },
+      "notes": "Workbook source file: acaPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 0.00% to 2.00% sliding. Quote: \"At least 150% but less than 200% 0.00% 2.00%\" (https://www.irs.gov/pub/irs-drop/rp-24-35.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.aca_applicable_pct.200.250.applicable_pct.us",
+      "jurisdiction": "US",
+      "program": "ACA premium tax credit",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "ACA applicable percentage, 200-250% FPL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 6,
+      "source": {
+        "citation": "IRS Rev. Proc. 2024-35; 26 CFR Sec. 1.36B-3(g); P.L. 117-2 (ARP) Sec.9661; P.L. 117-169 (IRA) Sec.12001",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-24-35.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab ACA APTC Pct Table",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_aca_aptc_pct_table",
+        "locator": "row 6, column applicable_pct",
+        "versionSha256": "219ac296d2b2420f7e4b1b22d47316f6d82f412f3511f6e80de7e2bf5c405697"
+      },
+      "notes": "Workbook source file: acaPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 2.00% to 4.00% sliding. Quote: \"At least 200% but less than 250% 2.00% 4.00%\" (https://www.irs.gov/pub/irs-drop/rp-24-35.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.aca_applicable_pct.250.300.applicable_pct.us",
+      "jurisdiction": "US",
+      "program": "ACA premium tax credit",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "ACA applicable percentage, 250-300% FPL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 8,
+      "source": {
+        "citation": "IRS Rev. Proc. 2024-35; 26 CFR Sec. 1.36B-3(g); P.L. 117-2 (ARP) Sec.9661; P.L. 117-169 (IRA) Sec.12001",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-24-35.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab ACA APTC Pct Table",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_aca_aptc_pct_table",
+        "locator": "row 7, column applicable_pct",
+        "versionSha256": "191bc6a6900df14a6154759e666e8ee0d88ac47a72cb6354f32107307c7ab6ff"
+      },
+      "notes": "Workbook source file: acaPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 4.00% to 6.00% sliding. Quote: \"At least 250% but less than 300% 4.00% 6.00%\" (https://www.irs.gov/pub/irs-drop/rp-24-35.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.aca_applicable_pct.300.400.applicable_pct.us",
+      "jurisdiction": "US",
+      "program": "ACA premium tax credit",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "ACA applicable percentage, 300-400% FPL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 8.5,
+      "source": {
+        "citation": "IRS Rev. Proc. 2024-35; 26 CFR Sec. 1.36B-3(g); P.L. 117-2 (ARP) Sec.9661; P.L. 117-169 (IRA) Sec.12001",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-24-35.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab ACA APTC Pct Table",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_aca_aptc_pct_table",
+        "locator": "row 8, column applicable_pct",
+        "versionSha256": "093b51d764cdbfc87db9295b925a18e72abe4558fa40190c24ab9631062d1a6a"
+      },
+      "notes": "Workbook source file: acaPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 6.00% to 8.50% sliding (8.5 is only the final percentage). Quote: \"At least 300% but less than 400% 6.00% 8.50%\" (https://www.irs.gov/pub/irs-drop/rp-24-35.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.aca_applicable_pct.400.infinity_no_cliff_arp_ira_extension_through_2025.applicable_pct.us",
+      "jurisdiction": "US",
+      "program": "ACA premium tax credit",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "ACA applicable percentage, 400-Infinity (no cliff -- ARP/IRA extension through 2025)% FPL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 8.5,
+      "source": {
+        "citation": "IRS Rev. Proc. 2024-35; 26 CFR Sec. 1.36B-3(g); P.L. 117-2 (ARP) Sec.9661; P.L. 117-169 (IRA) Sec.12001",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-24-35.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab ACA APTC Pct Table",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_aca_aptc_pct_table",
+        "locator": "row 9, column applicable_pct",
+        "versionSha256": "97e89a86a71eb32fa42144eb100cbc3f68935f73b7c3469c7c483cfe87d2c262"
+      },
+      "notes": "Workbook source file: acaPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"At least 400% and higher 8.50% 8.50%\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.yaml.aca_aptc_medicaid_fpl_floor_pct.us",
+      "jurisdiction": "US",
+      "program": "ACA premium tax credit",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "ACA_APTC: medicaid_fpl_floor_pct",
+      "effective": {
+        "from": "2014-01-01",
+        "to": "2024-12-31"
+      },
+      "value": 100,
+      "source": {
+        "citation": "IRS Rev. Proc. 2024-35; ARP/IRA Extension",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The term \"applicable taxpayer\" means, with respect to any taxable year, a taxpayer whose household income for the taxable year equals or exceeds 100 percent but does not exceed 400 percent of an amount equal to the poverty line for a family of the size involved.",
+        "snippetHash": "8aef3a0a0ae2e83b02513bc168ed740aa4bcd629d279525808176703bdfbea23",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec36B.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+        "sourceId": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+        "locator": "row 3 (us.aca_aptc.medicaid_fpl_floor_pct)",
+        "versionSha256": "c085c768abeccc4b4e131ff95d4887566cb94842e7bc0dbd7e94481aaf1c8c21"
+      },
+      "notes": "Ended 2025-12-31; no successor row (Q-009). Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-01-01); its stated end, 2025-12-31, ran past that start."
+    }
+  ]
+}

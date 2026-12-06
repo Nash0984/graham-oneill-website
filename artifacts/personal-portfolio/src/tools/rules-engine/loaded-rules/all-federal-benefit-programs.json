@@ -1,0 +1,34 @@
+{
+  "$comment": "All Federal benefit programs rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.matching_program_adverse_action_wait.us",
+      "jurisdiction": "US",
+      "program": "All Federal benefit programs",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Matching-program adverse action wait",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Default 30 days after notice, unless program law sets another period",
+      "source": {
+        "citation": "5 U.S.C. 552a(p)(1)(C)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(C)(i) the expiration of any time period established for the program by statute or regulation for the individual to respond to that notice; or (ii) in the case of a program for which no such period is established, the end of the 30-day period beginning on the date on which notice under subparagraph (B) is mailed or otherwise provided to the individual.",
+        "snippetHash": "a756298e491c1d43256c9eab0487b4d66fbddd2b48c866c8aecc877a74ef7ce0",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap5-subchapII-sec552a.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 335",
+        "versionSha256": "5d9abbf1e5c6084fd24d42bef961046d38153d7eed5dbc98671a147d0f2ffe8a"
+      },
+      "notes": "Independent verification and notice also required. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Cornell LII."
+    }
+  ]
+}

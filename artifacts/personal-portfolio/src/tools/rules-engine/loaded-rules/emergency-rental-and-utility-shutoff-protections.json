@@ -1,0 +1,34 @@
+{
+  "$comment": "Emergency rental and utility shutoff protections rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.emergency_rental_assistance_era1_availability.us",
+      "jurisdiction": "US",
+      "program": "Emergency rental and utility shutoff protections",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Emergency Rental Assistance (ERA1) availability",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "$25,000,000,000 appropriated for FY2021; funds available through September 30, 2022 (with reallocation extension); program has ended",
+      "source": {
+        "citation": "15 U.S.C. 9058a",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) In general Out of any money in the Treasury of the United States not otherwise appropriated, there are appropriated for making payments to eligible grantees under this section, $25,000,000,000 for fiscal year 2021. ... (e) Availability (1) In general Funds provided to an eligible grantee under a payment made under this section shall remain available through September 30, 2022. (2) Extension for funds provided pursuant to a reallocation of unused funds ... a 90-day extension",
+        "snippetHash": "7c0c06a54f1957a8905df311aac64fc7ba383b6d76f899d54696ce0f3c7f4a8b",
+        "url": "https://uscode.house.gov/us/usc/t15/s9058a",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 922",
+        "versionSha256": "203344aad2fa6f19be8da65271722ed9b44a4e6adcdbeaad226a62666d5be68b"
+      },
+      "notes": "No general federal bar on eviction or utility shutoff identified in the sources read; use jurisdiction and local law. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Cornell LII 15 U.S.C. 9058a."
+    }
+  ]
+}

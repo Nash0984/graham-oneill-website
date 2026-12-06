@@ -12,7 +12,8 @@ const lines = [
 
 test("resume lines built on publicly sourced claims link their sources", () => {
   const linked = lines.map(resumeLineSources).filter((sources) => sources.length > 0);
-  assert.equal(linked.length, 8);
+  // Dec 6, 2026: the two Taxpayer Opportunity Network lines gained the network's page and the list's page.
+  assert.equal(linked.length, 10);
   for (const sources of linked) {
     for (const source of sources) assert.match(source.url, /^https:\/\//);
   }
@@ -25,6 +26,13 @@ test("a resume line lists each source once", () => {
   const sources = resumeLineSources(getYourRefundLine);
   assert.equal(sources.length, 1);
   assert.equal(sources[0].label, "GetYourRefund archived partner list");
+});
+
+test("the Prosperity Now role links the network's page and the Roundtable list", () => {
+  const bullets = resume.roles.find((role) => role.company.includes("prosperity")).bullets;
+  assert.match(bullets[0], /after serving on its steering committee/);
+  assert.match(resumeLineSources(bullets[0])[0].url, /taxpayer-opportunity-network$/);
+  assert.equal(resumeLineSources(bullets[2])[0].url, "https://taxroundtable.groups.io/g/main");
 });
 
 test("lines built only on owner-reported claims get no source link", () => {

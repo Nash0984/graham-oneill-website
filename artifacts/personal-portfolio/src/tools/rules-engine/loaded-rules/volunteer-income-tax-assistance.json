@@ -1,0 +1,410 @@
+{
+  "$comment": "Volunteer Income Tax Assistance rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "tax_vita_001",
+      "jurisdiction": "US",
+      "program": "Volunteer Income Tax Assistance",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "TAX_VITA_001",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "cert_tier_level"
+              },
+              {
+                "fact": "required_tier_level"
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "cert_tier_level"
+              },
+              1
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:cert_tier_level",
+        "fact:required_tier_level"
+      ],
+      "source": {
+        "citation": "IRS Pub 1084 Sec.4.1",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "IRS tax law certified volunteer preparers can only prepare returns with tax issues that fall within their certification level. If the site is preparing tax returns above the Basic certification level, the volunteer preparer must certify to the level needed to prepare these returns.",
+        "snippetHash": "dceb712917d1129a5bac9e6562aa9f6256bc9455d2ed49dd035f2f8fd7f83fa0",
+        "url": "https://www.irs.gov/pub/irs-pdf/p4961.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 560 (TAX_VITA_001)",
+        "versionSha256": "47030d72c8fd355604a25fd2725acf609f8ddd2ebf0859141aafa203fa81f9e6"
+      },
+      "notes": "VITA preparer certification tier must meet or exceed the minimum tier required for the return type. IRS Pub 1084 Sec.4.1; IRC Sec. 6695(b). Genuinely new: uses ruleId prefix TAX_VITA_* (different ID convention than fr_* axioms), not caught by earlier ID-overlap checks. Real SMT-LIB logic for VITA preparer certification tier gating. Workbook source file: seedVitaCertZ3Rules.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "tax_vita_002",
+      "jurisdiction": "US",
+      "program": "Volunteer Income Tax Assistance",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "TAX_VITA_002",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "is_quality_reviewer"
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "cert_tier_level"
+              },
+              2
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:cert_tier_level",
+        "fact:is_quality_reviewer"
+      ],
+      "source": {
+        "citation": "IRS Pub 5101 Sec.3",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.irs.gov/pub/irs-access/p5325_accessible.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 561 (TAX_VITA_002)",
+        "versionSha256": "074eb483ddebc915d3370decdf38e781fe998f5b2881cd1b59658e16fabe2d58"
+      },
+      "notes": "Quality reviewers at VITA sites must hold Advanced certification or higher. IRS Pub 5101 Sec.3. Genuinely new: uses ruleId prefix TAX_VITA_* (different ID convention than fr_* axioms), not caught by earlier ID-overlap checks. Real SMT-LIB logic for VITA preparer certification tier gating. Workbook source file: seedVitaCertZ3Rules.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Basic or higher, matched to the returns reviewed. Quote: \"Quality Reviewers Quality reviewers must certify at the Basic level or higher, depending on the complexity of the tax returns prepared at the site.\" (https://www.irs.gov/pub/irs-access/p5325_accessible.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "tax_vita_003",
+      "jurisdiction": "US",
+      "program": "Volunteer Income Tax Assistance",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "TAX_VITA_003",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "has_hsa_contributions"
+              }
+            ]
+          },
+          {
+            "op": "or",
+            "args": [
+              {
+                "fact": "cert_is_hsa"
+              },
+              {
+                "op": "ge",
+                "args": [
+                  {
+                    "fact": "cert_tier_level"
+                  },
+                  4
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:cert_is_hsa",
+        "fact:cert_tier_level",
+        "fact:has_hsa_contributions"
+      ],
+      "source": {
+        "citation": "IRS Pub 969; IRS Pub 1084 Sec.4.3",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.irs.gov/pub/irs-pdf/p4961.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 562 (TAX_VITA_003)",
+        "versionSha256": "e37a226a2844d8f060e52f4272cd3810296f7b0ee11033d624ba3401593a3c89"
+      },
+      "notes": "Returns with HSA or Archer MSA contributions (Form 8889) require HSA certification tier. IRS Pub 969; IRS Pub 1084 Sec.4.3. Genuinely new: uses ruleId prefix TAX_VITA_* (different ID convention than fr_* axioms), not caught by earlier ID-overlap checks. Real SMT-LIB logic for VITA preparer certification tier gating. Workbook source file: seedVitaCertZ3Rules.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No separate HSA certification on current Form 13615; HSA falls within Basic/Advanced scope. Quote: \"Volunteer Certification Levels (Add the letter \"P\" for all passing test scores) Volunteer Standards of Conduct (Required for ALL) Intake/Interview and Quality Review Site Coordinator Basic Advanced Military International Puerto Rico ... Foreign Students\" (https://www.irs.gov/pub/irs-pdf/p4961.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "tax_vita_004",
+      "jurisdiction": "US",
+      "program": "Volunteer Income Tax Assistance",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "TAX_VITA_004",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "is_puerto_rico_return"
+              }
+            ]
+          },
+          {
+            "op": "or",
+            "args": [
+              {
+                "fact": "cert_is_puerto_rico"
+              },
+              {
+                "op": "ge",
+                "args": [
+                  {
+                    "fact": "cert_tier_level"
+                  },
+                  4
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:cert_is_puerto_rico",
+        "fact:cert_tier_level",
+        "fact:is_puerto_rico_return"
+      ],
+      "source": {
+        "citation": "IRS Pub 570",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Volunteers must first certify at either Basic or Advanced level before taking the specialty certification for Puerto Rico. ... IRS tax law certified volunteer preparers can only prepare returns with tax issues that fall within their certification level.",
+        "snippetHash": "1483e38b14ee92c3d1bf48d533e0c1630a68957ac18a13b4720a038f2d157c2c",
+        "url": "https://www.irs.gov/pub/irs-pdf/p4961.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 563 (TAX_VITA_004)",
+        "versionSha256": "f80704ee4272b205ae2d20d9bdcf06a161410d666c6cd4296a5bdea779c109a7"
+      },
+      "notes": "Returns for taxpayers with Puerto Rico source income require Puerto Rico certification. IRS Pub 570. Genuinely new: uses ruleId prefix TAX_VITA_* (different ID convention than fr_* axioms), not caught by earlier ID-overlap checks. Real SMT-LIB logic for VITA preparer certification tier gating. Workbook source file: seedVitaCertZ3Rules.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "tax_vita_005",
+      "jurisdiction": "US",
+      "program": "Volunteer Income Tax Assistance",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "TAX_VITA_005",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "is_foreign_student"
+              }
+            ]
+          },
+          {
+            "op": "or",
+            "args": [
+              {
+                "fact": "cert_is_foreign_student"
+              },
+              {
+                "op": "ge",
+                "args": [
+                  {
+                    "fact": "cert_tier_level"
+                  },
+                  4
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:cert_is_foreign_student",
+        "fact:cert_tier_level",
+        "fact:is_foreign_student"
+      ],
+      "source": {
+        "citation": "IRS Pub 519",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The scope of the Foreign Student and Scholar Volunteer Income Tax Assistance Program is limited to only those areas of tax law specifically addressed in your Link and Learn training. ... As a volunteer you are only covered for liability while preparing returns within your IRS certification level.",
+        "snippetHash": "745c295e2c47644ca7de5f56ef0070598c11bd4c4a913ed36c9a4432661c67ff",
+        "url": "https://www.irs.gov/pub/irs-pdf/p4011.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 564 (TAX_VITA_005)",
+        "versionSha256": "659fe74bf3cbe34afd8b54e859448eda0aa83a9c4da402862c81c4b1d0042d16"
+      },
+      "notes": "Returns for nonresident aliens and foreign students (Form 1040-NR) require Foreign Student certification. IRS Pub 519. Genuinely new: uses ruleId prefix TAX_VITA_* (different ID convention than fr_* axioms), not caught by earlier ID-overlap checks. Real SMT-LIB logic for VITA preparer certification tier gating. Workbook source file: seedVitaCertZ3Rules.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.vita_income_threshold_annual.us",
+      "jurisdiction": "US",
+      "program": "Volunteer Income Tax Assistance",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "VITA_INCOME_THRESHOLD_ANNUAL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 67000,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 96 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 96",
+        "versionSha256": "85f8527db9335808e20df5c519b12f8721355f3eefcd0c15162fdcaf74c7b3ab"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: about $70,244 (IRS no longer sets a program-wide limit). Quote: \"Many sites offer free tax help to people who need assistance in preparing their own tax returns, including: People who generally make about $70,244 or less\" (https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.qc_policy_thresholds.vita.eitc_phaseout_signal_cents.us",
+      "jurisdiction": "US",
+      "program": "Volunteer Income Tax Assistance",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "eitc_phaseout_signal_cents",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 4791500,
+      "source": {
+        "citation": "QC heuristic signal, $47,915.00 -- an EITC phaseout signal threshold for anomaly detection, not a program eligibility limit",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab jawn qc Policy Thresholds",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jawn_qc_policy_thresholds",
+        "locator": "row 87, column value_cents",
+        "versionSha256": "b04a70693d7b8a7ce3b26654e96d18e52212260c6b2a997dc4d522b20df5f520"
+      },
+      "notes": "Workbook source file: 0003_qc_policy_control_thresholds.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "register.vita_schedule_c_expense_cap.default.us",
+      "jurisdiction": "US",
+      "program": "Volunteer Income Tax Assistance",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US vita_schedule_c_expense_cap (default)",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 5000000,
+      "source": {
+        "citation": "IRS Publication 4012 (VITA/TCE Scope of Service, Schedule C)",
+        "tier": 0,
+        "snippet": "Schedule C with: Hobby income or not-for-profit activity; Expenses over $50,000 (Out of Scope).",
+        "snippetHash": "50e9fb7d7ab878ac343d0dceac7fa9f03099e71cac8cdf7fdfe55dfd2bd378d4",
+        "url": "https://apps.irs.gov/app/vita/content/09s/09_99_005.jsp?level=",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 227 (param-226-us-vita-schedule-c-expense-cap)",
+        "versionSha256": "ed33d2cc59cb72eafc422b27bb46c1e7fbe47e156d90656e983bb84a60298a48"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://apps.irs.gov/app/vita/content/09s/09_99_005.jsp?level=."
+    },
+    {
+      "id": "register.vita_schedule_c_expense_cap.default.us",
+      "jurisdiction": "US",
+      "program": "Volunteer Income Tax Assistance",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US vita_schedule_c_expense_cap (default)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 5000000,
+      "source": {
+        "citation": "IRS Publication 4012 (VITA/TCE Scope of Service, Schedule C)",
+        "tier": 0,
+        "snippet": "Schedule C with: Hobby income or not-for-profit activity; Expenses over $50,000 (Out of Scope).",
+        "snippetHash": "50e9fb7d7ab878ac343d0dceac7fa9f03099e71cac8cdf7fdfe55dfd2bd378d4",
+        "url": "https://apps.irs.gov/app/vita/content/09s/09_99_005.jsp?level=",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 233 (param-232-us-vita-schedule-c-expense-cap)",
+        "versionSha256": "11c2f86ed0d89a775673742623b293a05d2e65dbfe317ba0fcd653b4d2dbb5db"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://apps.irs.gov/app/vita/content/09s/09_99_005.jsp?level=."
+    }
+  ]
+}

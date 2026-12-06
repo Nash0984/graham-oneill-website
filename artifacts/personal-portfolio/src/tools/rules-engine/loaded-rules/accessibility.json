@@ -1,0 +1,86 @@
+{
+  "$comment": "Accessibility rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "workbook.ada_deadlines.50_000.us",
+      "jurisdiction": "US",
+      "program": "Accessibility",
+      "kind": "parameter",
+      "unit": "date",
+      "status": "active",
+      "title": "ADA Title II Web Accessibility Rule -- Large Entities: >=50,000",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "2026-04-24",
+      "source": {
+        "citation": "ADA Title II Web Accessibility Rule -- Large Entities",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.200"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab ADA Compliance Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ada_compliance_deadlines",
+        "locator": "row 2",
+        "versionSha256": "47536e6a0ba9c02b8b2b940586fac34a16d84cfa3a6d38169970651edfc5d0fd"
+      },
+      "notes": "WCAG 2.1 level AA. Maryland DHS serves a population exceeding 50,000. Compliance with WCAG 2.1 Level AA required by this date. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 2027-04-26 (extended by DOJ interim final rule, 91 FR 20902, April 20, 2026). Quote: \"Beginning April 26, 2027, a public entity, other than a special district government, with a total population of 50,000 or more shall ensure that the web content and mobile apps ... comply with Level A and Level AA success criteria and conformance requirements specified in WCAG 2.1\" (https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.200). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.ada_deadlines.50_000.us.v2",
+      "jurisdiction": "US",
+      "program": "Accessibility",
+      "kind": "parameter",
+      "unit": "date",
+      "status": "active",
+      "title": "ADA Title II Web Accessibility Rule -- Small Entities: <50,000",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "2027-04-26",
+      "source": {
+        "citation": "ADA Title II Web Accessibility Rule -- Small Entities",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.200"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab ADA Compliance Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ada_compliance_deadlines",
+        "locator": "row 3",
+        "versionSha256": "c6b37e37c541fdd7299cd5accb85b22a261672e37955c33261b612ef47cb2317"
+      },
+      "notes": "WCAG 2.1 level AA. Applicable to county-level offices serving populations under 50,000. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 2028-04-26 (extended by DOJ interim final rule, 91 FR 20902, April 20, 2026). Quote: \"Beginning April 26, 2028, a public entity with a total population of less than 50,000 or any public entity that is a special district government shall ensure that the web content and mobile apps ... comply with Level A and Level AA success criteria\" (https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.200). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.ada_deadlines.x.us",
+      "jurisdiction": "US",
+      "program": "Accessibility",
+      "kind": "parameter",
+      "unit": "date",
+      "status": "active",
+      "title": "Section 508 Refresh -- WCAG 2.0 Level AA:",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "2018-01-18",
+      "source": {
+        "citation": "Section 508 Refresh -- WCAG 2.0 Level AA",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "This final rule is effective March 20, 2017. However, compliance with the section 508-based standards is not required until January 18, 2018.",
+        "snippetHash": "f07d96b82633942c6c6c282997f15825842ec54d27f24125474fa8d28578e785",
+        "url": "https://www.federalregister.gov/d/2017-00395",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab ADA Compliance Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ada_compliance_deadlines",
+        "locator": "row 4",
+        "versionSha256": "ed82afb01f9ad35aa00849c91fe405874b9f5611b51a8a32ff908e7335d8e034"
+      },
+      "notes": "WCAG 2.0 level AA. Federal Section 508 refresh effective January 2018. Applies to federal contractors and grantees receiving federal funding. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ]
+}

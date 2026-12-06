@@ -1,0 +1,171 @@
+{
+  "$comment": "Philadelphia City ID rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_phl_city_id_residency",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia City ID",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "PHL City ID - Residency Test (Philadelphia Code Sec. 9-3201)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "isPhiladelphiaResident"
+          },
+          true
+        ]
+      },
+      "inputs": [
+        "fact:isPhiladelphiaResident"
+      ],
+      "source": {
+        "citation": "Philadelphia Code Sec. 9-3201(3)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "To qualify for a PHL City ID, you must: Live in Philadelphia. Be age 13 or older. Be able to prove your identity and address.",
+        "snippetHash": "697da5438a8bac0e70b0a90c07ce26c6c47cd88194a0a486a4ae27b989b68e06",
+        "url": "https://www.phila.gov/programs/phl-city-id/",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 315 (fr_phl_city_id_residency)",
+        "versionSha256": "571535916d21d90828313b5f41df30fca8d074da1163ebafcbaf052d0e77dac9"
+      },
+      "notes": "Philadelphia Municipal Identification Card (City ID): the sole eligibility requirement is current Philadelphia residency (isPhiladelphiaResident = true). No income test. No immigration or citizenship documentation may be required or collected per Philadelphia Code Sec. 9-3201(3). This Z3 axiom encodes the boolean residency pre-condition. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_phl_city_id_guardian_consent",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia City ID",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "PHL City ID - Guardian Consent for Minors Under 14 (Philadelphia Code Sec. 9-3201)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "lt",
+                "args": [
+                  {
+                    "fact": "age"
+                  },
+                  14
+                ]
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "fact": "guardianConsentPresent"
+              },
+              true
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:age",
+        "fact:guardianConsentPresent"
+      ],
+      "source": {
+        "citation": "Philadelphia Code Sec. 9-3201(4)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.phila.gov/media/20190325155725/Philadelphia_Municipal_ID_regulations_020419_final.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 316 (fr_phl_city_id_guardian_consent)",
+        "versionSha256": "ac2bb6ab9cd612561d800fbed7feaa3b31a6301a04ec4d8e7e00b807e0ce1363"
+      },
+      "notes": "Philadelphia City ID: applicants under age 14 require documented guardian consent (guardianConsentPresent = true). Z3 implication form: (=> (< age 14) (= guardianConsentPresent true)). This axiom is vacuously true for applicants age 14 and older (the antecedent is false). Philadelphia Code Sec. 9-3201(4). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No card under age 13. Code 21-2700 (Bill No. 160151): an application on behalf of a minor must be completed by the parent or legal guardian, except as allowed by regulation. Regulations let applicants aged 13 to 21 without photo ID apply with an eligible caretaker. Quote: \"E. A Municipal Identification Card shall only be issued to individuals at least 13 years of age.\" (https://www.phila.gov/media/20190325155725/Philadelphia_Municipal_ID_regulations_020419_final.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "ontology.phl_city_id_residency",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia City ID",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Philadelphia City ID is available to any individual who is a current resident of the City of Philadelphia. No minimum age is required for the resident ID card (parent or guardian signature required fo",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "fact": "is_phl_resident"
+                  },
+                  {
+                    "op": "or",
+                    "args": [
+                      {
+                        "op": "ge",
+                        "args": [
+                          {
+                            "fact": "age"
+                          },
+                          14
+                        ]
+                      },
+                      {
+                        "fact": "guardian_consent_present"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "phl_city_id_eligible"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:age",
+        "fact:guardian_consent_present",
+        "fact:is_phl_resident",
+        "fact:phl_city_id_eligible"
+      ],
+      "source": {
+        "citation": "Philadelphia Code Sec. 9-3201(3)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.phila.gov/programs/phl-city-id"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+        "locator": "row 203 (phl_city_id_residency)",
+        "versionSha256": "9a4a5c8d24c398960b02d865ce51142447f44d11353286dab918b17e46b95018"
+      },
+      "notes": "Philadelphia City ID is available to any individual who is a current resident of the City of Philadelphia. No minimum age is required for the resident ID card (parent or guardian signature required for applicants under 14). No documentation of immigration or citizenship status may be required or collected. Decides: phl_city_id_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Applicant must be age 13 or older. Quote: \"To qualify for a PHL City ID, you must: Live in Philadelphia. Be age 13 or older. Be able to prove your identity and address.\" (https://www.phila.gov/programs/phl-city-id). Value left as loaded until Graham decides."
+    }
+  ]
+}

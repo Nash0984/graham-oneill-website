@@ -1,0 +1,520 @@
+{
+  "$comment": "Tax Credits rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "ontology.eitc_earned_income_requirement",
+      "jurisdiction": "US",
+      "program": "Tax Credits",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "The Earned Income Tax Credit is available to eligible individuals with earned income from employment or self-employment during the taxable year",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "gt",
+                    "args": [
+                      {
+                        "fact": "earned_income"
+                      },
+                      0
+                    ]
+                  },
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "fact": "earned_income"
+                      },
+                      {
+                        "fact": "eitc_income_limit"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "eitc_earned_income_met"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:earned_income",
+        "fact:eitc_earned_income_met",
+        "fact:eitc_income_limit"
+      ],
+      "source": {
+        "citation": "26 USC 32(a)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "In the case of an eligible individual, there shall be allowed as a credit against the tax imposed by this subtitle for the taxable year an amount equal to the credit percentage of so much of the taxpayer's earned income for the taxable year as does not exceed the earned income amount.",
+        "snippetHash": "1dcc1273ce0e1752c75b3cc875be95b8c99b65759a1f2ca13700fe6cdb7fb313",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+        "locator": "row 80 (eitc_earned_income_requirement)",
+        "versionSha256": "f0efad372916e906f275c0f3d269f3a693c9a1c12fc07562685fc982bbe60876"
+      },
+      "notes": "The Earned Income Tax Credit is available to eligible individuals with earned income from employment or self-employment during the taxable year Decides: eitc_earned_income_met. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "ontology.eitc_investment_income_limit",
+      "jurisdiction": "US",
+      "program": "Tax Credits",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "The EITC is disallowed if the taxpayer has investment income exceeding $11,600 for the taxable year",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "le",
+                "args": [
+                  {
+                    "fact": "investment_income"
+                  },
+                  11600
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "eitc_investment_income_eligible"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:eitc_investment_income_eligible",
+        "fact:investment_income"
+      ],
+      "source": {
+        "citation": "26 USC 32(i)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+        "locator": "row 81 (eitc_investment_income_limit)",
+        "versionSha256": "d4c08a4771dfdd84d5b9e7a0ab9f2aaf03e3627c1f1be63f3647339f16c1cbdd"
+      },
+      "notes": "The EITC is disallowed if the taxpayer has investment income exceeding $11,600 for the taxable year Decides: eitc_investment_income_eligible. Modality: prohibition; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $11,600 is the TY2024 limit; TY2025 is $11,950 and TY2026 is $12,200. Quote: \"Tax year 2025 ... Investment income limit: $11,950 or less ... Tax year 2024 ... Investment income limit: $11,600 or less\" (https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "ontology.eitc_filing_status",
+      "jurisdiction": "US",
+      "program": "Tax Credits",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "The EITC is not available to married individuals filing separately; eligible statuses include single, head of household, qualifying surviving spouse, and married filing jointly",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "fact": "filing_status"
+                      },
+                      {
+                        "fact": "married_filing_separately"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "eitc_filing_status_eligible"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:eitc_filing_status_eligible",
+        "fact:filing_status",
+        "fact:married_filing_separately"
+      ],
+      "source": {
+        "citation": "26 USC 32(d)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+        "locator": "row 82 (eitc_filing_status)",
+        "versionSha256": "658a262db21a5a09e77f5d5f2e9274b035c8a38f24df7b6b530590b956879f7c"
+      },
+      "notes": "The EITC is not available to married individuals filing separately; eligible statuses include single, head of household, qualifying surviving spouse, and married filing jointly Decides: eitc_filing_status_eligible. Modality: prohibition; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Married filing separately is barred except for a separated spouse who lives with a qualifying child more than half the year and meets the 32(d)(2)(B) separation test (since TY2021). Quote: \"In the case of an individual who is married, this section shall apply only if a joint return is filed ... (B) Special rule for separated spouse An individual shall not be treated as married if such individual - (i) is married ... and does not file a joint return ... (ii) resides with a qualifying ch\" (https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "ontology.eitc_qualifying_child",
+      "jurisdiction": "US",
+      "program": "Tax Credits",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "A qualifying child for EITC must meet relationship, age (under 19, or under 24 if full-time student, or any age if permanently disabled), and residency (lived with taxpayer for more than half the year",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "fact": "meets_relationship_test"
+                  },
+                  {
+                    "op": "or",
+                    "args": [
+                      {
+                        "op": "lt",
+                        "args": [
+                          {
+                            "fact": "child_age"
+                          },
+                          19
+                        ]
+                      },
+                      {
+                        "op": "and",
+                        "args": [
+                          {
+                            "op": "lt",
+                            "args": [
+                              {
+                                "fact": "child_age"
+                              },
+                              24
+                            ]
+                          },
+                          {
+                            "fact": "full_time_student"
+                          }
+                        ]
+                      },
+                      {
+                        "fact": "permanently_disabled"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "gt",
+                    "args": [
+                      {
+                        "fact": "child_residency_months"
+                      },
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "eitc_qualifying_child_met"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:child_age",
+        "fact:child_residency_months",
+        "fact:eitc_qualifying_child_met",
+        "fact:full_time_student",
+        "fact:meets_relationship_test",
+        "fact:permanently_disabled"
+      ],
+      "source": {
+        "citation": "26 USC 32(c)(3)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The term \"qualifying child\" means a qualifying child of the taxpayer (as defined in section 152(c), determined without regard to paragraph (1)(D) thereof and section 152(e)).",
+        "snippetHash": "398df8e69fea8ef5ed5150d1ef52d96c903c65171c9d8a4ae7f9c95c840a845e",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+        "locator": "row 83 (eitc_qualifying_child)",
+        "versionSha256": "a1e91be55182aefbf7791d5cd582d846689f99208a99ced957d5fc64c0ba307a"
+      },
+      "notes": "A qualifying child for EITC must meet relationship, age (under 19, or under 24 if full-time student, or any age if permanently disabled), and residency (lived with taxpayer for more than half the year) tests Decides: eitc_qualifying_child_met. Modality: obligation; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "ontology.ctc_qualifying_child",
+      "jurisdiction": "US",
+      "program": "Tax Credits",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "The Child Tax Credit qualifying child must be under age 17 at end of tax year, a U.S. citizen or resident alien, claimed as a dependent, and have a valid SSN",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "fact": "child_age"
+                      },
+                      17
+                    ]
+                  },
+                  {
+                    "op": "or",
+                    "args": [
+                      {
+                        "fact": "child_us_citizen"
+                      },
+                      {
+                        "fact": "child_resident_alien"
+                      }
+                    ]
+                  },
+                  {
+                    "fact": "dependent_claimed"
+                  },
+                  {
+                    "fact": "child_ssn_valid"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "ctc_qualifying_child_met"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:child_age",
+        "fact:child_resident_alien",
+        "fact:child_ssn_valid",
+        "fact:child_us_citizen",
+        "fact:ctc_qualifying_child_met",
+        "fact:dependent_claimed"
+      ],
+      "source": {
+        "citation": "26 USC 24(c)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "To qualify for the Child Tax Credit, you ... and each qualifying child must have a Social Security number that is valid for employment ... your child generally must: Be under 17 at the end of the tax year. ... Be claimed as a dependent on your return. ... Be a U.S. citizen, U.S. National or a U.S. resident alien.",
+        "snippetHash": "ff336941c5238176e540c89d2d833db4b3fbb89c993c0bd22a0a6ccdb054b186",
+        "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+        "locator": "row 84 (ctc_qualifying_child)",
+        "versionSha256": "53f137b0803b2e9fd918670309d82ce145565b948997007593906912756f9a34"
+      },
+      "notes": "The Child Tax Credit qualifying child must be under age 17 at end of tax year, a U.S. citizen or resident alien, claimed as a dependent, and have a valid SSN Decides: ctc_qualifying_child_met. Modality: obligation; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "ontology.ctc_additional_child_credit",
+      "jurisdiction": "US",
+      "program": "Tax Credits",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "If the Child Tax Credit exceeds the taxpayer's tax liability, the refundable Additional Child Tax Credit equals 15 percent of earned income exceeding $2,500, up to $1,700 per qualifying child",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "gt",
+                "args": [
+                  {
+                    "fact": "ctc_amount"
+                  },
+                  {
+                    "fact": "tax_liability"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "fact": "additional_ctc"
+              },
+              {
+                "op": "min",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      0.15,
+                      {
+                        "op": "max",
+                        "args": [
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "fact": "earned_income"
+                              },
+                              2500
+                            ]
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      1700,
+                      {
+                        "fact": "number_qualifying_children"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:additional_ctc",
+        "fact:ctc_amount",
+        "fact:earned_income",
+        "fact:number_qualifying_children",
+        "fact:tax_liability"
+      ],
+      "source": {
+        "citation": "26 USC 24(d)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "you may qualify for the Additional Child Tax Credit, up to $1,700 per qualifying child depending on your income. You must have earned income of at least $2,500 to be eligible for the ACTC.",
+        "snippetHash": "983bc69b737194a10ce2a4ef352d2151b21a81e61c3754da4f3050e77ec52470",
+        "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+        "locator": "row 86 (ctc_additional_child_credit)",
+        "versionSha256": "372d05d1b251ba4db435b601d10a5210a0db63b9eb9b843af46e0abd2fe5951c"
+      },
+      "notes": "If the Child Tax Credit exceeds the taxpayer's tax liability, the refundable Additional Child Tax Credit equals 15 percent of earned income exceeding $2,500, up to $1,700 per qualifying child Decides: additional_ctc_amount. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.document_retention.tax_credits.retention_years.us",
+      "jurisdiction": "US",
+      "program": "Tax Credits",
+      "kind": "parameter",
+      "unit": "count",
+      "status": "active",
+      "title": "TAX_CREDITS document retention (years)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 7,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Document Retention by Program, row 5, column retentionYears (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Document Retention by Program",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_document_retention_by_program",
+        "locator": "row 5, column retentionYears",
+        "versionSha256": "679656193aa8026624c442b5636ac57774389692227a30d64de7cc0f16ece4ec"
+      },
+      "notes": "Workbook source file: documentStateMachine.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 3 years generally; 7 years only for worthless-securities or bad-debt claims. Quote: \"Keep records for 3 years if situations (4), (5), and (6) below do not apply to you.\" (https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "drive.parameters_json.pa_working_pennsylvanians_credit_share.pa",
+      "jurisdiction": "PA",
+      "program": "Tax Credits",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "Share of your federal EITC",
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "value": 10,
+      "source": {
+        "citation": "Fiscal Code sec. 1603-W.2(c), added by Act 45 of 2025",
+        "tier": 0,
+        "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2025/0/0045..HTM",
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(c) Amount of tax credit.--The tax credit shall be equal to 10% of the Federal earned income tax credit received by the taxpayer for the same taxable year.",
+        "snippetHash": "7926b0366e6421c84cd713868940e003c0967925e8d41869dc316a6c540ea6a1",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "parameters.json",
+        "sourceId": "parameters_json",
+        "locator": "entry 12 (pa.working_pennsylvanians_credit_share), record 1",
+        "versionSha256": "94a416bdd6cdd962e0cfbea5184ec2506c6a48faa679bad147d6cd21e5f24ba1"
+      },
+      "notes": "Unit in the source: percent_of_federal_credit. Verification status in the source: verified."
+    }
+  ]
+}

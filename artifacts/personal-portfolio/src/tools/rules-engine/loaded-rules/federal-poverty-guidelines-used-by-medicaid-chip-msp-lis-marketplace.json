@@ -1,0 +1,185 @@
+{
+  "$comment": "Federal Poverty Guidelines (used by Medicaid, CHIP, MSP, LIS, Marketplace) rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.hhs_poverty_guideline_2026_48_contiguous_states_and_dc_persons_1_to_8.us",
+      "jurisdiction": "US",
+      "program": "Federal Poverty Guidelines (used by Medicaid, CHIP, MSP, LIS, Marketplace)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "HHS poverty guideline 2026, 48 contiguous states and DC, persons 1 to 8",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "1: $15,960; 2: $21,640; 3: $27,320; 4: $33,000; 5: $38,680; 6: $44,360; 7: $50,040; 8: $55,720; add $5,680 per additional person",
+      "source": {
+        "citation": "91 FR 1797",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2026 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 $15,960 2 21,640 3 27,320 4 33,000 5 38,680 6 44,360 7 50,040 8 55,720 ... For families/households with more than 8 persons, add $5,680 for each additional person.",
+        "snippetHash": "84ef22453b4146cc2005594f281cd8dc5081702434837f64be4595821731834b",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 422",
+        "versionSha256": "902035dbd23ecf0e206bdc5710a4550264598e3a36b9f4b7797836e65e3c660d"
+      },
+      "notes": "Effective January 13, 2026. Marketplace credits for 2027 use the 2026 guidelines. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Annual Update of the HHS Poverty Guidelines (FR Doc. 2026-00755, January 15, 2026)."
+    },
+    {
+      "id": "drive.fact_register.hhs_poverty_guideline_2026_alaska_persons_1_to_8.us",
+      "jurisdiction": "US",
+      "program": "Federal Poverty Guidelines (used by Medicaid, CHIP, MSP, LIS, Marketplace)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "HHS poverty guideline 2026, Alaska, persons 1 to 8",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "1: $19,950; 2: $27,050; 3: $34,150; 4: $41,250; 5: $48,350; 6: $55,450; 7: $62,550; 8: $69,650; add $7,100 per additional person",
+      "source": {
+        "citation": "91 FR 1797",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2026 Poverty Guidelines for Alaska ... 1 $19,950 2 27,050 3 34,150 4 41,250 5 48,350 6 55,450 7 62,550 8 69,650 ... For families/households with more than 8 persons, add $7,100 for each additional person.",
+        "snippetHash": "9ca1ca3b9be317923965a6187b2ed794e8f1a781178ec2db65e53925e8887b27",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 423",
+        "versionSha256": "aa8abc8218df05869329e083918657afa5ff9e9456524be78827a6c82b2fb362"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Annual Update of the HHS Poverty Guidelines (FR Doc. 2026-00755)."
+    },
+    {
+      "id": "drive.fact_register.hhs_poverty_guideline_2026_hawaii_persons_1_to_8.us",
+      "jurisdiction": "US",
+      "program": "Federal Poverty Guidelines (used by Medicaid, CHIP, MSP, LIS, Marketplace)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "HHS poverty guideline 2026, Hawaii, persons 1 to 8",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "1: $18,360; 2: $24,890; 3: $31,420; 4: $37,950; 5: $44,480; 6: $51,010; 7: $57,540; 8: $64,070; add $6,530 per additional person",
+      "source": {
+        "citation": "91 FR 1797",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2026 Poverty Guidelines for Hawaii ... 1 $18,360 2 24,890 3 31,420 4 37,950 5 44,480 6 51,010 7 57,540 8 64,070 ... For families/households with more than 8 persons, add $6,530 for each additional person.",
+        "snippetHash": "8709d05d2c69309084048b4c3e0657546f543a6f956e20a547411bf23b14f8fb",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 424",
+        "versionSha256": "ebf88b9c4aac39b33951442f8bdb812c6b50ace49f28efb2fd7ea0550c245f54"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Annual Update of the HHS Poverty Guidelines (FR Doc. 2026-00755)."
+    },
+    {
+      "id": "drive.fact_register.hhs_poverty_guideline_2025_48_contiguous_states_and_dc_persons_1_to_8_.us",
+      "jurisdiction": "US",
+      "program": "Federal Poverty Guidelines (used by Medicaid, CHIP, MSP, LIS, Marketplace)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "HHS poverty guideline 2025, 48 contiguous states and DC, persons 1 to 8 (prior year)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": "1: $15,650; 2: $21,150; 3: $26,650; 4: $32,150; 5: $37,650; 6: $43,150; 7: $48,650; 8: $54,150; add $5,500 per additional person",
+      "source": {
+        "citation": "90 FR 5917",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2025 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 $15,650 2 21,150 3 26,650 4 32,150 5 37,650 6 43,150 7 48,650 8 54,150 ... For families/households with more than 8 persons, add $5,500 for each additional person.",
+        "snippetHash": "878e8bfe06b2db9cad6d7525ac25d5f26b0928550ba0cf3498315d6e995ef77f",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 425",
+        "versionSha256": "d5176123ad788860ac35ce61e30b34e62d85515b9ae6ee9f872aca3614a80356"
+      },
+      "notes": "Eighth-person amount computed from the $5,500 increment. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Annual Update of the HHS Poverty Guidelines (FR Doc. 2025-01377, January 17, 2025)."
+    },
+    {
+      "id": "drive.fact_register.hhs_poverty_guideline_2025_alaska_and_hawaii_one_person_prior_year.us",
+      "jurisdiction": "US",
+      "program": "Federal Poverty Guidelines (used by Medicaid, CHIP, MSP, LIS, Marketplace)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "HHS poverty guideline 2025, Alaska and Hawaii, one person (prior year)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": "Alaska $19,550 (add $6,880); Hawaii $17,990 (add $6,330)",
+      "source": {
+        "citation": "90 FR 5917",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2025 Poverty Guidelines for Alaska ... 1 $19,550 ... For families/households with more than 8 persons, add $6,880 for each additional person. 2025 Poverty Guidelines for Hawaii ... 1 $17,990 ... For families/households with more than 8 persons, add $6,330 for each additional person.",
+        "snippetHash": "a9f0ce0467372c17024e17f9d94ac5425570820f416fc45c3eb08aff9f080cb3",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 426",
+        "versionSha256": "acb868103fb7b098d5fac6f29b72434ac5d40b2d83d336473a6150c8347d81f0"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Annual Update of the HHS Poverty Guidelines (FR Doc. 2025-01377)."
+    },
+    {
+      "id": "drive.fact_register.hhs_poverty_guideline_2027.us",
+      "jurisdiction": "US",
+      "program": "Federal Poverty Guidelines (used by Medicaid, CHIP, MSP, LIS, Marketplace)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "HHS poverty guideline 2027",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Not yet published; HHS issues the 2027 update in January 2027",
+      "source": {
+        "citation": "42 U.S.C. 9902(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The 2026 poverty guidelines are published in the Federal Register ... HHS Poverty Guidelines for 2026 ... The poverty guidelines (unlike the Census poverty thresholds) are designated by the year in which they are issued. For instance, the guidelines issued in January 2025 are designated the 2025 poverty guidelines.",
+        "snippetHash": "5211fae6b1a4317df475bd5eaf086c70712e83afa8a5de714024da7933536ae9",
+        "url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 427",
+        "versionSha256": "c9a13015a8c66225cb355ba66e2bff1fcf67c4e79c5b84cef21ef337c810beac"
+      },
+      "notes": "Medicaid, CHIP, MSP and LIS income standards for 2027 cannot be computed until then. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: ASPE poverty guidelines page."
+    }
+  ]
+}

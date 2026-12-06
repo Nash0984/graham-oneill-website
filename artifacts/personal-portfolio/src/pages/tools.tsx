@@ -1,13 +1,15 @@
 import type { ReactNode } from 'react';
 import { Link } from 'wouter';
 import { ArrowUpRight } from 'lucide-react';
+import { PartnerChangeReportingVideos } from './partner-change-reporting-videos';
 import { QcPlatformVideos } from './qc-platform-videos';
 import { RelatedReading } from '@/components/related-reading';
-import { APS_GUIDE, article, articlePath, readingFor, type Reading } from '@/data/articles';
+import { APS_GUIDE, note, notePath, readingFor, type Reading } from '@/data/notes';
 import './tools.css';
 
-const POLICY_MANUAL = 'https://tax-benefits-policy-system.onrender.com';
+const POLICY_NAVIGATOR = 'https://tax-benefits-policy-system.onrender.com';
 const QC_PLATFORM = 'https://qc.appliedpolicysystems.com';
+const PARTNER_REPORTING = 'https://partner-change-reporting.onrender.com';
 
 const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
 const OWN_SITE = 'Opens on its own site, on a free host.';
@@ -27,6 +29,8 @@ type Tool = {
   where: string;
   /** Closed notes and media under the row: what to know before opening it, or its recording. */
   more?: ReactNode;
+  /** Earlier heading ids, kept so old links to /tools#old-id still land on the renamed tool. */
+  formerIds?: string[];
 };
 
 /** Every tool, one row each in the same order of parts: name, what it answers, why it helps, who it is for, where it runs and the action. */
@@ -76,12 +80,13 @@ const TOOLS: Tool[] = [
     where: IN_BROWSER,
   },
   {
-    id: 'tool-policy-manual',
-    name: 'Living Policy Manual',
-    href: POLICY_MANUAL,
+    id: 'tool-policy-navigator',
+    formerIds: ['tool-policy-system', 'tool-policy-manual'],
+    name: 'Tax and Benefits Policy Navigator',
+    href: POLICY_NAVIGATOR,
     external: true,
-    action: 'Open the manual',
-    testId: 'link-tool-policy-manual-run',
+    action: 'Open the policy navigator',
+    testId: 'link-tool-policy-navigator-run',
     answers: 'Tax and benefit rules across 14 programs, each with its source\'s exact words.',
     purpose: 'Tax and benefit rules sit in different manuals and change on different dates. This keeps them in one place, dated and quoted, so staff check one source instead of several.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
@@ -89,12 +94,38 @@ const TOOLS: Tool[] = [
     more: (
       <details className="tools-tip">
         <summary>Before you open it</summary>
-        <p id="tool-policy-manual-note">
+        <p id="tool-policy-navigator-note">
           It checks what a household may qualify for, answers a policy question in its sources' words, looks up a
           rule, or compares two years, for federal rules and 10 jurisdictions. The public copy is read-only and runs on a free host, so the first visit after a
           quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
         </p>
       </details>
+    ),
+  },
+  {
+    id: 'tool-partner-change-reporting',
+    name: 'Partner change reporting',
+    href: PARTNER_REPORTING,
+    external: true,
+    action: 'Open partner change reporting',
+    testId: 'link-tool-partner-change-reporting-run',
+    answers: 'Whether an organization\'s report of a person\'s work hours or exemption can count for SNAP or Medicaid, with each check it passed or failed, in order.',
+    purpose: 'H.R. 1 puts more people under SNAP and Medicaid work rules, and many earn their hours at job programs and community groups. This lets those groups send the hours to the agency directly, only with the person\'s yes, so the person doesn\'t carry proof back and forth and staff get a signed record they can check later.',
+    forWhom: 'Employers, training programs and community organizations that report hours, the agency staff who review them, and the people whose hours they report',
+    where: OWN_SITE,
+    more: (
+      <>
+        <details className="tools-tip">
+          <summary>Before you open it</summary>
+          <p id="tool-partner-change-reporting-note">
+            Sample organizations and cases let you send a report and see every check, including the ones that refuse it.
+            The staff screens need an account, and the person's consent page needs a one-time code from staff, so the
+            videos below show both. It runs on a free host, so the first visit after a quiet spell can take a moment
+            to load.
+          </p>
+        </details>
+        <PartnerChangeReportingVideos />
+      </>
     ),
   },
   {
@@ -125,12 +156,13 @@ const TOOLS: Tool[] = [
 
 /**
  * Related reading under each tool: the firm's guides that the same tool lists on the Applied Policy Systems
- * site, so both Tools pages point to the same guides, plus my articles, which only this site lists.
+ * site, so both Tools pages point to the same guides, plus my notes, which only this site lists.
  */
 const READING = new Map<string, Reading[]>([
   ['tool-screening', [APS_GUIDE.verifyFromData]],
   ['tool-form-checker', [readingFor('missing-is-not-no'), APS_GUIDE.verifyFromData]],
-  ['tool-policy-manual', [readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'), APS_GUIDE.guardrails]],
+  ['tool-policy-navigator', [readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'), APS_GUIDE.guardrails]],
+  ['tool-partner-change-reporting', [readingFor('missing-is-not-no')]],
   ['tool-qc-review', [
     readingFor('did-the-error-rate-move-or-did-the-ruler'),
     readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'),
@@ -139,7 +171,7 @@ const READING = new Map<string, Reading[]>([
   ]],
 ]);
 
-const BLUEPRINT = article('where-ai-touches-a-benefits-case');
+const BLUEPRINT = note('where-ai-touches-a-benefits-case');
 
 function ToolLink({ tool, className, testId, children }: { tool: Tool; className?: string; testId?: string; children: ReactNode }) {
   if (tool.external) return <a className={className} href={tool.href} data-testid={testId}>{children}</a>;
@@ -160,7 +192,7 @@ export default function Tools() {
       <ul className="tools-list" aria-label="Tools">
         {TOOLS.map((tool) => (
           <li key={tool.id} className="tools-item">
-            <h2 id={tool.id}>{tool.name}</h2>
+            <h2 id={tool.id}>{tool.formerIds?.map((formerId) => <span key={formerId} id={formerId} />)}{tool.name}</h2>
             <p>{tool.answers}</p>
             <p className="tools-purpose">{tool.purpose}</p>
             <p className="tools-for"><span>For</span> {tool.forWhom}</p>
@@ -178,7 +210,7 @@ export default function Tools() {
       </ul>
       <p className="tools-blueprint">
         To see where each tool fits in one SNAP or Medicaid case, from application to quality control, read{' '}
-        <Link href={articlePath('where-ai-touches-a-benefits-case')} data-testid="link-tools-blueprint">{BLUEPRINT.title}</Link>.
+        <Link href={notePath('where-ai-touches-a-benefits-case')} data-testid="link-tools-blueprint">{BLUEPRINT.title}</Link>.
       </p>
     </>
   );

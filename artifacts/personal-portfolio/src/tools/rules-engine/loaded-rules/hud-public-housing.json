@@ -1,0 +1,92 @@
+{
+  "$comment": "HUD Public Housing rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.community_service_or_self_sufficiency_requirement_for_adult_public_hou.us",
+      "jurisdiction": "US",
+      "program": "HUD Public Housing",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Community service or self-sufficiency requirement for adult public housing residents",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "8 hours per month; exemptions include age 62 or older and blind or disabled individuals",
+      "source": {
+        "citation": "42 U.S.C. 1437j(c)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(A) contribute 8 hours per month of community service (not including political activities) within the community in which that adult resides; or (B) participate in an economic self-sufficiency program ... for 8 hours per month. (2) Exemptions ... (A) is 62 years of age or older; (B) is a blind or disabled individual...",
+        "snippetHash": "90f9eafe0c77338233f443a8b704ce4398bd84c6311c7864dbcff18afc3f623b",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap8-subchapI-sec1437j.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 760",
+        "versionSha256": "261e4fa69e4834d2d83b79a6831a582d3f97b8cd0b3a9352daa10e47cbc44981"
+      },
+      "notes": "Public housing only. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 42 U.S.C. 1437j."
+    },
+    {
+      "id": "drive.fact_register.rent_choice.us",
+      "jurisdiction": "US",
+      "program": "HUD Public Housing",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Rent choice",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Agency must offer a yearly choice of flat rent or income-based rent; minimum rent applies either way",
+      "source": {
+        "citation": "24 CFR 960.253",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) Annual choice by family. Once a year, the PHA must give each family the opportunity to choose between the two methods ... either a flat rent ... or an income-based rent ... (2) Relation to minimum rent. Regardless of whether the family chooses to pay a flat rent or income-based rent, the family must pay at least the minimum rent as determined in accordance with Sec. 5.630 of this title.",
+        "snippetHash": "cfce97083f4be8a92c946ba684ba53fb4afdb0789423e8f5c961f5c0a0e90327",
+        "url": "https://www.ecfr.gov/current/title-24/section-960.253",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 761",
+        "versionSha256": "19319b7f2898d9c709b7be7cb1a6b139484366d626468eb9b35a9115d0161ca5"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 24 CFR 960.253."
+    },
+    {
+      "id": "drive.fact_register.grievance_hearing_steps.us",
+      "jurisdiction": "US",
+      "program": "HUD Public Housing",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Grievance hearing steps",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Informal settlement (966.54), hearing before a hearing officer (966.56), written decision with reasons (966.57)",
+      "source": {
+        "citation": "24 CFR 966.50-966.57",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "966.54: Any grievance shall be personally presented ... so that the grievance may be discussed informally and settled without a hearing. 966.56(a): The hearing must be scheduled promptly ... and held before a hearing officer. 966.57(a): The hearing officer must prepare a written decision, including the reasons for the PHA's decision within a reasonable time after the hearing.",
+        "snippetHash": "ea36903b9383742b8b5eb1e03760578ddc673a51903f0ebc6158f1e78e8adaaa",
+        "url": "https://www.ecfr.gov/current/title-24/section-966.56",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 763",
+        "versionSha256": "cbbf18b30a7ab7a673a15ce2a8252182199fc1caeaa7d73731d572759104d94d"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 24 CFR Part 966 subpart B."
+    }
+  ]
+}

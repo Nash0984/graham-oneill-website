@@ -1,0 +1,1669 @@
+{
+  "$comment": "State median income rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "workbook.smi_cy2025.1.monthly.us",
+      "jurisdiction": "US",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US_NATIONAL state median income, household of 1 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 442000,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 2, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 2, column monthlyDollars",
+        "versionSha256": "48b692a7dc8f5a73baba15f8fe2447c843c6b9e81e410c12e3a68ee247c90d06"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $5,182/month (4-person SMI $119,584/yr x 52%). Quote: \"The estimated U.S. median income for 4-person families is $119,584 for the period of October 1, 2025, through September 30, 2026.\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.2.monthly.us",
+      "jurisdiction": "US",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US_NATIONAL state median income, household of 2 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 578100,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 3, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 3, column monthlyDollars",
+        "versionSha256": "7f15af7a81795c69de4bfe6b26bda67b3075391e0f2e81972d9eee739c0c9315"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $6,776/month (4-person SMI $119,584/yr x 68%). Quote: \"The estimated U.S. median income for 4-person families is $119,584 for the period of October 1, 2025, through September 30, 2026.\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.3.monthly.us",
+      "jurisdiction": "US",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US_NATIONAL state median income, household of 3 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 714300,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 4, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 4, column monthlyDollars",
+        "versionSha256": "0340c5a19c18979cca22a3e03a0a9ae8bcc95c9ed114107968e1045e319502f5"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $8,371/month (4-person SMI $119,584/yr x 84%). Quote: \"The estimated U.S. median income for 4-person families is $119,584 for the period of October 1, 2025, through September 30, 2026.\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.4.monthly.us",
+      "jurisdiction": "US",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US_NATIONAL state median income, household of 4 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 850400,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 5, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 5, column monthlyDollars",
+        "versionSha256": "99473d5043c96a61f7a6ab8e3006d4ada080382c0314c52cbed8cdf9eeb125d1"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $9,965/month (4-person SMI $119,584/yr x 100%). Quote: \"The estimated U.S. median income for 4-person families is $119,584 for the period of October 1, 2025, through September 30, 2026.\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.5.monthly.us",
+      "jurisdiction": "US",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US_NATIONAL state median income, household of 5 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 986500,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 6, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 6, column monthlyDollars",
+        "versionSha256": "c7607bd2fc6cbe8484549e4a69d04f946f01ee456505e07ec314ac81c216c82e"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $11,560/month (4-person SMI $119,584/yr x 116%). Quote: \"The estimated U.S. median income for 4-person families is $119,584 for the period of October 1, 2025, through September 30, 2026.\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.6.monthly.us",
+      "jurisdiction": "US",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US_NATIONAL state median income, household of 6 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1122600,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 7, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 7, column monthlyDollars",
+        "versionSha256": "457fd891564fa68dd33f826bd6a5fbec5e7ff2260d02bd2b4a4e053194678362"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $13,154/month (4-person SMI $119,584/yr x 132%). Quote: \"The estimated U.S. median income for 4-person families is $119,584 for the period of October 1, 2025, through September 30, 2026.\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.7.monthly.us",
+      "jurisdiction": "US",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US_NATIONAL state median income, household of 7 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1147600,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 8, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 8, column monthlyDollars",
+        "versionSha256": "1d417f4a07bdaeaa029e9f894cb71fc029cfef48c1fe985969861fde12b5d6cc"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $13,453/month (4-person SMI $119,584/yr x 135%). Quote: \"The estimated U.S. median income for 4-person families is $119,584 for the period of October 1, 2025, through September 30, 2026.\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.8.monthly.us",
+      "jurisdiction": "US",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US_NATIONAL state median income, household of 8 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1172600,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 9, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 9, column monthlyDollars",
+        "versionSha256": "73ebbfe9a697a33c60e1756fa77ad4416e56c1cd374eae4209352fd99b67a71b"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $13,752/month (4-person SMI $119,584/yr x 138%). Quote: \"The estimated U.S. median income for 4-person families is $119,584 for the period of October 1, 2025, through September 30, 2026.\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.1.monthly.va",
+      "jurisdiction": "VA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "VA state median income, household of 1 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 526400,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 10, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 10, column monthlyDollars",
+        "versionSha256": "679f89f767a4703b9c7384fa9e38ae7314132589fe0b2801c274f913338cd672"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $6,031/month (4-person SMI $139,167/yr x 52%). Quote: \"Virginia $139,167 $43,420 $56,780 $70,140 $83,500 $96,860 $110,220 ... 52 percent for one person\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.2.monthly.va",
+      "jurisdiction": "VA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "VA state median income, household of 2 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 688500,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 11, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 11, column monthlyDollars",
+        "versionSha256": "4f883b5d48f208e714c707458a391840b1fc27565b176278200d05cc6086dea7"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $7,886/month (4-person SMI $139,167/yr x 68%). Quote: \"Virginia $139,167 $43,420 $56,780 $70,140 $83,500 $96,860 $110,220 ... 68 percent for two persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.3.monthly.va",
+      "jurisdiction": "VA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "VA state median income, household of 3 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 850800,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 12, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 12, column monthlyDollars",
+        "versionSha256": "b6b1494b88cbe93f39f899001a8436a5361d8313a106fee85da1816a36c10443"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $9,742/month (4-person SMI $139,167/yr x 84%). Quote: \"Virginia $139,167 $43,420 $56,780 $70,140 $83,500 $96,860 $110,220 ... 84 percent for three persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.4.monthly.va",
+      "jurisdiction": "VA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "VA state median income, household of 4 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1012800,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 13, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 13, column monthlyDollars",
+        "versionSha256": "5f5f2736bc4ed6e859c4322f92a5d1cb5c5ef0ab04235f258653afdeaf8f1922"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $11,597/month (4-person SMI $139,167/yr x 100%). Quote: \"Virginia $139,167 $43,420 $56,780 $70,140 $83,500 $96,860 $110,220 ... 100 percent for four persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.5.monthly.va",
+      "jurisdiction": "VA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "VA state median income, household of 5 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1174900,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 14, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 14, column monthlyDollars",
+        "versionSha256": "789655fd11eb72d0d5590d5621f0f727d4531dd3cc1129ab529c224599a08645"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $13,453/month (4-person SMI $139,167/yr x 116%). Quote: \"Virginia $139,167 $43,420 $56,780 $70,140 $83,500 $96,860 $110,220 ... 116 percent for five persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.6.monthly.va",
+      "jurisdiction": "VA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "VA state median income, household of 6 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1337000,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 15, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 15, column monthlyDollars",
+        "versionSha256": "21cc4828eb1ddf5548be312848843e2dfef684f6979a60ecb6934559c5cf58d1"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $15,308/month (4-person SMI $139,167/yr x 132%). Quote: \"Virginia $139,167 $43,420 $56,780 $70,140 $83,500 $96,860 $110,220 ... 132 percent for six persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.7.monthly.va",
+      "jurisdiction": "VA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "VA state median income, household of 7 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1366800,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 16, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 16, column monthlyDollars",
+        "versionSha256": "1d1c88775ae9ec8592f2dbeb3604faf3c01a58a468d49e13745e4580b062b4e9"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $15,656/month (4-person SMI $139,167/yr x 135%). Quote: \"Virginia $139,167 $112,725 $115,230 $117,735 $120,240 $122,745 $125,250 ... 135 percent for seven persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.8.monthly.va",
+      "jurisdiction": "VA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "VA state median income, household of 8 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1396500,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 17, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 17, column monthlyDollars",
+        "versionSha256": "1b3defe15ccc3479f022619771829a217962eb949b323406421a95385ec66836"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $16,004/month (4-person SMI $139,167/yr x 138%). Quote: \"Virginia $139,167 $112,725 $115,230 $117,735 $120,240 $122,745 $125,250 ... 138 percent for eight persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.1.monthly.pa",
+      "jurisdiction": "PA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "PA state median income, household of 1 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 457000,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 18, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 18, column monthlyDollars",
+        "versionSha256": "3f102f1efe6bc346d9d56c5c644b8f7d12d0f8d6e547c018e979ad5008d9d749"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $5,446/month (4-person SMI $125,674/yr x 52%). Quote: \"Pennsylvania $125,674 $39,210 $51,274 $63,339 $75,404 $87,468 $99,533 ... 52 percent for one person\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.2.monthly.pa",
+      "jurisdiction": "PA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "PA state median income, household of 2 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 597800,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 19, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 19, column monthlyDollars",
+        "versionSha256": "4a804687a49ed138dcbc0deeb0a245e65923558e01e18dbdf2e57e5432f959b5"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $7,122/month (4-person SMI $125,674/yr x 68%). Quote: \"Pennsylvania $125,674 $39,210 $51,274 $63,339 $75,404 $87,468 $99,533 ... 68 percent for two persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.3.monthly.pa",
+      "jurisdiction": "PA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "PA state median income, household of 3 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 738500,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 20, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 20, column monthlyDollars",
+        "versionSha256": "8f4b8f7fdf0857ab7674e54cfd336208c36fce336833f718b0ac84a5700038ac"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $8,797/month (4-person SMI $125,674/yr x 84%). Quote: \"Pennsylvania $125,674 $39,210 $51,274 $63,339 $75,404 $87,468 $99,533 ... 84 percent for three persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.4.monthly.pa",
+      "jurisdiction": "PA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "PA state median income, household of 4 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 879300,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 21, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 21, column monthlyDollars",
+        "versionSha256": "8eb2c831ee8b9adb383c5d0d78f0dbea9992fdb7e0bdd8bf9a3befb9f3fc4228"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $10,473/month (4-person SMI $125,674/yr x 100%). Quote: \"Pennsylvania $125,674 $39,210 $51,274 $63,339 $75,404 $87,468 $99,533 ... 100 percent for four persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.5.monthly.pa",
+      "jurisdiction": "PA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "PA state median income, household of 5 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1020000,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 22, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 22, column monthlyDollars",
+        "versionSha256": "95878c32017d17599ae5e55187b150c7d667e94f8c971ce67a1978b413d1e4e3"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $12,148/month (4-person SMI $125,674/yr x 116%). Quote: \"Pennsylvania $125,674 $39,210 $51,274 $63,339 $75,404 $87,468 $99,533 ... 116 percent for five persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.6.monthly.pa",
+      "jurisdiction": "PA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "PA state median income, household of 6 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1160900,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 23, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 23, column monthlyDollars",
+        "versionSha256": "69d7ef77372ec16c7b163f11535360dc445478fc260f723bdfc8f84ecc3d66f0"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $13,824/month (4-person SMI $125,674/yr x 132%). Quote: \"Pennsylvania $125,674 $39,210 $51,274 $63,339 $75,404 $87,468 $99,533 ... 132 percent for six persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.7.monthly.pa",
+      "jurisdiction": "PA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "PA state median income, household of 7 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1186500,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 24, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 24, column monthlyDollars",
+        "versionSha256": "41b6c2f274663a71b4f0aea8fa467e1c41a545a33a7ab12cca4dde6f2502ec4f"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $14,138/month (4-person SMI $125,674/yr x 135%). Quote: \"Pennsylvania $125,674 $101,795 $104,057 $106,319 $108,581 $110,843 $113,106 ... 135 percent for seven persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.8.monthly.pa",
+      "jurisdiction": "PA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "PA state median income, household of 8 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1211900,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 25, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 25, column monthlyDollars",
+        "versionSha256": "146a78028c6c0d57bf77b0bcdb760bd216a0159520a3642f545265d575d86a47"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $14,453/month (4-person SMI $125,674/yr x 138%). Quote: \"Pennsylvania $125,674 $101,795 $104,057 $106,319 $108,581 $110,843 $113,106 ... 138 percent for eight persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.1.monthly.dc",
+      "jurisdiction": "DC",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "DC state median income, household of 1 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 817200,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 26, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 26, column monthlyDollars",
+        "versionSha256": "ca3fb5e2fac436951ed3a4cab9721c09ad697ccd617955ea4d16622eba861cb2"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $8,589/month (4-person SMI $198,211/yr x 52%). Quote: \"District of Columbia $198,211 $61,841 $80,869 $99,897 $118,926 $137,954 $156,982 ... 52 percent for one person\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.2.monthly.dc",
+      "jurisdiction": "DC",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "DC state median income, household of 2 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1069100,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 27, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 27, column monthlyDollars",
+        "versionSha256": "b9c4b4ad1577e6bad8f5fa319fee8357aafd1848b34a2383a163681d2e43a2e0"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $11,232/month (4-person SMI $198,211/yr x 68%). Quote: \"District of Columbia $198,211 $61,841 $80,869 $99,897 $118,926 $137,954 $156,982 ... 68 percent for two persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.3.monthly.dc",
+      "jurisdiction": "DC",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "DC state median income, household of 3 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1321700,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 28, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 28, column monthlyDollars",
+        "versionSha256": "c96105da20f4b747cf1e633daceb0d2beb137a7b5e0fba21f5c12034f7fb5463"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $13,875/month (4-person SMI $198,211/yr x 84%). Quote: \"District of Columbia $198,211 $61,841 $80,869 $99,897 $118,926 $137,954 $156,982 ... 84 percent for three persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.4.monthly.dc",
+      "jurisdiction": "DC",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "DC state median income, household of 4 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1572900,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 29, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 29, column monthlyDollars",
+        "versionSha256": "1f49574e39135ece334ba0f9f95177f138ea9c01ea0e18f2b19ff5f09c3cc66f"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $16,518/month (4-person SMI $198,211/yr x 100%). Quote: \"District of Columbia $198,211 $61,841 $80,869 $99,897 $118,926 $137,954 $156,982 ... 100 percent for four persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.5.monthly.dc",
+      "jurisdiction": "DC",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "DC state median income, household of 5 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1824100,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 30, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 30, column monthlyDollars",
+        "versionSha256": "e5bf35413801927db953502c6f6088b9191d702ef447f7892c1885829e3e187e"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $19,160/month (4-person SMI $198,211/yr x 116%). Quote: \"District of Columbia $198,211 $61,841 $80,869 $99,897 $118,926 $137,954 $156,982 ... 116 percent for five persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.6.monthly.dc",
+      "jurisdiction": "DC",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "DC state median income, household of 6 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 2075700,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 31, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 31, column monthlyDollars",
+        "versionSha256": "ce94a6cdec8da19982b2575fe5e272865f2d86e1ecdb95a48752c3b3e087174c"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $21,803/month (4-person SMI $198,211/yr x 132%). Quote: \"District of Columbia $198,211 $61,841 $80,869 $99,897 $118,926 $137,954 $156,982 ... 132 percent for six persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.7.monthly.dc",
+      "jurisdiction": "DC",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "DC state median income, household of 7 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 2121500,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 32, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 32, column monthlyDollars",
+        "versionSha256": "63c75cb3f431f93a129f79e3a2f2d98c247b8bc81bed7ac03dddb2acac636236"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $22,299/month (4-person SMI $198,211/yr x 135%). Quote: \"District of Columbia $198,211 $160,550 $164,117 $167,685 $171,253 $174,821 $178,389 ... 135 percent for seven persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.8.monthly.dc",
+      "jurisdiction": "DC",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "DC state median income, household of 8 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 2167000,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 33, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 33, column monthlyDollars",
+        "versionSha256": "2586a44c4876e56b7dda81348a18b6f4122b62d5fa7ffb6c6845376d5e2f829b"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $22,794/month (4-person SMI $198,211/yr x 138%). Quote: \"District of Columbia $198,211 $160,550 $164,117 $167,685 $171,253 $174,821 $178,389 ... 138 percent for eight persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.1.monthly.nm",
+      "jurisdiction": "NM",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "NM state median income, household of 1 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 372600,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 34, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 34, column monthlyDollars",
+        "versionSha256": "07073bb947cdf4bcda6213985d257bd45e6a74b37d705a74312f00f35d3d08d3"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $3,804/month (4-person SMI $87,796/yr x 52%). Quote: \"New Mexico $87,796 $27,392 $35,820 $44,248 $52,677 $61,105 $69,533 ... 52 percent for one person\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.2.monthly.nm",
+      "jurisdiction": "NM",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "NM state median income, household of 2 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 487600,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 35, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 35, column monthlyDollars",
+        "versionSha256": "5684b1e12de3e2cbad2985d848f19133c7bd1d9aac418eb390be296c59f30bb9"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $4,975/month (4-person SMI $87,796/yr x 68%). Quote: \"New Mexico $87,796 $27,392 $35,820 $44,248 $52,677 $61,105 $69,533 ... 68 percent for two persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.3.monthly.nm",
+      "jurisdiction": "NM",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "NM state median income, household of 3 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 601900,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 36, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 36, column monthlyDollars",
+        "versionSha256": "b1d04dd385051ac043d739134ee26b4f65cb0dc9f632619c6e745bbc5dccc1ad"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $6,146/month (4-person SMI $87,796/yr x 84%). Quote: \"New Mexico $87,796 $27,392 $35,820 $44,248 $52,677 $61,105 $69,533 ... 84 percent for three persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.4.monthly.nm",
+      "jurisdiction": "NM",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "NM state median income, household of 4 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 717000,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 37, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 37, column monthlyDollars",
+        "versionSha256": "e19c41482a4865774dc777fc969cba8cf8d40453a90612c6490a505e40c50b1e"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $7,316/month (4-person SMI $87,796/yr x 100%). Quote: \"New Mexico $87,796 $27,392 $35,820 $44,248 $52,677 $61,105 $69,533 ... 100 percent for four persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.5.monthly.nm",
+      "jurisdiction": "NM",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "NM state median income, household of 5 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 831600,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 38, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 38, column monthlyDollars",
+        "versionSha256": "fd1fbaed96a5ff901ca986fabfe76c577113f1f679dd96ebd4626c0ccfed95ac"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $8,487/month (4-person SMI $87,796/yr x 116%). Quote: \"New Mexico $87,796 $27,392 $35,820 $44,248 $52,677 $61,105 $69,533 ... 116 percent for five persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.6.monthly.nm",
+      "jurisdiction": "NM",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "NM state median income, household of 6 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 946300,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 39, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 39, column monthlyDollars",
+        "versionSha256": "d2b4d205f5af1a6a7b1c548b881449ff57bebc29e7d414050091e597c1d7af58"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $9,658/month (4-person SMI $87,796/yr x 132%). Quote: \"New Mexico $87,796 $27,392 $35,820 $44,248 $52,677 $61,105 $69,533 ... 132 percent for six persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.7.monthly.nm",
+      "jurisdiction": "NM",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "NM state median income, household of 7 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 967400,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 40, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 40, column monthlyDollars",
+        "versionSha256": "0ce771b26e3810aaa12900cc9e7ac12acc96de570547f838bb123a63a6feb582"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $9,877/month (4-person SMI $87,796/yr x 135%). Quote: \"New Mexico $87,796 $71,113 $72,694 $74,274 $75,854 $77,435 $79,015 ... 135 percent for seven persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.8.monthly.nm",
+      "jurisdiction": "NM",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "NM state median income, household of 8 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 988500,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 41, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 41, column monthlyDollars",
+        "versionSha256": "943aee583688305007a11109131e14d276f4513a78997ea14b538f6e9bd8cb14"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $10,097/month (4-person SMI $87,796/yr x 138%). Quote: \"New Mexico $87,796 $71,113 $72,694 $74,274 $75,854 $77,435 $79,015 ... 138 percent for eight persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.smi_cy2025.1.monthly.ca",
+      "jurisdiction": "CA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "CA state median income, household of 1 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 555300,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 42, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 42, column monthlyDollars",
+        "versionSha256": "ad9df80c29eda9988129e0d019b457ebbb92644d123e452c807473c65ccf1e0b"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"California $128,144 $39,980 $52,282 $64,584 $76,886 $89,187 $101,489 ... 52 percent for one person\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.2.monthly.ca",
+      "jurisdiction": "CA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "CA state median income, household of 2 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 726100,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 43, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 43, column monthlyDollars",
+        "versionSha256": "2a968322e59b6c62427aeefb17f21d3c41335ebe82f759aa141e3c251480bd89"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"California $128,144 $39,980 $52,282 $64,584 $76,886 $89,187 $101,489 ... 68 percent for two persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.3.monthly.ca",
+      "jurisdiction": "CA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "CA state median income, household of 3 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 897000,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 44, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 44, column monthlyDollars",
+        "versionSha256": "bca330c0dfded428a2d64de1224d3830d25d151acb33349427e8925f60ded181"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"California $128,144 $39,980 $52,282 $64,584 $76,886 $89,187 $101,489 ... 84 percent for three persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.4.monthly.ca",
+      "jurisdiction": "CA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "CA state median income, household of 4 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1067900,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 45, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 45, column monthlyDollars",
+        "versionSha256": "0f3b035cde1318e31ca0700cc85225ac746e627ea7f9d879d3be385d37459743"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"California $128,144 $39,980 $52,282 $64,584 $76,886 $89,187 $101,489 ... 100 percent for four persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.5.monthly.ca",
+      "jurisdiction": "CA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "CA state median income, household of 5 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1238700,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 46, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 46, column monthlyDollars",
+        "versionSha256": "c57b43ff50874777bcf562d337e19fc31f3b5a10072f97f89207255e5bff79f0"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"California $128,144 $39,980 $52,282 $64,584 $76,886 $89,187 $101,489 ... 116 percent for five persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.6.monthly.ca",
+      "jurisdiction": "CA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "CA state median income, household of 6 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1409600,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 47, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 47, column monthlyDollars",
+        "versionSha256": "da190d6195b19c8140c8258fb3ffadfec1c9bf12ce286d2dc3c6cec39eee879d"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"California $128,144 $39,980 $52,282 $64,584 $76,886 $89,187 $101,489 ... 132 percent for six persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.7.monthly.ca",
+      "jurisdiction": "CA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "CA state median income, household of 7 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1441600,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 48, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 48, column monthlyDollars",
+        "versionSha256": "27ce8b7fdcf8498fc290946d47f663e92e8cbbf6babde53a3cd4585f6d39657c"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"California $128,144 $103,796 $106,102 $108,409 $110,715 $113,022 $115,329 ... 135 percent for seven persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.8.monthly.ca",
+      "jurisdiction": "CA",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "CA state median income, household of 8 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1473600,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 49, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 49, column monthlyDollars",
+        "versionSha256": "4e22c14b78bcf6aa64891b03b04cd5679996c528c941dc3419f2ccd4918a8204"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"California $128,144 $103,796 $106,102 $108,409 $110,715 $113,022 $115,329 ... 138 percent for eight persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.1.monthly.il",
+      "jurisdiction": "IL",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "IL state median income, household of 1 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 555300,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 50, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 50, column monthlyDollars",
+        "versionSha256": "04eb7a1cc09b26285dea8e058e32d0fbd7192a808d9d6e6cf225e53e0d6d2ced"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"Illinois $128,140 $39,979 $52,281 $64,582 $76,884 $89,185 $101,486 ... 52 percent for one person\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.2.monthly.il",
+      "jurisdiction": "IL",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "IL state median income, household of 2 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 726100,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 51, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 51, column monthlyDollars",
+        "versionSha256": "427dfade5b504eaab1984094d0ccc86ed1fb3823e68eecff925a755756b321e2"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"Illinois $128,140 $39,979 $52,281 $64,582 $76,884 $89,185 $101,486 ... 68 percent for two persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.3.monthly.il",
+      "jurisdiction": "IL",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "IL state median income, household of 3 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 897000,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 52, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 52, column monthlyDollars",
+        "versionSha256": "f10ffae629e5f0700a0b4fc2036ab2a52c73ddc14fa0b51d891791064687f9b5"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"Illinois $128,140 $39,979 $52,281 $64,582 $76,884 $89,185 $101,486 ... 84 percent for three persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.4.monthly.il",
+      "jurisdiction": "IL",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "IL state median income, household of 4 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1067800,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 53, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 53, column monthlyDollars",
+        "versionSha256": "0ec45e9b5090a8de043b92c35b81703de32929bb98b981fc4e6b6cad0f718b3a"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"Illinois $128,140 $39,979 $52,281 $64,582 $76,884 $89,185 $101,486 ... 100 percent for four persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.5.monthly.il",
+      "jurisdiction": "IL",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "IL state median income, household of 5 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1238700,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 54, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 54, column monthlyDollars",
+        "versionSha256": "5faface2bbf37ce98b62505ac1a6f61cdf086a2fa44b460870b4a763722c1b90"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"Illinois $128,140 $39,979 $52,281 $64,582 $76,884 $89,185 $101,486 ... 116 percent for five persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.6.monthly.il",
+      "jurisdiction": "IL",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "IL state median income, household of 6 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1409500,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 55, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 55, column monthlyDollars",
+        "versionSha256": "1efadf6fb8fba7cdbc89bd2e032a036e8fdd20fa6c36585e7a88aae3b15aa46b"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"Illinois $128,140 $39,979 $52,281 $64,582 $76,884 $89,185 $101,486 ... 132 percent for six persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.7.monthly.il",
+      "jurisdiction": "IL",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "IL state median income, household of 7 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1441600,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 56, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 56, column monthlyDollars",
+        "versionSha256": "e6b9f7c1833ae410eadf1f1f9e80fd084e9f67a38890eb56b96c2dc03b2da4b4"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"Illinois $128,140 $103,793 $106,099 $108,406 $110,712 $113,019 $115,326 ... 135 percent for seven persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.8.monthly.il",
+      "jurisdiction": "IL",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "IL state median income, household of 8 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1473600,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 57, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 57, column monthlyDollars",
+        "versionSha256": "1bc262c171c28ee051a05383f2a590ff25c0662420333114a1d2e61aaf9050ec"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"Illinois $128,140 $103,793 $106,099 $108,406 $110,712 $113,019 $115,326 ... 138 percent for eight persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.1.monthly.ny",
+      "jurisdiction": "NY",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "NY state median income, household of 1 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 579000,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 58, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 58, column monthlyDollars",
+        "versionSha256": "97e83ae83b28cd194f415ec8871bd24686bc6871dff3e3c87d312a020eab957b"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"New York $133,609 $41,685 $54,512 $67,338 $80,165 $92,991 $105,817 ... 52 percent for one person\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.2.monthly.ny",
+      "jurisdiction": "NY",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "NY state median income, household of 2 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 757100,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 59, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 59, column monthlyDollars",
+        "versionSha256": "5bd7ada63dc083e76379d9b77d0bac453ea1deca527a223545e00f5299a3b03e"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"New York $133,609 $41,685 $54,512 $67,338 $80,165 $92,991 $105,817 ... 68 percent for two persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.3.monthly.ny",
+      "jurisdiction": "NY",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "NY state median income, household of 3 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 935300,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 60, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 60, column monthlyDollars",
+        "versionSha256": "f398db8aced5066c6c784a307afbd6310b27409cb0b9ce230683fee33b16c64a"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"New York $133,609 $41,685 $54,512 $67,338 $80,165 $92,991 $105,817 ... 84 percent for three persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.4.monthly.ny",
+      "jurisdiction": "NY",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "NY state median income, household of 4 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1113400,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 61, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 61, column monthlyDollars",
+        "versionSha256": "915c5a32c010c3b7f06ff0dedfb0d3362f43a775c382ea43449c690f120172c1"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"New York $133,609 $41,685 $54,512 $67,338 $80,165 $92,991 $105,817 ... 100 percent for four persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.5.monthly.ny",
+      "jurisdiction": "NY",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "NY state median income, household of 5 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1291500,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 62, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 62, column monthlyDollars",
+        "versionSha256": "e598c988aaf4261a8074eb3b02890160bf0981ea9c9d7bdc908ece25eabf988d"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"New York $133,609 $41,685 $54,512 $67,338 $80,165 $92,991 $105,817 ... 116 percent for five persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.6.monthly.ny",
+      "jurisdiction": "NY",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "NY state median income, household of 6 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1469700,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 63, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 63, column monthlyDollars",
+        "versionSha256": "1a0dd3eb019209069127a826830a08d4c625d973e785a7491297a7203e14e9a6"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"New York $133,609 $41,685 $54,512 $67,338 $80,165 $92,991 $105,817 ... 132 percent for six persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.7.monthly.ny",
+      "jurisdiction": "NY",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "NY state median income, household of 7 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1503000,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 64, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 64, column monthlyDollars",
+        "versionSha256": "35d42b54f18fb6a5b11f6d38405b234ade783d96d6cd338f1c047e4cad03d346"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"New York $133,609 $108,222 $110,627 $113,032 $115,437 $117,842 $120,247 ... 135 percent for seven persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.smi_cy2025.8.monthly.ny",
+      "jurisdiction": "NY",
+      "program": "State median income",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "NY state median income, household of 8 (monthly)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1536300,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 65, column monthlyDollars (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+        "locator": "row 65, column monthlyDollars",
+        "versionSha256": "63097dc85136634226b8da0fc7f4bd82c2b7eae8b6ca9e24329fd36f8876b503"
+      },
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $15,365/month (4-person SMI $133,609/yr x 138%). Quote: \"New York $133,609 $108,222 $110,627 $113,032 $115,437 $117,842 $120,247 ... 138 percent for eight persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    }
+  ]
+}

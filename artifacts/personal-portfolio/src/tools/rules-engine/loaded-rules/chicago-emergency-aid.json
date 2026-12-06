@@ -1,0 +1,206 @@
+{
+  "$comment": "Chicago emergency aid rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_chi_emergency_aid_residency",
+      "jurisdiction": "CHI",
+      "program": "Chicago emergency aid",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CHI Emergency Aid - Chicago Residency Requirement (MCC Sec. 2-50-040)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "isChicagoResident"
+          },
+          true
+        ]
+      },
+      "inputs": [
+        "fact:isChicagoResident"
+      ],
+      "source": {
+        "citation": "MCC Sec. 2-50-040",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "You live in the City of Chicago",
+        "snippetHash": "9b7a8e497cd8e99220a4caff164ef9fa3bf0766b1880cbcac527d4dc982644d0",
+        "url": "https://www.chicago.gov/city/en/depts/fss/provdrs/serv/svcs/how_to_find_rentalassistanceinchicago.html",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 27 (fr_chi_emergency_aid_residency)",
+        "versionSha256": "a4bb79363bb7e72bedadbc4730aea4a59a2d6daac40f357be04a334a193bf7fe"
+      },
+      "notes": "DFSS Emergency Assistance: the applicant must be a current City of Chicago resident (isChicagoResident = true). Emergency funds are city-appropriated and restricted to Chicago residents experiencing an acute crisis. Administered under the Commissioner Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_chi_emergency_aid_income_200fpl",
+      "jurisdiction": "CHI",
+      "program": "Chicago emergency aid",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CHI DFSS Emergency Aid - Gross Income Test (200% FPL; MCC Sec. 2-200-010)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              100,
+              {
+                "fact": "monthlyGrossIncome"
+              }
+            ]
+          },
+          {
+            "op": "mul",
+            "args": [
+              200,
+              {
+                "fact": "federalPovertyLevel"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:federalPovertyLevel",
+        "fact:monthlyGrossIncome"
+      ],
+      "source": {
+        "citation": "MCC Sec. 2-200-010 (DFSS enabling ordinance)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.chicago.gov/city/en/depts/fss/provdrs/serv/svcs/how_to_find_rentalassistanceinchicago.html"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 41 (fr_chi_emergency_aid_income_200fpl)",
+        "versionSha256": "3a3accf038faa5791a510e873f868f8d7381d8808690afcfadf734058968bca1"
+      },
+      "notes": "Chicago DFSS Emergency Assistance one-time payment: household gross monthly income must not exceed 200% of the Federal Poverty Level. Program covers rent arrears, utility shutoff prevention, and basic needs for households facing an acute crisis. Administered by the Chicago Department of Family and Support Services (DFSS). Both the income test (this axiom) and the documented-emergency flag (fr_chi_emergency_aid_documented_emergency) must be satisfied for eligibility. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: DFSS Rental Assistance Program: household income at or below 30% AMI. Quote: \"Your household income is at or below 30% of Area Median Income (AMI), as defined by the U.S. Department of Housing and Urban Development (HUD)\" (https://www.chicago.gov/city/en/depts/fss/provdrs/serv/svcs/how_to_find_rentalassistanceinchicago.html). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "fr_chi_emergency_aid_documented_emergency",
+      "jurisdiction": "CHI",
+      "program": "Chicago emergency aid",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CHI DFSS Emergency Aid - Documented Emergency Required (MCC Sec. 2-200-010)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "fact": "documentedEmergency"
+      },
+      "inputs": [
+        "fact:documentedEmergency"
+      ],
+      "source": {
+        "citation": "MCC Sec. 2-200-010 (DFSS enabling ordinance)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Proof of loss of income or proof of another qualifying emergency that led to the inability to pay rent",
+        "snippetHash": "c6a0a3bb7e83ba0d2d00e516afe5c46534488b0a9c576d437ce90fddfc738601",
+        "url": "https://www.chicago.gov/city/en/depts/fss/provdrs/serv/svcs/how_to_find_rentalassistanceinchicago.html",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 42 (fr_chi_emergency_aid_documented_emergency)",
+        "versionSha256": "b26ac07f8f531a8e41071233c9c0642334bb87b6351daa5e94151b5cda462f17"
+      },
+      "notes": "Chicago DFSS Emergency Assistance requires documentation of an acute emergency condition (risk of eviction, imminent utility shutoff, or inability to meet basic needs). The boolean flag documentedEmergency must be true. Screener collects emergency type and supporting documentation before the Z3 solver is invoked. This axiom enforces the documented-emergency precondition as a formal boolean constraint alongside the income test (fr_chi_emergency_aid_income_200fpl). Both axioms must be simultaneously satisfied (SAT) for eligibility. Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    },
+    {
+      "id": "workbook.hearing_program_config.chi_emergency_aid.hearing_request_window_days.chi",
+      "jurisdiction": "CHI",
+      "program": "Chicago emergency aid",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "CHI_EMERGENCY_AID hearing: statutoryWindowDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 35,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config, row 4, column statutoryWindowDays (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chicago_hearing_program_config",
+        "locator": "row 4, column statutoryWindowDays",
+        "versionSha256": "799208465b591d20941ca3235e11b6de2f42522b0ce12904cdf2706d77ee8b43"
+      },
+      "notes": "Workbook source file: seedChiHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.hearing_program_config.chi_emergency_aid.max_continuances.chi",
+      "jurisdiction": "CHI",
+      "program": "Chicago emergency aid",
+      "kind": "parameter",
+      "unit": "count",
+      "status": "active",
+      "title": "CHI_EMERGENCY_AID hearing: maxContinuances",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 2,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config, row 4, column maxContinuances (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chicago_hearing_program_config",
+        "locator": "row 4, column maxContinuances",
+        "versionSha256": "799208465b591d20941ca3235e11b6de2f42522b0ce12904cdf2706d77ee8b43"
+      },
+      "notes": "Workbook source file: seedChiHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.hearing_program_config.chi_emergency_aid.separate_decider_required.chi",
+      "jurisdiction": "CHI",
+      "program": "Chicago emergency aid",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "CHI_EMERGENCY_AID hearing: requireSeparateDecider",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": true,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config, row 4, column requireSeparateDecider (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chicago_hearing_program_config",
+        "locator": "row 4, column requireSeparateDecider",
+        "versionSha256": "799208465b591d20941ca3235e11b6de2f42522b0ce12904cdf2706d77ee8b43"
+      },
+      "notes": "Workbook source file: seedChiHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ]
+}

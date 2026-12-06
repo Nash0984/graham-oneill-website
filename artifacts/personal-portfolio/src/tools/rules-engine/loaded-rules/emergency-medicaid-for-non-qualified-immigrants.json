@@ -1,0 +1,94 @@
+{
+  "$comment": "Emergency Medicaid for Non-Qualified Immigrants rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.federal_payment_limit_by_immigration_status_effective_date.us",
+      "jurisdiction": "US",
+      "program": "Emergency Medicaid for Non-Qualified Immigrants",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal payment limit by immigration status, effective date",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "October 1, 2026: federal payment only for citizens, nationals, lawful permanent residents, Cuban and Haitian entrants and Compact of Free Association residents (emergency Medicaid excepted)",
+      "source": {
+        "citation": "42 U.S.C. 1396b(v)(5); P.L. 119-21 sec. 71109",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "``(5) Notwithstanding the preceding paragraphs of this subsection, beginning on October 1, 2026, except as provided in paragraphs (2) and (4), in no event shall payment be made to a State under this section for medical assistance furnished to an individual unless such individual is-- (A) a resident of 1 of the 50 States, the District of Columbia, or a territory of the United States; and (B) either-- (i) a citizen or national of the United States; (ii) an alien lawfully admitted for permanent residence ...",
+        "snippetHash": "20b83049db8019432e1a743c30fc47cff944b0a0207d10a7a546510b90f6cc94",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 450",
+        "versionSha256": "20223c4b7ca604ef60e03596ea2d5f19846ed16895f236eef451bde35ec7f6bb"
+      },
+      "notes": "Residents of the 50 states, DC or a territory. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Public Law 119-21 (July 4, 2025)."
+    },
+    {
+      "id": "drive.fact_register.emergency_medicaid_fmap_cap_effective_date.us",
+      "jurisdiction": "US",
+      "program": "Emergency Medicaid for Non-Qualified Immigrants",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Emergency Medicaid FMAP cap, effective date",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "October 1, 2026: FMAP for emergency care to aliens under 1903(v)(2) may not exceed the state's regular FMAP",
+      "source": {
+        "citation": "42 U.S.C. 1396d(kk); P.L. 119-21 sec. 71110",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "``(kk) FMAP for Treatment of an Emergency Medical Condition. --Notwithstanding subsection (y) and (z), beginning on October 1, 2026, the Federal medical assistance percentage for payments for care and services described in paragraph (2) of subsection 1903(v) furnished to an alien described in paragraph (1) of such subsection shall not exceed the Federal medical assistance percentage determined under subsection (b) for such State.''",
+        "snippetHash": "82b7b573348fa97adcc180a0a64f6b4bb4708e158f36fefa65d38bf3fbbfe044",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 451",
+        "versionSha256": "d6403b7e91a8bf304b1aeff0a83c0664885cbb217cdc752d04cc762ca778793f"
+      },
+      "notes": "Ends enhanced expansion-rate match for this care. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Public Law 119-21 (July 4, 2025)."
+    },
+    {
+      "id": "drive.fact_register.emergency_medicaid_scope.us",
+      "jurisdiction": "US",
+      "program": "Emergency Medicaid for Non-Qualified Immigrants",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Emergency Medicaid scope",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Care necessary to treat an emergency medical condition for an otherwise eligible alien, excluding organ transplant procedures",
+      "source": {
+        "citation": "42 U.S.C. 1396b(v)(2)-(3); 42 CFR 440.255",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if-- (A) such care and services are necessary for the treatment of an emergency medical condition of the alien, (B) such alien otherwise meets the eligibility requirements for medical assistance under the State plan ... and (C) such care and services are not related to an organ transplant procedure.",
+        "snippetHash": "874b1dce57c63fccd938cb2e1218da3d821cdf44713145aacfb7100dd6496c6a",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXIX-sec1396b.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 452",
+        "versionSha256": "5ca8586b088ace7db7353db4cc6eab280e04aa8b693607798b86ecd0ce666638"
+      },
+      "notes": "Statutory scope; not indexed. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Social Security Act sec. 1903(v), via Cornell LII."
+    }
+  ]
+}

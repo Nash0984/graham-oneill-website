@@ -1,0 +1,61 @@
+{
+  "$comment": "Basic Health Program rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.basic_health_program_operators.us",
+      "jurisdiction": "US",
+      "program": "Basic Health Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Basic Health Program operators",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": "DC (started January 2026), Minnesota, Oregon; New York moved from a BHP to a section 1332 Essential Plan expansion, still reported with BHP enrollment",
+      "source": {
+        "citation": "42 U.S.C. 18051",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.medicaid.gov/basic-health-program"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 518",
+        "versionSha256": "dc0a744918738593e32a8f842e71b2d97963694b6ef453fbec2312130f3ea9a8"
+      },
+      "notes": "Snapshot lists DC, MN and OR as BHP operators. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: April 2026 Medicaid and CHIP Eligibility Operations and Enrollment Snapshot (July 31, 2026). Proof task, 2026-12-06: the source differs. Source: MN, OR, DC operate BHPs; New York ended its 1332 Essential Plan Expansion and reinstated its BHP effective July 1, 2026 (inside this period). Quote: \"Minnesota has implemented a BHP since January 1, 2015. Oregon has implemented a BHP since July 1, 2024. Washington, DC began implementation on January 1, 2026. New York's BHP initially began on April 1, 2015; however, it was suspended on April 1, 2024. New York has received approval to reinstate its\" (https://www.medicaid.gov/basic-health-program). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "drive.fact_register.bhp_income_ceiling.us",
+      "jurisdiction": "US",
+      "program": "Basic Health Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "BHP income ceiling",
+      "effective": {
+        "from": "2026-07-31"
+      },
+      "value": "200 percent of FPL for people not eligible for Medicaid or CHIP",
+      "source": {
+        "citation": "42 U.S.C. 18051(e); 42 CFR 600.305",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(2) Have household income which exceeds 133 percent but does not exceed 200 percent of the FPL for the applicable family size, or, in the case of an individual who is a lawfully present non-citizen, ineligible for Medicaid or CHIP due to such immigration status, whose household income is between zero and 200 percent of the FPL",
+        "snippetHash": "38c9b76c4b7ce44805fd3ea2f1e0a5960207844587d28c380cbe93e9616d27c8",
+        "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-600/subpart-D/section-600.305",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 519",
+        "versionSha256": "5f6f4eb3fd500dccd3c35b1aa6d1db1779335521c91cbfdc6e9fbd3f6480c794"
+      },
+      "notes": "Statutory ceiling as a percent of FPL. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: April 2026 Medicaid and CHIP Eligibility Operations and Enrollment Snapshot."
+    }
+  ]
+}

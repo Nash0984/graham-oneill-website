@@ -1,0 +1,207 @@
+{
+  "$comment": "Chicago CityKey rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_chi_citykey_residency",
+      "jurisdiction": "CHI",
+      "program": "Chicago CityKey",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CHI CityKey - Chicago Residency Requirement (MCC Sec. 2-176-040, Ord. O2017-1950)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "isChicagoResident"
+          },
+          true
+        ]
+      },
+      "inputs": [
+        "fact:isChicagoResident"
+      ],
+      "source": {
+        "citation": "MCC Sec. 2-176-040, Ord. O2017-1950",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "To qualify for a Chicago CityKey, you must be a resident of the City of Chicago and meet the following document criteria:",
+        "snippetHash": "b4d07e893adb1c75d19d9c182bbd1f0c28a262a6ecac4691dcd30d410ad65ff0",
+        "url": "https://www.chicityclerk.com/sites/default/files/EN_Document%20Guide%3AResidency.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 25 (fr_chi_citykey_residency)",
+        "versionSha256": "4f3a992991a89a5c47ad0070dfa3ef08c2ad0c012b5059633b0b8066dfb3a677"
+      },
+      "notes": "Chicago CityKey: the applicant must be a current City of Chicago resident (isChicagoResident = true). CityKey is available to all residents regardless of immigration status, housing status, or criminal record history. MCC Sec. 2-176-040, Ord. O2017-1950 (Chicago City Council, April 19, 2017, p. 46765). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_chi_citykey_guardian_consent",
+      "jurisdiction": "CHI",
+      "program": "Chicago CityKey",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CHI CityKey - Guardian Consent for Applicants Under Age 14 (MCC Sec. 2-176-040, Ord. O2017-1950)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "age"
+              },
+              14
+            ]
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "fact": "guardianConsentPresent"
+              },
+              true
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:age",
+        "fact:guardianConsentPresent"
+      ],
+      "source": {
+        "citation": "MCC Sec. 2-176-040, Ord. O2017-1950",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 26 (fr_chi_citykey_guardian_consent)",
+        "versionSha256": "06e88a19cbd7769171b850d1d58765340566f004d6dc01ec6f31b8e932551aac"
+      },
+      "notes": "Chicago CityKey: for applicants under age 14 (age < 14), a parent or legal guardian must provide notarized written consent (guardianConsentPresent = true OR age >= 14). Z3 encodes the implication: age < 14 -> guardianConsentPresent = true. Applicants aged 14 and older may apply independently. MCC Sec. 2-176-040, Ord. O2017-1950 (Chicago City Council, April 19, 2017, p. 46765). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_chi_citykey_universal_eligibility",
+      "jurisdiction": "CHI",
+      "program": "Chicago CityKey",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CHI CityKey - Universal Eligibility (No Income Test; MCC Sec. 2-8-130; City of Chicago Ord. O2019-2819)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          0,
+          999999999
+        ]
+      },
+      "inputs": [],
+      "source": {
+        "citation": "MCC Sec. 2-8-130; City of Chicago Ord. O2019-2819",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The CityKey is an optional, valid, government-issued photo identification card available to all Chicago residents regardless of a resident's age, housing status, criminal record, immigration status, or gender identity.",
+        "snippetHash": "a4fc4b500cf8f8b1722715505f45e37e62fb2f412053f0ffc18030d3e280beb3",
+        "url": "https://www.chicityclerk.com/about-citykey/citykey-faq",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 40 (fr_chi_citykey_universal_eligibility)",
+        "versionSha256": "c2f97ed69b5ae9985371dbe3733f8c590040e62e957b765803c3deedaab2bf11"
+      },
+      "notes": "Chicago CityKey municipal identification card is available to all Chicago residents regardless of age, immigration status, housing status, or involvement in the criminal justice system. No income test, resource test, or categorical requirement applies. Administered by the Chicago City Clerk. The Z3 assertion is trivially satisfied (always SAT) for audit trail completeness - a formal proof record is required for every screener determination even when eligibility is unconditional. Encoded per ADR-006 (integer-math maintained; 0 <= 999999999). Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    },
+    {
+      "id": "workbook.hearing_program_config.chi_citykey.hearing_request_window_days.chi",
+      "jurisdiction": "CHI",
+      "program": "Chicago CityKey",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "CHI_CITYKEY hearing: statutoryWindowDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 35,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config, row 3, column statutoryWindowDays (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chicago_hearing_program_config",
+        "locator": "row 3, column statutoryWindowDays",
+        "versionSha256": "9beb38620639e0adffb6cb73e89a1ffaaca39359efaf0eb34995e15f1be4bbec"
+      },
+      "notes": "Workbook source file: seedChiHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.hearing_program_config.chi_citykey.max_continuances.chi",
+      "jurisdiction": "CHI",
+      "program": "Chicago CityKey",
+      "kind": "parameter",
+      "unit": "count",
+      "status": "active",
+      "title": "CHI_CITYKEY hearing: maxContinuances",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 2,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config, row 3, column maxContinuances (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chicago_hearing_program_config",
+        "locator": "row 3, column maxContinuances",
+        "versionSha256": "9beb38620639e0adffb6cb73e89a1ffaaca39359efaf0eb34995e15f1be4bbec"
+      },
+      "notes": "Workbook source file: seedChiHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.hearing_program_config.chi_citykey.separate_decider_required.chi",
+      "jurisdiction": "CHI",
+      "program": "Chicago CityKey",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "CHI_CITYKEY hearing: requireSeparateDecider",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": true,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config, row 3, column requireSeparateDecider (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Chicago Hearing Program Config",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chicago_hearing_program_config",
+        "locator": "row 3, column requireSeparateDecider",
+        "versionSha256": "9beb38620639e0adffb6cb73e89a1ffaaca39359efaf0eb34995e15f1be4bbec"
+      },
+      "notes": "Workbook source file: seedChiHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ]
+}

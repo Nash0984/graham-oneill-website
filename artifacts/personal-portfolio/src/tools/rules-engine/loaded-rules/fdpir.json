@@ -1,0 +1,125 @@
+{
+  "$comment": "FDPIR rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.fdpir_net_monthly_income_standards_48_states.us",
+      "jurisdiction": "US",
+      "program": "FDPIR",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "FDPIR net monthly income standards, 48 States",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Size 1 $1,547; 2 $2,021; 3 $2,494; 4 $2,979; 5 $3,492; 6 $4,005; 7 $4,478; 8 $4,952; each additional +$474",
+      "source": {
+        "citation": "7 CFR 253.6(d)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Effective Oct. 1, 2026 to Sept. 30, 2027 ... 48 Contiguous United States ... 1 | $1,330 | + | $217 | = | $1,547 ... 2 ... $2,021 ... 3 ... $2,494 ... 4 ... $2,979 ... 5 ... $3,492 ... 6 ... $4,005 ... 7 ... $4,478 ... 8 ... $4,952 * Each additional member | $474",
+        "snippetHash": "8b1e98134e2870fe56db4972dd6655a1ea8c5736b26d3bba0c79dc190ed8f914",
+        "url": "https://www.fns.usda.gov/fdpir/net-monthly-income-standards",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 398",
+        "versionSha256": "11bdfe15e15cca2da582fbdb229facadf1993ba766df71cb8b690fc6be964b3e"
+      },
+      "notes": "Equals SNAP net monthly standard plus SNAP standard deduction. Effective Oct 1, 2026 to Sept 30, 2027. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FDPIR FY 2027 Net Monthly Income Standards (Handbook 501 Exhibit M), effective 2026-10-01."
+    },
+    {
+      "id": "drive.fact_register.fdpir_net_monthly_income_standards_alaska.ak",
+      "jurisdiction": "AK",
+      "program": "FDPIR",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "FDPIR net monthly income standards, Alaska",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Size 1 $2,034; 2 $2,626; 3 $3,217; 4 $3,809; 5 $4,401; 6 $5,006; 7 $5,598; 8 $6,190; each additional +$592",
+      "source": {
+        "citation": "7 CFR 253.6(d)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Effective Oct. 1, 2026 to Sept. 30, 2027 ... Alaska ... 1 | $1,663 | + | $371 | = | $2,034 ... 2 ... $2,626 ... 3 ... $3,217 ... 4 ... $3,809 ... 5 ... $4,401 ... 6 ... $5,006 ... 7 ... $5,598 ... 8 ... $6,190 * Each additional member | $592",
+        "snippetHash": "000b965f524b6dfd8edaac760f6ad9425348f08cac1576c110955e273bce7585",
+        "url": "https://www.fns.usda.gov/fdpir/net-monthly-income-standards",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 399",
+        "versionSha256": "e99797668b40d25b5f933c6db77adb226cd25e6c658c2e81b47d86495a4b84c3"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FDPIR FY 2027 Net Monthly Income Standards (Handbook 501 Exhibit M), effective 2026-10-01."
+    },
+    {
+      "id": "drive.fact_register.fdpir_net_monthly_income_standards_48_states_prior_year.us",
+      "jurisdiction": "US",
+      "program": "FDPIR",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "FDPIR net monthly income standards, 48 States (prior year)",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": "Size 1 $1,514; 2 $1,972; 3 $2,430; 4 $2,903; 5 $3,399; 6 $3,895; 7 $4,354; 8 $4,812; each additional +$459",
+      "source": {
+        "citation": "7 CFR 253.6(d)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "FY 2026 NET MONTHLY INCOME STANDARDS Effective October 1, 2025, to September 30, 2026 ... 48 Contiguous United States ... 1 $1,305 + $209 $1,514 2 $1,763 + $209 $1,972 3 $2,221 + $209 $2,430 4 $2,680 + $223 $2,903 5 $3,138 + $261 $3,399 6 $3,596 + $299 $3,895 7 $4,055 + $299 $4,354 8 $4,513 + $299 $4,812 Each additional member $459",
+        "snippetHash": "0be2e99792259a0435a9c0294942f04057cd3f000a28e1bc68f8bdd3fc5fdcab",
+        "url": "https://agri.nv.gov/uploadedFiles/agrinvgov/Content/Food/Food_Distribution_Program_on_Indian_Reservation/October%202025_September%202026%20Income%20Guidelines.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 400",
+        "versionSha256": "35c43761af18bf3f612634861b6a52663231928cac7741246f7de5834b1d54a9"
+      },
+      "notes": "Federal host copy not fetched; values from tribal copy of Exhibit M. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FDPIR FY 2026 Exhibit M (copy hosted by Sault Tribe)."
+    },
+    {
+      "id": "drive.fact_register.fdpir_fy2027_deductions.us",
+      "jurisdiction": "US",
+      "program": "FDPIR",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "FDPIR FY2027 deductions",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Earned income 20%; medical over $35/month; home care meal deduction $306 (48 States); shelter/utility standard $769 (48 States), $1,229 (Alaska)",
+      "source": {
+        "citation": "7 CFR 253.6(e)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Earned Income Deduction | Households with earned income are allowed a deduction of 20 percent of their earned income. ... out-of-pocket medical expenses paid in excess of $35 per month ... 48 Contiguous U.S. States = $306 ... The Shelter/utility standard deduction, as follows: 48 Contiguous U.S. States = $769 Alaska = $1,229",
+        "snippetHash": "c2d13e65ae0036eaa92c40e9aeceb3e86f1c54c68cfd152fd9fad6b93c311dcd",
+        "url": "https://www.fns.usda.gov/fdpir/net-monthly-income-standards",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 401",
+        "versionSha256": "57261b5b3a84905888744be6798c7e978a92282c6f991a583e9c8d71ac9d00fe"
+      },
+      "notes": "Alaska home care meal deduction Urban $392, Rural 1 $499, Rural 2 $608. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FDPIR FY 2027 Net Monthly Income Standards (Handbook 501 Exhibit M), effective 2026-10-01."
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "$comment": "HUD homeless assistance and HOME (McKinney-Vento, ESG, CoC, HOME) rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.fy2026_continuum_of_care_nofo_funding.us",
+      "jurisdiction": "US",
+      "program": "HUD homeless assistance and HOME (McKinney-Vento, ESG, CoC, HOME)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "FY2026 Continuum of Care NOFO funding",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": "$4.04 billion total; $1.3 billion set aside for new transitional housing and supportive services only projects; 60% of annual renewal demand in tier 1; CoC bonus up to 15% of final pro rata need, $500,000 minimum and $5 million maximum for most CoCs",
+      "source": {
+        "citation": "CRS IN12709",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Tier 1 is set at 60 percent of the CoC's Annual Renewal Demand (ARD). ... CoCs may apply for bonus projects in an amount of up to 15% of the CoC's Final Pro-Rata Need (FPRN). Unless otherwise described in Sec. II.B.3.c, the CoC Bonus will be no less than $500,000 and no more than $5,000,000.",
+        "snippetHash": "35e4b86812edc502c133d24ae8c8e28c72174b3c8337fc343e4001da8f4c327f",
+        "url": "https://www.hud.gov/sites/default/files/CPD/documents/CoC/CoC-FY26-2600-DC-0025-Modified-NOFO.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 775",
+        "versionSha256": "d5e3f9115a545b025e9c73a0fb55d3ba51a71ee23a0d6027aa93d625786a034a"
+      },
+      "notes": "NOFO vacated Aug. 7, 2026; First Circuit stayed the order Sept. 16, 2026, so the NOFO proceeds pending appeal. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CRS Insight IN12709, Sept. 18, 2026."
+    },
+    {
+      "id": "drive.fact_register.fy2025_continuum_of_care_nofo.us",
+      "jurisdiction": "US",
+      "program": "HUD homeless assistance and HOME (McKinney-Vento, ESG, CoC, HOME)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "FY2025 Continuum of Care NOFO",
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "value": "Tier 1 made 30% of annual renewal demand available; stayed and vacated; FY2026 appropriation directed noncompetitive renewal for FY2025",
+      "source": {
+        "citation": "CRS IN12709",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "After the FY2025 NOFO made 30% of ARD available in tier 1, language in the FY2026 appropriation provided that HUD \"shall select projects totaling not less than 60 percent of the [ARD]\" ... prompting a lawsuit that resulted in the NOFO being stayed and ultimately vacated. The FY2026 Consolidated Appropriations Act directed HUD to noncompetitively renew grants for FY2025.",
+        "snippetHash": "bb00cecd1899d34800c7ed1677ae4531d2e05e2e1b0156606700b282ad7762e2",
+        "url": "https://www.congress.gov/crs-product/IN12709",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 776",
+        "versionSha256": "29e45bba2135b593df5bb8fa54ced52d9019b6d10a9ead988f423b6ad82ac82d"
+      },
+      "notes": "Prior-year row. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CRS Insight IN12709, Sept. 18, 2026."
+    },
+    {
+      "id": "drive.fact_register.home_income_targeting.us",
+      "jurisdiction": "US",
+      "program": "HUD homeless assistance and HOME (McKinney-Vento, ESG, CoC, HOME)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "HOME income targeting",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "At least 90% of HOME rental assistance families (or units) at or below 60% of area median family income; remainder low-income",
+      "source": {
+        "citation": "24 CFR 92.216",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) Not less than 90 percent of: (1) The families receiving such rental assistance are families whose annual incomes do not exceed 60 percent of the median family income for the area ... or (2) The housing units assisted with such funds are occupied by families having such incomes; and (b) The remainder of: (1) The families receiving such rental assistance are households that qualify as low-income families...",
+        "snippetHash": "656f8532fa369cf2fdd21486c9c1d332222c177e73b98442440b83650085ad68",
+        "url": "https://www.ecfr.gov/current/title-24/section-92.216",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 777",
+        "versionSha256": "10f64b570e0e92c60f97af55d457aa6342c5c9bae0f98cb4c5e210be4b1ba176"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 24 CFR 92.216."
+    },
+    {
+      "id": "drive.fact_register.esg_at_risk_of_homelessness_income_test.us",
+      "jurisdiction": "US",
+      "program": "HUD homeless assistance and HOME (McKinney-Vento, ESG, CoC, HOME)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "ESG at risk of homelessness income test",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Annual income below 30% of area median family income, plus lack of resources and one risk condition",
+      "source": {
+        "citation": "24 CFR 576.2",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "At risk of homelessness means: (1) An individual or family who: (i) Has an annual income below 30 percent of median family income for the area, as determined by HUD; (ii) Does not have sufficient resources or support networks ... and (iii) Meets one of the following conditions:",
+        "snippetHash": "46d0620cc778bad4837ade24c3f45d8f7d180e571f1630574200a6a6283d108f",
+        "url": "https://www.ecfr.gov/current/title-24/section-576.2",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 778",
+        "versionSha256": "660f54e5338af2a25ab2efc4efb73f9decd7b9f1ccfb7ccb69b2aa9ef41b0aeb"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 24 CFR 576.2."
+    },
+    {
+      "id": "drive.fact_register.hud_30_income_limits_for_esg.us",
+      "jurisdiction": "US",
+      "program": "HUD homeless assistance and HOME (McKinney-Vento, ESG, CoC, HOME)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "HUD 30% income limits for ESG",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": "Tables for all areas effective June 1, 2026",
+      "source": {
+        "citation": "HUD User income limits page",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "HUD 30% Income Limit for ALL Areas. Effective June 01, 2026. Data for Emergency Solutions Grant (ESG) - Tables for HUD 30% Income Limits.",
+        "snippetHash": "6c1bac86501a8bcc0dd50dd9d00c98b5242757feda3f531ff5daa3f11c2090cb",
+        "url": "https://www.huduser.gov/portal/datasets/il/il2014/2014summary.odn",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 779",
+        "versionSha256": "bec44298fb706b5876c3681008c3be7a1b769d5c6254942e799ee071de3758a4"
+      },
+      "notes": "Dollar tables not extracted. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: huduser.gov/portal/datasets/il.html."
+    }
+  ]
+}

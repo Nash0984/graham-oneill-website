@@ -2,7 +2,7 @@
 
 Taken on 2026-12-04 from `main` (after the tool videos were re-recorded in #51). It lists every video on grahamoneill.com, where it is shown, how it is made and what could change. Lengths and sizes come from `ffprobe` and `du` on the files in `artifacts/personal-portfolio/public/videos`.
 
-The site has 15 videos, about 13.8 MB, all silent MP4 at 25 frames per second. It has no GIFs, WebM files, iframes or embedded players. One external link goes to a video: the 2023 Prosperity Now webinar on YouTube (`src/data/writing.ts`), which is not embedded.
+The site had 15 videos, about 13.8 MB, before the three Partner change reporting walkthroughs below were added (18 videos, about 18.7 MB now), all silent MP4 at 25 frames per second. It has no GIFs, WebM files, iframes or embedded players. One external link goes to a video: the 2023 Prosperity Now webinar on YouTube (`src/data/writing.ts`), which is not embedded.
 
 ## Tool walkthroughs (4)
 
@@ -10,7 +10,7 @@ Shown on each tool's own page through `ToolWalkthrough` (`src/components/tool-pa
 
 | Video | Page | Seconds | Size | Files beside it |
 | --- | --- | --- | --- | --- |
-| `tax-credits-and-benefits-screening` | `/tools/tax-credits-and-benefits-screening` | 78 | 1308 KB | `-poster.jpg`, `.vtt` |
+| `tax-credits-and-benefits-screening` | `/tools/tax-credits-and-benefits-screening` | 77 | 1297 KB | `-poster.jpg`, `.vtt` |
 | `benefits-by-immigration-status` | `/tools/benefits-by-immigration-status` | 34 | 580 KB | `-poster.jpg`, `.vtt` |
 | `medical-exemption-form-checker` | `/tools/medical-exemption-form-checker` | 82 | 1523 KB | `-poster.jpg`, `.vtt` |
 | `plain-language-public-benefits-glossary` | `/tools/plain-language-public-benefits-glossary` | 43 | 790 KB | `-poster.jpg`, `.vtt` |
@@ -35,6 +35,18 @@ Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-vi
 
 Each has `.jpg` (poster), `.vtt` and `.txt` files. These pages load the `.vtt` as a scene-description track and link the `.txt`.
 
+## Partner change reporting walkthroughs (3)
+
+Shown together on `/tools` in the Partner change reporting row through `PartnerChangeReportingVideos` (`src/pages/partner-change-reporting-videos.tsx`). Added on 2026-12-06 and re-recorded the same day with a title card, an end card, captions in a strip under the page, and a spotlight on key moments. Recorded on the live sample site, https://partner-change-reporting.onrender.com, by `docs/videos/record.mjs` in the `Nash0984/partner-change-reporting` repo (pull requests 16, 17 and 18; `docs/videos/README.md` there is the runbook), then re-encoded here with ffmpeg at 25 frames per second, constant rate factor 28, no sound. 1280 by 720. Each clip starts where that person starts: the partner on the Send a report page, the person on the consent page's sign-in with a one-time code, the caseworker on the staff sign in. The three follow one report on sample case C-1001. Each has a `.jpg` poster (the title card), a `.vtt` and a `.txt` file, loaded as a scene-description track and linked, like the QC videos. The `.vtt` times include the 3.6 second title card.
+
+| File | Title on the page | Seconds | Size |
+| --- | --- | --- | --- |
+| `01-send-a-report` | Partner organization: send a report | 59 | 1553 KB |
+| `02-your-consent` | Person: choose who can send your information | 62 | 1499 KB |
+| `03-review-a-report` | Caseworker: review a report and give a code | 75 | 2425 KB |
+
+They show the redesigned pages (pull request 15 in that repo). When a screen changes, record again there and copy the files here. The Applied Policy Systems site does not show them yet.
+
 ## What each QC video shows
 
 Scene counts come from each video's `.vtt` file and include the opening Sign in scene. "Tour" means the video clicks through menu items and shows each page; "task" means it works one case from start to finish. The kinds are read from the scene descriptions and from four sampled frames of every video, not from watching each one end to end.
@@ -57,7 +69,7 @@ Scene counts come from each video's `.vtt` file and include the opening Sign in 
 
 All 10 routes in the sitemap and the 404 page were opened in a browser on grahamoneill.com with every `<details>` section expanded. Fifteen `<video>` elements were found and nothing else: 11 on `/tools` (each with one scene-description track) and one on each of the four tool pages (no tracks). Home, Work, Writing, Resume and Contact have no videos. The only video link is the 2023 webinar on YouTube from `/writing`. Every file in `public/videos` is used by a page, so there are no unused videos.
 
-The Tools page also links two tools hosted elsewhere, the Living Policy Manual and the QC Platform itself. This site holds no videos for the Living Policy Manual.
+The Tools page also links two tools hosted elsewhere, the Tax and Benefits Policy Navigator and the QC Platform itself. This site holds no videos for the Tax and Benefits Policy Navigator.
 
 ## What could change
 

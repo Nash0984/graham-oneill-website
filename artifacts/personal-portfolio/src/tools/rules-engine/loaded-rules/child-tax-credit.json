@@ -1,0 +1,1206 @@
+{
+  "$comment": "Child Tax Credit rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_tax_ctc_qualifying_child_count",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CTC Qualifying Child Count (IRC Sec. 24(c))",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "gt",
+        "args": [
+          {
+            "fact": "numberOfQualifyingChildren"
+          },
+          0
+        ]
+      },
+      "inputs": [
+        "fact:numberOfQualifyingChildren"
+      ],
+      "source": {
+        "citation": "IRC Sec. 24(c); Rev. Proc. 2024-40, Sec. 3.08",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The term \"qualifying child\" means a qualifying child of the taxpayer (as defined in section 152(c)) who has not attained age 17.",
+        "snippetHash": "69bcf786677fd73120125400231ca7f7e07de78ef50b398d2a0a2f6669c949c8",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 113 (fr_tax_ctc_qualifying_child_count)",
+        "versionSha256": "280178326d9bd8317ff478a2aea2d2b02b410ecd92d33e69bb5a59152073c381"
+      },
+      "notes": "Child Tax Credit: the filer must have at least one qualifying child under age 17 at the end of the tax year who is a U.S. citizen, national, or resident and is claimed as a dependent. Credit amount is $2,000 per qualifying child (TY2025), up to $1,700 refundable as Additional CTC. Variable: numberOfQualifyingChildren (lowercased from NumberOfQualifyingChildren predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_tax_ctc_agi_phase_out_ceiling",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CTC AGI Phase-Out Ceiling (IRC Sec. 24(b)(1)) - MFJ $400,000",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "adjustedGrossIncome"
+          },
+          40000000
+        ]
+      },
+      "inputs": [
+        "fact:adjustedGrossIncome"
+      ],
+      "source": {
+        "citation": "IRC Sec. 24(b)(1); Rev. Proc. 2024-40, Sec. 3.08",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 114 (fr_tax_ctc_agi_phase_out_ceiling)",
+        "versionSha256": "161181519f29b0fb9653c456b56f3f76126c254a45ac79272d4c56216e688352"
+      },
+      "notes": "Child Tax Credit: the credit phases out by $50 for each $1,000 of AGI above $200,000 (single) or $400,000 (married filing jointly). At the MFJ ceiling of $400,000 the credit is fully phased out. This rule encodes the widest federal ceiling (MFJ); per-filing-status sub-limits are applied in the calculator layer. Threshold is in integer cents (40,000,000). Variable: adjustedGrossIncome (cents integer, lowercased from AdjustedGrossIncome predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $400,000 (MFJ) is where the phase-out begins, not where the credit is fully phased out. Quote: \"In lieu of the amount determined under subsection (b)(2), the threshold amount shall be $400,000 in the case of a joint return ($200,000 in any other case).\" (https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "fr_state_ca_tax_ctc_yctc_qualifying_child",
+      "jurisdiction": "CA",
+      "program": "Child Tax Credit",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "California Young Child Tax Credit - Qualifying Child Count > 0 (Cal. Rev. & Tax. Code Sec. 17052.1)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "gt",
+        "args": [
+          {
+            "fact": "numberOfQualifyingChildren"
+          },
+          0
+        ]
+      },
+      "inputs": [
+        "fact:numberOfQualifyingChildren"
+      ],
+      "source": {
+        "citation": "Cal. Rev. & Tax. Code Sec. 17052.1",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "You have at least one qualifying child for the California EITC. Your qualifying child is younger than six years old as of the last day of the taxable year.",
+        "snippetHash": "1c369441ef77feda5540507e30aadd70c8264ec916f078a3ef1130014ece8fbc",
+        "url": "https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 372 (fr_state_ca_tax_ctc_yctc_qualifying_child)",
+        "versionSha256": "50e40d724ff9bbdfb44b831be25e57d2f320e3880995a97cd3efc13c1399daab"
+      },
+      "notes": "California Young Child Tax Credit (CalYCTC): filer must have at least one qualifying child under age 6 at the end of the tax year who qualifies for the CalEITC. Credit amount: $1,117 per qualifying young child (TY${JURISDICTION_EITC_TAX_YEAR}), fully refundable. Filer must also be eligible for CalEITC (earned income > 0, AGI <= $${(CA_YCTC_AGI_CEILING_CENTS / 100).toLocaleString()}). Independent state credit - NOT derived from or linked to the federal CTC (IRC Sec. 24). Variable: numberOfQualifyingChildren (lowercased from NumberOfQualifyingChildren predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_state_ca_tax_ctc_yctc_agi_ceiling",
+      "jurisdiction": "CA",
+      "program": "Child Tax Credit",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "California Young Child Tax Credit - AGI Ceiling $31,950, tax year 2024 (Cal. Rev. & Tax. Code Sec. 17052.1)",
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "adjustedGrossIncome"
+          },
+          3195000
+        ]
+      },
+      "inputs": [
+        "fact:adjustedGrossIncome"
+      ],
+      "source": {
+        "citation": "Cal. Rev. & Tax. Code Sec. 17052 and 17052.1; FTB CalEITC eligibility page, tax year 2024",
+        "snippet": "| None | $31,950 | $294 | $0 | $1,154 | $632 |",
+        "snippetHash": "37b211a8dc43cabe31cd30c737af0a06101fbf4f2c553cee39c62ead3c96a5f2",
+        "url": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 373 (fr_state_ca_tax_ctc_yctc_agi_ceiling)",
+        "versionSha256": "bd003fcddecead01e39618b8073c03c172dcf1182a38862c09e60c6beaae85a6"
+      },
+      "notes": "Version for tax year 2024: $31,950, the FTB maximum income shared by CalEITC, YCTC and FYTC. The workbook row named the limit with unfilled template text and held $31,137 for tax year 2024. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06).",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "fr_state_ca_tax_ctc_yctc_agi_ceiling",
+      "jurisdiction": "CA",
+      "program": "Child Tax Credit",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "California Young Child Tax Credit - AGI Ceiling $32,900, tax year 2025 (Cal. Rev. & Tax. Code Sec. 17052.1)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "adjustedGrossIncome"
+          },
+          3290000
+        ]
+      },
+      "inputs": [
+        "fact:adjustedGrossIncome"
+      ],
+      "source": {
+        "citation": "Cal. Rev. & Tax. Code Sec. 17052 and 17052.1; FTB CalEITC eligibility page, tax year 2025",
+        "snippet": "Have earned income of at least $1 and not more than $32,900.",
+        "snippetHash": "5f5f579625ffaf6009237116407c066f5acbdb7eaca05c92af7a8fa292d6bb76",
+        "url": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 373 (fr_state_ca_tax_ctc_yctc_agi_ceiling)",
+        "versionSha256": "bd003fcddecead01e39618b8073c03c172dcf1182a38862c09e60c6beaae85a6"
+      },
+      "notes": "Version for tax year 2025: $32,900, the FTB maximum income shared by CalEITC, YCTC and FYTC. The workbook row named the limit with unfilled template text and held $31,137 for tax year 2024. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06).",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-06",
+      "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+    },
+    {
+      "id": "workbook.program_parameters.tax_ctc.amount_per_child_dollars.cents.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "TAX_CTC amount_per_child_dollars",
+      "effective": {
+        "from": "2018-01-01",
+        "to": "2025-09-30"
+      },
+      "value": 200000,
+      "source": {
+        "citation": "IRC Sec. 24(a)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://uscode.house.gov/us/usc/t26/s24"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 30, column valueCents",
+        "versionSha256": "02d8c70e4f19c194395bbf2879a19fa061e7dfaaa1df8c53e1b74ffc20ea3718"
+      },
+      "notes": "sourcePublication: IRS Publication 972; IRC Sec. 24. Workbook source file: seedProgramParameters.ts. Proof task, 2026-12-06: the source differs. Source: $2,200 (Pub. L. 119-21), indexed for taxable years beginning after 2025. Quote: \"(2) Credit amount. Subsection (a) shall be applied by substituting \"$2,200\" for \"$1,000\".\" (https://uscode.house.gov/us/usc/t26/s24). Value left as loaded until Graham decides. Ends the day before the next version starts (2025-10-01); it had no end date."
+    },
+    {
+      "id": "workbook.program_parameters.tax_ctc.phaseout_start_single_dollars.cents.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "TAX_CTC phaseout_start_single_dollars",
+      "effective": {
+        "from": "2018-01-01",
+        "to": "2025-09-30"
+      },
+      "value": 20000000,
+      "source": {
+        "citation": "IRC Sec. 24(b)(1)(B)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "In lieu of the amount determined under subsection (b)(2), the threshold amount shall be $400,000 in the case of a joint return ($200,000 in any other case).",
+        "snippetHash": "64abd29f95e61d11e3ef278dcd80feb3bccd1193f76f260084b854a89c9bcb3e",
+        "url": "https://uscode.house.gov/us/usc/t26/s24",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 31, column valueCents",
+        "versionSha256": "385443f94eeb6e1f7f2060ae418237a6d5f78a36e7efd40d5f52cb5cfb80779c"
+      },
+      "notes": "sourcePublication: IRS Publication 972; IRC Sec. 24(b). Workbook source file: seedProgramParameters.ts. Ends the day before the next version starts (2025-10-01); it had no end date."
+    },
+    {
+      "id": "workbook.program_parameters.tax_ctc.phaseout_start_joint_dollars.cents.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "TAX_CTC phaseout_start_joint_dollars",
+      "effective": {
+        "from": "2018-01-01",
+        "to": "2025-09-30"
+      },
+      "value": 40000000,
+      "source": {
+        "citation": "IRC Sec. 24(b)(1)(A)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "In lieu of the amount determined under subsection (b)(2), the threshold amount shall be $400,000 in the case of a joint return ($200,000 in any other case).",
+        "snippetHash": "64abd29f95e61d11e3ef278dcd80feb3bccd1193f76f260084b854a89c9bcb3e",
+        "url": "https://uscode.house.gov/us/usc/t26/s24",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 32, column valueCents",
+        "versionSha256": "6d11f85d8d2f17c373e8b56fbcc0b774cad9cb524b20aa9c0a17f96b601a788f"
+      },
+      "notes": "sourcePublication: IRS Publication 972; IRC Sec. 24(b). Workbook source file: seedProgramParameters.ts. Ends the day before the next version starts (2025-10-01); it had no end date."
+    },
+    {
+      "id": "workbook.program_parameters.tax_ctc.phaseout_rate_dollars_per_1k.text.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "TAX_CTC phaseout_rate_dollars_per_1k",
+      "effective": {
+        "from": "2018-01-01"
+      },
+      "value": "50",
+      "source": {
+        "citation": "IRC Sec. 24(b)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The amount of the credit allowable under subsection (a) shall be reduced (but not below zero) by $50 for each $1,000 (or fraction thereof) by which the taxpayer's modified adjusted gross income exceeds the threshold amount.",
+        "snippetHash": "eec62f44cfa8027121e90d010ef8ae47afbc25a39107f4e2a587745c79df643e",
+        "url": "https://uscode.house.gov/us/usc/t26/s24",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 33, column valueText",
+        "versionSha256": "95f690f840b6dcf772e948b6e0ef9716325ef142d18e366781ccce2c3f00e5bf"
+      },
+      "notes": "sourcePublication: IRS Publication 972; IRC Sec. 24(b). Workbook source file: seedProgramParameters.ts."
+    },
+    {
+      "id": "workbook.program_parameters.tax_ctc.amount_per_child_dollars.cents.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "TAX_CTC amount_per_child_dollars",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 200000,
+      "source": {
+        "citation": "IRC Sec. 24(a)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://uscode.house.gov/us/usc/t26/s24"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 51, column valueCents",
+        "versionSha256": "2794e4c5586cfd137e7b7bd20061fd23157e94d0b230bef9747cdfb2fa111908"
+      },
+      "notes": "sourcePublication: IRS Rev. Proc. 2024-61 Sec. 3.8. Workbook source file: eitcPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,200 (Pub. L. 119-21), indexed for taxable years beginning after 2025. Quote: \"(2) Credit amount. Subsection (a) shall be applied by substituting \"$2,200\" for \"$1,000\".\" (https://uscode.house.gov/us/usc/t26/s24). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.program_parameters.tax_ctc.phaseout_start_single_dollars.cents.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "TAX_CTC phaseout_start_single_dollars",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 20000000,
+      "source": {
+        "citation": "IRC Sec. 24(b)(1)(B)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "In lieu of the amount determined under subsection (b)(2), the threshold amount shall be $400,000 in the case of a joint return ($200,000 in any other case).",
+        "snippetHash": "64abd29f95e61d11e3ef278dcd80feb3bccd1193f76f260084b854a89c9bcb3e",
+        "url": "https://uscode.house.gov/us/usc/t26/s24",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 52, column valueCents",
+        "versionSha256": "1715645ba1673f09eb448c83e9d33741fa2a223fc84ed175b3cda622dd409d6e"
+      },
+      "notes": "sourcePublication: IRS Rev. Proc. 2024-61 Sec. 3.8. Workbook source file: eitcPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.program_parameters.tax_ctc.phaseout_start_joint_dollars.cents.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "TAX_CTC phaseout_start_joint_dollars",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 40000000,
+      "source": {
+        "citation": "IRC Sec. 24(b)(1)(A)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "In lieu of the amount determined under subsection (b)(2), the threshold amount shall be $400,000 in the case of a joint return ($200,000 in any other case).",
+        "snippetHash": "64abd29f95e61d11e3ef278dcd80feb3bccd1193f76f260084b854a89c9bcb3e",
+        "url": "https://uscode.house.gov/us/usc/t26/s24",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 53, column valueCents",
+        "versionSha256": "50b6531b0aa99e8ed000859db43c974da39dfb6a0b3c9ad83abdb3f29b810a9a"
+      },
+      "notes": "sourcePublication: IRS Rev. Proc. 2024-61 Sec. 3.8. Workbook source file: eitcPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.program_parameters.tax_ctc.phaseout_rate_dollars_per_1k.cents.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "TAX_CTC phaseout_rate_dollars_per_1k",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 5000,
+      "source": {
+        "citation": "IRC Sec. 24(b)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The amount of the credit allowable under subsection (a) shall be reduced (but not below zero) by $50 for each $1,000 (or fraction thereof) by which the taxpayer's modified adjusted gross income exceeds the threshold amount.",
+        "snippetHash": "eec62f44cfa8027121e90d010ef8ae47afbc25a39107f4e2a587745c79df643e",
+        "url": "https://uscode.house.gov/us/usc/t26/s24",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 54, column valueCents",
+        "versionSha256": "ddc9c3bb406a09c016bfaca757c718a493e0bc8c9b18cc36d177b7cc5b2e0505"
+      },
+      "notes": "sourcePublication: IRS Rev. Proc. 2024-61 Sec. 3.8. Workbook source file: eitcPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.policy_snapshot.ctc_max_credit.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CTC-MAX-CREDIT: ctcCreditPerChild lte",
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "value": "ctcCreditPerChild lte",
+      "source": {
+        "citation": "26 U.S.C. Sec. 24(a); P.L. 119-21",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(2) in paragraph (2), by striking ``$2,000'' and inserting ``$2,200'', and ... (f) Effective Date.--The amendments made by this section shall apply to taxable years beginning after December 31, 2024.",
+        "snippetHash": "ef3d0d758bd3b371790efaeddf5cd6d903c74f36970503351bb55e6ef2746597",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_policy_snapshot_rules",
+        "locator": "row 24",
+        "versionSha256": "14cc83f088194e13d7ebd00943edf573a10b4ce60beedc5f6c448ac66d93c7a4"
+      },
+      "notes": "The source row names the field and the comparison but not the amount."
+    },
+    {
+      "id": "workbook.policy_snapshot.ctc_child_age.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CTC-CHILD-AGE: childAge lt",
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "value": "childAge lt",
+      "source": {
+        "citation": "26 U.S.C. Sec. 24(c)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The term \"qualifying child\" means a qualifying child of the taxpayer (as defined in section 152(c)) who has not attained age 17.",
+        "snippetHash": "69bcf786677fd73120125400231ca7f7e07de78ef50b398d2a0a2f6669c949c8",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_policy_snapshot_rules",
+        "locator": "row 25",
+        "versionSha256": "14c556586e9e44c31e120633f440f3374a6b79b124eb8bfad70bd817d7dbc23b"
+      },
+      "notes": "The source row names the field and the comparison but not the amount."
+    },
+    {
+      "id": "workbook.policy_snapshot.ctc_ssn_requirement.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CTC-SSN-REQUIREMENT: childHasSSN eq",
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "value": "childHasSSN eq",
+      "source": {
+        "citation": "26 U.S.C. Sec. 24(h)(7)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year-- ... (ii) the social security number of such qualifying child.",
+        "snippetHash": "67cd1fd7eecd6f0fb0011f1dadac64156e90fb7976f0e36eee5a537cbcda9e65",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_policy_snapshot_rules",
+        "locator": "row 26",
+        "versionSha256": "05212559c943dfc6062ef7bdf157a8b53ba9ec0a3c3c8cb941de70a784bd4c06"
+      },
+      "notes": "The source row names the field and the comparison but not the amount."
+    },
+    {
+      "id": "workbook.policy_snapshot.ctc_phaseout_single.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CTC-PHASEOUT-SINGLE: adjustedGrossIncome lte",
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "value": "adjustedGrossIncome lte",
+      "source": {
+        "citation": "26 U.S.C. Sec. 24(b)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "In lieu of the amount determined under subsection (b)(2), the threshold amount shall be $400,000 in the case of a joint return ($200,000 in any other case).",
+        "snippetHash": "64abd29f95e61d11e3ef278dcd80feb3bccd1193f76f260084b854a89c9bcb3e",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_policy_snapshot_rules",
+        "locator": "row 27",
+        "versionSha256": "33677441481512f3b8a28736f81b75ea403b7ed4127d26b6a698769e739e7e9a"
+      },
+      "notes": "The source row names the field and the comparison but not the amount."
+    },
+    {
+      "id": "workbook.yaml.tax_ctc_amount_per_child_dollars.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "TAX_CTC amount_per_child_dollars",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 200000,
+      "source": {
+        "citation": "IRC Sec. 24(a); IRS Rev. Proc. 2024-61 Sec. 3.8",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+        "locator": "row 314, column value_cents",
+        "versionSha256": "4996a4103d61c0c77c2f9065bf329b19e73899f8ae9a4cbd714622d86255fbe0"
+      },
+      "notes": "Source publication: IRS Rev. Proc. 2024-61 (irs.gov/pub/irs-drop/rp-24-61.pdf) Sec. 3.8 - TY2025 CTC: $2,000/child. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: $2,200 per child for TY2025. Quote: \"(2) in paragraph (2), by striking ``$2,000'' and inserting ``$2,200'', ... (f) Effective Date.--The amendments made by this section shall apply to taxable years beginning after December 31, 2024.\" (https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.yaml.tax_ctc_phaseout_rate_dollars_per_1k.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "TAX_CTC phaseout_rate_dollars_per_1k",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": "50",
+      "source": {
+        "citation": "IRC Sec. 24(b)(1); IRS Rev. Proc. 2024-61 Sec. 3.8",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The amount of the credit allowable under subsection (a) shall be reduced (but not below zero) by $50 for each $1,000 (or fraction thereof) by which the taxpayer's modified adjusted gross income exceeds the threshold amount.",
+        "snippetHash": "eec62f44cfa8027121e90d010ef8ae47afbc25a39107f4e2a587745c79df643e",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+        "locator": "row 315, column value_text",
+        "versionSha256": "c7d527228bd6d58d6b867aa546792ed48951fd68c0b4dca349ffbc38af65cc45"
+      },
+      "notes": "Source publication: IRS Rev. Proc. 2024-61 (irs.gov/pub/irs-drop/rp-24-61.pdf) Sec. 3.8 - TY2025 CTC phaseout rate: $50 per $1,000 AGI over threshold. Status in the source: approved."
+    },
+    {
+      "id": "workbook.yaml.tax_ctc_phaseout_start_joint_dollars.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "TAX_CTC phaseout_start_joint_dollars",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 40000000,
+      "source": {
+        "citation": "IRC Sec. 24(b)(1)(A); IRS Rev. Proc. 2024-61 Sec. 3.8",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "You qualify for the full amount of the Child Tax Credit for each qualifying child if you meet all eligibility factors and your annual income is not more than $200,000 ($400,000 if filing a joint return).",
+        "snippetHash": "be5238e5267b9e25ea6da01b641e4de96bee579e97b1c8f43fe20f1a929ac3dc",
+        "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+        "locator": "row 316, column value_cents",
+        "versionSha256": "e079b77029b53bf65f1760c663cbe5588de378739af98d3a1173906b68e40c60"
+      },
+      "notes": "Source publication: IRS Rev. Proc. 2024-61 (irs.gov/pub/irs-drop/rp-24-61.pdf) Sec. 3.8 - TY2025 CTC phaseout start MFJ: $400,000. Status in the source: approved."
+    },
+    {
+      "id": "workbook.yaml.tax_ctc_phaseout_start_single_dollars.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "TAX_CTC phaseout_start_single_dollars",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 20000000,
+      "source": {
+        "citation": "IRC Sec. 24(b)(1)(B); IRS Rev. Proc. 2024-61 Sec. 3.8",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "You qualify for the full amount of the Child Tax Credit for each qualifying child if you meet all eligibility factors and your annual income is not more than $200,000 ($400,000 if filing a joint return).",
+        "snippetHash": "be5238e5267b9e25ea6da01b641e4de96bee579e97b1c8f43fe20f1a929ac3dc",
+        "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+        "locator": "row 317, column value_cents",
+        "versionSha256": "614d4cb5eaac5509e1b25e4b99158ee37a10bcd0673f4c6629037f93d5830018"
+      },
+      "notes": "Source publication: IRS Rev. Proc. 2024-61 (irs.gov/pub/irs-drop/rp-24-61.pdf) Sec. 3.8 - TY2025 CTC phaseout start single: $200,000. Status in the source: approved."
+    },
+    {
+      "id": "workbook.case_deadlines.ctc.determinationdays.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "CTC: determinationDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "IRC Sec. 24",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 14, column determinationDays",
+        "versionSha256": "c5ab4b96b486de25c575b1b4e70dcd0dc539e7cb53284897f6acb69f2203bcd9"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_deadlines.ctc.renewalperioddays.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "CTC: renewalPeriodDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 365,
+      "source": {
+        "citation": "IRC Sec. 24",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 14, column renewalPeriodDays",
+        "versionSha256": "c5ab4b96b486de25c575b1b4e70dcd0dc539e7cb53284897f6acb69f2203bcd9"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_deadlines.ctc.certificationperiodmonths.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "months",
+      "status": "active",
+      "title": "CTC: certificationPeriodMonths",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 12,
+      "source": {
+        "citation": "IRC Sec. 24",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 14, column certificationPeriodMonths",
+        "versionSha256": "c5ab4b96b486de25c575b1b4e70dcd0dc539e7cb53284897f6acb69f2203bcd9"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_deadlines.ctc.changereportingdays.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "CTC: changeReportingDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "IRC Sec. 24",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 14, column changeReportingDays",
+        "versionSha256": "c5ab4b96b486de25c575b1b4e70dcd0dc539e7cb53284897f6acb69f2203bcd9"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_deadlines.ctc.hearingrequestdays.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "CTC: hearingRequestDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "IRC Sec. 24",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 14, column hearingRequestDays",
+        "versionSha256": "c5ab4b96b486de25c575b1b4e70dcd0dc539e7cb53284897f6acb69f2203bcd9"
+      },
+      "notes": "Hearing timeframe: Per IRS procedures - appeal within 30 days of notice. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.document_retention.ctc.retention_years.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "count",
+      "status": "active",
+      "title": "CTC document retention (years)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 7,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Document Retention by Program, row 12, column retentionYears (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Document Retention by Program",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_document_retention_by_program",
+        "locator": "row 12, column retentionYears",
+        "versionSha256": "d2099ebba39b2862ece28b28b502bca45bb3b6b5f362a7a88088b2577b5d6b53"
+      },
+      "notes": "Workbook source file: documentStateMachine.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 3 years generally; 7 years only for worthless-securities or bad-debt claims. Quote: \"Keep records for 3 years if situations (4), (5), and (6) below do not apply to you.\" (https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "register.ctc_max_per_child_cents.default.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US ctc_max_per_child_cents (default)",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 220000,
+      "source": {
+        "citation": "26 U.S.C. Sec. 24(a) & IRS Rev. Proc. 2025-32, Section 4.05",
+        "tier": 0,
+        "snippet": "The maximum amount of the credit allowed under Sec. 24(a) is $2,200.",
+        "snippetHash": "881726d81e12de305ccf0f99253ce90b306ec0d1c1022b3927da25cef974d5ef",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 223 (param-222-us-ctc-max-per-child-cents)",
+        "versionSha256": "db30fd36f8bc7a1117bacf2c66e8cc1c96eea21a1420576b5973561f3d89f562"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-drop/rp-25-32.pdf."
+    },
+    {
+      "id": "register.actc_refundable_cap_cents.default.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US actc_refundable_cap_cents (default)",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 170000,
+      "source": {
+        "citation": "26 U.S.C. Sec. 24(d)(1)(A) & IRS Rev. Proc. 2025-32, Section 4.05",
+        "tier": 0,
+        "snippet": "The amount used in Sec. 24(d)(1)(A) to determine the amount of the credit under Sec. 24 that may be refundable is $1,700.",
+        "snippetHash": "3bdd7039fcf3a46524136dd92327f5dbbd322284b93f7c3594321a8170b0000b",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 224 (param-223-us-actc-refundable-cap-cents)",
+        "versionSha256": "94e1ef231afe59739c3fcb426338555b6043cfa57dadbf0378cb14fd7c81d1c0"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-drop/rp-25-32.pdf."
+    },
+    {
+      "id": "register.actc_earned_income_floor_cents.default.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US actc_earned_income_floor_cents (default)",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 250000,
+      "source": {
+        "citation": "26 U.S.C. Sec. 24(d)(1)(B)(i)",
+        "tier": 0,
+        "snippet": "15 percent of so much of the taxpayer's earned income (within the meaning of section 32) which is taken into account in computing taxable income for the taxable year as exceeds $2,500.",
+        "snippetHash": "f6da7c70237502843a4b33c43f63ca29a8fe964a6eae1e1f43d82c56a38b5049",
+        "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section24&num=0&edition=prelim",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 225 (param-224-us-actc-earned-income-floor-cents)",
+        "versionSha256": "b3ed78184e0f383001690a10621d802fc5a870e24c7bb2022fc4483fe8db9f17"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section24&num=0&edition=prelim."
+    },
+    {
+      "id": "register.actc_phase_in_bps.default.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "US actc_phase_in_bps (default)",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 15,
+      "source": {
+        "citation": "26 U.S.C. Sec. 24(d)(1)(B)(i)",
+        "tier": 0,
+        "snippet": "15 percent of so much of the taxpayer's earned income (within the meaning of section 32) which is taken into account in computing taxable income for the taxable year as exceeds $2,500.",
+        "snippetHash": "f6da7c70237502843a4b33c43f63ca29a8fe964a6eae1e1f43d82c56a38b5049",
+        "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section24&num=0&edition=prelim",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 226 (param-225-us-actc-phase-in-bps)",
+        "versionSha256": "225c5397430460b5e7fae3aeba32cf066e982a81da347970333c834f7c301377"
+      },
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section24&num=0&edition=prelim."
+    },
+    {
+      "id": "register.ctc_max_per_child_cents.default.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US ctc_max_per_child_cents (default)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 220000,
+      "source": {
+        "citation": "26 U.S.C. Sec. 24(a) & P.L. 119-21 Sec. 70104 & IRS Rev. Proc. 2024-40, Section 2.05",
+        "tier": 0,
+        "snippet": "The maximum amount of the credit allowed under Sec. 24(a) is $2,200.",
+        "snippetHash": "881726d81e12de305ccf0f99253ce90b306ec0d1c1022b3927da25cef974d5ef",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 229 (param-228-us-ctc-max-per-child-cents)",
+        "versionSha256": "d87753ccf9480847d15bde8ec120da49efb58caa2e53d9728be61f4d3efb3fb3"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-drop/rp-25-32.pdf."
+    },
+    {
+      "id": "register.actc_refundable_cap_cents.default.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US actc_refundable_cap_cents (default)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 170000,
+      "source": {
+        "citation": "26 U.S.C. Sec. 24(d)(1)(A) & P.L. 119-21 Sec. 70104 & IRS Rev. Proc. 2024-40, Section 2.05",
+        "tier": 0,
+        "snippet": "The amount used in Sec. 24(d)(1)(A) to determine the amount of the credit under Sec. 24 that may be refundable is $1,700.",
+        "snippetHash": "3bdd7039fcf3a46524136dd92327f5dbbd322284b93f7c3594321a8170b0000b",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 230 (param-229-us-actc-refundable-cap-cents)",
+        "versionSha256": "5019cec4a9d94980c3be1c5e398332b2e0ca8d5747febb7e6a950a3584a2fcad"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-drop/rp-25-32.pdf."
+    },
+    {
+      "id": "register.actc_earned_income_floor_cents.default.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "US actc_earned_income_floor_cents (default)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 250000,
+      "source": {
+        "citation": "26 U.S.C. Sec. 24(d)(1)(B)(i)",
+        "tier": 0,
+        "snippet": "15 percent of so much of the taxpayer's earned income (within the meaning of section 32) which is taken into account in computing taxable income for the taxable year as exceeds $2,500.",
+        "snippetHash": "f6da7c70237502843a4b33c43f63ca29a8fe964a6eae1e1f43d82c56a38b5049",
+        "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section24&num=0&edition=prelim",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 231 (param-230-us-actc-earned-income-floor-cents)",
+        "versionSha256": "1ed8923b66e0b0f1952cfbd2e75179fa939ba93e2f598b3c053b2957a85309d7"
+      },
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section24&num=0&edition=prelim."
+    },
+    {
+      "id": "register.actc_phase_in_bps.default.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "US actc_phase_in_bps (default)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 15,
+      "source": {
+        "citation": "26 U.S.C. Sec. 24(d)(1)(B)(i)",
+        "tier": 0,
+        "snippet": "15 percent of so much of the taxpayer's earned income (within the meaning of section 32) which is taken into account in computing taxable income for the taxable year as exceeds $2,500.",
+        "snippetHash": "f6da7c70237502843a4b33c43f63ca29a8fe964a6eae1e1f43d82c56a38b5049",
+        "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section24&num=0&edition=prelim",
+        "verifiedBy": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
+        "verifiedAt": "2026-11-30"
+      },
+      "origin": {
+        "repository": "01_v2_Quote_Attested_Parameter_Register, tab Parameters_310",
+        "sourceId": "01_v2_quote_attested_parameter_register_tab_parameters_310",
+        "locator": "row 232 (param-231-us-actc-phase-in-bps)",
+        "versionSha256": "920b9dc3b51916b2422b898c2943e09f951216935d71a9bae82b77bd629deed5"
+      },
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section24&num=0&edition=prelim."
+    },
+    {
+      "id": "workbook.yaml.tax_ctc_ctc_amount_per_child_cents.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "TAX_CTC: ctc_amount_per_child_cents",
+      "effective": {
+        "from": "2018-01-01",
+        "to": "2024-12-31"
+      },
+      "value": 200000,
+      "source": {
+        "citation": "26 U.S.C. Sec. 24",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://uscode.house.gov/us/usc/t26/s24"
+      },
+      "origin": {
+        "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+        "sourceId": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+        "locator": "row 6 (us.tax_ctc.ctc_amount_per_child_cents)",
+        "versionSha256": "4b00f1ddabce2e4f81c843ff98f0e6c1f52ff350ab98c6320c410077ca0b6bc1"
+      },
+      "notes": "End date set from primary sources (V-008): $2,200 starts with tax year 2025. Labeled approved in source but no evidence (Q-010). Proof task, 2026-12-06: supports, quoting \"Subsection (a) shall be applied by substituting \"$2,200\" for \"$1,000\". ... \"The amendments made by this section ... shall apply to taxable years beginning after December 31, 2024.\"\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.yaml.tax_ctc_ctc_phaseout_start_single_cents.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "TAX_CTC: ctc_phaseout_start_single_cents",
+      "effective": {
+        "from": "2018-01-01"
+      },
+      "value": 20000000,
+      "source": {
+        "citation": "26 U.S.C. Sec. 24(b)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(3) Limitation In lieu of the amount determined under subsection (b)(2), the threshold amount shall be $400,000 in the case of a joint return ($200,000 in any other case).",
+        "snippetHash": "b318c01ecf50bf97543452bcf6448aac60e43a31d8c5b9a200de6ce79ba93011",
+        "url": "https://uscode.house.gov/us/usc/t26/s24",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+        "sourceId": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+        "locator": "row 7 (us.tax_ctc.ctc_phaseout_start_single_cents)",
+        "versionSha256": "2f1913504d1b771bbebb32d8597ba6e0759da2b59c00d569dfa6cbe0e377cf33"
+      },
+      "notes": "Labeled approved in source but no evidence (Q-010)."
+    },
+    {
+      "id": "workbook.yaml.tax_ctc_ctc_phaseout_start_joint_cents.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "TAX_CTC: ctc_phaseout_start_joint_cents",
+      "effective": {
+        "from": "2018-01-01"
+      },
+      "value": 40000000,
+      "source": {
+        "citation": "26 U.S.C. Sec. 24(b)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(3) Limitation In lieu of the amount determined under subsection (b)(2), the threshold amount shall be $400,000 in the case of a joint return ($200,000 in any other case).",
+        "snippetHash": "b318c01ecf50bf97543452bcf6448aac60e43a31d8c5b9a200de6ce79ba93011",
+        "url": "https://uscode.house.gov/us/usc/t26/s24",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+        "sourceId": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+        "locator": "row 8 (us.tax_ctc.ctc_phaseout_start_joint_cents)",
+        "versionSha256": "62dd89d6618a2686ce2802dab3874bfcb8ffcd4d9a0d7e60b08656f37d8c3f02"
+      },
+      "notes": "Labeled approved in source but no evidence (Q-010)."
+    },
+    {
+      "id": "workbook.yaml.tax_ctc_ctc_phaseout_rate_cents_per_1k_dollars.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "TAX_CTC: ctc_phaseout_rate_cents_per_1k_dollars",
+      "effective": {
+        "from": "2018-01-01"
+      },
+      "value": "5000",
+      "source": {
+        "citation": "26 U.S.C. Sec. 24(b)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The amount of the credit allowable under subsection (a) shall be reduced (but not below zero) by $50 for each $1,000 (or fraction thereof) by which the taxpayer's modified adjusted gross income exceeds the threshold amount.",
+        "snippetHash": "eec62f44cfa8027121e90d010ef8ae47afbc25a39107f4e2a587745c79df643e",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+        "sourceId": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+        "locator": "row 9 (us.tax_ctc.ctc_phaseout_rate_cents_per_1k_dollars)",
+        "versionSha256": "38a7554b24f7be6e66405369c08e7f67e97bcf47eee99d817b3dcdc5f062df41"
+      },
+      "notes": "Labeled approved in source but no evidence (Q-010)."
+    },
+    {
+      "id": "workbook.yaml.tax_ctc_ctc_amount_per_child_cents.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "TAX_CTC: ctc_amount_per_child_cents",
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "value": 220000,
+      "source": {
+        "citation": "26 U.S.C. Sec. 24(h)(2); P.L. 119-21 Sec. 70104",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Subsection (a) shall be applied by substituting \"$2,200\" for \"$1,000\". ... \"The amendments made by this section ... shall apply to taxable years beginning after December 31, 2024.\"",
+        "snippetHash": "6ae732426443ad1213c9f5af9b4250617fe359f524bd4bf322ed542079883236",
+        "url": "https://uscode.house.gov/us/usc/t26/s24",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+        "sourceId": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+        "locator": "row 10 (us.tax_ctc.ctc_amount_per_child_cents)",
+        "versionSha256": "e4afa328181e39a4f8c28139273fba1947e6ef4731d2e85a605c017ccde36c85"
+      },
+      "notes": "Start date corrected from 2026-01-01 (V-008). Indexed for taxable years beginning after 2025 (26 U.S.C. 24(i)(2)); the 2026 amount was not confirmed here. Labeled approved in source but no evidence (Q-010)."
+    }
+  ]
+}

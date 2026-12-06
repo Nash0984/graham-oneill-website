@@ -12,6 +12,10 @@ The detailed project context lives in `.agents/memory/` topic files. Keep each d
 
 Before proposing or changing the site's design, public copy, or demos, use the [website review index](docs/website-review/README.md) and the [generated evidence scan](docs/website-review/generated-evidence-scan-2026-11-21.md) to find relevant records. In the recommendation or pull request, name the specific evidence you used, what it supports keeping or changing, and what you verified against today's code or live behavior. If missing evidence affects the decision, report the gap before proceeding. Do not treat an archived screen, proposal, or prior test as proof of current behavior.
 
+## JAWN Brand
+
+JAWN products are separate from this site. Their brand kit starts at `docs/brand/README.md` in the jawn_the_younger repository. It is a proposal that the owner has not approved. This site's voice follows `docs/website-voice.md`.
+
 ## Keep Instructions In Their Right Place
 
 Use this file for project-level guidance. Do not place private, cross-project preferences or personal context in shared project files.

@@ -1,0 +1,210 @@
+{
+  "$comment": "HUD Housing Choice Voucher rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.fair_market_rents.us",
+      "jurisdiction": "US",
+      "program": "HUD Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Fair market rents",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Effective October 1, 2026; set at the 40th percentile of gross rent of recent movers; FY2027 not below 90% of FY2026",
+      "source": {
+        "citation": "91 FR 56156",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Effective Date of FY 2027 FMRs: October 1, 2026, unless HUD receives a valid request for reevaluation ... HUD's FMR calculations represent HUD's best effort to estimate the 40th percentile gross rent paid by recent movers ... For areas where HUD has required the use of Small Area FMRs ... the FY 2027 Small Area FMRs may be no less than 90 percent of the FY 2026 Small Area FMRs.",
+        "snippetHash": "e7c3ae667c1f9a77a1eaf0dba0736394e88932ab6705b80755da9a66174cfd2e",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-09-01/html/2026-17891.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 764",
+        "versionSha256": "4917fb93a901fbf0b67407cf06e31e7f487a90eb3ae91597b15e44c633970c50"
+      },
+      "notes": "Reevaluation requests may defer specific areas. Dollar FMRs by area are at huduser.gov/portal/datasets/fmr.html (page not fetched). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: govinfo FR-2026-09-01 doc 2026-17891."
+    },
+    {
+      "id": "drive.fact_register.fair_market_rents.us",
+      "jurisdiction": "US",
+      "program": "HUD Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Fair market rents",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": "Effective October 1, 2025; published Aug. 22, 2025",
+      "source": {
+        "citation": "90 FR 41096",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Effective Date of FY 2027 FMRs: October 1, 2026, unless HUD receives a valid request for reevaluation ... HUD's FMR calculations represent HUD's best effort to estimate the 40th percentile gross rent paid by recent movers ... For areas where HUD has required the use of Small Area FMRs ... the FY 2027 Small Area FMRs may be no less than 90 percent of the FY 2026 Small Area FMRs.",
+        "snippetHash": "e7c3ae667c1f9a77a1eaf0dba0736394e88932ab6705b80755da9a66174cfd2e",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-09-01/html/2026-17891.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 765",
+        "versionSha256": "a19a3bac4e4e723a16668d6a6c5bcbc5592428c45500e2685cc831674ced5871"
+      },
+      "notes": "Prior-year row. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: govinfo FR-2025-08-22 doc 2025-16060."
+    },
+    {
+      "id": "drive.fact_register.voucher_payment_standard_range.us",
+      "jurisdiction": "US",
+      "program": "HUD Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Voucher payment standard range",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "90% to 110% of FMR (basic range); above 110% needs HUD approval unless an automatic exception to 120% applies",
+      "source": {
+        "citation": "42 U.S.C. 1437f(o)(1)(B); 24 CFR 982.503",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(c) Basic range payment standard amounts. A basic range payment standard amount is any dollar amount that is in the range from 90 percent up to 110 percent of the published FMR for a unit size. ... (d)(3) A PHA may establish exception payment standard amounts between 110 percent and 120 percent of the applicable FMR ... upon notification to HUD that the PHA meets at least one of the following criteria ... (4) ... the PHA must request approval from HUD to establish an exception payment standard amount that exceeds 110 percent of the applicable FMR.",
+        "snippetHash": "35391fc56b6cd532e49ed2d51ab115fb5a7a4168f4916d165447e4e42b43d54d",
+        "url": "https://www.ecfr.gov/current/title-24/section-982.503",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 766",
+        "versionSha256": "49369821486ee660c6ab6e3f7424ebafd9d469cdd7d9b8cf719711906362509d"
+      },
+      "notes": "Agency adopts the actual schedule. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 42 U.S.C. 1437f; 24 CFR 982.503."
+    },
+    {
+      "id": "drive.fact_register.maximum_family_share_at_initial_occupancy.us",
+      "jurisdiction": "US",
+      "program": "HUD Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Maximum family share at initial occupancy",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "40% of adjusted monthly income",
+      "source": {
+        "citation": "24 CFR 982.508",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "...where the gross rent of the unit exceeds the applicable payment standard for the family, the family share must not exceed 40 percent of the family's adjusted monthly income.",
+        "snippetHash": "475931ccfe2d340c81cf59850a44f7b379d5535078c2df3bdc77d423c18cfe82",
+        "url": "https://www.ecfr.gov/current/title-24/section-982.508",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 767",
+        "versionSha256": "d5828e5c516b1518815d0a99bc0c63cbc475ecb5e395d6dcec6b5f5d613bf05c"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 24 CFR 982.508."
+    },
+    {
+      "id": "drive.fact_register.project_based_voucher_cap.us",
+      "jurisdiction": "US",
+      "program": "HUD Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Project-based voucher cap",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "20 percent of an agency's authorized voucher units, with listed adjustments",
+      "source": {
+        "citation": "24 CFR 983.6",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) In general. Except as provided in paragraphs (d) and (e) of this section, a PHA may commit project-based assistance to no more than 20 percent of its authorized voucher units, as adjusted as provided in paragraph (e) of this section, at the time of commitment.",
+        "snippetHash": "0d80e70ffa772e6923e1b499503cf0d4392cb28d1b5be1b101e1c9968b126112",
+        "url": "https://www.ecfr.gov/current/title-24/section-983.6",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 768",
+        "versionSha256": "9848906469065882501cded478843e13c5811fb0afa126b5f0eed3daea23e374"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 24 CFR 983.6."
+    },
+    {
+      "id": "drive.fact_register.hcv_informal_hearing.us",
+      "jurisdiction": "US",
+      "program": "HUD Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "HCV informal hearing",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Required for income, utility allowance, unit size and termination decisions; written notice states reasons and request deadline",
+      "source": {
+        "citation": "24 CFR 982.555",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a)(1) A PHA must give a participant family an opportunity for an informal hearing ... (i) A determination of the family's annual or adjusted income ... (ii) ... utility allowance ... (iii) A determination of the family unit size ... (iv) A determination to terminate assistance ... (c)(2) ... The notice must: (i) Contain a brief statement of reasons for the decision ... (iii) State the deadline for the family to request an informal hearing.",
+        "snippetHash": "b82bada2128a66b17b52f7dbc2634948e793c7ad0229b9bc07f1691f7aa69ff5",
+        "url": "https://www.ecfr.gov/current/title-24/section-982.555",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 771",
+        "versionSha256": "c73bf24f6aaf2198cbed62b526777a74ecd2073b6f725c26d7b402d122166d2b"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 24 CFR 982.555."
+    },
+    {
+      "id": "drive.fact_register.hud_vash_administration_notice.us",
+      "jurisdiction": "US",
+      "program": "HUD Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "HUD-VASH administration notice",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Policies for family-based and project-based HCV under HUD-VASH, applicable August 13, 2024; excluded from the pending work requirement proposal",
+      "source": {
+        "citation": "89 FR 65769; 91 FR 10016",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Applicability date: August 13, 2024.",
+        "snippetHash": "307754f3311356a6447c631a9b532e5435725444b719cdf3e0022f06c7b8c3df",
+        "url": "https://www.federalregister.gov/d/2024-17957",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 772",
+        "versionSha256": "d2bf21eb68b0b2b44b13e5ba1df6ddefc9067906eb179fa2a0b2248eb0c81a65"
+      },
+      "notes": "FY2026 or FY2027 HUD-VASH award amounts were not fetched. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: govinfo FR-2024-08-13 doc 2024-17957."
+    }
+  ]
+}

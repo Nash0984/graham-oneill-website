@@ -1,0 +1,655 @@
+{
+  "rules": [
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ny.cert_period_elderly_disabled_months",
+      "kind": "parameter",
+      "title": "New York: longest certification period, households where all adults are elderly or disabled with very stable income",
+      "unit": "months",
+      "value": 24,
+      "effective": {
+        "from": "2021-06-09"
+      },
+      "source": {
+        "citation": "18 NYCRR 387.17(c)(2)(iv)",
+        "snippet": "the certification period shall be up to 24 months",
+        "snippetHash": "36cd7067da13cf56f3cba9dca7ed21578cb22eb0caa644c357f8b3a523330e62",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+        "governing": [
+          {
+            "identity": "ny-18-nycrr-387",
+            "citation": "18 NYCRR Part 387",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+            "sha256": "sha256:b3acd4181158898f17d9c5989fab55d1c8bd1d14851d161ff5b204098ef6e808",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+            "role": "implements_requirement",
+            "roleExplanation": "The New York rule sets this SNAP requirement"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": ""
+    },
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ny.cert_period_stable_months",
+      "kind": "parameter",
+      "title": "New York: longest certification period, households with little likelihood of changes",
+      "unit": "months",
+      "value": 12,
+      "effective": {
+        "from": "2021-06-09"
+      },
+      "source": {
+        "citation": "18 NYCRR 387.17(c)(2)(iii)",
+        "snippet": "the certification period shall be up to 12 months",
+        "snippetHash": "e79094ae102c64ef66d64ee4e72e09d07e49c08e936a84537e0faa51d4fc2607",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+        "governing": [
+          {
+            "identity": "ny-18-nycrr-387",
+            "citation": "18 NYCRR Part 387",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+            "sha256": "sha256:b3acd4181158898f17d9c5989fab55d1c8bd1d14851d161ff5b204098ef6e808",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+            "role": "implements_requirement",
+            "roleExplanation": "The New York rule sets this SNAP requirement"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": ""
+    },
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ny.six_month_reporting_cert_months",
+      "kind": "parameter",
+      "title": "New York: certification period for cases subject to six-month reporting",
+      "unit": "months",
+      "value": 6,
+      "effective": {
+        "from": "2021-06-09"
+      },
+      "source": {
+        "citation": "18 NYCRR 387.17(c)(2)(vi)",
+        "snippet": "the certification period will, notwithstanding any other provision of this subdivision, be six months",
+        "snippetHash": "f24213465544f43a2f0eadfeabbe40b789d14eae71bc7fc9537d4ce4299c02c3",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+        "governing": [
+          {
+            "identity": "ny-18-nycrr-387",
+            "citation": "18 NYCRR Part 387",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+            "sha256": "sha256:b3acd4181158898f17d9c5989fab55d1c8bd1d14851d161ff5b204098ef6e808",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+            "role": "implements_requirement",
+            "roleExplanation": "The New York rule sets this SNAP requirement"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": ""
+    },
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ny.change_report_days",
+      "kind": "parameter",
+      "title": "New York: days to report a required change",
+      "unit": "days",
+      "value": 10,
+      "effective": {
+        "from": "2021-06-09"
+      },
+      "source": {
+        "citation": "18 NYCRR 387.17(d)(2)",
+        "snippet": "must report changes within 10 days of the date the change becomes known to the household",
+        "snippetHash": "a02149525dc60f7e594bdd5f0c4b48cf5fb6c70ed98ff8b32b4acfb8cf914ee3",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+        "governing": [
+          {
+            "identity": "ny-18-nycrr-387",
+            "citation": "18 NYCRR Part 387",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+            "sha256": "sha256:b3acd4181158898f17d9c5989fab55d1c8bd1d14851d161ff5b204098ef6e808",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+            "role": "implements_requirement",
+            "roleExplanation": "The New York rule sets this SNAP requirement"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": ""
+    },
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ny.change_report_earned_cents",
+      "kind": "parameter",
+      "title": "New York: reportable change in gross monthly earned income, more than",
+      "unit": "cents",
+      "value": 10000,
+      "effective": {
+        "from": "2021-06-09"
+      },
+      "source": {
+        "citation": "18 NYCRR 387.17(d)(1)(i)",
+        "snippet": "gross monthly earned income of more than $100",
+        "snippetHash": "53aa7258405d162ac89748841aa0e1143a000f66a9a68b327eb17549ca8d9d52",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+        "governing": [
+          {
+            "identity": "ny-18-nycrr-387",
+            "citation": "18 NYCRR Part 387",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+            "sha256": "sha256:b3acd4181158898f17d9c5989fab55d1c8bd1d14851d161ff5b204098ef6e808",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+            "role": "implements_requirement",
+            "roleExplanation": "The New York rule sets this SNAP requirement"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": ""
+    },
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ny.change_report_private_unearned_cents",
+      "kind": "parameter",
+      "title": "New York: reportable change in gross monthly unearned income from private sources, more than",
+      "unit": "cents",
+      "value": 10000,
+      "effective": {
+        "from": "2021-06-09"
+      },
+      "source": {
+        "citation": "18 NYCRR 387.17(d)(1)(i)",
+        "snippet": "gross monthly unearned income from private sources of more than $100",
+        "snippetHash": "e898c7284a7d107932eea934be929722420b8a5bc6fed0caac8ab23b914899cb",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+        "governing": [
+          {
+            "identity": "ny-18-nycrr-387",
+            "citation": "18 NYCRR Part 387",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+            "sha256": "sha256:b3acd4181158898f17d9c5989fab55d1c8bd1d14851d161ff5b204098ef6e808",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+            "role": "implements_requirement",
+            "roleExplanation": "The New York rule sets this SNAP requirement"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": ""
+    },
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ny.change_report_public_unearned_cents",
+      "kind": "parameter",
+      "title": "New York: reportable change in gross monthly unearned income from public sources, more than",
+      "unit": "cents",
+      "value": 2500,
+      "effective": {
+        "from": "2021-06-09"
+      },
+      "source": {
+        "citation": "18 NYCRR 387.17(d)(1)(i)",
+        "snippet": "gross monthly unearned income from public sources of more than $25",
+        "snippetHash": "acc366543b231b50854551130e53a05a234ef56219ca20c4021847a4ebaf4544",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+        "governing": [
+          {
+            "identity": "ny-18-nycrr-387",
+            "citation": "18 NYCRR Part 387",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+            "sha256": "sha256:b3acd4181158898f17d9c5989fab55d1c8bd1d14851d161ff5b204098ef6e808",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+            "role": "implements_requirement",
+            "roleExplanation": "The New York rule sets this SNAP requirement"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": ""
+    },
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ny.change_report_utility_cents",
+      "kind": "parameter",
+      "title": "New York: reportable change in actual utility expenses claimed, more than",
+      "unit": "cents",
+      "value": 2500,
+      "effective": {
+        "from": "2021-06-09"
+      },
+      "source": {
+        "citation": "18 NYCRR 387.17(d)(1)(vi)",
+        "snippet": "the amount has changed by more than $25",
+        "snippetHash": "00660f648442f18ba82b4bee4a99ef9ca07212c4958bf270a6e85464e07070c3",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+        "governing": [
+          {
+            "identity": "ny-18-nycrr-387",
+            "citation": "18 NYCRR Part 387",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+            "sha256": "sha256:b3acd4181158898f17d9c5989fab55d1c8bd1d14851d161ff5b204098ef6e808",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+            "role": "implements_requirement",
+            "roleExplanation": "The New York rule sets this SNAP requirement"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": ""
+    },
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ny.recert_timely_day",
+      "kind": "parameter",
+      "title": "New York: day of the final certification month by which a recertification application is timely",
+      "unit": "count",
+      "value": 15,
+      "effective": {
+        "from": "2021-06-09"
+      },
+      "source": {
+        "citation": "18 NYCRR 387.17(f)(2)",
+        "snippet": "by the 15th day of the final month of certification will be considered to have made a timely recertification application",
+        "snippetHash": "96981b23b4e8bb2e444a7694a504ecb911907b174016da716844b4810278bf57",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+        "governing": [
+          {
+            "identity": "ny-18-nycrr-387",
+            "citation": "18 NYCRR Part 387",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+            "sha256": "sha256:b3acd4181158898f17d9c5989fab55d1c8bd1d14851d161ff5b204098ef6e808",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+            "role": "implements_requirement",
+            "roleExplanation": "The New York rule sets this SNAP requirement"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": ""
+    },
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ny.expedited_gross_income_cents",
+      "kind": "parameter",
+      "title": "New York: expedited service, monthly gross income below",
+      "unit": "cents",
+      "value": 15000,
+      "effective": {
+        "from": "2018-05-16"
+      },
+      "source": {
+        "citation": "18 NYCRR 387.8",
+        "snippet": "Households with less than $150 in monthly gross income as computed by SNAP requirements",
+        "snippetHash": "637090db957d00fb36b22429772d6b2b25a4ce923b1ce84f5b20e1588c6185f8",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+        "governing": [
+          {
+            "identity": "ny-18-nycrr-387",
+            "citation": "18 NYCRR Part 387",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+            "sha256": "sha256:b3acd4181158898f17d9c5989fab55d1c8bd1d14851d161ff5b204098ef6e808",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+            "role": "implements_requirement",
+            "roleExplanation": "The New York rule sets this SNAP requirement"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": ""
+    },
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ny.expedited_liquid_resources_cents",
+      "kind": "parameter",
+      "title": "New York: expedited service, liquid resources do not exceed",
+      "unit": "cents",
+      "value": 10000,
+      "effective": {
+        "from": "2018-05-16"
+      },
+      "source": {
+        "citation": "18 NYCRR 387.8",
+        "snippet": "liquid resources (i.e., cash on hand, checking or savings accounts, savings certificates, and lump sum payments) do not exceed $100",
+        "snippetHash": "1a3eea4cc4eb7e984979fcd4658d1a6ce3ced54147d8504423825b9750478dcd",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+        "governing": [
+          {
+            "identity": "ny-18-nycrr-387",
+            "citation": "18 NYCRR Part 387",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+            "sha256": "sha256:b3acd4181158898f17d9c5989fab55d1c8bd1d14851d161ff5b204098ef6e808",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+            "role": "implements_requirement",
+            "roleExplanation": "The New York rule sets this SNAP requirement"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": ""
+    },
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ny.verification_days_initial",
+      "kind": "parameter",
+      "title": "New York: calendar days allowed to provide verification after the application interview",
+      "unit": "days",
+      "value": 10,
+      "effective": {
+        "from": "2018-05-16"
+      },
+      "source": {
+        "citation": "18 NYCRR 387.8",
+        "snippet": "at least 10 calendar days following the date of the application interview and notification of outstanding documentation to provide required verification",
+        "snippetHash": "ff08305b924b4af3a1418ae5e83b7b04d7c6048b1cdd7c1b99bedd734d078df3",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+        "governing": [
+          {
+            "identity": "ny-18-nycrr-387",
+            "citation": "18 NYCRR Part 387",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+            "sha256": "sha256:b3acd4181158898f17d9c5989fab55d1c8bd1d14851d161ff5b204098ef6e808",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+            "role": "implements_requirement",
+            "roleExplanation": "The New York rule sets this SNAP requirement"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": ""
+    },
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "draft",
+      "id": "snap.state.ny.resource_limit_general",
+      "kind": "parameter",
+      "title": "New York: resource limit, households without a member age 60 or over, as printed",
+      "unit": "cents",
+      "value": 200000,
+      "effective": {
+        "from": "2022-04-13"
+      },
+      "source": {
+        "citation": "18 NYCRR 387.9(b)(1)",
+        "snippet": "Liquid and nonliquid resources of all members of the household cannot exceed $2,000 for the household",
+        "snippetHash": "2852725321fa23404422295ec63f14353858fcd525e9c9775f413ada8836742a",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+        "governing": [
+          {
+            "identity": "ny-18-nycrr-387",
+            "citation": "18 NYCRR Part 387",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+            "sha256": "sha256:b3acd4181158898f17d9c5989fab55d1c8bd1d14851d161ff5b204098ef6e808",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+            "role": "implements_requirement",
+            "roleExplanation": "The New York rule sets this SNAP requirement"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "CONFLICT, not used by the engine (status draft). Printed $2,000 is the pre-2008 federal limit; the current federal limit is higher (7 CFR 273.8(b)) and New York applies broad-based categorical eligibility, so the resource test is not applied to categorically eligible households. Printed text only: New York applies the indexed federal limit (see the 2025-10-01 rule of the same id)."
+    },
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ny.resource_limit_general",
+      "kind": "parameter",
+      "title": "New York resource limit, general households (FFY2026)",
+      "unit": "cents",
+      "value": 300000,
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "NY OTDA GIS 25DC059 (effective 2025-10-01), SNAP FFY2026 resource limits",
+        "tier": 0,
+        "url": "https://www.otda.ny.gov/policy/gis/2025/25DC059.pdf",
+        "snippet": "For standard households: $3,000",
+        "snippetHash": "da8ab897e5d021f80d92e59957550db24a49eeae4ed74423afa82035cb8c8db7",
+        "governing": [
+          {
+            "identity": "ny-otda-gis-25dc059",
+            "citation": "NY OTDA GIS 25 DC059",
+            "documentType": "notice",
+            "url": "https://www.warrencountyny.gov/sites/default/files/25DC059%20-%20Upstate%20and%20NYC%20%20Supplemental%20Nutrition%20Assistance%20Program%20(SNAP)%20Standards%20for%20FFY%202026%20(October%202025).pdf",
+            "sha256": "sha256:93eb6530907b312fefb494311a340f761e345685dfcf37a4c8b7e7932d2a8c2b",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The OTDA notice sets the New York SNAP resource limit for FFY2026"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "OTDA's notice sets the FFY2026 limits at $3,000 and $4,500 effective 2025-10-01 and says a resource test applies only where the household is not categorically eligible. The notice gives no end date: 2026-09-30 is the end of the federal fiscal year. It does not define the age for an aged household. The stored copy is the Warren County posting of the notice (otda.ny.gov did not answer). FFY2027: federal $3,000 and $4,750; no OTDA notice found yet."
+    },
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "draft",
+      "id": "snap.state.ny.resource_limit_elderly",
+      "kind": "parameter",
+      "title": "New York: resource limit, households with a member age 60 or over, as printed",
+      "unit": "cents",
+      "value": 300000,
+      "effective": {
+        "from": "2022-04-13"
+      },
+      "source": {
+        "citation": "18 NYCRR 387.9(b)(1)",
+        "snippet": "except that, for households including a member or members age 60 or over, such resources cannot exceed $3,000",
+        "snippetHash": "c6deac108fef1aeded8d738cf982f278aca7437e0c76773a8be1e9b61b751c8b",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+        "governing": [
+          {
+            "identity": "ny-18-nycrr-387",
+            "citation": "18 NYCRR Part 387",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+            "sha256": "sha256:b3acd4181158898f17d9c5989fab55d1c8bd1d14851d161ff5b204098ef6e808",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+            "role": "implements_requirement",
+            "roleExplanation": "The New York rule sets this SNAP requirement"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "CONFLICT, not used by the engine (status draft). Printed $3,000 is the pre-2008 federal limit; see the general limit note. Printed text only: New York applies the indexed federal limit (see the 2025-10-01 rule of the same id)."
+    },
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ny.resource_limit_elderly",
+      "kind": "parameter",
+      "title": "New York resource limit, households with an aged or disabled member (FFY2026)",
+      "unit": "cents",
+      "value": 450000,
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "NY OTDA GIS 25DC059 (effective 2025-10-01), SNAP FFY2026 resource limits",
+        "tier": 0,
+        "url": "https://www.otda.ny.gov/policy/gis/2025/25DC059.pdf",
+        "snippet": "For aged/disabled households: $4,500",
+        "snippetHash": "39f4f2689ce6b3d7d634dc11f77eccca514dabe8accb212f77f8967b5b6c2d0f",
+        "governing": [
+          {
+            "identity": "ny-otda-gis-25dc059",
+            "citation": "NY OTDA GIS 25 DC059",
+            "documentType": "notice",
+            "url": "https://www.warrencountyny.gov/sites/default/files/25DC059%20-%20Upstate%20and%20NYC%20%20Supplemental%20Nutrition%20Assistance%20Program%20(SNAP)%20Standards%20for%20FFY%202026%20(October%202025).pdf",
+            "sha256": "sha256:93eb6530907b312fefb494311a340f761e345685dfcf37a4c8b7e7932d2a8c2b",
+            "retrievedAt": "2026-11-29",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The OTDA notice sets the New York SNAP resource limit for FFY2026"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "OTDA's notice sets the FFY2026 limits at $3,000 and $4,500 effective 2025-10-01 and says a resource test applies only where the household is not categorically eligible. The notice gives no end date: 2026-09-30 is the end of the federal fiscal year. It does not define the age for an aged household. The stored copy is the Warren County posting of the notice (otda.ny.gov did not answer). FFY2027: federal $3,000 and $4,750; no OTDA notice found yet."
+    },
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "retired",
+      "id": "snap.state.ny.vehicle_value_threshold",
+      "kind": "parameter",
+      "title": "New York: vehicle fair market value attributed in full above, as printed",
+      "unit": "cents",
+      "value": 465000,
+      "effective": {
+        "from": "2022-04-13"
+      },
+      "source": {
+        "citation": "18 NYCRR 387.9",
+        "snippet": "$4,650 beginning October 1, 1996",
+        "snippetHash": "fac467a3b74428eda073a857389dd996130f2d221d25b81b322ff1b98be45181",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+        "governing": [
+          {
+            "identity": "ny-18-nycrr-387",
+            "citation": "18 NYCRR Part 387",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+            "sha256": "sha256:b3acd4181158898f17d9c5989fab55d1c8bd1d14851d161ff5b204098ef6e808",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+            "role": "implements_requirement",
+            "roleExplanation": "The New York rule sets this SNAP requirement"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Retired 2026-10-14: not a conflict. $4,650 is the figure in the federal statute and rule (7 U.S.C. 2014(g)(2)(B)(iv); 7 CFR 273.8(f)(1)(ii)) and is not indexed, so the printed text is correct. The earlier note calling it stale was wrong. Approved by Graham O'Neill 2026-10-14 (rule-change approval given in session)."
+    },
+    {
+      "jurisdiction": "NY",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ny.liheap_route_without_elderly_disabled",
+      "kind": "parameter",
+      "title": "New York (stale against P.L. 119-21)",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2025-01-15",
+        "to": "2025-07-03"
+      },
+      "source": {
+        "citation": "18 NYCRR 387.12(f)(3)(v)(a) (Shelter deduction, standard allowances)",
+        "snippet": "or to households entitled to a Home Energy Assistance Program (HEAP) payment or other Low Income Home Energy Assistance Act (LIHEAA) payment",
+        "snippetHash": "0177244f7a5975f2b559f69e2603dc2536902bc877e1ca2eab137561e2db30ec",
+        "tier": 0,
+        "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+        "governing": [
+          {
+            "identity": "ny-18-nycrr-387",
+            "citation": "18 NYCRR Part 387",
+            "documentType": "regulation",
+            "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+            "sha256": "sha256:b3acd4181158898f17d9c5989fab55d1c8bd1d14851d161ff5b204098ef6e808",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-13; sign-off pending",
+            "role": "establishes_requirement",
+            "roleExplanation": "New York as the stored text is written"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-13; sign-off pending",
+        "verifiedAt": "2026-10-13"
+      },
+      "notes": "ACTIVE FOR THE PAST ONLY: the State text was the rule until 2025-07-03; from 2025-07-04 (P.L. 119-21 s. 10103) federal law governs and this rule ends, so it can never override the current federal rule. Since P.L. 119-21 s. 10103 (7 U.S.C. 2014(e)(6)(C)(iv)(I), stored source usc-7-2014), an energy-assistance payment qualifies a household for the heating/cooling allowance only if a member is elderly or disabled; FNS memo of 2025-08-29 says the change was effective on enactment, 2025-07-04, and CDSS ACL 25-68 (stored) quotes that date. The stored State text predates the change and still reads as if every household with the payment qualifies. Federal law governs: the resolver follows snap.sua.liheap_requires_elderly_disabled, not this rule. The State has not elected a separate allowance for these households in the stored text. The stored text prints amounts \"as of October 1, 2024\" but does not date this paragraph; 2026-10-12 is the date the text was stored. Reviewer: confirm whether the State has since amended this provision. Start date 2025-01-15 is EARLIEST PROVEN, not the adoption date: it is the latest amendment date of the section (18 NYCRR 387.12 as printed (latest amendment 2025-01-15)); the paragraph's own date is not visible in the stored text and may be earlier. "
+    }
+  ]
+}

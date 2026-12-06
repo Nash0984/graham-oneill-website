@@ -1,0 +1,35 @@
+{
+  "$comment": "HHS-funded programs rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.section_504_web_accessibility_dates_for_recipients.us",
+      "jurisdiction": "US",
+      "program": "HHS-funded programs",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Section 504 web accessibility dates for recipients",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "2027-05-11 (15 or more employees); 2028-05-10 (fewer than 15)",
+      "source": {
+        "citation": "45 CFR 84.84(b)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) Beginning May 11, 2027, a recipient with fifteen or more employees shall ensure that the web content and mobile apps ... comply with Level A and Level AA success criteria and conformance requirements specified in WCAG 2.1 ... (2) Beginning May 10, 2028, a recipient with fewer than fifteen employees shall ensure...",
+        "snippetHash": "75602559a9c23272d04797b6d29b1b4bd886e879113689e39b5e90d461948075",
+        "url": "https://www.ecfr.gov/current/title-45/section-84.84",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 328",
+        "versionSha256": "e7db65d0f6c314774d3cfce5d1944cc1d31af9b8098a587a5f80e176c10c5cd5"
+      },
+      "notes": "WCAG 2.1 Level AA. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR as of 2026-10-22."
+    }
+  ]
+}

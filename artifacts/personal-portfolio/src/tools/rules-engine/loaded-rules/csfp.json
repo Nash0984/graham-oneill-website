@@ -1,0 +1,180 @@
+{
+  "$comment": "CSFP rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.csfp_income_eligibility_limit.us",
+      "jurisdiction": "US",
+      "program": "CSFP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CSFP income eligibility limit",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "At or below 150% of Federal poverty guidelines; age 60 or older",
+      "source": {
+        "citation": "7 CFR 247.9",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(b) ... The State agency must use a household income limit at or below 150 percent of the U.S. Federal Poverty Guidelines published annually by the U.S. Department of Health and Human Services (HHS).",
+        "snippetHash": "d4e86dcffe5d783839e2deee428075afecab909611a41d929d71d32ea3ca5eca",
+        "url": "https://www.ecfr.gov/current/title-7/section-247.9#p-247.9(b)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 397",
+        "versionSha256": "ea29fc3b2b92fbc7d6e8d798a65efa2a389a27888501dd90ae291d8cd2ca4695"
+      },
+      "notes": "FNS issues annual 150% and 100% guideline tables by memorandum; memo not read. Adjunctive eligibility via SNAP, FDPIR, SSI, LIS, MSP. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 247."
+    },
+    {
+      "id": "drive.fact_register.csfp_adjunctive_income_eligibility.us",
+      "jurisdiction": "US",
+      "program": "CSFP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CSFP adjunctive income eligibility",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Applicants certified for SNAP, FDPIR, SSI, Low Income Subsidy or Medicare Savings Programs may be accepted as income-eligible",
+      "source": {
+        "citation": "7 CFR 247.9(b)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) The State agency may accept as income-eligible for CSFP benefits any applicant that documents that they are certified as fully eligible for the following Federal programs: the Supplemental Nutrition Assistance Program, the Food Distribution Program on Indian Reservations, Supplemental Security Income (SSI), the Low Income Subsidy Program, or the Medicare Savings Programs.",
+        "snippetHash": "2c27c26da31430a29ac067a838b5c4289c907f520fa601120cf83984b31fe3a7",
+        "url": "https://www.ecfr.gov/current/title-7/section-247.9#p-247.9(b)(1)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 406",
+        "versionSha256": "c32e6288bb4510efa7857f16ffc328244ac1a6a0f98940ff9e01c3e863dab472"
+      },
+      "notes": "Kind of fact in the source: state_option_override (state's exercise of federal-granted discretion, modifies baseline). Source document: eCFR Title 7 Part 247."
+    },
+    {
+      "id": "drive.fact_register.csfp_participant_age.us",
+      "jurisdiction": "US",
+      "program": "CSFP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CSFP participant age",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "60 years or older",
+      "source": {
+        "citation": "7 CFR 247.9(a)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) Who is eligible for CSFP? To be eligible for CSFP, individuals must be at least 60 years of age and meet the income eligibility requirements outlined in paragraph (b) of this section.",
+        "snippetHash": "a657dcd440e200b698c3f44f3b25859823c0b586732d86f22830ff5c1b92516a",
+        "url": "https://www.ecfr.gov/current/title-7/section-247.9#p-247.9(a)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 407",
+        "versionSha256": "851be7e7140ae3d869b906adadbbc6a6b5f8a8d9f4e5515988f606bc9bf0cb6c"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 247."
+    },
+    {
+      "id": "drive.fact_register.csfp_income_definition.us",
+      "jurisdiction": "US",
+      "program": "CSFP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CSFP income definition",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Gross income before deductions; State may exclude housing allowance for off-base military and in-kind benefits",
+      "source": {
+        "citation": "7 CFR 247.9(d)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) Income means gross income before deductions for such items as income taxes, employees' social security taxes, insurance premiums, and bonds. (2) The State agency may exclude from consideration the following sources of income: (i) Any basic allowance for housing received by military services personnel residing off military installations; and (ii) The value of inkind housing and other inkind benefits.",
+        "snippetHash": "421b1c222f3e903e5e1ec1aad390d34b7d95799762762f903f79637d531b486d",
+        "url": "https://www.ecfr.gov/current/title-7/section-247.9#p-247.9(d)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 408",
+        "versionSha256": "3f6dad5670fb3d33ed8178fffbbefc935e7f451dd83b572a6072709a63f31104"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 247."
+    },
+    {
+      "id": "drive.fact_register.csfp_authority.us",
+      "jurisdiction": "US",
+      "program": "CSFP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CSFP authority",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "7 U.S.C. 612c note (Pub. L. 93-86 sec. 5 and later acts)",
+      "source": {
+        "citation": "7 CFR Part 247 authority line",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Authority: Sec. 5, Pub. L. 93-86, 87 Stat. 249, as added by Sec. 1304(b)(2), Pub. L. 95-113, 91 Stat. 980 (7 U.S.C. 612c note); sec. 1335, Pub. L. 97-98, 95 Stat. 1293 (7 U.S.C. 612c note); ...",
+        "snippetHash": "43f3115379105f388f4cbc3356573cba177176f860453b3e56157a9c7517df60",
+        "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-247",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 409",
+        "versionSha256": "228c83b8357badcfd109eaae5443ff8613c4eeb7b3b7c287e7919baf3b73dc47"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 247."
+    },
+    {
+      "id": "drive.fact_register.2026_federal_poverty_guideline_48_states_size_1_and_size_4.us",
+      "jurisdiction": "US",
+      "program": "CSFP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "2026 Federal poverty guideline, 48 States, size 1 and size 4",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "$15,960 and $33,000 (Alaska $19,950 and $41,250; Hawaii $18,360 and $37,950)",
+      "source": {
+        "citation": "FR Doc. 2026-06842",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2026 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,960 ... 4 ... 33,000 ... 2026 Poverty Guidelines for Alaska ... 1 ... $19,950 ... 4 ... 41,250 ... 2026 Poverty Guidelines for Hawaii ... 1 ... $18,360 ... 4 ... 37,950",
+        "snippetHash": "1618236f5831a663ff6d56de6cd95ab36cfdf6ad90fb23c3f21bfe7f7ace5303",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 410",
+        "versionSha256": "4c0380098cec43bce875de36ee8afb50eb90307877cb6f646e4c21243491a6df"
+      },
+      "notes": "Base for CSFP 150% and TEFAP 185-300% limits; the 150% and 300% dollar tables were not read from an FNS memo. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Child Nutrition Programs: Income Eligibility Guidelines (2026-27)."
+    }
+  ]
+}

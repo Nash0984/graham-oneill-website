@@ -1,0 +1,211 @@
+{
+  "$comment": "Weatherization Assistance Program rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.wap_income_eligibility.us",
+      "jurisdiction": "US",
+      "program": "Weatherization Assistance Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WAP income eligibility",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "At or below 200% of the poverty level; or a member received SSI or cash assistance in the past 12 months; or (state option) LIHEAP eligibility at 200% of poverty or more",
+      "source": {
+        "citation": "10 CFR 440.22; 42 U.S.C. 6862(7)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) Whose income is at or below 200 percent of the poverty level ... (2) Which contains a member who has received cash assistance payments under Title IV or XVI of the Social Security Act ... during the 12-month period preceding the determination ... or (3) If the State elects, is eligible for assistance under the Low-Income Home Energy Assistance Act of 1981, provided that such basis is at least 200 percent of the poverty level...",
+        "snippetHash": "869afe33add0fa90eeb3cc3906ece3b4cf16ec822260dbf31b125cc5dcc7887c",
+        "url": "https://www.ecfr.gov/current/title-10/section-440.22",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 893",
+        "versionSha256": "b5d7450c0da0d053888189d66ed3f6432fc7439dc67fbd94fb1652b460555018"
+      },
+      "notes": "DOE page also describes a state option to use 60% of state median income; regulation text read does not use that wording. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 10 CFR 440.22."
+    },
+    {
+      "id": "drive.fact_register.wap_average_cost_limit_per_dwelling_unit.us",
+      "jurisdiction": "US",
+      "program": "Weatherization Assistance Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WAP average cost limit per dwelling unit",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": "$8,813 ($4,436 for renewable energy systems)",
+      "source": {
+        "citation": "DOE WPN 26-1",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Therefore, the adjusted average expenditure limit for PY 2026 is $8,813. ... Therefore, the PY 2026 adjusted average is $4,436 for renewable energy system measures with a Savings-to-Investment Ratio (SIR) greater than one (1).",
+        "snippetHash": "db8455131fa63c4677d73e330f68a8db66236fa5a7478e83c932e15a7539ca09",
+        "url": "https://www.energy.gov/sites/default/files/2026-07/wap-wpn-26-1.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 894",
+        "versionSha256": "ff5019bce5ed8cafcbda339bee880cc55ad0a463f0795e4829ac46b9d8d59f75"
+      },
+      "notes": "Program year 2026; statutory base is $6,500 indexed by CPI up to 3 percent a year. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: wap-wpn-26-1.pdf."
+    },
+    {
+      "id": "drive.fact_register.wap_average_cost_limit_per_dwelling_unit.us",
+      "jurisdiction": "US",
+      "program": "Weatherization Assistance Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WAP average cost limit per dwelling unit",
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "value": "$8,547 ($4,302 for renewable energy systems)",
+      "source": {
+        "citation": "DOE WPN 25-1",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Therefore, the adjusted average expenditure limit for PY 2026 is $8,813. ... Therefore, the PY 2026 adjusted average is $4,436 for renewable energy system measures with a Savings-to-Investment Ratio (SIR) greater than one (1).",
+        "snippetHash": "db8455131fa63c4677d73e330f68a8db66236fa5a7478e83c932e15a7539ca09",
+        "url": "https://www.energy.gov/sites/default/files/2026-07/wap-wpn-26-1.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 895",
+        "versionSha256": "736606102201cf65a5beed08db8f7544c2db880b9e95b3ad8dc4e5ab23454fb4"
+      },
+      "notes": "Prior year, program year 2025. PY2027 limit not yet published. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: wap-wpn-25-1-revised.pdf."
+    },
+    {
+      "id": "drive.fact_register.wap_priority_groups.us",
+      "jurisdiction": "US",
+      "program": "Weatherization Assistance Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WAP priority groups",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Elderly, persons with disabilities, families with children, high residential energy users, households with high energy burden",
+      "source": {
+        "citation": "10 CFR 440.16(b)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(b) Priority is given to identifying and providing weatherization assistance to: (1) Elderly persons; (2) Persons with disabilities; (3) Families with children; (4) High residential energy users; and (5) Households with a high energy burden.",
+        "snippetHash": "3d385874bfb9b5c76d2815adbb51941667a8e7244ba985dd9696d1d225af44b9",
+        "url": "https://www.ecfr.gov/current/title-10/section-440.16",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 897",
+        "versionSha256": "ebb442111cd31f946e9cb708041a2a53a546c63833c6f5ec34b804e7da36a0a8"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 10 CFR 440.16."
+    },
+    {
+      "id": "drive.fact_register.wap_rental_building_rule.us",
+      "jurisdiction": "US",
+      "program": "Weatherization Assistance Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WAP rental building rule",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "At least 66% of units eligible (50% for duplexes, four-unit and certain large buildings), with owner permission",
+      "source": {
+        "citation": "10 CFR 440.22(b)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) The subgrantee has obtained the written permission of the owner or his agent; (2) Not less than 66 percent (50 percent for duplexes and four-unit buildings, and certain eligible types of large multi-family buildings) of the dwelling units in the building: (i) Are eligible dwelling units...",
+        "snippetHash": "b15231c7495c60521c8829a7d16b2107208c0c440255177259fc94c71cf6c5bb",
+        "url": "https://www.ecfr.gov/current/title-10/section-440.22",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 898",
+        "versionSha256": "ced8cd1751c45ddcf80df8ba1696c4fef21934fea76c52c8c9c16bdb75eef037"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 10 CFR 440.22."
+    },
+    {
+      "id": "drive.fact_register.wap_state_plan_hearing.us",
+      "jurisdiction": "US",
+      "program": "Weatherization Assistance Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WAP state plan hearing",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "At least 10 days notice before public hearing on the state plan",
+      "source": {
+        "citation": "10 CFR 440.14(a)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Before submitting to DOE an application, a State must provide at least 10 days notice of a hearing to inform prospective subgrantees, and must conduct one or more public hearings to receive comments on a proposed State plan.",
+        "snippetHash": "86de1ca29792d3b8eccb44d86e7e455475b8c16df5152f3ca2b1775ed230936a",
+        "url": "https://www.ecfr.gov/current/title-10/section-440.14",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 899",
+        "versionSha256": "b31a361fb5f9c741e1ff6590415fffafdf55b1cd3a0ec2d0d45b014af46042c6"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 10 CFR 440.14."
+    },
+    {
+      "id": "drive.fact_register.wap_renewable_electricity_technologies.us",
+      "jurisdiction": "US",
+      "program": "Weatherization Assistance Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WAP renewable electricity technologies",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": "Not permitted from PY2026 unless listed in 10 CFR 440 Appendix A; solar thermal water heating remains",
+      "source": {
+        "citation": "DOE WPN 26-1 sec. 3.8, 4.2",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "However, as stated in Section 3.8, there are no renewable electricity-generation technologies approved for use in WAP at this time. ... Currently 10 C.F.R. Sec. 440: Appendix A to Part 440 allows for use of solar (thermal) water heating systems.",
+        "snippetHash": "eda41d8123e2854a181e3f044a39678b9aa3597f289184a401019055fdf5f42e",
+        "url": "https://www.energy.gov/sites/default/files/2026-07/wap-wpn-26-1.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 900",
+        "versionSha256": "705becd25c0b44ce3280b2ec761746ff9617805e11f86da0c8c71f243271991d"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: wap-wpn-26-1.pdf."
+    }
+  ]
+}

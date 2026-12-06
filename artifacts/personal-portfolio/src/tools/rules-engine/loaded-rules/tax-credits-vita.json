@@ -1,0 +1,137 @@
+{
+  "$comment": "Tax Credits (VITA) rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "workbook.case_deadlines.tax_credits_generic_vita.determinationdays.us",
+      "jurisdiction": "US",
+      "program": "Tax Credits (VITA)",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Tax Credits (VITA): determinationDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "IRS Pub 4012; IRC Sec. 32; IRC Sec. 24",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 15, column determinationDays",
+        "versionSha256": "ffab1c43d1d03cf61e5f0269dd98a36df32fa4df528e646bc562984c6138611a"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_deadlines.tax_credits_generic_vita.renewalperioddays.us",
+      "jurisdiction": "US",
+      "program": "Tax Credits (VITA)",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Tax Credits (VITA): renewalPeriodDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 365,
+      "source": {
+        "citation": "Annual filing (IRC Sec. 6072)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://uscode.house.gov/us/usc/t26/s6072"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 15, column renewalPeriodDays",
+        "versionSha256": "ffab1c43d1d03cf61e5f0269dd98a36df32fa4df528e646bc562984c6138611a"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"...returns made on the basis of the calendar year shall be filed on or before the 15th day of April following the close of the calendar year...\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.case_deadlines.tax_credits_generic_vita.certificationperiodmonths.us",
+      "jurisdiction": "US",
+      "program": "Tax Credits (VITA)",
+      "kind": "parameter",
+      "unit": "months",
+      "status": "active",
+      "title": "Tax Credits (VITA): certificationPeriodMonths",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 12,
+      "source": {
+        "citation": "Annual filing (IRC Sec. 6072)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://uscode.house.gov/us/usc/t26/s6072"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 15, column certificationPeriodMonths",
+        "versionSha256": "ffab1c43d1d03cf61e5f0269dd98a36df32fa4df528e646bc562984c6138611a"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"...returns made on the basis of the calendar year shall be filed on or before the 15th day of April following the close of the calendar year...\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.case_deadlines.tax_credits_generic_vita.changereportingdays.us",
+      "jurisdiction": "US",
+      "program": "Tax Credits (VITA)",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Tax Credits (VITA): changeReportingDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "IRC Sec. 6213",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://uscode.house.gov/us/usc/t26/s6213"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 15, column changeReportingDays",
+        "versionSha256": "ffab1c43d1d03cf61e5f0269dd98a36df32fa4df528e646bc562984c6138611a"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 90 days to petition Tax Court (60 days to request abatement of a math-error assessment); no 30-day period. Quote: \"Within 90 days, or 150 days if the notice is addressed to a person outside the United States, after the notice of deficiency authorized in section 6212 is mailed ... the taxpayer may file a petition with the Tax Court for a redetermination of the deficiency.\" (https://uscode.house.gov/us/usc/t26/s6213). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.case_deadlines.tax_credits_generic_vita.hearingrequestdays.us",
+      "jurisdiction": "US",
+      "program": "Tax Credits (VITA)",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Tax Credits (VITA): hearingRequestDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "IRS Pub 4012; IRS Taxpayer Bill of Rights",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "You must send your formal written protest within the time limit specified in the letter that offers you the right to appeal the proposed changes. Generally, the time limit is 30 days from the date of the letter.",
+        "snippetHash": "fd8e184ca290b1a4427b1e3ae7bd499b9d15f9f0968ac7f7d0a2216ed42094bd",
+        "url": "https://www.irs.gov/appeals/preparing-a-request-for-appeals",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 15, column hearingRequestDays",
+        "versionSha256": "ffab1c43d1d03cf61e5f0269dd98a36df32fa4df528e646bc562984c6138611a"
+      },
+      "notes": "Hearing timeframe: Refund claims within 3 years of filing or 2 years of payment. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "$comment": "Special Milk Program rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.special_milk_program_reimbursement_half_pint_to_non_needy_child.us",
+      "jurisdiction": "US",
+      "program": "Special Milk Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Special Milk Program reimbursement, half-pint to non-needy child",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "28.00 cents",
+      "source": {
+        "citation": "FR Doc. 2026-14252",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For the period July 1, 2026, through June 30, 2027, the rate of reimbursement for a half pint of milk served to a non-needy child in a school or institution that participates in the Special Milk Program is 28.00 cents.",
+        "snippetHash": "90905ac355e0e4337ca25a611723022c6ed57f0f5104bf998795b334a4b059be",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-16/html/2026-14252.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 368",
+        "versionSha256": "31defd1991e44d9c8d807efaecbcc1a5d06a3f1074ae18fe38ed22c150b8d1fb"
+      },
+      "notes": "Based on 4.18% PPI increase May 2025 to May 2026. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: NSLP/SBP/SMP National Average Payments, 91 FR 43597, FR Doc. 2026-14252, published 2026-07-16."
+    },
+    {
+      "id": "drive.fact_register.special_milk_program_reimbursement_prior_year.us",
+      "jurisdiction": "US",
+      "program": "Special Milk Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Special Milk Program reimbursement, prior year",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": "26.75 cents",
+      "source": {
+        "citation": "FR Doc. 2025-13879",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For the period July 1, 2025, through June 30, 2026, the rate of reimbursement for a half pint of milk served to a non-needy child in a school or institution that participates in the Special Milk Program is 26.75 cents.",
+        "snippetHash": "d912da5365eca6ee7ff9f07323f81303dad0e5dd0b5d47d969e1afabc0642e29",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-24/html/2025-13879.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 369",
+        "versionSha256": "d8c5bf8bcb1d1260be26eeac0558967a6c42080fa1f6a3fcb86b52de61d11f73"
+      },
+      "notes": "0.67% decrease in PPI for fluid milk. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: NSLP/SBP/SMP National Average Payments, FR Doc. 2025-13879, published 2025-07-24."
+    },
+    {
+      "id": "drive.fact_register.special_milk_free_milk_eligibility.us",
+      "jurisdiction": "US",
+      "program": "Special Milk Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Special Milk free milk eligibility",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Same income eligibility guidelines as free school meals (130% FPL)",
+      "source": {
+        "citation": "42 U.S.C. 1758(b)(1); 7 CFR 215.13a",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The income guidelines for determining eligibility for free lunches shall be 130 percent of the applicable family size income levels contained in the nonfarm income poverty guidelines",
+        "snippetHash": "f325a395e7be44e5324c81ccab024c7ce6a9a9e054af0935872bb5a6612b8b7c",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap13-sec1758.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 370",
+        "versionSha256": "25503c77abba6738e0ddca37f7e6a82ff576642739b88fdd658a1c88d180667b"
+      },
+      "notes": "Child Nutrition Programs: Income Eligibility Guidelines (2026-27) Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR Doc. 2026-06842."
+    }
+  ]
+}

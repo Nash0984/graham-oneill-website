@@ -1,0 +1,304 @@
+{
+  "$comment": "Philadelphia Longtime Owner Occupants Program rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_phl_loop_ownership_years",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia Longtime Owner Occupants Program",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "PHL LOOP - Ownership Duration Test (Philadelphia Code Sec. 19-1303.8)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "ge",
+        "args": [
+          {
+            "fact": "yearsOwned"
+          },
+          10
+        ]
+      },
+      "inputs": [
+        "fact:yearsOwned"
+      ],
+      "source": {
+        "citation": "Philadelphia Code Sec. 19-1303.8(2)(a)(i)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Longtime owner-occupant. Any person who, as of July 1 of the year immediately preceding the tax year has owned and occupied the same dwelling as a principal residence and domicile within the City of Philadelphia for at least ten continuous years, or any person who ... has owned and occupied the same dwelling ... for at least five years if that person received assistance in the acquisition of the property as part of a government or nonprofit housing program.",
+        "snippetHash": "2d05c8e2c6f4bd7ee8c87be14c8a2057883cb06ed6496f60af224eebeecb0e13",
+        "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-300532",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 305 (fr_phl_loop_ownership_years)",
+        "versionSha256": "d046e47f335f8aee414be2eed81c75bdd4145cb347ace04994e3e08e1a10b48e"
+      },
+      "notes": "Longtime Owner Occupants Program (LOOP): the applicant must have owned and occupied the property as a primary residence for at least 10 consecutive years (yearsOwned >= 10). Philadelphia Code Sec. 19-1303.8(2)(a)(i). Integer-math: yearsOwned is a whole-number count; no monetary comparison in this axiom. This is the duration pre-condition for LOOP; assessment-increase, primary-residence, and value-cap tests are separate axioms. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_phl_loop_primary_residence",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia Longtime Owner Occupants Program",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "PHL LOOP - Primary Residence Test (Philadelphia Code Sec. 19-1303.8)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "isPrimaryResidence"
+          },
+          true
+        ]
+      },
+      "inputs": [
+        "fact:isPrimaryResidence"
+      ],
+      "source": {
+        "citation": "Philadelphia Code Sec. 19-1303.8(2)(a)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(b) The property is the principal residence and domicile of the longtime owner-occupant.",
+        "snippetHash": "09247ef42b6845685651e6170b45ab91aea2da5638eaf1dc1f98cf243e0b9944",
+        "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-300544",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 306 (fr_phl_loop_primary_residence)",
+        "versionSha256": "8ec753dda0605882a802b7bad13fcc8ec2b9f57805b3555a8c24b3e01b936777"
+      },
+      "notes": "Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_phl_loop_assessment_value_cap",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia Longtime Owner Occupants Program",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "PHL LOOP - Assessed Value Cap Test (Philadelphia Code Sec. 19-1303.8)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "assessedValueCents"
+          },
+          35000000
+        ]
+      },
+      "inputs": [
+        "fact:assessedValueCents"
+      ],
+      "source": {
+        "citation": "Philadelphia Code Sec. 19-1303.8(2)(a)(ii)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-300544"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 307 (fr_phl_loop_assessment_value_cap)",
+        "versionSha256": "e8f27e4004c5bd0798396510de73ae66204b182bbf0f51cce062c264aae2c3bd"
+      },
+      "notes": "Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No assessed-value cap in Phila. Code 19-3902 to 19-3905. The LOOP limits are household income <= 120% AMI (150% AMI for households enrolled before TY2023) and the assessment-increase triggers in 19-3905. Quote: \"(f) For each year, the total household income is less than or equal to one hundred twenty percent (120%) of the Area Median Income, adjusted for household size, as established by the U.S. Department of Housing and Urban Development in its most recent publication for Philadelphia County.\" (https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-300544). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "fr_phl_loop_assessment_increase",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia Longtime Owner Occupants Program",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "PHL LOOP - Assessment Increase Trigger (Philadelphia Code Sec. 19-1303.8)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "ge",
+        "args": [
+          {
+            "fact": "assessedValueIncreasePct"
+          },
+          100
+        ]
+      },
+      "inputs": [
+        "fact:assessedValueIncreasePct"
+      ],
+      "source": {
+        "citation": "Philadelphia Code Sec. 19-1303.8(1)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-300544"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 308 (fr_phl_loop_assessment_increase)",
+        "versionSha256": "dd4319edec983426f76b15340bab1e2a9cd847c825d5b528fe136e9aa2fc377b"
+      },
+      "notes": "LOOP is triggered when an assessed-value increase would cause a significant tax burden. The runtime gate requires assessedValueIncreasePct >= 100 (the property assessment must have increased by at least 100%, per the ineligibility branch: assessedValueIncreasePct < 100 AND assessedValueIncreasePct < 300 -> ineligible). Effective condition for eligibility: assessedValueIncreasePct >= 100. The program notice describes this as \">=300% in most recent year or >=100% over 3 years\" but both conditions use the same assessedValueIncreasePct field in the runtime implementation. Philadelphia Code Sec. 19-1303.8(1). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Increase of 50% or more over the prior year, or 75% within five years (Phila. Code 19-3901(4); caps at 1.5x and 1.75x in 19-3905(1)(c)-(d)). The 300% (threefold) trigger applied only through TY2018. Quote: \"(4) Beginning with assessments performed in calendar year 2018 for tax year 2019, because of changes in market conditions, properties that experience a fifty percent (50%) or greater increase in certified market value, from one year to the next, or that experience a seventy-five percent (75%) increa\" (https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-300544). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "ontology.phl_loop_ownership_residency",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia Longtime Owner Occupants Program",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "LOOP eligibility requires the applicant to have owned and occupied the property as a primary residence for at least 10 consecutive years. Assessed value must have increased by at least 300% in the mos",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "ge",
+                    "args": [
+                      {
+                        "fact": "years_owned"
+                      },
+                      10
+                    ]
+                  },
+                  {
+                    "fact": "is_primary_residence"
+                  },
+                  {
+                    "op": "or",
+                    "args": [
+                      {
+                        "op": "ge",
+                        "args": [
+                          {
+                            "fact": "assessed_value_increase_pct"
+                          },
+                          300
+                        ]
+                      },
+                      {
+                        "op": "ge",
+                        "args": [
+                          {
+                            "fact": "assessed_value_increase_pct_3yr"
+                          },
+                          100
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "fact": "assessed_value_cents"
+                      },
+                      3500000
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "phl_loop_eligible"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:assessed_value_cents",
+        "fact:assessed_value_increase_pct",
+        "fact:assessed_value_increase_pct_3yr",
+        "fact:is_primary_residence",
+        "fact:phl_loop_eligible",
+        "fact:years_owned"
+      ],
+      "source": {
+        "citation": "Philadelphia Code Sec. 19-1303.8(2)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+        "locator": "row 200 (phl_loop_ownership_residency)",
+        "versionSha256": "6a60bc5eb1abf17d98cd34b3dd884821670f6fb7e3554a6b06a3d0d304d3ac7a"
+      },
+      "notes": "LOOP eligibility requires the applicant to have owned and occupied the property as a primary residence for at least 10 consecutive years. Assessed value must have increased by at least 300% in the most recent year or 100% in one of the three most recent reassessments (Philadelphia Code Sec. 19-1303.8(2)(a)(ii)). Property must be a single-family residential property with taxable assessed value not exceeding $350,000. Decides: phl_loop_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 10+ years matches; assessment increase of 50% from last year or 75% in five years; income limit 120% AMI (150% for pre-2023 enrollees); no $350,000 value cap listed. Quote: \"Have a primary residence with a property assessment that increased by: 50% from last year, or 75% in the last five years. Have been living in your home for at least 10 years.\" (https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.notices.phl_loop_denial.timely_filing_days.phl",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia Longtime Owner Occupants Program",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice of Denial - LOOP (Longtime Owner Occupants Program): days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Templates, row 15 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Templates",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_templates",
+        "locator": "row 15",
+        "versionSha256": "f4902d1115ca36bfcb17761f8753fc2f2ddd158c2da1c575a669699a7232b6f9"
+      },
+      "notes": "Workbook source file: seedPhlFairHearingNoticeTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.phl_loop_approval.timely_filing_days.phl",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia Longtime Owner Occupants Program",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice of Approval - LOOP (Longtime Owner Occupants Program): days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Templates, row 16 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Templates",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_templates",
+        "locator": "row 16",
+        "versionSha256": "b4d835aafc7c59cad1820a61d6a961e501d592ef2cea85a0cb69d03ec80e85f4"
+      },
+      "notes": "Workbook source file: seedPhlFairHearingNoticeTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ]
+}

@@ -1,0 +1,640 @@
+{
+  "$comment": "American Opportunity Tax Credit rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_tax_aoc_magi_ceiling",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "American Opportunity Credit MAGI Ceiling (IRC Sec. 25A(d)(2)) - MFJ $180,000",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "adjustedGrossIncome"
+          },
+          18000000
+        ]
+      },
+      "inputs": [
+        "fact:adjustedGrossIncome"
+      ],
+      "source": {
+        "citation": "IRC Sec. 25A(d)(2); Rev. Proc. 2024-40",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) In general The American Opportunity Tax Credit and the Lifetime Learning Credit shall each (determined without regard to this paragraph) be reduced (but not below zero) by the amount which bears the same ratio to each such credit (as so determined) as - (A) the excess of - (i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).",
+        "snippetHash": "683dce607c3b8fb42165b2780af86c359479b923999bba0639bb22df648c415d",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 115 (fr_tax_aoc_magi_ceiling)",
+        "versionSha256": "2bbc1ced2e006752fac33a70e3e245b42f32acc7265b16d51598cf5269fb4ef0"
+      },
+      "notes": "American Opportunity Credit: the credit phases out for single filers with MAGI above $80,000 and fully phases out at $90,000. For married filing jointly the phase-out range is $160,000-$180,000. This rule encodes the MFJ complete phase-out ceiling; per-filing-status limits apply in the calculator layer. Credit: up to $2,500/year for the first 4 years of post-secondary education. Threshold is in integer cents (18,000,000). Variable: adjustedGrossIncome (cents integer, lowercased from AdjustedGrossIncome predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_tax_aoc_education_expenses",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "American Opportunity Credit Qualified Education Expenses > 0 (IRC Sec. 25A(b)(1))",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "gt",
+        "args": [
+          {
+            "fact": "qualifiedEducationExpenses"
+          },
+          0
+        ]
+      },
+      "inputs": [
+        "fact:qualifiedEducationExpenses"
+      ],
+      "source": {
+        "citation": "IRC Sec. 25A(b)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(A) 100 percent of so much of the qualified tuition and related expenses paid by the taxpayer during the taxable year (for education furnished to the eligible student during any academic period beginning in such taxable year) as does not exceed $2,000, plus (B) 25 percent of such expenses so paid as exceeds $2,000 but does not exceed $4,000.",
+        "snippetHash": "096d97b7460323c51783173b9d460b07f4ec6e2f151333cc9aeea7b34d9537f4",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 116 (fr_tax_aoc_education_expenses)",
+        "versionSha256": "2dd2549247f2033ab1f467fe291d90f2e066ebbd5f2070c9b8f66f3d895a6e36"
+      },
+      "notes": "American Opportunity Credit: the filer must have paid at least $1 in qualified higher education expenses during the tax year (tuition and required enrollment fees at an eligible educational institution; room, board, insurance, and personal expenses excluded per IRC Sec. 25A(g)(2)). Variable: qualifiedEducationExpenses (cents integer, lowercased from QualifiedEducationExpenses predicate asserted by createTaxAssertions). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_fed_aotc_income_phaseout",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "AOTC Income Phase-out (IRC Sec. 25A(d))",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "annualMAGI"
+          },
+          9000000
+        ]
+      },
+      "inputs": [
+        "fact:annualMAGI"
+      ],
+      "source": {
+        "citation": "IRC Sec. 25A(b); IRC Sec. 25A(d)(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) In general The American Opportunity Tax Credit and the Lifetime Learning Credit shall each (determined without regard to this paragraph) be reduced (but not below zero) by the amount which bears the same ratio to each such credit (as so determined) as - (A) the excess of - (i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).",
+        "snippetHash": "683dce607c3b8fb42165b2780af86c359479b923999bba0639bb22df648c415d",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 129 (fr_fed_aotc_income_phaseout)",
+        "versionSha256": "9a0f6e97b6fa9796f6f8124c3dc308a732c420f71271b306d473ed69127c29df"
+      },
+      "notes": "American Opportunity Tax Credit: credit phases out between $80,000-$90,000 MAGI (single) or $160,000-$180,000 (MFJ). Eligible for first 4 years of post-secondary education. Maximum credit $2,500/student (100% x $2k + 25% x $2k). 40% refundable as AOTC refund (up to $1,000/student). TY2024, Rev. Proc. 2024-40. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.education_credit.aoc.maxcredit_cents.us",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "AOC TY2024: maxCredit_cents",
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "value": 250000,
+      "source": {
+        "citation": "26 USC Section 25A(a)(1), Section 25A(d)(2)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_education_credit_config_aoc_llc",
+        "locator": "row 2, column maxCredit_cents",
+        "versionSha256": "63dc15713011d486f9abc92294fcffc90b7286f7c07d13f0103419e3a2bce20b"
+      },
+      "notes": "Workbook source file: seedEducationCreditConfig.ts. Proof task, 2026-12-06: supports, quoting \"(A) 100 percent of so much of the qualified tuition and related expenses paid by the taxpayer during the taxable year (for education furnished to the eligible student during any academic period beginning in such taxable year) as does not exceed $2,000, plus (B) 25 percent of such expenses so paid as\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.education_credit.aoc.expenselimit_cents.us",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "AOC TY2024: expenseLimit_cents",
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "value": 400000,
+      "source": {
+        "citation": "26 USC Section 25A(a)(1), Section 25A(d)(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(A) 100 percent of so much of the qualified tuition and related expenses paid by the taxpayer during the taxable year (for education furnished to the eligible student during any academic period beginning in such taxable year) as does not exceed $2,000, plus (B) 25 percent of such expenses so paid as exceeds $2,000 but does not exceed $4,000.",
+        "snippetHash": "096d97b7460323c51783173b9d460b07f4ec6e2f151333cc9aeea7b34d9537f4",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_education_credit_config_aoc_llc",
+        "locator": "row 2, column expenseLimit_cents",
+        "versionSha256": "63dc15713011d486f9abc92294fcffc90b7286f7c07d13f0103419e3a2bce20b"
+      },
+      "notes": "Workbook source file: seedEducationCreditConfig.ts."
+    },
+    {
+      "id": "workbook.education_credit.aoc.phaseoutstartsingle_cents.us",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "AOC TY2024: phaseOutStartSingle_cents",
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "value": 8000000,
+      "source": {
+        "citation": "26 USC Section 25A(a)(1), Section 25A(d)(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).",
+        "snippetHash": "09f5d7cfd986702fb4754a17fb08403135c942f8f6a32424d7d68acd3a1e4905",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_education_credit_config_aoc_llc",
+        "locator": "row 2, column phaseOutStartSingle_cents",
+        "versionSha256": "63dc15713011d486f9abc92294fcffc90b7286f7c07d13f0103419e3a2bce20b"
+      },
+      "notes": "Workbook source file: seedEducationCreditConfig.ts."
+    },
+    {
+      "id": "workbook.education_credit.aoc.phaseoutendsingle_cents.us",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "AOC TY2024: phaseOutEndSingle_cents",
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "value": 9000000,
+      "source": {
+        "citation": "26 USC Section 25A(a)(1), Section 25A(d)(2)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_education_credit_config_aoc_llc",
+        "locator": "row 2, column phaseOutEndSingle_cents",
+        "versionSha256": "63dc15713011d486f9abc92294fcffc90b7286f7c07d13f0103419e3a2bce20b"
+      },
+      "notes": "Workbook source file: seedEducationCreditConfig.ts. Proof task, 2026-12-06: supports, quoting \"(i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.education_credit.aoc.phaseoutstartmfj_cents.us",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "AOC TY2024: phaseOutStartMfj_cents",
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "value": 16000000,
+      "source": {
+        "citation": "26 USC Section 25A(a)(1), Section 25A(d)(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).",
+        "snippetHash": "09f5d7cfd986702fb4754a17fb08403135c942f8f6a32424d7d68acd3a1e4905",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_education_credit_config_aoc_llc",
+        "locator": "row 2, column phaseOutStartMfj_cents",
+        "versionSha256": "63dc15713011d486f9abc92294fcffc90b7286f7c07d13f0103419e3a2bce20b"
+      },
+      "notes": "Workbook source file: seedEducationCreditConfig.ts."
+    },
+    {
+      "id": "workbook.education_credit.aoc.phaseoutendmfj_cents.us",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "AOC TY2024: phaseOutEndMfj_cents",
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "value": 18000000,
+      "source": {
+        "citation": "26 USC Section 25A(a)(1), Section 25A(d)(2)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_education_credit_config_aoc_llc",
+        "locator": "row 2, column phaseOutEndMfj_cents",
+        "versionSha256": "63dc15713011d486f9abc92294fcffc90b7286f7c07d13f0103419e3a2bce20b"
+      },
+      "notes": "Workbook source file: seedEducationCreditConfig.ts. Proof task, 2026-12-06: supports, quoting \"(i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.education_credit.aoc.refundable_portion_pct.us",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "AOC TY2024: refundablePortion",
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "value": 40,
+      "source": {
+        "citation": "26 USC Section 25A(a)(1), Section 25A(d)(2)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_education_credit_config_aoc_llc",
+        "locator": "row 2, column refundablePortion",
+        "versionSha256": "63dc15713011d486f9abc92294fcffc90b7286f7c07d13f0103419e3a2bce20b"
+      },
+      "notes": "Workbook source file: seedEducationCreditConfig.ts. Proof task, 2026-12-06: supports, quoting \"Forty percent of so much of the credit allowed under subsection (a) as is attributable to the American Opportunity Tax Credit (determined after application of subsection (d) and without regard to this paragraph and section 26(a)) shall be treated as a credit allowable under subpart C (and not allowe\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.education_credit.aoc.max_years.us",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "parameter",
+      "unit": "count",
+      "status": "active",
+      "title": "AOC TY2024: maxYears",
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "value": 4,
+      "source": {
+        "citation": "26 USC Section 25A(a)(1), Section 25A(d)(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "An election to have this section apply with respect to any eligible student for purposes of the American Opportunity Tax Credit under subsection (a)(1) may not be made for any taxable year if such an election (by the taxpayer or any other individual) is in effect with respect to such student for any 4 prior taxable years.",
+        "snippetHash": "37d0bffb064b0e3bc40fcb1c86cfd6b393ad24eb24a4db77ae0862f48a989d80",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_education_credit_config_aoc_llc",
+        "locator": "row 2, column maxYears",
+        "versionSha256": "63dc15713011d486f9abc92294fcffc90b7286f7c07d13f0103419e3a2bce20b"
+      },
+      "notes": "Workbook source file: seedEducationCreditConfig.ts."
+    },
+    {
+      "id": "workbook.education_credit.aoc.maxcredit_cents.us",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "AOC TY2025: maxCredit_cents",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 250000,
+      "source": {
+        "citation": "26 USC Section 25A(a)(1), Section 25A(d)(2)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_education_credit_config_aoc_llc",
+        "locator": "row 4, column maxCredit_cents",
+        "versionSha256": "9a63878904b884d3384f1f3f09e04415d9474640cf4aa6b084a22395eacc0074"
+      },
+      "notes": "Workbook source file: seedEducationCreditConfig.ts. Proof task, 2026-12-06: supports, quoting \"(A) 100 percent of so much of the qualified tuition and related expenses paid by the taxpayer during the taxable year (for education furnished to the eligible student during any academic period beginning in such taxable year) as does not exceed $2,000, plus (B) 25 percent of such expenses so paid as\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.education_credit.aoc.expenselimit_cents.us",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "AOC TY2025: expenseLimit_cents",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 400000,
+      "source": {
+        "citation": "26 USC Section 25A(a)(1), Section 25A(d)(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(A) 100 percent of so much of the qualified tuition and related expenses paid by the taxpayer during the taxable year (for education furnished to the eligible student during any academic period beginning in such taxable year) as does not exceed $2,000, plus (B) 25 percent of such expenses so paid as exceeds $2,000 but does not exceed $4,000.",
+        "snippetHash": "096d97b7460323c51783173b9d460b07f4ec6e2f151333cc9aeea7b34d9537f4",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_education_credit_config_aoc_llc",
+        "locator": "row 4, column expenseLimit_cents",
+        "versionSha256": "9a63878904b884d3384f1f3f09e04415d9474640cf4aa6b084a22395eacc0074"
+      },
+      "notes": "Workbook source file: seedEducationCreditConfig.ts."
+    },
+    {
+      "id": "workbook.education_credit.aoc.phaseoutstartsingle_cents.us",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "AOC TY2025: phaseOutStartSingle_cents",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 8000000,
+      "source": {
+        "citation": "26 USC Section 25A(a)(1), Section 25A(d)(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).",
+        "snippetHash": "09f5d7cfd986702fb4754a17fb08403135c942f8f6a32424d7d68acd3a1e4905",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_education_credit_config_aoc_llc",
+        "locator": "row 4, column phaseOutStartSingle_cents",
+        "versionSha256": "9a63878904b884d3384f1f3f09e04415d9474640cf4aa6b084a22395eacc0074"
+      },
+      "notes": "Workbook source file: seedEducationCreditConfig.ts."
+    },
+    {
+      "id": "workbook.education_credit.aoc.phaseoutendsingle_cents.us",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "AOC TY2025: phaseOutEndSingle_cents",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 9000000,
+      "source": {
+        "citation": "26 USC Section 25A(a)(1), Section 25A(d)(2)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_education_credit_config_aoc_llc",
+        "locator": "row 4, column phaseOutEndSingle_cents",
+        "versionSha256": "9a63878904b884d3384f1f3f09e04415d9474640cf4aa6b084a22395eacc0074"
+      },
+      "notes": "Workbook source file: seedEducationCreditConfig.ts. Proof task, 2026-12-06: supports, quoting \"(i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.education_credit.aoc.phaseoutstartmfj_cents.us",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "AOC TY2025: phaseOutStartMfj_cents",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 16000000,
+      "source": {
+        "citation": "26 USC Section 25A(a)(1), Section 25A(d)(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).",
+        "snippetHash": "09f5d7cfd986702fb4754a17fb08403135c942f8f6a32424d7d68acd3a1e4905",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_education_credit_config_aoc_llc",
+        "locator": "row 4, column phaseOutStartMfj_cents",
+        "versionSha256": "9a63878904b884d3384f1f3f09e04415d9474640cf4aa6b084a22395eacc0074"
+      },
+      "notes": "Workbook source file: seedEducationCreditConfig.ts."
+    },
+    {
+      "id": "workbook.education_credit.aoc.phaseoutendmfj_cents.us",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "AOC TY2025: phaseOutEndMfj_cents",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 18000000,
+      "source": {
+        "citation": "26 USC Section 25A(a)(1), Section 25A(d)(2)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_education_credit_config_aoc_llc",
+        "locator": "row 4, column phaseOutEndMfj_cents",
+        "versionSha256": "9a63878904b884d3384f1f3f09e04415d9474640cf4aa6b084a22395eacc0074"
+      },
+      "notes": "Workbook source file: seedEducationCreditConfig.ts. Proof task, 2026-12-06: supports, quoting \"(i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.education_credit.aoc.refundable_portion_pct.us",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "AOC TY2025: refundablePortion",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 40,
+      "source": {
+        "citation": "26 USC Section 25A(a)(1), Section 25A(d)(2)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_education_credit_config_aoc_llc",
+        "locator": "row 4, column refundablePortion",
+        "versionSha256": "9a63878904b884d3384f1f3f09e04415d9474640cf4aa6b084a22395eacc0074"
+      },
+      "notes": "Workbook source file: seedEducationCreditConfig.ts. Proof task, 2026-12-06: supports, quoting \"Forty percent of so much of the credit allowed under subsection (a) as is attributable to the American Opportunity Tax Credit (determined after application of subsection (d) and without regard to this paragraph and section 26(a)) shall be treated as a credit allowable under subpart C (and not allowe\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.education_credit.aoc.max_years.us",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "parameter",
+      "unit": "count",
+      "status": "active",
+      "title": "AOC TY2025: maxYears",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 4,
+      "source": {
+        "citation": "26 USC Section 25A(a)(1), Section 25A(d)(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "An election to have this section apply with respect to any eligible student for purposes of the American Opportunity Tax Credit under subsection (a)(1) may not be made for any taxable year if such an election (by the taxpayer or any other individual) is in effect with respect to such student for any 4 prior taxable years.",
+        "snippetHash": "37d0bffb064b0e3bc40fcb1c86cfd6b393ad24eb24a4db77ae0862f48a989d80",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_education_credit_config_aoc_llc",
+        "locator": "row 4, column maxYears",
+        "versionSha256": "9a63878904b884d3384f1f3f09e04415d9474640cf4aa6b084a22395eacc0074"
+      },
+      "notes": "Workbook source file: seedEducationCreditConfig.ts."
+    },
+    {
+      "id": "drive.fact_register.american_opportunity_credit_maximum.us",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "American Opportunity credit maximum",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "$2,500 per student (100% of first $2,000 + 25% of next $2,000); 40% refundable",
+      "source": {
+        "citation": "26 U.S.C. 25A(b), (i)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(A) 100 percent of so much of the qualified tuition and related expenses paid by the taxpayer during the taxable year ... as does not exceed $2,000, plus (B) 25 percent of such expenses so paid as exceeds $2,000 but does not exceed $4,000. ... Forty percent of so much of the credit allowed under subsection (a) as is attributable to the American Opportunity Tax Credit ... shall be treated as a credit allowable under subpart C",
+        "snippetHash": "b42b970ec058fc07004e89b687d78db55f6cd3b3ddb98c8f68714ad5799f723b",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 958",
+        "versionSha256": "85ffb6469fcda047ac722c471d2b40a753839cb59788b6cdbad69d9b251c7a37"
+      },
+      "notes": "Phaseout $80,000-$90,000 ($160,000-$180,000 joint). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26."
+    },
+    {
+      "id": "drive.fact_register.american_opportunity_credit_identification_rule.us",
+      "jurisdiction": "US",
+      "program": "American Opportunity Tax Credit",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "American Opportunity credit identification rule",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "Student SSN and institution EIN required",
+      "source": {
+        "citation": "26 U.S.C. 25A(g)(1); P.L. 119-21 sec. 70606",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(A) Social security number requirement.--No credit shall be allowed under subsection (a) to an individual unless the individual includes on the return of tax for the taxable year--(i) such individual's social security number ... (B) Institution.--No American Opportunity Tax Credit shall be allowed under this section unless the taxpayer includes the employer identification number of any institution",
+        "snippetHash": "3da11ec3943ac5c1a6f2e2b937250a6666df66efe5409826bceb263f06ab7b7a",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 959",
+        "versionSha256": "a778b50b851b6af81bac7816c49f125d10e872b276e9a669f2b63feff0551759"
+      },
+      "notes": "Effective for taxable years beginning after Dec. 31, 2025. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26."
+    }
+  ]
+}

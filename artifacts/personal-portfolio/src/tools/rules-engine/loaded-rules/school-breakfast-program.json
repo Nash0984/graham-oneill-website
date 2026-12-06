@@ -1,0 +1,124 @@
+{
+  "$comment": "School Breakfast Program rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.sbp_payments_schools_not_in_severe_need_contiguous_states_and_dc.us",
+      "jurisdiction": "US",
+      "program": "School Breakfast Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "SBP payments, schools not in severe need, contiguous States and DC",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Free $2.54; reduced price $2.24; paid 42 cents",
+      "source": {
+        "citation": "FR Doc. 2026-14252",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For schools ``not in severe need'' the payments are: Contiguous States--free breakfast--2 dollars and 54 cents ..., reduced-price breakfast--2 dollars and 24 cents ..., paid breakfast--42 cents",
+        "snippetHash": "d7af0faa628c9d94cd4085b06781244df79d13d7cc85ce851d68f1adbf010856",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-16/html/2026-14252.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 364",
+        "versionSha256": "44a8b1d368e068ee13e6e353417f469a97df563389b5ce1dfe66199c984aa921"
+      },
+      "notes": "Prior year: free $2.46, reduced $2.16, paid 40 cents (FR Doc. 2025-13879). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: NSLP/SBP/SMP National Average Payments, 91 FR 43597, FR Doc. 2026-14252, published 2026-07-16."
+    },
+    {
+      "id": "drive.fact_register.sbp_payments_severe_need_schools_contiguous_states_and_dc.us",
+      "jurisdiction": "US",
+      "program": "School Breakfast Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "SBP payments, severe need schools, contiguous States and DC",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Free $3.05; reduced price $2.75; paid 42 cents",
+      "source": {
+        "citation": "FR Doc. 2026-14252",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For schools in ``severe need'' the payments are: Contiguous States--free breakfast--3 dollars and 5 cents ..., reduced-price breakfast--2 dollars and 75 cents ..., paid breakfast--42 cents",
+        "snippetHash": "bd7404111a1039035e1f403e11f39621d22b9325fe8a06dcd248fb009a062232",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-16/html/2026-14252.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 365",
+        "versionSha256": "44aa2f27393a88f88ec9d4602afdb643f8dff70a29b1ec62ec58141442a354a8"
+      },
+      "notes": "Prior year: free $2.94, reduced $2.64, paid 40 cents. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: NSLP/SBP/SMP National Average Payments, 91 FR 43597, FR Doc. 2026-14252, published 2026-07-16."
+    },
+    {
+      "id": "drive.fact_register.sbp_payments_alaska_not_in_severe_need.us",
+      "jurisdiction": "US",
+      "program": "School Breakfast Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "SBP payments, Alaska, not in severe need",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Free $4.09; reduced $3.79; paid 64 cents",
+      "source": {
+        "citation": "FR Doc. 2026-14252",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Alaska free breakfast--4 dollars and 9 cents (14 cents increase), reduced-price breakfast--3 dollars and 79 cents (14 cents increase), paid breakfast--64 cents",
+        "snippetHash": "6dba5caf40eebfcc29ae570a17683ddb4d9eb30c44e90556e6e21ebf87b89f3b",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-16/html/2026-14252.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 366",
+        "versionSha256": "8067d787ad900fe3464c024e29f8b3dc8ce7e7536eed589b873d812b4d0e3b8c"
+      },
+      "notes": "Severe need Alaska: free $4.90, reduced $4.60. Guam, Hawaii, PR, VI not severe need: free $3.29, reduced $2.99, paid 52 cents. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: NSLP/SBP/SMP National Average Payments, 91 FR 43597, FR Doc. 2026-14252, published 2026-07-16."
+    },
+    {
+      "id": "drive.fact_register.direct_certification_performance_benchmark_for_snap_children.us",
+      "jurisdiction": "US",
+      "program": "School Breakfast Program",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "Direct certification performance benchmark for SNAP children",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": 95,
+      "source": {
+        "citation": "7 CFR 245.13(b)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(3) 95% for the school year beginning July 1, 2013, and for each school year thereafter.",
+        "snippetHash": "640e2a2b8f1976589fcc223aa691e787bb97de0a30e1141786808d1dd2c2c990",
+        "url": "https://www.ecfr.gov/current/title-7/section-245.13",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 367",
+        "versionSha256": "445d382179075ab2740ad49ec57648971cdb32af4ad7f58cd4d17299ec30728f"
+      },
+      "notes": "State agencies below benchmark must submit a continuous improvement plan. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 245."
+    }
+  ]
+}

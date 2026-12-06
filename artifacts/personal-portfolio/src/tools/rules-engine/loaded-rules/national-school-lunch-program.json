@@ -1,0 +1,529 @@
+{
+  "$comment": "National School Lunch Program rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_fed_nslp_free_130",
+      "jurisdiction": "US",
+      "program": "National School Lunch Program",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "NSLP Free Meals Income Test - 130% FPL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              100,
+              {
+                "fact": "annualHouseholdIncome"
+              }
+            ]
+          },
+          {
+            "op": "mul",
+            "args": [
+              130,
+              {
+                "fact": "annualFederalPovertyLevel"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:annualFederalPovertyLevel",
+        "fact:annualHouseholdIncome"
+      ],
+      "source": {
+        "citation": "42 U.S.C. Sec. 1758(b)(1)(A); 7 CFR 245.6(b)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The income guidelines for determining eligibility for free lunches shall be 130 percent of the applicable family size income levels contained in the nonfarm income poverty guidelines prescribed by the Office of Management and Budget, as adjusted annually in accordance with subparagraph (B).",
+        "snippetHash": "ac58cdcc4fa0948ccf5ad6826bf3da2dfeec9dbc7d85ddb787f6734003516d70",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap13-sec1758.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 410 (fr_fed_nslp_free_130)",
+        "versionSha256": "d4798857ca533e7213be43482143a5fbc09b9f74f1062e5c2c122a898b2c1ed8"
+      },
+      "notes": "National School Lunch Program: households with annual income at or below 130% FPL qualify for FREE meals. Categorical eligibility: households receiving SNAP, TANF, or FDPIR are automatically eligible for free meals. Directly certified for all children in foster care, Head Start, homeless, migrant, or runaway programs. Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: nslpRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_fed_nslp_reduced_185",
+      "jurisdiction": "US",
+      "program": "National School Lunch Program",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "NSLP Reduced-Price Meals Income Test - 185% FPL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              100,
+              {
+                "fact": "annualHouseholdIncome"
+              }
+            ]
+          },
+          {
+            "op": "mul",
+            "args": [
+              185,
+              {
+                "fact": "annualFederalPovertyLevel"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:annualFederalPovertyLevel",
+        "fact:annualHouseholdIncome"
+      ],
+      "source": {
+        "citation": "42 U.S.C. Sec. 1758(b)(1)(B); 7 CFR 245.6(b)(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The income guidelines for determining eligibility for reduced price lunches for any school year shall be 185 percent of the applicable family size income levels contained in the nonfarm income poverty guidelines prescribed by the Office of Management and Budget, as adjusted annually in accordance with subparagraph (B).",
+        "snippetHash": "2cb41118bed4756f50c0ba644bed89af44cc508317629562d72102b470e6d21c",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap13-sec1758.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 411 (fr_fed_nslp_reduced_185)",
+        "versionSha256": "d1728abf5beb0ad03b3f2ccccd8dba85e231011268720ef3222fc166a21395a5"
+      },
+      "notes": "National School Lunch Program: households with annual income between 130% and 185% FPL qualify for REDUCED-PRICE meals (max $0.40/lunch, $0.30/breakfast). School Breakfast Program (SBP) uses identical income thresholds. 42 U.S.C. Sec. 1758(b)(1)(B). Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: nslpRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_fed_nslp_direct_cert",
+      "jurisdiction": "US",
+      "program": "National School Lunch Program",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "NSLP Direct Certification - SNAP/TANF/FDPIR Enrollment",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "fact": "snapEnrolled"
+          },
+          {
+            "fact": "tanfEnrolled"
+          },
+          {
+            "fact": "fdpirEnrolled"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:fdpirEnrolled",
+        "fact:snapEnrolled",
+        "fact:tanfEnrolled"
+      ],
+      "source": {
+        "citation": "7 CFR 245.6(b)(4); 42 U.S.C. Sec. 1758(b)(3)(F)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Categorically eligible means considered income eligible for free meals or free milk, as applicable, based on documentation that a child is a member of a Family, as defined in this section, and one or more children in that family are receiving assistance under SNAP, FDPIR or the TANF program, as defined in this section.",
+        "snippetHash": "8246ca1d0a26b0020ef6f473f7721637e1d4a9dd31fba6151a9ac29e261429d0",
+        "url": "https://www.ecfr.gov/current/title-7/section-245.2",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 412 (fr_fed_nslp_direct_cert)",
+        "versionSha256": "f84ff59408fe9fb585b54dc70794d96f7aa5bc72b5f00738ac3ce484a85e8ab5"
+      },
+      "notes": "Children in households receiving SNAP, TANF, or FDPIR (Food Distribution Program on Indian Reservations) are directly certified for free meals without a separate income application. Schools match enrollment data against state agency records. Medicaid matching for direct certification is available in states that have implemented the Community Eligibility Provision (CEP) option. Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: nslpRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_fed_nslp_school_enrollment",
+      "jurisdiction": "US",
+      "program": "National School Lunch Program",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "NSLP School Enrollment in Participating Institution",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "schoolAgeChildrenCount"
+          },
+          {
+            "fact": "enrolledInParticipatingSchool"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:enrolledInParticipatingSchool",
+        "fact:schoolAgeChildrenCount"
+      ],
+      "source": {
+        "citation": "7 CFR 245.2; 42 U.S.C. Sec. 1751",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Section 9 of the National School Lunch Act, as amended, and sections 3 and 4 of the Child Nutrition Act of 1966, as amended, require schools participating in any of the programs and commodity schools to make available, as applicable, free and reduced price lunches, breakfasts, and at the option of the School Food Authority for schools participating only in the Special Milk Program free milk to eligible children.",
+        "snippetHash": "35712af5c7b5ab4f31692125ac2ef889859f973b916163daf030d91c0fa6747d",
+        "url": "https://www.ecfr.gov/current/title-7/section-245.1",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 413 (fr_fed_nslp_school_enrollment)",
+        "versionSha256": "ffe1abd46b954dd1be2f1c5ca4b1ca9d6db24dbccdd5772e3bfb24d58eef2c6e"
+      },
+      "notes": "NSLP benefits are available only to children enrolled in schools that participate in the program. Over 95% of public schools and many private non-profit schools participate. Home-schooled children are not eligible. Residential child care institutions (RCCIs) may also participate under separate provisions. Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: nslpRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.nslp_submission_next_steps.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "National School Lunch Program",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "NSLP Income Screening Submission - Next Steps: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 10,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Templates, row 10 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Templates",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_templates",
+        "locator": "row 10",
+        "versionSha256": "b95e8c78362ceb2f45a83e759291927bbc0a12aec52b09e7e95c45137225e119"
+      },
+      "notes": "Workbook source file: seedSubmissionNextStepsTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "drive.fact_register.school_meal_eligibility_thresholds.us",
+      "jurisdiction": "US",
+      "program": "National School Lunch Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "School meal eligibility thresholds",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Free lunch and milk at or below 130% FPL; reduced price at or below 185% FPL",
+      "source": {
+        "citation": "42 U.S.C. 1758(b)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The income guidelines for determining eligibility for free lunches shall be 130 percent ... The income guidelines for determining eligibility for reduced price lunches for any school year shall be 185 percent",
+        "snippetHash": "69179501a71a92549a6250550a0d447552124b56b6f77856e7340c10687baa9d",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap13-sec1758.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 354",
+        "versionSha256": "0c93415550500cce32e6d36afbabafefd62574c01cb572a2310b10a3bc15e2df"
+      },
+      "notes": "Guidelines issued by June 1, effective July 1 each year. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 42 U.S.C. 1758."
+    },
+    {
+      "id": "drive.fact_register.free_meals_income_limit_130_fpl_annual_household_sizes_1_8_48_states_d.us",
+      "jurisdiction": "US",
+      "program": "National School Lunch Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Free meals income limit (130% FPL), annual, household sizes 1-8, 48 States, DC, Guam, territories",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "1: $20,748; 2: $28,132; 3: $35,516; 4: $42,900; 5: $50,284; 6: $57,668; 7: $65,052; 8: $72,436; each additional +$7,384",
+      "source": {
+        "citation": "FR Doc. 2026-06842",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| 1 ........ | 15,960 | 29,526 | ... | 20,748 | ... | 2 ........ | 21,640 | 40,034 | ... | 28,132 | ... | 8 ........ | 55,720 | 103,082 | ... | 72,436 | ... | For each additional family member, add | 5,680 | 10,508 | ... | 7,384 |",
+        "snippetHash": "e7d24682c544e3a99460c5eb8e4f8961fa35c9b4876736c7141fa01d650140ef",
+        "url": "https://public-inspection.federalregister.gov/2026-06842.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 355",
+        "versionSha256": "49422cccec731b6950236e977b7b5e0aa3ac560ec53d652addf3fd76db6deb0d"
+      },
+      "notes": "Effective July 1, 2026 to June 30, 2027 (SY2026-27, labelled FY2027). FPL size 4 = $33,000; family-of-four limit up 2.6% over prior year. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Child Nutrition Programs: Income Eligibility Guidelines, FR Doc. 2026-06842, published 2026-04-09."
+    },
+    {
+      "id": "drive.fact_register.reduced_price_meals_income_limit_185_fpl_annual_household_sizes_1_8_48.us",
+      "jurisdiction": "US",
+      "program": "National School Lunch Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Reduced price meals income limit (185% FPL), annual, household sizes 1-8, 48 States, DC, Guam, territories",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "1: $29,526; 2: $40,034; 3: $50,542; 4: $61,050; 5: $71,558; 6: $82,066; 7: $92,574; 8: $103,082; each additional +$10,508",
+      "source": {
+        "citation": "FR Doc. 2026-06842",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| 1 ........ | 15,960 | 29,526 | ... | 3 ........ | 27,320 | 50,542 | ... | 4 ........ | 33,000 | 61,050 | ... | 8 ........ | 55,720 | 103,082 | ... | For each additional family member, add | 5,680 | 10,508 |",
+        "snippetHash": "beee3279bf834f3b7cd0b89511991d1b418115d3f34dfd2d1c7d686b5f891d81",
+        "url": "https://public-inspection.federalregister.gov/2026-06842.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 356",
+        "versionSha256": "29bf3a37b12ca7d066e2971eeb87832e3f1ff07de054dff2aa56f4969a34ed8e"
+      },
+      "notes": "Same notice. Monthly size 4: free $3,575, reduced $5,088. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Child Nutrition Programs: Income Eligibility Guidelines, FR Doc. 2026-06842, published 2026-04-09."
+    },
+    {
+      "id": "drive.fact_register.school_meal_income_limits_size_4_alaska_and_hawaii.us",
+      "jurisdiction": "US",
+      "program": "National School Lunch Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "School meal income limits, size 4, Alaska and Hawaii",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Alaska: free $53,625, reduced $76,313 (FPL $41,250); Hawaii: free $49,335, reduced $70,208 (FPL $37,950)",
+      "source": {
+        "citation": "FR Doc. 2026-06842",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "ALASKA ... | 4 ........ | 41,250 | 76,313 | 6,360 | 3,180 | 2,936 | 1,468 | 53,625 | ... HAWAII ... | 4 ........ | 37,950 | 70,208 | 5,851 | 2,926 | 2,701 | 1,351 | 49,335 |",
+        "snippetHash": "1e886a4d5f758dafe1e76df1f9794b5faf3ad7e91ca717ce97c7bb9c494d5af4",
+        "url": "https://public-inspection.federalregister.gov/2026-06842.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 357",
+        "versionSha256": "5beac7c5e43b8131a62a3332d1f0240c8a8d096b8589acc6ced33ab948d7e625"
+      },
+      "notes": "Separate Alaska and Hawaii tables. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Child Nutrition Programs: Income Eligibility Guidelines, FR Doc. 2026-06842, published 2026-04-09."
+    },
+    {
+      "id": "drive.fact_register.free_meals_income_limit_130_fpl_annual_sizes_1_8_prior_year.us",
+      "jurisdiction": "US",
+      "program": "National School Lunch Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Free meals income limit (130% FPL), annual, sizes 1-8 (prior year)",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": "1: $20,345; 2: $27,495; 3: $34,645; 4: $41,795; 5: $48,945; 6: $56,095; 7: $63,245; 8: $70,395; each additional +$7,150",
+      "source": {
+        "citation": "FR Doc. 2025-03821",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "1 ........ 15,650 28,953 2,413 1,207 1,114 557 20,345 ... 8 ........ 54,150 100,178 8,349 4,175 3,853 1,927 70,395 ... For each add'l family member, add 5,500 10,175 848 424 392 196 7,150",
+        "snippetHash": "b8fedf1cb2ea0c9a05a6bd01843f664d212a3c3a31e54f5c90c69831e504c25f",
+        "url": "https://public-inspection.federalregister.gov/2025-03821.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 358",
+        "versionSha256": "0c4431a710b8c4ba237ccd2d86504f96fd88ee5aba2cce5aaad536c7cf4da6ae"
+      },
+      "notes": "Effective July 1, 2025 to June 30, 2026; FPL size 4 = $32,150; increase over prior year 3.0%. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Child Nutrition Programs: Income Eligibility Guidelines, FR Doc. 2025-03821, published 2025-03-13."
+    },
+    {
+      "id": "drive.fact_register.reduced_price_meals_income_limit_185_fpl_annual_sizes_1_8_prior_year.us",
+      "jurisdiction": "US",
+      "program": "National School Lunch Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Reduced price meals income limit (185% FPL), annual, sizes 1-8 (prior year)",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": "1: $28,953; 2: $39,128; 3: $49,303; 4: $59,478; 5: $69,653; 6: $79,828; 7: $90,003; 8: $100,178; each additional +$10,175",
+      "source": {
+        "citation": "FR Doc. 2025-03821",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "1 ........ 15,650 28,953 ... 2 ........ 21,150 39,128 ... 3 ........ 26,650 49,303 ... 4 ........ 32,150 59,478 ... 5 ........ 37,650 69,653 ... 6 ........ 43,150 79,828 ... 7 ........ 48,650 90,003 ... 8 ........ 54,150 100,178 ... For each add'l family member, add 5,500 10,175",
+        "snippetHash": "8c114f678f5a08add27fc506964721e4836be55ca2083c68517395732fce2adf",
+        "url": "https://public-inspection.federalregister.gov/2025-03821.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 359",
+        "versionSha256": "141cc429798251ff1b071f3c7f6e9be7cb8efe2a121c51177ccffc5264bfd769"
+      },
+      "notes": "Alaska size 4: free $52,247, reduced $74,352; Hawaii size 4: free $48,074, reduced $68,413. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Child Nutrition Programs: Income Eligibility Guidelines, FR Doc. 2025-03821, published 2025-03-13."
+    },
+    {
+      "id": "drive.fact_register.nslp_section_11_national_average_payment_free_and_reduced_price_lunch_.us",
+      "jurisdiction": "US",
+      "program": "National School Lunch Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "NSLP section 11 national average payment, free and reduced price lunch, contiguous States and DC",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Free $4.31; reduced price $3.91",
+      "source": {
+        "citation": "FR Doc. 2026-14252",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Contiguous States- free lunch--4 dollars and 31 cents (15 cents increase from the SY 2025-2026 rate) ... reduced-price lunch--3 dollars and 91 cents (15 cents increase)",
+        "snippetHash": "dc7ef5e2900fa11f62066887dda7551a40df0d25552e512293e5cc84d9edef6d",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-16/html/2026-14252.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 360",
+        "versionSha256": "f0b8388778040e1e7caa9d6d462dc84e43d42a5fb2fde95e77ff05275d98b3ee"
+      },
+      "notes": "Up 15 cents. Alaska free $6.98, reduced $6.58; Guam, Hawaii, Puerto Rico, Virgin Islands free $5.60, reduced $5.20. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: NSLP/SBP/SMP National Average Payments, 91 FR 43597, FR Doc. 2026-14252, published 2026-07-16."
+    },
+    {
+      "id": "drive.fact_register.nslp_section_4_payment_contiguous_states_and_dc.us",
+      "jurisdiction": "US",
+      "program": "National School Lunch Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "NSLP section 4 payment, contiguous States and DC",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "45 cents per lunch where under 60% of lunches were free or reduced price in SY2024-25; 47 cents where 60% or more; maximum rate 53 cents; performance-based add-on 9 cents",
+      "source": {
+        "citation": "FR Doc. 2026-14252",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Contiguous States--paid rate--45 cents (1 cent increase from the 2025-2026 rate) ... maximum rate--53 cents (1 cent increase) ... Contiguous States--paid rate--47 cents (1 cent increase) ... will receive an additional 9 cents (adjusted annually) added to the above amounts",
+        "snippetHash": "7c625889406361bca16f39209d33c4d7976e3c90d4d4db9f368b104f61c58b37",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-16/html/2026-14252.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 361",
+        "versionSha256": "57439e6b9927b9cfd56c202456b3d2d10558894c499d0df6dc838b57f28e33dc"
+      },
+      "notes": "Alaska 74/76 cents, maximum 84; Guam, Hawaii, PR, VI 59/61 cents, maximum 68. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: NSLP/SBP/SMP National Average Payments, 91 FR 43597, FR Doc. 2026-14252, published 2026-07-16."
+    },
+    {
+      "id": "drive.fact_register.nslp_rates_prior_year_contiguous_states_and_dc.us",
+      "jurisdiction": "US",
+      "program": "National School Lunch Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "NSLP rates prior year, contiguous States and DC",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": "Section 11 free $4.16, reduced $3.76; section 4 44 cents (under 60%) or 46 cents (60% or more); maximum rate 52 cents",
+      "source": {
+        "citation": "FR Doc. 2025-13879",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "free lunch--4 dollars and 16 cent (15 cents increase from the SY 2024-2025 rate) ... reduced price lunch--3 dollars and 76 cents (15 cents increase) ... Contiguous States--paid rate--44 cents (2 cents increase from the 2024-2025 rate) ... maximum rate--52 cents ... Contiguous States--paid rate--46 cents (2 cents increase)",
+        "snippetHash": "42a132034f0651c35880bd636cd1061757c0e45f9ff133a7b63bf138dba0f52e",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-24/html/2025-13879.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 362",
+        "versionSha256": "5f3474766441255574a26af0635511f61263bab863edf854fa967f1c42b536ca"
+      },
+      "notes": "Values stated in the 2025-26 notice; 2026-27 notice states the 1-cent and 15-cent increases consistently. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: NSLP/SBP/SMP National Average Payments, FR Doc. 2025-13879, published 2025-07-24."
+    },
+    {
+      "id": "drive.fact_register.afterschool_snack_payments_nslp_contiguous_states_and_dc.us",
+      "jurisdiction": "US",
+      "program": "National School Lunch Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Afterschool snack payments (NSLP), contiguous States and DC",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Free $1.30; reduced price 65 cents; paid 12 cents",
+      "source": {
+        "citation": "FR Doc. 2026-14252",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Contiguous States--free snack--1 dollar and 30 cents (4 cents increase from the SY 2025-2026) ... reduced-price snack--65 cents (2 cents increase) ... paid snack--12 cents (1 cents increase)",
+        "snippetHash": "5bea7b72222ffcb57350dc5c1d4fc1156027955ab10354a9930fe2e90d1d2b54",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-16/html/2026-14252.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 363",
+        "versionSha256": "d10cd36de3ac1b45a8e5e80d57769d88229078736908c8b9fe195e488cd24e26"
+      },
+      "notes": "Prior year: free $1.26, reduced 63 cents, paid 11 cents. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: NSLP/SBP/SMP National Average Payments, 91 FR 43597, FR Doc. 2026-14252, published 2026-07-16."
+    }
+  ]
+}

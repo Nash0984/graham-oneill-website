@@ -1,0 +1,1587 @@
+{
+  "$comment": "Cross-program enrollment rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_fed_cross_percent_of_fpl",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CROSS_ENROLLMENT: PercentOfFpl - MAGI Income as % of FPL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "percentOfFpl"
+          },
+          {
+            "op": "div",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  100,
+                  {
+                    "fact": "magiAnnualCents"
+                  }
+                ]
+              },
+              {
+                "fact": "annualFplCents"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:annualFplCents",
+        "fact:magiAnnualCents",
+        "fact:percentOfFpl"
+      ],
+      "source": {
+        "citation": "42 CFR Sec. 435.603; 42 CFR Sec. 435.1200",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(4) Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level for the applicable family size...",
+        "snippetHash": "6fcf906dc474bd2119a15391877e3f6220d564082ace47628ab79ba5bbbcf5ea",
+        "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-G/section-435.603",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 54 (fr_fed_cross_percent_of_fpl)",
+        "versionSha256": "51cad654ed4f878469b95f9f4280b5343da82a971185840dc5e3a1463d0ee821"
+      },
+      "notes": "Encodes the MAGI household income as a percentage of the federal poverty level. Derived from magiAnnualCents / annualFplCents x 100. Used as the routing pivot for Medicaid (<=138%), CHIP (<=200%), and ACA marketplace (138-400%). Statutory anchor: 42 CFR Sec. 435.603 (MAGI income methodology). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_fed_cross_magi_annual_cents",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CROSS_ENROLLMENT: MagiAnnualCents - MAGI Income in Annual Cents",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "ge",
+        "args": [
+          {
+            "fact": "magiAnnualCents"
+          },
+          0
+        ]
+      },
+      "inputs": [
+        "fact:magiAnnualCents"
+      ],
+      "source": {
+        "citation": "42 CFR Sec. 435.603(b)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) General rule. Except as provided in paragraphs (d)(2) through (d)(4) of this section, household income is the sum of the MAGI-based income, as defined in paragraph (e) of this section, of every individual included in the individual's household.",
+        "snippetHash": "15c3c8db1e90aef4e4cd27d6e1a25fb58469e88ec9b1323b5404fcb82288387b",
+        "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-G/section-435.603",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 55 (fr_fed_cross_magi_annual_cents)",
+        "versionSha256": "29a00b235289e0bbd3788520bcc0b44cb2c66839b4493a977c9272212f27f115"
+      },
+      "notes": "Bounds check ensuring MAGI annual income (in integer cents) is non-negative. Prevents division-by-zero and negative-income anomalies in the routing computation. Statutory anchor: 42 CFR Sec. 435.603(b) (MAGI computation rules). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_fed_cross_household_size",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CROSS_ENROLLMENT: HouseholdSize - MAGI Household Member Count",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "ge",
+        "args": [
+          {
+            "fact": "householdSize"
+          },
+          1
+        ]
+      },
+      "inputs": [
+        "fact:householdSize"
+      ],
+      "source": {
+        "citation": "42 CFR Sec. 435.603(f)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) Basic rule for taxpayers not claimed as a tax dependent. In the case of an individual who expects to file a tax return for the taxable year in which an initial determination or renewal of eligibility is being made, and who does not expect to be claimed as a tax dependent by another taxpayer, the household consists of the taxpayer and, subject to paragraph (f)(5) of this section, all persons whom such individual expects to claim as a tax dependent.",
+        "snippetHash": "e57f0d8052892bfbb7bb049ec5e8324c172ca6781e50fa084080cea58f517d0a",
+        "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-G/section-435.603",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 56 (fr_fed_cross_household_size)",
+        "versionSha256": "b02de656fa52f78b9fe203a1dfae5b3274853bd7a0293935eb95f8d8c9c171ba"
+      },
+      "notes": "Bounds check ensuring the MAGI household size is at least 1. Household size determines the FPL table row used for all percentage computations. Statutory anchor: 42 CFR Sec. 435.603(f) (MAGI household composition rules). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_fed_cross_children_under_19",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CROSS_ENROLLMENT: ChildrenUnder19 - CHIP-Eligible Household Members",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "ge",
+        "args": [
+          {
+            "fact": "childrenUnder19"
+          },
+          0
+        ]
+      },
+      "inputs": [
+        "fact:childrenUnder19"
+      ],
+      "source": {
+        "citation": "42 U.S.C. Sec. 1397bb(b)(1)(A)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) Child The term \"child\" means an individual under 19 years of age.",
+        "snippetHash": "2db5f96a98d5609a8fe61890170703a9ded22dc7b99bcf26c5febc696f91dcbd",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXXI-sec1397jj.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 57 (fr_fed_cross_children_under_19)",
+        "versionSha256": "ebc89194c3c89a1cdcb4d3e33e1f5190fda175316ee2459a4ca25a636ec7a341"
+      },
+      "notes": "Bounds check ensuring the count of children under age 19 in the MAGI household is non-negative. CHIP referral is triggered only when childrenUnder19 >= 1. Statutory anchor: 42 U.S.C. Sec. 1397bb(b)(1)(A) (CHIP eligible-child definition: under 19). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_fed_cross_chip_fpl_threshold",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CROSS_ENROLLMENT: ChipFplThresholdPct - CHIP Income Ceiling (200% FPL)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "chipFplThresholdPct"
+          },
+          200
+        ]
+      },
+      "inputs": [
+        "fact:chipFplThresholdPct"
+      ],
+      "source": {
+        "citation": "42 U.S.C. Sec. 1397bb(b)(1)(B)(i)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(i) Has a household income, as determined in accordance with Sec. 457.315 of this subpart, at or below 200 percent of the Federal poverty level for a family of the size involved;",
+        "snippetHash": "34e9bb7d5ed0e2eae7c53fafb67abb9b50de1364539bd610d88fdad1033c7a37",
+        "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-D/part-457/subpart-C/section-457.310",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 58 (fr_fed_cross_chip_fpl_threshold)",
+        "versionSha256": "cd261d01b402475ae02691de24a32e97620d25360dac237c5149785e7b600c12"
+      },
+      "notes": "Federal floor CHIP FPL threshold constant: 200%. States may adopt higher thresholds; this encodes the statutory minimum. A household with percentOfFpl <= 200 and childrenUnder19 >= 1 must be referred to CHIP. Statutory anchor: 42 U.S.C. Sec. 1397bb(b)(1)(B)(i) (minimum CHIP income level). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_fed_cross_marketplace_min_pct",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CROSS_ENROLLMENT: MarketplaceMinPct - ACA Marketplace Floor (138% FPL)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "marketplaceMinPct"
+          },
+          138
+        ]
+      },
+      "inputs": [
+        "fact:marketplaceMinPct"
+      ],
+      "source": {
+        "citation": "26 U.S.C. Sec. 36B(c)(1)(A)(ii)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec36B.htm"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 59 (fr_fed_cross_marketplace_min_pct)",
+        "versionSha256": "fd19e03ce2c47145263325919411b876ff3d8b09d1000579b6c6ae720e800de5"
+      },
+      "notes": "Federal ACA marketplace minimum income threshold constant: 138% FPL. Adults with percentOfFpl >= 138 in ACA expansion states are ineligible for Medicaid and may qualify for marketplace premium tax credits if also <= 400% FPL. Statutory anchor: 26 U.S.C. Sec. 36B(c)(1)(A)(ii) (minimum income for APTC). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Statutory PTC lower bound is 100% FPL (36B(c)(1)(A)). Quote: \"The term \"applicable taxpayer\" means, with respect to any taxable year, a taxpayer whose household income for the taxable year equals or exceeds 100 percent but does not exceed 400 percent of an amount equal to the poverty line for a family of the size involved.\" (https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec36B.htm). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "fr_fed_cross_marketplace_max_pct",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CROSS_ENROLLMENT: MarketplaceMaxPct - ACA Marketplace Ceiling (400% FPL)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "marketplaceMaxPct"
+          },
+          400
+        ]
+      },
+      "inputs": [
+        "fact:marketplaceMaxPct"
+      ],
+      "source": {
+        "citation": "26 U.S.C. Sec. 36B(b)(3)(A)(i)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The term \"applicable taxpayer\" means, with respect to any taxable year, a taxpayer whose household income for the taxable year equals or exceeds 100 percent but does not exceed 400 percent of an amount equal to the poverty line for a family of the size involved.",
+        "snippetHash": "8aef3a0a0ae2e83b02513bc168ed740aa4bcd629d279525808176703bdfbea23",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec36B.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 60 (fr_fed_cross_marketplace_max_pct)",
+        "versionSha256": "86806acbffb8e16aee955185d421b0d0379119b6e162a73f0f57bbab25844742"
+      },
+      "notes": "Federal ACA marketplace maximum income threshold constant: 400% FPL. Adults with percentOfFpl > 400 lose eligibility for premium tax credits (though ARPA temporarily removed the cap through 2025; this encodes the statutory default). Statutory anchor: 26 U.S.C. Sec. 36B(b)(3)(A)(i) (applicable percentage table ceiling). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_fed_cross_chip_eligible",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CROSS_ENROLLMENT: ChipEligible - CHIP Routing Decision",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "chipEligible"
+          },
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "ge",
+                "args": [
+                  {
+                    "fact": "childrenUnder19"
+                  },
+                  1
+                ]
+              },
+              {
+                "op": "le",
+                "args": [
+                  {
+                    "fact": "percentOfFpl"
+                  },
+                  {
+                    "fact": "chipFplThresholdPct"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:childrenUnder19",
+        "fact:chipEligible",
+        "fact:chipFplThresholdPct",
+        "fact:percentOfFpl"
+      ],
+      "source": {
+        "citation": "42 U.S.C. Sec. 1397bb; 42 CFR Sec. 435.1200",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(i) Has a household income, as determined in accordance with Sec. 457.315 of this subpart, at or below 200 percent of the Federal poverty level for a family of the size involved;",
+        "snippetHash": "34e9bb7d5ed0e2eae7c53fafb67abb9b50de1364539bd610d88fdad1033c7a37",
+        "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-D/part-457/subpart-C/section-457.310",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 61 (fr_fed_cross_chip_eligible)",
+        "versionSha256": "c08d5a78dd7050fab7bf3d883e26382c71fbb4000241677e6dd4acfd73e8193b"
+      },
+      "notes": "Encodes the CHIP referral routing decision: a household is CHIP-eligible when it contains at least one child under 19 AND household income is at or below 200% FPL. Satisfying this predicate creates an affirmative referral duty under 42 CFR Sec. 435.1200. Statutory anchor: 42 U.S.C. Sec. 1397bb; 42 CFR Sec. 435.1200 (no-wrong-door mandate). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_fed_cross_marketplace_eligible",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CROSS_ENROLLMENT: MarketplaceEligible - ACA Marketplace Routing Decision",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "marketplaceEligible"
+          },
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "ge",
+                "args": [
+                  {
+                    "fact": "percentOfFpl"
+                  },
+                  {
+                    "fact": "marketplaceMinPct"
+                  }
+                ]
+              },
+              {
+                "op": "le",
+                "args": [
+                  {
+                    "fact": "percentOfFpl"
+                  },
+                  {
+                    "fact": "marketplaceMaxPct"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:marketplaceEligible",
+        "fact:marketplaceMaxPct",
+        "fact:marketplaceMinPct",
+        "fact:percentOfFpl"
+      ],
+      "source": {
+        "citation": "26 U.S.C. Sec. 36B; 42 CFR Sec. 435.1200",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec36B.htm"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 62 (fr_fed_cross_marketplace_eligible)",
+        "versionSha256": "3852d26d96f6cf3e048c59a88b5de938352d43c64834e21f007587e2e634fe69"
+      },
+      "notes": "Encodes the ACA marketplace referral routing decision: a household is marketplace-eligible when income falls between 138% and 400% FPL (inclusive). Satisfying this predicate creates an affirmative referral duty under 42 CFR Sec. 435.1200. Statutory anchor: 26 U.S.C. Sec. 36B; 42 CFR Sec. 435.1200 (no-wrong-door mandate). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 36B applicable taxpayer band is 100% to 400% FPL. Quote: \"The term \"applicable taxpayer\" means, with respect to any taxable year, a taxpayer whose household income for the taxable year equals or exceeds 100 percent but does not exceed 400 percent of an amount equal to the poverty line for a family of the size involved.\" (https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec36B.htm). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "fr_fed_cross_chip_percent_of_fpl",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CROSS_ENROLLMENT_CHIP: PercentOfFpl - MAGI Income as % of FPL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "ge",
+        "args": [
+          {
+            "fact": "percentOfFpl"
+          },
+          0
+        ]
+      },
+      "inputs": [
+        "fact:percentOfFpl"
+      ],
+      "source": {
+        "citation": "42 U.S.C. Sec. 1397bb(b)(1)(B)(i); 42 CFR Sec. 435.1200",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(i) Has a household income, as determined in accordance with Sec. 457.315 of this subpart, at or below 200 percent of the Federal poverty level for a family of the size involved;",
+        "snippetHash": "34e9bb7d5ed0e2eae7c53fafb67abb9b50de1364539bd610d88fdad1033c7a37",
+        "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-D/part-457/subpart-C/section-457.310",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 63 (fr_fed_cross_chip_percent_of_fpl)",
+        "versionSha256": "6666e97c5d7114304c0d7fcdbf90678e2b4526d53eab6d3d52c10e1aaaa3ca78"
+      },
+      "notes": "CHIP boundary: MAGI household income expressed as a percentage of FPL. The routing decision gates on percentOfFpl <= 200 (CHIP income ceiling). Statutory anchor: 42 U.S.C. Sec. 1397bb(b)(1)(B)(i). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_fed_cross_chip_children_under_19",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CROSS_ENROLLMENT_CHIP: ChildrenUnder19 - CHIP-Eligible Household Members",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "ge",
+        "args": [
+          {
+            "fact": "childrenUnder19"
+          },
+          0
+        ]
+      },
+      "inputs": [
+        "fact:childrenUnder19"
+      ],
+      "source": {
+        "citation": "42 U.S.C. Sec. 1397bb(b)(1)(A)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Child means an individual under the age of 19 including the period from conception to birth.",
+        "snippetHash": "7d03bece87bea21730b763e4bca93bec7a08424d343dc9fa576386b906d62241",
+        "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-D/part-457/subpart-A/section-457.10",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 64 (fr_fed_cross_chip_children_under_19)",
+        "versionSha256": "cee1f388e5bb8e98d81bc26993acab866aaac9e824446419d2ddc22bd67c13b1"
+      },
+      "notes": "CHIP boundary: count of household members who are children under age 19 and therefore potentially CHIP-eligible. A non-zero count is a necessary condition for CHIP referral. Statutory anchor: 42 U.S.C. Sec. 1397bb(b)(1)(A) (Title XXI eligibility - children <19). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_fed_cross_aca_percent_of_fpl",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "CROSS_ENROLLMENT_ACA: PercentOfFpl - MAGI Income as % of FPL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "ge",
+        "args": [
+          {
+            "fact": "percentOfFpl"
+          },
+          0
+        ]
+      },
+      "inputs": [
+        "fact:percentOfFpl"
+      ],
+      "source": {
+        "citation": "26 U.S.C. Sec. 36B(c)(1)(A)(ii); 26 U.S.C. Sec. 36B(b)(3)(A)(i)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The term \"applicable taxpayer\" means, with respect to any taxable year, a taxpayer whose household income for the taxable year equals or exceeds 100 percent but does not exceed 400 percent of an amount equal to the poverty line for a family of the size involved.",
+        "snippetHash": "8aef3a0a0ae2e83b02513bc168ed740aa4bcd629d279525808176703bdfbea23",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec36B.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 65 (fr_fed_cross_aca_percent_of_fpl)",
+        "versionSha256": "d401b38987e70d77cbac1a593966289ab532a9860ce4443987f63b5828dd24a3"
+      },
+      "notes": "ACA Marketplace boundary: MAGI household income as a percentage of FPL. The routing decision gates on 138% < percentOfFpl <= 400% (PTC band per 26 U.S.C. Sec. 36B). Statutory anchor: 26 U.S.C. Sec. 36B(c)(1)(A)(ii) (lower bound); 26 U.S.C. Sec. 36B(b)(3)(A)(i) (upper bound). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.chip_referred.pct_fpl.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "Cross-enrollment trigger chip_referred: percentOfFpl",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 195.4,
+      "source": {
+        "citation": "42 U.S.C. Sec. 1397bb - CHIP federal income floor (200% FPL for children under 19)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 2, column percentOfFpl",
+        "versionSha256": "750184d8555c212128fbb20194e31e21fc54a56c587de33c824d7f99b7c6efa3"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.chip_referred.chip_eligible.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cross-enrollment trigger chip_referred: chipEligible",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": true,
+      "source": {
+        "citation": "42 U.S.C. Sec. 1397bb - CHIP federal income floor (200% FPL for children under 19)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 2, column chipEligible",
+        "versionSha256": "750184d8555c212128fbb20194e31e21fc54a56c587de33c824d7f99b7c6efa3"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers, row 7, column chipEligible."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.chip_referred.marketplace_eligible.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cross-enrollment trigger chip_referred: marketplaceEligible",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": false,
+      "source": {
+        "citation": "42 U.S.C. Sec. 1397bb - CHIP federal income floor (200% FPL for children under 19)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 2, column marketplaceEligible",
+        "versionSha256": "750184d8555c212128fbb20194e31e21fc54a56c587de33c824d7f99b7c6efa3"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers, row 7, column marketplaceEligible."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.chip_referred.programs_to_screen.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Cross-enrollment trigger chip_referred: programsToScreen",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "wic; liheap; ccdf",
+      "source": {
+        "citation": "42 U.S.C. Sec. 1397bb - CHIP federal income floor (200% FPL for children under 19)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 2, column programsToScreen",
+        "versionSha256": "750184d8555c212128fbb20194e31e21fc54a56c587de33c824d7f99b7c6efa3"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.marketplace_referred.pct_fpl.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "Cross-enrollment trigger marketplace_referred: percentOfFpl",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 245,
+      "source": {
+        "citation": "45 CFR Sec. 155.302(b) - Exchange referral pathway for Medicaid-ineligible applicants",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 3, column percentOfFpl",
+        "versionSha256": "e4420bff8b425233ea1f30a5c24863c132855928b4a3bcf9e80122e021d3ed0d"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.marketplace_referred.chip_eligible.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cross-enrollment trigger marketplace_referred: chipEligible",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": false,
+      "source": {
+        "citation": "45 CFR Sec. 155.302(b) - Exchange referral pathway for Medicaid-ineligible applicants",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 3, column chipEligible",
+        "versionSha256": "e4420bff8b425233ea1f30a5c24863c132855928b4a3bcf9e80122e021d3ed0d"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers, row 8, column chipEligible."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.marketplace_referred.marketplace_eligible.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cross-enrollment trigger marketplace_referred: marketplaceEligible",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": true,
+      "source": {
+        "citation": "45 CFR Sec. 155.302(b) - Exchange referral pathway for Medicaid-ineligible applicants",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 3, column marketplaceEligible",
+        "versionSha256": "e4420bff8b425233ea1f30a5c24863c132855928b4a3bcf9e80122e021d3ed0d"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers, row 8, column marketplaceEligible."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.marketplace_referred.programs_to_screen.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Cross-enrollment trigger marketplace_referred: programsToScreen",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "medicaid; snap; liheap",
+      "source": {
+        "citation": "45 CFR Sec. 155.302(b) - Exchange referral pathway for Medicaid-ineligible applicants",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 3, column programsToScreen",
+        "versionSha256": "e4420bff8b425233ea1f30a5c24863c132855928b4a3bcf9e80122e021d3ed0d"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.both_referred.pct_fpl.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "Cross-enrollment trigger both_referred: percentOfFpl",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 178.2,
+      "source": {
+        "citation": "42 U.S.C. Sec. 18083 - Streamlined enrollment: no new application form required",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 4, column percentOfFpl",
+        "versionSha256": "017079b1969a57612ee80231ab6d2ee0b2545a9a6411855dec9d9974b904ddcc"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.both_referred.chip_eligible.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cross-enrollment trigger both_referred: chipEligible",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": true,
+      "source": {
+        "citation": "42 U.S.C. Sec. 18083 - Streamlined enrollment: no new application form required",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 4, column chipEligible",
+        "versionSha256": "017079b1969a57612ee80231ab6d2ee0b2545a9a6411855dec9d9974b904ddcc"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.both_referred.marketplace_eligible.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cross-enrollment trigger both_referred: marketplaceEligible",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": true,
+      "source": {
+        "citation": "42 U.S.C. Sec. 18083 - Streamlined enrollment: no new application form required",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 4, column marketplaceEligible",
+        "versionSha256": "017079b1969a57612ee80231ab6d2ee0b2545a9a6411855dec9d9974b904ddcc"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.both_referred.programs_to_screen.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Cross-enrollment trigger both_referred: programsToScreen",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "medicaid; wic; ccdf; tanf",
+      "source": {
+        "citation": "42 U.S.C. Sec. 18083 - Streamlined enrollment: no new application form required",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 4, column programsToScreen",
+        "versionSha256": "017079b1969a57612ee80231ab6d2ee0b2545a9a6411855dec9d9974b904ddcc"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.not_applicable.pct_fpl.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "Cross-enrollment trigger not_applicable: percentOfFpl",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 420,
+      "source": {
+        "citation": "42 CFR Sec. 435.1200 - No wrong door: agencies must screen for adjacent programs",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 5, column percentOfFpl",
+        "versionSha256": "518a75f9a65eaabfc5b5fa4fe933fce224e177ec694ae25cd8504f9094a2edc3"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.not_applicable.chip_eligible.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cross-enrollment trigger not_applicable: chipEligible",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": false,
+      "source": {
+        "citation": "42 CFR Sec. 435.1200 - No wrong door: agencies must screen for adjacent programs",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 5, column chipEligible",
+        "versionSha256": "518a75f9a65eaabfc5b5fa4fe933fce224e177ec694ae25cd8504f9094a2edc3"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.not_applicable.marketplace_eligible.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cross-enrollment trigger not_applicable: marketplaceEligible",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": false,
+      "source": {
+        "citation": "42 CFR Sec. 435.1200 - No wrong door: agencies must screen for adjacent programs",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 5, column marketplaceEligible",
+        "versionSha256": "518a75f9a65eaabfc5b5fa4fe933fce224e177ec694ae25cd8504f9094a2edc3"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.not_applicable.programs_to_screen.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Cross-enrollment trigger not_applicable: programsToScreen",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "tanf; liheap",
+      "source": {
+        "citation": "42 CFR Sec. 435.1200 - No wrong door: agencies must screen for adjacent programs",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 5, column programsToScreen",
+        "versionSha256": "518a75f9a65eaabfc5b5fa4fe933fce224e177ec694ae25cd8504f9094a2edc3"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.pending.pct_fpl.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "Cross-enrollment trigger pending: percentOfFpl",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 138.6,
+      "source": {
+        "citation": "42 U.S.C. Sec. 18083 - Streamlined enrollment",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 6, column percentOfFpl",
+        "versionSha256": "2183d2a0406f9d93f0e04b8c2c654556d33992f151bea5439006104d2c64308c"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.pending.chip_eligible.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cross-enrollment trigger pending: chipEligible",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": true,
+      "source": {
+        "citation": "42 U.S.C. Sec. 18083 - Streamlined enrollment",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 6, column chipEligible",
+        "versionSha256": "2183d2a0406f9d93f0e04b8c2c654556d33992f151bea5439006104d2c64308c"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.pending.marketplace_eligible.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "Cross-enrollment trigger pending: marketplaceEligible",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": false,
+      "source": {
+        "citation": "42 U.S.C. Sec. 18083 - Streamlined enrollment",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 6, column marketplaceEligible",
+        "versionSha256": "2183d2a0406f9d93f0e04b8c2c654556d33992f151bea5439006104d2c64308c"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.pending.programs_to_screen.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Cross-enrollment trigger pending: programsToScreen",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "snap; wic; liheap; section8",
+      "source": {
+        "citation": "42 U.S.C. Sec. 18083 - Streamlined enrollment",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 6, column programsToScreen",
+        "versionSha256": "2183d2a0406f9d93f0e04b8c2c654556d33992f151bea5439006104d2c64308c"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.chip_referred.pct_fpl.us.v2",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "Cross-enrollment trigger chip_referred: percentOfFpl",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 188,
+      "source": {
+        "citation": "42 U.S.C. Sec. 1397bb - CHIP categorical eligibility via SNAP receipt",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 7, column percentOfFpl",
+        "versionSha256": "18e281135b156b6525a07564df22fc35111f913d24d00f8cd9ae9d05f7a5a83f"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.chip_referred.programs_to_screen.us.v2",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Cross-enrollment trigger chip_referred: programsToScreen",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "wic; ccdf",
+      "source": {
+        "citation": "42 U.S.C. Sec. 1397bb - CHIP categorical eligibility via SNAP receipt",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 7, column programsToScreen",
+        "versionSha256": "18e281135b156b6525a07564df22fc35111f913d24d00f8cd9ae9d05f7a5a83f"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.marketplace_referred.pct_fpl.us.v2",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "Cross-enrollment trigger marketplace_referred: percentOfFpl",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 310,
+      "source": {
+        "citation": "45 CFR Sec. 155.302(b) - Exchange referral pathway; APTCs available between 100-400% FPL",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 8, column percentOfFpl",
+        "versionSha256": "e8cd2c6d367f5afd7f2db1b12363f65b86d00e4b33a0816f2f8d5d706653ed75"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.cross_enrollment_triggers.marketplace_referred.programs_to_screen.us.v2",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Cross-enrollment trigger marketplace_referred: programsToScreen",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "medicaid; snap; section8",
+      "source": {
+        "citation": "45 CFR Sec. 155.302(b) - Exchange referral pathway; APTCs available between 100-400% FPL",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Cross Enrollment Triggers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_cross_enrollment_triggers",
+        "locator": "row 8, column programsToScreen",
+        "versionSha256": "e8cd2c6d367f5afd7f2db1b12363f65b86d00e4b33a0816f2f8d5d706653ed75"
+      },
+      "notes": "Workbook source file: seedCrossEnrollmentTriggers.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "drive.fact_register.cap_trigger_thresholds_by_program.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CAP trigger thresholds by program",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "SNAP: PER>=6.0% (7 CFR 275.16, $10k/case sanction) | Medicaid/CHIP: >3% eligibility error rate (CMS recoupment, SSA S1903(u)) | TANF: WPR below 50%/90% (45 CFR 261.50, penalty up to 5% of TANF grant) | LIHEAP: LPIWG targets, no statutory penalty threshold",
+      "source": {
+        "citation": "7 CFR 275.16; SSA S1903(u); 45 CFR 261.50",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-7/section-275.16"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 13",
+        "versionSha256": "7cb4d1170a0d3773be32a5f760dd8c5bb01a7833e8378ad7cebcde687bb41780"
+      },
+      "notes": "First place all four programs' CAP triggers compared side by side Kind of fact in the source: not_FY_specific (fixed regulatory thresholds, not COLA-indexed). Source document: PROGRAM_QC_GUIDE.md (Drive). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 7 CFR 275.16 sets corrective action at PER of 6 percent or greater and names no $10k per-case sanction; 45 CFR 261.50 TANF penalty is 5 percent base, rising 2 points per consecutive year, capped at 21 percent of adjusted SFAG (not \"up to 5%\").. Quote: \"(b) ... (1) Result from a payment error rate of 6 percent or greater ... || 45 CFR 261.50: (b)(1) If there was no penalty for the preceding fiscal year, the base penalty for the current fiscal year is five percent of the adjusted SFAG. (2) For each consecutive year that the State is subject to a pen\" (https://www.ecfr.gov/current/title-7/section-275.16). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "drive.fact_register.2025_federal_poverty_guidelines_full_table_multiple_program_thresholds.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "2025 Federal Poverty Guidelines - full table, multiple program thresholds",
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "value": "HH1: $15,650/yr ($1,304/mo) | HH2: $21,150 | HH3: $26,650 | HH4: $32,150 | HH5: $37,650 | HH6: $43,150 | HH7: $48,650 | HH8: $54,150 | +$5,500/additional. Percentage columns: 100/130/138/150/175/200/317%",
+      "source": {
+        "citation": "42 USC 9902(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2025 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 $15,650 2 21,150 3 26,650 4 32,150 5 37,650 6 43,150 7 48,650 8 54,150 ... For families/households with more than 8 persons, add $5,500 for each additional person.",
+        "snippetHash": "878e8bfe06b2db9cad6d7525ac25d5f26b0928550ba0cf3498315d6e995ef77f",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 19",
+        "versionSha256": "899571cfa11cc3c329fbb0ca631b5262789631483f63ebe4cb278aaa549d64ed"
+      },
+      "notes": "48 contiguous states table only - AK/HI have separate higher tables not captured Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: POLICY_CODEX.md v9.0.0 (Drive)."
+    },
+    {
+      "id": "drive.fact_register.public_charge_final_rule_effective_date.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Public charge final rule effective date",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "2026-09-18",
+      "source": {
+        "citation": "91 FR 45324",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "DATES: The final rule is effective on September 18, 2026. This rule applies to applications for admission made on or after September 18, 2026 or applications for adjustment of status postmarked or electronically submitted on or after September 18, 2026. Receipt of means-tested public benefits before September 18, 2026 will be considered consistently with the 2022 Final Rule.",
+        "snippetHash": "93a7bee9a03c7232acd0912ed8512ef63aaed32ef22c188d84362011207a3fbd",
+        "url": "https://www.federalregister.gov/documents/2026/07/20/2026-14539/public-charge-ground-of-inadmissibility",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 321",
+        "versionSha256": "f4ce8c5c99e3f098bb0554a3896b70815fee6e30e494af6273395ab2cccd1e28"
+      },
+      "notes": "Applies to admission and adjustment applications on or after that date; earlier benefit receipt judged under 2022 rule. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Federal Register 2026-14539."
+    },
+    {
+      "id": "drive.fact_register.doj_order_withdrawal_effective_date.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "DOJ order withdrawal effective date",
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "value": "2025-08-15",
+      "source": {
+        "citation": "90 FR 32023",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "This Order withdraws the Attorney General's January 5, 2001, order issued pursuant to PRWORA. DATES: The effective date of this Order is August 15, 2025.",
+        "snippetHash": "2f96cfbf1c63b479845225894eac9e3a0a19b01d78187dfd9bcc00c15e66fb59",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-16/html/2025-13318.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 324",
+        "versionSha256": "8ab27a77e211eba43243e5f95bcf8d655afdefebd3544572a62c1579ea71da35"
+      },
+      "notes": "Withdraws the Jan 5, 2001 Attorney General order. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Federal Register 2025-13318."
+    },
+    {
+      "id": "drive.snap_medicaid_master_register.cap_trigger_thresholds_by_program.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CAP trigger thresholds by program",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": "SNAP: PER>=6.0% (7 CFR 275.16, $10k/case sanction) | Medicaid/CHIP: >3% eligibility error rate (CMS recoupment, SSA S1903(u)) | TANF: WPR below 50%/90% (45 CFR 261.50, penalty up to 5% of TANF grant) | LIHEAP: LPIWG targets, no statutory penalty threshold",
+      "source": {
+        "citation": "7 CFR 275.16; SSA S1903(u); 45 CFR 261.50",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) Result from a payment error rate of 6 percent or greater ... | 45 CFR 261.50(b)(1): If there was no penalty for the preceding fiscal year, the base penalty for the current fiscal year is five percent of the adjusted SFAG.",
+        "snippetHash": "f86529f397284e4e5244f2d1845a50b2c89c60ac4a95a62ffaef15506a310e5f",
+        "url": "https://www.ecfr.gov/current/title-7/section-275.16",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "SNAP_Medicaid_Master_Register, sheet facts",
+        "sourceId": "snap_medicaid_master_register_sheet_facts",
+        "locator": "row 14",
+        "versionSha256": "7cb4d1170a0d3773be32a5f760dd8c5bb01a7833e8378ad7cebcde687bb41780"
+      },
+      "notes": "First place all four programs' CAP triggers compared side by side Kind of fact in the source: not_FY_specific (fixed regulatory thresholds, not COLA-indexed). Source document: PROGRAM_QC_GUIDE.md (Drive). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "drive.snap_medicaid_master_register.2025_federal_poverty_guidelines_full_table_multiple_program_thre",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "2025 Federal Poverty Guidelines - full table, multiple program thresholds",
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "value": "HH1: $15,650/yr ($1,304/mo) | HH2: $21,150 | HH3: $26,650 | HH4: $32,150 | HH5: $37,650 | HH6: $43,150 | HH7: $48,650 | HH8: $54,150 | +$5,500/additional. Percentage columns: 100/130/138/150/175/200/317%",
+      "source": {
+        "citation": "42 USC 9902(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Persons in family or household | January 2025 poverty guidelines | 1 | $15,650 | 2 | $21,150 | 3 | $26,650 | 4 | $32,150 | 5 | $37,650 | 6 | $43,150 | 7 | $48,650 | 8 | $54,150",
+        "snippetHash": "1732affbd9ff17ff13195cda0a1117f61f0cb7d35cf189da24c4f2ca2985882e",
+        "url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/prior-hhs-poverty-guidelines-federal-register-references/2025-poverty-guidelines-computations",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "SNAP_Medicaid_Master_Register, sheet facts",
+        "sourceId": "snap_medicaid_master_register_sheet_facts",
+        "locator": "row 18",
+        "versionSha256": "8f62debe9a55c591a8b5dffabc31975fe7936209c0d3694222fb3e02627f6865"
+      },
+      "notes": "48 contiguous states table only - AK/HI have separate higher tables not captured Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: POLICY_CODEX.md v9.0.0 (Drive)."
+    },
+    {
+      "id": "drive.parameters_json.flsa_minimum_wage_hourly.us",
+      "jurisdiction": "US",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Federal minimum wage (Fair Labor Standards Act)",
+      "effective": {
+        "from": "2009-07-24"
+      },
+      "value": 725,
+      "source": {
+        "citation": "29 U.S.C. 206(a)(1)(C)",
+        "tier": 0,
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap8-sec206.htm",
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) except as otherwise provided in this section, not less than - ... (C) $7.25 an hour, beginning 24 months after that 60th day;",
+        "snippetHash": "1c88bc4507ace4d8885dbe7bc7b0dfd4aa4a8503fab109f52f5d62e16e8d4648",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "parameters.json",
+        "sourceId": "parameters_json",
+        "locator": "entry 1 (flsa.minimum_wage_hourly), record 1",
+        "versionSha256": "3a1b5492caf221b974b50ec18164bb4b7168756cde806c8953d55c695e3571df"
+      },
+      "notes": "Unit in the source: USD_per_hour. Verification status in the source: verified."
+    },
+    {
+      "id": "drive.parameters_json.flsa_minimum_wage_hourly.dc",
+      "jurisdiction": "DC",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Federal minimum wage (Fair Labor Standards Act)",
+      "effective": {
+        "from": "2009-07-24"
+      },
+      "value": 725,
+      "source": {
+        "citation": "29 U.S.C. 206(a)(1)(C)",
+        "tier": 0,
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap8-sec206.htm",
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) except as otherwise provided in this section, not less than - ... (C) $7.25 an hour, beginning 24 months after that 60th day;",
+        "snippetHash": "1c88bc4507ace4d8885dbe7bc7b0dfd4aa4a8503fab109f52f5d62e16e8d4648",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "parameters.json",
+        "sourceId": "parameters_json",
+        "locator": "entry 1 (flsa.minimum_wage_hourly), record 1",
+        "versionSha256": "3a1b5492caf221b974b50ec18164bb4b7168756cde806c8953d55c695e3571df"
+      },
+      "notes": "Unit in the source: USD_per_hour. Verification status in the source: verified."
+    },
+    {
+      "id": "drive.parameters_json.flsa_minimum_wage_hourly.ca",
+      "jurisdiction": "CA",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Federal minimum wage (Fair Labor Standards Act)",
+      "effective": {
+        "from": "2009-07-24"
+      },
+      "value": 725,
+      "source": {
+        "citation": "29 U.S.C. 206(a)(1)(C)",
+        "tier": 0,
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap8-sec206.htm",
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) except as otherwise provided in this section, not less than - ... (C) $7.25 an hour, beginning 24 months after that 60th day;",
+        "snippetHash": "1c88bc4507ace4d8885dbe7bc7b0dfd4aa4a8503fab109f52f5d62e16e8d4648",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "parameters.json",
+        "sourceId": "parameters_json",
+        "locator": "entry 1 (flsa.minimum_wage_hourly), record 1",
+        "versionSha256": "3a1b5492caf221b974b50ec18164bb4b7168756cde806c8953d55c695e3571df"
+      },
+      "notes": "Unit in the source: USD_per_hour. Verification status in the source: verified."
+    },
+    {
+      "id": "drive.parameters_json.flsa_minimum_wage_hourly.mi",
+      "jurisdiction": "MI",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Federal minimum wage (Fair Labor Standards Act)",
+      "effective": {
+        "from": "2009-07-24"
+      },
+      "value": 725,
+      "source": {
+        "citation": "29 U.S.C. 206(a)(1)(C)",
+        "tier": 0,
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap8-sec206.htm",
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) except as otherwise provided in this section, not less than - ... (C) $7.25 an hour, beginning 24 months after that 60th day;",
+        "snippetHash": "1c88bc4507ace4d8885dbe7bc7b0dfd4aa4a8503fab109f52f5d62e16e8d4648",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "parameters.json",
+        "sourceId": "parameters_json",
+        "locator": "entry 1 (flsa.minimum_wage_hourly), record 1",
+        "versionSha256": "3a1b5492caf221b974b50ec18164bb4b7168756cde806c8953d55c695e3571df"
+      },
+      "notes": "Unit in the source: USD_per_hour. Verification status in the source: verified."
+    },
+    {
+      "id": "drive.parameters_json.flsa_minimum_wage_hourly.pa",
+      "jurisdiction": "PA",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Federal minimum wage (Fair Labor Standards Act)",
+      "effective": {
+        "from": "2009-07-24"
+      },
+      "value": 725,
+      "source": {
+        "citation": "29 U.S.C. 206(a)(1)(C)",
+        "tier": 0,
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap8-sec206.htm",
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) except as otherwise provided in this section, not less than - ... (C) $7.25 an hour, beginning 24 months after that 60th day;",
+        "snippetHash": "1c88bc4507ace4d8885dbe7bc7b0dfd4aa4a8503fab109f52f5d62e16e8d4648",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "parameters.json",
+        "sourceId": "parameters_json",
+        "locator": "entry 1 (flsa.minimum_wage_hourly), record 1",
+        "versionSha256": "3a1b5492caf221b974b50ec18164bb4b7168756cde806c8953d55c695e3571df"
+      },
+      "notes": "Unit in the source: USD_per_hour. Verification status in the source: verified."
+    },
+    {
+      "id": "drive.parameters_json.flsa_minimum_wage_hourly.ut",
+      "jurisdiction": "UT",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Federal minimum wage (Fair Labor Standards Act)",
+      "effective": {
+        "from": "2009-07-24"
+      },
+      "value": 725,
+      "source": {
+        "citation": "29 U.S.C. 206(a)(1)(C)",
+        "tier": 0,
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap8-sec206.htm",
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) except as otherwise provided in this section, not less than - ... (C) $7.25 an hour, beginning 24 months after that 60th day;",
+        "snippetHash": "1c88bc4507ace4d8885dbe7bc7b0dfd4aa4a8503fab109f52f5d62e16e8d4648",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "parameters.json",
+        "sourceId": "parameters_json",
+        "locator": "entry 1 (flsa.minimum_wage_hourly), record 1",
+        "versionSha256": "3a1b5492caf221b974b50ec18164bb4b7168756cde806c8953d55c695e3571df"
+      },
+      "notes": "Unit in the source: USD_per_hour. Verification status in the source: verified."
+    },
+    {
+      "id": "drive.parameters_json.flsa_minimum_wage_hourly.va",
+      "jurisdiction": "VA",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Federal minimum wage (Fair Labor Standards Act)",
+      "effective": {
+        "from": "2009-07-24"
+      },
+      "value": 725,
+      "source": {
+        "citation": "29 U.S.C. 206(a)(1)(C)",
+        "tier": 0,
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap8-sec206.htm",
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) except as otherwise provided in this section, not less than - ... (C) $7.25 an hour, beginning 24 months after that 60th day;",
+        "snippetHash": "1c88bc4507ace4d8885dbe7bc7b0dfd4aa4a8503fab109f52f5d62e16e8d4648",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "parameters.json",
+        "sourceId": "parameters_json",
+        "locator": "entry 1 (flsa.minimum_wage_hourly), record 1",
+        "versionSha256": "3a1b5492caf221b974b50ec18164bb4b7168756cde806c8953d55c695e3571df"
+      },
+      "notes": "Unit in the source: USD_per_hour. Verification status in the source: verified."
+    },
+    {
+      "id": "drive.parameters_json.flsa_minimum_wage_hourly.ak",
+      "jurisdiction": "AK",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Federal minimum wage (Fair Labor Standards Act)",
+      "effective": {
+        "from": "2009-07-24"
+      },
+      "value": 725,
+      "source": {
+        "citation": "29 U.S.C. 206(a)(1)(C)",
+        "tier": 0,
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap8-sec206.htm",
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) except as otherwise provided in this section, not less than - ... (C) $7.25 an hour, beginning 24 months after that 60th day;",
+        "snippetHash": "1c88bc4507ace4d8885dbe7bc7b0dfd4aa4a8503fab109f52f5d62e16e8d4648",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "parameters.json",
+        "sourceId": "parameters_json",
+        "locator": "entry 1 (flsa.minimum_wage_hourly), record 1",
+        "versionSha256": "3a1b5492caf221b974b50ec18164bb4b7168756cde806c8953d55c695e3571df"
+      },
+      "notes": "Unit in the source: USD_per_hour. Verification status in the source: verified."
+    },
+    {
+      "id": "drive.parameters_json.flsa_minimum_wage_hourly.hi",
+      "jurisdiction": "HI",
+      "program": "Cross-program enrollment",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Federal minimum wage (Fair Labor Standards Act)",
+      "effective": {
+        "from": "2009-07-24"
+      },
+      "value": 725,
+      "source": {
+        "citation": "29 U.S.C. 206(a)(1)(C)",
+        "tier": 0,
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap8-sec206.htm",
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) except as otherwise provided in this section, not less than - ... (C) $7.25 an hour, beginning 24 months after that 60th day;",
+        "snippetHash": "1c88bc4507ace4d8885dbe7bc7b0dfd4aa4a8503fab109f52f5d62e16e8d4648",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "parameters.json",
+        "sourceId": "parameters_json",
+        "locator": "entry 1 (flsa.minimum_wage_hourly), record 1",
+        "versionSha256": "3a1b5492caf221b974b50ec18164bb4b7168756cde806c8953d55c695e3571df"
+      },
+      "notes": "Unit in the source: USD_per_hour. Verification status in the source: verified."
+    }
+  ]
+}

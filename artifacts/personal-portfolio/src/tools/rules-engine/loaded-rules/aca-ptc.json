@@ -1,0 +1,275 @@
+{
+  "$comment": "ACA/PTC rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.applicable_percentage_table_2026_initial_to_final_percentage_of_income.us",
+      "jurisdiction": "US",
+      "program": "ACA/PTC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Applicable percentage table 2026 (initial to final percentage of income)",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "Under 133% FPL: 2.10% to 2.10%; 133-150%: 3.14% to 4.19%; 150-200%: 4.19% to 6.60%; 200-250%: 6.60% to 8.44%; 250-300%: 8.44% to 9.96%; 300-400%: 9.96% to 9.96%",
+      "source": {
+        "citation": "26 U.S.C. 36B(b)(3)(A)(i)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Less than 133% 2.10% 2.10% At least 133% but less than 150% 3.14% 4.19% At least 150% but less than 200% 4.19% 6.60% At least 200% but less than 250% 6.60% 8.44% At least 250% but less than 300% 8.44% 9.96% At least 300% but not more than 400% 9.96% 9.96%",
+        "snippetHash": "dab719b8d29ac57409188d785a349be6d68b52113140d189cf062e02b2f50b54",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-25-25.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 509",
+        "versionSha256": "ff460ca9ba3608be4011111af8ca04f35b132f05350a241b31c369334b49646b"
+      },
+      "notes": "Original ACA schedule; the enhanced American Rescue Plan schedule expired December 31, 2025. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2025-25."
+    },
+    {
+      "id": "drive.fact_register.applicable_percentage_table_2027_initial_to_final_percentage_of_income.us",
+      "jurisdiction": "US",
+      "program": "ACA/PTC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Applicable percentage table 2027 (initial to final percentage of income)",
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "value": "Under 133% FPL: 2.15% to 2.15%; 133-150%: 3.23% to 4.3%; 150-200%: 4.3% to 6.78%; 200-250%: 6.78% to 8.66%; 250-300%: 8.66% to 10.22%; 300-400%: 10.22% to 10.22%",
+      "source": {
+        "citation": "26 U.S.C. 36B(b)(3)(A)(i)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Less than 133% 2.15% 2.15% At least 133% but less than 150% 3.23% 4.3% At least 150% but less than 200% 4.3% 6.78% At least 200% but less than 250% 6.78% 8.66% At least 250% but less than 300% 8.66% 10.22% At least 300% but not more than 400% 10.22% 10.22%",
+        "snippetHash": "44457b98ca6d6b5c8105980642925e8db47a4da8c4af5e3b5f44e9f4bac639e3",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-26-26.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 510",
+        "versionSha256": "eb945648a937bb2b6ba275ccacf2d9fd78c0758eece14697299e9768f4c9f323"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2026-26."
+    },
+    {
+      "id": "drive.fact_register.required_contribution_percentage_for_employer_coverage_affordability.us",
+      "jurisdiction": "US",
+      "program": "ACA/PTC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Required contribution percentage for employer coverage affordability",
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "value": "2026: 9.96%; 2027: 10.22%; 2025: 9.02%",
+      "source": {
+        "citation": "26 U.S.C. 36B(c)(2)(C)(i)(II); 26 CFR 1.36B-2(c)(3)(v)(C)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For plan years beginning in calendar year 2027, the Required Contribution Percentage for purposes of Sec. 36B(c)(2)(C)(i)(II) and Sec. 1.36B-2(c)(3)(v)(C) is 10.22%.",
+        "snippetHash": "7d1892c25384b6486b70137ed2c943e441b947732a5a0465add42535e654f884",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-26-26.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 511",
+        "versionSha256": "b3ba18092f0adc3083058500d76d05a5c903fa0cd4688af7e8eece782c9e8442"
+      },
+      "notes": "2025 figure from the Practical Law summary of Rev. Proc. 2025-25 comparison; not read in the revenue procedure itself. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2025-25; Rev. Proc. 2026-26."
+    },
+    {
+      "id": "drive.fact_register.400_percent_fpl_limit_on_the_premium_tax_credit.us",
+      "jurisdiction": "US",
+      "program": "ACA/PTC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "400 percent FPL limit on the premium tax credit",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "In force: household income must be 100 to 400 percent of FPL; enhanced credits expired after December 31, 2025 and the 2027 table tops out at 400 percent",
+      "source": {
+        "citation": "26 U.S.C. 36B(c)(1)(A)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The term \"applicable taxpayer\" means, with respect to any taxable year, a taxpayer whose household income for the taxable year equals or exceeds 100 percent but does not exceed 400 percent of an amount equal to the poverty line for a family of the size involved.",
+        "snippetHash": "8aef3a0a0ae2e83b02513bc168ed740aa4bcd629d279525808176703bdfbea23",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec36B.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 512",
+        "versionSha256": "128885cd0fdbeecb526780391ed16ddb9b11291643a9cc83041d80cd0f2cb29e"
+      },
+      "notes": "No enacted extension found in primary sources as of 2026-10-25; pending-bill status not verified on congress.gov (blocked). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 26 U.S.C. 36B via Cornell LII; Rev. Proc. 2026-26; CRS R44425."
+    },
+    {
+      "id": "drive.fact_register.p_l_119_21_sec_71301_effective_date.us",
+      "jurisdiction": "US",
+      "program": "ACA/PTC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "P.L. 119-21 sec. 71301 effective date",
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "value": "Taxable years beginning after December 31, 2026; plan-year verification amendments from January 1, 2027",
+      "source": {
+        "citation": "P.L. 119-21 sec. 71301",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(3) Effective date.--The amendments made by this subsection shall apply with respect to plan years beginning on or after January 1, 2027. ... (e) Effective Date.--The amendments made by this section (other than the amendments made by subsection (c)) shall apply to taxable years beginning after December 31, 2026.",
+        "snippetHash": "05ff5e0d234eaf6de72a451d09733f6b6e1f916ef04656e6f4887444d402872b",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 513",
+        "versionSha256": "5b8aafb356997b8f986480208711c616054e97a83397ebd409964dba838746dd"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Public Law 119-21 (July 4, 2025)."
+    },
+    {
+      "id": "drive.fact_register.p_l_119_21_sec_71302_effective_date.us",
+      "jurisdiction": "US",
+      "program": "ACA/PTC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "P.L. 119-21 sec. 71302 effective date",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "Taxable years beginning after December 31, 2025",
+      "source": {
+        "citation": "P.L. 119-21 sec. 71302",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(b) Effective Date.--The amendments made by this section shall apply to taxable years beginning after December 31, 2025.",
+        "snippetHash": "9c7f83f9821426d3f445de22cf6c5a39e719a3999324d2a4d99fdae8f56aae5a",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 514",
+        "versionSha256": "592870df02cda438efbf276f72cdea0e062d4d2e1cc642e8fafda7ce264758dc"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Public Law 119-21 (July 4, 2025)."
+    },
+    {
+      "id": "drive.fact_register.p_l_119_21_sec_71303_effective_date.us",
+      "jurisdiction": "US",
+      "program": "ACA/PTC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "P.L. 119-21 sec. 71303 effective date",
+      "effective": {
+        "from": "2028-01-01",
+        "to": "2028-12-31"
+      },
+      "value": "Taxable years beginning after December 31, 2027",
+      "source": {
+        "citation": "P.L. 119-21 sec. 71303",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(c) Effective Date.--The amendments made by this section shall apply to taxable years beginning after December 31, 2027.",
+        "snippetHash": "1f46c1fa2df812aabd4ba635055bf5845f275f499c730957d20c3b228641e261",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 515",
+        "versionSha256": "4b11ce2f69ac2d41c586268afef793f04080d86bf223f440c332e9c71e90f569"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Public Law 119-21 (July 4, 2025)."
+    },
+    {
+      "id": "drive.fact_register.p_l_119_21_sec_71304_71305_71307_effective_dates.us",
+      "jurisdiction": "US",
+      "program": "ACA/PTC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "P.L. 119-21 sec. 71304, 71305, 71307 effective dates",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "71304: plan years beginning after December 31, 2025; 71305: taxable years beginning after December 31, 2025; 71307: months beginning after December 31, 2025",
+      "source": {
+        "citation": "P.L. 119-21 secs. 71304, 71305, 71307",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "[71304] (b) Effective Date.--The amendments made by this section shall apply with respect to plan years beginning after December 31, 2025. [71305] (c) Effective Date.--The amendments made by this section shall apply to taxable years beginning after December 31, 2025. [71307] (d) Effective Date.--The amendments made by this section shall apply to months beginning after December 31, 2025.",
+        "snippetHash": "3c3572eb576ff1fe7408bf161c060b0b70adbea7a57fa721fe2bc09f474db58e",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 516",
+        "versionSha256": "cfcefa6d4c39ad3cfdf20ba0d6c378fb53754607f3644ea2f9773274480414f9"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Public Law 119-21 (July 4, 2025)."
+    },
+    {
+      "id": "drive.fact_register.marketplace_platform_count_for_plan_year_2027.us",
+      "jurisdiction": "US",
+      "program": "ACA/PTC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Marketplace platform count for plan year 2027",
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "value": "FFM: 27 states; SBM-FP: Arkansas, Oklahoma; SBM: 21 states plus DC (Oregon moves to SBM for 2027)",
+      "source": {
+        "citation": "45 CFR Part 155",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Federally-facilitated Marketplace (FFM) states: Alabama ... Wyoming [27 listed] State Based Marketplaces that use the Federal Platform (SBM-FP) states: Arkansas, Oklahoma State Based Marketplaces (SBM) states: California ... District of Columbia ... Oregon ... Washington [22 listed]",
+        "snippetHash": "fffdebcdd10d44ceb3f7632aa4d24982572b4c6fd3c32bb96452a500e970858a",
+        "url": "https://www.cms.gov/marketplace/in-person-assisters/training-webinars/training/marketplaces-map",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 517",
+        "versionSha256": "bd4334552d1c3cd17a25a4dd7226cc563f721c881322677153d5c7cb949a9517"
+      },
+      "notes": "Counts from the CMS list; one row per jurisdiction is in the administration file. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS, States by Marketplace Type (FFM/SBM-FP/SBM) for Plan Year 2027."
+    }
+  ]
+}

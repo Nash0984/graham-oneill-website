@@ -1,0 +1,823 @@
+{
+  "$comment": "Section 8 Housing Choice Voucher rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_fed_section8_income_50ami",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Section 8 HCV Income Test - 50% Area Median Income",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              100,
+              {
+                "fact": "annualGrossIncome"
+              }
+            ]
+          },
+          {
+            "op": "mul",
+            "args": [
+              50,
+              {
+                "fact": "areaMedianIncome"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:annualGrossIncome",
+        "fact:areaMedianIncome"
+      ],
+      "source": {
+        "citation": "24 CFR 982.201(b)(1)(ii); 42 U.S.C. Sec. 1437f(o)(4)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Very low income family. A family whose annual income does not exceed 50 percent of the median family income for the area, as determined by HUD with adjustments for smaller and larger families...",
+        "snippetHash": "b2f09627a5978793fde6e7940cb9711866f3505688d133992544eb063ac18a20",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.603",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 406 (fr_fed_section8_income_50ami)",
+        "versionSha256": "3ea716bde742d57ab8326ca8887d67b4a6145d2a082c0cca1b5b1ec55f2ad5f2"
+      },
+      "notes": "Housing Choice Voucher Program: household income must not exceed 50% of the area median income (AMI). HUD requires that 75% of all new admissions must be \"extremely low income\" (<=30% AMI) per 24 CFR 982.201(b)(2). Income limits are established annually by HUD and adjusted for household size. Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: section8Rules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_fed_section8_eli_preference",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Section 8 HCV Extremely Low Income Admission Preference - 30% AMI",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              100,
+              {
+                "fact": "annualGrossIncome"
+              }
+            ]
+          },
+          {
+            "op": "mul",
+            "args": [
+              30,
+              {
+                "fact": "areaMedianIncome"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:annualGrossIncome",
+        "fact:areaMedianIncome"
+      ],
+      "source": {
+        "citation": "24 CFR 982.201(b)(2); 42 U.S.C. Sec. 1437f(o)(4)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.603"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 407 (fr_fed_section8_eli_preference)",
+        "versionSha256": "499807d5942cae961d07f37cde62224170e7c620698175a64262fae851ccf694"
+      },
+      "notes": "HUD requires that PHAs admit at least 75% of new HCV participants from extremely low income households (<=30% AMI). This creates a de facto priority preference. Households at 30-50% AMI (\"very low income\") remain eligible but may face longer wait times as PHAs fulfill the 75% ELI requirement. 24 CFR Sec. 982.201(b)(2) requires PHAs to maintain the 75% ELI threshold annually. Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: section8Rules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: ELI ceiling is the higher of the HHS poverty guideline or 30% AMI; 982.201(b)(2)(i) requires not less than 75% of admissions from the waiting list each PHA fiscal year to be ELI families. Quote: \"Extremely low-income family. A very low-income family whose annual income does not exceed the higher of: (1) The poverty guidelines established by the Department of Health and Human Services applicable to the family of the size involved ...; or (2) Thirty (30) percent of the median income for the ar\" (https://www.ecfr.gov/current/title-24/section-5.603). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "fr_fed_section8_payment_standard",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Section 8 HCV Payment Standard - 90-110% of HUD Fair Market Rent",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "voucher"
+          },
+          {
+            "op": "min",
+            "args": [
+              {
+                "fact": "paymentStandard"
+              },
+              {
+                "fact": "actualRent"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:actualRent",
+        "fact:paymentStandard",
+        "fact:voucher"
+      ],
+      "source": {
+        "citation": "24 CFR 982.505; 42 U.S.C. Sec. 1437f(o)(1)(B)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-24/section-982.505"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 408 (fr_fed_section8_payment_standard)",
+        "versionSha256": "23677d762ec799fbc28f3133083cc4e97361973e517a4df0c8e2cc015074b3bd"
+      },
+      "notes": "The Section 8 voucher subsidy equals the lesser of the PHA payment standard or the actual rent. PHAs set payment standards at 90-110% of HUD Fair Market Rents (FMRs), published annually by HUD (24 CFR Sec. 982.505(b)). PHAs may request HUD approval for exception rents up to 120% of FMR in tight housing markets. The family contribution is 30% of adjusted monthly income (the \"minimum rent\"). Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: section8Rules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: HAP = lower of (payment standard minus total tenant payment) or (gross rent minus total tenant payment); the 90 to 110% of FMR basic range is in 24 CFR 982.503(c). Quote: \"The PHA shall pay a monthly housing assistance payment on behalf of the family that is equal to the lower of: (1) The payment standard for the family minus the total tenant payment; or (2) The gross rent minus the total tenant payment.\" (https://www.ecfr.gov/current/title-24/section-982.505). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "fr_fed_section8_citizenship",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Section 8 HCV Citizenship/Eligible Non-Citizen Requirement",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "ge",
+        "args": [
+          {
+            "fact": "eligibleMemberCount"
+          },
+          1
+        ]
+      },
+      "inputs": [
+        "fact:eligibleMemberCount"
+      ],
+      "source": {
+        "citation": "24 CFR 982.201(b)(3); 42 U.S.C. Sec. 1436a",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "To be eligible, an applicant must be a \"family;\" must be income-eligible in accordance with paragraph (b) of this section and 24 CFR part 5, subpart F; and must be a citizen or a noncitizen who has eligible immigration status as determined in accordance with 24 CFR part 5, subpart E.",
+        "snippetHash": "1dd9be4569b463d3e1fb21a885096fad291a9c13704246aee031a71f0f86ba8a",
+        "url": "https://www.ecfr.gov/current/title-24/section-982.201",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 409 (fr_fed_section8_citizenship)",
+        "versionSha256": "f6b63c34fee655916d1ae9edbc1b757a108da35a438100da5b96b759710a87bf"
+      },
+      "notes": "At least one household member must be a U.S. citizen or eligible non-citizen (24 CFR Sec. 982.201(b)(3)(i)). For mixed-status families, HCV assistance is pro-rated based on the number of eligible members. Non-citizen students on F-1 visas are not eligible; refugees, asylees, and certain other immigration categories qualify. Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: section8Rules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.program_parameters.section8.very_low_ami_pct.pct.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "SECTION8 very_low_ami_pct",
+      "effective": {
+        "from": "1974-08-22",
+        "to": "2025-09-30"
+      },
+      "value": 50,
+      "source": {
+        "citation": "24 CFR Sec. 982.201(b)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Very low income family. A family whose annual income does not exceed 50 percent of the median family income for the area, as determined by HUD with adjustments for smaller and larger families...",
+        "snippetHash": "b2f09627a5978793fde6e7940cb9711866f3505688d133992544eb063ac18a20",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.603",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 14, column valuePercent",
+        "versionSha256": "21555fc86f457567990e4833153a56609998c1ad2cdef9942037061f1e85703d"
+      },
+      "notes": "sourcePublication: HUD Housing Choice Voucher Regulations. Workbook source file: seedProgramParameters.ts. Ends the day before the next version starts (2025-10-01); it had no end date."
+    },
+    {
+      "id": "workbook.program_parameters.section8.extremely_low_ami_pct.pct.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "SECTION8 extremely_low_ami_pct",
+      "effective": {
+        "from": "1998-10-21",
+        "to": "2025-09-30"
+      },
+      "value": 30,
+      "source": {
+        "citation": "24 CFR Sec. 982.201(b)(1)(iii)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Extremely low-income family. A very low-income family whose annual income does not exceed the higher of: ... (2) Thirty (30) percent of the median income for the area, as determined by HUD...",
+        "snippetHash": "f5ec1da6b653401b1c00517c6b7dec62381112e82e0116c7f361f1b5caa1d3b4",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.603",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 15, column valuePercent",
+        "versionSha256": "ccd7e8b17030f17e8e6810b7d4590f7f3f19b6d110beb19a6364fbb4f31310ac"
+      },
+      "notes": "sourcePublication: HUD Housing Choice Voucher Regulations. Workbook source file: seedProgramParameters.ts. Ends the day before the next version starts (2025-10-01); it had no end date."
+    },
+    {
+      "id": "workbook.program_parameters.section8.tenant_payment_pct.pct.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "SECTION8 tenant_payment_pct",
+      "effective": {
+        "from": "1974-08-22",
+        "to": "2025-09-30"
+      },
+      "value": 30,
+      "source": {
+        "citation": "24 CFR Sec. 982.514(a)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) Determining total tenant payment (TTP). Total tenant payment is the highest of the following amounts, rounded to the nearest dollar: (1) 30 percent of the family's monthly adjusted income;",
+        "snippetHash": "7f27455b9adce929c07081d45230cf21fbdc9b389e670876c128644cc0402677",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.628",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 16, column valuePercent",
+        "versionSha256": "dc16434e56abbdacf004d1c073b3f9bb0d5f3a9b7efad46a97fd0b63b3f132a8"
+      },
+      "notes": "sourcePublication: HUD Housing Choice Voucher Regulations. Workbook source file: seedProgramParameters.ts. Ends the day before the next version starts (2025-10-01); it had no end date."
+    },
+    {
+      "id": "workbook.program_parameters.section8.very_low_ami_pct.pct.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "SECTION8 very_low_ami_pct",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 50,
+      "source": {
+        "citation": "24 CFR Sec. 982.201(b)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Very low income family. A family whose annual income does not exceed 50 percent of the median family income for the area, as determined by HUD with adjustments for smaller and larger families...",
+        "snippetHash": "b2f09627a5978793fde6e7940cb9711866f3505688d133992544eb063ac18a20",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.603",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 34, column valuePercent",
+        "versionSha256": "65c0bc938311547bdfd97363d6b3ee48781a3f0c585a2bbf2312a61dfedf8d26"
+      },
+      "notes": "sourcePublication: HUD Housing Choice Voucher regs. Workbook source file: section8PolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.program_parameters.section8.extremely_low_ami_pct.pct.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "SECTION8 extremely_low_ami_pct",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "24 CFR Sec. 982.201(b)(1)(iii)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Extremely low-income family. A very low-income family whose annual income does not exceed the higher of: ... (2) Thirty (30) percent of the median income for the area, as determined by HUD...",
+        "snippetHash": "f5ec1da6b653401b1c00517c6b7dec62381112e82e0116c7f361f1b5caa1d3b4",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.603",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 35, column valuePercent",
+        "versionSha256": "bce8be7f2061135663987645290a2927b0d6f715c3b3c75a63b97430bc94bde7"
+      },
+      "notes": "sourcePublication: HUD Housing Choice Voucher regs. Workbook source file: section8PolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.program_parameters.section8.tenant_payment_pct.pct.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "SECTION8 tenant_payment_pct",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "24 CFR Sec. 982.514(a)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) Determining total tenant payment (TTP). Total tenant payment is the highest of the following amounts, rounded to the nearest dollar: (1) 30 percent of the family's monthly adjusted income;",
+        "snippetHash": "7f27455b9adce929c07081d45230cf21fbdc9b389e670876c128644cc0402677",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.628",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 36, column valuePercent",
+        "versionSha256": "750185b2e6602a9a1daad4bce8816086bdb5493282331a31772dec779cdb054e"
+      },
+      "notes": "sourcePublication: HUD Housing Choice Voucher regs. Workbook source file: section8PolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.section_8_submission_next_steps.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Section 8 Housing Choice Voucher Submission - Next Steps: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Templates, row 14 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Templates",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_templates",
+        "locator": "row 14",
+        "versionSha256": "8c146548b540a9804863c4f22b009381656588a9bbe1456b2f325a39e953e768"
+      },
+      "notes": "Workbook source file: seedSubmissionNextStepsTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.yaml.section8_extremely_low_ami_pct.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "SECTION8 extremely_low_ami_pct",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "24 CFR Sec. 982.201(b)(1)(iii); 42 U.S.C. Sec. 1437f(o)(4)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Extremely low-income family. A very low-income family whose annual income does not exceed the higher of: (1) The poverty guidelines established by the Department of Health and Human Services ... or (2) Thirty (30) percent of the median income for the area, as determined by HUD...",
+        "snippetHash": "58637de593e2141af4bce0f9c15a1ba940e3a78244c63ee67720bce46801567a",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.603",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+        "locator": "row 169, column value_percent",
+        "versionSha256": "255255396600b12c377b1d55e33a5e4b50e5860aacd3519438a68bdf4e2e13ac"
+      },
+      "notes": "Source publication: HUD Section 8 HCV Program - Extremely Low Income threshold: 30% AMI; 75% of new admissions (hud.gov) FY2026. Status in the source: approved."
+    },
+    {
+      "id": "workbook.yaml.section8_tenant_payment_pct.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "SECTION8 tenant_payment_pct",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "24 CFR Sec. 982.514(a); 24 CFR Sec. 982.505",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Total tenant payment is the highest of the following amounts, rounded to the nearest dollar: (1) 30 percent of the family's monthly adjusted income;",
+        "snippetHash": "1c4c0b43525530c3f4304fbff759afe7541be321a7ffe695e7899029e91b227d",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.628",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+        "locator": "row 170, column value_percent",
+        "versionSha256": "502b07ca51953266e22e0b52542d5fe44c651ac626050eaf178e34920c614bde"
+      },
+      "notes": "Source publication: HUD Section 8 HCV Program - Tenant payment: 30% of adjusted gross monthly income (hud.gov) FY2026. Status in the source: approved."
+    },
+    {
+      "id": "workbook.yaml.section8_very_low_ami_pct.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "SECTION8 very_low_ami_pct",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 50,
+      "source": {
+        "citation": "24 CFR Sec. 982.201(b)(1); 42 U.S.C. Sec. 1437f",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Very low income family. A family whose annual income does not exceed 50 percent of the median family income for the area, as determined by HUD with adjustments for smaller and larger families...",
+        "snippetHash": "b2f09627a5978793fde6e7940cb9711866f3505688d133992544eb063ac18a20",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.603",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+        "locator": "row 171, column value_percent",
+        "versionSha256": "1b6bae7045fdf3d8dde625eb3886673a3b1bdda9d938180c4997de1b6f47ed7f"
+      },
+      "notes": "Source publication: HUD Section 8 HCV Program - Very Low Income eligibility threshold: 50% AMI (hud.gov) FY2026. Status in the source: approved."
+    },
+    {
+      "id": "workbook.constants.section8_very_low_ami_pct.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "SECTION8_VERY_LOW_AMI_PCT",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 50,
+      "source": {
+        "citation": "Section 8 (Housing Choice Voucher) federal policy constants. These are the single source of truth for Section 8 income eligibility thresholds and tenant payment calculations across the entire JAWN co",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Very low income family. A family whose annual income does not exceed 50 percent of the median family income for the area, as determined by HUD with adjustments for smaller and larger families...",
+        "snippetHash": "b2f09627a5978793fde6e7940cb9711866f3505688d133992544eb063ac18a20",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.603",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Federal Policy Constants 5 fil",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_federal_policy_constants_5_fil",
+        "locator": "row 10",
+        "versionSha256": "2cceea3a0851febca79047cbcd62435c4534ca66c2d6a6ef139b44be689a71b9"
+      },
+      "notes": "Workbook source file: section8PolicyConstants.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.section8_extremely_low_ami_pct.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "SECTION8_EXTREMELY_LOW_AMI_PCT",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "Section 8 (Housing Choice Voucher) federal policy constants. These are the single source of truth for Section 8 income eligibility thresholds and tenant payment calculations across the entire JAWN co",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(2) Thirty (30) percent of the median income for the area, as determined by HUD, with adjustments for smaller and larger families...",
+        "snippetHash": "1a9fe22c94a89cc775976128c20476f1a725653f45e2494ee151684d7c7c80fa",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.603",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Federal Policy Constants 5 fil",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_federal_policy_constants_5_fil",
+        "locator": "row 11",
+        "versionSha256": "bfe0d0d00ec9c265879b605e61ed5387a5383ccca2f228fb51de9d4789443d23"
+      },
+      "notes": "Workbook source file: section8PolicyConstants.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.section8_tenant_payment_pct.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "SECTION8_TENANT_PAYMENT_PCT",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "Section 8 (Housing Choice Voucher) federal policy constants. These are the single source of truth for Section 8 income eligibility thresholds and tenant payment calculations across the entire JAWN co",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Total tenant payment is the highest of the following amounts, rounded to the nearest dollar: (1) 30 percent of the family's monthly adjusted income;",
+        "snippetHash": "1c4c0b43525530c3f4304fbff759afe7541be321a7ffe695e7899029e91b227d",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.628",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Federal Policy Constants 5 fil",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_federal_policy_constants_5_fil",
+        "locator": "row 12",
+        "versionSha256": "0f09b4e307914ef56c90a5252c4cffb84e60ed68bf64433241cfb37a25d5f1af"
+      },
+      "notes": "Workbook source file: section8PolicyConstants.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_deadlines.section8.determinationdays.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Section 8: determinationDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 60,
+      "source": {
+        "citation": "24 CFR Sec. 982.201",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-24/section-982.201"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 9, column determinationDays",
+        "versionSha256": "f9f0af7faaab159a81d564a3e00e6596cd730e1b9e46d5c3b460384ac58a3212"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 60 days is the window for eligibility verification before voucher issuance, not a determination deadline. Quote: \"(e) When PHA verifies that applicant is eligible. The PHA must receive information verifying that an applicant is eligible within the period of 60 days before the PHA issues a voucher to the applicant.\" (https://www.ecfr.gov/current/title-24/section-982.201). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.case_deadlines.section8.renewalperioddays.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Section 8: renewalPeriodDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 365,
+      "source": {
+        "citation": "24 CFR Sec. 982.516",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-24/section-982.516"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 9, column renewalPeriodDays",
+        "versionSha256": "f9f0af7faaab159a81d564a3e00e6596cd730e1b9e46d5c3b460384ac58a3212"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"(1) The PHA must conduct a reexamination of family income and composition at least annually.\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.case_deadlines.section8.certificationperiodmonths.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "months",
+      "status": "active",
+      "title": "Section 8: certificationPeriodMonths",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 12,
+      "source": {
+        "citation": "24 CFR Sec. 982.516",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-24/section-982.516"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 9, column certificationPeriodMonths",
+        "versionSha256": "f9f0af7faaab159a81d564a3e00e6596cd730e1b9e46d5c3b460384ac58a3212"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"(a) PHA responsibility for reexamination and verification. (1) The PHA must conduct a reexamination of family income and composition at least annually.\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.case_deadlines.section8.changereportingdays.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Section 8: changeReportingDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "24 CFR Sec. 982.551",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-24/section-982.551"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 9, column changeReportingDays",
+        "versionSha256": "f9f0af7faaab159a81d564a3e00e6596cd730e1b9e46d5c3b460384ac58a3212"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No day count; family must 'promptly' inform the PHA (timeliness set by PHA policy). Quote: \"The family must promptly inform the PHA of the birth, adoption or court-awarded custody of a child.\" (https://www.ecfr.gov/current/title-24/section-982.551). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.case_deadlines.section8.hearingrequestdays.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Section 8: hearingRequestDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "24 CFR Sec. 982.555",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-24/section-982.555"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 9, column hearingRequestDays",
+        "versionSha256": "f9f0af7faaab159a81d564a3e00e6596cd730e1b9e46d5c3b460384ac58a3212"
+      },
+      "notes": "Hearing timeframe: Reasonable time designated in PHA administrative plan (typically 30 days). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No federal day count; the PHA notice states its own deadline. Quote: \"(iii) State the deadline for the family to request an informal hearing.\" (https://www.ecfr.gov/current/title-24/section-982.555). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.document_retention.section8.retention_years.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "count",
+      "status": "active",
+      "title": "SECTION8 document retention (years)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 3,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Document Retention by Program, row 10, column retentionYears (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-24/section-982.158#p-982.158(f)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Document Retention by Program",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_document_retention_by_program",
+        "locator": "row 10, column retentionYears",
+        "versionSha256": "d24a5d583cd6a54e39431653f6fa2c649b4d638cd9a68885f5607b0a1127296d"
+      },
+      "notes": "Workbook source file: documentStateMachine.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"The PHA must keep the following records for at least three years:\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.yaml.section8_very_low_ami_pct.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "SECTION8: very_low_ami_pct",
+      "effective": {
+        "from": "1974-08-22",
+        "to": "2025-09-30"
+      },
+      "value": 50,
+      "source": {
+        "citation": "HUD Housing Choice Voucher Regulations",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Very low income family. A family whose annual income does not exceed 50 percent of the median family income for the area, as determined by HUD with adjustments for smaller and larger families...",
+        "snippetHash": "b2f09627a5978793fde6e7940cb9711866f3505688d133992544eb063ac18a20",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.603",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+        "sourceId": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+        "locator": "row 22 (us.section8.very_low_ami_pct)",
+        "versionSha256": "8fd78ec90b3c7a3fb02d872621f55d4810f9e557949bbf93fab35a1c5dc8817a"
+      },
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
+    },
+    {
+      "id": "workbook.yaml.section8_extremely_low_ami_pct.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "SECTION8: extremely_low_ami_pct",
+      "effective": {
+        "from": "1998-10-21",
+        "to": "2025-09-30"
+      },
+      "value": 30,
+      "source": {
+        "citation": "HUD Housing Choice Voucher Regulations",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Extremely low-income family. A very low-income family whose annual income does not exceed the higher of: (1) The poverty guidelines established by the Department of Health and Human Services ... or (2) Thirty (30) percent of the median income for the area, as determined by HUD...",
+        "snippetHash": "58637de593e2141af4bce0f9c15a1ba940e3a78244c63ee67720bce46801567a",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.603",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+        "sourceId": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+        "locator": "row 23 (us.section8.extremely_low_ami_pct)",
+        "versionSha256": "c2228cedf50567e4a921b5c6175e431b848416681eca948a05891c122d54ae34"
+      },
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
+    },
+    {
+      "id": "workbook.yaml.section8_tenant_payment_pct.us",
+      "jurisdiction": "US",
+      "program": "Section 8 Housing Choice Voucher",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "SECTION8: tenant_payment_pct",
+      "effective": {
+        "from": "1974-08-22",
+        "to": "2025-09-30"
+      },
+      "value": 30,
+      "source": {
+        "citation": "HUD Housing Choice Voucher Regulations",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Total tenant payment is the highest of the following amounts, rounded to the nearest dollar: (1) 30 percent of the family's monthly adjusted income;",
+        "snippetHash": "1c4c0b43525530c3f4304fbff759afe7541be321a7ffe695e7899029e91b227d",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.628",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+        "sourceId": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+        "locator": "row 24 (us.section8.tenant_payment_pct)",
+        "versionSha256": "6dc31083227ca324bf5aba805bb7132fc6ddab64a9ec6ba6847aba20306df9f8"
+      },
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
+    }
+  ]
+}

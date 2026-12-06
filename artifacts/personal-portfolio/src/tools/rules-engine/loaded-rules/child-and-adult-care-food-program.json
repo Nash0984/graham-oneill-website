@@ -1,0 +1,167 @@
+{
+  "$comment": "Child and Adult Care Food Program rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.cacfp_center_rates_breakfast_contiguous_states_and_dc.us",
+      "jurisdiction": "US",
+      "program": "Child and Adult Care Food Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CACFP center rates, breakfast, contiguous States and DC",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Free $2.54; reduced price $2.24; paid 42 cents",
+      "source": {
+        "citation": "FR Doc. 2026-15071",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-27/html/2026-15071.htm"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 387",
+        "versionSha256": "e485e431d739527016c622ee0ab73258e66f6775d12688eeea68d105d47749c5"
+      },
+      "notes": "CPI Food Away From Home up 3.54%. Prior year: free $2.46, reduced $2.16, paid 40 cents. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CACFP rates for July 1, 2026 to June 30, 2027, FR Doc. 2026-15071, published 2026-07-27. Proof task, 2026-12-06: the source differs. Source: Same values; source period is July 1, 2026 through June 30, 2027 (row says 2026-10-01 to 2027-09-30).. Quote: \"Payments for breakfasts served are: Contiguous States-paid rate-42 cents (2 cent increase from the 2025-2026 rate), reduced price rate-2 dollar and 24 cents (8 cents increase), free rate-2 dollars and 54 cents (8 cents increase)\" (https://www.govinfo.gov/content/pkg/FR-2026-07-27/html/2026-15071.htm). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "drive.fact_register.cacfp_center_rates_lunch_or_supper_contiguous_states_and_dc.us",
+      "jurisdiction": "US",
+      "program": "Child and Adult Care Food Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CACFP center rates, lunch or supper, contiguous States and DC",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Free $4.76; reduced price $4.36; paid 45 cents",
+      "source": {
+        "citation": "FR Doc. 2026-15071",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-27/html/2026-15071.htm"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 388",
+        "versionSha256": "cc5cda95e2307421a76f22eb94cb8b46809392f818a85d98dc7ca2d52b90169e"
+      },
+      "notes": "Prior year: free $4.60, reduced $4.20, paid 44 cents. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CACFP rates for July 1, 2026 to June 30, 2027, FR Doc. 2026-15071, published 2026-07-27. Proof task, 2026-12-06: the source differs. Source: Same values; source period is July 1, 2026 through June 30, 2027 (row says 2026-10-01 to 2027-09-30).. Quote: \"Payments for lunch or supper served are: Contiguous States-paid rate-45 cents (1 cents increase), reduced price rate-4 dollars and 36 cents (16 cents increase), free rate-4 dollars and 76 cents (16 cents increase)\" (https://www.govinfo.gov/content/pkg/FR-2026-07-27/html/2026-15071.htm). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "drive.fact_register.cacfp_center_rates_snack_contiguous_states_and_dc.us",
+      "jurisdiction": "US",
+      "program": "Child and Adult Care Food Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CACFP center rates, snack, contiguous States and DC",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Free $1.30; reduced price 65 cents; paid 12 cents",
+      "source": {
+        "citation": "FR Doc. 2026-15071",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-27/html/2026-15071.htm"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 389",
+        "versionSha256": "5bfd38ca489a8da39137be95b636586582c0de27b9e8d490a0aa79e6a9fe1e51"
+      },
+      "notes": "Prior year: free $1.26, reduced 63 cents, paid 11 cents. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CACFP rates for July 1, 2026 to June 30, 2027, FR Doc. 2026-15071, published 2026-07-27. Proof task, 2026-12-06: the source differs. Source: Same values; source period is July 1, 2026 through June 30, 2027 (row says 2026-10-01 to 2027-09-30).. Quote: \"Payments for snack served are: Contiguous States-paid rate-12 cents (1 cent increase), reduced price rate-65 cents (2 cents increase), free rate-1 dollar and 30 cents (4 cents increase)\" (https://www.govinfo.gov/content/pkg/FR-2026-07-27/html/2026-15071.htm). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "drive.fact_register.cacfp_day_care_home_rates_contiguous_states_and_dc.us",
+      "jurisdiction": "US",
+      "program": "Child and Adult Care Food Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CACFP day care home rates, contiguous States and DC",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Breakfast Tier I $1.74, Tier II 62 cents; lunch/supper Tier I $3.31, Tier II $1.99; snack Tier I 98 cents, Tier II 27 cents",
+      "source": {
+        "citation": "FR Doc. 2026-15071",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-27/html/2026-15071.htm"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 390",
+        "versionSha256": "d157500b30a7d25a2e43c0db1ee37f68d1d1b56d6277b128335a9ee15aa592e7"
+      },
+      "notes": "Prior year: breakfast $1.70/61c; lunch/supper $3.22/$1.94; snack 96c/26c. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CACFP rates for July 1, 2026 to June 30, 2027, FR Doc. 2026-15071, published 2026-07-27. Proof task, 2026-12-06: the source differs. Source: Same values; source period is July 1, 2026 through June 30, 2027 (row says 2026-10-01 to 2027-09-30).. Quote: \"Payments for breakfast served are: Contiguous States-Tier I-1 dollar and 74 cents (4 cent increase from the 2025-2026 rate) and Tier II-62 cents ... Payments for lunch and supper served are: Contiguous States-Tier I-3 dollars and 31 cents (9 cents increase) and Tier II-1 dollar and 99 cents ... Paym\" (https://www.govinfo.gov/content/pkg/FR-2026-07-27/html/2026-15071.htm). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "drive.fact_register.cacfp_sponsor_monthly_administrative_rate_per_home_contiguous_states.us",
+      "jurisdiction": "US",
+      "program": "Child and Adult Care Food Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CACFP sponsor monthly administrative rate per home, contiguous States",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "First 50 homes $157; next 150 $119; next 800 $93; each additional $82",
+      "source": {
+        "citation": "FR Doc. 2026-15071",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-27/html/2026-15071.htm"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 391",
+        "versionSha256": "bf007125962dc828049ebf3eaf275b4bf0d34c05f3827c7a66b3ed38e0c810c8"
+      },
+      "notes": "Up $7, $4, $4 and $3 from 2025-26. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CACFP rates for July 1, 2026 to June 30, 2027, FR Doc. 2026-15071, published 2026-07-27. Proof task, 2026-12-06: the source differs. Source: Same values; source period is July 1, 2026 through June 30, 2027 (row says 2026-10-01 to 2027-09-30).. Quote: \"Monthly administrative payments to sponsors for each sponsored day care home are: Contiguous States-Initial 50 homes-157 dollars (7 dollar increase from 2025-2026 annual level), next 150 homes-119 dollars (4 dollar increase), next 800 homes-93 dollars (4 dollar increase), each additional home-82 dol\" (https://www.govinfo.gov/content/pkg/FR-2026-07-27/html/2026-15071.htm). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "drive.fact_register.cacfp_income_eligibility_centers_and_tier_i_homes.us",
+      "jurisdiction": "US",
+      "program": "Child and Adult Care Food Program",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CACFP income eligibility (centers and Tier I homes)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Same Income Eligibility Guidelines as school meals: 130% FPL free, 185% FPL reduced price",
+      "source": {
+        "citation": "FR Doc. 2026-06842",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06842.htm"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 392",
+        "versionSha256": "1239e7fba14fed7cccd13838149ba1545fc9f4daf8444a46237d85d0a4f8951f"
+      },
+      "notes": "At-risk afterschool meals are reimbursed at the free rate. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Child Nutrition Programs: Income Eligibility Guidelines (2026-27). Proof task, 2026-12-06: the source differs. Source: Same values; source period is July 1, 2026 through June 30, 2027 (row says 2026-10-01 to 2027-09-30).. Quote: \"The following are the Income Eligibility Guidelines to be effective from July 1, 2026 through June 30, 2027. The Department's guidelines for free meals and milk, and reduced price meals were obtained by multiplying the year 2026 Federal income poverty guidelines by 1.30 and 1.85, respectively\" (https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06842.htm). Value left as loaded until Graham decides."
+    }
+  ]
+}

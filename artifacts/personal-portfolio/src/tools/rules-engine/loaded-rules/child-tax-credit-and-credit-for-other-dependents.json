@@ -1,0 +1,241 @@
+{
+  "$comment": "Child Tax Credit and Credit for Other Dependents rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.child_tax_credit_maximum_per_qualifying_child.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit and Credit for Other Dependents",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Child tax credit maximum per qualifying child",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 220000,
+      "source": {
+        "citation": "26 U.S.C. 24(h)(2); Rev. Proc. 2025-32 secs. 2.03, 4.05",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": ".05 Child Tax Credit. (1) Maximum amount of the credit. For taxable years beginning in 2026, the maximum amount of the credit allowed under Sec. 24(a) is $2,200.",
+        "snippetHash": "e71dbe1e5551eea884b5f43b1494304ab6daca89fc7902bc7fbd065f5999047e",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 945",
+        "versionSha256": "660a78e9e70d231e90776d873e6a9dfde129f9f267a99d98edd399f15ba5c5e7"
+      },
+      "notes": "Indexed for taxable years beginning after 2025 under 24(i)(2); Rev. Proc. 2025-32 left it at $2,200 for 2026. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2025-32 (Oct. 2025)."
+    },
+    {
+      "id": "drive.fact_register.child_tax_credit_maximum_per_qualifying_child.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit and Credit for Other Dependents",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Child tax credit maximum per qualifying child",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 220000,
+      "source": {
+        "citation": "26 U.S.C. 24(h)(2); Rev. Proc. 2025-32 secs. 2.03, 4.05",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": ".05 Child Tax Credit. (1) Maximum amount of the credit. For taxable years beginning in 2026, the maximum amount of the credit allowed under Sec. 24(a) is $2,200.",
+        "snippetHash": "e71dbe1e5551eea884b5f43b1494304ab6daca89fc7902bc7fbd065f5999047e",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 946",
+        "versionSha256": "1fdd3dc8817ff81fb55bb127442e6152771c281f31ccc3cc9f5668d8caec23fe"
+      },
+      "notes": "Indexed for taxable years beginning after 2025 under 24(i)(2); Rev. Proc. 2025-32 left it at $2,200 for 2026. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2025-32 (Oct. 2025)."
+    },
+    {
+      "id": "drive.fact_register.refundable_portion_of_ctc_actc_cap_per_qualifying_child.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit and Credit for Other Dependents",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Refundable portion of CTC (ACTC) cap per qualifying child",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 170000,
+      "source": {
+        "citation": "26 U.S.C. 24(h)(5), 24(i)(1); Rev. Proc. 2024-40 sec. 2.05; Rev. Proc. 2025-32 sec. 4.05",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(2) Refundable portion. For taxable years beginning in 2026, the amount used in Sec. 24(d)(1)(A) to determine the amount of the credit under Sec. 24 that may be refundable is $1,700.",
+        "snippetHash": "5592f594764eccde45fd913a76bdcd3918af40029fde2c8b6fdfef034cfa69b3",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 947",
+        "versionSha256": "8a28abcf1001d3fddebb9f4d7c0058c11a906c73bc304303be47007834e19661"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2025-32 (Oct. 2025)."
+    },
+    {
+      "id": "drive.fact_register.refundable_portion_of_ctc_actc_cap_per_qualifying_child.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit and Credit for Other Dependents",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Refundable portion of CTC (ACTC) cap per qualifying child",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 170000,
+      "source": {
+        "citation": "26 U.S.C. 24(h)(5), 24(i)(1); Rev. Proc. 2024-40 sec. 2.05; Rev. Proc. 2025-32 sec. 4.05",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(2) Refundable portion. For taxable years beginning in 2026, the amount used in Sec. 24(d)(1)(A) to determine the amount of the credit under Sec. 24 that may be refundable is $1,700.",
+        "snippetHash": "5592f594764eccde45fd913a76bdcd3918af40029fde2c8b6fdfef034cfa69b3",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 948",
+        "versionSha256": "2c47b58ba6864791f8e7e8b0c3202d0106f2f0460cfdd6a0c9d4033fb5890071"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Rev. Proc. 2025-32 (Oct. 2025)."
+    },
+    {
+      "id": "drive.fact_register.credit_for_other_dependents_nonrefundable.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit and Credit for Other Dependents",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Credit for other dependents (nonrefundable)",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": 50000,
+      "source": {
+        "citation": "26 U.S.C. 24(h)(4)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(A) In general: The credit determined under subsection (a) (after the application of paragraph (2)) shall be increased by $500 for each dependent of the taxpayer (as defined in section 152) other than a qualifying child described in subsection (c).",
+        "snippetHash": "2f3e675ca5f03d23b6d8c9dd8d719069393759f90407f1ecad8df92a47340c34",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 949",
+        "versionSha256": "75789cb1f32187f879938e9011daca45674cd58b26751f5c794f812546f6295f"
+      },
+      "notes": "Includes qualifying children denied the CTC for lack of SSN. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26."
+    },
+    {
+      "id": "drive.fact_register.ctc_phaseout_threshold_magi.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit and Credit for Other Dependents",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CTC phaseout threshold (MAGI)",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "$400,000 joint; $200,000 other",
+      "source": {
+        "citation": "26 U.S.C. 24(h)(3)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(3) Limitation: In lieu of the amount determined under subsection (b)(2), the threshold amount shall be $400,000 in the case of a joint return ($200,000 in any other case).",
+        "snippetHash": "a1078e5b2fd0905a3702d968f2a382a524c1d43747237239a31a13dd5633455e",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 950",
+        "versionSha256": "2258ca87492e34817eff3e3c66286fde739e292a4a4894d906ea771473db5c04"
+      },
+      "notes": "Credit reduced $50 per $1,000 over the threshold. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26."
+    },
+    {
+      "id": "drive.fact_register.ctc_refundable_earned_income_formula.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit and Credit for Other Dependents",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CTC refundable earned income formula",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "15% of earned income over $2,500",
+      "source": {
+        "citation": "26 U.S.C. 24(d)(1)(B), 24(h)(6)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(i) 15 percent of so much of the taxpayer's earned income (within the meaning of section 32) which is taken into account in computing taxable income for the taxable year as exceeds $3,000 ... (6) Earned income threshold for refundable credit: Subsection (d)(1)(B)(i) shall be applied by substituting \"$2,500\" for \"$3,000\".",
+        "snippetHash": "30e37988e6cb4e7d3165c5bb86fd1d01eecffb406d82f8a75629c86b13c81628",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 951",
+        "versionSha256": "0bbb9ac2b087786a6a50b4705e74c7cb09fbc420596ef85de3f49b42b109bca8"
+      },
+      "notes": "Alternative formula for three or more qualifying children in 24(d)(1)(B)(ii). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26."
+    },
+    {
+      "id": "drive.fact_register.ctc_ssn_rule.us",
+      "jurisdiction": "US",
+      "program": "Child Tax Credit and Credit for Other Dependents",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "CTC SSN rule",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "SSN for taxpayer (one spouse if joint) and each child, issued before return due date",
+      "source": {
+        "citation": "26 U.S.C. 24(h)(7)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(7) Social security number required.--(A) In general.--No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year--(i) the taxpayer's social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child. ... but only if the social security number is issued-- ... (ii) before the due date for such return.",
+        "snippetHash": "360f30a73b717c4cac7267000c15c5e2b32ce1a31c1925c903380287bbccca1a",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 952",
+        "versionSha256": "8852e739e06ccc118974619b9c1dc16265d726343bb797130b4fe6dee4080906"
+      },
+      "notes": "P.L. 119-21 sec. 70104(b). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26."
+    }
+  ]
+}

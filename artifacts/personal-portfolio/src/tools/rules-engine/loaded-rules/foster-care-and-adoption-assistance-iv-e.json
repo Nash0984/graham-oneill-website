@@ -1,0 +1,1802 @@
+{
+  "$comment": "Foster Care and Adoption Assistance (IV-E) rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.al",
+      "jurisdiction": "AL",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 72.55 percent; FY2026: 72.63 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | Alabama | 72.55 | 80.79 |",
+        "snippetHash": "c6747427707d010be14a85f218072c239967b3adccb3d3f79601bbcc1c8794ac",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 255",
+        "versionSha256": "bb4d63b1b4b97f5062721702687e929eb329d90210c32ebabbf930ca6fd1a779"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 80.79 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.ak",
+      "jurisdiction": "AK",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 51.37 percent; FY2026: 52.42 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | Alaska | 51.37 | 65.96 |",
+        "snippetHash": "7139b83a8cb059700e507bdcce3a39eec64aef2dfadc7cc2df48933c42404034",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 256",
+        "versionSha256": "2b717d2ed47da52d9ca38f634054e85e7447f6db26b048e484e5e60cac8190f4"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 65.96 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.az",
+      "jurisdiction": "AZ",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 63.81 percent; FY2026: 64.34 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | Arizona | 63.81 | 74.67 |",
+        "snippetHash": "6689307eb622444b2efd6bf60c2c587c1f59371abad67d472122a0acbed9d464",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 257",
+        "versionSha256": "7ba042bac8a6482e3efebdc9854a80a9e25179b954d9efc4117f7046cd67837e"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 74.67 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.ar",
+      "jurisdiction": "AR",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 70.52 percent; FY2026: 69.23 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | Arkansas | 70.52 | 79.36 |",
+        "snippetHash": "bdda83c9973ff9839cf23bfd847f01cf8b092b50b1292546a18aef0ab1b53f4b",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 258",
+        "versionSha256": "d440d6a0bedd9e81f8a220b08a31c68bfda88034d49ba8caff0465c9504bd7a8"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 79.36 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.ca",
+      "jurisdiction": "CA",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 50.00 percent; FY2026: 50.00 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | California | 50.00 | 65.00 |",
+        "snippetHash": "3cc367b24bfe24a24cb3f9cf77fbc20e62d8b0ef183344f5246e4e1c9dd8d52d",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 259",
+        "versionSha256": "d0de8834f872a0db56aca39e65e095de001f8fec4a582f8c2dffd6b1aa8e6f0f"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 65.00 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.co",
+      "jurisdiction": "CO",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 50.00 percent; FY2026: 50.00 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | Colorado | 50.00 | 65.00 |",
+        "snippetHash": "d7ff6fbb213089f7fe72f2d8c8e242ea6e8d25c60a29ef3be0842d6d83e4ef0e",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 260",
+        "versionSha256": "b0f1c368132b3f50b486e023bfa60834ba3eaa34537562da55254004f4812edf"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 65.00 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.ct",
+      "jurisdiction": "CT",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 50.00 percent; FY2026: 50.00 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | Connecticut | 50.00 | 65.00 |",
+        "snippetHash": "d5c0ebf61caffa55833d44622ebf20b7e3da01e81d7d5c4a08e0676acfca8cf2",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 261",
+        "versionSha256": "b3b0f92db4082198ae8660ed963c28632f3fdc744642865796070d25ae8e913f"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 65.00 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.de",
+      "jurisdiction": "DE",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 60.33 percent; FY2026: 59.41 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | Delaware | 60.33 | 72.23 |",
+        "snippetHash": "bb31447d96a0dc4beb8f66650518a1b778c04ca174b4fd99bc471df46b086933",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 262",
+        "versionSha256": "07ffe65ecbf898e63674def17a234ecfef7a4ad52461d099872d15795d35b1bd"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 72.23 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.dc",
+      "jurisdiction": "DC",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 70.00 percent; FY2026: 70.00 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | District of Columbia ** | 70.00 | 79.00 |",
+        "snippetHash": "55397a6bd879c2d4648101d9a929906afa0b4598b11d2df64e87766ada662386",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 263",
+        "versionSha256": "d99b202d2c3d48c7952693546d18ca959da9d72feb32ff96ff815769cfdd04c8"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 79.00 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.fl",
+      "jurisdiction": "FL",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 55.43 percent; FY2026: 57.22 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | Florida | 55.43 | 68.80 |",
+        "snippetHash": "71c6c6b4d0b979fef39c7a8eb8dbdc0d4b82bbf00eec990f6ff61e32a03dc8c7",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 264",
+        "versionSha256": "56ac692d3d1dfb7f57c3e632573cb92d9dceba61a2a954fd1c8685c375731876"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 68.80 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.ga",
+      "jurisdiction": "GA",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 66.63 percent; FY2026: 66.40 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | Georgia | 66.63 | 76.64 |",
+        "snippetHash": "6776c028e3f3b0d262f01dfd91f7d07ddc819b4346bf0ae82f690621998c4ab4",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 265",
+        "versionSha256": "19ad0728df19789240166f857dffc4946fdcf8bcd6e719bbc44574d0a17b8849"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 76.64 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.hi",
+      "jurisdiction": "HI",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 58.39 percent; FY2026: 59.68 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | Hawaii | 58.39 | 70.87 |",
+        "snippetHash": "414f1750572f3621148af4f573494e24f90c532c0d013365bc15c0cf843a6728",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 266",
+        "versionSha256": "280ff3cca090516df39abd43d3e23b29ff3e255ef72507dbc245634d005ff424"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 70.87 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.id",
+      "jurisdiction": "ID",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 67.31 percent; FY2026: 66.91 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | Idaho | 67.31 | 77.12 |",
+        "snippetHash": "d1c02d7164e0de53991b9f8d6e7fce2d5c329f6ab6f14477994093d6723ad410",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 267",
+        "versionSha256": "8376c056bfddfc2e3ac475bd6fc0ec4397fd1ae398bb3cf53e060e6fe2bc89f6"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 77.12 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.il",
+      "jurisdiction": "IL",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 52.91 percent; FY2026: 51.82 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | Illinois | 52.91 | 67.04 |",
+        "snippetHash": "bcb9d194ffc3447d8002a0576d63c6fb3f4315fc911f46c4bac522d39e89d195",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 268",
+        "versionSha256": "c9852853ee759d4ac3be64dd7417625bc6030d68858ea69efd48d67725fc11c1"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 67.04 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.in",
+      "jurisdiction": "IN",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 65.24 percent; FY2026: 64.74 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | Indiana | 65.24 | 75.67 |",
+        "snippetHash": "d7f5389b2975f8fb82d4324cbfedb47af2b4162412a89fffa85ee20e8706e81b",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 269",
+        "versionSha256": "34f656bdf84100c7044af016d8f72e935ce7751ff91051a5627ba0896752da15"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 75.67 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.ia",
+      "jurisdiction": "IA",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 63.33 percent; FY2026: 62.70 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | Iowa | 63.33 | 74.33 |",
+        "snippetHash": "fd63f8ba68d85629bb86281cda180c4b1686d12da6c61fa7581e16a3a2255863",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 270",
+        "versionSha256": "076cb8c6e71aec38c56ba005765067ca7335f5657339360c4cf950455908baf4"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 74.33 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.ks",
+      "jurisdiction": "KS",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 62.50 percent; FY2026: 60.67 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | Kansas | 62.50 | 73.75 |",
+        "snippetHash": "e52a1f6ec7d521a17c6af6203c5ee4b3f22d59f1aea32c881b777732a51c79c1",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 271",
+        "versionSha256": "8908ed74e588da6837209e67e85ab0a6749e676d5b0a65924ff08e1370e136fa"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 73.75 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.ky",
+      "jurisdiction": "KY",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 71.56 percent; FY2026: 71.41 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | Kentucky | 71.56 | 80.09 |",
+        "snippetHash": "8a8b64ae00349e858b7dffbc605069fa7cd6ed258109311cf6e2af6cd22f3e16",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 272",
+        "versionSha256": "ecd788a92f9f7bd238f829d03cb34dae610e4499004622a53fae33229836090e"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 80.09 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.la",
+      "jurisdiction": "LA",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 68.14 percent; FY2026: 67.83 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Louisiana | 68.14 | 77.70 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Louisiana | 67.83 | 77.48 |",
+        "snippetHash": "d3fc9ab331ec49970285f43096df384b2d1bc42148f80d65e74f35454722acc2",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 273",
+        "versionSha256": "d2fbdcb29019f68bee57f8d83ef50d851460a4779ac6050d44aefc7a4dffdb80"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 77.70 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.me",
+      "jurisdiction": "ME",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 60.62 percent; FY2026: 61.29 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Maine | 60.62 | 72.43 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Maine | 61.29 | 72.90 |",
+        "snippetHash": "958ac15b87066ac3976223f62650e9ee9567ebf4179669bb54647b83442ae003",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 274",
+        "versionSha256": "73fd9cd860c70004e8f2916687795752339b4f58ec277436a7ceebc03aff7bb9"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 72.43 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.md",
+      "jurisdiction": "MD",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 50.00 percent; FY2026: 50.00 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Maryland | 50.00 | 65.00 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Maryland | 50.00 | 65.00 |",
+        "snippetHash": "1522d38e51d1996d83c6f765bfc3888fecf6a702f764171923aa34175e0c54c4",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 275",
+        "versionSha256": "9ca2bd850562d3d95bc3a4b9a98a0af9ba97cc5b27f6dedac64c7d6e94784c3d"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 65.00 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.ma",
+      "jurisdiction": "MA",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 50.00 percent; FY2026: 50.00 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Massachusetts | 50.00 | 65.00 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Massachusetts | 50.00 | 65.00 |",
+        "snippetHash": "31320594c108ac30129ba9e91b20ce0c32390f4dfb28975dc92a2b32cecd163a",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 276",
+        "versionSha256": "86e3999e67a4453f38020d533325d3b2b8aebc969572450dd1eb8bc24cd136e6"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 65.00 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.mi",
+      "jurisdiction": "MI",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 65.70 percent; FY2026: 65.30 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Michigan | 65.70 | 75.99 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Michigan | 65.30 | 75.71 |",
+        "snippetHash": "d1a29b50b0107f9484a4a588da52a2aa8e8e7b86e8736cb2b7246d2fbdfb3e00",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 277",
+        "versionSha256": "d7f75f618e8c8a778eef7e0dbb1a18597b57d44c07f099bd81af722d0e0388b0"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 75.99 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.mn",
+      "jurisdiction": "MN",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 51.36 percent; FY2026: 50.68 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Minnesota | 51.36 | 65.95 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Minnesota | 50.68 | 65.48 |",
+        "snippetHash": "e59b6f700b0183e52f1c63284fbff824b6532d61680e0892280b7695842e64a0",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 278",
+        "versionSha256": "60eb1a7f3774e3c7eafe121150ebb28ec5f5cb2bee8e8e508fd2e39dfecf7b6f"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 65.95 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.ms",
+      "jurisdiction": "MS",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 77.32 percent; FY2026: 76.90 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Mississippi | 77.32 | 84.12 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Mississippi | 76.90 | 83.83 |",
+        "snippetHash": "fd8a8b3fd62aceb54872b6df6aaf795720862eebffc746868ed81c47e4c419dd",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 279",
+        "versionSha256": "54aa410f499d56da1e536e7ac6f5aae532b0fe37426d7dbb11a03d44950bee51"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 84.12 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.mo",
+      "jurisdiction": "MO",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 64.58 percent; FY2026: 64.44 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Missouri | 64.58 | 75.21 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Missouri | 64.44 | 75.11 |",
+        "snippetHash": "4cf4c9f6e1e23055321b7d4aebc5e7e07c5706b37f1abe89be92d19138006ddf",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 280",
+        "versionSha256": "a55a4f632fdf4f0de9661f165971b06129430d66c8dd680b14cfe50bd1003b69"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 75.21 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.mt",
+      "jurisdiction": "MT",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 60.01 percent; FY2026: 61.47 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Montana | 60.01 | 72.01 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Montana | 61.47 | 73.03 |",
+        "snippetHash": "be6a9733fb016f1af397752284d2aa5a890ea9add0d6b59d0043dace989435c0",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 281",
+        "versionSha256": "2093673d3f050cf9b73e8a7beff3822d185b1f9813d7695145be04bf5b7fbe4f"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 72.01 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.ne",
+      "jurisdiction": "NE",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 54.54 percent; FY2026: 55.94 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Nebraska | 54.54 | 68.18 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Nebraska *** | 55.94 | 68.05 |",
+        "snippetHash": "1e663d0306b8726c6fd5e9c862920c78c9f4aa311077698bc17773c58e214769",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 282",
+        "versionSha256": "291cdc963812f210534a43d3065c88019eb908591446e8b498a5e77886f256f4"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 68.18 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.nv",
+      "jurisdiction": "NV",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 59.31 percent; FY2026: 59.80 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Nevada | 59.31 | 71.52 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Nevada | 59.80 | 71.86 |",
+        "snippetHash": "5674b5ff79fe896f864a284d2139746f76fad5efbdef9eb0d2db35105daebbb9",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 283",
+        "versionSha256": "8fb204e5ce67485d48c636e69809a1f8c6ae51d4fe70972eb0dc6a23a21d3932"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 71.52 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.nh",
+      "jurisdiction": "NH",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 50.00 percent; FY2026: 50.00 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | New Hampshire | 50.00 | 65.00 | ... Table 1 (FY2026, FR Doc. 2024-27910): | New Hampshire | 50.00 | 65.00 |",
+        "snippetHash": "3b6a3816ff0a412ebc824b41ad26b246e85bb9def7cc415c7074487f7ce10f2d",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 284",
+        "versionSha256": "338eb5ad207f48b30d12b76d8366142c8fbbe0569c8d58de81d107c4aa9e6365"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 65.00 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.nj",
+      "jurisdiction": "NJ",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 50.00 percent; FY2026: 50.00 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | New Jersey | 50.00 | 65.00 | ... Table 1 (FY2026, FR Doc. 2024-27910): | New Jersey | 50.00 | 65.00 |",
+        "snippetHash": "3994066591871c224d2a9028a091531019819c477200598e259b0a8682c3347c",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 285",
+        "versionSha256": "ceeace29de0e704e45b0b3c81296acefb2b3f7f759d07fca3200b8ee17d5b162"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 65.00 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.nm",
+      "jurisdiction": "NM",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 71.47 percent; FY2026: 71.66 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | New Mexico | 71.47 | 80.03 | ... Table 1 (FY2026, FR Doc. 2024-27910): | New Mexico | 71.66 | 80.16 |",
+        "snippetHash": "69229c2959621b2ebd8d403da07b6c0c8f68e65744486cce8cbbe9b7684ba2a9",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 286",
+        "versionSha256": "e764c489c9d50c9f53d88e05d2b0edde201fc7cdcd2a67542b0bb92a5997eb9f"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 80.03 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.ny",
+      "jurisdiction": "NY",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 50.00 percent; FY2026: 50.00 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | New York | 50.00 | 65.00 | ... Table 1 (FY2026, FR Doc. 2024-27910): | New York | 50.00 | 65.00 |",
+        "snippetHash": "57ee4125cd91363f12b6900c704cbc710393997e56838e84c4b272c89f83bef8",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 287",
+        "versionSha256": "03e33cb1210eae74072f93edf74ba72e84078df0d28bf946c8e2063eb6053d50"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 65.00 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.nc",
+      "jurisdiction": "NC",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 64.16 percent; FY2026: 64.62 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | North Carolina | 64.16 | 74.91 | ... Table 1 (FY2026, FR Doc. 2024-27910): | North Carolina | 64.62 | 75.23 |",
+        "snippetHash": "624816aa3460517ed21a3b699944f568e814186bde18437aa198d0c6db5027b9",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 288",
+        "versionSha256": "0efd2f04cabdb041481e671392df77d210c45033a422d11937f6b69551093f46"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 74.91 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.nd",
+      "jurisdiction": "ND",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 52.91 percent; FY2026: 50.99 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | North Dakota | 52.91 | 67.04 | ... Table 1 (FY2026, FR Doc. 2024-27910): | North Dakota | 50.99 | 65.69 |",
+        "snippetHash": "568577a93df82899cc27e46efe2b65c2c695dfc39b61ab421303142186d5a033",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 289",
+        "versionSha256": "2a477328baf5bf07fd6f06ed3663c366de2f00632e211e48e26186325bf1615e"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 67.04 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.oh",
+      "jurisdiction": "OH",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 65.12 percent; FY2026: 64.85 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Ohio | 65.12 | 75.58 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Ohio | 64.85 | 75.40 |",
+        "snippetHash": "ff394c32d0d34089b9a8bb4f878037c13e66b006594fa9caa5fdb417fc15e054",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 290",
+        "versionSha256": "9d4c76b225d66108bee9021e858f3b37e4d605295a1469465d31d59bed7bc99e"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 75.58 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.ok",
+      "jurisdiction": "OK",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 65.86 percent; FY2026: 66.47 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Oklahoma | 65.86 | 76.10 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Oklahoma | 66.47 | 76.53 |",
+        "snippetHash": "b7909e693aaf385263fde7b72e3e947318983996405d361693964bf74310d527",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 291",
+        "versionSha256": "b10ad270f4e2d2533554682f70a230c3944fe9d892e021871acb8809aad8bb52"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 76.10 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.or",
+      "jurisdiction": "OR",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 58.18 percent; FY2026: 57.75 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Oregon | 58.18 | 70.73 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Oregon | 57.75 | 70.43 |",
+        "snippetHash": "40f473cedbacd9101a7cb329d0277068488d1c068c44af2aa662ae4a8e7ca984",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 292",
+        "versionSha256": "4a6bf526b95b972c56b0b74d5e8ce7a82c0467c77aea4af398a092f7da4125d7"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 70.73 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.pa",
+      "jurisdiction": "PA",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 57.41 percent; FY2026: 56.06 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Pennsylvania | 57.41 | 70.19 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Pennsylvania | 56.06 | 69.24 |",
+        "snippetHash": "6a1988e0b330d37b3261707fc90203671760af44dd1391daf0130d9cf8ece01e",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 293",
+        "versionSha256": "a3300d7f2128bc6ea736cb904c063795557c90bd88fd8a5e9226f7dfa5f8f66a"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 70.19 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.ri",
+      "jurisdiction": "RI",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 57.81 percent; FY2026: 57.50 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Rhode Island | 57.81 | 70.47 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Rhode Island | 57.50 | 70.25 |",
+        "snippetHash": "9fa62517f3c8c42bfdac0a2487780ea5e43ac180cc77732fb82cadc7a4a9fc6e",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 294",
+        "versionSha256": "5d29ef499f842fdbd32f231bfaf98cbc96a20c5e0719a96ea9b3bfec6c4bcc13"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 70.47 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.sc",
+      "jurisdiction": "SC",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 69.28 percent; FY2026: 69.53 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | South Carolina | 69.28 | 78.50 | ... Table 1 (FY2026, FR Doc. 2024-27910): | South Carolina | 69.53 | 78.67 |",
+        "snippetHash": "1d2518eba3efc8152eee55f737450e9ffe4d7842bf46453cfb8ed13af6ca2ca6",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 295",
+        "versionSha256": "364139a422a54e1830f58c253daafff7b6cd87d86f56b53fe65cd4a42d49cdf6"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 78.50 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.sd",
+      "jurisdiction": "SD",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 50.56 percent; FY2026: 51.01 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | South Dakota | 50.56 | 65.39 | ... Table 1 (FY2026, FR Doc. 2024-27910): | South Dakota | 51.01 | 65.71 |",
+        "snippetHash": "d1d6da746bddf1bce8aade9c802cc73c5c16741edb3c8a02d37a8e9e488f59b3",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 296",
+        "versionSha256": "8009d9b76bd8ec1c764a5027dc407cce678c36866d812dc380ecc65a302bba9a"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 65.39 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.tn",
+      "jurisdiction": "TN",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 63.34 percent; FY2026: 64.16 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Tennessee | 63.34 | 74.34 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Tennessee | 64.16 | 74.91 |",
+        "snippetHash": "9812ac280769ed2e85eca21f0341e4568f2fe148261afafa9e2f475ebaf3414f",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 297",
+        "versionSha256": "ca773e86a81e82384bb7dd183718c8ad81d5e5dfcfbb4162571f9375d643d3c3"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 74.34 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.tx",
+      "jurisdiction": "TX",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 58.54 percent; FY2026: 59.83 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Texas | 58.54 | 70.98 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Texas | 59.83 | 71.88 |",
+        "snippetHash": "076a77684624a7f6fa30e14ddd9b522669e71aba509398a19f29c0856590c363",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 298",
+        "versionSha256": "98a6690194c452d680af1af902879a553eca3fd07adc43d96b6ea06716356090"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 70.98 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.ut",
+      "jurisdiction": "UT",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 61.95 percent; FY2026: 62.46 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Utah | 61.95 | 73.37 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Utah | 62.46 | 73.72 |",
+        "snippetHash": "d53236b318f26d8e8aa3fd922dab5a99a33e556af42aa90e9f18b144d44634b3",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 299",
+        "versionSha256": "baee519ef8e32f4874e69edc467420c8a799f875cb2980e4fab5f5848f04ade9"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 73.37 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.vt",
+      "jurisdiction": "VT",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 57.76 percent; FY2026: 59.01 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Vermont | 57.76 | 70.43 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Vermont | 59.01 | 71.31 |",
+        "snippetHash": "cf3ef983cab2cc7d4937819d9b005b7f3215612ee142f0c773bbe8416fc5e91e",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 300",
+        "versionSha256": "24e9f479392efea6ef0f87e44dfa08d7ab0575ac3ba796af694294b847431704"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 70.43 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.va",
+      "jurisdiction": "VA",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 50.02 percent; FY2026: 50.39 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Virginia | 50.02 | 65.01 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Virginia | 50.39 | 65.27 |",
+        "snippetHash": "b923d6c4429c029193039825a62a2d551eb7fb116485333111b0eb01ab7abea0",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 301",
+        "versionSha256": "041a534701f31e7a0c5842ea13a9b987edaccf0c9a6e6d82285b486ed8b2592f"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 65.01 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.wa",
+      "jurisdiction": "WA",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 50.00 percent; FY2026: 50.00 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Washington | 50.00 | 65.00 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Washington | 50.00 | 65.00 |",
+        "snippetHash": "2252adea4f7cb04298012c833c8a08734c86cf98a6046fa5d6873e0ac5ce410f",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 302",
+        "versionSha256": "cedf0cfe395e8423388eafcfdcc4e46307f0eaf4275c51656713e014f198511e"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 65.00 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.wv",
+      "jurisdiction": "WV",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 74.25 percent; FY2026: 74.22 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | West Virginia | 74.25 | 81.98 | ... Table 1 (FY2026, FR Doc. 2024-27910): | West Virginia | 74.22 | 81.95 |",
+        "snippetHash": "a0c9fafb042009e7b121b89427dd765ec7ba7745692ae4e0e9b3d6abfeb3a932",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 303",
+        "versionSha256": "8bb8d71e9ed10603064fcd893400bb64c081dd64c8c661c02736675417bc402d"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 81.98 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.wi",
+      "jurisdiction": "WI",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 61.23 percent; FY2026: 60.68 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Wisconsin | 61.23 | 72.86 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Wisconsin | 60.68 | 72.48 |",
+        "snippetHash": "0fd47abf86400e83f1ebb438f37ba5c1d2e8b14c9903ffc2db6f1054d6ee055a",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 304",
+        "versionSha256": "dbf19082e232cb293aa2d353f6a0289428ed177456ec5d2f006adf38171f04cf"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 72.86 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.wy",
+      "jurisdiction": "WY",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 50.00 percent; FY2026: 50.00 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Wyoming | 50.00 | 65.00 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Wyoming | 50.00 | 65.00 |",
+        "snippetHash": "4d3db9d76d5bef85f1e4bd59ebea2d1b533a03018f96b5e504ec566a3e60682f",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 305",
+        "versionSha256": "9b1232466923d52f9212f4d8ae57264096c3fa3764138f4d422d2ecbd50b47fc"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 65.00 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.pr",
+      "jurisdiction": "PR",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 76.00 percent; FY2026: 76.00 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Puerto Rico * | 76.00 | 83.20 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Puerto Rico * | 76.00 | 83.20 |",
+        "snippetHash": "3e2052ea2eaabb19f664c96feadb6d1b11a9e6c3ff5c508b89abeb98b84e6c4a",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 306",
+        "versionSha256": "de9160c4ca6696383976180e0316d1c3a37801732318eb11c4e7c3c668ba1139"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 83.20 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.gu",
+      "jurisdiction": "GU",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 83.00 percent; FY2026: 83.00 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | Guam * | 83.00 | 85.00 |",
+        "snippetHash": "250dc86b1d18a9ba816b89173bdbcbca12a381d7342afda0e1424cbef1472cb1",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 307",
+        "versionSha256": "4802092573291316a31b9f3c2ef7a621fcd6f33f8cfeeebfbe9cfbad29ea3f75"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 85.00 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.vi",
+      "jurisdiction": "VI",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 83.00 percent; FY2026: 83.00 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Virgin Islands * | 83.00 | 85.00 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Virgin Islands * | 83.00 | 85.00 |",
+        "snippetHash": "96bb50eabec8b21cd1cc33d18d9ee97326d8ef6aeef08535ff8ed531dae94297",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 308",
+        "versionSha256": "9a8e84fc95d74a207f554b4d5e3bb2c8d58112973715db44b68dabbbc699e418"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 85.00 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.as",
+      "jurisdiction": "AS",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 83.00 percent; FY2026: 83.00 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The percentages listed in Table 1 will be effective for each of the four quarter-year periods beginning October 1, 2026, and ending September 30, 2027. ... | State | Federal medical assistance percentages | Enhanced federal medical assistance percentages | ... | American Samoa * | 83.00 | 85.00 |",
+        "snippetHash": "aa8d99d547f8cd76ae8285d3a6d7ca90b002d5e84e2386a1aaeba42da9fc0b2a",
+        "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21332/federal-financial-participation-in-state-assistance-expenditures-federal-matching-shares-for",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 309",
+        "versionSha256": "7d75d1935556d4fa340324920447ffa1ea26cebe4bde28a5147a5305c9291a85"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 85.00 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_medical_assistance_percentage_used_for_iv_e_maintenance_adopti.mp",
+      "jurisdiction": "MP",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal Medical Assistance Percentage (used for IV-E maintenance, adoption and guardianship payments, child support collections matching and TANF Contingency Fund)",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "FY2027: 83.00 percent; FY2026: 83.00 percent",
+      "source": {
+        "citation": "FR Doc. 2025-21332; FR Doc. 2024-27910",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Table 1 (FY2027, FR Doc. 2025-21332): | Northern Mariana Islands * | 83.00 | 85.00 | ... Table 1 (FY2026, FR Doc. 2024-27910): | Northern Mariana Islands * | 83.00 | 85.00 |",
+        "snippetHash": "6893a5d3e70e0a4ebf4ae319713f392350ca50549b7705a91fb89e74138c00ad",
+        "url": "https://www.federalregister.gov/d/2025-21332",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 310",
+        "versionSha256": "59ed32509d84a09f49b03173f1a48349cc3e2c718c193049da0eaff7176d528c"
+      },
+      "notes": "Enhanced FMAP (CHIP) FY2027: 85.00 percent, not used for IV-E. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: FMAP notices Table 1 (published 2025-11-28 and 2024-11-29)."
+    },
+    {
+      "id": "drive.fact_register.federal_share_of_iv_e_training_costs.us",
+      "jurisdiction": "US",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal share of IV-E training costs",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "75 percent",
+      "source": {
+        "citation": "42 U.S.C. 674(a)(3)(A)-(B)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(A) 75 per centum of so much of such expenditures as are for the training ... (B) 75 percent of so much of such expenditures (including travel and per diem expenses) as are for the short-term training of current or prospective foster or adoptive parents or relative guardians...",
+        "snippetHash": "ecdadc112a945fafe9bfbdb15395188ba16e4d81a8c3eea57eae9c9927429788",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapIV-partE-sec674.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 311",
+        "versionSha256": "4836afcb4025f1a617857a33bf4a2f977fbcbccca6e1051d28930ddc4c197a76"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 42 U.S.C. 674 LII text."
+    },
+    {
+      "id": "drive.fact_register.federal_share_of_iv_e_statewide_data_system_development_and_operation.us",
+      "jurisdiction": "US",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal share of IV-E statewide data system development and operation",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "50 percent",
+      "source": {
+        "citation": "42 U.S.C. 674(a)(3)(C)-(D)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(C) 50 percent of so much of such expenditures as are for the planning, design, development, or installation of statewide mechanized data collection and information retrieval systems ... (D) 50 percent of so much of such expenditures as are for the operation of the statewide mechanized data collection and information retrieval systems referred to in subparagraph (C)",
+        "snippetHash": "6af5cd153c21eba873f4af68fabccba0dd4519afef354236de8c3a74b337b046",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapIV-partE-sec674.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 312",
+        "versionSha256": "fdb5c196f894b8d2abdd6fe3ca0a0ff0803f06ec850369b15355ea1123d24245"
+      },
+      "notes": "CCWIS rules at 45 CFR 1355.50-1355.59. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 42 U.S.C. 674 LII text."
+    },
+    {
+      "id": "drive.fact_register.federal_share_of_other_iv_e_administrative_costs.us",
+      "jurisdiction": "US",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal share of other IV-E administrative costs",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "One-half of the remainder",
+      "source": {
+        "citation": "42 U.S.C. 674(a)(3)(E)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(E) one-half of the remainder of such expenditures",
+        "snippetHash": "875a65619245e72ced4747837bedc87701780306251506d7c4465413b0304b10",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapIV-partE-sec674.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 313",
+        "versionSha256": "7243aaee5838a9ddd69a4e353403cf48d3001263af00e427babac78a4e074b81"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 42 U.S.C. 674 LII text."
+    },
+    {
+      "id": "drive.fact_register.iv_e_designated_placement_requirement_for_lgbtqi_children.us",
+      "jurisdiction": "US",
+      "program": "Foster Care and Adoption Assistance (IV-E)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "IV-E designated placement requirement for LGBTQI+ children",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": "Rescinded effective 2026-07-14",
+      "source": {
+        "citation": "FR Doc. 2026-14131",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "This rule finalizes the removal of the requirements issued in the Designated Placement Requirements Under Titles IV-E and IV-B for LGBTQI+ Children final rule that was published on April 30, 2024 ... This final rule is effective July 14, 2026.",
+        "snippetHash": "9e2e86fa1a147a32c6731bed20e80d4c5499fe5f444435b95e606ae09184c9aa",
+        "url": "https://www.federalregister.gov/d/2026-14131",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 314",
+        "versionSha256": "4572db951721147b996db4bc4e48439f373431dc95b7a70ba89a4b28fa7d8045"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 91 FR 43045."
+    }
+  ]
+}

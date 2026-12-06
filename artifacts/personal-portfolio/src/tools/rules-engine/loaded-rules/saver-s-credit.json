@@ -1,0 +1,85 @@
+{
+  "$comment": "Saver's Credit rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_tax_savers_credit_agi_ceiling",
+      "jurisdiction": "US",
+      "program": "Saver's Credit",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Retirement Savings Contributions Credit AGI Ceiling (IRC Sec. 25B(b)(1)) - MFJ $79,000",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "adjustedGrossIncome"
+          },
+          7900000
+        ]
+      },
+      "inputs": [
+        "fact:adjustedGrossIncome"
+      ],
+      "source": {
+        "citation": "IRC Sec. 25B(b)(1); Rev. Proc. 2024-40, Sec. 3.13",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "...the limitation under sections 25B(b)(1)(C) and 25B(b)(1)(D) is increased from $76,500 to $79,000.",
+        "snippetHash": "a75a922ad5471848deff0cf7496a22bb61f2939965240cdac63dd1ba7a5158ef",
+        "url": "https://www.irs.gov/pub/irs-drop/n-24-80.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 119 (fr_tax_savers_credit_agi_ceiling)",
+        "versionSha256": "ccb19d0325f16cdd352793f841df054fca03ce1a8a7631bdb3a72060864c0b56"
+      },
+      "notes": "Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_tax_savers_credit_filer_age",
+      "jurisdiction": "US",
+      "program": "Saver's Credit",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Retirement Savings Contributions Credit Filer Age >= 18 (IRC Sec. 25B(c))",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "ge",
+        "args": [
+          {
+            "fact": "filerAge"
+          },
+          18
+        ]
+      },
+      "inputs": [
+        "fact:filerAge"
+      ],
+      "source": {
+        "citation": "IRC Sec. 25B(c)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The term \"eligible individual\" means any individual if such individual has attained the age of 18 as of the close of the taxable year.",
+        "snippetHash": "9b117b65b03e793e7e9b2adf0255adf947aca7283f51aa00642eae0b68a55cdb",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25B.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 120 (fr_tax_savers_credit_filer_age)",
+        "versionSha256": "cbfcb355d55248481b76059b98c4a4c6bb28cb3465a04b9b63a164826639af77"
+      },
+      "notes": "Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ]
+}

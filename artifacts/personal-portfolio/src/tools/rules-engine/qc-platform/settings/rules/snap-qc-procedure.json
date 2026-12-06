@@ -1,0 +1,3487 @@
+{
+  "$comment": "QC procedure parameters read from the October 2026 Handbook 310, 5 U.S.C. 6103 and FNS-380-1.",
+  "rules": [
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.disposition_days",
+      "kind": "parameter",
+      "title": "Days after the end of the sample month to dispose of a review",
+      "unit": "days",
+      "value": 115,
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "source": {
+        "citation": "FNA Handbook 310, Last Updated October 2026 (QC PM 26-06, 2026-09-17), Section 120 Review Periods / Section 190",
+        "snippet": "All cases (100 percent) selected in a sample month must be disposed of and the findings released to FNA within 115 days of the end of the sample month.",
+        "snippetHash": "d67f349dc3d494d55b4ed4c38580386c58c685a8a1295a8b1a812a81e136b79c",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12",
+        "governing": [
+          {
+            "identity": "fna-handbook-310-2026",
+            "citation": "FNA Handbook 310 (QC PM 26-06, 2026-09-17)",
+            "documentType": "handbook",
+            "url": "https://www.fns.usda.gov/taxonomy/term/142",
+            "sha256": "sha256:a79af07026cc16d8b9cb52105101a6b7ddabbf045d23163658a906a6f39b1927",
+            "retrievedAt": "2026-10-10",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "defines_procedure",
+            "roleExplanation": "FNA Handbook 310, Last Updated October 2026 (QC PM 26-06) sets the procedure recorded in this rule (Days after the end of the sample month to dispose of a review)"
+          }
+        ]
+      },
+      "notes": "Also 7 CFR 275.21(b)(2) (not read this session). Start date of the 115-day rule not checked; unchanged in the 2021 edition. Tier 1: the quoted source was found in the uploaded primary text, but the start date is not yet verified from version history and the change has not been approved through the rule-change flow."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.arbitration_days",
+      "kind": "parameter",
+      "title": "Days to request arbitration of a regional findings letter",
+      "unit": "days",
+      "value": 20,
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "source": {
+        "citation": "FNA Handbook 310, Last Updated October 2026 (QC PM 26-06, 2026-09-17), Section 1422, 1433",
+        "snippet": "A State agency must request arbitration within 20 calendar days of receipt of the regional findings letter. The first day of the 20-day period begins on the day after the day the State agency receives the findings.",
+        "snippetHash": "acd0a324d11081cd878220d29edb24e5a4a679ed02652564ec67e4e9be59d0b5",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12",
+        "governing": [
+          {
+            "identity": "fna-handbook-310-2026",
+            "citation": "FNA Handbook 310 (QC PM 26-06, 2026-09-17)",
+            "documentType": "handbook",
+            "url": "https://www.fns.usda.gov/taxonomy/term/142",
+            "sha256": "sha256:a79af07026cc16d8b9cb52105101a6b7ddabbf045d23163658a906a6f39b1927",
+            "retrievedAt": "2026-10-10",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "defines_procedure",
+            "roleExplanation": "FNA Handbook 310, Last Updated October 2026 (QC PM 26-06) sets the procedure recorded in this rule (Days to request arbitration of a regional findings letter)"
+          }
+        ]
+      },
+      "notes": "Late disposition shortens the period day for day (Section 1423, read in the 2021 edition; not re-read in 2026). Weekend, Federal or State holiday on the last day: runs to the end of the next workday (Section 1433). Tier 1: the quoted source was found in the uploaded primary text, but the start date is not yet verified from version history and the change has not been approved through the rule-change flow."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.holiday_rules",
+      "kind": "parameter",
+      "title": "Federal legal public holidays used to extend a deadline",
+      "unit": "json",
+      "value": {
+        "fixed": [
+          [1, 1],
+          [6, 19],
+          [7, 4],
+          [11, 11],
+          [12, 25]
+        ],
+        "nth": [
+          {
+            "m": 1,
+            "dow": 1,
+            "n": 3
+          },
+          {
+            "m": 2,
+            "dow": 1,
+            "n": 3
+          },
+          {
+            "m": 5,
+            "dow": 1,
+            "n": -1
+          },
+          {
+            "m": 9,
+            "dow": 1,
+            "n": 1
+          },
+          {
+            "m": 10,
+            "dow": 1,
+            "n": 2
+          },
+          {
+            "m": 11,
+            "dow": 4,
+            "n": 4
+          }
+        ]
+      },
+      "effective": {
+        "from": "2021-06-17"
+      },
+      "source": {
+        "citation": "5 U.S.C. 6103(a),(b) (Cornell LII mirror, read 2026-10-10: https://law.cornell.edu/uscode/text/5/6103)",
+        "snippet": "Juneteenth National Independence Day, June 19. Independence Day, July 4. Labor Day, the first Monday in September. Columbus Day, the second Monday in October.",
+        "snippetHash": "c9c5b82d74a58365265e9ab04b7b132898669b81b7f1e94626f17d4e07875a59",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12",
+        "governing": [
+          {
+            "identity": "usc-5-6103",
+            "citation": "5 U.S.C. 6103",
+            "documentType": "statute",
+            "url": "https://www.law.cornell.edu/uscode/text/5/6103",
+            "sha256": "sha256:1012187caad462f84b5efbd15c6b2730b0f0a9e35ba5f4f12c2defda0a3bcfd0",
+            "retrievedAt": "2026-10-11",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "establishes_requirement",
+            "roleExplanation": "5 U.S.C. 6103, Holidays states the requirement recorded in this rule (Federal legal public holidays used to extend a deadline)"
+          }
+        ]
+      },
+      "notes": "fixed = [month, day]; nth = month, weekday (0=Sunday), n-th occurrence (-1 = last). Saturday holidays are also observed on the Friday before (6103(b)(1)); Sunday observed on Monday is applied by the code and is not stated in 6103(b)(1) as read. Juneteenth in force since 2021-06-17; this rule applies it to all dates, which only matters for sample months before 2021."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.any_element_natures",
+      "kind": "parameter",
+      "title": "Nature codes valid with any element",
+      "unit": "json",
+      "value": [97, 98, 99],
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "source": {
+        "citation": "FNS-380-1 (OMB 0584-0299), Item 13 (stored copy; see governing sources)",
+        "snippet": "These nature codes may be used in any element: Nature code (97) - Change was not required to be reported by the household or acted upon by the State agency based on timeframes and reporting requirements. Nature code (98) - Transcription or computation errors. Nature code (99) - Use this nature code when 97,98, or none of the listed nature codes under an element apply to the error being recorded.",
+        "snippetHash": "018e1f78b8ca1d2a8a5332e304c3f7b0412bbf3cfb004edae9750803c9332ef8",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12",
+        "governing": [
+          {
+            "identity": "fns-380-1-schedule",
+            "citation": "FNS-380-1 (OMB 0584-0299)",
+            "documentType": "manual",
+            "url": "https://www.fns.usda.gov/taxonomy/term/142",
+            "sha256": "sha256:93f611bd5d871dd2ed2d9552f5f5445b5fd6a7fa45eb26bbd7fb7c3ae3b9902e",
+            "retrievedAt": "2026-10-10",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "defines_procedure",
+            "roleExplanation": "FNS-380-1 Quality Control Review Schedule with instructions sets the procedure recorded in this rule (Nature codes valid with any element)"
+          }
+        ]
+      },
+      "notes": "The form's OMB expiration date (2026-09-30) has passed; renewal noticed in the Federal Register 2026-05-18. Tier 1: the quoted source was found in the uploaded primary text, but the start date is not yet verified from version history and the change has not been approved through the rule-change flow."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "kind": "parameter",
+      "unit": "date",
+      "effective": {
+        "from": "2025-07-04"
+      },
+      "id": "snap.qc.obbb_abawd_misapplication_exclusion_end",
+      "title": "QC variance exclusion for misapplied OBBB ABAWD changes ends",
+      "description": "A 120-day variance exclusion applies to misapplication of four ABAWD changes: the dependent-child exception (under 14), removal of the homeless, veteran and former-foster-youth exceptions, the new Indian exceptions, and the age increase to 18-64. Misapplications after this date are not excluded.",
+      "value": "2025-11-01",
+      "source": {
+        "citation": "FNS SNAP Provisions of the OBBB Act of 2025: ABAWD Exceptions - Implementation Memorandum (2025-10-03)",
+        "snippet": "The exclusionary period end date for all the above provisions is November 1, 2025.",
+        "snippetHash": "8d41975c745eb751241139656bdeb21ee72a2ce6578e31fe1099c00067b29ce3",
+        "tier": 0,
+        "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-abawd-exceptions-implementation.pdf",
+        "governing": [
+          {
+            "identity": "fna-snap-obbb-abawd-exceptions-memo-2025-10-03",
+            "citation": "FNS SNAP Provisions of the OBBB Act of 2025: ABAWD Exceptions - Implementation Memorandum (2025-10-03)",
+            "documentType": "memo",
+            "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-abawd-exceptions-implementation.pdf",
+            "retrievedAt": "2026-11-08",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on an online read; the stored copy with this sha256 was added 2026-11-08",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The FNS implementation memo states the changed ABAWD exceptions recorded in this rule",
+            "sha256": "sha256:76be3ef5148bca0ced113e1bb3d96d5ef928840de97ce45ea63f70b33510e427"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on an online read; the stored copy with this sha256 was added 2026-11-08",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "The quoted passage is in the stored copy settings/sources/fna-snap-obbb-abawd-exceptions-memo-2025-10-03.txt. The variance exclusion check reads it: a finding that records this exclusion is left out of the error only when the action on the case fell from the start date of this record to this date, on or after the day the State put the change in effect (7 CFR 275.12(d)(2)(vii)). The memo says early implementation does not apply."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "kind": "parameter",
+      "unit": "date",
+      "effective": {
+        "from": "2025-07-04"
+      },
+      "id": "snap.qc.obbb_alien_misapplication_exclusion_end",
+      "title": "QC variance exclusion for misapplied OBBB noncitizen eligibility changes ends",
+      "description": "A 120-day variance exclusion applies to misapplication of the P.L. 119-21 sec. 10108 noncitizen eligibility changes. A State that implements late receives only the remaining time; one that implements after this date receives no exclusion.",
+      "value": "2025-11-01",
+      "source": {
+        "citation": "FNS SNAP Provisions of the OBBB Act of 2025: Alien SNAP Eligibility - Implementation Memorandum (2025-10-31)",
+        "snippet": "until the exclusionary period end date on November 1, 2025",
+        "snippetHash": "fbe789a9218616969f7e352bffbef590b63deed715f0d1e71bd597ca8af22345",
+        "tier": 0,
+        "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf",
+        "governing": [
+          {
+            "identity": "fna-snap-obbb-alien-eligibility-memo-2025-10-31",
+            "citation": "FNS SNAP Provisions of the OBBB Act of 2025: Alien SNAP Eligibility - Implementation Memorandum (2025-10-31)",
+            "documentType": "memo",
+            "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf",
+            "retrievedAt": "2026-11-08",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on an online read; the stored copy with this sha256 was added 2026-11-08",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The FNS implementation memo states the end of the quality control exclusion period recorded in this rule",
+            "sha256": "sha256:ffbe500f544fe1a55b83c999b1ac0f073b2cdf88464dae25eff4e903818f854f"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on an online read; the stored copy with this sha256 was added 2026-11-08",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "The quoted passage is in the stored copy settings/sources/fna-snap-obbb-alien-eligibility-memo-2025-10-31.txt. The variance exclusion check reads it: a finding that records this exclusion is left out of the error only when the action on the case fell from the start date of this record to this date, on or after the day the State put the change in effect; a State that put it in effect after this date gets no exclusion (7 CFR 275.12(d)(2)(vii)). The memo says early implementation does not apply."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.active_min",
+      "kind": "computation",
+      "title": "Minimum annual active-case sample size (standard formula)",
+      "unit": "count",
+      "expr": {
+        "op": "if",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "qc.avg_monthly_active_caseload"
+              },
+              60000
+            ]
+          },
+          2400,
+          {
+            "op": "if",
+            "args": [
+              {
+                "op": "ge",
+                "args": [
+                  {
+                    "fact": "qc.avg_monthly_active_caseload"
+                  },
+                  10000
+                ]
+              },
+              {
+                "op": "add",
+                "args": [
+                  300,
+                  {
+                    "op": "pct",
+                    "of": {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "qc.avg_monthly_active_caseload"
+                        },
+                        10000
+                      ]
+                    },
+                    "rate": 4.2,
+                    "mode": "ceil"
+                  }
+                ]
+              },
+              300
+            ]
+          }
+        ]
+      },
+      "inputs": ["fact:qc.avg_monthly_active_caseload"],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.11(b)",
+        "snippet": "10,000 to 59,999 n = 300 + [0.042(N-10,000)]",
+        "snippetHash": "517177ef91e0fc4a4a805cc5de4fd0034818c7cb5ec5124646a7c6cdc3c7d512",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "N is the average monthly reviewable caseload during the annual review period. The quoted text does not say how the bracketed amount is rounded; ceil is used so the sample is never short. Confirm with FNS."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.active_min_certified",
+      "kind": "computation",
+      "title": "Minimum annual active-case sample size (with reliability certification)",
+      "unit": "count",
+      "expr": {
+        "op": "if",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "qc.avg_monthly_active_caseload"
+              },
+              60000
+            ]
+          },
+          1020,
+          {
+            "op": "if",
+            "args": [
+              {
+                "op": "ge",
+                "args": [
+                  {
+                    "fact": "qc.avg_monthly_active_caseload"
+                  },
+                  12942
+                ]
+              },
+              {
+                "op": "add",
+                "args": [
+                  300,
+                  {
+                    "op": "pct",
+                    "of": {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "qc.avg_monthly_active_caseload"
+                        },
+                        12941
+                      ]
+                    },
+                    "rate": 1.53,
+                    "mode": "ceil"
+                  }
+                ]
+              },
+              300
+            ]
+          }
+        ]
+      },
+      "inputs": ["fact:qc.avg_monthly_active_caseload"],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.11(b)",
+        "snippet": "12,942 to 59,999 n = 300 + [0.0153(N-12,941)]",
+        "snippetHash": "bd5448d9f48cb3bb81fda961bb82bdb0cea63a8a2cb981b526bbe67e64da524b",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Requires the sampling-plan statement in 275.11(a)(2)(iii). The quoted text does not say how the bracketed amount is rounded; ceil is used so the sample is never short. Confirm with FNS."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.negative_min",
+      "kind": "computation",
+      "title": "Minimum annual negative-case sample size (standard formula)",
+      "unit": "count",
+      "expr": {
+        "op": "if",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "qc.avg_monthly_negative_caseload"
+              },
+              5000
+            ]
+          },
+          800,
+          {
+            "op": "if",
+            "args": [
+              {
+                "op": "ge",
+                "args": [
+                  {
+                    "fact": "qc.avg_monthly_negative_caseload"
+                  },
+                  500
+                ]
+              },
+              {
+                "op": "add",
+                "args": [
+                  150,
+                  {
+                    "op": "pct",
+                    "of": {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "qc.avg_monthly_negative_caseload"
+                        },
+                        500
+                      ]
+                    },
+                    "rate": 14.4,
+                    "mode": "ceil"
+                  }
+                ]
+              },
+              150
+            ]
+          }
+        ]
+      },
+      "inputs": ["fact:qc.avg_monthly_negative_caseload"],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.11(b)",
+        "snippet": "500 to 4,999 n = 150 + [0.144(N-500)]",
+        "snippetHash": "1708b55ae8ad7552093501ab368e227b97c2789ce4aac415837267270f5c5262",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "N is the average monthly negative caseload. The quoted text does not say how the bracketed amount is rounded; ceil is used so the sample is never short. Confirm with FNS."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.negative_min_certified",
+      "kind": "computation",
+      "title": "Minimum annual negative-case sample size (with reliability certification)",
+      "unit": "count",
+      "expr": {
+        "op": "if",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "qc.avg_monthly_negative_caseload"
+              },
+              5000
+            ]
+          },
+          680,
+          {
+            "op": "if",
+            "args": [
+              {
+                "op": "ge",
+                "args": [
+                  {
+                    "fact": "qc.avg_monthly_negative_caseload"
+                  },
+                  684
+                ]
+              },
+              {
+                "op": "add",
+                "args": [
+                  150,
+                  {
+                    "op": "pct",
+                    "of": {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "qc.avg_monthly_negative_caseload"
+                        },
+                        683
+                      ]
+                    },
+                    "rate": 12.24,
+                    "mode": "ceil"
+                  }
+                ]
+              },
+              150
+            ]
+          }
+        ]
+      },
+      "inputs": ["fact:qc.avg_monthly_negative_caseload"],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.11(b)",
+        "snippet": "684 to 4,999 n = 150 + [ 0.1224(N-683)]",
+        "snippetHash": "45dc2cb5420798b13d4606c18a6bc8c25ec08b6a53d1d356f0256c684531b7d7",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Requires the sampling-plan statement in 275.11(a)(2)(iv). The quoted text does not say how the bracketed amount is rounded; ceil is used so the sample is never short. Confirm with FNS."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.sample.caseload_growth_tolerance_pct",
+      "kind": "parameter",
+      "title": "Caseload growth above the estimate that requires a larger sample",
+      "unit": "percent",
+      "value": 20,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.11(b)(3)",
+        "snippet": "If the actual caseload is more than 20 percent larger than the estimated caseload",
+        "snippetHash": "8dbfcc4a8dd117b7f5f51e08466be08c8e1c3ecb57605d9851961d4d88b018d7",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Below 20 percent, FNS does not penalize a State that does not adjust its sample size."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.me_schedule.submit_days_before",
+      "kind": "parameter",
+      "title": "State ME review schedule is due to the FNS regional office this many days before the next review year",
+      "unit": "days",
+      "value": 60,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.20(a)",
+        "snippet": "shall submit its review schedule to the appropriate FNS regional office at least 60 days prior to the beginning of the next year's review period",
+        "snippetHash": "957582d41440e2ba1061118d6ed4430574c74f62f9d6f68dd0e34291a4f2027f",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.progress_report_days",
+      "kind": "parameter",
+      "title": "Monthly sample-selection and completion progress report is due this many days after the end of the sample month",
+      "unit": "days",
+      "value": 125,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.21(c)",
+        "snippet": "the monthly progress of sample selection and completion within 125 days after the end of the sample month",
+        "snippetHash": "8b9ae7c67a46d2f12c09e7b69f943f48dd2ad7db8f49354f3540145a64026d0b",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Extends automatically if FNS extends the 275.21(b)(2) disposition time frame."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.fns_notice_target_areas_days",
+      "kind": "parameter",
+      "title": "FNS notifies State agencies of minimum program areas to be reviewed at least this many days before the review year",
+      "unit": "days",
+      "value": 90,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.8(a)",
+        "snippet": "FNS will notify State agencies of the minimum program areas to be reviewed at least 90 days before the beginning of each annual review period",
+        "snippetHash": "6ce254926ffe5a0532c995f53ddd086db359cdc79728d7ed096951932e15a393",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.household.release_return_days",
+      "kind": "parameter",
+      "title": "Household refusal/failure to cooperate: days to return a signed release of information after agreeing or being asked",
+      "unit": "days",
+      "value": 10,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.12",
+        "snippet": "The household does not return a signed release of information statement to the reviewer within 10 days of either agreeing to do so or receiving a request from the reviewer sent Certified Mail-Return Receipt Requested",
+        "snippetHash": "c2c0c7bcaf87ccd726bff132bc9bc92587a42d15086629adf35343ccdbe25153",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Reviewer must still check whether the household has merely failed rather than refused. Pinpoint paragraph not confirmed; section-level cite."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.household.reschedule_interview_days",
+      "kind": "parameter",
+      "title": "Household that misses a scheduled interview: days to contact the reviewer to reschedule",
+      "unit": "days",
+      "value": 10,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.12",
+        "snippet": "does not contact the reviewer within 10 days of the date of the scheduled interview to reschedule the interview",
+        "snippetHash": "f77e0b5b5e652b8d4bf52dad8ca252edf00d55efd19bdc5db01bb9d7ed12ae3a",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Pinpoint paragraph not confirmed; section-level cite."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.liability.at_risk_payment_days",
+      "kind": "parameter",
+      "title": "State must pay at-risk liability within this many days of the final billing or appeal decision",
+      "unit": "days",
+      "value": 30,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.23",
+        "snippet": "within 30 days of the date of the final billing",
+        "snippetHash": "75ced57c67f6013ec00141bac05b57f69fe4f41e86bfe1be0fb92dcfb9b4abd8",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Also 30 days from the appeal decision where the following-year liability is not reduced to $0. Pinpoint paragraph not confirmed; section-level cite."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.corrective_action.plan_days",
+      "kind": "parameter",
+      "title": "State agency develops corrective action within this many days of receiving findings of each review",
+      "unit": "days",
+      "value": 60,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.3",
+        "snippet": "Within 60 days of receipt of the findings of each review established below, State agencies shall develop corrective action",
+        "snippetHash": "bc37eb1105118ef930497b74ba2085cfa81b126a1e4180fb5f7cd50658d82acf",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Pinpoint paragraph not confirmed; section-level cite."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.variance_exclusion.new_provision_days",
+      "kind": "parameter",
+      "title": "Variance from a new regulation or implementing memo for a Federal law change is excluded for this many days from the required implementation date",
+      "unit": "days",
+      "value": 120,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.12(d)(2)(vii)",
+        "snippet": "any variance resulting from application of a new Program regulation or implementing memorandum of a mandatory or optional change in Federal law that occurs during the first 120 days from the required implementation date",
+        "snippetHash": "97a627c101eba0b1bbd480eecf5e3fa75dc34375421c1529214424cb89745afb",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "The variance exclusion check reads it: the window for qc.variance_excl.new_provision_120_days ends this many days after the required implementation date, or after the State's early start date when the agency setting qcVarianceExclusion.earlyImplementation records the State's written notice to the FNA Regional Office before it started (7 CFR 275.12(d)(2)(vii)(A) and (D))."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.refusal.reapply_ineligibility_days",
+      "kind": "parameter",
+      "title": "A household terminated for refusing to cooperate with QC and reapplying after this many days from the end of the annual review period is not held ineligible for that refusal",
+      "unit": "days",
+      "value": 125,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 273.2(d)",
+        "snippet": "reapplies after 125 days from the end of the annual review period, the household shall not be determined ineligible for its refusal to cooperate with a State quality control reviewer",
+        "snippetHash": "f635e790e2a05eea2934edc947b58e7dd1a6e2fd3e7040e1704c4e381edc1b45",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-273",
+            "citation": "7 CFR Part 273",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-273",
+            "sha256": "sha256:92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.variance_excl.unverifiable_income",
+      "kind": "test",
+      "title": "Variance excluded: gross nonexempt income that could not be verified because the source would not cooperate and no other source existed",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.income_source_refused_verification"
+          },
+          {
+            "fact": "v.no_other_verification_source"
+          },
+          {
+            "fact": "v.conclusive_documentation_of_attempts"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.income_source_refused_verification",
+        "fact:v.no_other_verification_source",
+        "fact:v.conclusive_documentation_of_attempts"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.12(d)(2)(i)",
+        "snippet": "Any variance resulting from the nonverified portion of a household's gross nonexempt income where there is conclusive documentation",
+        "snippetHash": "734b50e82905f72539667ec41c65822d5e18d45a2dd3ee3cf52be150013a4d77",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Value is true when the variance is excluded from the error analysis. Without conclusive documentation (a list of attempts and why they failed) nothing is excluded."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.variance_excl.expedited_postponed_verification",
+      "kind": "test",
+      "title": "Variance excluded: expedited case with postponed verification, in the first month of participation (or the second month when the household applied after the 15th)",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "fact": "v.expedited_first_month"
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "fact": "v.expedited_second_month"
+                  },
+                  {
+                    "fact": "v.applied_after_15th"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "v.from_postponed_verification"
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "v.is_residency_or_boi_or_identity_or_expedited_income_error"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.expedited_first_month",
+        "fact:v.expedited_second_month",
+        "fact:v.applied_after_15th",
+        "fact:v.from_postponed_verification",
+        "fact:v.is_residency_or_boi_or_identity_or_expedited_income_error"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.12(d)(2)(ii)",
+        "snippet": "Any variance in cases certified under expedited certification procedures resulting from postponed verification of an element of eligibility",
+        "snippetHash": "a448853821a051dfadc036a7ca61e3b5e2188250577c5221cf069f59d3616972",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          },
+          {
+            "identity": "fna-handbook-310-2026",
+            "citation": "FNA Handbook 310 (QC PM 26-06, 2026-09-17) s.753.2",
+            "documentType": "handbook",
+            "url": "https://www.fns.usda.gov/taxonomy/term/142",
+            "sha256": "sha256:a79af07026cc16d8b9cb52105101a6b7ddabbf045d23163658a906a6f39b1927",
+            "retrievedAt": "2026-10-10",
+            "reviewedBy": "Graham O'Neill, decided 2026-11-08 to follow s.753.2 for a household that applied after the 15th",
+            "role": "defines_procedure",
+            "roleExplanation": "Handbook 310 s.753.2 extends the exclusion to the second month's issuance when the household applied after the 15th and was entitled to expedited service and waived verification for both months"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Value is true when the variance is excluded from the error analysis. A residency deficiency, basis-of-issuance computation mistake, participant identification mistake or incorrect expedited income accounting is still included. 7 CFR 275.12(d)(2)(ii) limits the exclusion to the first month; Handbook 310 s.753.2 also applies it to the second month when the household applied after the 15th and got waived verification for both months. The owner decided on 2026-11-08 to follow s.753.2 for that case only."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.variance_excl.unreported_not_required",
+      "kind": "test",
+      "title": "Variance excluded: change after certification that was not reported and was not required to be reported by the review date",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.change_after_certification"
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "v.was_reported"
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "v.required_to_be_reported_by_review_date"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.change_after_certification",
+        "fact:v.was_reported",
+        "fact:v.required_to_be_reported_by_review_date"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.12(d)(2)(iii)",
+        "snippet": "Any variance subsequent to certification in an element of eligibility or basis of issuance which was not reported and was not required to have been reported as of the review date",
+        "snippetHash": "c67f32f81b8332df0e7f2504f21c8c7378f7928091f3c0881f3e47cf77cdb6b0",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Value is true when the variance is excluded from the error analysis. If the change was reported and the State did not act under 273.12(c) or 273.21(j), the variance is included."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.variance_excl.questionable_expense_not_provided_for",
+      "kind": "test",
+      "title": "Variance excluded: a questionable claimed deduction left out of the benefit level so certification would not be delayed",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.deduction_not_provided_for_questionable_expense"
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "v.verification_later_provided_state_did_not_redetermine"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.deduction_not_provided_for_questionable_expense",
+        "fact:v.verification_later_provided_state_did_not_redetermine"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.12(d)(2)(iv)",
+        "snippet": "Any variance in deductible expenses which was not provided for in determining a household's benefit level in accordance with",
+        "snippetHash": "ab4de1c51b07cecb024e06f7b8870af4de250dd4a5d39323a3eee6d522df6688",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Value is true when the variance is excluded from the error analysis. If the household later gives the verification and the State does not redetermine benefits under 273.12(c), the variance is included."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.variance_excl.federal_source_info",
+      "kind": "test",
+      "title": "Variance excluded: information from an appropriate Federal source that the State correctly processed",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.info_from_appropriate_federal_source"
+          },
+          {
+            "fact": "v.correctly_processed_timely"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.info_from_appropriate_federal_source",
+        "fact:v.correctly_processed_timely"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.12(d)(2)(v)",
+        "snippet": "Any variance resulting from use by the State agency of information concerning households or individuals from an appropriate Federal source",
+        "snippetHash": "3aa52569888bdbf7f8395272c550609032eddb3ebf350be2a0e7f94a1e3dac51",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Value is true when the variance is excluded from the error analysis. An appropriate Federal source verifies income it pays directly, expenses it bills directly, or circumstances it defines. Timely means the most current information available at the worker's action."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.variance_excl.save_verification",
+      "kind": "test",
+      "title": "Variance excluded: alien documentation verified through SAVE with the required proof",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.based_on_save_verification"
+          },
+          {
+            "fact": "v.state_used_save_properly"
+          },
+          {
+            "fact": "v.state_gave_name_status_and_verification_number_or_g845"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.based_on_save_verification",
+        "fact:v.state_used_save_properly",
+        "fact:v.state_gave_name_status_and_verification_number_or_g845"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.12(d)(2)(vi)(A)",
+        "snippet": "A variance based on a verification of alien documentation by INS",
+        "snippetHash": "363d50266705430150bc88e502e71a80fddca61342b6e4ac8a990bb8e1773d4c",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Value is true when the variance is excluded from the error analysis."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.variance_excl.save_wait",
+      "kind": "test",
+      "title": "Variance excluded: State was waiting for a SAVE (INS) response",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.waiting_for_ins_response"
+          },
+          {
+            "fact": "v.state_used_save_properly"
+          },
+          {
+            "fact": "v.state_gave_request_date_or_g845"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.waiting_for_ins_response",
+        "fact:v.state_used_save_properly",
+        "fact:v.state_gave_request_date_or_g845"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.12(d)(2)(vi)(B)",
+        "snippet": "A variance based on the State agency's wait for the response of INS to the State agency's request for official verification of the alien's documentation",
+        "snippetHash": "30f44075eb20c8ddbfed59ae1b2a490cda94406df42d949912598ec83e252855",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Value is true when the variance is excluded from the error analysis."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.variance_excl.new_provision_120_days",
+      "kind": "test",
+      "title": "Variance excluded: new regulation or implementing memo for a Federal law change, within 120 days of the required implementation date",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.from_new_provision"
+          },
+          {
+            "fact": "v.within_120_days_of_implementation_date"
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "v.occurred_before_state_implemented"
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "v.recertified_or_acted_on_since"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.from_new_provision",
+        "fact:v.within_120_days_of_implementation_date",
+        "fact:v.occurred_before_state_implemented",
+        "fact:v.recertified_or_acted_on_since"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.12(d)(2)(vii)",
+        "snippet": "any variance resulting from application of a new Program regulation or implementing memorandum of a mandatory or optional change in Federal law that occurs during the first 120 days from the required implementation date",
+        "snippetHash": "97a627c101eba0b1bbd480eecf5e3fa75dc34375421c1529214424cb89745afb",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Value is true when the variance is excluded from the error analysis. The period starts on the required date, or on an earlier State implementation date if the State told the FNS Regional Office in writing beforehand. It ends on the 120th day after the start: the required date, or the earlier State date when (vii)(A) applies ((vii)(A), (D)). A State that implemented after the period cannot exclude. Implementation is the date of written statewide notice to workers. See qc.variance_exclusion.new_provision_days. The exclusion lasts only \"until the case is required to be recertified or acted upon for some other reason\" (7 CFR 275.12(d)(2)(vii)); v.recertified_or_acted_on_since is yes when that happened before the sample month."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.variance_excl.incorrect_written_federal_policy",
+      "kind": "test",
+      "title": "Variance excluded: State correctly followed incorrect written policy from an authorized Departmental employee",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.from_incorrect_written_federal_policy"
+          },
+          {
+            "fact": "v.state_applied_it_correctly"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.from_incorrect_written_federal_policy",
+        "fact:v.state_applied_it_correctly"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.12(d)(2)(viii)",
+        "snippet": "Any variance resulting from incorrect written policy that a State agency acts on that is provided by a Departmental employee authorized to issue SNAP policy",
+        "snippetHash": "147f6047c111d331e826275a686d1896a0d90f372b2599c0d238946e79a2f98c",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Value is true when the variance is excluded from the error analysis. Written Federal policy includes regulations, notices, handbooks, category three and four Policy Interpretation Response System memoranda, regional memoranda issued under them, and FNS letters commenting on the State manual."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.variance_excl.child_support_unreported_change",
+      "kind": "test",
+      "title": "Variance excluded: child support deduction variance from an unreported change since the last certification",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.element_is_child_support_deduction"
+          },
+          {
+            "fact": "v.from_unreported_change_after_certification"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.element_is_child_support_deduction",
+        "fact:v.from_unreported_change_after_certification"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.12(d)(2)(ix)",
+        "snippet": "Any variance in a child support deduction which was the result of an unreported change subsequent to the most recent certification action shall be excluded from the error determination",
+        "snippetHash": "6fe3c01b784bea601aea37ade67812af58e74ae8e4844085152279d6247f9690",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Value is true when the variance is excluded from the error analysis."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.review.restored_benefits_excluded",
+      "kind": "parameter",
+      "title": "Restored or retroactive benefits in the sample month are excluded from the eligibility and basis of issuance determination",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.12(e)",
+        "snippet": "the portion of the allotment which is the restored or retroactive benefit shall be excluded from the determination of the household's eligibility and/or basis of issuance",
+        "snippetHash": "c1bc2f9642a720431b90f3b5baed7cd88aff64ee3c0a275c8cd8f22417bbbf68",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.review.eligibility_error_overrides_boi",
+      "kind": "parameter",
+      "title": "A case with an ineligibility variance and basis of issuance variances is an eligibility error",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.12(f)(1)",
+        "snippet": "Whenever a case contains a variance in an element which results in an ineligibility determination and there are also variances in elements which would cause a basis of issuance error, the case shall be treated as an eligibility error",
+        "snippetHash": "62dbd160c45b984b422089db2c811439678272ed7787cff0dd20598ef70c9934",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.review.certified_mail_response_days",
+      "kind": "parameter",
+      "title": "Household that does not answer a certified-mail reviewer letter within this many days of receipt is treated as refusing to cooperate",
+      "unit": "days",
+      "value": 30,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.12(g)(1)(ii)(A)",
+        "snippet": "The household does not respond to a letter from the reviewer sent Certified Mail-Return Receipt Requested within 30 days of the date of receipt",
+        "snippetHash": "f007fe13169a0fe85424bcecc7f78e74c764cf924ac52370fdda8979d2c7798c",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.review.locate_household_min_sources",
+      "kind": "parameter",
+      "title": "Reviewer contacts at least this many sources to locate a household whose address is unknown",
+      "unit": "count",
+      "value": 2,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.12(g)(1)(i)",
+        "snippet": "the reviewer shall attempt to locate the household by contacting at least two sources",
+        "snippetHash": "ec5943007111d00cc4fa37cba0ad60a180b66f49cd53403a80f2aac8ce7acf79",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.negative.valid_test",
+      "kind": "test",
+      "title": "Negative case valid: record documents that denial, suspension or termination was correct for the reason in the notice",
+      "unit": "bool",
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "fact": "v.neg_verified_in_record"
+          },
+          {
+            "fact": "v.neg_verified_by_contact"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.neg_verified_in_record",
+        "fact:v.neg_verified_by_contact"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.13(c)(1)",
+        "snippet": "A negative case shall be considered valid if the reviewer is able to verify through documentation in the household case record that a household was correctly denied, suspended, or terminated",
+        "snippetHash": "dad69ebe156514e88891117217d9e34ed16af7a11d9587e555ddbff42a4601d6",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Contact with the household or a collateral is permitted only when the record cannot verify the action. Unverifiable for the specific reason given means invalid."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.negative.save_variance_excluded",
+      "kind": "test",
+      "title": "Negative case: variance excluded when the erroneous action rested on an erroneous SAVE alien-status verification and the State supplied the three items",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.neg_action_based_on_erroneous_save"
+          },
+          {
+            "fact": "v.save_properly_used"
+          },
+          {
+            "fact": "v.alien_name_provided"
+          },
+          {
+            "fact": "v.alien_status_provided"
+          },
+          {
+            "fact": "v.asvi_or_g845_provided"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.neg_action_based_on_erroneous_save",
+        "fact:v.save_properly_used",
+        "fact:v.alien_name_provided",
+        "fact:v.alien_status_provided",
+        "fact:v.asvi_or_g845_provided"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.13(c)(2)",
+        "snippet": "The reviewer shall exclude the variance only if the State agency properly used SAVE",
+        "snippetHash": "2577e36fc78e0ac6b0338809108ff4d54bea519dd9aa49fa4386440dc3e77138",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Needs the alien name, alien status, and either the ASVI Query Verification Number or the annotated INS Form G-845. Value true means the variance is excluded."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.negative.not_completed_no_late_reason",
+      "kind": "test",
+      "title": "Negative case may be reported not completed only when the record cannot be located after all reasonable efforts (lateness alone is not a basis without FNS approval)",
+      "unit": "bool",
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "fact": "v.record_not_located_after_reasonable_efforts"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "args": [
+              {
+                "fact": "v.late_only"
+              },
+              {
+                "fact": "v.fns_prior_approval"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.record_not_located_after_reasonable_efforts",
+        "fact:v.late_only",
+        "fact:v.fns_prior_approval"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.13(e)(1)",
+        "snippet": "Negative cases shall be reported as not completed if the reviewer, after all reasonable efforts, is unable to locate the case record.",
+        "snippetHash": "a92080d7761a507888db09e47fdd2bc70689a003ff879d3b3a19fa2052727438",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Late processing alone does not make a case not completed unless FNS approved in advance."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.negative.not_subject_extra_reasons",
+      "kind": "test",
+      "title": "Negative case not subject to review: dropped by oversampling correction or listed incorrectly in the negative frame",
+      "unit": "bool",
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "fact": "v.dropped_oversampling_correction"
+          },
+          {
+            "fact": "v.listed_incorrectly_in_negative_frame"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.dropped_oversampling_correction",
+        "fact:v.listed_incorrectly_in_negative_frame"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.13(e)(2)",
+        "snippet": "A household which was dropped as a result of a correction for oversampling; (ii) A household which was listed incorrectly in the negative frame.",
+        "snippetHash": "99f298cb6811fca03b1d45311afda6d0242e78d938c6a1d9de05b0a7716e15f2",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "These are in addition to the 275.11(f)(2) reasons."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.review.forms_required",
+      "kind": "test",
+      "title": "Review forms: active cases on FNS-380 / FNS-380-1; negative cases on FNS-245",
+      "unit": "bool",
+      "expr": {
+        "op": "if",
+        "args": [
+          {
+            "fact": "v.is_negative_case"
+          },
+          {
+            "fact": "v.form_245_completed"
+          },
+          {
+            "op": "and",
+            "args": [
+              {
+                "fact": "v.form_380_completed"
+              },
+              {
+                "fact": "v.form_380_1_completed"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.is_negative_case",
+        "fact:v.form_245_completed",
+        "fact:v.form_380_completed",
+        "fact:v.form_380_1_completed"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.14(c)-(d)",
+        "snippet": "Decisions reached by the reviewer in active case reviews shall be coded and recorded on the Integrated Review Worksheet, Form FNS-380-1.",
+        "snippetHash": "b720c1da8512327fc3e21041b9b3bf05c1d648bbdb77687b44b8dfb272b1078f",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Findings on 380-1 must be substantiated by information recorded on 380."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.fed.me_review_interval_months",
+      "kind": "parameter",
+      "title": "FNS reviews each State management evaluation system at least this often (months)",
+      "unit": "months",
+      "value": 24,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.3(b)",
+        "snippet": "FNS will review each State agency's management evaluation system on a biennial basis",
+        "snippetHash": "de792971b5851436a8775b1698e44dd4c61876d619563a4095ea5571ca22d34b",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "More frequent if a regular review reveals serious ME deficiencies."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.fed.qc_system_me_min_per_year",
+      "kind": "parameter",
+      "title": "FNS conducts a management evaluation of at least this many State QC systems annually, to the maximum extent practicable",
+      "unit": "count",
+      "value": 2,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.3(c)",
+        "snippet": "FNS will conduct a management evaluation (ME) of at least two State Quality Control systems annually",
+        "snippetHash": "1880194f324f1af753705c0896acc33a4e2013b58cf8744fc42831bcf41065f2",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.fed.sampling_change_report_days",
+      "kind": "parameter",
+      "title": "State reports a change in sampling procedures tied to a revised required sample size within this many days of effecting it",
+      "unit": "days",
+      "value": 10,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.3(d)(1)(i)(C)",
+        "snippet": "The State agency does not report a change in sampling procedures associated with a revision in its required sample size within 10 days of effecting the change",
+        "snippetHash": "d27a843e477f31ef028328a6c62e188ea1e404081cd38040c07bd9b66199221d",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Failure lets FNS select a lower federal subsample. Same 10-day rule in 275.3(d)(3)(i)(A)."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.fed.active_subsample_max",
+      "kind": "parameter",
+      "title": "Federal active-case validation subsample target at the upper cap (sampling option 275.11(b)(1)(ii))",
+      "unit": "count",
+      "value": 400,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.3(d)(1)(i)(A)",
+        "snippet": "31,489 and over n' = 400",
+        "snippetHash": "e948001fdba2b07873613da2eefb573fa043b13b70646d59640d7f99ad6249bb",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Caseload (N) is the State's minimum active sample size per 275.11(b)(1), per (d)(1)(i)(E)."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.fed.active_subsample_floor",
+      "kind": "parameter",
+      "title": "Federal active-case validation subsample target at the floor (caseload 10,000 and under)",
+      "unit": "count",
+      "value": 150,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.3(d)(1)(i)(A)",
+        "snippet": "10,000 and under n' = 150",
+        "snippetHash": "daca2f92b4b16af1f662f3e63bbdaa004c9c1cd6b835d1e08dc1af06a96e96d6",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Same floor of 150 in option (iii) at 275.3(d)(1)(i)(B)."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.fed.active_subsample_ii_formula",
+      "kind": "parameter",
+      "title": "Federal active subsample, option (b)(1)(ii), caseload 10,001 to 31,488: n' = slope*N + intercept",
+      "unit": "json",
+      "value": {
+        "slope": 0.011634,
+        "intercept": 33.66,
+        "minN": 10001,
+        "maxN": 31488
+      },
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.3(d)(1)(i)(A)",
+        "snippet": "10,001 to 31,488 n' = .011634 N + 33.66",
+        "snippetHash": "d9b8e5f8060a320f49549a29c1b09859605e3abb7049c76cdf5272cf093d050b",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.fed.active_subsample_iii_formula",
+      "kind": "parameter",
+      "title": "Federal active subsample, option (b)(1)(iii): cap 400 at N 60,000 and over; n' = .005 N + 100 for 10,001 to 59,999; 150 at 10,000 and under",
+      "unit": "json",
+      "value": {
+        "slope": 0.005,
+        "intercept": 100,
+        "minN": 10001,
+        "maxN": 59999,
+        "cap": 400,
+        "capFrom": 60000,
+        "floor": 150
+      },
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.3(d)(1)(i)(B)",
+        "snippet": "10,001 to 59,999 n' = .005 N + 100",
+        "snippetHash": "8b9e6065d6c8e63b09ffcd02a8474d85be3090f489067560c443a849c14b33a0",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.fed.negative_subsample_formula",
+      "kind": "parameter",
+      "title": "Federal negative-case validation subsample: 160 at N 5,000 and over; n' = .0188 N + 65.7 for 501 to 4,999; 75 under 500",
+      "unit": "json",
+      "value": {
+        "slope": 0.0188,
+        "intercept": 65.7,
+        "minN": 501,
+        "maxN": 4999,
+        "cap": 160,
+        "capFrom": 5000,
+        "floor": 75
+      },
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.3(d)(3)(i)",
+        "snippet": "501 to 4,999 n' = .0188 N + 65.7",
+        "snippetHash": "b6ff2344b1ceccdae0c3d5a28a99124b726a9b7118ab867f2f8894be5f606fe4",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Regulation leaves N = 500 unaddressed (gap between 'Under 500' and '501 to'); implement as the floor and flag for FNS clarification."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.records.retention_months",
+      "kind": "parameter",
+      "title": "Performance Reporting System records (ME, QC, corrective action, analysis) are retained without loss or destruction for this many months",
+      "unit": "months",
+      "value": 36,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.4(a)",
+        "snippet": "retained without loss or destruction for the 3-year period required by these regulations",
+        "snippetHash": "85022ebf33846ddab583453dda888e3b60c17a9ebca0d767ae4d4af60852f970",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Individual household information is safeguarded per FNS disclosure policy."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.records.review_record_complete",
+      "kind": "test",
+      "title": "QC review record is complete: forms, supporting materials, household correspondence and case notes, sample lists, frames, tabulations, results reports",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.rec_forms_present"
+          },
+          {
+            "fact": "v.rec_correspondence_and_case_notes_present"
+          },
+          {
+            "fact": "v.rec_sample_lists_and_frames_present"
+          },
+          {
+            "fact": "v.rec_tabulations_and_reports_present"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.rec_forms_present",
+        "fact:v.rec_correspondence_and_case_notes_present",
+        "fact:v.rec_sample_lists_and_frames_present",
+        "fact:v.rec_tabulations_and_reports_present"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.4(c)",
+        "snippet": "including all correspondence with the household and all case notes, digital or otherwise, taken or used by the eligibility worker that are applicable to the review period",
+        "snippetHash": "9fb2b5bbbc6204eab36f2d65c7ebc2a787f849669b363ef35ab6481da34f8b65",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Forms are FNS-380, FNS-380-1 and FNS-245."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.report.records_to_regional_office_days",
+      "kind": "parameter",
+      "title": "State supplies the FNS Regional Office case records and Forms FNS-380, 380-1, 245 within this many days of a request",
+      "unit": "days",
+      "value": 10,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.21(b)(3)",
+        "snippet": "within 10 days of receipt of a request for such information",
+        "snippetHash": "08002ac21f72728f5caf64e70f3aeb6b246044c4a1e9f1a3df70e838a48bf014",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.report.pending_case_report_days",
+      "kind": "parameter",
+      "title": "A case still pending this many days after the sample month ends requires an immediate pending-case report",
+      "unit": "days",
+      "value": 115,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.21(b)(4)",
+        "snippet": "For each case that remains pending 115 days after the end of the sample month, the State agency shall immediately submit a report",
+        "snippetHash": "f4cec5ab50998fe48a23bdc0e3feb517ee98c8e25363bd85f5cf90697d39fa13",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Report gives the reason, progress to date and the completion date. Extended with any FNS extension of (b)(2)."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.report.pending_case_overdue",
+      "kind": "test",
+      "title": "Pending case is overdue when it is pending past 115 days and FNS finds the pending-case report does not justify it",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.pending_past_disposal_deadline"
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "v.fns_accepts_pending_report"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.pending_past_disposal_deadline",
+        "fact:v.fns_accepts_pending_report"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.21(b)(4)",
+        "snippet": "If FNS determines that the report in the first sentence of this paragraph (b)(4) does not sufficiently justify the case's pending status, the case shall be considered overdue.",
+        "snippetHash": "5adf118ab75c073ddeb59123e237ae02ad453df6e2980afd303af9571d78afef",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Many overdue cases can lead FNS to find the QC system inefficient or ineffective and suspend or disallow federal administrative funds under 7 CFR 276.4."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.report.pending_report_contents",
+      "kind": "validation",
+      "title": "Pending-case report must contain reason not disposed, progress documentation and target completion date",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.pending_reason_given"
+          },
+          {
+            "fact": "v.pending_progress_documented"
+          },
+          {
+            "fact": "v.pending_completion_date_given"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.pending_reason_given",
+        "fact:v.pending_progress_documented",
+        "fact:v.pending_completion_date_given"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.21(b)(4)",
+        "snippet": "a report that includes an explanation of why the case has not been disposed of, documentation describing the progress of the review to date, and the date by which it will be completed",
+        "snippetHash": "07d3e0d0e2e5746592e5932f105c3d3e8d9e34487d7cda5f9b10c1278104f984",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.report.system_of_record",
+      "kind": "validation",
+      "title": "All required QC forms and supporting evidence are reported to FNS through SNAPQCS",
+      "unit": "bool",
+      "expr": {
+        "fact": "v.reported_via_snapqcs"
+      },
+      "inputs": ["fact:v.reported_via_snapqcs"],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.21(b)(1)",
+        "snippet": "The State agency shall utilize SNAPQCS, FNS' automated, web-based QC System, to report all required QC forms",
+        "snippetHash": "c5a71a6a651707d1bb09109f181612bc7582523e3a61aa192487c5235a8c4785",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Technical changes to results after reporting need FNS approval on State request."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.report.every_sampled_case_accounted",
+      "kind": "validation",
+      "title": "Every case selected in the sample month is accounted for and reflected in the appropriate report",
+      "unit": "bool",
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "v.cases_selected"
+          },
+          {
+            "fact": "v.cases_reported"
+          }
+        ]
+      },
+      "inputs": ["fact:v.cases_selected", "fact:v.cases_reported"],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.21(a)",
+        "snippet": "Every case selected for review during the sample month must be accounted for and reflected in the appropriate report(s).",
+        "snippetHash": "717b7362c3059d46ad46fe4802cfadfa6a034d3b69b91ccf23bd66a005184f56",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.cap.payment_error_trigger_pct",
+      "kind": "parameter",
+      "title": "State corrective action required for deficiencies resulting from a payment error rate at or above this percent",
+      "unit": "percent",
+      "value": 6,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.16(b)(1)",
+        "snippet": "Result from a payment error rate of 6 percent or greater",
+        "snippetHash": "10054de7ddd3959cd5dd0bb5127f4756fd862009b0392c099958eb7c4a8cc4bc",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Corrections of individual-case errors are not part of the corrective action plan."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.cap.negative_error_trigger_pct",
+      "kind": "parameter",
+      "title": "State corrective action required for deficiencies resulting from a negative case error rate at or above this percent",
+      "unit": "percent",
+      "value": 1,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.16(b)(2)",
+        "snippet": "including error rates of 1 percent or more in negative cases",
+        "snippetHash": "eae5d17a1b17781e9d3e70d7776a8b6c1f6fcafe3557b22915ce95d0d057b843",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.cap.not_complete_trigger_pct",
+      "kind": "parameter",
+      "title": "State corrective action required when this percent or more of the QC sample is coded not complete (applied separately to active and negative samples)",
+      "unit": "percent",
+      "value": 5,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.16(b)(4)",
+        "snippet": "Result from 5 percent or more of the State agency's QC sample being coded",
+        "snippetHash": "cf188e4b7ea56fa906ff9b365d0ddfaa2c5230b7ea63ba6c2f4bce7516a0d1b7",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.cap.state_level_action_required",
+      "kind": "test",
+      "title": "Deficiency needs State-level corrective action: payment error rate 6% or more, negative error rate 1% or more, or not-complete share 5% or more in either sample",
+      "unit": "bool",
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "v.payment_error_rate_pct"
+              },
+              {
+                "ref": "qc.cap.payment_error_trigger_pct"
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "v.negative_error_rate_pct"
+              },
+              {
+                "ref": "qc.cap.negative_error_trigger_pct"
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "v.active_not_complete_pct"
+              },
+              {
+                "ref": "qc.cap.not_complete_trigger_pct"
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "v.negative_not_complete_pct"
+              },
+              {
+                "ref": "qc.cap.not_complete_trigger_pct"
+              }
+            ]
+          },
+          {
+            "fact": "v.systemic_underissuance_or_improper_denial_by_state_rule"
+          },
+          {
+            "fact": "v.deficiency_identified_by_fns_gao_or_audit_not_isolated"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.payment_error_rate_pct",
+        "fact:v.negative_error_rate_pct",
+        "fact:v.active_not_complete_pct",
+        "fact:v.negative_not_complete_pct",
+        "fact:v.systemic_underissuance_or_improper_denial_by_state_rule",
+        "fact:v.deficiency_identified_by_fns_gao_or_audit_not_isolated",
+        "qc.cap.payment_error_trigger_pct",
+        "qc.cap.negative_error_trigger_pct",
+        "qc.cap.not_complete_trigger_pct"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.16(b)",
+        "snippet": "Deficiencies requiring action by the State agency or the combined efforts of the State agency and the project area(s)/management unit(s)",
+        "snippetHash": "69e4134c22dd9c5fd718ac2d892f8b20e89b45ce11aa1996d96df31963ccaa57",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Also covers deficiencies from FNS reviews, GAO or USDA audits or reports on major changes (except isolated cases as indicated by FNS), and underissuances, improper denials, suspensions or terminations caused by State rules, practices or procedures (275.16(b)(3),(5))."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.cap.update_due_may",
+      "kind": "parameter",
+      "title": "Semiannual corrective action plan update is received by FNS by this date each year (month-day)",
+      "unit": "text",
+      "value": "05-01",
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.17(a)",
+        "snippet": "These semiannual updates shall be received by FNS by May 1st and November 1st respectively.",
+        "snippetHash": "571569c846f2f268cd2dc18dd72cd5eb3b104141a4cb16d7e1a3e1b9ed88257b",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.cap.update_due_nov",
+      "kind": "parameter",
+      "title": "Semiannual corrective action plan update is received by FNS by this date each year (month-day)",
+      "unit": "text",
+      "value": "11-01",
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.17(a)",
+        "snippet": "These semiannual updates shall be received by FNS by May 1st and November 1st respectively.",
+        "snippetHash": "571569c846f2f268cd2dc18dd72cd5eb3b104141a4cb16d7e1a3e1b9ed88257b",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.cap.update_contents",
+      "kind": "validation",
+      "title": "Semiannual update lists newly identified deficiencies, documentation of corrected deficiencies removed from the plan, and changes to planned actions",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.update_new_deficiencies"
+          },
+          {
+            "fact": "v.update_removal_documentation"
+          },
+          {
+            "fact": "v.update_action_changes"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.update_new_deficiencies",
+        "fact:v.update_removal_documentation",
+        "fact:v.update_action_changes"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.17(a)",
+        "snippet": "Documentation that a deficiency has been corrected and is therefore being removed from the plan",
+        "snippetHash": "d95b9cde87feeda0eff051f45d9e08caddea6603d9100d9bc802c89b3664bb3c",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.cap.plan_content_complete",
+      "kind": "validation",
+      "title": "State corrective action plan: required content",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.cap_description"
+          },
+          {
+            "fact": "v.cap_source"
+          },
+          {
+            "fact": "v.cap_magnitude"
+          },
+          {
+            "fact": "v.cap_geographic_extent"
+          },
+          {
+            "fact": "v.cap_causes"
+          },
+          {
+            "fact": "v.cap_completed_actions"
+          },
+          {
+            "fact": "v.cap_planned_actions_with_dates"
+          },
+          {
+            "fact": "v.cap_monitoring_method"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.cap_description",
+        "fact:v.cap_source",
+        "fact:v.cap_magnitude",
+        "fact:v.cap_geographic_extent",
+        "fact:v.cap_causes",
+        "fact:v.cap_completed_actions",
+        "fact:v.cap_planned_actions_with_dates",
+        "fact:v.cap_monitoring_method"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.17(b)",
+        "snippet": "an outline of actions to be taken, the expected outcome of each action, the target date for each action, and the date by which each deficiency will have been eliminated",
+        "snippetHash": "57e723d40dda38dafa0414c77f289892e27921edecd50482904cc475f8b368a2",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Plan is open-ended and stays in effect until deficiencies are substantially reduced or eliminated. Inclusion of a deficiency in the plan does not prevent an FNS warning under Part 276 (275.17(d))."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.cap.project_area_report_days",
+      "kind": "parameter",
+      "title": "Project area submits to the State agency, within this many days of identification, any newly found deficiency requiring incorporation into its corrective action plan",
+      "unit": "days",
+      "value": 60,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.18(a)",
+        "snippet": "shall be submitted to the State agency within 60 days of identification",
+        "snippetHash": "402320c8fe5e9139ded3656c09f6f8ee3f20c410f8a2dc6e203d098d9fcad345",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Removing a deficiency needs written notice to the State agency with documented reasons, and is subject to State agency and FNS review and validation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.cap.priority_factors",
+      "kind": "parameter",
+      "title": "Corrective action priority factors: magnitude, geographic extent, anticipated results, and high probability of error",
+      "unit": "json",
+      "value": [
+        "magnitude",
+        "geographic_extent",
+        "anticipated_results",
+        "high_error_probability"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.16(c)",
+        "snippet": "Primary factors to be considered when determining the most serious deficiencies are",
+        "snippetHash": "48bf143a12ab2e70d7833060879e706828f753393bd1754bba44b6e92d3ea7f7",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.cap.reevaluate_ineffective_action",
+      "kind": "test",
+      "title": "State or project area promptly re-evaluates and replaces a corrective action found ineffective",
+      "unit": "bool",
+      "expr": {
+        "op": "if",
+        "args": [
+          {
+            "fact": "v.action_found_ineffective"
+          },
+          {
+            "op": "and",
+            "args": [
+              {
+                "fact": "v.reevaluated"
+              },
+              {
+                "fact": "v.new_action_implemented"
+              }
+            ]
+          },
+          true
+        ]
+      },
+      "inputs": [
+        "fact:v.action_found_ineffective",
+        "fact:v.reevaluated",
+        "fact:v.new_action_implemented"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.19(c)",
+        "snippet": "shall promptly reevaluate the deficiency, causes, and the corrective action taken, and develop and implement new corrective actions",
+        "snippetHash": "381477453cb4cae13728f9713fbb4b20cc6c3be456ad50be80713c2a9c562fdf",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.me.review_interval_years",
+      "kind": "parameter",
+      "title": "ME review frequency by project area size: large every 1 year, medium every 2, small every 3 (unless FNS approves an alternate schedule)",
+      "unit": "json",
+      "value": {
+        "large": 1,
+        "medium": 2,
+        "small": 3
+      },
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.5(b)(1)",
+        "snippet": "once every year for large project areas, once every two years for medium project areas, and once every three years for small project areas",
+        "snippetHash": "d3b19ff76edb370c0bf1f9c49f80e2292a5c94f7373d87f9fb0490b786fbe4d9",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Size uses the most current active monthly caseload when the schedule is developed. FNS may require additional on-site reviews for serious problems that could cause substantial dollar or service loss."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.me.alt_schedule_max_years",
+      "kind": "parameter",
+      "title": "Under any approved alternate ME schedule every project area is reviewed at least this often (years)",
+      "unit": "count",
+      "value": 3,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.5(b)(2)",
+        "snippet": "In any alternate schedule, each project area must be reviewed at least once every three years.",
+        "snippetHash": "132e3700c3878f7b8dbf145ca54f167514df44fbd042ef031aeae90633f59eee",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Approval needs a written request with a justification that less-frequently reviewed areas perform adequately and have few or corrected problems. Until FNS approves, the standard frequency applies."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.me.target_area_plan_schedule_days",
+      "kind": "parameter",
+      "title": "State agency establishes its plan schedule for reviewing national target areas within this many days",
+      "unit": "days",
+      "value": 60,
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.8(a)",
+        "snippet": "State agencies have 60 days in which to establish a plan schedule for such reviews.",
+        "snippetHash": "0030346ee41adfc077c0d5c5a419c93cb9011d7cd4f814045951dce2b7ff7183",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "FNS notifies the minimum program areas at least 90 days before the review year (qc.fns_notice_target_areas_days) and adds national target areas mid-year only for deficiencies of national scope."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.me.management_unit_approvable",
+      "kind": "test",
+      "title": "Management unit: when it may be proposed to FNS",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.mu_matches_state_structure"
+          },
+          {
+            "fact": "v.mu_supervisory_control_and_cap_authority"
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "v.mu_created_solely_to_reduce_frequency"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.mu_matches_state_structure",
+        "fact:v.mu_supervisory_control_and_cap_authority",
+        "fact:v.mu_created_solely_to_reduce_frequency"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.6",
+        "snippet": "establishment of management units solely for the purpose of reducing the frequency of review will not be approved by FNS",
+        "snippetHash": "168be3dd774929c016cfe71f37e11b019db4a400cc21757d4411e330ff1f1e25",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "FNS has final authority over approval and changes. The request lists geographic coverage, participation (persons and households), certification offices, issuance units, allotment dollars and other relevant information."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.me.migrant_monitoring_required",
+      "kind": "test",
+      "title": "Project areas with a significant influx of migratory workers are monitored during migrations, with contact to local migrant councils or advocacy organizations",
+      "unit": "bool",
+      "expr": {
+        "op": "if",
+        "args": [
+          {
+            "fact": "v.significant_migrant_influx"
+          },
+          {
+            "op": "and",
+            "args": [
+              {
+                "fact": "v.review_timed_to_migration_or_special_review"
+              },
+              {
+                "fact": "v.migrant_orgs_contacted"
+              }
+            ]
+          },
+          true
+        ]
+      },
+      "inputs": [
+        "fact:v.significant_migrant_influx",
+        "fact:v.review_timed_to_migration_or_special_review",
+        "fact:v.migrant_orgs_contacted"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.5(b)(4)",
+        "snippet": "State agencies shall also establish a system for monitoring those project areas' operations which experience a significant influx of migratory workers during such migrations.",
+        "snippetHash": "9795b5ca1ace4fdcf637b04eeee3e0fcbe846acc00d06a061aca5e7c32cf8977",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.me.review_plan_complete",
+      "kind": "validation",
+      "title": "ME review plan: required content",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.plan_project_area_and_dates"
+          },
+          {
+            "fact": "v.plan_size_class"
+          },
+          {
+            "fact": "v.plan_caseload_info"
+          },
+          {
+            "fact": "v.plan_subunits_and_technique"
+          },
+          {
+            "fact": "v.plan_methods_per_area"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.plan_project_area_and_dates",
+        "fact:v.plan_size_class",
+        "fact:v.plan_caseload_info",
+        "fact:v.plan_subunits_and_technique",
+        "fact:v.plan_methods_per_area"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.9(b)(1)",
+        "snippet": "State agencies shall develop a review plan prior to each ME review.",
+        "snippetHash": "3df8a492ed8e681c4652644be9b0c26c809657cc1ab8deaa8d06b34c3b01598f",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Non-discrimination review indication is optional. Plans are kept in order and given to FNS on request."
+    },
+    {
+      "jurisdiction": "US",
+      "program": "SNAP",
+      "status": "active",
+      "id": "qc.me.worksheet_complete",
+      "kind": "validation",
+      "title": "ME review worksheet records, per sub-unit, requirements reviewed, method, deficiencies and causes, records sampled with selection method and share not subject to review, and extent of deficiency",
+      "unit": "bool",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "fact": "v.ws_subunit_and_requirements"
+          },
+          {
+            "fact": "v.ws_method"
+          },
+          {
+            "fact": "v.ws_deficiency_and_cause"
+          },
+          {
+            "fact": "v.ws_sample_description"
+          },
+          {
+            "fact": "v.ws_numerical_extent"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:v.ws_subunit_and_requirements",
+        "fact:v.ws_method",
+        "fact:v.ws_deficiency_and_cause",
+        "fact:v.ws_sample_description",
+        "fact:v.ws_numerical_extent"
+      ],
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "source": {
+        "citation": "7 CFR 275.9(d)(1)",
+        "snippet": "State agencies shall use a review worksheet to record all review findings.",
+        "snippetHash": "048721c9dd3a3ed2d5ca009a96e2f7180692104fcba635ada730a0a01b646ec3",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "ecfr-7cfr-275",
+            "citation": "7 CFR Part 275",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-7/part-275",
+            "sha256": "sha256:97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2",
+            "retrievedAt": "2026-10-07",
+            "reviewedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+            "role": "implements_requirement",
+            "roleExplanation": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule"
+          }
+        ],
+        "verifiedBy": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Findings go promptly to the State office for analysis and corrective action planning."
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "$comment": "TEFAP rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.tefap_household_income_eligibility_threshold.us",
+      "jurisdiction": "US",
+      "program": "TEFAP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "TEFAP household income eligibility threshold",
+      "effective": {
+        "from": "2024-10-31"
+      },
+      "value": "State-set maximum between 185% and 300% of Federal poverty guidelines; States may propose higher",
+      "source": {
+        "citation": "7 CFR 251.5(b)(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Income-based standards must include a maximum income eligibility threshold at or between 185 percent to 300 percent of the U.S. Federal Poverty Guidelines ... States may propose alternative income-based eligibility standards above this threshold with supporting rationale, subject to approval by FNS",
+        "snippetHash": "3572578480ec0652218e67170675abe42b148365f9f54c98df1831f2e458c874",
+        "url": "https://www.ecfr.gov/current/title-7/section-251.5",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 396",
+        "versionSha256": "61ce4454d8ffab8c9493929c466cc1376949408e1d874afeeaaad37cbc2fdb14"
+      },
+      "notes": "Uniform statewide criteria required; residency by area served, no length-of-residency test. Kind of fact in the source: state_option_override (state's exercise of federal-granted discretion, modifies baseline). Source document: eCFR Title 7 Part 251 (amended 89 FR 87250)."
+    },
+    {
+      "id": "drive.fact_register.tefap_prepared_meal_agencies.us",
+      "jurisdiction": "US",
+      "program": "TEFAP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "TEFAP prepared-meal agencies",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Must serve predominantly needy persons; State agency may set a higher standard",
+      "source": {
+        "citation": "7 CFR 251.5(a)(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(2) Agencies providing prepared meals. Organizations providing prepared meals must demonstrate ... that they serve predominantly needy persons. State agencies may establish a higher standard than \"predominantly\" ...",
+        "snippetHash": "62639460954e1b1a282cb40e252b2d27843e73a547afd1061705b1d520f0dd0b",
+        "url": "https://www.ecfr.gov/current/title-7/section-251.5",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 402",
+        "versionSha256": "2f42736ebec8c15b8431a5db7f0447926da3356a6b99c20f81df9533f1e1e73f"
+      },
+      "notes": "Kind of fact in the source: state_option_override (state's exercise of federal-granted discretion, modifies baseline). Source document: eCFR Title 7 Part 251."
+    },
+    {
+      "id": "drive.fact_register.tefap_residency.us",
+      "jurisdiction": "US",
+      "program": "TEFAP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "TEFAP residency",
+      "effective": {
+        "from": "2024-10-31"
+      },
+      "value": "Household must live in the area served; length of residency, address or ID documents may not be an eligibility criterion",
+      "source": {
+        "citation": "7 CFR 251.5(b)(3)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(3) Include a requirement that the household reside in the geographic location served by the State agency at the time of applying for assistance, and the method for how residency will be determined. Length of residency, address, or identification documents shall not be used as an eligibility criterion.",
+        "snippetHash": "50763e1a2147e08751b8b121ee1e5c1f90b8ac461152c7ac3fbfcf0bf72af461",
+        "url": "https://www.ecfr.gov/current/title-7/section-251.5",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 403",
+        "versionSha256": "8489fe98efd40562f55637acdda81de538df8eb35383074e207378093df92cb0"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 251 (amended 89 FR 87250)."
+    },
+    {
+      "id": "drive.fact_register.tefap_statutory_authority.us",
+      "jurisdiction": "US",
+      "program": "TEFAP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "TEFAP statutory authority",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Emergency Food Assistance Act of 1983, 7 U.S.C. 7501-7516",
+      "source": {
+        "citation": "7 CFR Part 251 authority line",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Authority: 7 U.S.C. 7501-7516; 7 U.S.C. 2011-2036.",
+        "snippetHash": "66bc588d7ae0e3f977ddbda7ebf7df6b9f236765b0ec293c8b23e6e2cf0027d0",
+        "url": "https://www.ecfr.gov/current/title-7/part-251",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 404",
+        "versionSha256": "3561500a272a6f3ece4bf2d9f490bc4aef260814f2e97c8c820bb8606ace7943"
+      },
+      "notes": "FNS administers TEFAP under 8 U.S.C. 1615 without qualified-alien restriction (FR Doc. 2025-12691). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 251."
+    },
+    {
+      "id": "drive.fact_register.tefap_state_matching_of_administrative_funds.us",
+      "jurisdiction": "US",
+      "program": "TEFAP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "TEFAP State matching of administrative funds",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Required; rate stated in 7 CFR 251.9",
+      "source": {
+        "citation": "7 CFR 251.9",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) State matching requirement. The State must provide a cash or in-kind contribution equal to the amount of TEFAP administrative funds received under Sec. 251.8 and retained by the State agency for State-level costs or made available by the State agency directly to eligible recipient agencies that are not emergency feeding organizations",
+        "snippetHash": "03f5acdba722db3042f7b829819bed010d6fbfe5dba6eda5ef2ca9fc61599c0f",
+        "url": "https://www.ecfr.gov/current/title-7/section-251.9",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 405",
+        "versionSha256": "f86ba3c3c815bb0c9989947b9706d87fc6f7e6859d46d2c58c071e9630e03c03"
+      },
+      "notes": "Percentage not read in this pass. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 251."
+    }
+  ]
+}

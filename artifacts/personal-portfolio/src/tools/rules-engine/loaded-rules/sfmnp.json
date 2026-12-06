@@ -1,0 +1,92 @@
+{
+  "$comment": "SFMNP rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.sfmnp_participant_eligibility.us",
+      "jurisdiction": "US",
+      "program": "SFMNP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "SFMNP participant eligibility",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Age 60+ (State option 55+ for Native Americans) and household income at or below 185% FPL, or automatic eligibility via another means-tested program",
+      "source": {
+        "citation": "7 CFR 249.6",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) Categorical eligibility. Participants must be not less than 60 years of age, except that State agencies may exercise the option to deem Native Americans who are 55 years of age or older as categorically eligible ... (3) Income eligibility. ... Participants must have a maximum household income of not more than 185 percent of the annual poverty income guidelines, or be determined automatically income eligible based on current participation/eligibility to receive benefits in another means-tested program",
+        "snippetHash": "6aa475ac806d35c6f17ffb35fa98a0dc68b5a579d87d4dff1fd07dfc11ea4fc1",
+        "url": "https://www.ecfr.gov/current/title-7/section-249.6",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 416",
+        "versionSha256": "254dd830fbb659f4e11f8d926060ab1f6b9c054bfbff5ec0146fd7d0fae0afec"
+      },
+      "notes": "Kind of fact in the source: state_option_override (state's exercise of federal-granted discretion, modifies baseline). Source document: eCFR Title 7 Part 249."
+    },
+    {
+      "id": "drive.fact_register.sfmnp_annual_federal_benefit_per_participant.us",
+      "jurisdiction": "US",
+      "program": "SFMNP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "SFMNP annual federal benefit per participant",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Minimum $20, maximum $50",
+      "source": {
+        "citation": "7 CFR 249.8(b)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) The Federal SFMNP benefit level received by each participant, whether individual or household, may not be less than $20 per year or more than $50 per year",
+        "snippetHash": "25197788d010e8002eb4b9357a8880a90031b1e492941da17e60cde695354504",
+        "url": "https://www.ecfr.gov/current/title-7/section-249.8",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 417",
+        "versionSha256": "681a078b4ab2c94e2c681367e9f17c8fced634eee964339d6b04116a3d437c06"
+      },
+      "notes": "CSA models may exceed $50 only with documentation. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 249."
+    },
+    {
+      "id": "drive.fact_register.sfmnp_statutory_funding.us",
+      "jurisdiction": "US",
+      "program": "SFMNP",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "SFMNP statutory funding",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "$20.6 million per fiscal year for FY2008-2023 per Cornell copy",
+      "source": {
+        "citation": "7 U.S.C. 3007",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Of the funds of the Commodity Credit Corporation ... $20,600,000 for each of fiscal years 2008 through 2023",
+        "snippetHash": "e82a18559c14207d87dd2de6cffbb580a23df86a09b79635a7ee4043bbb1e3cd",
+        "url": "https://www.govinfo.gov/link/uscode/7/3007?link-type=html",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 418",
+        "versionSha256": "958c6e84893419a93f1148b60b75baa38a0dc124075951a3dcf4749ee1895b9a"
+      },
+      "notes": "Later-year funding not confirmed from a primary source. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 7 U.S.C. 3007."
+    }
+  ]
+}

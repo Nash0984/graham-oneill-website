@@ -1,0 +1,849 @@
+{
+  "$comment": "Lifeline rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_fed_lifeline_income_135",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Lifeline Income Test - 135% FPL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              100,
+              {
+                "fact": "annualHouseholdIncome"
+              }
+            ]
+          },
+          {
+            "op": "mul",
+            "args": [
+              135,
+              {
+                "fact": "annualFederalPovertyLevel"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:annualFederalPovertyLevel",
+        "fact:annualHouseholdIncome"
+      ],
+      "source": {
+        "citation": "47 CFR 54.409(a)(1); FCC WC Docket No. 11-42",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) A consumer's household income as defined in Sec. 54.400(f) must be at or below 135% of the Federal Poverty Guidelines for a household of that size; or",
+        "snippetHash": "76a0aebf9cec5edd0d1d6290b2ac204423992a38df8e2ebedce0a07b9e5437db",
+        "url": "https://www.ecfr.gov/current/title-47/section-54.409",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 126 (fr_fed_lifeline_income_135)",
+        "versionSha256": "f685518607c9cfb6b812f0c2f1a77090e23f107dd0a92c5dd4221208f8e600da"
+      },
+      "notes": "Lifeline broadband/phone subsidy ($9.25/month): household income must not exceed 135% of the federal poverty level. Adjunct eligibility: households already receiving SNAP, Medicaid, SSI, Federal Public Housing Assistance, Veterans Pension, or Survivors Benefit are automatically eligible regardless of income. ACP (Affordable Connectivity Program) ended June 1, 2024; Lifeline continues. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_fed_lifeline_adjunct",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Lifeline Adjunct Eligibility - Program Enrollment",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "or",
+                "args": [
+                  {
+                    "fact": "snapEnrolled"
+                  },
+                  {
+                    "fact": "medicaidEnrolled"
+                  },
+                  {
+                    "fact": "ssiEnrolled"
+                  },
+                  {
+                    "fact": "fphaEnrolled"
+                  },
+                  {
+                    "fact": "veteransPensionEnrolled"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "isEligible"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:fphaEnrolled",
+        "fact:isEligible",
+        "fact:medicaidEnrolled",
+        "fact:snapEnrolled",
+        "fact:ssiEnrolled",
+        "fact:veteransPensionEnrolled"
+      ],
+      "source": {
+        "citation": "47 CFR 54.409(a)(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(2) The consumer, one or more of the consumer's dependents, or the consumer's household must receive benefits from one of the following federal assistance programs: Medicaid; Supplemental Nutrition Assistance Program; Supplemental Security Income; Federal Public Housing Assistance; or Veterans and Survivors Pension Benefit.",
+        "snippetHash": "32ee5eb7a4df45661e10f6faad3f5e6fdb8656f36e4b7a8dae98c65fa3a5b139",
+        "url": "https://www.ecfr.gov/current/title-47/section-54.409",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 127 (fr_fed_lifeline_adjunct)",
+        "versionSha256": "3c64787a32b52bca93741498881c89e31d80c64619e876c063ba585187d55d5a"
+      },
+      "notes": "A household enrolled in SNAP, Medicaid, SSI, Federal Public Housing Assistance (FPHA), or Veterans Pension is automatically eligible for the Lifeline broadband/phone subsidy regardless of income. The adjunct path is represented as a boolean disjunction: if any enrollment flag is true, isEligible must be true. This rule is evaluated independently of fr_fed_lifeline_income_135 - either rule passing is sufficient. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.program_parameters.lifeline.monthly_benefit_cents.cents.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "LIFELINE monthly_benefit_cents",
+      "effective": {
+        "from": "2016-12-01"
+      },
+      "value": 925,
+      "source": {
+        "citation": "47 CFR Sec. 54.403(a)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Federal Lifeline support in the amount of $9.25 per month will be made available to an eligible telecommunications carrier providing Lifeline service to a qualifying low-income consumer...",
+        "snippetHash": "5467a2e886c74be9c996e5725cd4dc8a038fcd75eb0b44f380e5d31ae9c51adb",
+        "url": "https://www.ecfr.gov/current/title-47/section-54.403",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 11, column valueCents",
+        "versionSha256": "8f60bd4e687d08ef349ab9733ac6cf2f570af54fd70c893978b6125a8301c99f"
+      },
+      "notes": "sourcePublication: FCC Lifeline Program Rules. Workbook source file: seedProgramParameters.ts."
+    },
+    {
+      "id": "workbook.program_parameters.lifeline.income_limit_fpl_pct.pct.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "LIFELINE income_limit_fpl_pct",
+      "effective": {
+        "from": "2016-12-01",
+        "to": "2025-09-30"
+      },
+      "value": 135,
+      "source": {
+        "citation": "47 CFR Sec. 54.409(a)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) A consumer's household income as defined in Sec. 54.400(f) must be at or below 135% of the Federal Poverty Guidelines for a household of that size; or",
+        "snippetHash": "76a0aebf9cec5edd0d1d6290b2ac204423992a38df8e2ebedce0a07b9e5437db",
+        "url": "https://www.ecfr.gov/current/title-47/section-54.409",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 12, column valuePercent",
+        "versionSha256": "721897b49a094187361bff62b2a6c684a0129260a451feaf7db9395b51013ee4"
+      },
+      "notes": "sourcePublication: FCC Lifeline Program Rules. Workbook source file: seedProgramParameters.ts. Ends the day before the next version starts (2025-10-01); it had no end date."
+    },
+    {
+      "id": "workbook.program_parameters.lifeline.income_limit_fpl_pct.pct.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "LIFELINE income_limit_fpl_pct",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 135,
+      "source": {
+        "citation": "47 CFR Sec. 54.409(a)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) A consumer's household income as defined in Sec. 54.400(f) must be at or below 135% of the Federal Poverty Guidelines for a household of that size; or",
+        "snippetHash": "76a0aebf9cec5edd0d1d6290b2ac204423992a38df8e2ebedce0a07b9e5437db",
+        "url": "https://www.ecfr.gov/current/title-47/section-54.409",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 47, column valuePercent",
+        "versionSha256": "ad9a2f8298ed7dce87389df9169c6479478f8a3a3a76bc932a3d490fdfd97c7b"
+      },
+      "notes": "sourcePublication: FCC Lifeline WC Docket No. 11-42. Workbook source file: lifelinePolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.yaml.lifeline_income_limit_fpl_pct.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "LIFELINE income_limit_fpl_pct",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 135,
+      "source": {
+        "citation": "47 CFR Sec. 54.409(a)(1); 47 U.S.C. Sec. 254(b)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) A consumer's household income as defined in Sec. 54.400(f) must be at or below 135% of the Federal Poverty Guidelines for a household of that size",
+        "snippetHash": "731cd779ac938eea3d497c345af3f66992595f53f90f52dab2eb1a2b00e40367",
+        "url": "https://www.ecfr.gov/current/title-47/section-54.409",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+        "locator": "row 5, column value_percent",
+        "versionSha256": "a9b6fd52118fbc4aa57ed78146b622431310e2a3a98f8a894797f796cbebd034"
+      },
+      "notes": "Source publication: FCC Lifeline Program - income-based eligibility at <=135% FPL (FCC WC Docket No. 11-42) FY2026. Status in the source: approved."
+    },
+    {
+      "id": "workbook.yaml.lifeline_monthly_benefit_cents.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "LIFELINE monthly_benefit_cents",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 925,
+      "source": {
+        "citation": "47 CFR Sec. 54.403(a)(1); 47 U.S.C. Sec. 254(b)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Federal Lifeline support in the amount of $9.25 per month will be made available to an eligible telecommunications carrier providing Lifeline service to a qualifying low-income consumer...",
+        "snippetHash": "5467a2e886c74be9c996e5725cd4dc8a038fcd75eb0b44f380e5d31ae9c51adb",
+        "url": "https://www.ecfr.gov/current/title-47/section-54.403",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+        "locator": "row 6, column value_cents",
+        "versionSha256": "13155629e7481e3ef2f109bef6d4976a1edf34a4edb84ee48f9bd457ccb25db5"
+      },
+      "notes": "Source publication: FCC Lifeline Program - $9.25/month federal support level (fcc.gov/lifeline) FY2026. Status in the source: approved."
+    },
+    {
+      "id": "workbook.case_deadlines.lifeline_lifeline_key.determinationdays.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Lifeline: determinationDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "47 CFR Sec. 54.410",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-47/section-54.410"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 12, column determinationDays",
+        "versionSha256": "9b693966c359c3961cd1715a3bddda27278d9ed9afb5e97c237032f7b8ad44c7"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No determination deadline; 30 days is the subscriber's duty to report loss of eligibility. Quote: \"(ii) The subscriber will notify the carrier within 30 days if for any reason he or she no longer satisfies the criteria for receiving Lifeline ...\" (https://www.ecfr.gov/current/title-47/section-54.410). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.case_deadlines.lifeline_lifeline_key.renewalperioddays.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Lifeline: renewalPeriodDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 365,
+      "source": {
+        "citation": "47 CFR Sec. 54.410(f)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-47/section-54.410"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 12, column renewalPeriodDays",
+        "versionSha256": "9b693966c359c3961cd1715a3bddda27278d9ed9afb5e97c237032f7b8ad44c7"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"(1) All eligible telecommunications carriers must annually re-certify all subscribers, except for subscribers in states where the National Verifier, state Lifeline administrator, or other state agency is responsible for the annual re-certification ...\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.case_deadlines.lifeline_lifeline_key.certificationperiodmonths.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "months",
+      "status": "active",
+      "title": "Lifeline: certificationPeriodMonths",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 12,
+      "source": {
+        "citation": "47 CFR Sec. 54.410(f)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-47/section-54.410"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 12, column certificationPeriodMonths",
+        "versionSha256": "9b693966c359c3961cd1715a3bddda27278d9ed9afb5e97c237032f7b8ad44c7"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"(1) All eligible telecommunications carriers must annually re-certify all subscribers ...\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.case_deadlines.lifeline_lifeline_key.changereportingdays.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Lifeline: changeReportingDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "47 CFR Sec. 54.416",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(ii) The subscriber will notify the carrier within 30 days if for any reason he or she no longer satisfies the criteria for receiving Lifeline ...",
+        "snippetHash": "f20fa22c9ec6b4c544b2517162e4a6f01ae881fa5ec7c598e11e79d01cc16a1e",
+        "url": "https://www.ecfr.gov/current/title-47/section-54.410",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 12, column changeReportingDays",
+        "versionSha256": "9b693966c359c3961cd1715a3bddda27278d9ed9afb5e97c237032f7b8ad44c7"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_deadlines.lifeline_lifeline_key.hearingrequestdays.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Lifeline: hearingRequestDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "47 CFR Sec. 54.410",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 12, column hearingRequestDays",
+        "versionSha256": "9b693966c359c3961cd1715a3bddda27278d9ed9afb5e97c237032f7b8ad44c7"
+      },
+      "notes": "Hearing timeframe: Per FCC rules and USAC procedures - typically 30 days. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "drive.fact_register.lifeline_basic_monthly_support.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Lifeline basic monthly support",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": 925,
+      "source": {
+        "citation": "47 CFR 54.403(a)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Federal Lifeline support in the amount of $9.25 per month will be made available to an eligible telecommunications carrier providing Lifeline service to a qualifying low-income consumer",
+        "snippetHash": "3bca7c5fafd5345d9da00f768919399ce73f24c8dfa4591f1ee01dabfcc1faca",
+        "url": "https://www.ecfr.gov/current/title-47/section-54.403#p-54.403(a)(1)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 901",
+        "versionSha256": "3f3a233c54f6fdb003704c9cd0841b225babda5e3f911b0363755496ab782838"
+      },
+      "notes": "Fixed in the rule; not indexed. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 47 CFR 54.403."
+    },
+    {
+      "id": "drive.fact_register.lifeline_tribal_lands_monthly_support.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Lifeline Tribal lands monthly support",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Up to $25 additional, up to $34.25 total",
+      "source": {
+        "citation": "47 CFR 54.403(a)(3); USAC",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Additional Federal Lifeline support of up to $25 per month will be made available to an eligible telecommunications carrier providing Lifeline service to an eligible resident of Tribal lands",
+        "snippetHash": "0e9747ab7461a1c6bfc2efbb2fc53714ac35d81ac525dee7aa1ed477969a43c4",
+        "url": "https://www.ecfr.gov/current/title-47/section-54.403#p-54.403(a)(3)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 902",
+        "versionSha256": "93b995381ebbcdef3c90f86693ab7a1a8bfffc2540a677136906538fc049eaa9"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 47 CFR 54.403; usac.org State and Federal Partners."
+    },
+    {
+      "id": "drive.fact_register.lifeline_voice_only_support.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Lifeline voice-only support",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "$5.25 under the 2021 step-down; phase-out to zero paused for one year by waiver DA 26-651 (July 1, 2026)",
+      "source": {
+        "citation": "47 CFR 54.403(a)(2); DA 26-651",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The Bureau acts on its own motion to waive the implementation of the phase-out in Lifeline support for voice-only services and the increase in Lifeline minimum service standards for one year, until December 1, 2027.",
+        "snippetHash": "abe354f229b18aad37afeaf76ab19bc8369e5db669ebecd2559faa46f1f18540",
+        "url": "https://docs.fcc.gov/public/attachments/DA-26-651A1.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 903",
+        "versionSha256": "450dddb94ff8006ae056df4d275da80111526585fb3d8111a574b00a877d5378"
+      },
+      "notes": "Pending rulemaking FCC 26-8 may change this. Waiver runs for one year from July 1, 2026. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: DA-26-651A1.pdf."
+    },
+    {
+      "id": "drive.fact_register.lifeline_income_test.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Lifeline income test",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Household income at or below 135% of the federal poverty guidelines; or participation in Medicaid, SNAP, SSI, Federal Public Housing Assistance or Veterans and Survivors Pension (plus Tribal programs on Tribal lands)",
+      "source": {
+        "citation": "47 CFR 54.409",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "A consumer's household income as defined in Sec. 54.400(f) must be at or below 135% of the Federal Poverty Guidelines for a household of that size; or (2) The consumer, one or more of the consumer's dependents, or the consumer's household must receive benefits from one of the following federal assistance programs: Medicaid; Supplemental Nutrition Assistance Program; Supplemental Security Income; Federal Public Housing Assistance; or Veterans and Survivors Pension Benefit.",
+        "snippetHash": "84908436ccfd743100f408e9504d29b5cce97721eb480aa23e5ce747cf459e8a",
+        "url": "https://www.ecfr.gov/current/title-47/section-54.409",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 904",
+        "versionSha256": "35a0ce69413d9de1314e18f1da11dddff3fb5e8004d53add1730830d22c8a816"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 47 CFR 54.409."
+    },
+    {
+      "id": "drive.fact_register.lifeline_income_test_household_of_four_48_states_and_dc.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Lifeline income test, household of four (48 states and DC)",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "$44,550 (135% of the $33,000 guideline)",
+      "source": {
+        "citation": "47 CFR 54.409; 91 FR 1797",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "4 | 31,200 | $32,120 | $7,176 | $5,500 | $31,200 | $32,150",
+        "snippetHash": "6bbc259c0754147d57fb9947ba56ac1cd172b0d81f86b57e60784cb65a087ab6",
+        "url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/prior-hhs-poverty-guidelines-federal-register-references/2025-poverty-guidelines-computations",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 905",
+        "versionSha256": "5367408b4dcfa4050d59dc4b2f904bf82c28590fdbd9bf425de6277d0faabbc9"
+      },
+      "notes": "Computed: 135% x $33,000. Alaska and Hawaii use higher guidelines. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: HHS poverty guidelines 2026."
+    },
+    {
+      "id": "drive.fact_register.lifeline_income_test_household_of_four_48_states_and_dc.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Lifeline income test, household of four (48 states and DC)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": "$43,403 (135% of the $32,150 guideline)",
+      "source": {
+        "citation": "47 CFR 54.409; LIHEAP IM-2025-02 Att. 2",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "4 | 31,200 | $32,120 | $7,176 | $5,500 | $31,200 | $32,150",
+        "snippetHash": "6bbc259c0754147d57fb9947ba56ac1cd172b0d81f86b57e60784cb65a087ab6",
+        "url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/prior-hhs-poverty-guidelines-federal-register-references/2025-poverty-guidelines-computations",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 906",
+        "versionSha256": "2e6e0ac1d63af363b67e8f85b17a9f41e303f3a3bc44e847cdb8abcca1f6ff61"
+      },
+      "notes": "Computed and rounded: 135% x $32,150. Prior-year row. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: HHS poverty guidelines 2025."
+    },
+    {
+      "id": "drive.fact_register.lifeline_annual_budget.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Lifeline annual budget",
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "value": 305389263000,
+      "source": {
+        "citation": "DA 26-796; 47 CFR 54.423",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://docs.fcc.gov/public/attachments/DA-26-796A1.pdf"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 907",
+        "versionSha256": "a32f7d6d760801940844145964661e6c8df145f4a8bd3ccb480fb2f7f4617d8d"
+      },
+      "notes": "Calendar year 2027 indexed budget. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: DA-26-796A1.pdf. Proof task, 2026-12-06: supports, quoting \"the indexed budget for federal universal service support for the Lifeline program for the calendar year beginning January 1, 2026 was $2,976,503,538\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "drive.fact_register.lifeline_annual_budget.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Lifeline annual budget",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": 297650353800,
+      "source": {
+        "citation": "DA 26-796; 47 CFR 54.423",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "the indexed budget for federal universal service support for the Lifeline program for the calendar year beginning January 1, 2026 was $2,976,503,538",
+        "snippetHash": "1a07abc926c4a86bd501e25b329cb4e9d5ddc5b46892a2d72f5b89238d60a134",
+        "url": "https://docs.fcc.gov/public/attachments/DA-26-796A1.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 908",
+        "versionSha256": "ee216718f920a9d5c3f1c3fc537561ed3c72da938777002bbbc8ccb7830f7693"
+      },
+      "notes": "Calendar year 2026 indexed budget. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: DA-26-796A1.pdf."
+    },
+    {
+      "id": "drive.fact_register.lifeline_minimum_service_standards.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Lifeline minimum service standards",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Mobile voice 1,000 minutes per month; mobile broadband 4.5 GB; fixed broadband 1,280 GB and 25/3 Mbps",
+      "source": {
+        "citation": "DA 26-796; 47 CFR 54.408",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "As such, the standards will continue to be 1280 GB per month for fixed broadband and 4.5 GB per month for mobile broadband.",
+        "snippetHash": "113d25d74c9c8d0baa10b06884787c36f2bdc01cafe1fedcb94e96ec4b9c16c2",
+        "url": "https://docs.fcc.gov/public/attachments/DA-26-796A1.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 909",
+        "versionSha256": "c5f9de89f44e62ed4d363228da6c5740147ee84dac73f7636a95605615dbe725"
+      },
+      "notes": "Increases paused by waiver; standards continue until December 1, 2027. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: DA-26-796A1.pdf; usac.org."
+    },
+    {
+      "id": "drive.fact_register.tribal_link_up.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Tribal Link Up",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "100% reduction of the connection charge, up to $100, for eligible residents of Tribal lands",
+      "source": {
+        "citation": "47 CFR 54.413",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "A 100 percent reduction, up to $100, of the customary charge for commencing telecommunications service for a single telecommunications connection at a subscriber's principal place of residence",
+        "snippetHash": "242a8d9404e6ca74daab138ed1d3f20805e28bd2be0dee6913c9a879925e0a75",
+        "url": "https://www.ecfr.gov/current/title-47/section-54.413",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 910",
+        "versionSha256": "825216d474bb27735459538324bb927a5aec77d127e42f281af4710fd5e0067d"
+      },
+      "notes": "Non-Tribal Link Up (54.411) is reserved, so no general Link Up. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 47 CFR 54.413."
+    },
+    {
+      "id": "drive.fact_register.affordable_connectivity_program_status.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Affordable Connectivity Program status",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Ended; funding exhausted effectively June 1, 2024; FCC proposed deleting ACP and EBB rules in FCC 26-8",
+      "source": {
+        "citation": "FCC 26-8 NPRM para. citing FCC press release May 31, 2024",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "As previously noted, the ACP (which succeeded the EBB program) effectively ended June 1, 2024, because funding for the program had been exhausted. As a result, there are no longer subscribers in these programs or a basis to enroll new subscribers. Therefore, we tentatively conclude we should delete the EBB program and ACP rules",
+        "snippetHash": "9576a4bd2cd92a6a65c815f37fe3fdac6fe4146e2b7afcf73874fde08f11d574",
+        "url": "https://docs.fcc.gov/public/attachments/FCC-26-8A1.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 911",
+        "versionSha256": "c28f2cc6a9adb2fe5730a879e5d1c4a2aae8366681df76b53fa1fcfe465267be"
+      },
+      "notes": "Tier B for the press release itself. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FCC-26-8A1.pdf."
+    },
+    {
+      "id": "drive.fact_register.olc_opinion_on_lifeline_and_prwora.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "OLC opinion on Lifeline and PRWORA",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": "Lifeline is a federal means-tested public benefit; Social Security number collection alone does not verify noncitizen eligibility (May 28, 2026)",
+      "source": {
+        "citation": "50 Op. O.L.C. __",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The Federal Communications Commission's Lifeline program provides federal means- tested public benefits and must therefore comply with the eligibility restrictions set forth in the Personal Responsibility and Work Opportunity Reconciliation Act of 1996. Collecting a subscriber's Social Security Number before enrollment is not sufficient to verify noncitizen eligibility for participation in the Lifeline program. May 28, 2026",
+        "snippetHash": "3801ccf68a1ae5396771347525ce34c8b8ac56025ff2e5237f824b453d5666f2",
+        "url": "https://www.justice.gov/olc/media/1442991/dl",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 912",
+        "versionSha256": "fcf5083512df62f2f56b6156f7f6bc8fb8c1f70969f62edddde0970b8e062efa"
+      },
+      "notes": "FCC implementation not confirmed; NPRM FCC 26-8 proposes identity and lawful-status verification changes. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: justice.gov/olc/media/1442991/dl."
+    },
+    {
+      "id": "drive.fact_register.states_that_do_not_use_the_national_verifier.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "States that do not use the National Verifier",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": "Oregon and Texas use state database connections; California's opt-out was revoked in 2025 and it now uses the National Verifier",
+      "source": {
+        "citation": "USAC State and Federal Partners; FCC 26-8 para. 7",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Although the National Verifier has been deployed in all states and territories, in Lifeline it operates differently in Texas and Oregon, which are \"NLAD opt-out\" states.",
+        "snippetHash": "a02cd08379581c796ff1e565f5399bb3430ab8eb70998984791014097ec57b16",
+        "url": "https://docs.fcc.gov/public/attachments/FCC-26-8A1.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 914",
+        "versionSha256": "f06937f74978d36e4984fde141928abfb302fcf83d8ddf2a91a49623dfdabb2c"
+      },
+      "notes": "Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: usac.org; FCC-26-8A1.pdf."
+    },
+    {
+      "id": "workbook.yaml.lifeline_monthly_benefit_cents.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "LIFELINE: monthly_benefit_cents",
+      "effective": {
+        "from": "2016-12-01",
+        "to": "2025-09-30"
+      },
+      "value": 925,
+      "source": {
+        "citation": "FCC Lifeline Program Rules",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Federal Lifeline support in the amount of $9.25 per month will be made available to an eligible telecommunications carrier providing Lifeline service to a qualifying low-income consumer...",
+        "snippetHash": "5467a2e886c74be9c996e5725cd4dc8a038fcd75eb0b44f380e5d31ae9c51adb",
+        "url": "https://www.ecfr.gov/current/title-47/section-54.403",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+        "sourceId": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+        "locator": "row 12 (us.lifeline.monthly_benefit_cents)",
+        "versionSha256": "d265a6fc03b24cde890a93fe06ba5a1245364a05aa628c2b4193eecb37d56564"
+      },
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
+    },
+    {
+      "id": "workbook.yaml.lifeline_income_limit_fpl_pct.us",
+      "jurisdiction": "US",
+      "program": "Lifeline",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "LIFELINE: income_limit_fpl_pct",
+      "effective": {
+        "from": "2016-12-01",
+        "to": "2025-09-30"
+      },
+      "value": 135,
+      "source": {
+        "citation": "FCC Lifeline Program Rules",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) A consumer's household income as defined in Sec. 54.400(f) must be at or below 135% of the Federal Poverty Guidelines for a household of that size",
+        "snippetHash": "731cd779ac938eea3d497c345af3f66992595f53f90f52dab2eb1a2b00e40367",
+        "url": "https://www.ecfr.gov/current/title-47/section-54.409",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+        "sourceId": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+        "locator": "row 13 (us.lifeline.income_limit_fpl_pct)",
+        "versionSha256": "8bb9817ac548a3043fa2fe3d0aabca655667f5e5f54621175ca94467d8878a59"
+      },
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
+    }
+  ]
+}

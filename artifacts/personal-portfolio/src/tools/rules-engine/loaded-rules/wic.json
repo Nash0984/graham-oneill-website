@@ -1,0 +1,1665 @@
+{
+  "$comment": "WIC rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_fed_wic_adjunct_bypass",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "WIC Federal Adjunct Income Bypass - SNAP/TANF/Medicaid Enrollment (7 CFR 246.7(d)(2)(vi)(A))",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "or",
+                "args": [
+                  {
+                    "fact": "receives_snap"
+                  },
+                  {
+                    "fact": "receives_tanf"
+                  },
+                  {
+                    "fact": "receives_medicaid"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "wic_income_test_passed"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:receives_medicaid",
+        "fact:receives_snap",
+        "fact:receives_tanf",
+        "fact:wic_income_test_passed"
+      ],
+      "source": {
+        "citation": "7 CFR 246.7(d)(2)(vi)(A)(1)-(3); 42 U.S.C. Sec. 1786(b)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(A) The State agency shall accept as income-eligible for the Program any applicant who documents that he/she is: (1) Certified as fully eligible to receive SNAP benefits under the Food and Nutrition Act of 2008, or certified as fully eligible, or presumptively eligible pending completion of the eligibility determination process, to receive Temporary Assistance for Needy Families (TANF) under Part A of Title IV of the Social Security Act or Medical Assistance (i.e., Medicaid) under Title XIX of the Social Security Act; or",
+        "snippetHash": "3088d79994d822ec1f4f2710a16306f9fc5314539209dd46b9ee08e21568e614",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(d)(2)(vi)(A)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 76 (fr_fed_wic_adjunct_bypass)",
+        "versionSha256": "fe3b6af109330af0503e906d59f9ff87f9ac465df00cfdbe70a51ac5a7db3db8"
+      },
+      "notes": "When any household member is currently certified for SNAP (7 CFR 246.7(d)(2)(vi)(A)(1)), TANF cash assistance (7 CFR 246.7(d)(2)(vi)(A)(2)), or Medicaid (7 CFR 246.7(d)(2)(vi)(A)(3)), the WIC income test is automatically passed - no separate income determination is required. Encoded as an implication: (=> adjunct_enrollment wic_income_test_passed). The adjunct disjunction (receives_snap OR receives_tanf OR receives_medicaid) is the antecedent; wic_income_test_passed is the consequent. Nutritional risk (7 CFR 246.7(e)) and categorical eligibility (7 CFR 246.7(b)) remain required regardless of the income path. States may extend the adjunct set via an approved WIC State Plan (e.g. CHIP per 7 CFR 246.7(d)(2)(vi)) but may not remove SNAP, TANF, or Medicaid from the federal adjunct set. Workbook source file: fed.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    },
+    {
+      "id": "fr_fed_wic_income_185fpl_standard",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "WIC Federal Standard Income Test - 185% FPL (7 CFR 246.7(d)(1))",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "fact": "wic_adjunct_ok"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  100,
+                  {
+                    "fact": "monthlyGrossIncome"
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  185,
+                  {
+                    "fact": "federalPovertyLevel"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:federalPovertyLevel",
+        "fact:monthlyGrossIncome",
+        "fact:wic_adjunct_ok"
+      ],
+      "source": {
+        "citation": "7 CFR 246.7(d)(1); 42 U.S.C. Sec. 1786(b)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "This ensures that households with a gross income in excess of 185 percent of the Federal income guidelines (see paragraph (d)(1) of this section) are not eligible for Program benefits. The exception to this requirement is persons who are also income eligible under other programs (see paragraph (d)(2)(vi) of this section).",
+        "snippetHash": "8123b92509896b48656a507472191efa3c134b0cc8dfa595165a7c1453eb0880",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(d)(2)(iii)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 77 (fr_fed_wic_income_185fpl_standard)",
+        "versionSha256": "12ac321cbfeb0da54c31107e7610341cb23e9a219f6e614dcde11f926fdc5279"
+      },
+      "notes": "When no qualifying adjunct enrollment (SNAP, TANF, Medicaid) is active, household gross monthly income must not exceed 185% of the Federal Poverty Level for the household size (7 CFR 246.7(d)(1)). Encoded as a conditional implication: when wic_adjunct_ok is false, the 185% FPL cross-multiply constraint applies (ADR-006 integer arithmetic): 100 x monthlyGrossIncome <= 185 x federalPovertyLevel. wic_adjunct_ok is set by the eligibility engine from active enrollment data. Nutritional risk (7 CFR 246.7(e)) and categorical eligibility (7 CFR 246.7(b)) remain required regardless of which income path applies. Workbook source file: fed.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    },
+    {
+      "id": "fr_fed_wic_income_185",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "WIC Gross Income Test - 185% FPL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              100,
+              {
+                "fact": "monthlyGrossIncome"
+              }
+            ]
+          },
+          {
+            "op": "mul",
+            "args": [
+              185,
+              {
+                "fact": "federalPovertyLevel"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:federalPovertyLevel",
+        "fact:monthlyGrossIncome"
+      ],
+      "source": {
+        "citation": "7 CFR 246.7(d)(1); 7 U.S.C. Sec. 1786(b)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "This ensures that households with a gross income in excess of 185 percent of the Federal income guidelines (see paragraph (d)(1) of this section) are not eligible for Program benefits. The exception to this requirement is persons who are also income eligible under other programs (see paragraph (d)(2)(vi) of this section).",
+        "snippetHash": "8123b92509896b48656a507472191efa3c134b0cc8dfa595165a7c1453eb0880",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(d)(2)(iii)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 97 (fr_fed_wic_income_185)",
+        "versionSha256": "c6d43b35ffd3fef4cc5884572bb2757b5ab5be634bb088f031d0f67a82edfeb2"
+      },
+      "notes": "Household gross income must not exceed 185% of the federal poverty level. Program covers pregnant women, breastfeeding women up to 1 year postpartum, non-breastfeeding women up to 6 months postpartum, infants, and children up to age 5. Households enrolled in SNAP, TANF, or Medicaid bypass this income test entirely under the adjunct eligibility rule - see fr_fed_wic_adjunct_eligibility (7 CFR 246.7(d)(2)(vi)(A)(1)-(3)); gap W-1 resolved by Task #3743. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_fed_wic_adjunct_eligibility",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "WIC Adjunct Eligibility - SNAP/TANF/Medicaid/CHIP Enrollment Bypasses Income Test",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "or",
+                "args": [
+                  {
+                    "fact": "snapEnrolled"
+                  },
+                  {
+                    "fact": "tanfEnrolled"
+                  },
+                  {
+                    "fact": "medicaidEnrolled"
+                  },
+                  {
+                    "fact": "chipEnrolled"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "wicIncomeEligible"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:chipEnrolled",
+        "fact:medicaidEnrolled",
+        "fact:snapEnrolled",
+        "fact:tanfEnrolled",
+        "fact:wicIncomeEligible"
+      ],
+      "source": {
+        "citation": "7 CFR 246.7(d)(2)(vi)(A)(1)-(3); 42 U.S.C. Sec. 1786(b)(1); 7 U.S.C. Sec. 2014(a); 42 U.S.C. Sec. 1397aa (CHIP - state WIC plan adoption required)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(d)(2)(vi)(A)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 400 (fr_fed_wic_adjunct_eligibility)",
+        "versionSha256": "027182a7557e8ac80bba308134ec55621198824964b23c7d542dde56c27639d9"
+      },
+      "notes": "A household in which any member is currently enrolled in SNAP (7 CFR 246.7(d)(2)(vi)(A)(1)), TANF cash assistance (7 CFR 246.7(d)(2)(vi)(A)(2)), Medicaid (7 CFR 246.7(d)(2)(vi)(A)(3)), or CHIP (42 U.S.C. Sec. 1397aa; state WIC State Plan) is automatically deemed income-eligible for WIC without a separate income determination. The SNAP/TANF/Medicaid adjunct rule is federal law applying in all 50 states, DC, and US territories. CHIP adjunct eligibility requires the state to have adopted the extension in its USDA FNS-approved WIC State Plan (7 CFR 246.7(d)(2)(vi)); the chipEnrolled predicate is set to true only by state adapters whose plan includes CHIP (MD, PA, DC, NM, VA). Categorical eligibility (pregnant, breastfeeding, child under 5) must still be established independently under 7 CFR 246.7(b). due_process_trace: CHIP-adjunct determinations cite 42 U.S.C. Sec. 1397aa and the applicable state WIC State Plan authority. The Boolean predicates snapEnrolled, tanfEnrolled, medicaidEnrolled, and Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: wicRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Federal adjunct list is SNAP, TANF and Medicaid only; other State-administered programs (such as CHIP) count only if the State agency elects under 246.7(d)(2)(vi)(B). Quote: \"(A) The State agency shall accept as income-eligible for the Program any applicant who documents that he/she is: (1) Certified as fully eligible to receive SNAP benefits under the Food and Nutrition Act of 2008, or certified as fully eligible, or presumptively eligible pending completion of the elig\" (https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(d)(2)(vi)(A)). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "fr_md_wic_chip_adjunct_eligibility",
+      "jurisdiction": "MD",
+      "program": "WIC",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Maryland WIC CHIP Adjunct Eligibility - CHIP/MCHP Enrollment Bypasses Income Test",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "chipEnrolled"
+              }
+            ]
+          },
+          {
+            "fact": "wicIncomeEligible"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:chipEnrolled",
+        "fact:wicIncomeEligible"
+      ],
+      "source": {
+        "citation": "COMAR 10.09.05; MD WIC State Plan; 7 CFR 246.7(d)(2)(vi)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://dlslibrary.state.md.us/publications/Exec/MDH/SB970Ch477HB506Ch478_2020.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 401 (fr_md_wic_chip_adjunct_eligibility)",
+        "versionSha256": "439df970a53438e913e8f628b22e7615c5ce6adf4b0bf8a7a4400ddf9a75d611"
+      },
+      "notes": "Maryland WIC State Plan and COMAR 10.09.05 extend adjunct WIC income eligibility Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: wicRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Only Title XIX Medicaid gives adjunct WIC eligibility; Title XXI-funded children (CHIP/MCHP) do not. Quote: \"This guidance clarified that only individuals receiving medical assistance under Title XIX of the Social Security Act, the federal Medicaid program, are adjunctively income eligible for WIC.\" (https://dlslibrary.state.md.us/publications/Exec/MDH/SB970Ch477HB506Ch478_2020.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "fr_pa_wic_chip_adjunct_eligibility",
+      "jurisdiction": "PA",
+      "program": "WIC",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Pennsylvania WIC CHIP Adjunct Eligibility - CHIP Enrollment Bypasses Income Test",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "chipEnrolled"
+              }
+            ]
+          },
+          {
+            "fact": "wicIncomeEligible"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:chipEnrolled",
+        "fact:wicIncomeEligible"
+      ],
+      "source": {
+        "citation": "55 Pa. Code Sec. 1101; PA WIC State Plan; 7 CFR 246.7(d)(2)(vi)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "http://wic.health.pa.gov/pawic/documents/PoliciesAndProcedures/3.06%20Program%20Eligibility.pdf"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 402 (fr_pa_wic_chip_adjunct_eligibility)",
+        "versionSha256": "9bf1c83c16dd208c1fd32816f137a9bc25d1ef4ac77b8daa406a594df5783da5"
+      },
+      "notes": "Pennsylvania WIC State Plan and 55 Pa. Code Sec. 1101 extend adjunct WIC income eligibility to households with an active Pennsylvania CHIP enrollment. PA administers CHIP separately from Medical Assistance (Medicaid); CHIP covers children up to 300% FPL who are not Medicaid-eligible. The PA WIC Local Agency Manual (DHS-CHIP-WIC policy memo, effective 2017) authorises acceptance of current CHIP enrollment documentation as income certification at WIC sites. When any household member is currently enrolled in PA CHIP, the household is automatically deemed income-eligible for WIC without a separate income determination. Categorical eligibility (pregnant, breastfeeding, child under 5) must still be established independently under 7 CFR 246.7(b). The Boolean predicate chipEnrolled is injected by the PA state eligibility adapter; when true, wicIncomeEligible is forced true regardless of gross income. Also applies to Philadelphia (PhiladelphiaRulesEngine extends PA engine). Z3 implication pattern: (assert (=> chipEnrolled wicIncomeEligible)). Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: wicRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: PA WIC Policy 3.06 (eff. June 23, 2025): CHIP does not give adjunct eligibility; only SNAP, MA, TANF, LIHEAP. Quote: \"Children's Health Insurance Program (CHIP) does not make a participant or family adjunctively eligible.\" (http://wic.health.pa.gov/pawic/documents/PoliciesAndProcedures/3.06%20Program%20Eligibility.pdf). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "fr_dc_wic_chip_adjunct_eligibility",
+      "jurisdiction": "DC",
+      "program": "WIC",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "DC WIC CHIP Adjunct Eligibility - DC Healthy Families Enrollment Bypasses Income Test",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "chipEnrolled"
+              }
+            ]
+          },
+          {
+            "fact": "wicIncomeEligible"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:chipEnrolled",
+        "fact:wicIncomeEligible"
+      ],
+      "source": {
+        "citation": "DCMR Title 29 Sec. 6200; DC WIC State Plan; 7 CFR 246.7(d)(2)(vi); 42 U.S.C. Sec. 1397aa",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Proof of total family income (last two check stubs or Medicaid, DC Healthy Families, School Lunch Program, TANF, or Food Stamp notice)",
+        "snippetHash": "19dd272b2150e231f508432c4db43730994f6c96f0fe950ed9fc18ae3dd4c297",
+        "url": "https://dchealth.dc.gov/service/apply-wic",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 403 (fr_dc_wic_chip_adjunct_eligibility)",
+        "versionSha256": "7f6cecb60235f2e51e72c71388cccfd90de9c703fe3059434eb3f0006167c881"
+      },
+      "notes": "DC WIC State Plan and DCMR Title 29 Sec. 6200 extend adjunct WIC income eligibility to households with an active DC Healthy Families enrollment. DC Healthy Families is Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: wicRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_nm_wic_chip_adjunct_eligibility",
+      "jurisdiction": "NM",
+      "program": "WIC",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "New Mexico WIC Centennial Care Adjunct Eligibility - Centennial Care Enrollment Bypasses Income Test",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "chipEnrolled"
+              }
+            ]
+          },
+          {
+            "fact": "wicIncomeEligible"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:chipEnrolled",
+        "fact:wicIncomeEligible"
+      ],
+      "source": {
+        "citation": "NMAC 8.291.400; NM WIC State Plan; 7 CFR 246.7(d)(2)(vi)(A)(3); 42 U.S.C. Sec. 1397aa",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) Certified as fully eligible to receive SNAP benefits... or certified as fully eligible, or presumptively eligible pending completion of the eligibility determination process, to receive... Medical Assistance (i.e., Medicaid) under Title XIX of the Social Security Act; or",
+        "snippetHash": "efe942bc55bb8a363258c215cff605dd0ed182b40220626adfa2264efcbd0055",
+        "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-246/subpart-C/section-246.7",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 404 (fr_nm_wic_chip_adjunct_eligibility)",
+        "versionSha256": "35900795685615dd0725954ca70f9427c8e920ed8b6abd2a9a815beb2aace5a9"
+      },
+      "notes": "New Mexico WIC State Plan and NMAC 8.291.400 extend adjunct WIC income eligibility to Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: wicRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_va_wic_chip_adjunct_eligibility",
+      "jurisdiction": "VA",
+      "program": "WIC",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Virginia WIC CHIP Adjunct Eligibility - FAMIS Enrollment Bypasses Income Test",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "chipEnrolled"
+              }
+            ]
+          },
+          {
+            "fact": "wicIncomeEligible"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:chipEnrolled",
+        "fact:wicIncomeEligible"
+      ],
+      "source": {
+        "citation": "12VAC5-195; VA WIC State Plan; 7 CFR 246.7(d)(2)(vi); 42 U.S.C. Sec. 1397aa",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://law.lis.virginia.gov/admincode/title12/agency5/chapter195/section70/"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 405 (fr_va_wic_chip_adjunct_eligibility)",
+        "versionSha256": "dc0b6cac54689d53c8529e68315b3e0be132d2b7bbd6106684593af397c91a3b"
+      },
+      "notes": "Virginia WIC program regulations (12VAC5-195) extend adjunct WIC income eligibility to households with an active FAMIS (Family Access to Medical Insurance Security) Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: wicRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Only FAMIS enrollees at the $2.00 co-pay level are adjunctively eligible (12VAC5-195-70 A); other FAMIS enrollees need an income screen. Quote: \"The state agency also allows Family Access to Medical Insurance Security Plan (FAMIS) and a $2.00 co-pay level to be used in determining adjunctive financial eligibility.\" (https://law.lis.virginia.gov/admincode/title12/agency5/chapter195/section70/). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "fr_us_wic_adjunct_eligible_categorical",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "WIC Adjunct Eligible Categorical Income Bypass (7 CFR Sec. 246.7(d)(2))",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "wic_adjunct_eligible"
+          },
+          {
+            "op": "or",
+            "args": [
+              {
+                "fact": "receives_snap"
+              },
+              {
+                "fact": "receives_medicaid"
+              },
+              {
+                "fact": "receives_tanf"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:receives_medicaid",
+        "fact:receives_snap",
+        "fact:receives_tanf",
+        "fact:wic_adjunct_eligible"
+      ],
+      "source": {
+        "citation": "7 CFR Sec. 246.7(d)(2); 42 U.S.C. Sec. 1786(b)(7)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(A) The State agency shall accept as income-eligible for the Program any applicant who documents that he/she is: (1) Certified as fully eligible to receive SNAP benefits under the Food and Nutrition Act of 2008, or certified as fully eligible, or presumptively eligible pending completion of the eligibility determination process, to receive Temporary Assistance for Needy Families (TANF) under Part A of Title IV of the Social Security Act or Medical Assistance (i.e., Medicaid) under Title XIX of the Social Security Act; or",
+        "snippetHash": "3088d79994d822ec1f4f2710a16306f9fc5314539209dd46b9ee08e21568e614",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(d)(2)(vi)(A)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 414 (fr_us_wic_adjunct_eligible_categorical)",
+        "versionSha256": "3916bd6a648786652da11cba217428941caca0771b98543d1ef02b52b249d1a3"
+      },
+      "notes": "Federal WIC adjunct eligibility: an applicant who participates in or is certified for SNAP, Medicaid, or TANF/Temporary Assistance is automatically income-eligible for WIC without a separate income test (7 CFR Sec. 246.7(d)(2)). The nutritional risk determination by a competent professional authority still applies (7 CFR Sec. 246.7(e)). This categorical income bypass mirrors the SNAP adjunct categorical eligibility concept. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedHighGapAxioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    },
+    {
+      "id": "workbook.program_parameters.wic.income_limit_fpl_pct.pct.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "WIC income_limit_fpl_pct",
+      "effective": {
+        "from": "2025-07-01"
+      },
+      "value": 185,
+      "source": {
+        "citation": "42 U.S.C. Sec. 1786(b)(1); 7 CFR Sec. 246.7(d)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "This ensures that households with a gross income in excess of 185 percent of the Federal income guidelines (see paragraph (d)(1) of this section) are not eligible for Program benefits.",
+        "snippetHash": "f7214a31f282fa6bc30ff5d11781b60a34908c72c4181d263008d1d519ca7a65",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 24, column valuePercent",
+        "versionSha256": "299b6fb2f10ef9656f770910af1b3d5feb40bcff2567a7aa62579a0ec1f6a912"
+      },
+      "notes": "sourcePublication: WIC Income Eligibility Guidelines FY2026. Workbook source file: seedProgramParameters.ts."
+    },
+    {
+      "id": "workbook.wic.monthly_income_limit.hh1.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "WIC monthly income limit, household of 1 (185% FPL)",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-06-30"
+      },
+      "value": 241300,
+      "source": {
+        "citation": "7 CFR Sec. 246.7(d)(1)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.federalregister.gov/documents/2026/04/29/2026-08323/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20262027-income"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab WIC Income Limits Formula",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_wic_income_limits_formula",
+        "locator": "row 2",
+        "versionSha256": "a4999bc7dce37682d603120ab41448c20a2af1c4aaabaebed4f0bc6fd826f9cc"
+      },
+      "notes": "Formula: ceil(annualFPL x 1.85 / 12). Workbook source file: seedWicStateIncomeLimits.ts. Ends June 30, 2026, when the 2026-2027 WIC income guidelines take effect. Proof task, 2026-12-06: supports, quoting \"These guidelines are effective July 1, 2026.\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.wic.monthly_income_limit.hh1.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "WIC monthly income limit, household of 1 (185% FPL), July 1, 2026 to June 30, 2027",
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "value": 246100,
+      "source": {
+        "citation": "USDA FNS, WIC Income Eligibility Guidelines 2026-2027, 91 FR 23050 (FR Doc. 2026-08323)",
+        "snippet": "These guidelines are effective July 1, 2026.",
+        "snippetHash": "7ee4d417e79f2dde8f1d1a6ace620dc06a7fcbc0cd01c83b8e6a26ed73ee0e0d",
+        "url": "https://www.federalregister.gov/documents/2026/04/29/2026-08323/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20262027-income",
+        "tier": 0,
+        "verifiedBy": "Graham O'Neill, approved 2026-12-05",
+        "verifiedAt": "2026-12-05"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab WIC Income Limits Formula",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_wic_income_limits_formula",
+        "locator": "row 2",
+        "versionSha256": "a4999bc7dce37682d603120ab41448c20a2af1c4aaabaebed4f0bc6fd826f9cc"
+      },
+      "notes": "Changed on Graham's yes, 2026-12-05: the workbook has the 2025-2026 figure, $2,413. 91 FR 23050, income eligibility guidelines table, 48 contiguous States, household of 1, monthly, 185 percent: $2,461. Proof task, 2026-12-06: supports; also quoted at https://www.federalregister.gov/documents/2026/04/29/2026-08323/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20262027-income.",
+      "changedBy": "Graham O'Neill",
+      "changedAt": "2026-12-05",
+      "reason": "FNS published the 2026-2027 WIC income eligibility guidelines, effective July 1, 2026."
+    },
+    {
+      "id": "workbook.wic.monthly_income_limit.hh2.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "WIC monthly income limit, household of 2 (185% FPL)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 326100,
+      "source": {
+        "citation": "7 CFR Sec. 246.7(d)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Income Eligibility Guidelines [Effective from July 1, 2025, to June 30, 2026] ... 48 Contiguous States, DC, Guam and Territories ... 2 | 21,150 | 1,763 | 882 | 814 | 407 | 39,128 | 3,261 | 1,631 | 1,505 | 753",
+        "snippetHash": "292a554f2f26ee827515600824d93d852136361448ad5ad7186a7e17c9fe3899",
+        "url": "https://www.federalregister.gov/documents/2025/03/10/2025-03576/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20252026-income",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab WIC Income Limits Formula",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_wic_income_limits_formula",
+        "locator": "row 3",
+        "versionSha256": "5e5950210905eb89998ee258aafb215af55319b6cb96db47d2eadce2e9d7d388"
+      },
+      "notes": "Formula: ceil(annualFPL x 1.85 / 12). Workbook source file: seedWicStateIncomeLimits.ts."
+    },
+    {
+      "id": "workbook.wic.monthly_income_limit.hh3.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "WIC monthly income limit, household of 3 (185% FPL)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 410900,
+      "source": {
+        "citation": "7 CFR Sec. 246.7(d)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Income Eligibility Guidelines [Effective from July 1, 2025, to June 30, 2026] ... 48 Contiguous States, DC, Guam and Territories ... 3 | 26,650 | 2,221 | 1,111 | 1,025 | 513 | 49,303 | 4,109 | 2,055 | 1,897 | 949",
+        "snippetHash": "1fdad52d61c07c9db1f025dff4575c2556cc7d0758d8e7d83bb37cf678d8ee04",
+        "url": "https://www.federalregister.gov/documents/2025/03/10/2025-03576/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20252026-income",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab WIC Income Limits Formula",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_wic_income_limits_formula",
+        "locator": "row 4",
+        "versionSha256": "22d78fc2355787d8802a70c8eb229d7f43e0b9d076330c6c920f1142ade299db"
+      },
+      "notes": "Formula: ceil(annualFPL x 1.85 / 12). Workbook source file: seedWicStateIncomeLimits.ts."
+    },
+    {
+      "id": "workbook.wic.monthly_income_limit.hh4.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "WIC monthly income limit, household of 4 (185% FPL)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 495700,
+      "source": {
+        "citation": "7 CFR Sec. 246.7(d)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Income Eligibility Guidelines [Effective from July 1, 2025, to June 30, 2026] ... 48 Contiguous States, DC, Guam and Territories ... 4 | 32,150 | 2,680 | 1,340 | 1,237 | 619 | 59,478 | 4,957 | 2,479 | 2,288 | 1,144",
+        "snippetHash": "971329fc25207ea8d5f2fb9791961883f5d9cdb94d406a6ff0a9c45c0cfade5f",
+        "url": "https://www.federalregister.gov/documents/2025/03/10/2025-03576/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20252026-income",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab WIC Income Limits Formula",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_wic_income_limits_formula",
+        "locator": "row 5",
+        "versionSha256": "3a552d1f17da42661c6582cf994bdc9d175d126e86dc7d460f921928434100f7"
+      },
+      "notes": "Formula: ceil(annualFPL x 1.85 / 12). Workbook source file: seedWicStateIncomeLimits.ts."
+    },
+    {
+      "id": "workbook.wic.monthly_income_limit.hh5.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "WIC monthly income limit, household of 5 (185% FPL)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 580500,
+      "source": {
+        "citation": "7 CFR Sec. 246.7(d)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Income Eligibility Guidelines [Effective from July 1, 2025, to June 30, 2026] ... 48 Contiguous States, DC, Guam and Territories ... 5 | 37,650 | 3,138 | 1,569 | 1,449 | 725 | 69,653 | 5,805 | 2,903 | 2,679 | 1,340",
+        "snippetHash": "fd0e94b12228cc903e1609efe345260dd23afa5c40eb4ace46e5e7e0b4e50c3f",
+        "url": "https://www.federalregister.gov/documents/2025/03/10/2025-03576/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20252026-income",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab WIC Income Limits Formula",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_wic_income_limits_formula",
+        "locator": "row 6",
+        "versionSha256": "2bc861d2732e3d194287ccbc2e5b98ae1c1991d62722351206911542ce5e1777"
+      },
+      "notes": "Formula: ceil(annualFPL x 1.85 / 12). Workbook source file: seedWicStateIncomeLimits.ts."
+    },
+    {
+      "id": "workbook.wic.monthly_income_limit.hh6.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "WIC monthly income limit, household of 6 (185% FPL)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 665300,
+      "source": {
+        "citation": "7 CFR Sec. 246.7(d)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Income Eligibility Guidelines [Effective from July 1, 2025, to June 30, 2026] ... 48 Contiguous States, DC, Guam and Territories ... 6 | 43,150 | 3,596 | 1,798 | 1,660 | 830 | 79,828 | 6,653 | 3,327 | 3,071 | 1,536",
+        "snippetHash": "2f8805e97f7cd04e73637d1984090b990589186e346d8d16b6af471a5dec2d51",
+        "url": "https://www.federalregister.gov/documents/2025/03/10/2025-03576/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20252026-income",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab WIC Income Limits Formula",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_wic_income_limits_formula",
+        "locator": "row 7",
+        "versionSha256": "26e1ac0ebe83b3dff4027ca01736d2d3bccd084c9f7b57342e4723ee7cd7157a"
+      },
+      "notes": "Formula: ceil(annualFPL x 1.85 / 12). Workbook source file: seedWicStateIncomeLimits.ts."
+    },
+    {
+      "id": "workbook.wic.monthly_income_limit.hh7.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "WIC monthly income limit, household of 7 (185% FPL)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 750100,
+      "source": {
+        "citation": "7 CFR Sec. 246.7(d)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Income Eligibility Guidelines [Effective from July 1, 2025, to June 30, 2026] ... 48 Contiguous States, DC, Guam and Territories ... 7 | 48,650 | 4,055 | 2,028 | 1,872 | 936 | 90,003 | 7,501 | 3,751 | 3,462 | 1,731",
+        "snippetHash": "78f5fa8d744f7a96df634a5c54d70d6b53843287a3a4c82a9404f19cd1b2d1d1",
+        "url": "https://www.federalregister.gov/documents/2025/03/10/2025-03576/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20252026-income",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab WIC Income Limits Formula",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_wic_income_limits_formula",
+        "locator": "row 8",
+        "versionSha256": "706c973a6708ce29c0d3fa2c1f5436f175fc6246194734ed361627ab6efe6e33"
+      },
+      "notes": "Formula: ceil(annualFPL x 1.85 / 12). Workbook source file: seedWicStateIncomeLimits.ts."
+    },
+    {
+      "id": "workbook.wic.monthly_income_limit.hh8.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "WIC monthly income limit, household of 8 (185% FPL)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 834900,
+      "source": {
+        "citation": "7 CFR Sec. 246.7(d)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Income Eligibility Guidelines [Effective from July 1, 2025, to June 30, 2026] ... 48 Contiguous States, DC, Guam and Territories ... 8 | 54,150 | 4,513 | 2,257 | 2,083 | 1,042 | 100,178 | 8,349 | 4,175 | 3,853 | 1,927",
+        "snippetHash": "d27611d1da2c9f0a820ee8972326939ecfea6ac7950cbf31b056dda64ee298e3",
+        "url": "https://www.federalregister.gov/documents/2025/03/10/2025-03576/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20252026-income",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab WIC Income Limits Formula",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_wic_income_limits_formula",
+        "locator": "row 9",
+        "versionSha256": "30934c660ceed03f1325dd3de9dc5219b373086ccf29e0e246ac5d1066bb3c1b"
+      },
+      "notes": "Formula: ceil(annualFPL x 1.85 / 12). Workbook source file: seedWicStateIncomeLimits.ts."
+    },
+    {
+      "id": "workbook.notices.wic_submission_next_steps.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "WIC Application Submission - Next Steps: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 10,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Templates, row 13 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Templates",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_templates",
+        "locator": "row 13",
+        "versionSha256": "5aceaa1d4893302e3e8eb4f3025b822e8a5c6bf37219468f9a2be06821a26f4a"
+      },
+      "notes": "Workbook source file: seedSubmissionNextStepsTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.policy_snapshot.wic_income_185fpl.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WIC-INCOME-185FPL: grossIncome lte",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": "grossIncome lte",
+      "source": {
+        "citation": "7 CFR Sec. 246.7(d)(2)(iv)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "This ensures that households with a gross income in excess of 185 percent of the Federal income guidelines (see paragraph (d)(1) of this section) are not eligible for Program benefits.",
+        "snippetHash": "f7214a31f282fa6bc30ff5d11781b60a34908c72c4181d263008d1d519ca7a65",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_policy_snapshot_rules",
+        "locator": "row 14",
+        "versionSha256": "e1edcc0b19201325676f93097ccb55539cc2acbfcd538a5909c397514ffbd486"
+      },
+      "notes": "The source row names the field and the comparison but not the amount."
+    },
+    {
+      "id": "workbook.policy_snapshot.wic_category.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WIC-CATEGORY: wicCategory in",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": "wicCategory in",
+      "source": {
+        "citation": "7 CFR Sec. 246.7(c)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) To qualify for the Program, infants, children, and pregnant, postpartum, and breastfeeding women must:",
+        "snippetHash": "45db9ff293e3b7da9f0e9249ece80582ae5f8c40fee917f5d0e957744b52f571",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_policy_snapshot_rules",
+        "locator": "row 15",
+        "versionSha256": "b1495509254f91ebb3d1d9b12b4f92a5ab07bf227299c9cf2387ae493b3c282a"
+      },
+      "notes": "The source row names the field and the comparison but not the amount."
+    },
+    {
+      "id": "workbook.policy_snapshot.wic_nutritional_risk.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WIC-NUTRITIONAL-RISK: isNutritionalRisk eq",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": "isNutritionalRisk eq",
+      "source": {
+        "citation": "7 CFR Sec. 246.7(e)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "To be certified as eligible for the Program, applicants who meet the Program's eligibility standards specified in paragraph (c) of this section must be determined to be at nutritional risk.",
+        "snippetHash": "971dcfaafeef8d5ae439604b0a823a4db44b1c2a33a6cde22f48cd422681b6ab",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_policy_snapshot_rules",
+        "locator": "row 16",
+        "versionSha256": "355d0769ad8e728b96947d9d94df4d359467036fa0eda9c1a5d3eb768c9d3ef6"
+      },
+      "notes": "The source row names the field and the comparison but not the amount."
+    },
+    {
+      "id": "workbook.yaml.wic_income_limit_fpl_pct.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "WIC income_limit_fpl_pct",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 185,
+      "source": {
+        "citation": "42 U.S.C. Sec. 1786(b)(1); 7 CFR 246.7(d)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Under section 9(b), the income limit for reduced-price school meals is 185 percent of the Federal poverty guidelines, as adjusted.",
+        "snippetHash": "3d03ae2b16ae33b724863e39eb69789d781c92e94d29166fe87c57a06d590c65",
+        "url": "https://www.federalregister.gov/d/2025-03576",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+        "locator": "row 323, column value_percent",
+        "versionSha256": "2f1bdb4d7553ba949f4b1a975e246358dbabf55c7c2460e5a0d96f3f02f529a0"
+      },
+      "notes": "Source publication: USDA FNS WIC Income Eligibility Guidelines FY2026 (fns.usda.gov/wic) - 185% FPL federal floor. Status in the source: approved."
+    },
+    {
+      "id": "workbook.constants.wic_income_fpl_pct.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "WIC_INCOME_FPL_PCT",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 185,
+      "source": {
+        "citation": "WIC federal policy constants - Special Supplemental Nutrition Program for Women, Infants, and Children. These are the single source of truth for WIC income eligibility thresholds across the entire JA",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "This ensures that households with a gross income in excess of 185 percent of the Federal income guidelines (see paragraph (d)(1) of this section) are not eligible for Program benefits.",
+        "snippetHash": "f7214a31f282fa6bc30ff5d11781b60a34908c72c4181d263008d1d519ca7a65",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Federal Policy Constants 5 fil",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_federal_policy_constants_5_fil",
+        "locator": "row 7",
+        "versionSha256": "216d944e5da8f270198bc6375a84a444ea3a6ad2b7d685d92b3408ae1070f5f7"
+      },
+      "notes": "Workbook source file: wicPolicyConstants.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_deadlines.wic.determinationdays.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "WIC: determinationDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "7 CFR Sec. 246.10",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(f)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 6, column determinationDays",
+        "versionSha256": "928bdf6b0febde3ca7b305024861784a054e2ef7a10ce91e077e5161ff4c1f2e"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 20 days (10 days for special nutritional risk applicants). Quote: \"(B) All other applicants shall be notified of their eligibility or ineligibility within 20 days of the date of the first request for Program benefits.\" (https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(f)). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.case_deadlines.wic.renewalperioddays.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "WIC: renewalPeriodDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 182,
+      "source": {
+        "citation": "7 CFR Sec. 246.7",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(g)(1)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 6, column renewalPeriodDays",
+        "versionSha256": "928bdf6b0febde3ca7b305024861784a054e2ef7a10ce91e077e5161ff4c1f2e"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"(v) Child | Approximately every six months ending with the last day of the month in which a child reaches his/her fifth birthday.\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.case_deadlines.wic.certificationperiodmonths.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "months",
+      "status": "active",
+      "title": "WIC: certificationPeriodMonths",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 6,
+      "source": {
+        "citation": "7 CFR Sec. 246.7",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(g)(1)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 6, column certificationPeriodMonths",
+        "versionSha256": "928bdf6b0febde3ca7b305024861784a054e2ef7a10ce91e077e5161ff4c1f2e"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"(v) Child | Approximately every six months ending with the last day of the month in which a child reaches his/her fifth birthday.\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.case_deadlines.wic.changereportingdays.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "WIC: changeReportingDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 10,
+      "source": {
+        "citation": "7 CFR Sec. 246.12",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.12"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 6, column changeReportingDays",
+        "versionSha256": "928bdf6b0febde3ca7b305024861784a054e2ef7a10ce91e077e5161ff4c1f2e"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 246.12 (food delivery methods) sets no change-reporting deadline. Quote: \"(4) Food instrument and cash-value voucher pick up. Require participants, parents and caretakers of infant and child participants, and proxies to pick up food instruments and cash-value vouchers in person when scheduled for nutrition education or for an appointment to determine whether participants \" (https://www.ecfr.gov/current/title-7/section-246.12). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.case_deadlines.wic.hearingrequestdays.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "WIC: hearingRequestDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 60,
+      "source": {
+        "citation": "7 CFR Sec. 246.9",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(e) Time limit for request. The State or local agency shall provide individuals a reasonable period of time to request fair hearings; provided that, such time limit is not less than 60 days from the date the agency mails or gives the applicant or participant the notice of adverse action.",
+        "snippetHash": "d434553e92ee96b706ca9d1342163ff39a0dd33dd2325dfdcafd3fe014c590e2",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.9",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 6, column hearingRequestDays",
+        "versionSha256": "928bdf6b0febde3ca7b305024861784a054e2ef7a10ce91e077e5161ff4c1f2e"
+      },
+      "notes": "Hearing timeframe: 60 days from date of adverse action. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.document_retention.wic.retention_years.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "count",
+      "status": "active",
+      "title": "WIC document retention (years)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 3,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Document Retention by Program, row 9, column retentionYears (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.25"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Document Retention by Program",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_document_retention_by_program",
+        "locator": "row 9, column retentionYears",
+        "versionSha256": "fd90271680df4f5a90b090e25ac284daad44672427638b63611caae0c123732e"
+      },
+      "notes": "Workbook source file: documentStateMachine.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"All records shall be retained for a minimum of three years following the date of submission of the final expenditure report for the period to which the report pertains.\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "drive.fact_register.wic_maximum_income_as_percent_of_federal_poverty_guidelines.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WIC maximum income as percent of Federal poverty guidelines",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "185% (State agencies may set lower, not below 100%)",
+      "source": {
+        "citation": "7 CFR 246.7(d)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "...the State agency shall not establish Program guidelines which exceed the guidelines for reduced-price school meals or are less than 100 percent of the revised poverty income guidelines issued annually by the Department of Health and Human Services.",
+        "snippetHash": "6beccf46503d2d7c65c54dcf2cb631a73c55657dce833372204d3919ae8bcc98",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 341",
+        "versionSha256": "9290185a1fae865a2c92f20769c6d97bdbefaff9bd9efa941b9b22a020443946"
+      },
+      "notes": "Cap equals reduced-price school meal limit. Adjunctively eligible applicants (SNAP, TANF, Medicaid) skip the income limit. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 246."
+    },
+    {
+      "id": "drive.fact_register.wic_income_limit_185_fpl_annual_household_sizes_1_8_48_states_dc_and_t.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WIC income limit, 185% FPL, annual, household sizes 1-8, 48 States, DC and territories",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "1: $29,526; 2: $40,034; 3: $50,542; 4: $61,050; 5: $71,558; 6: $82,066; 7: $92,574; 8: $103,082; each additional member +$10,508",
+      "source": {
+        "citation": "WIC 2026/2027 IEG (FR Doc. 2026-08323)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "48 Contiguous States, D.C., Guam and Territories | 1 | $15,960 | ... | $29,526 ... 2 | ... 40,034 ... 3 | ... 50,542 ... 4 | ... 61,050 ... 5 | ... 71,558 ... 6 | ... 82,066 ... 7 | ... 92,574 ... 8 | ... 103,082 ... Add per family member | + $5,680 | ... | + $10,508",
+        "snippetHash": "40d3178255869542f3f1a7920ad50bc416939ef0cf7387d7bda00f7385e87c18",
+        "url": "https://www.federalregister.gov/d/2026-08323",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 342",
+        "versionSha256": "63f962f0e3ed8dfa1b3d4f0953dab9a94c13cb036fa4214d5d3746e499008bf0"
+      },
+      "notes": "Effective July 1, 2026 to June 30, 2027 (program year labelled FY2027). 100% FPL for size 4 is $33,000. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: WIC 2026/2027 Income Eligibility Guidelines, FR Doc. 2026-08323, published 2026-04-29."
+    },
+    {
+      "id": "drive.fact_register.wic_income_limit_185_fpl_annual_alaska.ak",
+      "jurisdiction": "AK",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WIC income limit, 185% FPL, annual, Alaska",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "1: $36,908; 2: $50,043; 3: $63,178; 4: $76,313; 5: $89,448; 6: $102,583; 7: $115,718; 8: $128,853; each additional +$13,135",
+      "source": {
+        "citation": "WIC 2026/2027 IEG (FR Doc. 2026-08323)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Alaska ... 1 | 19,950 | ... | 36,908 ... 2 | ... 50,043 ... 3 | ... 63,178 ... 4 | ... 76,313 ... 5 | ... 89,448 ... 6 | ... 102,583 ... 7 | ... 115,718 ... 8 | ... 128,853 ... Add per family member | + $7,100 | ... | + $13,135",
+        "snippetHash": "6cb60edfa28400d4f5ba9d455c9adedf7f03e922aee0878c87157261d795aabe",
+        "url": "https://www.federalregister.gov/d/2026-08323",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 343",
+        "versionSha256": "431baa29b02d6c6a86bdd0c35c793c513c751567e512f5a7b684d212788623d0"
+      },
+      "notes": "Alaska table in the same notice. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: WIC 2026/2027 Income Eligibility Guidelines, FR Doc. 2026-08323, published 2026-04-29."
+    },
+    {
+      "id": "drive.fact_register.wic_income_limit_185_fpl_annual_hawaii.hi",
+      "jurisdiction": "HI",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WIC income limit, 185% FPL, annual, Hawaii",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "1: $33,966; 2: $46,047; 3: $58,127; 4: $70,208; 5: $82,288; 6: $94,369; 7: $106,449; 8: $118,530; each additional +$12,081",
+      "source": {
+        "citation": "WIC 2026/2027 IEG (FR Doc. 2026-08323)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Hawaii ... 1 | 18,360 | ... | 33,966 ... 2 | ... 46,047 ... 3 | ... 58,127 ... 4 | ... 70,208 ... 5 | ... 82,288 ... 6 | ... 94,369 ... 7 | ... 106,449 ... 8 | ... 118,530 ... Add per family member | + $6,530 | ... | + $12,081",
+        "snippetHash": "fcf0d56140c88bdf4587ac4c3bee8dcf83b192180221df5c960debb24823664c",
+        "url": "https://www.federalregister.gov/d/2026-08323",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 344",
+        "versionSha256": "0311618063f940b1b41301a72a380330958cc5f04b629ca35b12aa2b4d983e72"
+      },
+      "notes": "Hawaii table in the same notice. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: WIC 2026/2027 Income Eligibility Guidelines, FR Doc. 2026-08323, published 2026-04-29."
+    },
+    {
+      "id": "drive.fact_register.wic_income_limit_185_fpl_annual_household_sizes_1_8_48_states_dc_and_t.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WIC income limit, 185% FPL, annual, household sizes 1-8, 48 States, DC and territories (prior year)",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": "1: $28,953; 2: $39,128; 3: $49,303; 4: $59,478; 5: $69,653; 6: $79,828; 7: $90,003; 8: $100,178; each additional +$10,175",
+      "source": {
+        "citation": "WIC 2025/2026 IEG (FR Doc. 2025-03576)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "48 Contiguous States, D.C., Guam and Territories | 1 | $15,960 | ... | $29,526 ... 2 | ... 40,034 ... 3 | ... 50,542 ... 4 | ... 61,050 ... 5 | ... 71,558 ... 6 | ... 82,066 ... 7 | ... 92,574 ... 8 | ... 103,082 ... Add per family member | + $5,680 | ... | + $10,508",
+        "snippetHash": "40d3178255869542f3f1a7920ad50bc416939ef0cf7387d7bda00f7385e87c18",
+        "url": "https://www.federalregister.gov/d/2026-08323",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 345",
+        "versionSha256": "7af7b6d9da40ae5ffb2202854c0201d019f271bdf89b6b38edf0c8d3a9d1afa3"
+      },
+      "notes": "Effective July 1, 2025 to June 30, 2026. 100% FPL for size 4 was $32,150. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: WIC 2025/2026 Income Eligibility Guidelines, FR Doc. 2025-03576, published 2025-03-10."
+    },
+    {
+      "id": "drive.fact_register.state_agency_announcement_deadline_for_wic_income_guidelines.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "State agency announcement deadline for WIC income guidelines",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "On or before July 1 each year; FNS announces by June 1",
+      "source": {
+        "citation": "7 CFR 246.7(d)(1)(ii)-(iii)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(ii) Annual adjustments in the income guidelines. On or before June 1 each year, FNS will announce adjustments ... (iii) Implementation of the income guidelines. On or before July 1 each year, each State agency shall announce and transmit to each local agency the State agency's family size income guidelines...",
+        "snippetHash": "23f61a0edce50323230cda07468484b80aef16ec8d7aa5f7ff261b3da62dd1c3",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 346",
+        "versionSha256": "e8f5f3ef188642b31802c02d3adbd432660ff9a26a2f8596937356b6fa46b27f"
+      },
+      "notes": "State agencies may implement concurrently with Medicaid guidelines. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 246."
+    },
+    {
+      "id": "drive.fact_register.wic_fruit_and_vegetable_cash_value_voucher_benefit_monthly_fy2026.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WIC fruit and vegetable cash-value voucher/benefit, monthly, FY2026",
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "value": "Children $26; pregnant and postpartum $48; fully and partially breastfeeding $52; juice substitution $3",
+      "source": {
+        "citation": "WIC PM #2026-2",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Therefore, the FY 2026 amounts are: ... Children III, IV $26 Pregnant and postpartum participants III, V-A, VI $48 Fully and partially (mostly) breastfeeding participants III, V-B, VII $52 ... Children and adults, full juice substitution (64 fl. oz.) III, IV, V, VI, VII $3",
+        "snippetHash": "c716d1d4a6a45a52a184aff97fcf6b6c7ec5bffa25e1ae2eb1cf4181d3008fdb",
+        "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.wic-2026-2-cvvb-amounts.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 347",
+        "versionSha256": "ed6565fb2780f68f3396686ef74133e2f18dea5f37c7d8a588830890854a951f"
+      },
+      "notes": "Inflation adjustment 11.8% over FY2022 base ($24/$43/$47); pregnant and postpartum up $1. FY2027 (from 2026-10-01) amounts: no memo located as of 2026-10-25. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: WIC Policy Memorandum #2026-2, dated 2025-12-10."
+    },
+    {
+      "id": "drive.fact_register.wic_fruit_and_vegetable_cash_value_voucher_benefit_monthly_fy2025.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WIC fruit and vegetable cash-value voucher/benefit, monthly, FY2025",
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "value": "Children $26; pregnant and postpartum $47; breastfeeding $52",
+      "source": {
+        "citation": "WIC PM #2026-2",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "This results in a one dollar increase over the FY 2025 CVV/B amount for pregnant and postpartum participants and no change to the amounts for children and breastfeeding participants.",
+        "snippetHash": "2c1fdfebdf176e206289834cab42aa20862fe59fe46d9eeb4a8ebaeb6945d054",
+        "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.wic-2026-2-cvvb-amounts.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 348",
+        "versionSha256": "190a6b57b31ea7612a87a1f8dfca1e69b5bc3510f003915d8dcfadaa15e36c69"
+      },
+      "notes": "Derived from the memo statement of a $1 increase for pregnant and postpartum and no change for others in FY2026; FY2025 memo not read. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: WIC Policy Memorandum #2026-2."
+    },
+    {
+      "id": "drive.fact_register.wic_cash_value_benefit_fy2022_base_amounts.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WIC cash-value benefit FY2022 base amounts",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Children $24; pregnant and postpartum $43; breastfeeding $47",
+      "source": {
+        "citation": "7 CFR 246.16(j)(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The base year for calculation of the value of the fruit and vegetable voucher is fiscal year 2022. The base value to be used equals: (i) $24 for children; (ii) $43 for pregnant and postpartum women; and (iii) $47 for breastfeeding (fully and partially (mostly)) women.",
+        "snippetHash": "4dd0f040d6dbf80f3b5684cee84cde8614c4d3bc4ee90fd7ce5c1f20944249bc",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.16",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 349",
+        "versionSha256": "3308bbbfcc331fbc4d7cc4c973e0dfb7716084274689e1861ceda46ab70cbe9c"
+      },
+      "notes": "Rounded down to whole dollars after CPI adjustment each October 1. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 246."
+    },
+    {
+      "id": "drive.fact_register.wic_certification_period_infants_and_children.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WIC certification period, infants and children",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "About 6 months; children end at the 5th birthday; State option up to 1 year for infants (to first birthday) and children",
+      "source": {
+        "citation": "7 CFR 246.7(g)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(iv) Infant | Approximately every six months. The State agency may permit its local agencies to certify an infant under six months of age up to the last day of the month in which the infant turns 1 year old... (v) Child | Approximately every six months ending with the last day of the month in which a child reaches his/her fifth birthday. The State agency may permit its local agencies to certify a child for a period of up to one year...",
+        "snippetHash": "d931b90f48f89c22c5223b186c7a0ed0985440822566646806ffbb5ea4f49125",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 350",
+        "versionSha256": "6cbf3fb7642d168e8c0b6d35a6d4e849ce7e22361a90146808225e611f2f4214"
+      },
+      "notes": "Pregnant women: through pregnancy and up to the end of the month the infant turns 6 weeks; postpartum: up to 6 months; breastfeeding: about 6 months, State option to infant's first birthday. Kind of fact in the source: state_option_override (state's exercise of federal-granted discretion, modifies baseline). Source document: eCFR Title 7 Part 246."
+    },
+    {
+      "id": "drive.fact_register.wic_presumptive_eligibility_for_pregnant_women.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WIC presumptive eligibility for pregnant women",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Up to 60 days without nutritional risk evaluation",
+      "source": {
+        "citation": "7 CFR 246.7(e)(1)(v)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "A pregnant woman who meets the income eligibility standards may be considered presumptively eligible to participate in the program, and may be certified immediately without an evaluation of nutritional risk for a period up to 60 days.",
+        "snippetHash": "7a33683153550d8538801e03711ff6766b72b4cd27c726aa52a7022fd704d147",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 351",
+        "versionSha256": "61926c5038dab9b548ae056d094206bb77cd568909e58f474480ef4326353596"
+      },
+      "notes": "Evaluation due within 60 days; hematological test within 90 days unless no risk factor is found. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 246."
+    },
+    {
+      "id": "drive.fact_register.wic_residency_rule.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WIC residency rule",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "State agencies may not use length of residency as an eligibility requirement",
+      "source": {
+        "citation": "7 CFR 246.7(c)(1)(i)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "All State agencies may determine a service area for any local agency, and may require that an applicant reside within the service area. However, the State agency may not use length of residency as an eligibility requirement.",
+        "snippetHash": "8a9ca4bb964c5a326cc5815cd75041cba2099b1b0180291d1ce3e22181f2ec48",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 352",
+        "versionSha256": "cd3e0b8f329c32e0cb5cfd1db576b850df696ff47b0a56c06824801448e5c15b"
+      },
+      "notes": "Proof of residency and identity required; written confirmation allowed for homeless, migrant and disaster cases. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 246."
+    },
+    {
+      "id": "drive.fact_register.wic_immigration_status.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WIC immigration status",
+      "effective": {
+        "from": "2025-07-10"
+      },
+      "value": "FNS administers WIC under 8 U.S.C. 1615 without qualified-alien restriction",
+      "source": {
+        "citation": "USDA PRWORA notice FR Doc. 2025-12691",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Although they each fall within the meaning of \"Federal public benefit\" under Sec. 1611(c), FNS continues to administer the following programs in accordance with the superseding provisions of Sec. 1615: ... Special Supplemental Nutrition Program for Women, Infants, and Children (WIC).",
+        "snippetHash": "04f680efd676a2d7ffdc917a8da7a281776bf83c4c56b59282dda912bc20d078",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-10/html/2025-12691.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 353",
+        "versionSha256": "245598b26c68a48ded647c3f6f325a4df3850898b6e253c548d37de551c000a3"
+      },
+      "notes": "Notice says WIC is a Federal public benefit but is administered under the superseding provision of 8 U.S.C. 1615. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: USDA PRWORA Federal public benefit notice, 2025-07-10."
+    },
+    {
+      "id": "drive.fact_register.wic_fmnp_annual_benefit.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WIC FMNP annual benefit",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Minimum $10, maximum $30 per recipient or family",
+      "source": {
+        "citation": "7 CFR 248.8(b)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The value of the Federal FMNP benefit received by each recipient, or by each family within a household ... may not be less than $10 per year nor more than $30 per year.",
+        "snippetHash": "0d3cd515353a1cd08b418b26ccd9e99eefff33546030dcbd8711ef47200abbc7",
+        "url": "https://www.ecfr.gov/current/title-7/section-248.8",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 419",
+        "versionSha256": "e6d957cfaefc7be9159108fab4dc877bfcd068c308c722dffaf394ec19fca388"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 248."
+    },
+    {
+      "id": "drive.fact_register.wic_fmnp_eligibility.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WIC FMNP eligibility",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Current WIC participants or WIC waiting-list persons, excluding infants 4 months or younger",
+      "source": {
+        "citation": "7 CFR 248.6(a)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Individuals who are eligible to receive Federal benefits under the FMNP are those, excluding infants 4 months of age or younger, who are currently receiving benefits under WIC or who are on the waiting list to receive benefits from WIC.",
+        "snippetHash": "600754bbcfd2d8f71f2a3fe25e333c16210e4de175cba98d02cd473e1a42f142",
+        "url": "https://www.ecfr.gov/current/title-7/section-248.6",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 420",
+        "versionSha256": "e48b1c371b90bae53edd0461edd05798e540041356975ba68b4b1b18ba7fcc06"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 248."
+    },
+    {
+      "id": "drive.fact_register.wic_fmnp_state_matching.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "WIC FMNP State matching",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "At least 30% of administrative cost",
+      "source": {
+        "citation": "7 CFR 248.2",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Matching requirement means State, local or private funds, or program income, equal to not less than 30 percent of the administrative FMNP cost for the fiscal year.",
+        "snippetHash": "0980c5535cb4e607d28bfcb00d9ff4a389c1bc55dc5fbe7bd9ab7443904de6f7",
+        "url": "https://www.ecfr.gov/current/title-7/section-248.2",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 421",
+        "versionSha256": "e510f53d42d3714b743dc4df013ed50f7a55112f169eefacb4088750a839f22a"
+      },
+      "notes": "Indian State agencies may negotiate down to 10%. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Title 7 Part 248."
+    },
+    {
+      "id": "workbook.yaml.wic_income_limit_fpl_pct.us",
+      "jurisdiction": "US",
+      "program": "WIC",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "WIC: income_limit_fpl_pct",
+      "effective": {
+        "from": "2025-07-01",
+        "to": "2025-09-30"
+      },
+      "value": 185,
+      "source": {
+        "citation": "WIC Income Eligibility Guidelines FY2026",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Under section 9(b), the income limit for reduced-price school meals is 185 percent of the Federal poverty guidelines, as adjusted.",
+        "snippetHash": "3d03ae2b16ae33b724863e39eb69789d781c92e94d29166fe87c57a06d590c65",
+        "url": "https://www.federalregister.gov/d/2025-03576",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+        "sourceId": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+        "locator": "row 35 (us.wic.income_limit_fpl_pct)",
+        "versionSha256": "6fa78b17f2aca9eafcd47a260fb30bdcc6042e17d9d312c4da7348decf2d0f07"
+      },
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
+    }
+  ]
+}

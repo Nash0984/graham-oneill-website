@@ -1,0 +1,195 @@
+{
+  "$comment": "Philadelphia wage tax refund rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_phl_wage_tax_refund_residency",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia wage tax refund",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "PHL Wage Tax Refund - Philadelphia Residency Requirement (Philadelphia Code Sec. 19-509)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "isPhiladelphiaResident"
+          },
+          true
+        ]
+      },
+      "inputs": [
+        "fact:isPhiladelphiaResident"
+      ],
+      "source": {
+        "citation": "Philadelphia Code Sec. 19-509(3)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-298342"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 317 (fr_phl_wage_tax_refund_residency)",
+        "versionSha256": "9d4d4d4c45b096311adcdfe79be4a2a2376917803ac70bc88d80012360abb661"
+      },
+      "notes": "Philadelphia Wage Tax Low-Income Refund: the claimant must be a Philadelphia resident (isPhiladelphiaResident = true). Only residents who paid Philadelphia City Wage Tax are eligible for the low-income refund. Non-residents who paid the non-resident wage tax rate are not eligible. Philadelphia Code Sec. 19-509(3). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Refund relief covers both Low Income Residents (rate zero) and Low Income Non-Residents (rate 1.5%) under Sec. 19-1508(1)-(2). Quote: \"(b) Beginning January 1, 2020, the rate of tax imposed on Low Income Non-Residents under subsection 19-1502(1)(b) (tax on salaries, wages, etc.) shall be as follows:\" (https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-298342). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "fr_phl_wage_tax_refund_income",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia wage tax refund",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "PHL Wage Tax Refund - 100% FPL Income Test (Philadelphia Code Sec. 19-509)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "grossAnnualIncomeCents"
+          },
+          {
+            "fact": "fplCents"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:fplCents",
+        "fact:grossAnnualIncomeCents"
+      ],
+      "source": {
+        "citation": "Philadelphia Code Sec. 19-509(3)(a)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-298342"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 318 (fr_phl_wage_tax_refund_income)",
+        "versionSha256": "99033f3fd6d144708f394e35be38b9cf9be3ade449bc1e893073e4f5f9b03be7"
+      },
+      "notes": "Philadelphia Wage Tax Low-Income Refund: resident must have gross annual household income at or below 100% of the federal poverty level (grossAnnualIncomeCents <= fplCents). Both values are integer cents per ADR-006. The FPL threshold is the annually-updated HHS poverty guideline for the household size. Philadelphia Code Sec. 19-509(3)(a). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Eligibility follows Pennsylvania Special Tax Forgiveness (State Low-Income Tax Provisions, 72 P.S. Sec. 7304; PA Schedule SP), not a 100% FPL test. Quote: \"(5) Low Income Residents. Residents who are entitled to refund and/or forgiveness of taxes pursuant to State Low-Income Tax Provisions, including those who are eligible for the maximum refund and/or forgiveness available and those who are entitled to less than the maximum percentage amount.\" (https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-298342). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "fr_phl_wage_tax_refund_payment",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia wage tax refund",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "PHL Wage Tax Refund - Wage Tax Paid Pre-condition (Philadelphia Code Sec. 19-509)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "gt",
+        "args": [
+          {
+            "fact": "wageTaxPaidCents"
+          },
+          0
+        ]
+      },
+      "inputs": [
+        "fact:wageTaxPaidCents"
+      ],
+      "source": {
+        "citation": "Philadelphia Code Sec. 19-509(3)(b)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(3) A person subject to the rates described in subsections (1) and (2) shall be entitled to a refund of any taxes paid in excess of the amounts due under such subsections upon application to the Department on forms prepared by the Department.",
+        "snippetHash": "202a33e300653f758f86f0192cd573c76efbfc9086b97fc4f1bc2b2d76806bc4",
+        "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-298342",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 319 (fr_phl_wage_tax_refund_payment)",
+        "versionSha256": "2f2544e8581f085a91848720d660578b273a6d8dc22cf6fa82e5529ae4d5e880"
+      },
+      "notes": "Philadelphia Wage Tax Low-Income Refund: claimant must have paid Philadelphia Wage Tax during the calendar year (wageTaxPaidCents > 0). No refund arises without a prior payment. This axiom is a simple positive-amount pre-condition (integer cents, ADR-006). Philadelphia Code Sec. 19-509(3)(b). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "ontology.phl_wage_tax_refund_income",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia wage tax refund",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Philadelphia residents who paid City Wage Tax during the calendar year and have net income below the poverty threshold may claim a partial refund of City Wage Tax paid. Gross household income (all sou",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "fact": "is_phl_resident"
+                  },
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "fact": "gross_income_cents"
+                      },
+                      {
+                        "fact": "federal_poverty_level_cents"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "gt",
+                    "args": [
+                      {
+                        "fact": "wage_tax_paid_cents"
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "phl_wage_tax_refund_eligible"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:federal_poverty_level_cents",
+        "fact:gross_income_cents",
+        "fact:is_phl_resident",
+        "fact:phl_wage_tax_refund_eligible",
+        "fact:wage_tax_paid_cents"
+      ],
+      "source": {
+        "citation": "Philadelphia Code Sec. 19-509(3)(a)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.phila.gov/2025-04-07-qualifying-taxpayers-can-request-a-city-wage-tax-refund"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+        "locator": "row 204 (phl_wage_tax_refund_income)",
+        "versionSha256": "a5c6c37fcbc62169cd93333055f841220a6b688303c9bec773459b9ad80598c4"
+      },
+      "notes": "Philadelphia residents who paid City Wage Tax during the calendar year and have net income below the poverty threshold may claim a partial refund of City Wage Tax paid. Gross household income (all sources) must be at or below the federal poverty level for the household size (100% FPL). Non-residents who work in Philadelphia and whose employer erroneously withheld Wage Tax may file a separate employer-initiated refund regardless of income. Decides: phl_wage_tax_refund_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Eligibility follows PA Special Tax Forgiveness (Schedule SP) income limits, not FPL; approved filers pay a 1.5% rate. Quote: \"To qualify for the refund, applicants must: Be approved for Pennsylvania Tax Forgiveness by filing a PA Schedule SP when filing their PA Personal Income Tax returns, Have an income below the limit set by Pennsylvania for the relevant tax year and family size.\" (https://www.phila.gov/2025-04-07-qualifying-taxpayers-can-request-a-city-wage-tax-refund). Value left as loaded until Graham decides."
+    }
+  ]
+}

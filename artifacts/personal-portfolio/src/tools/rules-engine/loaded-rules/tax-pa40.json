@@ -1,0 +1,173 @@
+{
+  "$comment": "TAX_PA40 rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "workbook.program_parameters.tax_pa40.state_tax_rate_pct.pct.pa",
+      "jurisdiction": "PA",
+      "program": "TAX_PA40",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "TAX_PA40 state_tax_rate_pct",
+      "effective": {
+        "from": "2004-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 3.07,
+      "source": {
+        "citation": "72 P.S. Sec. 7302",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Tax Year | Rate ... 2004 - Present | 3.07%",
+        "snippetHash": "4b1f6f1abffd2c717f4e34cde6603b4c42546298d923e8b075277e403140bb11",
+        "url": "https://www.pa.gov/agencies/revenue/resources/tax-rates/personal-income-tax-rates",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 20, column valuePercent",
+        "versionSha256": "e35771a38301f05bd2d2ade75cad10de32bfdf38fc475fe5e973dafa6fd6e27d"
+      },
+      "notes": "sourcePublication: Pennsylvania Personal Income Tax Act. Workbook source file: seedProgramParameters.ts."
+    },
+    {
+      "id": "workbook.program_parameters.tax_pa40.phl_wage_tax_resident_rate_pct.pct.phl",
+      "jurisdiction": "PHL",
+      "program": "TAX_PA40",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "TAX_PA40 phl_wage_tax_resident_rate_pct",
+      "effective": {
+        "from": "2024-07-01",
+        "to": "2025-06-30"
+      },
+      "value": 3.74,
+      "source": {
+        "citation": "Philadelphia Code Sec. 19-1502",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 21, column valuePercent",
+        "versionSha256": "80d577985b23f2357eb4045b861e611042915ca294f31b8152a575472d0f7140"
+      },
+      "notes": "sourcePublication: Philadelphia Revenue Wage Tax Regulations. Workbook source file: seedProgramParameters.ts. Proof task, 2026-12-06: the source differs. Source: 3.75% for July 1, 2023 to June 30, 2025; 3.74% starts July 1, 2025. Quote: \"July 1, 2025 through June 30, 2026 | 3.74000% on gross wages | 3.43000% on gross wages; July 1, 2023 through June 30, 2025 | 3.75000% on gross wages | 3.44000% on gross wages\" (https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.program_parameters.tax_pa40.phl_wage_tax_nonresident_rate_pct.pct.phl",
+      "jurisdiction": "PHL",
+      "program": "TAX_PA40",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "TAX_PA40 phl_wage_tax_nonresident_rate_pct",
+      "effective": {
+        "from": "2024-07-01",
+        "to": "2025-06-30"
+      },
+      "value": 3.43,
+      "source": {
+        "citation": "Philadelphia Code Sec. 19-1502",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 22, column valuePercent",
+        "versionSha256": "609b3eb2199c0ebe59c3e046f2ddd0fa933ebc15f93035ef0098748f036b854e"
+      },
+      "notes": "sourcePublication: Philadelphia Revenue Wage Tax Regulations. Workbook source file: seedProgramParameters.ts. Proof task, 2026-12-06: the source differs. Source: 3.44% for July 1, 2023 to June 30, 2025; 3.43% starts July 1, 2025. Quote: \"July 1, 2025 through June 30, 2026 | 3.74000% on gross wages | 3.43000% on gross wages; July 1, 2023 through June 30, 2025 | 3.75000% on gross wages | 3.44000% on gross wages\" (https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.yaml.tax_pa40_phl_wage_tax_nonresident_rate_pct.phl",
+      "jurisdiction": "PHL",
+      "program": "tax_pa40",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "TAX_PA40 phl_wage_tax_nonresident_rate_pct",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 3.43,
+      "source": {
+        "citation": "Phila. Code Sec. 19-1500; Phila. Admin. Code Sec. 19-1502",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+        "locator": "row 320, column value_percent",
+        "versionSha256": "5399e3c302eda427b69200896e80821160511ba8dbab5d02a61d4a7eb2ed8826"
+      },
+      "notes": "Source publication: City of Philadelphia Revenue Department - Wage Tax Rate (non-resident) CY2025 (phila.gov/departments/department-of-revenue). Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: 3.44% for July 1, 2023 to June 30, 2025; 3.43% starts July 1, 2025. Quote: \"July 1, 2025 through June 30, 2026 | 3.74000% on gross wages | 3.43000% on gross wages; July 1, 2023 through June 30, 2025 | 3.75000% on gross wages | 3.44000% on gross wages\" (https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.yaml.tax_pa40_phl_wage_tax_resident_rate_pct.phl",
+      "jurisdiction": "PHL",
+      "program": "tax_pa40",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "TAX_PA40 phl_wage_tax_resident_rate_pct",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 3.74,
+      "source": {
+        "citation": "Phila. Code Sec. 19-1500; Phila. Admin. Code Sec. 19-1502",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+        "locator": "row 321, column value_percent",
+        "versionSha256": "02c80008f586105c394d49a3aeb0858c58886e1f850f42eba3de86adea1914dc"
+      },
+      "notes": "Source publication: City of Philadelphia Revenue Department - Wage Tax Rate (resident) CY2025 (phila.gov/departments/department-of-revenue). Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: 3.75% for July 1, 2023 to June 30, 2025; 3.74% starts July 1, 2025. Quote: \"July 1, 2025 through June 30, 2026 | 3.74000% on gross wages | 3.43000% on gross wages; July 1, 2023 through June 30, 2025 | 3.75000% on gross wages | 3.44000% on gross wages\" (https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.yaml.tax_pa40_state_tax_rate_pct.pa",
+      "jurisdiction": "PA",
+      "program": "tax_pa40",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "TAX_PA40 state_tax_rate_pct",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": 3.07,
+      "source": {
+        "citation": "72 P.S. Sec. 7302; 72 P.S. Sec. 7303",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Personal Income Tax Rates * Tax Year | Rate * 2004 - Present | 3.07%",
+        "snippetHash": "04e145e520148c757e3b37a1263ac541c2c31174a444798cfff86490d1516962",
+        "url": "http://www.pa.gov/agencies/revenue/resources/tax-rates/personal-income-tax-rates",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+        "locator": "row 322, column value_percent",
+        "versionSha256": "9cd7a95737a884a798dcd72087940210cbe5b3fb7625c7e8ea5503e0272f1414"
+      },
+      "notes": "Source publication: Pennsylvania Department of Revenue - PA-40 Instructions CY2025 (revenue.pa.gov). Status in the source: approved."
+    }
+  ]
+}

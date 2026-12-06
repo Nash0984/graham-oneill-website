@@ -1,0 +1,489 @@
+{
+  "$comment": "Fair hearings rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "workbook.jurisdiction_contacts.appeal_deadline_days.us",
+      "jurisdiction": "US",
+      "program": "Fair hearings",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Federal appeal deadline (days)",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 2, column appealDeadlineDays (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_contacts",
+        "locator": "row 2, column appealDeadlineDays",
+        "versionSha256": "ab2d4aec9dbdd994bebba032fec57736739b2acf649594e172832092fa974662"
+      },
+      "notes": "source_note: 211.org national helpline - 7 CFR Sec. 273.2. Workbook source file: jurisdictionContacts.ts."
+    },
+    {
+      "id": "workbook.jurisdiction_contacts.appeal_deadline_days.md",
+      "jurisdiction": "MD",
+      "program": "Fair hearings",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Maryland appeal deadline (days)",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 3, column appealDeadlineDays (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_contacts",
+        "locator": "row 3, column appealDeadlineDays",
+        "versionSha256": "a4e561ca2c2cb8f54c812fad811491b2815e962865cf5ffc95428f6481b403b8"
+      },
+      "notes": "source_note: dhs.maryland.gov - COMAR 07.03.01; 7 CFR Sec. 273.15. Workbook source file: jurisdictionContacts.ts."
+    },
+    {
+      "id": "workbook.jurisdiction_contacts.appeal_deadline_days.ut",
+      "jurisdiction": "UT",
+      "program": "Fair hearings",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Utah appeal deadline (days)",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 4, column appealDeadlineDays (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_contacts",
+        "locator": "row 4, column appealDeadlineDays",
+        "versionSha256": "fdc4f83db10f378140831bf591b436e8886b0343ebbae6d829750f585527f417"
+      },
+      "notes": "source_note: jobs.utah.gov - UAC R986; 7 CFR Sec. 273.15. Workbook source file: jurisdictionContacts.ts."
+    },
+    {
+      "id": "workbook.jurisdiction_contacts.appeal_deadline_days.in",
+      "jurisdiction": "IN",
+      "program": "Fair hearings",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Indiana appeal deadline (days)",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 5, column appealDeadlineDays (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_contacts",
+        "locator": "row 5, column appealDeadlineDays",
+        "versionSha256": "6666450461b8a3ec1c39ab680156eb21eafa0c2f2dee0065b7804da19f2f3cc5"
+      },
+      "notes": "source_note: in.gov/fssa - IAC Title 470; 7 CFR Sec. 273.15. Workbook source file: jurisdictionContacts.ts."
+    },
+    {
+      "id": "workbook.jurisdiction_contacts.appeal_deadline_days.mi",
+      "jurisdiction": "MI",
+      "program": "Fair hearings",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Michigan appeal deadline (days)",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 6, column appealDeadlineDays (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_contacts",
+        "locator": "row 6, column appealDeadlineDays",
+        "versionSha256": "18c76c3d6fa8f85aebb189461316abaae4886142ff4fa57442101d2e70b6769e"
+      },
+      "notes": "source_note: michigan.gov/mdhhs - MAC R 400.3001; 7 CFR Sec. 273.15. Workbook source file: jurisdictionContacts.ts."
+    },
+    {
+      "id": "workbook.jurisdiction_contacts.appeal_deadline_days.pa",
+      "jurisdiction": "PA",
+      "program": "Fair hearings",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Pennsylvania appeal deadline (days)",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 7, column appealDeadlineDays (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter275/s275.3.html"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_contacts",
+        "locator": "row 7, column appealDeadlineDays",
+        "versionSha256": "5ac1323585d281669b27b60b75349d43ed222d7fe7e7d2ca2ded84ca1cc91d39"
+      },
+      "notes": "source_note: dhs.pa.gov - 55 Pa. Code Sec. 275.3; 7 CFR Sec. 273.15. Workbook source file: jurisdictionContacts.ts. Proof task, 2026-12-06: supports, quoting \"(1) Thirty days from the date of written notice of a decision or action by a County Assistance Office, administering agency or service provider except for food stamps which time limits are indicated in paragraph (4).\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.jurisdiction_contacts.appeal_deadline_days.phl",
+      "jurisdiction": "PHL",
+      "program": "Fair hearings",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Philadelphia appeal deadline (days)",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 8, column appealDeadlineDays (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter275/s275.3.html"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_contacts",
+        "locator": "row 8, column appealDeadlineDays",
+        "versionSha256": "3e4d4a25a4c54191f0c58bfe9705d1f9082355e5fa25e965b1fcdc79f6963a88"
+      },
+      "notes": "source_note: phila.gov/departments/department-of-human-services - 55 Pa. Code Sec. 275.3. Workbook source file: jurisdictionContacts.ts. Proof task, 2026-12-06: supports, quoting \"(1) Thirty days from the date of written notice of a decision or action by a County Assistance Office, administering agency or service provider except for food stamps which time limits are indicated in paragraph (4).\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.jurisdiction_contacts.appeal_deadline_days.va",
+      "jurisdiction": "VA",
+      "program": "Fair hearings",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Virginia appeal deadline (days)",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 9, column appealDeadlineDays (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_contacts",
+        "locator": "row 9, column appealDeadlineDays",
+        "versionSha256": "add4042331935e98a0a8c5547e8897af0c4ae43b5fd9afe8f5dd077833d858b5"
+      },
+      "notes": "source_note: dss.virginia.gov - 22 VAC 40-325; 7 CFR Sec. 273.15. Workbook source file: jurisdictionContacts.ts."
+    },
+    {
+      "id": "workbook.jurisdiction_contacts.appeal_deadline_days.ca",
+      "jurisdiction": "CA",
+      "program": "Fair hearings",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "California appeal deadline (days)",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 10, column appealDeadlineDays (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_contacts",
+        "locator": "row 10, column appealDeadlineDays",
+        "versionSha256": "9dd76130836d450cc5c71cf83b62fe72c1a8013fad5caf6079b8fef95fb0d958"
+      },
+      "notes": "source_note: cdss.ca.gov - MPP Sec. 22-064; 7 CFR Sec. 273.15; 1-877-VIVA-CA1 CalFresh helpline. Workbook source file: jurisdictionContacts.ts."
+    },
+    {
+      "id": "workbook.jurisdiction_contacts.appeal_deadline_days.dc",
+      "jurisdiction": "DC",
+      "program": "Fair hearings",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "DC appeal deadline (days)",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 11, column appealDeadlineDays (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_contacts",
+        "locator": "row 11, column appealDeadlineDays",
+        "versionSha256": "8c59a767e6b9bd3d7430f763bc42e6dbe62c1caaf65ec1c07b1af5da40daa96a"
+      },
+      "notes": "source_note: dhs.dc.gov - 29 DCMR Sec. 5209; 7 CFR Sec. 273.15. Workbook source file: jurisdictionContacts.ts."
+    },
+    {
+      "id": "workbook.jurisdiction_contacts.appeal_deadline_days.nm",
+      "jurisdiction": "NM",
+      "program": "Fair hearings",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "New Mexico appeal deadline (days)",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 12, column appealDeadlineDays (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_contacts",
+        "locator": "row 12, column appealDeadlineDays",
+        "versionSha256": "bb33a27b4b639d0851089e6bfb051c34ddf06c409dbd0f29662d59e75b4ebf37"
+      },
+      "notes": "source_note: hsd.state.nm.us - NMAC 8.139.410; 7 CFR Sec. 273.15. Workbook source file: jurisdictionContacts.ts."
+    },
+    {
+      "id": "workbook.jurisdiction_contacts.appeal_deadline_days.tx",
+      "jurisdiction": "TX",
+      "program": "Fair hearings",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Texas appeal deadline (days)",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 13, column appealDeadlineDays (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_contacts",
+        "locator": "row 13, column appealDeadlineDays",
+        "versionSha256": "e952db2dc1857b58ece4bb604b5fa657e47190dbeb0a266f8370fbcb106071ac"
+      },
+      "notes": "source_note: hhs.texas.gov - 1 TAC Sec. 366.3; 7 CFR Sec. 273.15. Workbook source file: jurisdictionContacts.ts."
+    },
+    {
+      "id": "workbook.jurisdiction_contacts.appeal_deadline_days.ny",
+      "jurisdiction": "NY",
+      "program": "Fair hearings",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "New York appeal deadline (days)",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": 60,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 14, column appealDeadlineDays (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "If you receive a notice that tells you that your Public Assistance or Medical Assistance or Services has been denied, will be stopped or will be reduced, you may ask for a Fair Hearing within 60 days from the date of the notice.",
+        "snippetHash": "fc5620d67a798b11e6fd4d05f490c8a81630b83c2eb55d5ed48a46d80ea800db",
+        "url": "https://otda.ny.gov/hearings/faq.asp",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_contacts",
+        "locator": "row 14, column appealDeadlineDays",
+        "versionSha256": "6f4413df32a095b938eac7e0a9351e3d7dc3015dd632d3870b1234e5c632793b"
+      },
+      "notes": "source_note: otda.ny.gov - 18 NYCRR Sec. 387.12; 7 CFR Sec. 273.15. Workbook source file: jurisdictionContacts.ts."
+    },
+    {
+      "id": "workbook.jurisdiction_contacts.appeal_deadline_days.fl",
+      "jurisdiction": "FL",
+      "program": "Fair hearings",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Florida appeal deadline (days)",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 15, column appealDeadlineDays (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_contacts",
+        "locator": "row 15, column appealDeadlineDays",
+        "versionSha256": "9294ce85c6080fe00ba2b780b2d45786bf8417ea78321fe76d6da9b284d3ce7a"
+      },
+      "notes": "source_note: myflorida.com/accessflorida - Fla. Admin. Code r. 65A-1.205; 7 CFR Sec. 273.15. Workbook source file: jurisdictionContacts.ts."
+    },
+    {
+      "id": "workbook.jurisdiction_contacts.appeal_deadline_days.il",
+      "jurisdiction": "IL",
+      "program": "Fair hearings",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Illinois appeal deadline (days)",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": 60,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 16, column appealDeadlineDays (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "If you are appealing a decision about cash assistance or Medicaid, you must appeal within 60 days. If you are appealing a decision about SNAP benefits, you must appeal within 90 days.",
+        "snippetHash": "793a9b6b5c91cd3f71c70b9f0974e2d6dbf83b018a2c4ee059a0bc49f47e6b4d",
+        "url": "https://www.dhs.state.il.us/?item=32119",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_contacts",
+        "locator": "row 16, column appealDeadlineDays",
+        "versionSha256": "5ef0c77de095d0252ff72db07ca90d21cf6d447d550ed9dc0223240c98e41772"
+      },
+      "notes": "source_note: dhs.illinois.gov - 89 Ill. Admin. Code Sec. 120.6; 7 CFR Sec. 273.15. Workbook source file: jurisdictionContacts.ts."
+    },
+    {
+      "id": "workbook.jurisdiction_contacts.appeal_deadline_days.oh",
+      "jurisdiction": "OH",
+      "program": "Fair hearings",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Ohio appeal deadline (days)",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 17, column appealDeadlineDays (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://codes.ohio.gov/ohio-administrative-code/rule-5101:6-3-02"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_contacts",
+        "locator": "row 17, column appealDeadlineDays",
+        "versionSha256": "c3c4e4fb7905d12ccb10ac07eac975c904a3712fc57822a7730bb136faf3b130"
+      },
+      "notes": "source_note: benefits.ohio.gov - Ohio Admin. Code Sec. 5101:4-2-07; 7 CFR Sec. 273.15. Workbook source file: jurisdictionContacts.ts. Proof task, 2026-12-06: the source differs. Source: 90 days. Quote: \"(1) The individual shall be allowed ninety calendar days to request a hearing on any action or inaction.\" (https://codes.ohio.gov/ohio-administrative-code/rule-5101:6-3-02). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.jurisdiction_contacts.appeal_deadline_days.me",
+      "jurisdiction": "ME",
+      "program": "Fair hearings",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Maine appeal deadline (days)",
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts, row 18, column appealDeadlineDays (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(g) Time period for requesting hearing. A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+        "snippetHash": "2e43392d8f9cb2b7e6408f784eb1c2cc56ee478da84381d7c0743d83640e8bd0",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Contacts",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_contacts",
+        "locator": "row 18, column appealDeadlineDays",
+        "versionSha256": "c2945fd99e6635b55435d4cb520265597d270c3cf22b71f54a43aa4c24a3fc3c"
+      },
+      "notes": "source_note: maine.gov/dhhs/ofi - 10-144 CMR ch. 301; 7 CFR Sec. 273.15. Workbook source file: jurisdictionContacts.ts."
+    }
+  ]
+}

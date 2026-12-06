@@ -267,6 +267,8 @@ class ScriptWriter {
       case 'mul':
       case 'sub':
         return this.arith(e as Op<'add' | 'mul' | 'sub'>, o);
+      case 'div':
+        return this.divide(e as Op<'div'>, o);
       case 'min':
       case 'max':
         return this.minMax(e as Op<'min' | 'max'>, o);
@@ -297,6 +299,12 @@ class ScriptWriter {
     const a = e.args.map(x => this.int(this.comp(x, o), o, e.op));
     const sym = e.op === 'sub' ? '-' : ARITH[e.op];
     return {s: 'Int', t: a.length === 1 ? a[0] : `(${sym} ${a.join(' ')})`};
+  }
+
+  divide(e: Op<'div'>, o: string): Term {
+    const dividend = this.int(this.comp(e.args[0], o), o, 'dividend');
+    const divisor = this.int(this.comp(e.args[1], o), o, 'divisor');
+    return {s: 'Int', t: `(div ${dividend} ${divisor})`};
   }
 
   minMax(e: Op<'min' | 'max'>, o: string): Term {

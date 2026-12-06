@@ -1,0 +1,108 @@
+{
+  "$comment": "Philadelphia Homestead Exemption rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_phl_homestead_owner_occupied",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia Homestead Exemption",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "PHL Homestead Exemption - Owner-Occupied Primary Residence (Phila. Code Sec. 19-1301.1)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "isOwnerOccupied"
+          },
+          true
+        ]
+      },
+      "inputs": [
+        "fact:isOwnerOccupied"
+      ],
+      "source": {
+        "citation": "Phila. Code Sec. 19-1301.1(2)(a); PA Act 72 of 2004",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) Homestead property shall mean a dwelling, including the parcel of land on which the dwelling is located and the other improvements located on the parcel, for which any of the following apply, as determined by the OPA upon application of the property owner: (.1) The dwelling is primarily used as the domicile of an owner who is a natural person.",
+        "snippetHash": "abcd69dbca66f3013f22c324617afcdc543966d0363d646f66fbc737d6d90fe5",
+        "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-305215",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 325 (fr_phl_homestead_owner_occupied)",
+        "versionSha256": "fd3f06c07976630b83588a34c17bceb557e354cd0410872213a6e4555e2fe45a"
+      },
+      "notes": "Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_phl_homestead_exemption_amount",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia Homestead Exemption",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "PHL Homestead Exemption - Assessed Value Reduction $100,000 (Phila. Ordinance No. 220730)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "homesteadExemptionCents"
+          },
+          10000000
+        ]
+      },
+      "inputs": [
+        "fact:homesteadExemptionCents"
+      ],
+      "source": {
+        "citation": "Phila. Code Sec. 19-1301.1; Philadelphia Ordinance No. 220730 (eff. TY2023)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-305215"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 326 (fr_phl_homestead_exemption_amount)",
+        "versionSha256": "b28c3d4170334c1b68e6850d28e1ebd348cc5fa5f5c3308f6aa128236a925c37"
+      },
+      "notes": "Philadelphia Homestead Exemption: the assessed value reduction is $100,000 (homesteadExemptionCents = 10,000,000). Raised from $80,000 by Philadelphia City Council Ordinance No. 220730, effective tax year 2023. Integer-cents representation per ADR-006: 10,000,000 cents = $100,000.00. The reduction is applied to the OPA assessed value before computing the property tax liability at the residential tax rate. Variable: homesteadExemptionCents (cents integer - the exemption amount asserted at this value; SINGLE SOURCE OF TRUTH - program_parameters(PHL_HOMESTEAD, exemption_amount_cents) must match). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $100,000 applies from TY2025 (Phila. Code 19-1301.2(2.4), added by Bill No. 240492, approved June 14, 2024); TY2023 and TY2024 were $80,000. Quote: \"(2.3) Commencing in tax year 2023, and continuing through and including tax year 2024, a homestead exclusion is hereby provided in the amount of eighty thousand dollars ($80,000). (2.4) Commencing in tax year 2025, and continuing thereafter, a homestead exclusion is hereby provided in the amount of \" (https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-305215). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.yaml.phl_homestead_exemption_amount_cents.phl",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia Homestead Exemption",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "PHL_HOMESTEAD exemption_amount_cents",
+      "effective": {
+        "from": "2023-01-01"
+      },
+      "value": 10000000,
+      "source": {
+        "citation": "Phila. Code Sec. 19-1301.1; Philadelphia Ordinance No. 220730",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://phila.legistar.com/View.ashx?GUID=01AF34ED-9784-4A13-A313-8175822B62BC&ID=13038021&M=F"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+        "locator": "row 166, column value_cents",
+        "versionSha256": "c36dfb54cfb92e1c1f8a3c50e926b1b4948ff13e51d125bfec525e5707efcf4e"
+      },
+      "notes": "Source publication: Philadelphia OPA Homestead Exemption Program (phila.gov); Ordinance No. 220730 (eff. TY2023). Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: $80,000 for TY2023-2024; $100,000 from TY2025 (Bill No. 240492). Quote: \"(2.3) Commencing in tax year 2023, and continuing ... through and including tax year 2024, a homestead exclusion is hereby provided in the amount of eighty thousand dollars ($80,000). (2.4) Commencing in tax year 2025, and continuing thereafter, a homestead exclusion is hereby provided in the amount\" (https://phila.legistar.com/View.ashx?GUID=01AF34ED-9784-4A13-A313-8175822B62BC&ID=13038021&M=F). Value left as loaded until Graham decides."
+    }
+  ]
+}

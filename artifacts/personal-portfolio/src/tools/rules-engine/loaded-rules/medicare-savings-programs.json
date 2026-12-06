@@ -1,0 +1,241 @@
+{
+  "$comment": "Medicare Savings Programs rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.qmb_monthly_income_limit_2026_100_percent_fpl_plus_20.us",
+      "jurisdiction": "US",
+      "program": "Medicare Savings Programs",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "QMB monthly income limit, 2026 (100 percent FPL plus $20)",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "Individual $1,350; couple $1,824 (48 states and DC); Alaska $1,683 and $2,275; Hawaii $1,550 and $2,095",
+      "source": {
+        "citation": "42 U.S.C. 1396d(p)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "All States except Alaska and Hawaii. | $1,350.00 | $1,824.00 ... Alaska | $1,683.00 | $2,275.00 ... Hawaii | $1,550.00 | $2,095.00",
+        "snippetHash": "4901995a574cbc38a42750659244d59f8df0ae365dec8a454363829f5474b3a1",
+        "url": "https://secure.ssa.gov/poms.nsf/lnx/0600815023",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 494",
+        "versionSha256": "f804a2c2ded67ce71bf8441b16c5f3adf4cbc380135a5a60ab43e6a25553e8be"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Medicaid.gov, Seniors & Medicare and Medicaid Enrollees: 2026 Dual Eligible Standards."
+    },
+    {
+      "id": "drive.fact_register.slmb_monthly_income_limit_2026_120_percent_fpl_plus_20.us",
+      "jurisdiction": "US",
+      "program": "Medicare Savings Programs",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "SLMB monthly income limit, 2026 (120 percent FPL plus $20)",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "Individual $1,616; couple $2,184 (48 states and DC); Alaska $2,015 and $2,725; Hawaii $1,856 and $2,509",
+      "source": {
+        "citation": "42 U.S.C. 1396d(p)(3)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "All States except Alaska and Hawaii | $1,616.00 | $2,184.00 ... Alaska | $2,015.00 | $2,725.00 ... Hawaii | $1,856.00 | $2,509.00",
+        "snippetHash": "3967e062278ead733dae38cc3bfcfea9ddf71f6cbe7b964fac32389b3399fbb0",
+        "url": "https://secure.ssa.gov/poms.nsf/lnx/0600815023",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 495",
+        "versionSha256": "870a9626710ebae6e1556fe78187db4a6b3eebd16617e8fcf641ea501c91e07a"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Medicaid.gov, Seniors & Medicare and Medicaid Enrollees: 2026 Dual Eligible Standards."
+    },
+    {
+      "id": "drive.fact_register.qi_monthly_income_limit_2026_135_percent_fpl_plus_20.us",
+      "jurisdiction": "US",
+      "program": "Medicare Savings Programs",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "QI monthly income limit, 2026 (135 percent FPL plus $20)",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "Individual $1,816; couple $2,455 (48 states and DC); Alaska $2,265 and $3,064; Hawaii $2,086 and $2,821",
+      "source": {
+        "citation": "42 U.S.C. 1396d(p)(3)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "All States except Alaska and Hawaii | $1,816.00 | $2,455.00 ... Alaska | $2,265.00 | $3,064.00 ... Hawaii | $2,086.00 | $2,821.00",
+        "snippetHash": "785eb68c696de9b881741daa26fe14b3b250f6f56bdf133d7bc144e33361978c",
+        "url": "https://secure.ssa.gov/poms.nsf/lnx/0600815023",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 496",
+        "versionSha256": "5459cc7bbcb1e799037cdba605b2162ea384d4a85f54aff5facc0f9032a41abe"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Medicaid.gov, Seniors & Medicare and Medicaid Enrollees: 2026 Dual Eligible Standards."
+    },
+    {
+      "id": "drive.fact_register.qdwi_monthly_income_limit_2026_200_percent_fpl_plus_20.us",
+      "jurisdiction": "US",
+      "program": "Medicare Savings Programs",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "QDWI monthly income limit, 2026 (200 percent FPL plus $20)",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "Individual $5,405; couple $7,299 (48 states and DC); Alaska $6,735 and $9,102; Hawaii $6,205 and $8,382",
+      "source": {
+        "citation": "42 U.S.C. 1396d(s)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "All States except Alaska and Hawaii | $5,405.00 | $7,299.00 ... Alaska | $6,735.00 | $9,102.00 ... Hawaii | $6,205.00 | $8,382.00",
+        "snippetHash": "191d5e7e1478d2deed499263ed23d2c6cb6c9f88c10da9462c8909c4e9784dc9",
+        "url": "https://secure.ssa.gov/poms.nsf/lnx/0600815023",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 497",
+        "versionSha256": "e8611d2616ba272d1d3b15ef577f3fb25cd95850663b6af4923be71a7d3e6219"
+      },
+      "notes": "Figures include additional earned income disregards. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Medicaid.gov, Seniors & Medicare and Medicaid Enrollees: 2026 Dual Eligible Standards."
+    },
+    {
+      "id": "drive.fact_register.qmb_slmb_and_qi_resource_limit_2026.us",
+      "jurisdiction": "US",
+      "program": "Medicare Savings Programs",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "QMB, SLMB and QI resource limit, 2026",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "Individual $9,950; couple $14,910",
+      "source": {
+        "citation": "42 U.S.C. 1396d(p)(1)(C)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Effective January 1, 2026, the resource standards for single and married QMBs, SLMBs, and QIs will be ... respectively, $9,950 and $14,910.",
+        "snippetHash": "e6011ce1c27d3cb9c6a7997d6107223b7e766a8df146d4bf8dc7adf7e241d47a",
+        "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib12092025.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 498",
+        "versionSha256": "b972925ef10025cb0e4d7e1da0e77c9fe78e4315f14e3fd365ea0920a41dd746"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMCS Informational Bulletin, December 9, 2025: 2026 SSI, Spousal Impoverishment, and Medicare Savings Program Resource Standards."
+    },
+    {
+      "id": "drive.fact_register.qmb_slmb_and_qi_resource_limit_2025_prior_year.us",
+      "jurisdiction": "US",
+      "program": "Medicare Savings Programs",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "QMB, SLMB and QI resource limit, 2025 (prior year)",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": "Individual $9,660; couple $14,470",
+      "source": {
+        "citation": "42 U.S.C. 1396d(p)(1)(C)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Effective January 1, 2025, the resource standards for single and married QMBs, SLMBs, and QIs will be, respectively, $9,660 and $14,470.",
+        "snippetHash": "db803f42c2890e5985b40afd1a658f5906287f9889d63b67fa04a104b3d3c282",
+        "url": "https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/AID/cib11152024_0.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 499",
+        "versionSha256": "597f10d1fa5c05ae86c97fca838b60abe8177c6005b8fdcd8a36fcb0030091c1"
+      },
+      "notes": "Read from a search excerpt of the SSA leaflet. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: SSA Form SSA-L447 (5-2025), Medicare Savings Programs."
+    },
+    {
+      "id": "drive.fact_register.qdwi_resource_limit.us",
+      "jurisdiction": "US",
+      "program": "Medicare Savings Programs",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "QDWI resource limit",
+      "effective": {
+        "from": "2025-12-09"
+      },
+      "value": "Individual $4,000; couple $6,000, not indexed",
+      "source": {
+        "citation": "42 U.S.C. 1396d(s)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Resource Limits | $4,000.00 | $6,000.00",
+        "snippetHash": "946973513b79a3d3bae6ecb5fedd809aae734b5c63f453579853c44d455f8c45",
+        "url": "https://secure.ssa.gov/poms.nsf/lnx/0600815023",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 500",
+        "versionSha256": "1fff339b4fa4658690dd240012217c3c0a2dcf7a15ba9faf6f632a387603848f"
+      },
+      "notes": "Statutory, not indexed. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMCS Informational Bulletin, December 9, 2025: 2026 SSI, Spousal Impoverishment, and Medicare Savings Program Resource Standards."
+    },
+    {
+      "id": "drive.fact_register.msp_income_and_resource_limits_2027.us",
+      "jurisdiction": "US",
+      "program": "Medicare Savings Programs",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "MSP income and resource limits, 2027",
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "value": "Not yet published; income limits follow the 2027 poverty guidelines (January 2027) and resource limits follow the CPI-U (CMS bulletin expected around December 2026)",
+      "source": {
+        "citation": "42 U.S.C. 1396d(p)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 501",
+        "versionSha256": "e344dfb18757a69711916c4e2fcef3802fb5fbbdbaa1d1ffa5011399149d39e4"
+      },
+      "notes": "Jurisdictions with higher MSP limits: no single federal list was found; not collected. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMCS Informational Bulletin series. Proof task, 2026-12-06: the source differs. Source: 2027 MSP resource limits published Nov 24, 2026: individual $10,320, couple $15,470 (income limits still await 2027 poverty guidelines). Quote: \"the resource standards for single and married QMBs, SLMBs, and QIs will be, respectively, $10,320 and $15,470.\" (https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf). Value left as loaded until Graham decides."
+    }
+  ]
+}

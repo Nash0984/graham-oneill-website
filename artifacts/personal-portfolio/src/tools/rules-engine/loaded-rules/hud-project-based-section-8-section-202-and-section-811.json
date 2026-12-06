@@ -1,0 +1,63 @@
+{
+  "$comment": "HUD project-based Section 8, Section 202 and Section 811 rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.section_8_project_based_programs.us",
+      "jurisdiction": "US",
+      "program": "HUD project-based Section 8, Section 202 and Section 811",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Section 8 project-based programs",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "Part 880 (new construction), 881 (substantial rehabilitation), 883 (state housing agency), 884 (rural new construction), 891 (Sections 202 and 811)",
+      "source": {
+        "citation": "24 CFR Parts 880-884, 891",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Part 880 Section 8 Housing Assistance Payments Program for New Construction; Part 881 ... for Substantial Rehabilitation; Part 883 ... State Housing Agencies; Part 884 ... New Construction Set-Aside for Section 515 Rural Rental Housing Projects; Part 891 Supportive Housing for the Elderly and Persons with Disabilities (Subpart B Section 202 ...; Subpart C Section 811 ...)",
+        "snippetHash": "421f631466715b854471544df7ea000ad459982f45134d6a3ad806feb5193189",
+        "url": "https://www.ecfr.gov/current/title-24/subtitle-B/chapter-VIII",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 773",
+        "versionSha256": "39047a2ef71063807d8ad9513a25bd570475fb8e4576aecf89b80f264fa25c49"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR."
+    },
+    {
+      "id": "drive.fact_register.minimum_rent_in_other_section_8_programs.us",
+      "jurisdiction": "US",
+      "program": "HUD project-based Section 8, Section 202 and Section 811",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "Minimum rent in other Section 8 programs",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": 2500,
+      "source": {
+        "citation": "24 CFR 5.630(a)(3)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(3) For other section 8 programs, the minimum rent is $25.",
+        "snippetHash": "39db7dfdf4a287fbbfad38e119441b60b9f63ae80382f2fd3e7cec81a1644a97",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.630",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 774",
+        "versionSha256": "872eb2274b373831eb0364029760e651fc70f38268af1aeeec71dca66037e96d"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 24 CFR 5.630."
+    }
+  ]
+}

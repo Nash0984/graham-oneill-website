@@ -1,0 +1,740 @@
+{
+  "rules": [
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.hcsua",
+      "kind": "parameter",
+      "title": "Heating/cooling standard utility allowance (SUA) (FFY2027)",
+      "unit": "cents",
+      "value": 68600,
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "source": {
+        "citation": "CDSS ACIN I-40-26, FFY 2027 Standard Utility Allowance",
+        "snippet": "The SUA amount increased from $663 to $686",
+        "snippetHash": "a3fbf078bb5eb05fcff9d8c4cf99f589b156a0ca5b329b8709ffeef8c28934fa",
+        "tier": 0,
+        "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-40_26.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acin-i-40-26",
+            "citation": "CDSS ACIN I-40-26",
+            "documentType": "notice",
+            "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-40_26.pdf",
+            "sha256": "sha256:73f2ff38b2af68e8a2cbb4998190b3505b5289aba5754047f8710ce4ede8a960",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The State notice releases the utility allowances for FFY 2027, October 1 to September 30"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Households that have heating and cooling costs separate from their rent or mortgage are eligible for the SUA. California's 'SUA' is the heating and cooling allowance."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.sua",
+      "kind": "parameter",
+      "title": "Limited utility allowance (LUA) (FFY2027)",
+      "unit": "cents",
+      "value": 17600,
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "source": {
+        "citation": "CDSS ACIN I-40-26, FFY 2027 Limited Utility Allowance",
+        "snippet": "The LUA amount increased from $170 to $176",
+        "snippetHash": "ce0b36b0684591499613b8c09397fa991642eb94fc301fbd9e08718d87bb6890",
+        "tier": 0,
+        "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-40_26.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acin-i-40-26",
+            "citation": "CDSS ACIN I-40-26",
+            "documentType": "notice",
+            "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-40_26.pdf",
+            "sha256": "sha256:73f2ff38b2af68e8a2cbb4998190b3505b5289aba5754047f8710ce4ede8a960",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The State notice releases the utility allowances for FFY 2027, October 1 to September 30"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Applies to households that do not qualify for the SUA but incur expenses for at least two separate utilities other than heating and cooling."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.phone_allowance",
+      "kind": "parameter",
+      "title": "Telephone utility allowance (TUA) (FFY2027)",
+      "unit": "cents",
+      "value": 2100,
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "source": {
+        "citation": "CDSS ACIN I-40-26, FFY 2027 Telephone Utility Allowance",
+        "snippet": "The TUA amount increased from $20 to $21",
+        "snippetHash": "7ee929f30e3746bdaf43cf3e5b29b576c015638a3269ef4bfbed35cd04b65b91",
+        "tier": 0,
+        "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-40_26.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acin-i-40-26",
+            "citation": "CDSS ACIN I-40-26",
+            "documentType": "notice",
+            "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-40_26.pdf",
+            "sha256": "sha256:73f2ff38b2af68e8a2cbb4998190b3505b5289aba5754047f8710ce4ede8a960",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The State notice releases the utility allowances for FFY 2027, October 1 to September 30"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Applies to a household that is not eligible for the SUA or LUA but incurs a telephone expense or an equivalent form of communication."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.hcsua",
+      "kind": "parameter",
+      "title": "Heating/cooling standard utility allowance (SUA) (FFY2025)",
+      "unit": "cents",
+      "value": 64500,
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "source": {
+        "citation": "CDSS ACIN I-45-24, FFY 2025 Standard Utility Allowance",
+        "snippet": "The SUA amount increased from $596 to $645",
+        "snippetHash": "7bdb20a2ac1af05b65035ca9e3b5b06a896b9e5b9911d03ab78e34deaabe9e7f",
+        "tier": 0,
+        "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2024/I-45_24.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acin-i-45-24",
+            "citation": "CDSS ACIN I-45-24",
+            "documentType": "notice",
+            "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2024/I-45_24.pdf",
+            "sha256": "sha256:ec4e43d0f8cac1f7b9194acf497329a71466e90466ee1d65751bd16a4531ec4c",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The State notice releases the utility allowances for FFY 2025, October 1 to September 30"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Households that have heating and cooling costs separate from their rent or mortgage are eligible for the SUA. California's 'SUA' is the heating and cooling allowance."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.sua",
+      "kind": "parameter",
+      "title": "Limited utility allowance (LUA) (FFY2025)",
+      "unit": "cents",
+      "value": 16600,
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "source": {
+        "citation": "CDSS ACIN I-45-24, FFY 2025 Limited Utility Allowance",
+        "snippet": "The LUA amount increased from $158 to $166",
+        "snippetHash": "544d1739752614dd27b4cdb6da0210bfdb9c020056a0de709d99fa1b7413c181",
+        "tier": 0,
+        "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2024/I-45_24.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acin-i-45-24",
+            "citation": "CDSS ACIN I-45-24",
+            "documentType": "notice",
+            "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2024/I-45_24.pdf",
+            "sha256": "sha256:ec4e43d0f8cac1f7b9194acf497329a71466e90466ee1d65751bd16a4531ec4c",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The State notice releases the utility allowances for FFY 2025, October 1 to September 30"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Applies to households that do not qualify for the SUA but incur expenses for at least two separate utilities other than heating and cooling."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.phone_allowance",
+      "kind": "parameter",
+      "title": "Telephone utility allowance (TUA) (FFY2025)",
+      "unit": "cents",
+      "value": 1900,
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "source": {
+        "citation": "CDSS ACIN I-45-24, FFY 2025 Telephone Utility Allowance",
+        "snippet": "The TUA amount remains at $19",
+        "snippetHash": "e33be64306cd4c854f23b71f42faf2003653c711ddcd8fea310df4510bde4da6",
+        "tier": 0,
+        "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2024/I-45_24.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acin-i-45-24",
+            "citation": "CDSS ACIN I-45-24",
+            "documentType": "notice",
+            "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2024/I-45_24.pdf",
+            "sha256": "sha256:ec4e43d0f8cac1f7b9194acf497329a71466e90466ee1d65751bd16a4531ec4c",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The State notice releases the utility allowances for FFY 2025, October 1 to September 30"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Applies to a household that is not eligible for the SUA or LUA but incurs a telephone expense or an equivalent form of communication."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.hcsua",
+      "kind": "parameter",
+      "title": "Heating/cooling standard utility allowance (SUA) (FFY2024)",
+      "unit": "cents",
+      "value": 59600,
+      "effective": {
+        "from": "2023-10-01",
+        "to": "2024-09-30"
+      },
+      "source": {
+        "citation": "CDSS ACIN I-48-23, FFY 2024 Standard Utility Allowance",
+        "snippet": "The SUA amount increased from $560 to $596",
+        "snippetHash": "72e0f3dc75aa41c2fc64c016e32a9e6f2d19454e1cd874ad7d199e9f9ea8c257",
+        "tier": 0,
+        "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2023/I-48-23.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acin-i-48-23",
+            "citation": "CDSS ACIN I-48-23",
+            "documentType": "notice",
+            "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2023/I-48-23.pdf",
+            "sha256": "sha256:f55441a1137a54ca88150a45b843ca120ca3c63b3c83d558b31b8307ed9b7d99",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The State notice releases the utility allowances for FFY 2024, October 1 to September 30"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Households that have heating and cooling costs separate from their rent or mortgage are eligible for the SUA. California's 'SUA' is the heating and cooling allowance."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.sua",
+      "kind": "parameter",
+      "title": "Limited utility allowance (LUA) (FFY2024)",
+      "unit": "cents",
+      "value": 15800,
+      "effective": {
+        "from": "2023-10-01",
+        "to": "2024-09-30"
+      },
+      "source": {
+        "citation": "CDSS ACIN I-48-23, FFY 2024 Limited Utility Allowance",
+        "snippet": "The LUA amount increased from $150 to $158",
+        "snippetHash": "9b1fb0ed39ad31b9bd5eb395dfa5bb9036aaff233461002d379cc5ae23fd6382",
+        "tier": 0,
+        "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2023/I-48-23.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acin-i-48-23",
+            "citation": "CDSS ACIN I-48-23",
+            "documentType": "notice",
+            "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2023/I-48-23.pdf",
+            "sha256": "sha256:f55441a1137a54ca88150a45b843ca120ca3c63b3c83d558b31b8307ed9b7d99",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The State notice releases the utility allowances for FFY 2024, October 1 to September 30"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Applies to households that do not qualify for the SUA but incur expenses for at least two separate utilities other than heating and cooling."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.phone_allowance",
+      "kind": "parameter",
+      "title": "Telephone utility allowance (TUA) (FFY2024)",
+      "unit": "cents",
+      "value": 1900,
+      "effective": {
+        "from": "2023-10-01",
+        "to": "2024-09-30"
+      },
+      "source": {
+        "citation": "CDSS ACIN I-48-23, FFY 2024 Telephone Utility Allowance",
+        "snippet": "The TUA amount has increased from $18 to $19",
+        "snippetHash": "bcc2657c60ae0263edb6c0d216d27fed9ba3b9ff95ea9040b364fc21669a28c5",
+        "tier": 0,
+        "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2023/I-48-23.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acin-i-48-23",
+            "citation": "CDSS ACIN I-48-23",
+            "documentType": "notice",
+            "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2023/I-48-23.pdf",
+            "sha256": "sha256:f55441a1137a54ca88150a45b843ca120ca3c63b3c83d558b31b8307ed9b7d99",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The State notice releases the utility allowances for FFY 2024, October 1 to September 30"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Applies to a household that is not eligible for the SUA or LUA but incurs a telephone expense or an equivalent form of communication."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ca.suas_payment",
+      "kind": "parameter",
+      "title": "California State Utility Assistance Subsidy (SUAS) payment",
+      "unit": "cents",
+      "value": 2001,
+      "effective": {
+        "from": "2014-07-01"
+      },
+      "source": {
+        "citation": "CDSS ACL 14-66, State Utility Assistance Subsidy",
+        "snippet": "may receive a SUAS payment of $20.01",
+        "snippetHash": "347a71e105ab2502d187f4f2bbdb975b63ef00c90c55dbeae0cfb66bb345c977",
+        "tier": 0,
+        "url": "https://www.cdss.ca.gov/lettersnotices/entres/getinfo/acl/2014/14-66.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acl-14-66",
+            "citation": "CDSS ACL 14-66",
+            "documentType": "notice",
+            "url": "https://www.cdss.ca.gov/lettersnotices/entres/getinfo/acl/2014/14-66.pdf",
+            "sha256": "sha256:f6b320b6e2519fa9abaf196069f74f7ab3fc102322fad92067cd107944756048",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "establishes_requirement",
+            "roleExplanation": "The letter implements Senate Bill 855 and sets the SUAS payment amount, effective July 1, 2014"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Set by ACL 14-66 (2014) at $20.01, just above the federal minimum energy assistance payment of more than $20. ACL 14-66 describes it as a payment during each certification period; later county material describes it as annual. ACL 25-68 (2025) keeps the program but does not restate the amount. Households receiving it can claim the SUA."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "draft",
+      "id": "snap.state.ca.suas_requires_elderly_disabled_member",
+      "kind": "parameter",
+      "title": "California SUAS payment is limited to households with an elderly or disabled member (and not already at the maximum allotment or otherwise eligible for the SUA)",
+      "unit": "bool",
+      "value": true,
+      "effective": {
+        "from": "2025-11-01"
+      },
+      "source": {
+        "citation": "CDSS ACL 25-68, New SUAS Guidance",
+        "snippet": "SUAS payments will be limited to households who meet the following criteria",
+        "snippetHash": "4f7f8f6380a7dbc0c9774f8433999165f226ce6e55656b4413d44f95d98a920e",
+        "tier": 0,
+        "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-68.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acl-25-68",
+            "citation": "CDSS ACL 25-68",
+            "documentType": "notice",
+            "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-68.pdf",
+            "sha256": "sha256:de611c9ce915b22be341aecb935384bf9583d46f3c45ce1c5ac786622f298a88",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The letter implements the federal limit (P.L. 119-21, 7 U.S.C. 2014(e)(6)(C)(iv)(I)) in California's SUAS program"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "DRAFT, effective date not fixed by the State: ACL 25-68 says the limit applies 'upon completion of automation' at initial certification and at the next recertification for ongoing cases, and does not give a date. 2025-11-01 is the date FNS's 120-day hold-harmless for the federal change ended (named in the letter), used here only as a placeholder. The engine does not apply energy assistance rules. An ongoing household keeps the SUA during the certification period even if its only elderly or disabled member leaves."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ca.qc_reduced_sample_active",
+      "kind": "parameter",
+      "title": "California federal QC reduced sample: active case reviews a year",
+      "unit": "count",
+      "value": 1020,
+      "effective": {
+        "from": "2025-12-30"
+      },
+      "source": {
+        "citation": "CDSS ACL 25-91, Background",
+        "snippet": "California has elected to conduct a reduced sample (1,020 actives and 680 negatives)",
+        "snippetHash": "989d05beccd6643326a162b3fd201c0ca4ee4ddb546bb12f7d75057c113c9fd9",
+        "tier": 0,
+        "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-91.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acl-25-91",
+            "citation": "CDSS ACL 25-91",
+            "documentType": "notice",
+            "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-91.pdf",
+            "sha256": "sha256:25ca2a3d8e63431ae7483100ce2c6d701c360f8c752acc3915f69202d2e2a6f1",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "The letter states the reduced federal QC sample size California has elected instead of 2,400 active and 800 negative reviews"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Dated at the letter, which says California has done this 'for more than 10 years'; an earlier start date is not stated."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ca.qc_reduced_sample_negative",
+      "kind": "parameter",
+      "title": "California federal QC reduced sample: negative case reviews a year",
+      "unit": "count",
+      "value": 680,
+      "effective": {
+        "from": "2025-12-30"
+      },
+      "source": {
+        "citation": "CDSS ACL 25-91, Background",
+        "snippet": "California has elected to conduct a reduced sample (1,020 actives and 680 negatives)",
+        "snippetHash": "989d05beccd6643326a162b3fd201c0ca4ee4ddb546bb12f7d75057c113c9fd9",
+        "tier": 0,
+        "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-91.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acl-25-91",
+            "citation": "CDSS ACL 25-91",
+            "documentType": "notice",
+            "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-91.pdf",
+            "sha256": "sha256:25ca2a3d8e63431ae7483100ce2c6d701c360f8c752acc3915f69202d2e2a6f1",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "The letter states the reduced federal QC sample size California has elected instead of 2,400 active and 800 negative reviews"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Dated at the letter, which says California has done this 'for more than 10 years'; an earlier start date is not stated."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ca.qc_federal_active_reviewer",
+      "kind": "parameter",
+      "title": "California who conducts federal QC active case reviews (trial)",
+      "unit": "text",
+      "value": "CDSS, except Los Angeles County",
+      "effective": {
+        "from": "2025-12-01",
+        "to": "2026-09-30"
+      },
+      "source": {
+        "citation": "CDSS ACL 25-91, Summary",
+        "snippet": "all federal SNAP QC active case reviews, except for those normally conducted by Los Angeles County, will be conducted by CDSS",
+        "snippetHash": "10c76a9c4fe839798a5687215491afa6e57647aafb182761c1b61d3144647f07",
+        "tier": 0,
+        "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-91.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acl-25-91",
+            "citation": "CDSS ACL 25-91",
+            "documentType": "notice",
+            "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-91.pdf",
+            "sha256": "sha256:25ca2a3d8e63431ae7483100ce2c6d701c360f8c752acc3915f69202d2e2a6f1",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+            "role": "defines_procedure",
+            "roleExplanation": "The letter moves federal QC active case reviews from the Performance Measurement Counties to CDSS for a trial period"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Trial for the remainder of FFY 2026, starting with the December 2025 sample. Before this, the 19 Performance Measurement Counties (about 90% of the caseload) reviewed their own cases and CDSS reviewed the other 39 counties. CDSS will assess the trial at the end of the federal fiscal year; whether it continues in FFY2027 is not stated in the letter."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ca.medical_standard_deduction",
+      "kind": "parameter",
+      "title": "California standard medical deduction (SMD demonstration project)",
+      "unit": "cents",
+      "value": 15000,
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "source": {
+        "citation": "CDSS ACL 24-59, Standard Medical Deduction",
+        "snippet": "The SMD amount will increase to $150;",
+        "snippetHash": "a0049c657f5319594cdce17c3e00ad3f3c64e33b06eead76e7f7772e565d85da",
+        "tier": 0,
+        "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2024/24-59.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acl-24-59",
+            "citation": "CDSS ACL 24-59",
+            "documentType": "notice",
+            "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2024/24-59.pdf",
+            "sha256": "sha256:f6eb2a356eec1a89a7457a08e86ff10e5dc57100067eaf9bdeaafabba9c4bef3",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; approved by Graham O'Neill 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The letter raises the standard medical deduction under the CalFresh SMD Demonstration Project effective October 1, 2024"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; approved by Graham O'Neill 2026-11-29",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Applies to households with an elderly or disabled member that verify medical expenses from $35.01 to $185.00 a month; they receive $150 instead of actual expenses over $35. Households above $185 may claim actual expenses over $35. This is a federally approved demonstration project (7 CFR 273.2(f)(1)(iv) waiver authority named in the letter). Raised from $120 on October 1, 2024. The letter says the project runs through September 30, 2025."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ca.medical_standard_deduction",
+      "kind": "parameter",
+      "title": "California standard medical deduction (SMD demonstration project), October 2025 to September 2029",
+      "unit": "cents",
+      "value": 15000,
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2029-09-30"
+      },
+      "source": {
+        "citation": "CDSS ACL 26-04 (2026-01-15), Standard Medical Deduction Demonstration Project Extension Approval",
+        "snippet": "households who verify medical expenses within the range of $35.01 to $185.00 per month will receive a standard medical deduction of $150",
+        "snippetHash": "efe8c25ff0dc13d1d46e6ebae6d88bf8010773e56e912ce32405cc1ba15b069f",
+        "tier": 0,
+        "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-04.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acl-26-04",
+            "citation": "CDSS All County Letter 26-04 (2026-01-15)",
+            "documentType": "notice",
+            "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-04.pdf",
+            "sha256": "sha256:13e91511b6aa7ee5b6147beb37a1e4eb7f926eb1a7fdd15798dbe08121e6da7b",
+            "retrievedAt": "2026-10-14",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; approved by Graham O'Neill 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The letter extends the project from 2025-10-01 through 2029-09-30 and sets the SMD at $150 for verified expenses of $35.01 to $185.00"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; approved by Graham O'Neill 2026-11-29",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "CDSS ACL 26-04 (read from the CDSS PDF 2026-10-14): FNS authorized the project from October 1, 2025 through September 30, 2029; households verifying $35.01 to $185.00 of monthly medical expenses receive $150; above $185.00 they may verify and claim actual expenses over $35. Approved by Graham O'Neill 2026-10-14 (rule-change approval given in session)."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ca.medical_standard_deduction_verified_expense_ceiling",
+      "kind": "parameter",
+      "title": "California SMD: verified monthly medical expense ceiling above which actual expenses may be claimed",
+      "unit": "cents",
+      "value": 18500,
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "source": {
+        "citation": "CDSS ACL 24-59, Standard Medical Deduction",
+        "snippet": "Households with medical expenses above $185.00 per month may verify and claim actual expenses over $35.",
+        "snippetHash": "c390af74550a1427dc419ec3edc60614165d95222fd1416b7c850f4d4f7f2aad",
+        "tier": 0,
+        "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2024/24-59.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acl-24-59",
+            "citation": "CDSS ACL 24-59",
+            "documentType": "notice",
+            "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2024/24-59.pdf",
+            "sha256": "sha256:f6eb2a356eec1a89a7457a08e86ff10e5dc57100067eaf9bdeaafabba9c4bef3",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; approved by Graham O'Neill 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The letter raises the standard medical deduction under the CalFresh SMD Demonstration Project effective October 1, 2024"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; approved by Graham O'Neill 2026-11-29",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "Households with verified expenses of $35.01 to $185.00 get the SMD; the floor is the federal $35 threshold."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ca.medical_standard_deduction_verified_expense_ceiling",
+      "kind": "parameter",
+      "title": "California SMD: verified monthly medical expense ceiling above which actual expenses may be claimed (October 2025 to September 2029)",
+      "unit": "cents",
+      "value": 18500,
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2029-09-30"
+      },
+      "source": {
+        "citation": "CDSS ACL 26-04 (2026-01-15), Standard Medical Deduction Demonstration Project Extension Approval",
+        "snippet": "Households with medical expenses above $185.00 per month may verify and claim actual expenses over $35.",
+        "tier": 0,
+        "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-04.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acl-26-04",
+            "citation": "CDSS All County Letter 26-04 (2026-01-15)",
+            "documentType": "notice",
+            "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-04.pdf",
+            "sha256": "sha256:13e91511b6aa7ee5b6147beb37a1e4eb7f926eb1a7fdd15798dbe08121e6da7b",
+            "retrievedAt": "2026-10-14",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The letter extends the project from 2025-10-01 through 2029-09-30 and keeps $185.00 as the top of the verified expense range for the SMD",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30"
+          }
+        ],
+        "snippetHash": "c390af74550a1427dc419ec3edc60614165d95222fd1416b7c850f4d4f7f2aad",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05: the issuing agency's own notice is the primary source",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "CDSS ACL 26-04: FNS extended the SMD project from October 1, 2025 through September 30, 2029. Households verifying $35.01 to $185.00 a month get the $150 SMD; above $185.00 they may verify and claim actual expenses over $35. Tier 1: not yet signed off through the rule-change flow."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ca.sua_offset",
+      "kind": "parameter",
+      "title": "California SUA offset for cost neutrality of the SMD project",
+      "unit": "cents",
+      "value": 400,
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "source": {
+        "citation": "CDSS ACL 24-59, Standard Medical Deduction",
+        "snippet": "CDSS will reduce the standard utility allowance (SUA) by $4 per month for all CalFresh households.",
+        "snippetHash": "1863ca001f1ca037b05bceec0686096fcf702d6bd856b9f5f4232f1d3ed570eb",
+        "tier": 0,
+        "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2024/24-59.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acl-24-59",
+            "citation": "CDSS ACL 24-59",
+            "documentType": "notice",
+            "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2024/24-59.pdf",
+            "sha256": "sha256:f6eb2a356eec1a89a7457a08e86ff10e5dc57100067eaf9bdeaafabba9c4bef3",
+            "retrievedAt": "2026-10-12",
+            "reviewedBy": "Claude, primary-text read 2026-10-12; approved by Graham O'Neill 2026-11-29",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The letter raises the standard medical deduction under the CalFresh SMD Demonstration Project effective October 1, 2024"
+          }
+        ],
+        "verifiedBy": "Claude, primary-text read 2026-10-12; approved by Graham O'Neill 2026-11-29",
+        "verifiedAt": "2026-10-12"
+      },
+      "notes": "California reduces the SUA by $4 a month (from $3) to keep the SMD project cost neutral. The offset is stated in ACL 24-59 for the project period; the SUA amounts in the annual COLA notices are the amounts counties apply. Whether the published SUA is before or after the offset is not stated in the notices held."
+    },
+    {
+      "jurisdiction": "CA",
+      "program": "SNAP",
+      "status": "active",
+      "id": "snap.state.ca.sua_offset",
+      "kind": "parameter",
+      "title": "California SUA offset for cost neutrality of the SMD project (October 2025 to September 2029)",
+      "unit": "cents",
+      "value": 400,
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2029-09-30"
+      },
+      "source": {
+        "citation": "CDSS ACL 26-04 (2026-01-15), Standard Medical Deduction Demonstration Project Extension Approval",
+        "snippet": "The CDSS will continue to reduce the standard utility allowance (SUA) by $4 per month for all CalFresh households.",
+        "tier": 0,
+        "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-04.pdf",
+        "governing": [
+          {
+            "identity": "cdss-acl-26-04",
+            "citation": "CDSS All County Letter 26-04 (2026-01-15)",
+            "documentType": "notice",
+            "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-04.pdf",
+            "sha256": "sha256:13e91511b6aa7ee5b6147beb37a1e4eb7f926eb1a7fdd15798dbe08121e6da7b",
+            "retrievedAt": "2026-10-14",
+            "role": "adds_or_changes_requirement",
+            "roleExplanation": "The letter extends the project from 2025-10-01 through 2029-09-30 and keeps the $4 monthly SUA reduction that keeps it cost neutral",
+            "reviewedBy": "Graham O'Neill, approved 2026-11-30"
+          }
+        ],
+        "snippetHash": "4b380fd5f247c3d3fe72110c81a1141defd165b329dbc899dc9bbaa2dff3dbf0",
+        "verifiedBy": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05: the issuing agency's own notice is the primary source",
+        "verifiedAt": "2026-11-30"
+      },
+      "notes": "CDSS ACL 26-04: the State keeps reducing the SUA by $4 a month for the project period October 1, 2025 to September 30, 2029; the annual SUA amount is sent with the COLA notice. The FNS approval letter attached to ACL 26-04 names the heating and cooling SUA (HCSUA). Whether the published SUA is before or after the offset is not stated. Tier 1: not yet signed off through the rule-change flow."
+    }
+  ]
+}

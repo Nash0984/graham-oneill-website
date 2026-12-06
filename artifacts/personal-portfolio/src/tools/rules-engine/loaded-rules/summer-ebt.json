@@ -1,0 +1,1001 @@
+{
+  "$comment": "Summer EBT rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_fed_sebt_income_185",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Summer EBT (SUN Bucks) Income Test - 185% FPL",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              100,
+              {
+                "fact": "monthlyGrossIncome"
+              }
+            ]
+          },
+          {
+            "op": "mul",
+            "args": [
+              185,
+              {
+                "fact": "federalPovertyLevel"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:federalPovertyLevel",
+        "fact:monthlyGrossIncome"
+      ],
+      "source": {
+        "citation": "42 U.S.C. Sec. 1762; Pub. L. 117-328 Sec. 502(c); 7 CFR 246.7(d)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Summer EBT eligibility is based on the eligibility standards for the NSLP/SBP, which includes children who are income eligible for free or reduced-price school meals based on the Income Eligibility Guidelines published by the Department by notice in the Federal Register and in accordance with the household size and income standards for free and reduced price school meals, and children who are categorically eligible, as defined in Sec. 292.2.",
+        "snippetHash": "f206afce442fc29ec5122218e143ca9f1798e157be5dd97b9dead0a0fb712268",
+        "url": "https://www.ecfr.gov/current/title-7/section-292.5",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 123 (fr_fed_sebt_income_185)",
+        "versionSha256": "eb07c1b01cbcf6bf27c1a2e729e00a2c54718d6b1f318e35f45c0ba244b89f58"
+      },
+      "notes": "Summer Electronic Benefits Transfer: household gross income must not exceed 185% FPL OR household participates in SNAP, Medicaid, or TANF (categorical eligibility). Benefit: $40/child per summer month (June-August). Eligibility includes school-age children ages 6-18 enrolled in NSLP-participating schools. Pub. L. 117-328 Sec. 502(c) (Consolidated Appropriations Act, 2023) made SEBT permanent; 42 U.S.C. Sec. 1762. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_fed_sebt_categorical",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Summer EBT Categorical Eligibility - NSLP/SNAP/TANF Enrollment",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "fact": "nslpFreeEligible"
+          },
+          {
+            "fact": "nslpReducedEligible"
+          },
+          {
+            "fact": "snapEnrolled"
+          },
+          {
+            "fact": "tanfEnrolled"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:nslpFreeEligible",
+        "fact:nslpReducedEligible",
+        "fact:snapEnrolled",
+        "fact:tanfEnrolled"
+      ],
+      "source": {
+        "citation": "42 U.S.C. Sec. 1762(c)(1)(A); Pub. L. 117-328 Sec. 502(c)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Children eligible for Summer EBT include those who, at any time during the period of eligibility, are: (a) School-aged and categorically eligible. (b) Enrolled in an NSLP/SBP-participating school, except for special provision schools, and: (1) Categorically eligible; (2) Meet the requirements to receive free or reduced price meals at Sec. 292.5(a), as determined through an NSLP/SBP application...",
+        "snippetHash": "40c96b3b6cc5f29b618d9e86cb0ad714318414441dcd9bf3e3dfd08848667e01",
+        "url": "https://www.ecfr.gov/current/title-7/section-292.6",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 124 (fr_fed_sebt_categorical)",
+        "versionSha256": "f05c9531f50fe118ec285b5fb7aef66c4a0466b48482b77a3cac7571c635858c"
+      },
+      "notes": "Children who are directly certified for NSLP free meals through SNAP or TANF, or who are approved for free or reduced-price meals under NSLP, are automatically eligible for Summer EBT without submitting a separate Summer EBT application. States issue benefits directly to eligible households by matching NSLP enrollment data against SNAP/TANF records. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_fed_sebt_age_6to18",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Summer EBT Age Requirement - School-Age Child (6-18)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "fact": "childAge"
+              },
+              6
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "fact": "childAge"
+              },
+              18
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:childAge"
+      ],
+      "source": {
+        "citation": "42 U.S.C. Sec. 1762 (age band is USDA FNS guidance, not a codified statutory age test); Pub. L. 117-328 Sec. 502(c)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-7/section-292.2"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 125 (fr_fed_sebt_age_6to18)",
+        "versionSha256": "2ab0ccb5806dd1fe23be53d8f4cae2da0f007a3730aa83a5d42dd92692815f6f"
+      },
+      "notes": "Summer EBT (SUN Bucks) covers school-age children ages 6 through 18. Children must be enrolled or recently enrolled in NSLP-participating schools. Age is determined as of the first day of the summer benefit period (June 1). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No fixed federal age band. 'School aged' is the State or Tribal compulsory education age, and 292.6(b) also covers any child enrolled in an NSLP/SBP school who is certified free or reduced price, without an age test. Quote: \"School aged means the years in which a child is required to attend school, or an equivalent program as defined by State or Tribal law. Also known as the age requirement for compulsory education.\" (https://www.ecfr.gov/current/title-7/section-292.2). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.program_parameters.sebt.benefit_per_child_monthly_cents.cents.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "SEBT benefit_per_child_monthly_cents",
+      "effective": {
+        "from": "2023-12-29"
+      },
+      "value": 4000,
+      "source": {
+        "citation": "Pub. L. 117-328 Sec. 502(c); 42 U.S.C. Sec. 1762",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) In 2024, the benefit will be $40 per month in the summer operational period for each eligible child, and will be adjusted in subsequent years to reflect changes in the cost of food as measured by the Thrifty Food Plan (TFP).",
+        "snippetHash": "042c0a73c17af4b1ff7613697ddeb90c1f670ef98c55b5fd01c2cddb1cc845ab",
+        "url": "https://www.ecfr.gov/current/title-7/part-292#p-292.15",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 17, column valueCents",
+        "versionSha256": "7f303fb4305e8df7dc2770cefb94a12a4792e675de02e403bef8554942781adc"
+      },
+      "notes": "sourcePublication: Consolidated Appropriations Act 2023. Workbook source file: seedProgramParameters.ts."
+    },
+    {
+      "id": "workbook.program_parameters.sebt.income_limit_fpl_pct.pct.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "SEBT income_limit_fpl_pct",
+      "effective": {
+        "from": "2023-12-29"
+      },
+      "value": 185,
+      "source": {
+        "citation": "7 CFR Sec. 246.7(d)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "This ensures that households with a gross income in excess of 185 percent of the Federal income guidelines (see paragraph (d)(1) of this section) are not eligible for Program benefits.",
+        "snippetHash": "f7214a31f282fa6bc30ff5d11781b60a34908c72c4181d263008d1d519ca7a65",
+        "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+        "locator": "row 18, column valuePercent",
+        "versionSha256": "b6426229283eea59a74feb7bb6dcccbd83d18c9c0da1fa7e93a3f3101b07c3d9"
+      },
+      "notes": "sourcePublication: WIC/SEBT Income Eligibility Guidelines. Workbook source file: seedProgramParameters.ts."
+    },
+    {
+      "id": "workbook.notices.summer_ebt_submission_next_steps.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Summer EBT Application Submission - Next Steps: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Templates, row 11 (no citation in the source row)",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Templates",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_templates",
+        "locator": "row 11",
+        "versionSha256": "146a03c52c71bae2f4b5f43ffacbac4b81f5e0006b5c92f1c8b483448a15739a"
+      },
+      "notes": "Workbook source file: seedSubmissionNextStepsTemplates.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.yaml.sebt_benefit_per_child_monthly_cents.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "SEBT benefit_per_child_monthly_cents",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 4000,
+      "source": {
+        "citation": "Pub. L. 117-328 Sec. 502(c); 42 U.S.C. Sec. 1762",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) In 2024, the benefit will be $40 per month in the summer operational period for each eligible child, and will be adjusted in subsequent years to reflect changes in the cost of food as measured by the Thrifty Food Plan (TFP).",
+        "snippetHash": "042c0a73c17af4b1ff7613697ddeb90c1f670ef98c55b5fd01c2cddb1cc845ab",
+        "url": "https://www.ecfr.gov/current/title-7/section-292.15",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+        "locator": "row 167, column value_cents",
+        "versionSha256": "e84c66437d9963b9f4710757ab4017b1f6f48fdee3dbde1e2ea99fb4b5bf1ee1"
+      },
+      "notes": "Source publication: USDA FNS Summer EBT Implementation Guidance - $40/child/month (fns.usda.gov FY2026). Status in the source: approved."
+    },
+    {
+      "id": "workbook.yaml.sebt_income_limit_fpl_pct.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "SEBT income_limit_fpl_pct",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 185,
+      "source": {
+        "citation": "Pub. L. 117-328 Sec. 502(c); 7 CFR 246.7(d)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Under section 9(b), the income limit for reduced-price school meals is 185 percent of the Federal poverty guidelines, as adjusted.",
+        "snippetHash": "3d03ae2b16ae33b724863e39eb69789d781c92e94d29166fe87c57a06d590c65",
+        "url": "https://www.federalregister.gov/d/2025-03576",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+        "locator": "row 168, column value_percent",
+        "versionSha256": "d00ccd2ddc0d26f608cacc0e8af242cfb74d2dccbc0cc99cbd2ef210338d953f"
+      },
+      "notes": "Source publication: USDA FNS Summer EBT Income Eligibility Standard - 185% FPL (same as WIC; fns.usda.gov FY2026). Status in the source: approved."
+    },
+    {
+      "id": "workbook.constants.sebt_income_limit_pct.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "SEBT_INCOME_LIMIT_PCT",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 1.85,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 93 (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Under section 9(b), the income limit for reduced-price school meals is 185 percent of the Federal poverty guidelines, as adjusted.",
+        "snippetHash": "3d03ae2b16ae33b724863e39eb69789d781c92e94d29166fe87c57a06d590c65",
+        "url": "https://www.federalregister.gov/documents/2026/04/29/2026-08323/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20262027-income",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 93",
+        "versionSha256": "4551ac5896ea0301bda3ee67fe56be0a7b41a8f57e68543d1f59c3345362067c"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.sebt_benefit_per_child_monthly.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "SEBT_BENEFIT_PER_CHILD_MONTHLY",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 40,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 94 (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The November 2024 to November 2025 percent change is .49 percent, which results in no change in monthly benefit levels for 2026. The benefits for 2026 remain at $40 (rounded down from $40.82) monthly and $120 total.",
+        "snippetHash": "63721806368268df3a0090e943d759f18c13e13cb3046afc7d1433d5ab6acd8f",
+        "url": "https://www.fna.usda.gov/sebt/fr-042226",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 94",
+        "versionSha256": "c5c8cb808b2f1612ddf1e6eef96a55d0d8e47ab771b59028a804b818b52a81f4"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.constants.sebt_benefit_months.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "json",
+      "status": "active",
+      "title": "SEBT_BENEFIT_MONTHS",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 3,
+      "source": {
+        "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 95 (no citation in the source row)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Regardless of the issuance schedule, Summer EBT agencies may only issue a full three months of benefits for the summer operational period.",
+        "snippetHash": "6a77b4d714f2a2195ad5b08e90bb376f823a8d2e92625aa903742644a0ce400f",
+        "url": "https://www.ecfr.gov/current/title-7/section-292.15",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+        "locator": "row 95",
+        "versionSha256": "48175de69efffa35689fdead219e2b14a8cf4e83d41369dfc13cda036be98748"
+      },
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_deadlines.sebt.determinationdays.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Summer EBT (SUN Bucks): determinationDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "7 CFR Sec. 292",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-7/part-292#p-292.12(f)(1)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 11, column determinationDays",
+        "versionSha256": "7a25ea925b4338f06a3b5e1a8882def6bfcc32ccac38eb8caa1244e6ee80a923"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 15 operational days after a complete application. Quote: \"The Summer EBT agency must notify (or place notification in the mail) eligible households of a child's approved status within 15 operational days of receipt of a complete application.\" (https://www.ecfr.gov/current/title-7/part-292#p-292.12(f)(1)). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.case_deadlines.sebt.renewalperioddays.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Summer EBT (SUN Bucks): renewalPeriodDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 365,
+      "source": {
+        "citation": "7 CFR Sec. 292",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-7/part-292#p-292.2"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 11, column renewalPeriodDays",
+        "versionSha256": "7a25ea925b4338f06a3b5e1a8882def6bfcc32ccac38eb8caa1244e6ee80a923"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No renewal cycle; eligibility runs from first day of the instructional year through the last day of the summer operational period. Quote: \"Period of eligibility means the period of time from the first day of instructional year, as defined in this section, immediately preceding the summer operational period, as defined in this section, through the last day of the summer operational period.\" (https://www.ecfr.gov/current/title-7/part-292#p-292.2). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.case_deadlines.sebt.certificationperiodmonths.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "months",
+      "status": "active",
+      "title": "Summer EBT (SUN Bucks): certificationPeriodMonths",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 12,
+      "source": {
+        "citation": "7 CFR Sec. 292",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-7/part-292#p-292.2"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 11, column certificationPeriodMonths",
+        "versionSha256": "7a25ea925b4338f06a3b5e1a8882def6bfcc32ccac38eb8caa1244e6ee80a923"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Period of eligibility = instructional year through end of summer operational period (no 12-month certification). Quote: \"Period of eligibility means the period of time from the first day of instructional year, as defined in this section, immediately preceding the summer operational period, as defined in this section, through the last day of the summer operational period.\" (https://www.ecfr.gov/current/title-7/part-292#p-292.2). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.case_deadlines.sebt.changereportingdays.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Summer EBT (SUN Bucks): changeReportingDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 10,
+      "source": {
+        "citation": "7 CFR Sec. 292",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-7/part-292#p-292.7(b)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 11, column changeReportingDays",
+        "versionSha256": "7a25ea925b4338f06a3b5e1a8882def6bfcc32ccac38eb8caa1244e6ee80a923"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No change reporting required. Quote: \"(b) Households are not required to report changes in circumstances during the instructional year or summer operational period, but a household may voluntarily contact the State or LEA to report any changes in income, household composition, or program participation.\" (https://www.ecfr.gov/current/title-7/part-292#p-292.7(b)). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.case_deadlines.sebt.hearingrequestdays.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Summer EBT (SUN Bucks): hearingRequestDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "7 CFR Sec. 292",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) Allow a household to appeal, within 90 days after the end of the summer operational period, a decision made with respect to: ... An application the household has made for Summer EBT benefits;",
+        "snippetHash": "c01bc851cd242d33e7a3faa0a0516b4f456e66d7b0b4e54ccd92aa94cc8af32c",
+        "url": "https://www.ecfr.gov/current/title-7/part-292#p-292.26(a)(1)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 11, column hearingRequestDays",
+        "versionSha256": "7a25ea925b4338f06a3b5e1a8882def6bfcc32ccac38eb8caa1244e6ee80a923"
+      },
+      "notes": "Hearing timeframe: 90 days from date of agency action (SNAP-aligned). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.qc_policy_thresholds.sebt.standard_benefit_cents.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "standard_benefit_cents",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 12000,
+      "source": {
+        "citation": "QC heuristic signal, $120/mo -- does not match the $40/child/mo SEBT figure elsewhere; may be a different unit/purpose, worth checking if used",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| | 2024 Monthly | 2025 Monthly | 2024 Summer | 2025 Summer | ... | 48 States and the District of Columbia | $40 | $40 | $120 | $120 |",
+        "snippetHash": "c3427a909020a6c962f3523c9f5b2b0da098130409a0499b059e7dc17bd76dc0",
+        "url": "https://www.federalregister.gov/documents/2025/03/10/2025-03760/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20252026-income-eligibility-guidelines",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab jawn qc Policy Thresholds",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jawn_qc_policy_thresholds",
+        "locator": "row 86, column value_cents",
+        "versionSha256": "5f55688edf3dfee088c91487729b838af68747e3e6f3ba33bfe29c01412d938b"
+      },
+      "notes": "Workbook source file: 0003_qc_policy_control_thresholds.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "drive.fact_register.summer_ebt_benefit_48_states_dc_and_itos.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Summer EBT benefit, 48 States, DC and ITOs",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "$40 per eligible child per month; $120 per summer (3 months); unchanged from 2025",
+      "source": {
+        "citation": "FR Doc. 2026-07843",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The November 2024 to November 2025 percent change is .49 percent, which results in no change in monthly benefit levels for 2026. The benefits for 2026 remain at $40 (rounded down from $40.82) monthly and $120 total.",
+        "snippetHash": "63721806368268df3a0090e943d759f18c13e13cb3046afc7d1433d5ab6acd8f",
+        "url": "https://www.fna.usda.gov/sebt/fr-042226",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 374",
+        "versionSha256": "38b163af27e1ce67d8953b77dfb8d5792f5ae9caa933ab167afa539e79e8b393"
+      },
+      "notes": "Effective Jan 1 to Dec 31, 2026. TFP change Nov 2024 to Nov 2025 was 0.49% so no increase ($40.82 rounded down). CY2027 notice not published as of 2026-10-25. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Summer Electronic Benefits Transfer for Children Program; 2026 Benefit Levels, FR Doc. 2026-07843, published 2026-04-22."
+    },
+    {
+      "id": "drive.fact_register.summer_ebt_benefit_alaska.ak",
+      "jurisdiction": "AK",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Summer EBT benefit, Alaska",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "Urban $54/month ($162); Rural 1 $69 ($207); Rural 2 $84 ($252)",
+      "source": {
+        "citation": "FR Doc. 2026-07843",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The adjusted 2026 monthly benefit for Urban Alaska is $54 (rounded down from $54.24), for Rural 1 Alaska is $69 (rounded down from $69.17), and for Rural 2 Alaska is $84 (rounded down from $84.18). The 2026 total summer benefits for Urban Alaska increase to $162, for Rural I increase to $207, and for Rural II increase to $252.",
+        "snippetHash": "a3f180d11ba63e44cd91c9bfc10ad0eb89ff36f3944cb457d6a76198fd653131",
+        "url": "https://www.fna.usda.gov/sebt/fr-042226",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 375",
+        "versionSha256": "02f9a7cf35742e8a7665769ad459c667a3250f414325c7e6a9a746cf7bebfc38"
+      },
+      "notes": "2025: $52/$66/$81 monthly; $156/$198/$243 summer. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Summer Electronic Benefits Transfer for Children Program; 2026 Benefit Levels, FR Doc. 2026-07843, published 2026-04-22."
+    },
+    {
+      "id": "drive.fact_register.summer_ebt_benefit_hawaii.hi",
+      "jurisdiction": "HI",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Summer EBT benefit, Hawaii",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "$63/month; $189 per summer",
+      "source": {
+        "citation": "FR Doc. 2026-07843",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The 2026 monthly benefit of $63 (rounded down from $63.41) and 2026 total summer benefits of $189 have increased from 2025.",
+        "snippetHash": "31c4396472c0b8323d781a4d30a8d17e6f819fb4a0b75328d3266bacf2dc6d91",
+        "url": "https://www.fna.usda.gov/sebt/fr-042226",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 376",
+        "versionSha256": "97883c7b0e91bc9299d97c9649507e5f85ea2a79f0b4a22b8f60dca9ede54d9a"
+      },
+      "notes": "2025: $59/month; $177. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Summer Electronic Benefits Transfer for Children Program; 2026 Benefit Levels, FR Doc. 2026-07843, published 2026-04-22."
+    },
+    {
+      "id": "drive.fact_register.summer_ebt_benefit_guam.gu",
+      "jurisdiction": "GU",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Summer EBT benefit, Guam",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "$60/month; $180 per summer",
+      "source": {
+        "citation": "FR Doc. 2026-07843",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| Guam, American Samoa, Puerto Rico, the Virgin Islands of the United States, and the Commonwealth of the Northern Mariana Islands | $59 | $60 | $177 | $180 |",
+        "snippetHash": "caa1792b784ac7bf5d30b3b94efc7efbe4135678cb09d6297a192a0405ca0656",
+        "url": "https://www.fna.usda.gov/sebt/fr-042226",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 377",
+        "versionSha256": "859a1ea0c8730a53b0f51836d9fe86195529ab15f3d8c2f23aba4d498b189318"
+      },
+      "notes": "2025: $59/month; $177. The $120 figure applies to the 48 States and DC. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Summer Electronic Benefits Transfer for Children Program; 2026 Benefit Levels, FR Doc. 2026-07843, published 2026-04-22."
+    },
+    {
+      "id": "drive.fact_register.summer_ebt_benefit_american_samoa.as",
+      "jurisdiction": "AS",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Summer EBT benefit, American Samoa",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "$60/month; $180 per summer",
+      "source": {
+        "citation": "FR Doc. 2026-07843",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| Guam, American Samoa, Puerto Rico, the Virgin Islands of the United States, and the Commonwealth of the Northern Mariana Islands | $59 | $60 | $177 | $180 |",
+        "snippetHash": "caa1792b784ac7bf5d30b3b94efc7efbe4135678cb09d6297a192a0405ca0656",
+        "url": "https://www.fna.usda.gov/sebt/fr-042226",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 378",
+        "versionSha256": "db3225deb7dd781c844a4f427b4a90d6d700011d5431491a1b165a60c1651730"
+      },
+      "notes": "2025: $59/month; $177. The $120 figure applies to the 48 States and DC. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Summer Electronic Benefits Transfer for Children Program; 2026 Benefit Levels, FR Doc. 2026-07843, published 2026-04-22."
+    },
+    {
+      "id": "drive.fact_register.summer_ebt_benefit_puerto_rico.pr",
+      "jurisdiction": "PR",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Summer EBT benefit, Puerto Rico",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "$60/month; $180 per summer",
+      "source": {
+        "citation": "FR Doc. 2026-07843",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| Guam, American Samoa, Puerto Rico, the Virgin Islands of the United States, and the Commonwealth of the Northern Mariana Islands | $59 | $60 | $177 | $180 |",
+        "snippetHash": "caa1792b784ac7bf5d30b3b94efc7efbe4135678cb09d6297a192a0405ca0656",
+        "url": "https://www.fna.usda.gov/sebt/fr-042226",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 379",
+        "versionSha256": "deeef27f513cf66334c09904da95348e64f676c7813b3052942c36519f89a39e"
+      },
+      "notes": "2025: $59/month; $177. The $120 figure applies to the 48 States and DC. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Summer Electronic Benefits Transfer for Children Program; 2026 Benefit Levels, FR Doc. 2026-07843, published 2026-04-22."
+    },
+    {
+      "id": "drive.fact_register.summer_ebt_benefit_u_s_virgin_islands.vi",
+      "jurisdiction": "VI",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Summer EBT benefit, U.S. Virgin Islands",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "$60/month; $180 per summer",
+      "source": {
+        "citation": "FR Doc. 2026-07843",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| Guam, American Samoa, Puerto Rico, the Virgin Islands of the United States, and the Commonwealth of the Northern Mariana Islands | $59 | $60 | $177 | $180 |",
+        "snippetHash": "caa1792b784ac7bf5d30b3b94efc7efbe4135678cb09d6297a192a0405ca0656",
+        "url": "https://www.fna.usda.gov/sebt/fr-042226",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 380",
+        "versionSha256": "5618fd55fa58b45f0749defd653fca149b6435c39f84049fcd7dea1b3b366a61"
+      },
+      "notes": "2025: $59/month; $177. The $120 figure applies to the 48 States and DC. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Summer Electronic Benefits Transfer for Children Program; 2026 Benefit Levels, FR Doc. 2026-07843, published 2026-04-22."
+    },
+    {
+      "id": "drive.fact_register.summer_ebt_benefit_northern_mariana_islands.mp",
+      "jurisdiction": "MP",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Summer EBT benefit, Northern Mariana Islands",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "$60/month; $180 per summer",
+      "source": {
+        "citation": "FR Doc. 2026-07843",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| Guam, American Samoa, Puerto Rico, the Virgin Islands of the United States, and the Commonwealth of the Northern Mariana Islands | $59 | $60 | $177 | $180 |",
+        "snippetHash": "caa1792b784ac7bf5d30b3b94efc7efbe4135678cb09d6297a192a0405ca0656",
+        "url": "https://www.fna.usda.gov/sebt/fr-042226",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 381",
+        "versionSha256": "9da1d276c2ebce88e8eef48e72842b3a503c94e28009f1528ab9c8814595f5aa"
+      },
+      "notes": "2025: $59/month; $177. The $120 figure applies to the 48 States and DC. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Summer Electronic Benefits Transfer for Children Program; 2026 Benefit Levels, FR Doc. 2026-07843, published 2026-04-22."
+    },
+    {
+      "id": "drive.fact_register.summer_ebt_benefit_2025_prior_year_48_states_and_dc.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Summer EBT benefit, 2025 (prior year), 48 States and DC",
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "value": "$40/month; $120 per summer",
+      "source": {
+        "citation": "FR Doc. 2026-07843 table",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "| 48 states and the District of Columbia | $40 | $40 | $120 | $120 |",
+        "snippetHash": "d1b83216f8002f7765be6cfb74d096b230ed7ac60645fc8e9aafead41279b51e",
+        "url": "https://www.fna.usda.gov/sebt/fr-042226",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 382",
+        "versionSha256": "b3fcd3b17c849848c3741f2a5315355df333452202c869153ffc3ff5ccc57e66"
+      },
+      "notes": "2025 column of the 2026 notice table. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Summer Electronic Benefits Transfer for Children Program; 2026 Benefit Levels, FR Doc. 2026-07843, published 2026-04-22."
+    },
+    {
+      "id": "drive.fact_register.summer_ebt_income_eligibility.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Summer EBT income eligibility",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "Children eligible for free or reduced price school meals (130% / 185% FPL), same Income Eligibility Guidelines",
+      "source": {
+        "citation": "7 CFR 292.5; FR Doc. 2026-06842",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) Summer EBT eligibility is based on the eligibility standards for the NSLP/SBP, which includes children who are income eligible for free or reduced-price school meals based on the Income Eligibility Guidelines published by the Department by notice in the Federal Register ... (b) ... The guidelines in effect on the date of application must be used to determine eligibility.",
+        "snippetHash": "9d101d7be754e4b3bafadc12391eeb4d21e79673c48130d51c16b247f113326b",
+        "url": "https://www.ecfr.gov/current/title-7/section-292.5",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 383",
+        "versionSha256": "5fa7d0009ae00fdb675e6eca1ab6bab0e1e6c160aebc0bebe7f2b5f2765d0e7d"
+      },
+      "notes": "Guidelines in effect on the application date apply. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Child Nutrition Programs: Income Eligibility Guidelines, FR Doc. 2026-06842, published 2026-04-09."
+    },
+    {
+      "id": "drive.fact_register.summer_ebt_jurisdictions_participating_in_summer_2026.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Summer EBT jurisdictions participating in summer 2026",
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "value": "43 participating; Oklahoma via Tribes; U.S. Virgin Islands plans to participate; 11 not participating",
+      "source": {
+        "citation": "FNA Summer EBT Participating Agencies page",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/sebt/participating",
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2026 Participating Agencies ... Participating. Plans to Participate. Tribes within the state are participating. Not participating. Attention Oklahoma residents! The Tribes listed below will be issuing benefits ... Cherokee Nation Chickasaw Nation Choctaw Nation of Oklahoma Muscogee Creek Nation Otoe-Missouria Tribe",
+        "snippetHash": "27839bd507dee083fb6dd36b86d08a59bee1faaa577f27faeb3af684a99d4174",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 384",
+        "versionSha256": "8e7843193231a79739d5da75f5cd5844f806b237714986ab5fc22ed69b9a3fb9"
+      },
+      "notes": "Not participating: Alaska, Florida, Georgia, Idaho, Indiana, Mississippi, South Carolina, South Dakota, Tennessee, Texas, Utah. Participating includes DC, Guam, Northern Mariana Islands, Puerto Rico, American Samoa. Colors read from page map; Oklahoma Tribes: Cherokee, Chickasaw, Choctaw, Muscogee Creek, Otoe-Missouria. Kind of fact in the source: state_option_override (state's exercise of federal-granted discretion, modifies baseline)."
+    },
+    {
+      "id": "drive.fact_register.summer_ebt_jurisdictions_participating_in_summer_2027.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Summer EBT jurisdictions participating in summer 2027",
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "value": "Not published as of 2026-10-25",
+      "source": {
+        "citation": "FNA Summer EBT Participating Agencies page",
+        "tier": 0,
+        "url": "https://www.fna.usda.gov/sebt/participating",
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2026 Participating Agencies ... This page will be updated regularly as agencies finalize their plans to participate in Summer EBT. To operate the program an agency must have an approved plan.",
+        "snippetHash": "45d53551def1fa0896b1ca72874b3d18a891e2186c8abb75d5a42b4d7be2d52b",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 385",
+        "versionSha256": "5a5a2ee4c93b6cda96161bfee1f0dc6a2897d50f3d8662c635de82a45d16f806"
+      },
+      "notes": "The page lists 2026 only; implementing agencies must have an approved plan to operate. Kind of fact in the source: state_option_override (state's exercise of federal-granted discretion, modifies baseline)."
+    },
+    {
+      "id": "drive.fact_register.summer_ebt_immigration_status.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Summer EBT immigration status",
+      "effective": {
+        "from": "2025-07-10"
+      },
+      "value": "FNS administers Summer EBT under 8 U.S.C. 1615 without qualified-alien restriction",
+      "source": {
+        "citation": "USDA PRWORA notice FR Doc. 2025-12691",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Although they each fall within the meaning of \"Federal public benefit\" under Sec. 1611(c), FNS continues to administer the following programs in accordance with the superseding provisions of Sec. 1615: ... Summer EBT.",
+        "snippetHash": "fe8f2551b77456a4cb10b1762370cf8a57275b8e2ee8ca466174909010948f85",
+        "url": "https://www.federalregister.gov/d/2025-12691",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 386",
+        "versionSha256": "742361c6eb910e0f3c7097302f5b67a1ccbb622de80c45f625f982d59fcbc35a"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: USDA PRWORA notice, 2025-07-10."
+    },
+    {
+      "id": "workbook.yaml.sebt_benefit_per_child_monthly_cents.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "cents",
+      "status": "active",
+      "title": "SEBT: benefit_per_child_monthly_cents",
+      "effective": {
+        "from": "2023-12-29",
+        "to": "2025-09-30"
+      },
+      "value": 4000,
+      "source": {
+        "citation": "Consolidated Appropriations Act 2023",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) In 2024, the benefit will be $40 per month in the summer operational period for each eligible child, and will be adjusted in subsequent years to reflect changes in the cost of food as measured by the Thrifty Food Plan (TFP).",
+        "snippetHash": "042c0a73c17af4b1ff7613697ddeb90c1f670ef98c55b5fd01c2cddb1cc845ab",
+        "url": "https://www.ecfr.gov/current/title-7/section-292.15",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+        "sourceId": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+        "locator": "row 20 (us.sebt.benefit_per_child_monthly_cents)",
+        "versionSha256": "388a17f128608d17f51dca2128afef372578633465a78eaef27a68fa1967d350"
+      },
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
+    },
+    {
+      "id": "workbook.yaml.sebt_income_limit_fpl_pct.us",
+      "jurisdiction": "US",
+      "program": "Summer EBT",
+      "kind": "parameter",
+      "unit": "percent",
+      "status": "active",
+      "title": "SEBT: income_limit_fpl_pct",
+      "effective": {
+        "from": "2023-12-29",
+        "to": "2025-09-30"
+      },
+      "value": 185,
+      "source": {
+        "citation": "WIC/SEBT Income Eligibility Guidelines",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Under section 9(b), the income limit for reduced-price school meals is 185 percent of the Federal poverty guidelines, as adjusted.",
+        "snippetHash": "3d03ae2b16ae33b724863e39eb69789d781c92e94d29166fe87c57a06d590c65",
+        "url": "https://www.federalregister.gov/d/2025-03576",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+        "sourceId": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+        "locator": "row 21 (us.sebt.income_limit_fpl_pct)",
+        "versionSha256": "9bc2c11fac6e9c263244c40d3d68990cdc3be461152ef287fa77c608790d846c"
+      },
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
+    }
+  ]
+}

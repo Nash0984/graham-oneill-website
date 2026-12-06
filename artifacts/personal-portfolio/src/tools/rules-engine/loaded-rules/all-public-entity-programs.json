@@ -1,0 +1,65 @@
+{
+  "$comment": "All public entity programs rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.ada_title_ii_web_accessibility_compliance_date_population_50_000_or_mo.us",
+      "jurisdiction": "US",
+      "program": "All public entity programs",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "ADA Title II web accessibility compliance date, population 50,000 or more",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "2027-04-26",
+      "source": {
+        "citation": "28 CFR 35.200(b)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Beginning April 26, 2027, a public entity, other than a special district government, with a total population of 50,000 or more shall ensure that the web content and mobile apps ... comply with Level A and Level AA success criteria and conformance requirements specified in WCAG 2.1",
+        "snippetHash": "4f59357f7c237ccbd04b8bf7464e5df44dc40de6d774e19245a9602b23417c99",
+        "url": "https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.200",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 326",
+        "versionSha256": "a11fe6e5f2b84866926e868546132bcf2262e63c4e7f2b3837ca019c806d4020"
+      },
+      "notes": "Prior date was 2026-04-24 before the interim final rule effective 2026-04-20. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR as of 2026-10-22; 91 FR 20902."
+    },
+    {
+      "id": "drive.fact_register.ada_title_ii_web_accessibility_compliance_date_population_under_50_000.us",
+      "jurisdiction": "US",
+      "program": "All public entity programs",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "ADA Title II web accessibility compliance date, population under 50,000 and special districts",
+      "effective": {
+        "from": "2027-10-01",
+        "to": "2028-09-30"
+      },
+      "value": "2028-04-26",
+      "source": {
+        "citation": "28 CFR 35.200(b)(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Beginning April 26, 2028, a public entity with a total population of less than 50,000 or any public entity that is a special district government shall ensure that the web content and mobile apps ... comply with Level A and Level AA success criteria",
+        "snippetHash": "ad124b015d221b21104617471760bbd4961deb4a910bebd7e6105cf7fea48c23",
+        "url": "https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.200",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 327",
+        "versionSha256": "acfbcd3726d9cb58977c2944423eceaf27ea9349bc58a7554c63cee005b5774c"
+      },
+      "notes": "Prior date was 2027-04-26. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR as of 2026-10-22; 91 FR 20902."
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "$comment": "Philadelphia property tax freeze rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "fr_phl_tax_freeze_age",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia property tax freeze",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "PHL Senior Tax Freeze - Age Test (Philadelphia Code Sec. 19-1306)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "ge",
+        "args": [
+          {
+            "fact": "age"
+          },
+          65
+        ]
+      },
+      "inputs": [
+        "fact:age"
+      ],
+      "source": {
+        "citation": "Philadelphia Code Sec. 19-1306(2)(a)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For purposes of this program, an eligible senior is someone who meets any of the following descriptions: A person aged 65 years or older,",
+        "snippetHash": "54d600440992bb393ef179a1f4235fe803bc2c24780355135fea8129577de3dd",
+        "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-low-income-senior-citizen-real-estate-tax-freeze/",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 309 (fr_phl_tax_freeze_age)",
+        "versionSha256": "5c789bde322e154379e3a5f912ab44d493956f027093e100c56ce7bfb26fc4e9"
+      },
+      "notes": "Philadelphia Senior Citizen Real Estate Tax Freeze: applicant must be age 65 or older (age >= 65). Surviving spouses aged 50+ previously enrolled are a special case handled by administrative review; this Z3 axiom encodes the standard age floor. Philadelphia Code Sec. 19-1306(2)(a). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_phl_tax_freeze_primary_residence",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia property tax freeze",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "PHL Senior Tax Freeze - Primary Residence Test (Philadelphia Code Sec. 19-1306)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "eq",
+        "args": [
+          {
+            "fact": "isPrimaryResidence"
+          },
+          true
+        ]
+      },
+      "inputs": [
+        "fact:isPrimaryResidence"
+      ],
+      "source": {
+        "citation": "Philadelphia Code Sec. 19-1306(2)(a)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "You must meet the program's income limit. You also have to own and live in the Philadelphia property as your primary residence.",
+        "snippetHash": "4027c48304464b24397ed9fb4b25efbb95071948bcf34d31616904e7dff05944",
+        "url": "https://www.phila.gov/2026-09-24-philly-seniors-heres-how-to-permanently-freeze-your-property-taxes/",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 310 (fr_phl_tax_freeze_primary_residence)",
+        "versionSha256": "a5a70d6653f9e5e8c81f52dbcf72780177fc954929ab4b5a4a036d92cab69542"
+      },
+      "notes": "Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "fr_phl_tax_freeze_income",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia property tax freeze",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "PHL Senior Tax Freeze - Annual Income Test (Philadelphia Code Sec. 19-1306)",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "fact": "grossAnnualIncomeCents"
+          },
+          3350000
+        ]
+      },
+      "inputs": [
+        "fact:grossAnnualIncomeCents"
+      ],
+      "source": {
+        "citation": "Philadelphia Code Sec. 19-1306(2)(b)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Eligible applicant(s) will have a total income of: $33,500 or less for a single person, or $41,500 or less for a married couple.",
+        "snippetHash": "40c72f089d25cf2c277620a942ba6d759fca398afda9d78562fa5028b173cfa4",
+        "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-low-income-senior-citizen-real-estate-tax-freeze/",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+        "locator": "row 311 (fr_phl_tax_freeze_income)",
+        "versionSha256": "016509c97e1e59476e297cf7f15b62c9284625ea8e5f0d53a31e2f66f5c80aea"
+      },
+      "notes": "Philadelphia Senior Citizen Tax Freeze: gross household annual income must not exceed $33,500 (grossAnnualIncomeCents <= 3350000, i.e. $33,500.00 in cents). The cap is indexed annually by Council ordinance; this axiom reflects the FY2025 threshold. All monetary values are integer cents per ADR-006. Philadelphia Code Sec. 19-1306(2)(b). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "ontology.phl_tax_freeze_age_income",
+      "jurisdiction": "PHL",
+      "program": "Philadelphia property tax freeze",
+      "kind": "test",
+      "unit": "bool",
+      "status": "active",
+      "title": "Philadelphia Senior Citizen Real Estate Tax Freeze requires the applicant to be age 65 or older (or age 50+ surviving spouse of a previously enrolled resident). Total gross household income must not e",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "ge",
+                    "args": [
+                      {
+                        "fact": "age"
+                      },
+                      65
+                    ]
+                  },
+                  {
+                    "fact": "is_primary_residence"
+                  },
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "fact": "gross_annual_income_cents"
+                      },
+                      335000000
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "phl_tax_freeze_eligible"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:age",
+        "fact:gross_annual_income_cents",
+        "fact:is_primary_residence",
+        "fact:phl_tax_freeze_eligible"
+      ],
+      "source": {
+        "citation": "Philadelphia Code Sec. 19-1306(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "A person aged 65 years or older, ... Eligible applicant(s) will have a total income of: $33,500 or less for a single person, or $41,500 or less for a married couple.",
+        "snippetHash": "e73cc7bdf563e5fc6d8da90de6d7354a2bf67590ab04632b3c165c136b2a66e6",
+        "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/senior-citizen-programs/apply-for-the-low-income-senior-citizen-real-estate-tax-freeze",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+        "locator": "row 201 (phl_tax_freeze_age_income)",
+        "versionSha256": "62b4dfe4eec30a90f34ff336f7ec884e52842008ba319c1d1d725561016250c6"
+      },
+      "notes": "Philadelphia Senior Citizen Real Estate Tax Freeze requires the applicant to be age 65 or older (or age 50+ surviving spouse of a previously enrolled resident). Total gross household income must not exceed $33,500 (indexed annually). Property must be the principal residence. Benefit freezes assessed value at the year of program enrollment. Decides: phl_tax_freeze_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ]
+}

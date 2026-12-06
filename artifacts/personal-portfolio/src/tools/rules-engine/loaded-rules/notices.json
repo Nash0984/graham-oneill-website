@@ -1,0 +1,835 @@
+{
+  "$comment": "Notices rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "workbook.notices.nomi.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - Your Papers Are Missing: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 10,
+      "source": {
+        "citation": "DHS/FIA 1052",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The State agency must give households at least 10 days to provide required verification.",
+        "snippetHash": "5132c227fac7ec3d91ab790367214b5d8c204f1cd59a9b43b6b7c07319b92a06",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 2",
+        "versionSha256": "f1a07220c61fef1116e2fff9ed2b939eb35e3ebe4b407e0304a6a205a69745d7"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.denial.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice of Action - Your Case Is Denied: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "DHS/FIA 335",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 3",
+        "versionSha256": "dab8e51c492c41c455e54a7a8a29a6a031f1598a5e35a734e2ecc8b6ba714df2"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.approval.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice of Action - Your Case Is Approved: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "DHS/FIA 334",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 4",
+        "versionSha256": "054ba038b826c7918536f48881848e29b6d30b0414c59dca600319bce69d1c1e"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.recertification.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - It Is Time to Renew Your Case: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "DHS/FIA 340",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 5",
+        "versionSha256": "6b5b2d84a3635f246586dfc976efb5d1a1bd9438c2ab9855c384f7a2c7faae43"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.closure.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice of Action - Case Closure: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "DHS/FIA 336",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 6",
+        "versionSha256": "3a86f3eaf5257e036eec8d27edc4fb850e994cc1adac91d5eb8eda51629d4ff5"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.reduction.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice of Action - Your Benefits Were Cut: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "DHS/FIA 337",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 7",
+        "versionSha256": "24b4c8fb2e95e971f5039cddb38886107d22d77f1abbfb61b2e50142149a1016"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.overpayment.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - We Paid You Too Much: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "DHS/FIA 350",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 8",
+        "versionSha256": "4f0afdb01711b2be43d2648d17e556210fd084276947bf1693ebffe8092cb67f"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.fair_hearing.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Your Right to a Fair Hearing: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 0,
+      "source": {
+        "citation": "DHS/FIA 400",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 9",
+        "versionSha256": "4f3cca0603f01eeadaf305a343622337e0424162260b6bdf4a1ebb6793a96b0f"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.rfi_1052.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - We Need More from You: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 10,
+      "source": {
+        "citation": "DHS/FIA 1052",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The State agency must give households at least 10 days to provide required verification.",
+        "snippetHash": "5132c227fac7ec3d91ab790367214b5d8c204f1cd59a9b43b6b7c07319b92a06",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 10",
+        "versionSha256": "ea7004e6a0c7bd21d0954af4534b71673a96ff3198ea9aa677be626970b46915"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.expedited_snap.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - SNAP Help Right Away: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "DHS/FIA 360",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 11",
+        "versionSha256": "3fb88f3e06db324c4699bb79545f2cab9690d9b3f641d1df64b63efb1197bc41"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.abawd_warning.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - SNAP Work Rules Warning: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 0,
+      "source": {
+        "citation": "DHS/FIA 370",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 12",
+        "versionSha256": "b54a93ffa01106cb7c71b2e57963d35f3cfb8c2e43dcb99da6e029547f1dc51a"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.snap_approval.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - Your SNAP Was Approved: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "DHS/FIA 334-S",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 13",
+        "versionSha256": "a2fd0b83943cd7e45446275602cd9fa1723ca93a7ceb4a82386af5b7699b16b0"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.snap_denial.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - Your SNAP Was Denied: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "DHS/FIA 335-S",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 14",
+        "versionSha256": "a3a9e4eabfcb37ed0599886b79ff02c2bf91390e43ebed622a22ad3004fec935"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.tanf_approval.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - Your TANF Cash Was Approved: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "DHS/FIA 334-T",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 15",
+        "versionSha256": "07b068b5340f395562d77173dd723edb6f2e22e07d6ef158b47d9f15bde984f3"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.tanf_denial.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - Your TANF Cash Was Denied: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "DHS/FIA 335-T",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 16",
+        "versionSha256": "04a181af51779937853d8f3acd428a6347cc8bcfcca5a227f67fceaf28d12928"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.medicaid_approval.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - Your Medicaid Plan Was Approved: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "MDH 1001",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "You must ask for a fair hearing within 90 days from the date on your notice.",
+        "snippetHash": "cc9b995eb2d9797eab14e9f724285cc696dc59cc9969f43de635092b777690be",
+        "url": "https://health.maryland.gov/mmcp/Pages/medicaid-appeal.aspx",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 17",
+        "versionSha256": "7cb734ee7a12b9e2093175f2c7c082b3eb99d84136706468d37db2096e92bdaf"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.medicaid_denial.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - Your Medicaid Plan Was Denied: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "MDH 1002",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "You must ask for a fair hearing within 90 days from the date on your notice.",
+        "snippetHash": "cc9b995eb2d9797eab14e9f724285cc696dc59cc9969f43de635092b777690be",
+        "url": "https://health.maryland.gov/mmcp/Pages/medicaid-appeal.aspx",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 18",
+        "versionSha256": "2e8acc9f7f98ad3ce9e88e52445aa88b4ce30f85d5cfc7bfb724a28412f25700"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.liheap_approval.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - Your LIHEAP Help Was Approved: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "OHEP 101",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "H. Time to Appeal - Office of Home Energy Programs (OHEP). With regard to OHEP appeals, the request is effective if OHEP or the Office of Administrative Hearings receives the request: (1) Within 30 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "33318eb5d8f8907a50581d41904adbd644f111ca611e11316584486d7f928016",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 19",
+        "versionSha256": "aaaf3871a1c181e9251a82e4ff19f7594094935bd44108a03ee4be0e5cd87c55"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.liheap_denial.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - Your LIHEAP Help Was Denied: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "OHEP 102",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "H. Time to Appeal - Office of Home Energy Programs (OHEP). With regard to OHEP appeals, the request is effective if OHEP or the Office of Administrative Hearings receives the request: (1) Within 30 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "33318eb5d8f8907a50581d41904adbd644f111ca611e11316584486d7f928016",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 20",
+        "versionSha256": "14cb09b4455b6b4919259486ae280c55406afca6f9b5b0fe76eb14ff500a7638"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.snap_overpayment_claim.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - We Paid You Too Much in SNAP: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "DHS/FIA 350-S",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 21",
+        "versionSha256": "ccec3320bbf27abb7f1464d6de0dc873de6b48fa2b34748b72980d3be408cc87"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.vita_completion_receipt.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "VITA Tax Help - Your Taxes Were Filed: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 0,
+      "source": {
+        "citation": "IRS 13614-C-RCPT",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 22",
+        "versionSha256": "6afa4f7ce2ed257c5a0a3d9369fb941e0cd84b2dd059ec24ce92dbb17a240cc9"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.snap_interview_scheduling.timely_filing_days.us.v2",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - Set Up Your SNAP Talk: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 10,
+      "source": {
+        "citation": "DHS/FIA 361",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 23",
+        "versionSha256": "31fcbeda3b721abe67023f0ff9130b8e5db77e69c81f69c17b6794ed8d6c1897"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.snap_missed_interview.timely_filing_days.us.v2",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - You Missed Your SNAP Talk: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 10,
+      "source": {
+        "citation": "DHS/FIA 362",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 24",
+        "versionSha256": "2ff17ad81452f3367803ddc3acf2d0375cde95683e2cddc88f048a4bb12f1052"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.snap_expiration.timely_filing_days.us.v2",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - Your SNAP Case Is Ending: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "DHS/FIA 363",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 25",
+        "versionSha256": "97b5e9f5483b3c2810b2771b3ea5ae2346b0d3b193b22bd332b02d5261f443bc"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.snap_required_verification.timely_filing_days.us.v2",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - We Need Your Proof: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 10,
+      "source": {
+        "citation": "DHS/FIA 364",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The State agency must give households at least 10 days to provide required verification.",
+        "snippetHash": "5132c227fac7ec3d91ab790367214b5d8c204f1cd59a9b43b6b7c07319b92a06",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 26",
+        "versionSha256": "ae47b38546137a618324bd668c3c8f3d3941eea4de0988b2246f6ae7f298905c"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.snap_requested_verification.timely_filing_days.us.v2",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - Please Send Your Proof: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 10,
+      "source": {
+        "citation": "DHS/FIA 365",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The State agency must give households at least 10 days to provide required verification.",
+        "snippetHash": "5132c227fac7ec3d91ab790367214b5d8c204f1cd59a9b43b6b7c07319b92a06",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 27",
+        "versionSha256": "ad3f16a97ec1b68bcf391aad4b8aac49277d68e2c595509961dcda1b37753583"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.snap_general_work_requirements.timely_filing_days.us.v2",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - SNAP Work Rules: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "DHS/FIA 366",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 28",
+        "versionSha256": "15ed86e796593a5efdc8fcd630ae4bf617202bf7f38149b0fd10f2105107d013"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.snap_adverse_action_termination.timely_filing_days.us.v2",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - Your SNAP Has Been Stopped: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "DHS/FIA 367",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 29",
+        "versionSha256": "b1932f62803121148d31211a0e65c07449fb290901097e890ddeffa23499748f"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.aca_transfer.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - ACA Health Plan Transfer: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 0,
+      "source": {
+        "citation": "DHS/FIA 380",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 30",
+        "versionSha256": "442d3f9e791676c9a85ccf28e336bb6f10302e66a7718ab19dcdc3eaa255d7a5"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.notices.snap_rmp_info.timely_filing_days.us",
+      "jurisdiction": "US",
+      "program": "Notices",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "Notice - You May Be Able to Use Your EBT Card at Restaurants: days to respond",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 0,
+      "source": {
+        "citation": "DHS/FIA 390",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_notice_type_form_numbers",
+        "locator": "row 31",
+        "versionSha256": "68e1561c23df15ceb05a887ac4767cd66caaf8b57ad79fe611bc58df08960989"
+      },
+      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ]
+}

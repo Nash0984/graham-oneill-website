@@ -1,0 +1,208 @@
+{
+  "$comment": "Child Support (IV-D) rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.federal_match_for_laboratory_costs_of_paternity.us",
+      "jurisdiction": "US",
+      "program": "Child Support (IV-D)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Federal match for laboratory costs of paternity",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "66 percent",
+      "source": {
+        "citation": "42 U.S.C. 655(a)(2)(C)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(C) equal to 66 percent of so much of the sums expended during such quarter as are attributable to laboratory costs incurred in determining paternity",
+        "snippetHash": "ba681c8ceb4b7e539907500fed4e7236d4e48d04d97517182cfb94c5af87b1b0",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapIV-partD-sec655.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 248",
+        "versionSha256": "93064cdbc15742135374b9a243e2062a40768b9c0b87dac8b5f40049197cf27b"
+      },
+      "notes": "The general administrative match rate is stated in 655(a)(2)(A); not individually read. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 42 U.S.C. 655 LII text."
+    },
+    {
+      "id": "drive.fact_register.application_fee_ceiling_for_non_tanf_services.us",
+      "jurisdiction": "US",
+      "program": "Child Support (IV-D)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Application fee ceiling for non-TANF services",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "$25, may be paid by the jurisdiction",
+      "source": {
+        "citation": "42 U.S.C. 654(6)(B)(i)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "...shall be paid by the individual applying for such services, or recovered from the absent parent, or paid by the State out of its own funds ... the amount of which (I) will not exceed $25 (or such higher or lower amount (which shall be uniform for all States) as the Secretary may",
+        "snippetHash": "c47da7c3a92855b9bee5cc4c7d413bc0443097c4e7bbe73f1ca9ed6ee7847679",
+        "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section654&num=0&edition=prelim",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 249",
+        "versionSha256": "6931d9f510d508cb8d92c5e2284ffbdd6f42790930084849ecf316c71f3dc4c5"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 42 U.S.C. 654 LII text."
+    },
+    {
+      "id": "drive.fact_register.annual_fee_for_never_tanf_families.us",
+      "jurisdiction": "US",
+      "program": "Child Support (IV-D)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Annual fee for never-TANF families",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "$35 when at least $550 of support is collected",
+      "source": {
+        "citation": "42 U.S.C. 654(6)(B)(ii)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(ii) in the case of an individual who has never received assistance under a State program funded under part A and for whom the State has collected at least $550 of support, the State shall impose an annual fee of $35 for each case in which services are furnished",
+        "snippetHash": "f9b04da2c7a34514dd2d27fdec326df5e00a1da2110c372cdffe6d7c6d2f6bf4",
+        "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section654&num=0&edition=prelim",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 250",
+        "versionSha256": "7a4efc40644fca2471976d85016f773bb4cf09a0f5435ecdab1daa1d25ee80c1"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 42 U.S.C. 654 LII text."
+    },
+    {
+      "id": "drive.fact_register.jurisdictions_with_a_iv_d_program.us",
+      "jurisdiction": "US",
+      "program": "Child Support (IV-D)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Jurisdictions with a IV-D program",
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "value": "50 states, DC, Puerto Rico, U.S. Virgin Islands, Guam; American Samoa and Northern Mariana Islands have none",
+      "source": {
+        "citation": "ACF OCSS state and tribal agency contacts",
+        "tier": 0,
+        "url": "https://acf.gov/css/contact-information/state-and-tribal-child-support-agency-contacts",
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Puerto Rico ... Administration for Child Support Enforcement, ASUME ... Virgin Islands ... Paternity and Child Support Division ... American Samoa Does not have a program ... Commonwealth of the Northern Mariana Islands Does not have a program ... Guam ... Child Support Enforcement Division",
+        "snippetHash": "adf0babbf7f16069d38ce3e85c103e640d55466349671006cf8a88a6cae8946d",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 251",
+        "versionSha256": "1e7efe063d1e56ea11b4629fc44e882de40e048e38f272f30314c550e1a08c06"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
+    },
+    {
+      "id": "drive.fact_register.tanf_sanction_for_refusing_child_support_cooperation.us",
+      "jurisdiction": "US",
+      "program": "Child Support (IV-D)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "TANF sanction for refusing child support cooperation",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Not less than 25 percent deduction, or denial",
+      "source": {
+        "citation": "42 U.S.C. 608(a)(2)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(A) shall deduct from the assistance that would otherwise be provided to the family of the individual under the State program funded under this part an amount equal to not less than 25 percent of the amount of such assistance; and (B) may deny the family any assistance under the State program.",
+        "snippetHash": "a1908d97874eb0d7c2ffd9080d362dec67dc67ee9170561137c5bfe6eadb4e1b",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapIV-partA-sec608.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 252",
+        "versionSha256": "c98d3e9083fc224ae5e65afb3ee60619e78a47dc5e01dd47326041590302f733"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 42 U.S.C. 608 LII text."
+    },
+    {
+      "id": "drive.fact_register.medicaid_cooperation_requirement.us",
+      "jurisdiction": "US",
+      "program": "Child Support (IV-D)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Medicaid cooperation requirement",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Assign rights and cooperate in paternity and support unless good cause",
+      "source": {
+        "citation": "42 U.S.C. 1396k(a)(1)",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) provide that, as a condition of eligibility for medical assistance ... the individual is required - (A) to assign the State any rights ... to support ... and to payment for medical care from any third party; (B) to cooperate with the State (i) in establishing the paternity of such person ... and (ii) in obtaining support and payments ... unless ... the individual is found to have good cause for refusing to cooperate",
+        "snippetHash": "377cac29bfa1f2f0f9ab4a304ab909a6aed8a5a24b42c3ef0f0f807e6fea1a0b",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXIX-sec1396k.htm",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 253",
+        "versionSha256": "d10894a6fdd650bd263bc5988fc819c812af4eb3ecd045bea0007756594a56ea"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 42 U.S.C. 1396k LII text."
+    },
+    {
+      "id": "drive.fact_register.incentive_performance_measures.us",
+      "jurisdiction": "US",
+      "program": "Child Support (IV-D)",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Incentive performance measures",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Five: paternity, orders, current collections, arrears, cost-effectiveness",
+      "source": {
+        "citation": "45 CFR 305.2",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) The child support incentive system measures State performance levels in five program areas: Paternity establishment; support order establishment; current collections; arrearage collections; and cost-effectiveness.",
+        "snippetHash": "d5b3a2342419a54e4df109ba29a474e424936e34045e696f293c6c62fb74a563",
+        "url": "https://www.ecfr.gov/current/title-45/part-305/section-305.2#p-305.2(a)",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 254",
+        "versionSha256": "df11d909e9031caa6700361dc9711fbb47db6468138cda27645f01119e123bf4"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR 305.2."
+    }
+  ]
+}

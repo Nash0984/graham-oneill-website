@@ -1,0 +1,141 @@
+{
+  "$comment": "ACA Marketplace rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "workbook.case_deadlines.aca_internal_key_underscore_prefix_see_note.determinationdays.us",
+      "jurisdiction": "US",
+      "program": "ACA Marketplace",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "ACA Marketplace: determinationDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 45,
+      "source": {
+        "citation": "45 CFR Sec. 155.310",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-45/section-155.310"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 17, column determinationDays",
+        "versionSha256": "e799b6081285da3d8d6e3902da35ff96d3714333d3d664e2daa91365e872808d"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No fixed day count; \"promptly and without undue delay\". Quote: \"(1) The Exchange must determine eligibility promptly and without undue delay.\" (https://www.ecfr.gov/current/title-45/section-155.310). Value left as loaded until Graham decides."
+    },
+    {
+      "id": "workbook.case_deadlines.aca_internal_key_underscore_prefix_see_note.renewalperioddays.us",
+      "jurisdiction": "US",
+      "program": "ACA Marketplace",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "ACA Marketplace: renewalPeriodDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 365,
+      "source": {
+        "citation": "45 CFR Sec. 155.335",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-45/section-155.335"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 17, column renewalPeriodDays",
+        "versionSha256": "e799b6081285da3d8d6e3902da35ff96d3714333d3d664e2daa91365e872808d"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"(1) Except as specified in paragraphs (l) and (m) of this section, the Exchange must redetermine the eligibility of a qualified individual on an annual basis.\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.case_deadlines.aca_internal_key_underscore_prefix_see_note.certificationperiodmonths.us",
+      "jurisdiction": "US",
+      "program": "ACA Marketplace",
+      "kind": "parameter",
+      "unit": "months",
+      "status": "active",
+      "title": "ACA Marketplace: certificationPeriodMonths",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 12,
+      "source": {
+        "citation": "45 CFR Sec. 155.335",
+        "tier": 3,
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-45/section-155.335"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 17, column certificationPeriodMonths",
+        "versionSha256": "e799b6081285da3d8d6e3902da35ff96d3714333d3d664e2daa91365e872808d"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"(1) Except as specified in paragraphs (l) and (m) of this section, the Exchange must redetermine the eligibility of a qualified individual on an annual basis.\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "id": "workbook.case_deadlines.aca_internal_key_underscore_prefix_see_note.changereportingdays.us",
+      "jurisdiction": "US",
+      "program": "ACA Marketplace",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "ACA Marketplace: changeReportingDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 30,
+      "source": {
+        "citation": "45 CFR Sec. 155.330",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "...the Exchange must require an enrollee to report any change with respect to the eligibility standards specified in Sec. 155.305 within 30 days of such change.",
+        "snippetHash": "93965462227860440f9a1ffc1a4fc6637f368c75f1cb9be76c5a928d0ae44da6",
+        "url": "https://www.ecfr.gov/current/title-45/section-155.330",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 17, column changeReportingDays",
+        "versionSha256": "e799b6081285da3d8d6e3902da35ff96d3714333d3d664e2daa91365e872808d"
+      },
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "id": "workbook.case_deadlines.aca_internal_key_underscore_prefix_see_note.hearingrequestdays.us",
+      "jurisdiction": "US",
+      "program": "ACA Marketplace",
+      "kind": "parameter",
+      "unit": "days",
+      "status": "active",
+      "title": "ACA Marketplace: hearingRequestDays",
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "value": 90,
+      "source": {
+        "citation": "45 CFR Sec. 155.520",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The Exchange and the appeals entity must allow an applicant or enrollee to request an appeal within - (1) 90 days of the date of the notice of eligibility determination",
+        "snippetHash": "c2dae4a69fca003db29cdc46a48547c93aa8ab5a9233cc48ef10c7687acee213",
+        "url": "https://www.ecfr.gov/current/title-45/section-155.520",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+        "sourceId": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+        "locator": "row 17, column hearingRequestDays",
+        "versionSha256": "e799b6081285da3d8d6e3902da35ff96d3714333d3d664e2daa91365e872808d"
+      },
+      "notes": "Hearing timeframe: 90 days from date of notice of action (per 45 CFR Sec. 155.520). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ]
+}

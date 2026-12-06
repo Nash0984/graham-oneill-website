@@ -1,0 +1,122 @@
+{
+  "$comment": "Refugee Cash and Medical Assistance rules loaded from Graham O'Neill's rules workbook, parameter register and rule sheets. Built by scripts/rules-loading/build_loaded_rules.py; see docs/loaded-rules-sources.md.",
+  "rules": [
+    {
+      "id": "drive.fact_register.rca_and_rma_time_eligibility_period.us",
+      "jurisdiction": "US",
+      "program": "Refugee Cash and Medical Assistance",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "RCA and RMA time-eligibility period",
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "value": "12 months (corrected from 8 months; before 2026-07-14 it was 4 months)",
+      "source": {
+        "citation": "FR Doc. 2026-20111; FR Doc. 2026-14095",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "the eligibility period should be 12 months ... correct all references to the 8-month eligibility period to 12 months ... within 30 days of this publication",
+        "snippetHash": "3c08ee68c00ef9f3fadcb8cb92710ec5dc52fb33e0c5a1fda04c97eb0491d2aa",
+        "url": "https://public-inspection.federalregister.gov/2026-20111.pdf",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 315",
+        "versionSha256": "5f95290416b61013f6312c0b12dfd0ef3c3a985cccbaed027c6ef171a87ef0d3"
+      },
+      "notes": "Jurisdictions get up to 30 days to implement. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notices 2026-14095 and 2026-20111."
+    },
+    {
+      "id": "drive.fact_register.rca_payment_rule.us",
+      "jurisdiction": "US",
+      "program": "Refugee Cash and Medical Assistance",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "RCA payment rule",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Not less than the jurisdiction's TANF payment for the same family size; publicly administered RCA follows TANF rules",
+      "source": {
+        "citation": "45 CFR 400.60(b); 45 CFR 400.66",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(b) States and local resettlement agencies may not make payments to refugees that are lower than the State's TANF payment for the same sized family unit.",
+        "snippetHash": "07996c4805d906aaa6c6689bb6dddfa174f578abb0f2f3ae4ef612b497dd7346",
+        "url": "https://www.ecfr.gov/current/title-45/section-400.60",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 316",
+        "versionSha256": "a0c0fa6cc9e593f30975c703a92a8f92564349d15f524e22ab7f507a946a4284"
+      },
+      "notes": "Kind of fact in the source: state_option_override (state's exercise of federal-granted discretion, modifies baseline). Source document: eCFR."
+    },
+    {
+      "id": "drive.fact_register.rma_eligibility.us",
+      "jurisdiction": "US",
+      "program": "Refugee Cash and Medical Assistance",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "RMA eligibility",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Refugees ineligible for Medicaid or CHIP who meet financial standards",
+      "source": {
+        "citation": "45 CFR 400.100",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) Eligibility for refugee medical assistance is limited to those refugees who - (1) Are ineligible for Medicaid or SCHIP but meet the financial eligibility standards under Sec. 400.101;",
+        "snippetHash": "797fd862242626efe63e1749c2702814a7af8520660e547173510f62511ee9a0",
+        "url": "https://www.ecfr.gov/current/title-45/section-400.100",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 317",
+        "versionSha256": "9a6d717ef7911e82dfc8c2aec4cba14595cc50c3aa66c46c6a99e55fa8698249"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR 400.100."
+    },
+    {
+      "id": "drive.fact_register.age_and_student_limit_for_refugee_social_services.us",
+      "jurisdiction": "US",
+      "program": "Refugee Cash and Medical Assistance",
+      "kind": "parameter",
+      "unit": "text",
+      "status": "active",
+      "title": "Age and student limit for refugee social services",
+      "effective": {
+        "from": "2026-10-22"
+      },
+      "value": "Age 16 or older and not a full-time elementary or secondary student, with exceptions",
+      "source": {
+        "citation": "45 CFR 400.152",
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) A State may provide the social services defined in Sec. 400.154 to refugees who are 16 years of age or older and who are not full-time students in elementary or secondary school, except that such a student may be provided services under Sec. 400.154 (a) and (b) in order to obtain part-time or temporary (e.g., summer) employment",
+        "snippetHash": "7fbe0b1e83b66cdb1d282110e1241f2d42753885fae4faea214dc024c225008a",
+        "url": "https://www.ecfr.gov/current/title-45/section-400.152",
+        "verifiedAt": "2026-12-06"
+      },
+      "origin": {
+        "repository": "fact_register.xlsx, sheet facts",
+        "sourceId": "fact_register_xlsx_sheet_facts",
+        "locator": "row 318",
+        "versionSha256": "38abfe359f8c7051de2f249d8ace0b3b792b35fc3c90e0e7aeedeb3eccd0a77d"
+      },
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR 400.152."
+    }
+  ]
+}
