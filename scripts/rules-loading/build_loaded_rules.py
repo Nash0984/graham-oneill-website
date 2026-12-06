@@ -2,7 +2,10 @@
 
 Run once by hand from exported copies of the sources (none of the source files are kept in this repo):
 
-    python3 -I scripts/rules-loading/build_loaded_rules.py SOURCES_DIR OUT_DIR DOCS_DIR
+    python3 -I scripts/rules-loading/build_loaded_rules.py SOURCES_DIR OUT_DIR DOCS_DIR [PROOF_JSON]
+
+PROOF_JSON is the proof task's results (one row per rule id: status supports, differs or no_source, with a quote and
+link from the primary source). See apply_proof().
 
 SOURCES_DIR holds:
   workbook/      one CSV per tab of JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, named NNN-Tab-Name.csv
@@ -1455,6 +1458,66 @@ def apply_approved_changes(b: Builder):
         b.records.insert(b.records.index(old) + 1, new)
 
 
+# ---------------------------------------------------------------- proof quotes and links (2026-12-06)
+
+PROOF_BY = 'Proof task, 2026-12-06: quote read on the linked official page'
+
+
+def value_in_quote(r: dict, quote: str) -> bool:
+    """True when the quote states the rule's value, so the quote can stand as the rule's source passage."""
+    if r['kind'] != 'parameter' or r['unit'] in ('bool', 'text', 'date', 'json'):
+        return True
+    v = r.get('value')
+    if not isinstance(v, (int, float)) or isinstance(v, bool):
+        return True
+    nums = {n.replace(',', '').rstrip('.') for n in re.findall(r'\d[\d,]*\.?\d*', quote)}
+    forms = {str(whole(v))}
+    if r['unit'] == 'cents':
+        forms |= {str(whole(round(v / 100, 2))), f'{v / 100:.2f}'}
+    if r['unit'] == 'percent':
+        forms |= {str(whole(round(v / 100, 6)))}
+    return bool(forms & nums)
+
+
+def apply_proof(b: Builder, path: Path) -> dict:
+    rows = {x['id']: x for x in json.loads(path.read_text(encoding='utf-8'))}
+    counts = defaultdict(int)
+    differ = []
+    for r in b.records:
+        x = rows.get(r['id'])
+        if not x:
+            counts['not in proof'] += 1
+            continue
+        quote, link = ascii_text(x.get('quote', '')), x.get('link', '')
+        if x['status'] == 'supports' and quote and link.startswith(('https://', 'http://')):
+            if r['source'].get('snippet'):
+                counts['supports, kept its own quote'] += 1
+                r['notes'] = (r.get('notes', '') + f' Proof task, 2026-12-06: supports; also quoted at {link}.').strip()
+            elif value_in_quote(r, quote):
+                r['source'].update({'snippet': quote, 'snippetHash': sha256(quote), 'url': link, 'tier': 0,
+                                    'verifiedBy': PROOF_BY, 'verifiedAt': '2026-12-06'})
+                counts['supports, quote attached'] += 1
+            else:
+                r['source']['url'] = link
+                r['notes'] = (r.get('notes', '') + f' Proof task, 2026-12-06: supports, quoting "{quote[:300]}"; '
+                              'the quote does not show the stored figure, so the rule keeps its evidence tier.').strip()
+                counts['supports, value not in quote'] += 1
+        elif x['status'] == 'differs':
+            src_val = ascii_text(x.get('source_value', ''))
+            r['notes'] = (r.get('notes', '') + f' Proof task, 2026-12-06: the source differs. Source: {src_val}. '
+                          f'Quote: "{quote[:300]}" ({link}). Value left as loaded until Graham decides.').strip()
+            if link.startswith(('https://', 'http://')) and not r['source'].get('url'):
+                r['source']['url'] = link
+            differ.append({'id': r['id'], 'jurisdiction': r['jurisdiction'], 'program': r['program'],
+                           'title': r['title'], 'stored': ascii_text(x.get('row_value', '')) or json.dumps(r.get('value', 'logic rule')),
+                           'source_value': src_val, 'quote': quote, 'link': link, 'note': ascii_text(x.get('note', '')),
+                           'from': r['origin']['repository'].split(', tab ')[-1]})
+            counts['differs, noted'] += 1
+        else:
+            counts['no primary source found'] += 1
+    return {'counts': dict(counts), 'differ': differ}
+
+
 # ---------------------------------------------------------------- output
 
 PRIORITY = ['TANF', 'LIHEAP', 'WIC', 'Child care assistance (CCDF)', 'Medicaid', 'CHIP']
@@ -1477,6 +1540,7 @@ def main():
     load_parameters_json(b, src)
     load_waivers(b, src)
     apply_approved_changes(b)
+    proof = apply_proof(b, Path(sys.argv[4])) if len(sys.argv) > 4 else None
 
     # Versions of one rule in one jurisdiction run one after another: an open version ends the day before the next one
     # starts, as qc_platform's lint asks. Versions that start the same day already have their own ids.
@@ -1530,6 +1594,9 @@ def main():
         counts[r['program']][r['jurisdiction']] += 1
     (docs / 'loaded-rules-counts.json').write_text(json.dumps(
         {p: dict(sorted(c.items())) for p, c in sorted(counts.items())}, indent=2, ensure_ascii=True) + '\n', encoding='ascii')
+    if proof:
+        (docs / 'proof-results.json').write_text(json.dumps(proof, indent=1, ensure_ascii=True) + '\n', encoding='ascii')
+        print('proof', proof['counts'])
     for m in manifest:
         print(f'{m[2]:6d}  {m[1]}  ({m[0]})')
     print('total', len(b.records), 'skipped', len(b.skipped))

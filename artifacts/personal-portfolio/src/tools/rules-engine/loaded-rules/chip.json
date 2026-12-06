@@ -41,8 +41,12 @@
       ],
       "source": {
         "citation": "42 CFR 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(i) Has a household income, as determined in accordance with Sec. 457.315 of this subpart, at or below 200 percent of the Federal poverty level for a family of the size involved;",
+        "snippetHash": "34e9bb7d5ed0e2eae7c53fafb67abb9b50de1364539bd610d88fdad1033c7a37",
+        "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-D/part-457/subpart-C/section-457.310",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -93,7 +97,8 @@
       "source": {
         "citation": "55 Pa. Code Sec. 168; 42 U.S.C. Sec. 1397aa; 42 CFR Sec. 457.310",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/chip/eligibility-and-benefits/documents/chip-enrollment-and-benefits-handbook.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -101,7 +106,7 @@
         "locator": "row 299 (fr_pa_chip_income_300fpl)",
         "versionSha256": "0c1e7c038638faf050219caa4045d43a36b107d686b71237d63647b7c0a17bca"
       },
-      "notes": "Workbook source file: pa-programs.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: pa-programs.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Subsidized CHIP up to 314% FPL; Full-Cost CHIP above 314% with no income limit. Quote: \"CHIP provides subsidized coverage (known as Low-Cost CHIP) to children in families whose income is greater than 208% FPL and at or under 314% FPL.\" (https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/chip/eligibility-and-benefits/documents/chip-enrollment-and-benefits-handbook.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "fr_ga_chip_income_247fpl",
@@ -143,8 +148,12 @@
       ],
       "source": {
         "citation": "O.C.G.A. Sec. 49-4-153; 42 CFR Sec. 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "|Georgia |205% |149% |133% |247% |220% |N/A |28%($) |No |",
+        "snippetHash": "5784e28ad29c9616fbfceedaa1baa96f8b3b7e75a30a268ff730900756efa73d",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -194,8 +203,12 @@
       ],
       "source": {
         "citation": "RCW Sec. 74.09.470; 42 CFR Sec. 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "|Washington |210% |210% |210% |312% |193% |N/A |33%($) |133% |",
+        "snippetHash": "b073d7780b7d58394d8b841132221f5a0ff5c6c0984a65a523e4114d17350adc",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -245,8 +258,12 @@
       ],
       "source": {
         "citation": "C.R.S. Sec. 25.5-8-102; 42 CFR Sec. 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "|Colorado |142% |142% |142% |260% |195% |260% |68% |133% |",
+        "snippetHash": "a13a6a9033729cf17340f8a2f4e3f427145b3cc9d5d9cb8ce6f8483ae5d42364",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -296,8 +313,12 @@
       ],
       "source": {
         "citation": "N.J. Admin. Code Sec. 10:78-1.1; 42 CFR Sec. 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "NJ FamilyCare/Medicaid provides health care coverage to New Jersey children under age 19 whose family income is at or below 355% of the Federal Poverty Level.",
+        "snippetHash": "ab2a5488166752cbd96af1c4105b716ef4f69189c17effe0ab08930aa97bafec",
+        "url": "https://www.nj.gov/humanservices/dmahs/individuals-families/familycare/children/",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -347,8 +368,12 @@
       ],
       "source": {
         "citation": "16 Del. Admin. Code Sec. 14000; 42 CFR Sec. 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "|Delaware |212% |142% |133% |212% (1 up to 19) |212% |N/A |87% |133% |",
+        "snippetHash": "9ac9f17420e1123bd86c8e8713063983b342d1ab0c2b459f551d16b0fa0b41e4",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -398,8 +423,12 @@
       ],
       "source": {
         "citation": "M.G.L. c. 118E Sec. 9B; 42 CFR Sec. 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "|Massachusetts |200% |150% |150% |300% |200% |N/A |133% |133% 7 |",
+        "snippetHash": "352f715c237bd4b69d71733f6cd952c0122ed8a3137fcfd43fa495a8bba85e5f",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -450,7 +479,8 @@
       "source": {
         "citation": "NCGS Sec. 108A-70.18; 42 CFR Sec. 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -458,7 +488,7 @@
         "locator": "row 551 (fr_nc_chip_income_210fpl)",
         "versionSha256": "addee7869077cbfabea96dea0f39a9df0e1bed873e1604aeca93431a9f0fdf62"
       },
-      "notes": "North Carolina Health Choice (CHIP) covers children under 19 in households with income up to 210% of the Federal Poverty Level per the North Carolina CHIP State Plan. Administered by NC DHHS Division of Health Benefits. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 210 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+      "notes": "North Carolina Health Choice (CHIP) covers children under 19 in households with income up to 210% of the Federal Poverty Level per the North Carolina CHIP State Plan. Administered by NC DHHS Division of Health Benefits. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 210 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: No separate CHIP; children covered in Medicaid at 211% FPL (all ages). Quote: \"|North Carolina |211% |211% |211% |N/A |196% |N/A |36%($) |133% |\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
     },
     {
       "id": "fr_tn_chip_income_250fpl",
@@ -500,8 +530,12 @@
       ],
       "source": {
         "citation": "T.C.A. Sec. 71-3-154; 42 CFR Sec. 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "|Tennessee |195% |142% |133% |250% |195% |N/A |84%($) |No |",
+        "snippetHash": "da4d524c843bdf644e75308f9a14371279362bc7d25e2b6ca2cba9eccd7e1991",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -552,7 +586,8 @@
       "source": {
         "citation": "A.R.S. Sec. 36-2901; 42 CFR Sec. 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.azahcccs.gov/shared/Downloads/News/2024/FactSheet_KidsCareExpansion_ParentsAsPaidCaregivers.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -560,7 +595,7 @@
         "locator": "row 553 (fr_az_chip_income_200fpl)",
         "versionSha256": "0832600f2ce1bcadf9bcb01a10603125b03d982b69872aa22466e53a92111ba0"
       },
-      "notes": "Arizona KidsCare (CHIP) covers children under 19 in households with income up to 200% of the Federal Poverty Level - equal to the federal floor (42 CFR Sec. 457.310). KidsCare was suspended 2010-2016 and reinstated at the federal floor via ACA. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+      "notes": "Arizona KidsCare (CHIP) covers children under 19 in households with income up to 200% of the Federal Poverty Level - equal to the federal floor (42 CFR Sec. 457.310). KidsCare was suspended 2010-2016 and reinstated at the federal floor via ACA. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 225% FPL (CMS approval Feb 16, 2024; enrollment from March 1, 2024). Quote: \"Arizona increased the KidsCare income eligibility limit to 225% of the federal poverty level (FPL), up from 200% FPL.\" (https://www.azahcccs.gov/shared/Downloads/News/2024/FactSheet_KidsCareExpansion_ParentsAsPaidCaregivers.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.program_parameters.chip.income_limit_fpl_pct.pct.us",
@@ -576,8 +611,12 @@
       "value": 200,
       "source": {
         "citation": "42 U.S.C. Sec. 1397bb(b)(1)(B)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The term \"low-income child\" means a child whose family income is at or below 200 percent of the poverty line for a family of the size involved.",
+        "snippetHash": "80e641959e3d3266e16589c54c3bc658be7269097642c78c90ba77aa5cb975eb",
+        "url": "https://uscode.house.gov/us/usc/t42/s1397jj",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
@@ -626,8 +665,12 @@
       "value": 200,
       "source": {
         "citation": "42 U.S.C. Sec. 1397bb; 42 CFR Sec. 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The term \"low-income child\" means a child whose family income is at or below 200 percent of the poverty line for a family of the size involved.",
+        "snippetHash": "80e641959e3d3266e16589c54c3bc658be7269097642c78c90ba77aa5cb975eb",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXXI-sec1397jj.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
@@ -651,8 +694,12 @@
       "value": 200,
       "source": {
         "citation": "42 CFR Sec. 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B) (federal floor)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "A targeted low-income child: (i) Has a household income, as determined in accordance with Sec. 457.315 of this subpart, at or below 200 percent of the Federal poverty level for a family of the size involved;",
+        "snippetHash": "30f4993fc3f9f956f03010762915731d9cc1d2662271751b8b512d385f4cccfa",
+        "url": "https://www.ecfr.gov/current/title-42/section-457.310",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CHIP Income Limits",
@@ -676,8 +723,12 @@
       "value": 212,
       "source": {
         "citation": "Delaware Healthy Children Program - DMMA Admin Notice A-03-2025 (212% FPL eff. Jan 2025)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Children in DHCP must have income at or below 212% of poverty.",
+        "snippetHash": "9f94ccab014827a05650d7e5a6a5c543b802a132c6619f3a03033a3b09675729",
+        "url": "https://dhss.delaware.gov/dmma/files/an_202503.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CHIP Income Limits",
@@ -701,8 +752,12 @@
       "value": 200,
       "source": {
         "citation": "Utah CHIP State Plan - Utah CHIP Manual Table I (200% FPL statutory base; 205% with income disregard)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Utah | 139% | 139% | 133% | 200% | 139% | N/A | 36%($) | 133%",
+        "snippetHash": "b3233af7586314aaf72113d5eb54fed41f6303ed87028271001d98c3caf2126c",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CHIP Income Limits",
@@ -726,8 +781,12 @@
       "value": 205,
       "source": {
         "citation": "Virginia FAMIS (CHIP) - CoverVA DMAS eligibility standards (205% FPL eff. 2025) - Va. Code Sec. 32.1-351",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Household income must be below 148% of the federal poverty limit (FPL) for the child to be eligible for Medicaid and below 205% FPL to be eligible for FAMIS.",
+        "snippetHash": "8c903de6174da809438ca402d946f5a34bae2b3b76bfb67e5f71cb004d043406",
+        "url": "https://coverva.dmas.virginia.gov/media/205nhcql/fact-sheet-medicaid-and-famis-for-children-021226-1.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CHIP Income Limits",
@@ -751,8 +810,12 @@
       "value": 255,
       "source": {
         "citation": "Indiana Hoosier Healthwise CHIP - FSSA Child Income Chart (255% FPL eff. 2025) - Ind. Code Sec. 12-15",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Children with household incomes of 255% of the Federal Poverty Level or less should apply through the state of Indiana",
+        "snippetHash": "ef25b87f3a367c255c88f17f9c122c2a4b21cc6724beb6367fca3aaabd0fe0a0",
+        "url": "https://www.in.gov/healthcarereform/child-income-chart/",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CHIP Income Limits",
@@ -776,8 +839,12 @@
       "value": 355,
       "source": {
         "citation": "New Jersey FamilyCare - Income Eligibility Standards eff. Jan 1 2025 (355% FPL) - N.J.S.A. 30:4J-8",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "NJ FamilyCare /Medicaid provides health care coverage to New Jersey children under age 19 whose family income is at or below 355% of the Federal Poverty Level.",
+        "snippetHash": "6490582777c13454c23a96ab066921a777d05866f0e066eaff938e5e58e619d5",
+        "url": "https://www.nj.gov/humanservices/dmahs/individuals-families/familycare/children/",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CHIP Income Limits",
@@ -802,7 +869,8 @@
       "source": {
         "citation": "New York Child Health Plus - NYS DOH eligibility standards (405% FPL eff. 2025) - N.Y. Soc. Serv. Law Sec. 369-ee",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.health.ny.gov/health_care/child_health_plus/eligibility_and_cost"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CHIP Income Limits",
@@ -810,7 +878,7 @@
         "locator": "row 8, column fplPercent",
         "versionSha256": "f9ad8d608ad55575ae9f30c950ffedf1a56dd3d4fed8d755a97686140ae09c13"
       },
-      "notes": "Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 400% FPL subsidy limit (405% only with the 5-point MAGI disregard). Quote: \"If the family's income is more than 4 times the poverty level, they pay the full monthly premium charged by the health plan.\" (https://www.health.ny.gov/health_care/child_health_plus/eligibility_and_cost). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.chip_income_limit.fpl_pct.mi",
@@ -827,7 +895,8 @@
       "source": {
         "citation": "Michigan MIChild CHIP - MDHHS guidelines (217% FPL eff. 2025) - Mich. Comp. Laws Sec. 400.105d",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-Levels-as-a-Percentage-of-the-Federal-Poverty-Level-for-Children-and-Pregnant-Women-by-State-2025.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CHIP Income Limits",
@@ -835,7 +904,7 @@
         "locator": "row 9, column fplPercent",
         "versionSha256": "a01b5ec448d50ebcd6b8da0df02caca032a16c9480d8526365eb6cdd5205df66"
       },
-      "notes": "Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 212% FPL CHIP-funded Medicaid upper limit (217% only with the 5-point MAGI disregard). Quote: \"Michigan 195 195-212 160 143-212 160 109-212 - 195 195\" (https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-Levels-as-a-Percentage-of-the-Federal-Poverty-Level-for-Children-and-Pregnant-Women-by-State-2025.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.chip_income_limit.fpl_pct.md",
@@ -851,8 +920,12 @@
       "value": 322,
       "source": {
         "citation": "Maryland MCHP/CHIP - MACPAC Exhibit 35 (322% FPL eff. 2025); MD Code Health-Gen. Sec. 15-103",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "MCHP, 265 - 322% FPL (was called premium)",
+        "snippetHash": "9d13d95a50bf476e8d431f98578447d506e81739e6cac0943174fc2db05f7441",
+        "url": "http://health.maryland.gov/mmcp/Coverage%20Groups/coverage-group-quick-reference-guide.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CHIP Income Limits",
@@ -877,7 +950,8 @@
       "source": {
         "citation": "New Mexico Centennial Care CHIP - HCA Eligibility Pamphlet eff. Jul 1 2025 (240% FPL)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.hca.nm.gov/sites/default/files/wp/MAD-222-Final-2026.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CHIP Income Limits",
@@ -885,7 +959,7 @@
         "locator": "row 11, column fplPercent",
         "versionSha256": "21689bd11df1174f6f7cef2025cf7f81c26a91e5cc3e29a3aae015c6bf9b4501"
       },
-      "notes": "Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 300% FPL for children 0-5; 240% FPL for children 6-18. Quote: \"Categories 420, 421 - Children's Health Insurance Program (CHIP) ... Income must be under the following FPL: o 420 Children 0 - 5, 240% - 300% o 421 Children 6 - 18, 190% - 240%\" (https://www.hca.nm.gov/sites/default/files/wp/MAD-222-Final-2026.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.chip_income_limit.fpl_pct.dc",
@@ -902,7 +976,8 @@
       "source": {
         "citation": "DC Healthy Families CHIP - MACPAC Exhibit 35 (323% FPL eff. 2025); D.C. Code Sec. 4-1341.01",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-Levels-as-a-Percentage-of-the-Federal-Poverty-Level-for-Children-and-Pregnant-Women-by-State-2025.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CHIP Income Limits",
@@ -910,7 +985,7 @@
         "locator": "row 12, column fplPercent",
         "versionSha256": "0912fe82016f8e602971b4f08b58b0a26e292a2094a669cece8d42dbece5b9a9"
       },
-      "notes": "Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 319% FPL (324% with the 5-point MAGI disregard). Quote: \"District of Columbia 319 206-319 319 146-319 319 112-319 - 319 319\" (https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-Levels-as-a-Percentage-of-the-Federal-Poverty-Level-for-Children-and-Pregnant-Women-by-State-2025.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.chip_income_limit.fpl_pct.ca",
@@ -926,8 +1001,12 @@
       "value": 322,
       "source": {
         "citation": "California C-CHIP - DHCS FPL Letter 25-01 (322% FPL for C-CHIP counties) - Cal. Welf. & Inst. Code Sec. 14005.26",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "C-CHIP ... with a MAGI above 266%, up to and including 322% FPL",
+        "snippetHash": "f678483af9af2efbaaa26a1927f7e21617e6315df04848084f126e8e84e809ad",
+        "url": "https://www.dhcs.ca.gov/services/HACCP/Documents/Program-Income-Eligibility-Comparison2025.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CHIP Income Limits",
@@ -952,7 +1031,8 @@
       "source": {
         "citation": "Pennsylvania CHIP - DHS CHIP Income Guidelines eff. Mar 1 2025 (319% FPL) - 55 Pa. Code Sec. 3041.11",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-Levels-as-a-Percentage-of-the-Federal-Poverty-Level-for-Children-and-Pregnant-Women-by-State-2025.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CHIP Income Limits",
@@ -960,7 +1040,7 @@
         "locator": "row 14, column fplPercent",
         "versionSha256": "972f77a13e5e5b8e92bea17a9010edd7e4a01ca4aa542df82ea58c23cea8a0c0"
       },
-      "notes": "Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 314% FPL separate CHIP upper limit (319% only with the 5-point MAGI disregard). Quote: \"Pennsylvania 215 - 157 - 133 119-133 314 - 215\" (https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-Levels-as-a-Percentage-of-the-Federal-Poverty-Level-for-Children-and-Pregnant-Women-by-State-2025.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.chip_income_limit.fpl_pct.phl",
@@ -977,7 +1057,8 @@
       "source": {
         "citation": "Pennsylvania CHIP - DHS CHIP Income Guidelines eff. Mar 1 2025 (319% FPL, applies statewide including Philadelphia)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-Levels-as-a-Percentage-of-the-Federal-Poverty-Level-for-Children-and-Pregnant-Women-by-State-2025.pdf"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CHIP Income Limits",
@@ -985,7 +1066,7 @@
         "locator": "row 15, column fplPercent",
         "versionSha256": "20db2943443c19e39161cd61164cd7558f7854d7edcf04995c43e6337f3e0a35"
       },
-      "notes": "notes: Philadelphia (PHL) uses Pennsylvania statewide CHIP limit (319% FPL, Mar 2025). Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "notes: Philadelphia (PHL) uses Pennsylvania statewide CHIP limit (319% FPL, Mar 2025). Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 314% FPL separate CHIP upper limit (319% only with the 5-point MAGI disregard). Quote: \"Pennsylvania 215 - 157 - 133 119-133 314 - 215\" (https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-Levels-as-a-Percentage-of-the-Federal-Poverty-Level-for-Children-and-Pregnant-Women-by-State-2025.pdf). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.case_deadlines.chip.determinationdays.us",
@@ -1002,7 +1083,8 @@
       "source": {
         "citation": "42 CFR Sec. 457.340",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-42/section-457.340"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
@@ -1010,7 +1092,7 @@
         "locator": "row 10, column determinationDays",
         "versionSha256": "25ad133565d036ad9af68ac6a7017f5da6c847b97e31c233cd87d179738685b9"
       },
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"The terms in Sec. 435.912 of this chapter, exclusive of Sec. 435.912(e)(3), apply equally to CHIP ...\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
     },
     {
       "id": "workbook.case_deadlines.chip.renewalperioddays.us",
@@ -1027,7 +1109,8 @@
       "source": {
         "citation": "42 CFR Sec. 457.343",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-42/section-457.343"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
@@ -1035,7 +1118,7 @@
         "locator": "row 10, column renewalPeriodDays",
         "versionSha256": "25ad133565d036ad9af68ac6a7017f5da6c847b97e31c233cd87d179738685b9"
       },
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"The renewal procedures described in Sec. 435.916 of this chapter apply equally to the State in administering a separate CHIP ...\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
     },
     {
       "id": "workbook.case_deadlines.chip.certificationperiodmonths.us",
@@ -1052,7 +1135,8 @@
       "source": {
         "citation": "42 CFR Sec. 457.343",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-42/section-457.343"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
@@ -1060,7 +1144,7 @@
         "locator": "row 10, column certificationPeriodMonths",
         "versionSha256": "25ad133565d036ad9af68ac6a7017f5da6c847b97e31c233cd87d179738685b9"
       },
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"The renewal procedures described in Sec. 435.916 of this chapter apply equally to the State in administering a separate CHIP ...\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
     },
     {
       "id": "workbook.case_deadlines.chip.changereportingdays.us",
@@ -1077,7 +1161,8 @@
       "source": {
         "citation": "42 CFR Sec. 457.343",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.ecfr.gov/current/title-42/section-435.916"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
@@ -1085,7 +1170,7 @@
         "locator": "row 10, column changeReportingDays",
         "versionSha256": "25ad133565d036ad9af68ac6a7017f5da6c847b97e31c233cd87d179738685b9"
       },
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No fixed day count; \"timely and accurate reports\". Quote: \"The agency must have procedures designed to ensure that beneficiaries make timely and accurate reports of any change in circumstances that may affect their eligibility ...\" (https://www.ecfr.gov/current/title-42/section-435.916). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.case_deadlines.chip.hearingrequestdays.us",
@@ -1140,7 +1225,7 @@
         "locator": "row 65 (param-64-us-chip-child-magi-limit-bps)",
         "versionSha256": "6a648446169bfe10d795d16a8f56424332fd800226360a1d79fe9e2927efcbe0"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-D/part-457/subpart-A/section-457.10."
     },
     {
       "id": "register.chip_child_magi_limit_bps.default.us",
@@ -1170,7 +1255,7 @@
         "locator": "row 68 (param-67-us-chip-child-magi-limit-bps)",
         "versionSha256": "e93f37ec68207260b226e7a07eae01455a555eeda6b1ae29df21b82857a1b7d2"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-D/part-457/subpart-A/section-457.10."
     },
     {
       "id": "register.chip_child_magi_limit_bps.default.pa",
@@ -1200,7 +1285,7 @@
         "locator": "row 72 (param-71-pa-chip-child-magi-limit-bps)",
         "versionSha256": "41875c0f56c15ca211427b77d6213b79b2f316acabb073a46f93447d47ff865c"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/chip/chip-resources/documents/2022-chip-annual-report-pa-general-assembly.pdf."
     },
     {
       "id": "register.chip_child_magi_limit_bps.default.pa",
@@ -1230,7 +1315,7 @@
         "locator": "row 75 (param-74-pa-chip-child-magi-limit-bps)",
         "versionSha256": "9364d681c4f71c7486d0f42c427d8e99bcedc80717e5d021c991bf55920eff06"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/chip/chip-resources/documents/2022-chip-annual-report-pa-general-assembly.pdf."
     },
     {
       "id": "register.chip_child_magi_limit_bps.default.ny",
@@ -1260,7 +1345,7 @@
         "locator": "row 80 (param-79-ny-chip-child-magi-limit-bps)",
         "versionSha256": "afc908add06a3f467aa3e0cb01a182b65b8d1684ec66ee5fa5d44225d7c10359"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dfs.ny.gov/consumers/health_insurance/faqs_Age29_make_option."
     },
     {
       "id": "register.chip_child_magi_limit_bps.default.ny",
@@ -1290,7 +1375,7 @@
         "locator": "row 81 (param-80-ny-chip-child-magi-limit-bps)",
         "versionSha256": "940d7b04199fbf8a0375f6b015a69b9f3c6d3d2afe48f1022408ffddaa83ba53"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dfs.ny.gov/consumers/health_insurance/faqs_Age29_make_option."
     },
     {
       "id": "register.chip_child_magi_limit_bps.default.ca",
@@ -1320,7 +1405,7 @@
         "locator": "row 88 (param-87-ca-chip-child-magi-limit-bps)",
         "versionSha256": "dbd8b0e3025bf861f58d74c8f3bef22cc7aec2aaa2fc7119d370f246e20526ad"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dhcs.ca.gov/services/HACCP/Documents/Program-Income-Eligibility-Comparison2025.pdf."
     },
     {
       "id": "register.chip_child_magi_limit_bps.default.ca",
@@ -1350,7 +1435,7 @@
         "locator": "row 89 (param-88-ca-chip-child-magi-limit-bps)",
         "versionSha256": "4a8d1086d1243c292ceb684e31f0926a0d88e23a3f0a194f5388d75f08bbdaf4"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dhcs.ca.gov/services/HACCP/Documents/Program-Income-Eligibility-Comparison2025.pdf."
     },
     {
       "id": "register.chip_child_magi_limit_bps.default.dc",
@@ -1380,7 +1465,7 @@
         "locator": "row 108 (param-107-dc-chip-child-magi-limit-bps)",
         "versionSha256": "b9e76a282d699434c0be901ed82626b66d79eb14c87420f47546e2f2772e8486"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://dhcf.dc.gov/service/infants-children-0-20."
     },
     {
       "id": "register.chip_child_magi_limit_bps.default.dc",
@@ -1410,7 +1495,7 @@
         "locator": "row 111 (param-110-dc-chip-child-magi-limit-bps)",
         "versionSha256": "68fed936dee5e366398afbe80170b76c51b20631da56d5444e4a0d0687801b82"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://dhcf.dc.gov/service/infants-children-0-20."
     },
     {
       "id": "register.chip_child_magi_limit_bps.default.nm",
@@ -1440,7 +1525,7 @@
         "locator": "row 119 (param-118-nm-chip-child-magi-limit-bps)",
         "versionSha256": "e4e53cd5c4260e5184edd87776feee8a6fc050f6866d1aea000b85a4a8eac1b8"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.hca.nm.gov/wp-content/uploads/26-0010-CHIP_-Pending-SPAs-Webpage-Materials.pdf."
     },
     {
       "id": "register.chip_child_magi_limit_bps.default.nm",
@@ -1470,7 +1555,7 @@
         "locator": "row 120 (param-119-nm-chip-child-magi-limit-bps)",
         "versionSha256": "e10dae2ec45c585ccca1f2413d5935e37f92fca02d250de82cbd28aac2b69a49"
       },
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.hca.nm.gov/wp-content/uploads/26-0010-CHIP_-Pending-SPAs-Webpage-Materials.pdf."
     },
     {
       "id": "drive.fact_register.medicaid_and_chip_income_eligibility_levels_children_and_pregnant_wome.al",
@@ -1487,8 +1572,12 @@
       "value": "Medicaid children 0-1: 141%; 1-5: 141%; 6-18: 141%; separate CHIP children: 312%; pregnant women Medicaid: 141%; pregnant women CHIP: N/A; parents and caretakers: 13%; expansion adults: No",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Alabama | 141% | 141% | 141% | 312% | 141% | N/A | 13% | No",
+        "snippetHash": "a990f0d66a5b82c4e0dadf12fd827b8f7215debf3cdebd3afa3b409efac942f2",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -1513,8 +1602,12 @@
       "value": "Medicaid children 0-1: 203%; 1-5: 203%; 6-18: 203%; separate CHIP children: N/A; pregnant women Medicaid: 200%; pregnant women CHIP: N/A; parents and caretakers: 130%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Alaska | 203% | 203% | 203% | N/A | 200% | N/A | 130%($) | 133%",
+        "snippetHash": "173e535f5bafa6e56c2f31e2e5a043ae1e9ed32464b5fe5071287b71f74a8f2b",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -1539,8 +1632,12 @@
       "value": "Medicaid children 0-1: 147%; 1-5: 141%; 6-18: 133%; separate CHIP children: 200%; pregnant women Medicaid: 156%; pregnant women CHIP: N/A; parents and caretakers: 106%; expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Arizona | 147% | 141% | 133% | 200% | 156% | N/A | 106% | 133%",
+        "snippetHash": "782da22b1fec3efb2e94795b3b9a4ff7f9169a34d0bb7b3d61cee757292dd836",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -1565,8 +1662,12 @@
       "value": "Medicaid children 0-1: 142%; 1-5: 142%; 6-18: 142%; separate CHIP children: 211%; pregnant women Medicaid: 209%; pregnant women CHIP: N/A; parents and caretakers: 13%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Arkansas | 142% | 142% | 142% | 211% | 209% | N/A | 13%($) | 133%",
+        "snippetHash": "1824f003248cabd5eb4bc764f6c596951619c7a0023111e3134f307995578665",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -1591,8 +1692,12 @@
       "value": "Medicaid children 0-1: 261%; 1-5: 261%; 6-18: 261%; separate CHIP children: See note; pregnant women Medicaid: 208%; pregnant women CHIP: N/A; parents and caretakers: 109%; expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "California | 261% | 261% | 261% | See note 6 | 208% | N/A | 109% | 133%",
+        "snippetHash": "c61c18cece8a90543c10c4416d7cf721714aa058e64418016c1729bf3ab71500",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -1617,8 +1722,12 @@
       "value": "Medicaid children 0-1: 142%; 1-5: 142%; 6-18: 142%; separate CHIP children: 260%; pregnant women Medicaid: 195%; pregnant women CHIP: 260%; parents and caretakers: 68%; expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Colorado | 142% | 142% | 142% | 260% | 195% | 260% | 68% | 133%",
+        "snippetHash": "154c0923b4ab56cdd0f2f687cafb4a1761a95b1f6e59af73f260e9f692d95360",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -1643,8 +1752,12 @@
       "value": "Medicaid children 0-1: 196%; 1-5: 196%; 6-18: 196%; separate CHIP children: 318%; pregnant women Medicaid: 258%; pregnant women CHIP: N/A; parents and caretakers: 155%; expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Connecticut | 196% | 196% | 196% | 318% | 258% | N/A | 155% | 133%",
+        "snippetHash": "e98ddafe1024c7c61f1b1b5dd3d256107e8832303208cec2273b0996e5017d88",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -1669,8 +1782,12 @@
       "value": "Medicaid children 0-1: 212%; 1-5: 142%; 6-18: 133%; separate CHIP children: 212% (1 up to 19); pregnant women Medicaid: 212%; pregnant women CHIP: N/A; parents and caretakers: 87%; expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Delaware | 212% | 142% | 133% | 212% (1 up to 19) | 212% | N/A | 87% | 133%",
+        "snippetHash": "98be8a433e7d009b33a7993f9e73eef66647014debb027ffb572fee9b38fd9d0",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -1695,8 +1812,12 @@
       "value": "Medicaid children 0-1: 319%; 1-5: 319%; 6-18: 319%; separate CHIP children: N/A; pregnant women Medicaid: 319%; pregnant women CHIP: N/A; parents and caretakers: 216%; expansion adults: 210%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "District of Columbia | 319% | 319% | 319% | N/A | 319% | N/A | 216% | 210% 7",
+        "snippetHash": "7fd0f1259f283e031a2668a071af23e4dcf1eb68efd893afe1cb3e4f59275247",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -1721,8 +1842,12 @@
       "value": "Medicaid children 0-1: 206%; 1-5: 140%; 6-18: 133%; separate CHIP children: 210% (1 up to 19); pregnant women Medicaid: 191%; pregnant women CHIP: N/A; parents and caretakers: 24%($); expansion adults: No",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Florida | 206% | 140% | 133% | 210% (1 up to 19) | 191% | N/A | 24%($) | No 8",
+        "snippetHash": "c1ebe6e23caa94664c445ab0a24c9eb47c6a6787af195b8d69288a4b3de39839",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -1747,8 +1872,12 @@
       "value": "Medicaid children 0-1: 205%; 1-5: 149%; 6-18: 133%; separate CHIP children: 247%; pregnant women Medicaid: 220%; pregnant women CHIP: N/A; parents and caretakers: 28%($); expansion adults: No",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Georgia | 205% | 149% | 133% | 247% | 220% | N/A | 28%($) | No",
+        "snippetHash": "7754083e60861885963b4bd944bd9eadf9e16d04ea8447a98e67f780c8115cd2",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -1773,8 +1902,12 @@
       "value": "Medicaid children 0-1: 308%; 1-5: 308%; 6-18: 308%; separate CHIP children: N/A; pregnant women Medicaid: 191%; pregnant women CHIP: N/A; parents and caretakers: 105%; expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Hawaii | 308% | 308% | 308% | N/A | 191% | N/A | 105% | 133%",
+        "snippetHash": "2248cd3e841a42a390735619b3510981b0cadcd7600bb54b4c7363b071d5687a",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -1799,8 +1932,12 @@
       "value": "Medicaid children 0-1: 142%; 1-5: 142%; 6-18: 133%; separate CHIP children: 185%; pregnant women Medicaid: 133%; pregnant women CHIP: N/A; parents and caretakers: 19%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Idaho | 142% | 142% | 133% | 185% | 133% | N/A | 19%($) | 133%",
+        "snippetHash": "6bc15362d8d061b62a255d169177a37175b3b000c86a8f58a44c438fbbd45cce",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -1825,8 +1962,12 @@
       "value": "Medicaid children 0-1: 313%; 1-5: 313%; 6-18: 313%; separate CHIP children: N/A; pregnant women Medicaid: 208%; pregnant women CHIP: N/A; parents and caretakers: 133%; expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Illinois | 313% | 313% | 313% | N/A | 208% | N/A | 133% | 133%",
+        "snippetHash": "8f339dc2ca688a3cb7052232112e8b23edafd912398e2cef26e1c0174e430f71",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -1851,8 +1992,12 @@
       "value": "Medicaid children 0-1: 208%; 1-5: 158%; 6-18: 158%; separate CHIP children: 250%; pregnant women Medicaid: 208%; pregnant women CHIP: N/A; parents and caretakers: 15%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Indiana | 208% | 158% | 158% | 250% | 208% | N/A | 15%($) | 133%",
+        "snippetHash": "59be248106b3767692393bfc8b46df348dc092ec92d276e192af574a093a401f",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -1877,8 +2022,12 @@
       "value": "Medicaid children 0-1: 375%; 1-5: 167%; 6-18: 167%; separate CHIP children: 302% (1 up to 19); pregnant women Medicaid: 375%; pregnant women CHIP: N/A; parents and caretakers: 44%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Iowa | 375% | 167% | 167% | 302% (1 up to 19) | 375% | N/A | 44%($) | 133%",
+        "snippetHash": "05fdc82562fa8822fd3f4fe968c4a1cf9a66b22c618f3d29d31ba568745eaf83",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -1903,8 +2052,12 @@
       "value": "Medicaid children 0-1: 166%; 1-5: 149%; 6-18: 133%; separate CHIP children: 250%; pregnant women Medicaid: 166%; pregnant women CHIP: N/A; parents and caretakers: 33%; expansion adults: No",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Kansas | 166% | 149% | 133% | 250% | 166% | N/A | 33% | No",
+        "snippetHash": "ba997da06070939e9a3fe2d7253b566be2ddc06eaf8efa83532e53f7b96ddf35",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -1929,8 +2082,12 @@
       "value": "Medicaid children 0-1: 213%; 1-5: 213%; 6-18: 213%; separate CHIP children: N/A; pregnant women Medicaid: 195%; pregnant women CHIP: 213%; parents and caretakers: 19%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Kentucky | 213% | 213% | 213% | N/A | 195% | 213% | 19%($) | 133%",
+        "snippetHash": "af4a565e9dbd5cb6717157765ad72073db30af7897d640795ca57b59ab534290",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -1955,8 +2112,12 @@
       "value": "Medicaid children 0-1: 212%; 1-5: 212%; 6-18: 212%; separate CHIP children: 250%; pregnant women Medicaid: 133%; pregnant women CHIP: N/A; parents and caretakers: 19%; expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Louisiana | 212% | 212% | 212% | 250% | 133% | N/A | 19% | 133%",
+        "snippetHash": "9fc9cf4654b70afd1f074e8b6a593716facbecbe152f0b5169bf6510a8cb138c",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -1981,8 +2142,12 @@
       "value": "Medicaid children 0-1: 300%; 1-5: 300%; 6-18: 300%; separate CHIP children: N/A; pregnant women Medicaid: 209%; pregnant women CHIP: N/A; parents and caretakers: 100%; expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Maine | 300% | 300% | 300% | N/A | 209% | N/A | 100% | 133% 7",
+        "snippetHash": "dce169b0bd2991ce50c36be07c3b876909a35ae46b7990bfc2c739e3b571fd42",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2007,8 +2172,12 @@
       "value": "Medicaid children 0-1: 317%; 1-5: 317%; 6-18: 317%; separate CHIP children: N/A; pregnant women Medicaid: 259%; pregnant women CHIP: N/A; parents and caretakers: 123%; expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Maryland | 317% | 317% | 317% | N/A | 259% | N/A | 123% | 133%",
+        "snippetHash": "86a98717d84de51ac02a87fddcb142cf67f1b58e9bb117fd50c414bc8021bfff",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2033,8 +2202,12 @@
       "value": "Medicaid children 0-1: 200%; 1-5: 150%; 6-18: 150%; separate CHIP children: 300%; pregnant women Medicaid: 200%; pregnant women CHIP: N/A; parents and caretakers: 133%; expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Massachusetts | 200% | 150% | 150% | 300% | 200% | N/A | 133% | 133% 7",
+        "snippetHash": "14d43736e4bd831406952ef5f3d9b01c9ea83a4dad6ccd6239dfdd0483d2552f",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2059,8 +2232,12 @@
       "value": "Medicaid children 0-1: 212%; 1-5: 212%; 6-18: 212%; separate CHIP children: N/A; pregnant women Medicaid: 195%; pregnant women CHIP: N/A; parents and caretakers: 54%; expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Michigan | 212% | 212% | 212% | N/A | 195% | N/A | 54% | 133%",
+        "snippetHash": "64c852979b1edcb0926d05cbd8f0a94388ea26399452e454775024b40952dfe2",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2085,8 +2262,12 @@
       "value": "Medicaid children 0-1: 283%; 1-5: 275%; 6-18: 275%; separate CHIP children: N/A; pregnant women Medicaid: 278%; pregnant women CHIP: N/A; parents and caretakers: 133%; expansion adults: 200% (BHP above 133%)",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | Minnesota | 283% 10 | 275% | 275% | N/A | 278% | N/A | 133% | 200% 11 |",
+        "snippetHash": "e92a2cc065efaae097f9ba138412a280e8815b35f3015a3388e2dcaf317d62a2",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2111,8 +2292,12 @@
       "value": "Medicaid children 0-1: 194%; 1-5: 143%; 6-18: 133%; separate CHIP children: 209%; pregnant women Medicaid: 194%; pregnant women CHIP: N/A; parents and caretakers: 19%($); expansion adults: No",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | Mississippi | 194% | 143% | 133% | 209% | 194% | N/A | 19%($) | No |",
+        "snippetHash": "13efc1f0ffdcf5b05f3bee743bd1498dd2c3e2a0c91b4ce424990d006b249b5d",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2137,8 +2322,12 @@
       "value": "Medicaid children 0-1: 196%; 1-5: 150%; 6-18: 150%; separate CHIP children: 300%; pregnant women Medicaid: 196%; pregnant women CHIP: 300%; parents and caretakers: 15%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | Missouri | 196% | 150% | 150% | 300% | 196% | 300% | 15%($) | 133% |",
+        "snippetHash": "154080e0fb79dba779f3a3d162111b7307240d1f0a7ebef851b28759cca7799f",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2163,8 +2352,12 @@
       "value": "Medicaid children 0-1: 143%; 1-5: 143%; 6-18: 143%; separate CHIP children: 261%; pregnant women Medicaid: 157%; pregnant women CHIP: N/A; parents and caretakers: 24%; expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | Montana | 143% | 143% | 143% | 261% | 157% | N/A | 24% | 133% |",
+        "snippetHash": "c48bfb384c80e47132df956ca55394517774707c19c9879a0889484fecb454da",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2189,8 +2382,12 @@
       "value": "Medicaid children 0-1: 213%; 1-5: 213%; 6-18: 213%; separate CHIP children: N/A; pregnant women Medicaid: 194%; pregnant women CHIP: N/A; parents and caretakers: 58%; expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | Nebraska | 213% | 213% | 213% | N/A | 194% | N/A | 58% | 133% |",
+        "snippetHash": "55a37327da9c76a34b44a608a716129d5730f97ca3f581ae5ad2d201b45e2630",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2215,8 +2412,12 @@
       "value": "Medicaid children 0-1: 160%; 1-5: 160%; 6-18: 133%; separate CHIP children: 200%; pregnant women Medicaid: 160%; pregnant women CHIP: N/A; parents and caretakers: 26%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | Nevada | 160% | 160% | 133% | 200% | 160% | N/A | 26%($) | 133% |",
+        "snippetHash": "b760e4c80adf770c1f2ee340e25825abd3fd161f7a951517e1cbb0b0777a45b9",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2241,8 +2442,12 @@
       "value": "Medicaid children 0-1: 318%; 1-5: 318%; 6-18: 318%; separate CHIP children: N/A; pregnant women Medicaid: 196%; pregnant women CHIP: N/A; parents and caretakers: 55%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | New Hampshire | 318% | 318% | 318% | N/A | 196% | N/A | 55%($) | 133% |",
+        "snippetHash": "d6263d5e2ffaed2adedf5869154509f02cb97379cd9797302c5ccced325806ea",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2267,8 +2472,12 @@
       "value": "Medicaid children 0-1: 194%; 1-5: 142%; 6-18: 142%; separate CHIP children: 350%; pregnant women Medicaid: 194%; pregnant women CHIP: 200%; parents and caretakers: 26%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | New Jersey | 194% | 142% | 142% | 350% | 194% | 200% | 26%($) | 133% |",
+        "snippetHash": "97ee17125c4e2bc0e0487ac8204522fc3053d4defa91585f5cff5bacf228f2f1",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2293,8 +2502,12 @@
       "value": "Medicaid children 0-1: 300%; 1-5: 300%; 6-18: 240%; separate CHIP children: N/A; pregnant women Medicaid: 250%; pregnant women CHIP: N/A; parents and caretakers: 37%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | New Mexico | 300% | 300% | 240% | N/A | 250% | N/A | 37%($) | 133% |",
+        "snippetHash": "2357e257f90d949f27647ea1a7f921d555758a4aecde6899792eaa644c0ea5ef",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2319,8 +2532,12 @@
       "value": "Medicaid children 0-1: 218%; 1-5: 149%; 6-18: 149%; separate CHIP children: 400%; pregnant women Medicaid: 218%; pregnant women CHIP: N/A; parents and caretakers: 133%; expansion adults: 200% (BHP above 133%)",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | New York | 218% | 149% | 149% | 400% | 218% | N/A | 133% | 200% 11 |",
+        "snippetHash": "a3624ef4546be1ebb9253980b3e7defc8650556e82d9d1cfed620f1a6f5eb7b3",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2345,8 +2562,12 @@
       "value": "Medicaid children 0-1: 211%; 1-5: 211%; 6-18: 211%; separate CHIP children: N/A; pregnant women Medicaid: 196%; pregnant women CHIP: N/A; parents and caretakers: 36%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | North Carolina | 211% | 211% | 211% | N/A | 196% | N/A | 36%($) | 133% |",
+        "snippetHash": "b82008c3519d5a83e4ea52d7cbaf5a791b91ec6a83c7c9cb36f6807b62dda718",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2371,8 +2592,12 @@
       "value": "Medicaid children 0-1: 170%; 1-5: 170%; 6-18: 170%; separate CHIP children: N/A; pregnant women Medicaid: 170%; pregnant women CHIP: N/A; parents and caretakers: 43%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | North Dakota | 170% | 170% | 170% | N/A | 170% | N/A | 43%($) | 133% |",
+        "snippetHash": "c1f4da4556d4b91d8a29108f235478433ff5befe0c5ac0079f106299dbaaaa49",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2397,8 +2622,12 @@
       "value": "Medicaid children 0-1: 206%; 1-5: 206%; 6-18: 206%; separate CHIP children: N/A; pregnant women Medicaid: 200%; pregnant women CHIP: N/A; parents and caretakers: 90%; expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | Ohio | 206% | 206% | 206% | N/A | 200% | N/A | 90% | 133% |",
+        "snippetHash": "30d7acbb0f2bbf956babcdf0963e92c5cf7f476e1bae5a5ac87aa29dace20b24",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2423,8 +2652,12 @@
       "value": "Medicaid children 0-1: 205%; 1-5: 205%; 6-18: 205%; separate CHIP children: N/A; pregnant women Medicaid: 205%; pregnant women CHIP: N/A; parents and caretakers: 33%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | Oklahoma | 205% | 205% | 205% | N/A | 205% | N/A | 33%($) | 133% 9 |",
+        "snippetHash": "ef874249e8f78371be955b6af5162127a4b9f8f8e5ea0bff519965caf4fddbba",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2449,8 +2682,12 @@
       "value": "Medicaid children 0-1: 185%; 1-5: 133%; 6-18: 133%; separate CHIP children: 300%; pregnant women Medicaid: 185%; pregnant women CHIP: N/A; parents and caretakers: 33%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | Oregon | 185% | 133% | 133% | 300% | 185% | N/A | 33%($) | 133% |",
+        "snippetHash": "a12eb200f0336435463f8f71fefeb59b77bcb00dfb09f3491cee7d134ea586f7",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2475,8 +2712,12 @@
       "value": "Medicaid children 0-1: 215%; 1-5: 157%; 6-18: 133%; separate CHIP children: 314%; pregnant women Medicaid: 215%; pregnant women CHIP: N/A; parents and caretakers: 33%; expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | Pennsylvania | 215% | 157% | 133% | 314% | 215% | N/A | 33% | 133% |",
+        "snippetHash": "17a27e2d40d5cefd1f2bc896d250302d999129d04674d823f82cc78916e89f0d",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2501,8 +2742,12 @@
       "value": "Medicaid children 0-1: 261%; 1-5: 261%; 6-18: 261%; separate CHIP children: N/A; pregnant women Medicaid: 190%; pregnant women CHIP: 253%; parents and caretakers: 116%; expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | Rhode Island | 261% | 261% | 261% | N/A | 190% | 253% | 116% | 133% |",
+        "snippetHash": "483b16635b5d69b29fcbd17a208403bb127f686180a3e74d4420af8c55419c4c",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2527,8 +2772,12 @@
       "value": "Medicaid children 0-1: 208%; 1-5: 208%; 6-18: 208%; separate CHIP children: N/A; pregnant women Medicaid: 194%; pregnant women CHIP: N/A; parents and caretakers: 62%; expansion adults: No",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | South Carolina | 208% | 208% | 208% | N/A | 194% | N/A | 62% | No 9 |",
+        "snippetHash": "c10ec34ea9610d062db8c2cde6fd8f01aaacfd8f7afd11007d157398704c8816",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2553,8 +2802,12 @@
       "value": "Medicaid children 0-1: 182%; 1-5: 182%; 6-18: 182%; separate CHIP children: 204%; pregnant women Medicaid: 133%; pregnant women CHIP: N/A; parents and caretakers: 46%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | South Dakota | 182% | 182% | 182% | 204% | 133% | N/A | 46%($) | 133% |",
+        "snippetHash": "c5de92d81662dfa51687a0839872d87a7f6b5c595edf7d27546263c90412a8d5",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2579,8 +2832,12 @@
       "value": "Medicaid children 0-1: 195%; 1-5: 142%; 6-18: 133%; separate CHIP children: 250%; pregnant women Medicaid: 195%; pregnant women CHIP: N/A; parents and caretakers: 84%($); expansion adults: No",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | Tennessee | 195% | 142% | 133% | 250% | 195% | N/A | 84%($) | No |",
+        "snippetHash": "ffbc5d68c43db14c40b10629d8614b35ee9c3b9d1287cac465dbd68624b08ccf",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2605,8 +2862,12 @@
       "value": "Medicaid children 0-1: 198%; 1-5: 144%; 6-18: 133%; separate CHIP children: 201%; pregnant women Medicaid: 198%; pregnant women CHIP: N/A; parents and caretakers: 12%($); expansion adults: No",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | Texas | 198% | 144% | 133% | 201% | 198% | N/A | 12%($) | No |",
+        "snippetHash": "624549673ef839ad417164f34dd44b0b8cfecf6bea2994d9a6f43bad80f90ee8",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2631,8 +2892,12 @@
       "value": "Medicaid children 0-1: 139%; 1-5: 139%; 6-18: 133%; separate CHIP children: 200%; pregnant women Medicaid: 139%; pregnant women CHIP: N/A; parents and caretakers: 36%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | Utah | 139% | 139% | 133% | 200% | 139% | N/A | 36%($) | 133% 9 |",
+        "snippetHash": "e332563079ba161aa795f772fa4d1b7091473d6de84782d879f36dfbfed4da54",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2657,8 +2922,12 @@
       "value": "Medicaid children 0-1: 312%; 1-5: 312%; 6-18: 312%; separate CHIP children: N/A; pregnant women Medicaid: 208%; pregnant women CHIP: N/A; parents and caretakers: 43%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | Vermont | 312% | 312% | 312% | N/A | 208% | N/A | 43%($) | 133% |",
+        "snippetHash": "48e9fae1c216cce8f664d51c58f7a205171165ecd0420b6bd6a388201666796f",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2683,8 +2952,12 @@
       "value": "Medicaid children 0-1: 143%; 1-5: 143%; 6-18: 143%; separate CHIP children: 200%; pregnant women Medicaid: 143%; pregnant women CHIP: 200%; parents and caretakers: 49%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | Virginia | 143% | 143% | 143% | 200% | 143% | 200% | 49%($) | 133% |",
+        "snippetHash": "24b42109366757241e537bf85433de58e2677883ef3010c0d95a65a945958d7d",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2709,8 +2982,12 @@
       "value": "Medicaid children 0-1: 210%; 1-5: 210%; 6-18: 210%; separate CHIP children: 312%; pregnant women Medicaid: 193%; pregnant women CHIP: N/A; parents and caretakers: 33%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | Washington | 210% | 210% | 210% | 312% | 193% | N/A | 33%($) | 133% |",
+        "snippetHash": "1ac406a67675c6f47144bbb443e37316dbd4f9970947c1092666ae7939e003fc",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2735,8 +3012,12 @@
       "value": "Medicaid children 0-1: 158%; 1-5: 141%; 6-18: 133%; separate CHIP children: 300%; pregnant women Medicaid: 185%; pregnant women CHIP: 300%; parents and caretakers: 16%($); expansion adults: 133%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | West Virginia | 158% | 141% | 133% | 300% | 185% | 300% | 16%($) | 133% |",
+        "snippetHash": "ba038a40b23b12824755d656e8d2fd66246457c1ae3d915e2f30d6a781daee6d",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2761,8 +3042,12 @@
       "value": "Medicaid children 0-1: 301%; 1-5: 186%; 6-18: 151%; separate CHIP children: 301% (1 up to 19); pregnant women Medicaid: 301%; pregnant women CHIP: N/A; parents and caretakers: 95%; expansion adults: No/95%",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | Wisconsin | 301% | 186% | 151% | 301% (1 up to19) | 301% | N/A | 95% 9 | No/95% 9 |",
+        "snippetHash": "5faca780f2901b45c14782e8dc746f4008570995481a8db7712b9ce63a89d91f",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2787,8 +3072,12 @@
       "value": "Medicaid children 0-1: 200%; 1-5: 200%; 6-18: 200%; separate CHIP children: N/A; pregnant women Medicaid: 154%; pregnant women CHIP: N/A; parents and caretakers: 45%($); expansion adults: No",
       "source": {
         "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | Wyoming | 200% | 200% | 200% | N/A | 154% | N/A | 45%($) | No |",
+        "snippetHash": "2996c6352de4f3f0d362fe99b0636dbf6177af31cbaf25cc7bc5c58ce76f44ff",
+        "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -2813,8 +3102,12 @@
       "value": 200,
       "source": {
         "citation": "CHIP State Plan Federal Requirements",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The term \"low-income child\" means a child whose family income is at or below 200 percent of the poverty line for a family of the size involved.",
+        "snippetHash": "80e641959e3d3266e16589c54c3bc658be7269097642c78c90ba77aa5cb975eb",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXXI-sec1397jj.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",

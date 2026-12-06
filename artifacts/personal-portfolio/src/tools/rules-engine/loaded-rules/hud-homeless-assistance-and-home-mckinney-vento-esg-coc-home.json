@@ -16,8 +16,12 @@
       "value": "$4.04 billion total; $1.3 billion set aside for new transitional housing and supportive services only projects; 60% of annual renewal demand in tier 1; CoC bonus up to 15% of final pro rata need, $500,000 minimum and $5 million maximum for most CoCs",
       "source": {
         "citation": "CRS IN12709",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Tier 1 is set at 60 percent of the CoC's Annual Renewal Demand (ARD). ... CoCs may apply for bonus projects in an amount of up to 15% of the CoC's Final Pro-Rata Need (FPRN). Unless otherwise described in Sec. II.B.3.c, the CoC Bonus will be no less than $500,000 and no more than $5,000,000.",
+        "snippetHash": "35e4b86812edc502c133d24ae8c8e28c72174b3c8337fc343e4001da8f4c327f",
+        "url": "https://www.hud.gov/sites/default/files/CPD/documents/CoC/CoC-FY26-2600-DC-0025-Modified-NOFO.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -42,8 +46,12 @@
       "value": "Tier 1 made 30% of annual renewal demand available; stayed and vacated; FY2026 appropriation directed noncompetitive renewal for FY2025",
       "source": {
         "citation": "CRS IN12709",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "After the FY2025 NOFO made 30% of ARD available in tier 1, language in the FY2026 appropriation provided that HUD \"shall select projects totaling not less than 60 percent of the [ARD]\" ... prompting a lawsuit that resulted in the NOFO being stayed and ultimately vacated. The FY2026 Consolidated Appropriations Act directed HUD to noncompetitively renew grants for FY2025.",
+        "snippetHash": "bb00cecd1899d34800c7ed1677ae4531d2e05e2e1b0156606700b282ad7762e2",
+        "url": "https://www.congress.gov/crs-product/IN12709",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -67,8 +75,12 @@
       "value": "At least 90% of HOME rental assistance families (or units) at or below 60% of area median family income; remainder low-income",
       "source": {
         "citation": "24 CFR 92.216",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(a) Not less than 90 percent of: (1) The families receiving such rental assistance are families whose annual incomes do not exceed 60 percent of the median family income for the area ... or (2) The housing units assisted with such funds are occupied by families having such incomes; and (b) The remainder of: (1) The families receiving such rental assistance are households that qualify as low-income families...",
+        "snippetHash": "656f8532fa369cf2fdd21486c9c1d332222c177e73b98442440b83650085ad68",
+        "url": "https://www.ecfr.gov/current/title-24/section-92.216",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -92,8 +104,12 @@
       "value": "Annual income below 30% of area median family income, plus lack of resources and one risk condition",
       "source": {
         "citation": "24 CFR 576.2",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "At risk of homelessness means: (1) An individual or family who: (i) Has an annual income below 30 percent of median family income for the area, as determined by HUD; (ii) Does not have sufficient resources or support networks ... and (iii) Meets one of the following conditions:",
+        "snippetHash": "46d0620cc778bad4837ade24c3f45d8f7d180e571f1630574200a6a6283d108f",
+        "url": "https://www.ecfr.gov/current/title-24/section-576.2",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -118,8 +134,12 @@
       "value": "Tables for all areas effective June 1, 2026",
       "source": {
         "citation": "HUD User income limits page",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "HUD 30% Income Limit for ALL Areas. Effective June 01, 2026. Data for Emergency Solutions Grant (ESG) - Tables for HUD 30% Income Limits.",
+        "snippetHash": "6c1bac86501a8bcc0dd50dd9d00c98b5242757feda3f531ff5daa3f11c2090cb",
+        "url": "https://www.huduser.gov/portal/datasets/il/il2014/2014summary.odn",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

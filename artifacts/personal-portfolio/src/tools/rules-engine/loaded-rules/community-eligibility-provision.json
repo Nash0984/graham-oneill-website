@@ -15,8 +15,12 @@
       "value": "25% as of April 1 of the prior school year (group average at least 25%)",
       "source": {
         "citation": "7 CFR 245.9(f)(3)(i)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(i) Minimum identified student percentage. A local educational agency, group of schools, or school must have an identified student percentage of at least 25 percent, as of April 1 of the school year prior to participating in the community eligibility provision, unless otherwise specified by FNS. Individual schools participating in a group may have less than 25 percent identified students, provided that the average identified student percentage for the group is at least 25 percent.",
+        "snippetHash": "8a03b9f6e6e5a1f765289a72b35c88de94f3cf2fea16c3bb6e99393aabb55443",
+        "url": "https://www.ecfr.gov/current/title-7/section-245.9#p-245.9(f)(3)(i)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -40,8 +44,12 @@
       "value": "1.6 times the identified student percentage, capped at 100%",
       "source": {
         "citation": "7 CFR 245.9(f)(4)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(A) To determine the free claiming percentage, multiply the applicable identified student percentage by a factor of 1.6. The product of this calculation may not exceed 100 percent. The difference between the free claiming percentage and 100 percent represents the paid claiming percentage.",
+        "snippetHash": "89625b5670fa514f775a8fefb870b970942b04b767f74066e45197a688f5ed4f",
+        "url": "https://www.ecfr.gov/current/title-7/section-245.9#p-245.9(f)(4)(v)(A)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -65,8 +73,12 @@
       "value": "Four-year cycles; one or more cycles",
       "source": {
         "citation": "7 CFR 245.9(f)(2); 42 U.S.C. 1759a(a)(1)(F)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(2) Implementation. A local educational agency may elect the community eligibility provision for all schools, a group of schools, or an individual school. Community eligibility may be implemented for one or more 4-year cycles.",
+        "snippetHash": "cc4e8a340889446475bff69c07824b8bae6d84a770c3d0b764c9955c37f2f3c2",
+        "url": "https://www.ecfr.gov/current/title-7/section-245.9#p-245.9(f)(2)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

@@ -16,8 +16,12 @@
       "value": 220000,
       "source": {
         "citation": "26 U.S.C. 24(h)(2); Rev. Proc. 2025-32 secs. 2.03, 4.05",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": ".05 Child Tax Credit. (1) Maximum amount of the credit. For taxable years beginning in 2026, the maximum amount of the credit allowed under Sec. 24(a) is $2,200.",
+        "snippetHash": "e71dbe1e5551eea884b5f43b1494304ab6daca89fc7902bc7fbd065f5999047e",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -42,8 +46,12 @@
       "value": 220000,
       "source": {
         "citation": "26 U.S.C. 24(h)(2); Rev. Proc. 2025-32 secs. 2.03, 4.05",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": ".05 Child Tax Credit. (1) Maximum amount of the credit. For taxable years beginning in 2026, the maximum amount of the credit allowed under Sec. 24(a) is $2,200.",
+        "snippetHash": "e71dbe1e5551eea884b5f43b1494304ab6daca89fc7902bc7fbd065f5999047e",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -68,8 +76,12 @@
       "value": 170000,
       "source": {
         "citation": "26 U.S.C. 24(h)(5), 24(i)(1); Rev. Proc. 2024-40 sec. 2.05; Rev. Proc. 2025-32 sec. 4.05",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(2) Refundable portion. For taxable years beginning in 2026, the amount used in Sec. 24(d)(1)(A) to determine the amount of the credit under Sec. 24 that may be refundable is $1,700.",
+        "snippetHash": "5592f594764eccde45fd913a76bdcd3918af40029fde2c8b6fdfef034cfa69b3",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -94,8 +106,12 @@
       "value": 170000,
       "source": {
         "citation": "26 U.S.C. 24(h)(5), 24(i)(1); Rev. Proc. 2024-40 sec. 2.05; Rev. Proc. 2025-32 sec. 4.05",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(2) Refundable portion. For taxable years beginning in 2026, the amount used in Sec. 24(d)(1)(A) to determine the amount of the credit under Sec. 24 that may be refundable is $1,700.",
+        "snippetHash": "5592f594764eccde45fd913a76bdcd3918af40029fde2c8b6fdfef034cfa69b3",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -119,8 +135,12 @@
       "value": 50000,
       "source": {
         "citation": "26 U.S.C. 24(h)(4)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(A) In general: The credit determined under subsection (a) (after the application of paragraph (2)) shall be increased by $500 for each dependent of the taxpayer (as defined in section 152) other than a qualifying child described in subsection (c).",
+        "snippetHash": "2f3e675ca5f03d23b6d8c9dd8d719069393759f90407f1ecad8df92a47340c34",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -144,8 +164,12 @@
       "value": "$400,000 joint; $200,000 other",
       "source": {
         "citation": "26 U.S.C. 24(h)(3)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(3) Limitation: In lieu of the amount determined under subsection (b)(2), the threshold amount shall be $400,000 in the case of a joint return ($200,000 in any other case).",
+        "snippetHash": "a1078e5b2fd0905a3702d968f2a382a524c1d43747237239a31a13dd5633455e",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -169,8 +193,12 @@
       "value": "15% of earned income over $2,500",
       "source": {
         "citation": "26 U.S.C. 24(d)(1)(B), 24(h)(6)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(i) 15 percent of so much of the taxpayer's earned income (within the meaning of section 32) which is taken into account in computing taxable income for the taxable year as exceeds $3,000 ... (6) Earned income threshold for refundable credit: Subsection (d)(1)(B)(i) shall be applied by substituting \"$2,500\" for \"$3,000\".",
+        "snippetHash": "30e37988e6cb4e7d3165c5bb86fd1d01eecffb406d82f8a75629c86b13c81628",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -194,8 +222,12 @@
       "value": "SSN for taxpayer (one spouse if joint) and each child, issued before return due date",
       "source": {
         "citation": "26 U.S.C. 24(h)(7)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(7) Social security number required.--(A) In general.--No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year--(i) the taxpayer's social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child. ... but only if the social security number is issued-- ... (ii) before the due date for such return.",
+        "snippetHash": "360f30a73b717c4cac7267000c15c5e2b32ce1a31c1925c903380287bbccca1a",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

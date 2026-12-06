@@ -15,8 +15,12 @@
       "value": "Part 880 (new construction), 881 (substantial rehabilitation), 883 (state housing agency), 884 (rural new construction), 891 (Sections 202 and 811)",
       "source": {
         "citation": "24 CFR Parts 880-884, 891",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Part 880 Section 8 Housing Assistance Payments Program for New Construction; Part 881 ... for Substantial Rehabilitation; Part 883 ... State Housing Agencies; Part 884 ... New Construction Set-Aside for Section 515 Rural Rental Housing Projects; Part 891 Supportive Housing for the Elderly and Persons with Disabilities (Subpart B Section 202 ...; Subpart C Section 811 ...)",
+        "snippetHash": "421f631466715b854471544df7ea000ad459982f45134d6a3ad806feb5193189",
+        "url": "https://www.ecfr.gov/current/title-24/subtitle-B/chapter-VIII",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -40,8 +44,12 @@
       "value": 2500,
       "source": {
         "citation": "24 CFR 5.630(a)(3)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(3) For other section 8 programs, the minimum rent is $25.",
+        "snippetHash": "39db7dfdf4a287fbbfad38e119441b60b9f63ae80382f2fd3e7cec81a1644a97",
+        "url": "https://www.ecfr.gov/current/title-24/section-5.630",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

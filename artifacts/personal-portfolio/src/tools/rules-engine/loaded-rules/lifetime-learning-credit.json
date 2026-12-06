@@ -26,8 +26,12 @@
       ],
       "source": {
         "citation": "IRC Sec. 25A(d)(2); Rev. Proc. 2024-40",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(1) In general The American Opportunity Tax Credit and the Lifetime Learning Credit shall each (determined without regard to this paragraph) be reduced (but not below zero) by the amount which bears the same ratio to each such credit (as so determined) as - (A) the excess of - (i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).",
+        "snippetHash": "683dce607c3b8fb42165b2780af86c359479b923999bba0639bb22df648c415d",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -62,8 +66,12 @@
       ],
       "source": {
         "citation": "IRC Sec. 25A(c)(1)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The Lifetime Learning Credit for any taxpayer for any taxable year is an amount equal to 20 percent of so much of the qualified tuition and related expenses paid by the taxpayer during the taxable year (for education furnished during any academic period beginning in such taxable year) as does not exceed $10,000.",
+        "snippetHash": "701047075698829777ff5d9b159af69085e7bf42033faa9955fdbf6a5088456f",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -89,7 +97,8 @@
       "source": {
         "citation": "26 USC Section 25A(c), Section 25A(d)(2)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
@@ -97,7 +106,7 @@
         "locator": "row 3, column maxCredit_cents",
         "versionSha256": "69c3f4d9f159ecd8dac5faa9bc1fffae77bc94b330a12f81a4056693b509c1d6"
       },
-      "notes": "Workbook source file: seedEducationCreditConfig.ts."
+      "notes": "Workbook source file: seedEducationCreditConfig.ts. Proof task, 2026-12-06: supports, quoting \"The Lifetime Learning Credit for any taxpayer for any taxable year is an amount equal to 20 percent of so much of the qualified tuition and related expenses paid by the taxpayer during the taxable year (for education furnished during any academic period beginning in such taxable year) as does not ex\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
     },
     {
       "id": "workbook.education_credit.llc.expenselimit_cents.us",
@@ -114,8 +123,12 @@
       "value": 1000000,
       "source": {
         "citation": "26 USC Section 25A(c), Section 25A(d)(2)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The Lifetime Learning Credit for any taxpayer for any taxable year is an amount equal to 20 percent of so much of the qualified tuition and related expenses paid by the taxpayer during the taxable year (for education furnished during any academic period beginning in such taxable year) as does not exceed $10,000.",
+        "snippetHash": "701047075698829777ff5d9b159af69085e7bf42033faa9955fdbf6a5088456f",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
@@ -140,8 +153,12 @@
       "value": 8000000,
       "source": {
         "citation": "26 USC Section 25A(c), Section 25A(d)(2)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).",
+        "snippetHash": "09f5d7cfd986702fb4754a17fb08403135c942f8f6a32424d7d68acd3a1e4905",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
@@ -167,7 +184,8 @@
       "source": {
         "citation": "26 USC Section 25A(c), Section 25A(d)(2)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
@@ -175,7 +193,7 @@
         "locator": "row 3, column phaseOutEndSingle_cents",
         "versionSha256": "69c3f4d9f159ecd8dac5faa9bc1fffae77bc94b330a12f81a4056693b509c1d6"
       },
-      "notes": "Workbook source file: seedEducationCreditConfig.ts."
+      "notes": "Workbook source file: seedEducationCreditConfig.ts. Proof task, 2026-12-06: supports, quoting \"(i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
     },
     {
       "id": "workbook.education_credit.llc.phaseoutstartmfj_cents.us",
@@ -192,8 +210,12 @@
       "value": 16000000,
       "source": {
         "citation": "26 USC Section 25A(c), Section 25A(d)(2)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).",
+        "snippetHash": "09f5d7cfd986702fb4754a17fb08403135c942f8f6a32424d7d68acd3a1e4905",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
@@ -219,7 +241,8 @@
       "source": {
         "citation": "26 USC Section 25A(c), Section 25A(d)(2)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
@@ -227,7 +250,7 @@
         "locator": "row 3, column phaseOutEndMfj_cents",
         "versionSha256": "69c3f4d9f159ecd8dac5faa9bc1fffae77bc94b330a12f81a4056693b509c1d6"
       },
-      "notes": "Workbook source file: seedEducationCreditConfig.ts."
+      "notes": "Workbook source file: seedEducationCreditConfig.ts. Proof task, 2026-12-06: supports, quoting \"(i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
     },
     {
       "id": "workbook.education_credit.llc.refundable_portion_pct.us",
@@ -245,7 +268,8 @@
       "source": {
         "citation": "26 USC Section 25A(c), Section 25A(d)(2)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
@@ -253,7 +277,7 @@
         "locator": "row 3, column refundablePortion",
         "versionSha256": "69c3f4d9f159ecd8dac5faa9bc1fffae77bc94b330a12f81a4056693b509c1d6"
       },
-      "notes": "Workbook source file: seedEducationCreditConfig.ts."
+      "notes": "Workbook source file: seedEducationCreditConfig.ts. Proof task, 2026-12-06: supports, quoting \"Forty percent of so much of the credit allowed under subsection (a) as is attributable to the American Opportunity Tax Credit (determined after application of subsection (d) and without regard to this paragraph and section 26(a)) shall be treated as a credit allowable under subpart C (and not allowe\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
     },
     {
       "id": "workbook.education_credit.llc.maxcredit_cents.us",
@@ -271,7 +295,8 @@
       "source": {
         "citation": "26 USC Section 25A(c), Section 25A(d)(2)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
@@ -279,7 +304,7 @@
         "locator": "row 5, column maxCredit_cents",
         "versionSha256": "7e00324e18fd33a8104931b937a1e59fc16e5ad5070925da4684dc56ff535216"
       },
-      "notes": "Workbook source file: seedEducationCreditConfig.ts."
+      "notes": "Workbook source file: seedEducationCreditConfig.ts. Proof task, 2026-12-06: supports, quoting \"The Lifetime Learning Credit for any taxpayer for any taxable year is an amount equal to 20 percent of so much of the qualified tuition and related expenses paid by the taxpayer during the taxable year (for education furnished during any academic period beginning in such taxable year) as does not ex\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
     },
     {
       "id": "workbook.education_credit.llc.expenselimit_cents.us",
@@ -296,8 +321,12 @@
       "value": 1000000,
       "source": {
         "citation": "26 USC Section 25A(c), Section 25A(d)(2)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The Lifetime Learning Credit for any taxpayer for any taxable year is an amount equal to 20 percent of so much of the qualified tuition and related expenses paid by the taxpayer during the taxable year (for education furnished during any academic period beginning in such taxable year) as does not exceed $10,000.",
+        "snippetHash": "701047075698829777ff5d9b159af69085e7bf42033faa9955fdbf6a5088456f",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
@@ -322,8 +351,12 @@
       "value": 8000000,
       "source": {
         "citation": "26 USC Section 25A(c), Section 25A(d)(2)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).",
+        "snippetHash": "09f5d7cfd986702fb4754a17fb08403135c942f8f6a32424d7d68acd3a1e4905",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
@@ -349,7 +382,8 @@
       "source": {
         "citation": "26 USC Section 25A(c), Section 25A(d)(2)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
@@ -357,7 +391,7 @@
         "locator": "row 5, column phaseOutEndSingle_cents",
         "versionSha256": "7e00324e18fd33a8104931b937a1e59fc16e5ad5070925da4684dc56ff535216"
       },
-      "notes": "Workbook source file: seedEducationCreditConfig.ts."
+      "notes": "Workbook source file: seedEducationCreditConfig.ts. Proof task, 2026-12-06: supports, quoting \"(i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
     },
     {
       "id": "workbook.education_credit.llc.phaseoutstartmfj_cents.us",
@@ -374,8 +408,12 @@
       "value": 16000000,
       "source": {
         "citation": "26 USC Section 25A(c), Section 25A(d)(2)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "(i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).",
+        "snippetHash": "09f5d7cfd986702fb4754a17fb08403135c942f8f6a32424d7d68acd3a1e4905",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
@@ -401,7 +439,8 @@
       "source": {
         "citation": "26 USC Section 25A(c), Section 25A(d)(2)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
@@ -409,7 +448,7 @@
         "locator": "row 5, column phaseOutEndMfj_cents",
         "versionSha256": "7e00324e18fd33a8104931b937a1e59fc16e5ad5070925da4684dc56ff535216"
       },
-      "notes": "Workbook source file: seedEducationCreditConfig.ts."
+      "notes": "Workbook source file: seedEducationCreditConfig.ts. Proof task, 2026-12-06: supports, quoting \"(i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
     },
     {
       "id": "workbook.education_credit.llc.refundable_portion_pct.us",
@@ -427,7 +466,8 @@
       "source": {
         "citation": "26 USC Section 25A(c), Section 25A(d)(2)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Education Credit Config AOC LLC",
@@ -435,7 +475,7 @@
         "locator": "row 5, column refundablePortion",
         "versionSha256": "7e00324e18fd33a8104931b937a1e59fc16e5ad5070925da4684dc56ff535216"
       },
-      "notes": "Workbook source file: seedEducationCreditConfig.ts."
+      "notes": "Workbook source file: seedEducationCreditConfig.ts. Proof task, 2026-12-06: supports, quoting \"Forty percent of so much of the credit allowed under subsection (a) as is attributable to the American Opportunity Tax Credit (determined after application of subsection (d) and without regard to this paragraph and section 26(a)) shall be treated as a credit allowable under subpart C (and not allowe\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
     }
   ]
 }

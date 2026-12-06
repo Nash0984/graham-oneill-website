@@ -16,8 +16,12 @@
       "value": "2027-01-01 (SB 26-189 signed 2026-05-14)",
       "source": {
         "citation": "C.R.S. 6-1-1701 et seq.",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The act requires the developer of an ADMT (developer) that is used to materially influence a consequential decision (covered ADMT), starting January 1, 2027, to provide a deployer of a covered ADMT (deployer) with technical documentation ... 05/14/2026 | Signed Act",
+        "snippetHash": "cb92aa8ac6c8d9d0e81f9c97598cc7debc34f86bfaa82665fe2b22fba5bca0e1",
+        "url": "https://leg.colorado.gov/bills/sb26-189",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

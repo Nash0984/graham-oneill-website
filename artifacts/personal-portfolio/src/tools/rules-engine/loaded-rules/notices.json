@@ -15,8 +15,12 @@
       "value": 10,
       "source": {
         "citation": "DHS/FIA 1052",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The State agency must give households at least 10 days to provide required verification.",
+        "snippetHash": "5132c227fac7ec3d91ab790367214b5d8c204f1cd59a9b43b6b7c07319b92a06",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
@@ -40,8 +44,12 @@
       "value": 90,
       "source": {
         "citation": "DHS/FIA 335",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
@@ -65,8 +73,12 @@
       "value": 90,
       "source": {
         "citation": "DHS/FIA 334",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
@@ -115,8 +127,12 @@
       "value": 90,
       "source": {
         "citation": "DHS/FIA 336",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
@@ -140,8 +156,12 @@
       "value": 90,
       "source": {
         "citation": "DHS/FIA 337",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
@@ -165,8 +185,12 @@
       "value": 90,
       "source": {
         "citation": "DHS/FIA 350",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
@@ -215,8 +239,12 @@
       "value": 10,
       "source": {
         "citation": "DHS/FIA 1052",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The State agency must give households at least 10 days to provide required verification.",
+        "snippetHash": "5132c227fac7ec3d91ab790367214b5d8c204f1cd59a9b43b6b7c07319b92a06",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
@@ -240,8 +268,12 @@
       "value": 90,
       "source": {
         "citation": "DHS/FIA 360",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
@@ -290,8 +322,12 @@
       "value": 90,
       "source": {
         "citation": "DHS/FIA 334-S",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
@@ -315,8 +351,12 @@
       "value": 90,
       "source": {
         "citation": "DHS/FIA 335-S",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
@@ -340,8 +380,12 @@
       "value": 90,
       "source": {
         "citation": "DHS/FIA 334-T",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
@@ -365,8 +409,12 @@
       "value": 90,
       "source": {
         "citation": "DHS/FIA 335-T",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
@@ -390,8 +438,12 @@
       "value": 90,
       "source": {
         "citation": "MDH 1001",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "You must ask for a fair hearing within 90 days from the date on your notice.",
+        "snippetHash": "cc9b995eb2d9797eab14e9f724285cc696dc59cc9969f43de635092b777690be",
+        "url": "https://health.maryland.gov/mmcp/Pages/medicaid-appeal.aspx",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
@@ -415,8 +467,12 @@
       "value": 90,
       "source": {
         "citation": "MDH 1002",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "You must ask for a fair hearing within 90 days from the date on your notice.",
+        "snippetHash": "cc9b995eb2d9797eab14e9f724285cc696dc59cc9969f43de635092b777690be",
+        "url": "https://health.maryland.gov/mmcp/Pages/medicaid-appeal.aspx",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
@@ -440,8 +496,12 @@
       "value": 30,
       "source": {
         "citation": "OHEP 101",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "H. Time to Appeal - Office of Home Energy Programs (OHEP). With regard to OHEP appeals, the request is effective if OHEP or the Office of Administrative Hearings receives the request: (1) Within 30 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "33318eb5d8f8907a50581d41904adbd644f111ca611e11316584486d7f928016",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
@@ -465,8 +525,12 @@
       "value": 30,
       "source": {
         "citation": "OHEP 102",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "H. Time to Appeal - Office of Home Energy Programs (OHEP). With regard to OHEP appeals, the request is effective if OHEP or the Office of Administrative Hearings receives the request: (1) Within 30 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "33318eb5d8f8907a50581d41904adbd644f111ca611e11316584486d7f928016",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
@@ -490,8 +554,12 @@
       "value": 90,
       "source": {
         "citation": "DHS/FIA 350-S",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
@@ -615,8 +683,12 @@
       "value": 10,
       "source": {
         "citation": "DHS/FIA 364",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The State agency must give households at least 10 days to provide required verification.",
+        "snippetHash": "5132c227fac7ec3d91ab790367214b5d8c204f1cd59a9b43b6b7c07319b92a06",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
@@ -640,8 +712,12 @@
       "value": 10,
       "source": {
         "citation": "DHS/FIA 365",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The State agency must give households at least 10 days to provide required verification.",
+        "snippetHash": "5132c227fac7ec3d91ab790367214b5d8c204f1cd59a9b43b6b7c07319b92a06",
+        "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",
@@ -690,8 +766,12 @@
       "value": 90,
       "source": {
         "citation": "DHS/FIA 367",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "F. Time to Appeal - General. Except as provided in Secs.H and I of this regulation, the request for a hearing or record review is effective if the agency receives the request: (1) Within 90 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+        "snippetHash": "e37a40c606084fd7b4fb182c5803ea63b5b3251b2b2cdff2b8601c647bd8a635",
+        "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Notice Type Form Numbers",

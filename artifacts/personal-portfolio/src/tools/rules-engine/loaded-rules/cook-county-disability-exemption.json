@@ -26,8 +26,12 @@
       ],
       "source": {
         "citation": "35 ILCS 200/15-168(a)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The person with a disability shall receive the homestead exemption upon meeting the following requirements: (1) The property must be occupied as the primary residence by the person with a disability. (2) The person with a disability must be liable for paying the real estate taxes on the property. (3) The person with a disability must be an owner of record of the property or have a legal or equitable interest in the property as evidenced by a written instrument.",
+        "snippetHash": "d9ce90ea4047c2d94ebe132ccc6054a417fe7f7897ef76eaaa725ecb3fd423cd",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-168",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -62,8 +66,12 @@
       ],
       "source": {
         "citation": "35 ILCS 200/15-168(b)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The person with a disability shall receive the homestead exemption upon meeting the following requirements: (1) The property must be occupied as the primary residence by the person with a disability. (2) The person with a disability must be liable for paying the real estate taxes on the property. (3) The person with a disability must be an owner of record of the property or have a legal or equitable interest in the property as evidenced by a written instrument.",
+        "snippetHash": "d9ce90ea4047c2d94ebe132ccc6054a417fe7f7897ef76eaaa725ecb3fd423cd",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-168",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
@@ -101,8 +109,12 @@
       ],
       "source": {
         "citation": "35 ILCS 200/15-168",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "The person with a disability shall receive the homestead exemption upon meeting the following requirements: (1) The property must be occupied as the primary residence by the person with a disability. (2) The person with a disability must be liable for paying the real estate taxes on the property. (3) The person with a disability must be an owner of record of the property or have a legal or equitable interest in the property as evidenced by a written instrument.",
+        "snippetHash": "d9ce90ea4047c2d94ebe132ccc6054a417fe7f7897ef76eaaa725ecb3fd423cd",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-168",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",

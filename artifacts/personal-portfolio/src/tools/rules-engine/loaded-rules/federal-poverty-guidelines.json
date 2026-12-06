@@ -25,7 +25,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 2 (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -33,7 +34,7 @@
         "locator": "row 2",
         "versionSha256": "1f8d9f8ac1a25317cee5c4ee40c0a6e3f34b4ee3ca33c9afee7a6e79301be064"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 2025 guidelines: [15650, 21150, 26650, 32150, 37650, 43150, 48650, 54150]. Quote: \"2025 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,650 2 ... 21,150 3 ... 26,650 4 ... 32,150 5 ... 37,650 6 ... 43,150 7 ... 48,650 8 ... 54,150\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.constants.fpl_2025_additional_person.us",
@@ -50,7 +51,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 3 (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -58,7 +60,7 @@
         "locator": "row 3",
         "versionSha256": "5793ab85e7d7b0620a81e45408c7ce268543a2c22b854e9bb97decaaacb9dafb"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $5,500 (2025); $5,380 is the 2024 figure. Quote: \"For families/households with more than 8 persons, add $5,500 for each additional person.\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.constants.fpl_citation.us",
@@ -74,8 +76,12 @@
       "value": "'89 FR 2961 (Jan 17, 2024) - Annual Update of HHS Poverty Guidelines'",
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 4 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "[Federal Register Volume 89, Number 11 (Wednesday, January 17, 2024)] [Notices] [Pages 2961-2963] ... Annual Update of the HHS Poverty Guidelines",
+        "snippetHash": "a92482d9de8ae7875b2a48793ae993324bc42f80683f9d56ee034f90b2d46025",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-01-17/html/2024-00796.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -100,7 +106,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 5 (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-01-17/html/2024-00796.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -108,7 +115,7 @@
         "locator": "row 5",
         "versionSha256": "a9a611d6dc87ded5f5888af373c84dc06c20b89081a21854aae596a4ca044423"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: January 11, 2024 (applicable date); January 17, 2024 is the publication date. Quote: \"DATES: Applicable Date: January 11, 2024 unless an office administering a program using the guidelines specifies a different applicable date for that particular program.\" (https://www.govinfo.gov/content/pkg/FR-2024-01-17/html/2024-00796.htm). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.constants.fpl_cy2025_base_amounts.us",
@@ -133,8 +140,12 @@
       ],
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 6 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2025 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,650 2 ... 21,150 3 ... 26,650 4 ... 32,150 5 ... 37,650 6 ... 43,150 7 ... 48,650 8 ... 54,150",
+        "snippetHash": "4f1123f59096275e0a295970041463167447f3dd7f3e06086ebb6e727bfa4bdc",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -158,8 +169,12 @@
       "value": 5500,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 7 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For families/households with more than 8 persons, add $5,500 for each additional person.",
+        "snippetHash": "7870873aa609bb00b81344c72040689b06d316c5d2d089c5a00ee93c41f530c7",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -184,7 +199,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 8 (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -192,7 +208,7 @@
         "locator": "row 8",
         "versionSha256": "b23b0c54d8f18227e54dddbc8c6fd21e6bd7659546169a017d8e8501624aa048"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 90 FR 5917 (Jan. 17, 2025). Quote: \"[Federal Register Volume 90, Number 11 (Friday, January 17, 2025)] [Notices] [Pages 5917-5918] ... Annual Update of the HHS Poverty Guidelines\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.constants.fpl_cy2025_effective_date.us",
@@ -209,7 +225,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 9 (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -217,7 +234,7 @@
         "locator": "row 9",
         "versionSha256": "96788f962c8e43870cc344574d5a8501d292ac1cd8dddb5e52130923a7462359"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: January 15, 2025 (unless a program sets its own date). Quote: \"DATES: January 15, 2025 unless an office administering a program using the guidelines specifies a different effective date for that particular program.\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.constants.fpl_cy2026_base_amounts.us",
@@ -242,8 +259,12 @@
       ],
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 10 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "2026 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,960 2 ... 21,640 3 ... 27,320 4 ... 33,000 5 ... 38,680 6 ... 44,360 7 ... 50,040 8 ... 55,720",
+        "snippetHash": "804f7ac87af44f9328245588a9cdaf0fcdc66d6e3ceb809d4f2a15a11b7046bd",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -267,8 +288,12 @@
       "value": 5680,
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 11 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "For families/households with more than 8 persons, add $5,680 for each additional person.",
+        "snippetHash": "b9aa36b7070b4557d419dc327ab7dc4a18e28465df8cb542564292b0403e88c6",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -292,8 +317,12 @@
       "value": "'91 FR 1797 (Jan. 15, 2026) - Annual Update of HHS Poverty Guidelines'",
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 12 (no citation in the source row)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "[Federal Register Volume 91, Number 10 (Thursday, January 15, 2026)] [Notices] [Pages 1797-1798] ... Annual Update of the HHS Poverty Guidelines",
+        "snippetHash": "3e9aa6011180434e8d84c1b4dd277cf1d9d0257bedb443163b7bc4257b062f59",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -318,7 +347,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 13 (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -326,7 +356,7 @@
         "locator": "row 13",
         "versionSha256": "7c51273907fc8f8ef5774b81191eb1601cbd1fb645226a581246a591fa4ae5c8"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: January 13, 2026 (unless a program sets its own date). Quote: \"DATES: Effective Date: January 13, 2026 unless an office administering a program using the guidelines specifies a different effective date for that particular program.\" (https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.constants.fpl_2025_monthly_base_amounts.us",
@@ -343,7 +373,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 22 (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -351,7 +382,7 @@
         "locator": "row 22",
         "versionSha256": "1dfa1c454e48bf787197872529e32125da0f31caf06eac6cf5131f84ca1efae3"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 2025 annual guidelines / 12: 1304, 1763, 2221, 2679, 3138, 3596, 4054, 4513 (approx.). Quote: \"2025 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,650 2 ... 21,150 3 ... 26,650 4 ... 32,150 5 ... 37,650 6 ... 43,150 7 ... 48,650 8 ... 54,150\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.constants.fpl_2025_monthly_additional_person.us",
@@ -368,7 +399,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 23 (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -376,7 +408,7 @@
         "locator": "row 23",
         "versionSha256": "f67b6d8c55e9f7d53b378a13d04c437788bdf0d8528635003726328c85b0a2a4"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $5,500/12 = about $458 for 2025; $449 is $5,380/12 (2024) rounded up. Quote: \"For families/households with more than 8 persons, add $5,500 for each additional person.\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.constants.fpl_2025_annual_single.us",
@@ -393,7 +425,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 24 (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -401,7 +434,7 @@
         "locator": "row 24",
         "versionSha256": "74532a610da5fb73667d1297cfc297e19f594f5d04a2003080455b053d1b08bf"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $15,650 (2025); $15,060 is the 2024 figure. Quote: \"2025 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,650 2 ... 21,150 3 ... 26,650 4 ... 32,150 5 ... 37,650 6 ... 43,150 7 ... 48,650 8 ... 54,150\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides."
     },
     {
       "id": "workbook.constants.fpl_2025_annual_per_person.us",
@@ -418,7 +451,8 @@
       "source": {
         "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 25 (no citation in the source row)",
         "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm"
       },
       "origin": {
         "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
@@ -426,7 +460,7 @@
         "locator": "row 25",
         "versionSha256": "5f2cf7542ff4597a5b3e335f1612d9ad56271f8b092da659bc0efc7c644d6ca6"
       },
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $5,500 (2025); $5,380 is the 2024 figure. Quote: \"For families/households with more than 8 persons, add $5,500 for each additional person.\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides."
     },
     {
       "id": "register.fpl_100_monthly_cents.hh_size_1.us",
@@ -456,7 +490,7 @@
         "locator": "row 2 (param-1-us-fpl-100-monthly-cents)",
         "versionSha256": "10ec20bef70f36b2f7bf907aba5a70144178ddad184eaef4c87de85206eb2bb6"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.fpl_100_monthly_cents.hh_size_2.us",
@@ -486,7 +520,7 @@
         "locator": "row 3 (param-2-us-fpl-100-monthly-cents)",
         "versionSha256": "0c801be38135c947cac000d42b9d862ad286ed9ea56072d766048edc573d926c"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.fpl_100_monthly_cents.hh_size_3.us",
@@ -516,7 +550,7 @@
         "locator": "row 4 (param-3-us-fpl-100-monthly-cents)",
         "versionSha256": "e24aaf0cd0b271164915249b2c46d719c024a7f041a9398d069fe816b00dfd9b"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.fpl_100_monthly_cents.hh_size_4.us",
@@ -546,7 +580,7 @@
         "locator": "row 5 (param-4-us-fpl-100-monthly-cents)",
         "versionSha256": "d400499c60b220cafd1bbd591be52c93ed7d419c169d383e8e829642187d6950"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.fpl_100_monthly_cents.hh_size_5.us",
@@ -576,7 +610,7 @@
         "locator": "row 6 (param-5-us-fpl-100-monthly-cents)",
         "versionSha256": "452fb99aa52b637845c300b99eb110f4f726685c0fae20d9b02fd4c7ae368d93"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.fpl_100_monthly_cents.hh_size_6.us",
@@ -606,7 +640,7 @@
         "locator": "row 7 (param-6-us-fpl-100-monthly-cents)",
         "versionSha256": "f79ae9381cd402eecde67cb292b9e97b6d012d75ec497f7c6b496ddcd569d6dc"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.fpl_100_monthly_cents.hh_size_7.us",
@@ -636,7 +670,7 @@
         "locator": "row 8 (param-7-us-fpl-100-monthly-cents)",
         "versionSha256": "c0f9c8803b9a0130a89af351880cb7fc614cac683412ab2a80fddaa8b1888202"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.fpl_100_monthly_cents.hh_size_8.us",
@@ -666,7 +700,7 @@
         "locator": "row 9 (param-8-us-fpl-100-monthly-cents)",
         "versionSha256": "e99ae22083da27679ee8f17d37e05ca00236bdcb9e3bc51b599f020906df0fca"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.fpl_100_monthly_cents.each_additional.us",
@@ -696,7 +730,7 @@
         "locator": "row 10 (param-9-us-fpl-100-monthly-cents)",
         "versionSha256": "cf631574f1716e50c39f0ae9a7aa94e878621ffdc566460ae6c8e35d9e36b1e5"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.fpl_100_monthly_cents.hh_size_1.us",
@@ -726,7 +760,7 @@
         "locator": "row 11 (param-10-us-fpl-100-monthly-cents)",
         "versionSha256": "e3709a48b961c54ccbec4a0301ce817a74e321ebb01c6a93fe4251f8fb3a699a"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.fpl_100_monthly_cents.hh_size_2.us",
@@ -756,7 +790,7 @@
         "locator": "row 12 (param-11-us-fpl-100-monthly-cents)",
         "versionSha256": "f643d76c42bfdddf3e43f039a1431a7e3f1c6432832ca760e32c656c641a2cf8"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.fpl_100_monthly_cents.hh_size_3.us",
@@ -786,7 +820,7 @@
         "locator": "row 13 (param-12-us-fpl-100-monthly-cents)",
         "versionSha256": "d81a6c6fe33aef3b6f20004b35ec4c98965a567f2d550cd013ca128aa649f984"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.fpl_100_monthly_cents.hh_size_4.us",
@@ -816,7 +850,7 @@
         "locator": "row 14 (param-13-us-fpl-100-monthly-cents)",
         "versionSha256": "7abdcc80373058c45388015732034e52cb79043c180dc30cc8c8c5582727465d"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.fpl_100_monthly_cents.hh_size_5.us",
@@ -846,7 +880,7 @@
         "locator": "row 15 (param-14-us-fpl-100-monthly-cents)",
         "versionSha256": "6658ade50d5e3574e5c7a9e3ce98796bc3456b666212d3d3af3d31fe90501f12"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.fpl_100_monthly_cents.hh_size_6.us",
@@ -876,7 +910,7 @@
         "locator": "row 16 (param-15-us-fpl-100-monthly-cents)",
         "versionSha256": "e55b2f60475526c738e139dfbd1e1e7de383cbfaf5e97023dd424d3183af9904"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.fpl_100_monthly_cents.hh_size_7.us",
@@ -906,7 +940,7 @@
         "locator": "row 17 (param-16-us-fpl-100-monthly-cents)",
         "versionSha256": "d264f247915f82c929b53a98ef3a32344a51950ca98fe7464df8703ee958e401"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.fpl_100_monthly_cents.hh_size_8.us",
@@ -936,7 +970,7 @@
         "locator": "row 18 (param-17-us-fpl-100-monthly-cents)",
         "versionSha256": "19c151e4f1c531a17fe2353083d073b9f7618f40dd9a3996137440f033d3abad"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     },
     {
       "id": "register.fpl_100_monthly_cents.each_additional.us",
@@ -966,7 +1000,7 @@
         "locator": "row 19 (param-18-us-fpl-100-monthly-cents)",
         "versionSha256": "9d667edc61acf78a3c62e6cc86b4a108a90b913a4b86a322ca8cf019597b61b8"
       },
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies."
+      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.fna.usda.gov/snap/allotment/cola/fy26."
     }
   ]
 }

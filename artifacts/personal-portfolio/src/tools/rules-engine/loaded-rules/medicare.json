@@ -16,8 +16,12 @@
       "value": "Applies 18 months after July 4, 2025 enactment (2027-01-04, computed)",
       "source": {
         "citation": "Pub. L. 119-21 sec. 71201",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "In the case of an individual who is entitled to, or enrolled for, benefits under this title as of the date of the enactment of this section, subsection (a) shall apply beginning on the date that is 18 months after such date of enactment.",
+        "snippetHash": "8af1141134ecfa325209a0eb37cb2a6717c40290123e58d9a178dca4fe34238a",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",

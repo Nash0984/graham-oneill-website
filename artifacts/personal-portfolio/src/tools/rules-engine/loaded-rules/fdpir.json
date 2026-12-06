@@ -16,8 +16,12 @@
       "value": "Size 1 $1,547; 2 $2,021; 3 $2,494; 4 $2,979; 5 $3,492; 6 $4,005; 7 $4,478; 8 $4,952; each additional +$474",
       "source": {
         "citation": "7 CFR 253.6(d)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Effective Oct. 1, 2026 to Sept. 30, 2027 ... 48 Contiguous United States ... 1 | $1,330 | + | $217 | = | $1,547 ... 2 ... $2,021 ... 3 ... $2,494 ... 4 ... $2,979 ... 5 ... $3,492 ... 6 ... $4,005 ... 7 ... $4,478 ... 8 ... $4,952 * Each additional member | $474",
+        "snippetHash": "8b1e98134e2870fe56db4972dd6655a1ea8c5736b26d3bba0c79dc190ed8f914",
+        "url": "https://www.fns.usda.gov/fdpir/net-monthly-income-standards",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -42,8 +46,12 @@
       "value": "Size 1 $2,034; 2 $2,626; 3 $3,217; 4 $3,809; 5 $4,401; 6 $5,006; 7 $5,598; 8 $6,190; each additional +$592",
       "source": {
         "citation": "7 CFR 253.6(d)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Effective Oct. 1, 2026 to Sept. 30, 2027 ... Alaska ... 1 | $1,663 | + | $371 | = | $2,034 ... 2 ... $2,626 ... 3 ... $3,217 ... 4 ... $3,809 ... 5 ... $4,401 ... 6 ... $5,006 ... 7 ... $5,598 ... 8 ... $6,190 * Each additional member | $592",
+        "snippetHash": "000b965f524b6dfd8edaac760f6ad9425348f08cac1576c110955e273bce7585",
+        "url": "https://www.fns.usda.gov/fdpir/net-monthly-income-standards",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -68,8 +76,12 @@
       "value": "Size 1 $1,514; 2 $1,972; 3 $2,430; 4 $2,903; 5 $3,399; 6 $3,895; 7 $4,354; 8 $4,812; each additional +$459",
       "source": {
         "citation": "7 CFR 253.6(d)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "FY 2026 NET MONTHLY INCOME STANDARDS Effective October 1, 2025, to September 30, 2026 ... 48 Contiguous United States ... 1 $1,305 + $209 $1,514 2 $1,763 + $209 $1,972 3 $2,221 + $209 $2,430 4 $2,680 + $223 $2,903 5 $3,138 + $261 $3,399 6 $3,596 + $299 $3,895 7 $4,055 + $299 $4,354 8 $4,513 + $299 $4,812 Each additional member $459",
+        "snippetHash": "0be2e99792259a0435a9c0294942f04057cd3f000a28e1bc68f8bdd3fc5fdcab",
+        "url": "https://agri.nv.gov/uploadedFiles/agrinvgov/Content/Food/Food_Distribution_Program_on_Indian_Reservation/October%202025_September%202026%20Income%20Guidelines.pdf",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
@@ -94,8 +106,12 @@
       "value": "Earned income 20%; medical over $35/month; home care meal deduction $306 (48 States); shelter/utility standard $769 (48 States), $1,229 (Alaska)",
       "source": {
         "citation": "7 CFR 253.6(e)",
-        "tier": 3,
-        "verifiedBy": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verifiedBy": "Proof task, 2026-12-06: quote read on the linked official page",
+        "snippet": "Earned Income Deduction | Households with earned income are allowed a deduction of 20 percent of their earned income. ... out-of-pocket medical expenses paid in excess of $35 per month ... 48 Contiguous U.S. States = $306 ... The Shelter/utility standard deduction, as follows: 48 Contiguous U.S. States = $769 Alaska = $1,229",
+        "snippetHash": "c2d13e65ae0036eaa92c40e9aeceb3e86f1c54c68cfd152fd9fad6b93c311dcd",
+        "url": "https://www.fns.usda.gov/fdpir/net-monthly-income-standards",
+        "verifiedAt": "2026-12-06"
       },
       "origin": {
         "repository": "fact_register.xlsx, sheet facts",
