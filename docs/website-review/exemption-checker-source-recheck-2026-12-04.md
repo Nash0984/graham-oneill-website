@@ -42,3 +42,12 @@ Bottom line: the 4 December reading of 42 CFR 435.554(c)(5) missed a court order
 | CMS, SMD #26-006, Optional Hold Harmless Period for Community Engagement Implementation, 13 November 2026 ([medicaid.gov](https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf)), footnote 3 | "The obligation to work towards full compliance with the statute and applicable regulations does not include an obligation to implement the portion of the regulations recently vacated by a court." The footnote cites the docket as "No. 26-12692-RGS", a transposed number | Confirms CMS does not expect States to apply the struck test. CMS has issued no new definition |
 
 Not checked: eCFR could not be loaded from this session on 5 December 2026, so whether the eCFR text of 435.554(c)(5) still shows the vacated words is not recorded here. An appeal is due within 60 days of judgment (Fed. R. App. P. 4(a)(1)(B)), which is 28 December 2026; recheck then.
+
+## Good faith effort exemption, added 5 December 2026
+
+| Source | What it says | Use in the tool |
+| --- | --- | --- |
+| 42 U.S.C. 1396a(xx)(11), added by P.L. 119-21 sec. 71119 | The Secretary may exempt a State that asks and is "demonstrating a good faith effort to comply." An exemption "shall expire not later than December 31, 2028, and may not be renewed beyond such date." The State sends quarterly progress reports; CMS may end the exemption early | New glossary term and the Medicaid start-date note now say a State must show a good faith effort |
+| 42 CFR 435.560(c), effective 31 July 2026 | "CMS will approve initial good faith effort exemptions for a period not to exceed 6 months." CMS may extend them while the State keeps showing a good faith effort, never past 31 December 2028 | Source for the new term and the note |
+
+Read through Midpage's copy of the U.S. Code and CFR on 5 December 2026; congress.gov and eCFR could not be loaded from this session.
