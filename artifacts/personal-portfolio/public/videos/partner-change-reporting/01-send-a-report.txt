@@ -1,29 +1,17 @@
-Send a report as a partner organization
+Send a report
 
-You work for a community organization. This page is where you send the benefits agency a person's certified work or training hours.
+You work for a community organization. Here you send the agency a person's certified hours. Your key signs each report, so no password.
 
-You do not sign in with a password. Your organization's key signs each report, so the agency knows it came from you.
+Choose your organization, the program, and what you are reporting: Eastside Workforce Center, SNAP, certified activity hours.
 
-Choose your organization. Here it is Eastside Workforce Center.
+Enter the person's case number, the type of activity, and the hours: case C-1001, work experience, 40 hours.
 
-Choose the program. This report is for SNAP.
-
-Say what you are reporting. Here it is certified activity hours.
-
-Choose the case number the person gave you. This one is C-1001.
-
-Choose the type of activity, and enter the hours the person completed. Here it is work experience, for 40 hours.
-
-One report covers one calendar month. This one covers November 2026.
-
-Enter the name and job title of the person certifying these hours.
+One report covers one calendar month. This one is November 2026, certified by A. Rivera, Program Manager.
 
 Select Send report.
 
-The server shows every check it ran, in order. It confirmed that your organization signed the report and has a data sharing agreement with the agency.
+The server shows each check it ran, in order. Your organization's signature and data sharing agreement both passed.
 
 It also checked that the person has said yes to your organization. Without that yes, the report is refused.
 
-Last, it checked the type of activity and that the case is in work requirement tracking. Every check passed, so the report is stored.
-
-The report now waits in the staff review queue. Nothing reaches the person's case until a caseworker approves it.
+Every check passed, so the report is stored. It waits for a caseworker, and nothing reaches the person's case until they approve it.

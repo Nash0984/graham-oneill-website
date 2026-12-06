@@ -1,32 +1,20 @@
-Review a partner's report as a caseworker
+Review a report and give a code
 
-You are a caseworker. Open the console and choose Review reports.
+You are a caseworker. Open the console and choose Review reports. Staff pages ask you to sign in with your own account.
 
-Staff pages ask you to sign in with your own account. Your name goes on everything you approve.
+Enter your username and password, then select Sign in. Your name goes on everything you approve.
 
-Enter your password and select Sign in.
-
-This is the review queue. Nothing reaches a case until staff approve it. Reports on a case with a Medicaid notice come first.
-
-Here is the report from Eastside Workforce Center: 40 hours of work experience for case C-1001. It is waiting for you.
+This is the review queue. Nothing reaches a case until staff approve it. Here is the report from Eastside Workforce Center.
 
 If the report is complete, select Approve. If something is wrong, select Return.
 
-The page confirms the decision. Approval is saved in the audit log with your name.
+The page confirms the decision. It is saved in the audit log with your name.
 
-Now open Case ledger and choose the case.
+Open Case ledger. Approving a SNAP report adds a row, and each row needs a documented source and a matching benefit change.
 
-Approving a SNAP report adds a row here. Each row needs a documented source and a matching benefit change, or it is flagged.
+Open Monthly results. Each month shows a result for each program, such as met or short, and how it was decided.
 
-Open Monthly results and show the case.
-
-Each month has a result for each program: met, short, exempt or unknown. It shows the hours counted and how the result was decided. The agency's own records are checked first, then approved partner reports.
-
-Last, a person may ask to say yes or stop sharing. Open Consent and codes.
-
-Check who the person is, in the office or on a call. Enter their case number and confirm that you checked.
-
-Select Make a code.
+A person may ask to say yes or stop sharing. Open Consent and codes, check who they are, and make a code.
 
 Give the person this code. It works once, for 24 hours. They use it on their own consent page.
 
