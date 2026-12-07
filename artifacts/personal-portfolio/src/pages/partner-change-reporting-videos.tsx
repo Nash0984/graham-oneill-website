@@ -4,6 +4,8 @@ const WALKTHROUGHS = [
   ['01-send-a-report', 'Partner organization: send a report'],
   ['02-your-consent', 'Person: choose who can send your information'],
   ['03-review-a-report', 'Caseworker: review a report and give a code'],
+  ['04-run-the-service', 'Administrator: partners, keys, accounts and the audit log'],
+  ['05-report-medicaid-hours', 'Medicaid: report hours and get them approved'],
 ] as const;
 
 function Recording({ id, title, first = false }: { id: string; title: string; first?: boolean }) {
