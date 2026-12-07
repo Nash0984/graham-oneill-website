@@ -1,7 +1,7 @@
 A QC director starts the week
 
 A quality control director signs in
-A password first, then a passkey kept on the director’s own device.
+A password first, then a passkey kept on the director's own device.
 
 The home page says what needs attention first
 Quality control (QC) checks that SNAP payments were right.

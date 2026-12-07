@@ -1,4 +1,4 @@
-A new system administrator’s first day
+A new system administrator's first day
 
 A new system administrator signs in for the first time
 Sign in with a password, then register a passkey for next time.
@@ -13,4 +13,4 @@ See what each role may do
 Every change shows who signed it off.
 
 Check the system is healthy
-Checks are measured against the agency’s own targets.
+Checks are measured against the agency's own targets.

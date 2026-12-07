@@ -10,7 +10,7 @@ Is every case on time?
 Each case is due 115 days after its sample month ends.
 
 What is the error rate?
-The rate comes from this jurisdiction’s own sample.
+The rate comes from this jurisdiction's own sample.
 
 Read the results
 Results appear here after the first review is cleared.
