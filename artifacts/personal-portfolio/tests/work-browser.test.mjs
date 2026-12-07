@@ -495,6 +495,42 @@ for (const width of [390, 1280]) {
   });
 }
 
+for (const width of [390, 1280]) {
+  test(`each tool that runs in the browser shows its walkthrough on its Tools row at ${width}px`, async () => {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    try {
+      await page.goto(`${baseURL}/tools`);
+      for (const [rowId, file] of [
+        ['tool-screening', 'tax-credits-and-benefits-screening'],
+        ['tool-immigration-status', 'benefits-by-immigration-status'],
+        ['tool-form-checker', 'medical-exemption-form-checker'],
+        ['tool-plain-language-glossary', 'plain-language-public-benefits-glossary'],
+      ]) {
+        const row = page.locator('.tools-item', { has: page.locator(`#${rowId}`) });
+        const video = row.getByTestId(`video-row-${file}`);
+        await video.scrollIntoViewIfNeeded();
+        assert.equal(await video.isVisible(), true, `${file} shows on its row without opening anything`);
+        assert.equal(await video.getAttribute('controls'), '');
+        assert.equal(await video.getAttribute('preload'), 'none', `${file} loads only when played`);
+        for (const asset of [await video.getAttribute('poster'), await video.locator('source').getAttribute('src'), await video.locator('track').getAttribute('src')]) {
+          const response = await page.request.get(`${baseURL}${asset}`);
+          assert.ok(response.ok(), `${asset} is served`);
+          assert.doesNotMatch(response.headers()['content-type'] ?? '', /text\/html/u, `${asset} is the file, not the app page`);
+        }
+        assert.match(await row.locator('figcaption').innerText(), /no sound\./u);
+        const box = await video.boundingBox();
+        assert.ok(box && box.x >= 0 && box.x + box.width <= width + 1, `${file} stays inside the page`);
+      }
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `no overflow at ${width}px`);
+      assert.deepEqual(errors, []);
+    } finally {
+      await page.close();
+    }
+  });
+}
+
 for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900]]) {
   test(`benefits by immigration status answers by status and by program at ${label} width`, async () => {
     const page = await browser.newPage({ viewport: { width, height } });

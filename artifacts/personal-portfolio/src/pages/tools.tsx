@@ -4,6 +4,8 @@ import { ArrowUpRight } from 'lucide-react';
 import { PartnerChangeReportingVideos } from './partner-change-reporting-videos';
 import { QcPlatformVideos } from './qc-platform-videos';
 import { RelatedReading } from '@/components/related-reading';
+import { toolVideoBase, videoLength } from '@/components/tool-parts';
+import { TOOL_VIDEOS, type ToolVideo } from '@/data/tool-videos';
 import { APS_GUIDE, note, notePath, readingFor, type Reading } from '@/data/notes';
 import './tools.css';
 
@@ -45,6 +47,7 @@ const TOOLS: Tool[] = [
     purpose: 'Tax help and benefits help often mean two visits and the same questions twice. This answers both from one set of answers, with the rule behind each figure.',
     forWhom: 'Families, tax site volunteers and SNAP outreach workers',
     where: IN_BROWSER,
+    more: <ToolRowVideo video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} name="Tax credits and SNAP screening" />,
   },
   {
     id: 'tool-immigration-status',
@@ -56,6 +59,7 @@ const TOOLS: Tool[] = [
     purpose: 'One card can mean a different answer for each program, and staff often read each rule by hand. This gives one answer for each program with its source, so a person is not turned away from help they can get.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
     where: IN_BROWSER,
+    more: <ToolRowVideo video={TOOL_VIDEOS['benefits-by-immigration-status']} name="Benefits by immigration status" />,
   },
   {
     id: 'tool-form-checker',
@@ -67,6 +71,7 @@ const TOOLS: Tool[] = [
     purpose: 'H.R. 1 puts more people under SNAP and Medicaid work rules, so more people are asked for a medical exemption form. This shows the least paperwork the federal rules require, with a model form and a short letter, so no one fills in more than that.',
     forWhom: 'People asked for the form, the providers who sign it, caseworkers and the agencies that write it',
     where: IN_BROWSER,
+    more: <ToolRowVideo video={TOOL_VIDEOS['medical-exemption-form-checker']} name="Medical exemption form checker" />,
   },
   {
     id: 'tool-plain-language-glossary',
@@ -78,6 +83,7 @@ const TOOLS: Tool[] = [
     purpose: 'Hard words in notices lead people to stop reading, miss a deadline and lose help. This gives each term plain words with its rule, so a writer can change the words without changing the rule.',
     forWhom: 'Residents, benefits navigators and agency staff who write notices and screens',
     where: IN_BROWSER,
+    more: <ToolRowVideo video={TOOL_VIDEOS['plain-language-public-benefits-glossary']} name="Plain language benefits glossary" />,
   },
   {
     id: 'tool-policy-navigator',
@@ -172,6 +178,37 @@ const READING = new Map<string, Reading[]>([
 ]);
 
 const BLUEPRINT = note('where-ai-touches-a-benefits-case');
+
+/**
+ * The same walkthrough the tool's own page shows under "How this tool works", here on the tool's row so every
+ * tool on Tools has its recording in view, as Partner change reporting and QC Platform do.
+ */
+function ToolRowVideo({ video, name }: { video: ToolVideo; name: string }) {
+  const base = toolVideoBase(video);
+  const caption = `tools-video-${video.file}`;
+  return (
+    <figure className="tools-recording" style={{ maxWidth: '100%', marginInline: 0 }}>
+      <video
+        className="tool-video"
+        style={{ display: 'block', width: '100%', maxWidth: 960, height: 'auto' }}
+        controls
+        preload="none"
+        playsInline
+        poster={`${base}-poster.jpg`}
+        width={1280}
+        height={800}
+        aria-label={`Walkthrough of ${name}`}
+        aria-describedby={caption}
+        data-testid={`video-row-${video.file}`}
+      >
+        <source src={`${base}.mp4`} type="video/mp4" />
+        <track kind="descriptions" src={`${base}.vtt`} srcLang="en" label="Scene descriptions" />
+        <a href={`${base}.mp4`}>Download the walkthrough of {name}</a>
+      </video>
+      <figcaption id={caption} className="tool-video-note">{videoLength(video.seconds)}, no sound. {video.shows}</figcaption>
+    </figure>
+  );
+}
 
 function ToolLink({ tool, className, testId, children }: { tool: Tool; className?: string; testId?: string; children: ReactNode }) {
   if (tool.external) return <a className={className} href={tool.href} data-testid={testId}>{children}</a>;
