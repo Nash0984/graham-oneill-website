@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:06.356 --> 00:00:16.523
+You are an administrator. Sign in with your own account. You see three pages that caseworkers do not.
+
+2
+00:00:17.445 --> 00:00:25.060
+Open Partners and keys. Each organization is known only by its public keys, and its reports count only with a data sharing agreement.
+
+3
+00:00:25.987 --> 00:00:34.131
+To add an organization, enter its name and the public key it sends you. Never take a private key. This one has no agreement yet.
+
+4
+00:00:35.052 --> 00:00:41.354
+Select Add partner. The page confirms it. Reports from this organization are refused until an agreement is on file.
+
+5
+00:00:42.280 --> 00:00:50.764
+To retire a key, select Revoke, then select it again to confirm. A revoked key is refused at once and cannot be added back.
+
+6
+00:00:51.696 --> 00:00:59.633
+Open Staff accounts. Give accounts only to people held to the agency's confidentiality rules. Choose a role and the programs they review.
+
+7
+00:01:00.563 --> 00:01:08.106
+Select Add account. The temporary password is shown once. Give it to the person privately. They must change it at first sign in.
+
+8
+00:01:09.026 --> 00:01:13.694
+To turn an account off, select Turn off. This ends its sessions at once.
+
+9
+00:01:14.632 --> 00:01:22.220
+Open Audit log. Every report, decision, sign in and account change is written here, with who did it. The page rechecks every entry.
+
+10
+00:01:23.140 --> 00:01:27.950
+When you finish, select Sign out. The three admin pages disappear from the tab bar.
