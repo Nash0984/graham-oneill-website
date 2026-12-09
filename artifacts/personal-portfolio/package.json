@@ -27,7 +27,7 @@
     "clsx": "catalog:",
     "lucide-react": "catalog:",
     "pdfjs-dist": "^6.5.438",
-    "playwright": "^1.65.1",
+    "playwright": "^1.65.2",
     "react": "catalog:",
     "react-dom": "catalog:",
     "tailwind-merge": "catalog:",
@@ -38,7 +38,7 @@
     "zod": "catalog:"
   },
   "dependencies": {
-    "docx": "9.16.1",
+    "docx": "9.16.2",
     "jspdf": "4.2.1"
   }
 }
