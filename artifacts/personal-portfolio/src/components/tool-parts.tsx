@@ -192,17 +192,27 @@ export function ToolBar({ name, links }: { name: string; links: { href: string; 
   );
 }
 
+/** Where a tool's walkthrough files are served, without the extension: the MP4, poster and captions share it. */
+export function toolVideoBase(video: ToolVideo) {
+  return `${import.meta.env.BASE_URL}videos/${video.file}`;
+}
+
+/** A video's running time in words, such as "1 minute 41 seconds". */
+export function videoLength(totalSeconds: number) {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  const unit = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
+  return [minutes > 0 && unit(minutes, 'minute'), (seconds > 0 || minutes === 0) && unit(seconds, 'second')].filter(Boolean).join(' ');
+}
+
 /**
  * A silent recording of the tool used from the Tools page to its finished answer, with a written account of what
  * happens on screen (WCAG 2.2 success criterion 1.2.1). It loads only when played.
  */
 export function ToolWalkthrough({ video }: { video: ToolVideo }) {
   const id = useId();
-  const base = `${import.meta.env.BASE_URL}videos/${video.file}`;
-  const minutes = Math.floor(video.seconds / 60);
-  const seconds = video.seconds % 60;
-  const unit = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
-  const length = [minutes > 0 && unit(minutes, 'minute'), (seconds > 0 || minutes === 0) && unit(seconds, 'second')].filter(Boolean).join(' ');
+  const base = toolVideoBase(video);
+  const length = videoLength(video.seconds);
   return (
     <>
       <h3>Watch it used</h3>
