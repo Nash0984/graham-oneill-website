@@ -9,7 +9,7 @@ import './tools.css';
 
 const POLICY_NAVIGATOR = 'https://tax-benefits-policy-system.onrender.com';
 const QC_PLATFORM = 'https://qc.appliedpolicysystems.com';
-const PARTNER_REPORTING = 'https://partner-change-reporting.onrender.com';
+const PARTNER_REPORTING = 'https://cpvp.appliedpolicysystems.com';
 
 const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
 const OWN_SITE = 'Opens on its own site, on a free host.';
