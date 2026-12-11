@@ -71,7 +71,7 @@ export const ruleCitation = (check: Check): Link => {
   const source = SOURCES[check.source ?? 'rule'];
   return { label: `${source.label}${check.paragraph}`, url: source.url };
 };
-/** The court order's link for a check whose rule a court changed, as "Commonwealth of Massachusetts v. Oz ... , Doc. 148". */
+/** The court order's link for a check whose rule a court changed, as "Commonwealth of Massachusetts v. Oz ... , Doc. 147". */
 export const rulingCitation = (check: Check): Link | null => {
   if (!check.ruling) return null;
   const source = SOURCES[check.ruling.source];

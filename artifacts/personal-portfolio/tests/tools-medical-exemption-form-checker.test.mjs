@@ -161,11 +161,15 @@ test('the frailty check shows the court order that set aside the work-rule test,
   assert.match(frailty.ruling.text, /October 29, 2026/);
   assert.match(frailty.ruling.text, /12-month look-back/);
   assert.deepEqual(rulingCitation(frailty), {
-    label: 'Commonwealth of Massachusetts v. Oz, No. 1:26-cv-12962 (D. Mass. Oct. 29, 2026), Order of Vacatur and Enjoinment, Doc. 148',
+    label: 'Commonwealth of Massachusetts v. Oz, No. 1:26-cv-12962 (D. Mass. Oct. 29, 2026), Memorandum and Order on Cross-Motions for Summary Judgment, Doc. 147',
     url: 'https://www.govinfo.gov/app/details/USCOURTS-mad-1_26-cv-12962',
   });
   assert.equal(rulingCitation(CHECKS.find((check) => check.id === 'signers')), null);
-  assert.ok(offlinePage().includes('USCOURTS-mad-1_26-cv-12962'), 'the offline copy links the order');
+  const offline = offlinePage();
+  assert.ok(offline.includes('USCOURTS-mad-1_26-cv-12962'), 'the offline copy links the order');
+  // Only the ruling note prints the order's name and the look-back sentence; the intro and the why row print the link alone.
+  assert.ok(offline.includes('Memorandum and Order on Cross-Motions for Summary Judgment, Doc. 147'), 'the offline copy names the order in the ruling note');
+  assert.ok(offline.includes('The court kept the rule&#39;s 12-month look-back'), 'the offline copy shows the ruling text');
   const page = readFileSync(new URL('../src/pages/medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
   assert.match(page, /check\.ruling && ruling/);
 });

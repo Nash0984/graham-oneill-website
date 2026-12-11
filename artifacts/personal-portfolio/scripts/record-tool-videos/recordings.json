@@ -204,7 +204,7 @@
       }
     },
     "medical-exemption-form-checker": {
-      "recordedFrom": "80b7ee667634a323f08838e43f078b0fd225812c",
+      "recordedFrom": "8513fa313b1979f2a413c8053c35b22673730189",
       "recordedOn": "2026-12-11",
       "files": {
         "artifacts/personal-portfolio/scripts/record-tool-videos/medical-exemption-form-checker.mjs": "99fd2f77bd9db9a07c377efb8e38ae389c7d6111afb657e97064889bcbfaa335",
@@ -216,11 +216,11 @@
         "artifacts/personal-portfolio/src/index.css": "779f8f8946c88a07dad092bcdd3c8efe414ea7695fa0023c72cb31e9761ba30a",
         "artifacts/personal-portfolio/src/main.tsx": "e7e03b61f962dc1787ea029d4941424475455366b5a4f079c8fcb4f5df4d076c",
         "artifacts/personal-portfolio/src/pages/medical-exemption-form-checker.css": "ed360adf98dc09995600fea608981313bf8011ab8276b6a7638caf8bc7935a37",
-        "artifacts/personal-portfolio/src/pages/medical-exemption-form-checker.tsx": "b311a9a48ffdec341e9f7881f7f843be6bce988d59e0e0a5f17de861c0765e17",
+        "artifacts/personal-portfolio/src/pages/medical-exemption-form-checker.tsx": "c1f3fdbff1acfc748a55433d38b12587820e76fa4d6055184adbbc6135353173",
         "artifacts/personal-portfolio/src/pages/tools.css": "28673eb8e3f2e0b64e2eb547166f89be9bb2acb5587a9c62f86520b48bbcb520",
         "artifacts/personal-portfolio/src/pages/tools.tsx": "410b29eb229f0fd1534762a166e103ab66636e8fb84035cac15915262829aafe",
-        "artifacts/personal-portfolio/src/tools/medical-exemption-form-checker/form-checker.ts": "0f33d63d6aeee75929fac5d7960e0c4cbc6a8d8487c5a2e1d3c5cde1c1be36ee",
-        "artifacts/personal-portfolio/src/tools/medical-exemption-form-checker/form-checks.json": "e5987687b53310208e5bf7b4bb58e3343d7159eca0ec7332fe465d9fff2da11b"
+        "artifacts/personal-portfolio/src/tools/medical-exemption-form-checker/form-checker.ts": "b8475a7d37b059ed4c8c2965987ec1f5665d40a78da44aea2726c33502c2c5b4",
+        "artifacts/personal-portfolio/src/tools/medical-exemption-form-checker/form-checks.json": "6a6aa55adb16372e175f078c6a00bf4aee8f0962d8047f18a9e1944dd6dd1f8c"
       }
     },
     "plain-language-public-benefits-glossary": {
