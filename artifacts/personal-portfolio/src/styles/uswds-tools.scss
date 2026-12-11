@@ -45,7 +45,8 @@
   .usa-button--unstyled, .usa-button--unstyled:visited { min-height: 44px; padding: 0 .25rem; font-size: 1rem; width: auto; color: var(--link); text-decoration: underline; text-underline-offset: .2em; }
   .usa-button--unstyled:hover, .usa-button--unstyled:active { color: var(--accent-strong); background: none; }
   .usa-link, .usa-link:visited { color: var(--link); }
-  .usa-button:not(.usa-button--unstyled) { color: var(--on-accent); }
+  // Enabled buttons only: a disabled button keeps the USWDS disabled text color, which meets contrast on its gray fill.
+  .usa-button:not(.usa-button--unstyled):not(:disabled):not([aria-disabled="true"]) { color: var(--on-accent); }
   .usa-input, .usa-select, .usa-textarea { border-color: var(--control-border); border-width: 2px; }
   .usa-textarea { height: auto; min-height: 10rem; }
   .usa-label { font-size: 1.125rem; margin-top: 0; font-weight: 700; max-width: none; }
