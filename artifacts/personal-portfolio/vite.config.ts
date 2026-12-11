@@ -45,6 +45,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, 'src'),
+      // Icons that USWDS component CSS points at (alert, radio tile, select arrow).
+      '@uswds-dist': path.resolve(import.meta.dirname, 'node_modules/@uswds/uswds/dist'),
       // The copied qc_platform code imports node:fs, node:crypto and z3-solver; the browser build gets
       // stand-ins (src/tools/rules-engine) that fail loudly if a tool ever calls them.
       'node:fs': path.resolve(import.meta.dirname, 'src/tools/rules-engine/browser-file-system.js'),
@@ -57,6 +59,17 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, 'dist/public'),
     emptyOutDir: true,
+  },
+  css: {
+    preprocessorOptions: {
+      // USWDS component partials, imported by src/styles/uswds-tools.scss.
+      scss: {
+        api: 'modern-compiler',
+        loadPaths: [path.resolve(import.meta.dirname, 'node_modules/@uswds/uswds/packages')],
+        quietDeps: true,
+        silenceDeprecations: ['import', 'global-builtin'],
+      },
+    },
   },
   server: {
     port,

@@ -1,3 +1,4 @@
+import '@/styles/uswds-tools.scss';
 import './benefits-by-immigration-status.css';
 import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { Link } from 'wouter';
@@ -287,24 +288,30 @@ function DocumentPicture({ doc, alt, testId }: { doc: Doc; alt: string; testId?:
 /** The USWDS step indicator, cut to one thin bar: "Step 2 of 3" above, a segment per step, names on wide screens. */
 function StepIndicator({ steps, current }: { steps: string[]; current: number }) {
   return (
-    <div className="status-progress">
-      <p>
-        Step {current + 1} of {steps.length}
-      </p>
-      <ol>
+    <div className="usa-step-indicator status-progress" aria-label="progress">
+      <ol className="usa-step-indicator__segments">
         {steps.map((label, index) => {
-          let place = 'is-ahead';
+          let kind = '';
           let words = ', not done yet';
-          if (index < current) [place, words] = ['is-done', ', done'];
-          if (index === current) [place, words] = ['is-current', ''];
+          if (index < current) [kind, words] = [' usa-step-indicator__segment--complete', ', done'];
+          if (index === current) [kind, words] = [' usa-step-indicator__segment--current', ''];
           return (
-            <li key={label} className={place} aria-current={index === current ? 'step' : undefined}>
-              <span className="status-progress-name">{label}</span>
-              <span className="sr-only">{words}</span>
+            <li key={label} className={`usa-step-indicator__segment${kind}`} aria-current={index === current ? 'step' : undefined}>
+              <span className="usa-step-indicator__segment-label status-progress-name">
+                {label}
+                <span className="sr-only">{words}</span>
+              </span>
             </li>
           );
         })}
       </ol>
+      <div className="usa-step-indicator__header">
+        <p className="usa-step-indicator__heading">
+          <span className="usa-step-indicator__heading-counter">
+            Step {current + 1} of {steps.length}
+          </span>
+        </p>
+      </div>
     </div>
   );
 }
@@ -321,21 +328,24 @@ function ErrorSummary({
 }) {
   const titleId = useId();
   return (
-    <div className="status-error-summary" role="alert" aria-labelledby={titleId} tabIndex={-1} ref={summaryRef} data-testid="error-summary">
-      <h2 id={titleId}>There is a problem</h2>
-      <ul>
-        <li>
-          <a
-            href={`#${fieldId}`}
-            onClick={(event) => {
-              event.preventDefault();
-              document.getElementById(fieldId)?.focus();
-            }}
-          >
-            {message}
-          </a>
-        </li>
-      </ul>
+    <div className="usa-alert usa-alert--error status-error-summary" role="alert" aria-labelledby={titleId} tabIndex={-1} ref={summaryRef} data-testid="error-summary">
+      <div className="usa-alert__body">
+        <h2 id={titleId} className="usa-alert__heading">There is a problem</h2>
+        <ul className="usa-list usa-list--unstyled">
+          <li>
+            <a
+              className="usa-link"
+              href={`#${fieldId}`}
+              onClick={(event) => {
+                event.preventDefault();
+                document.getElementById(fieldId)?.focus();
+              }}
+            >
+              {message}
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
   );
 }
@@ -343,7 +353,7 @@ function ErrorSummary({
 /** The inline error above a field, read out with the field. */
 function FieldError({ id, message }: { id: string; message: string }) {
   return (
-    <p className="status-error-message" id={id} data-testid="text-code-result">
+    <p className="usa-error-message status-error-message" id={id} data-testid="text-code-result">
       <span className="sr-only">Error: </span>
       {message}
     </p>
@@ -361,7 +371,7 @@ function useTip() {
     button: (label: string, about?: string, testId?: string) => (
       <button
         type="button"
-        className="status-tip-button"
+        className="usa-button usa-button--unstyled status-tip-button"
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen(!open)}
@@ -413,24 +423,28 @@ function RadioRows({
 }) {
   return (
     <div className="status-options">
-      {options.map((option, index) => (
-        <label key={option.id} className="status-option">
-          <input
-            type="radio"
-            id={index === 0 ? firstId : undefined}
-            name={name}
-            value={option.id}
-            checked={value === option.id}
-            aria-invalid={error || undefined}
-            onChange={() => onChange(option.id)}
-            data-testid={`${testIdPrefix}-${option.id}`}
-          />
-          <span className="status-option-text">
-            <span>{option.label}</span>
-            {option.hint && <span className="status-option-hint">{option.hint}</span>}
-          </span>
-        </label>
-      ))}
+      {options.map((option, index) => {
+        const id = index === 0 ? firstId : `${firstId}-${option.id}`;
+        return (
+          <div key={option.id} className="usa-radio">
+            <input
+              className="usa-radio__input usa-radio__input--tile"
+              type="radio"
+              id={id}
+              name={name}
+              value={option.id}
+              checked={value === option.id}
+              aria-invalid={error || undefined}
+              onChange={() => onChange(option.id)}
+              data-testid={`${testIdPrefix}-${option.id}`}
+            />
+            <label className="usa-radio__label" htmlFor={id}>
+              <span>{option.label}</span>
+              {option.hint && <span className="usa-checkbox__label-description status-option-hint">{option.hint}</span>}
+            </label>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -445,10 +459,10 @@ function PlacePicker({ value, onChange }: { value: string; onChange: (id: string
   const id = useId();
   return (
     <div className="status-place">
-      <label htmlFor={id}>Where do they live?</label>
+      <label className="usa-label" htmlFor={id}>Where do they live?</label>
       <select
         id={id}
-        className="status-input status-select status-place-select"
+        className="usa-select status-input status-select status-place-select"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         data-testid="select-place"
@@ -669,7 +683,7 @@ export default function BenefitsByImmigrationStatus() {
     </a>
   );
   const continueButton = (testId = 'button-continue', label = 'Continue') => (
-    <button type="submit" className="status-primary" data-testid={testId}>
+    <button type="submit" className="usa-button status-primary" data-testid={testId}>
       {label}
     </button>
   );
@@ -693,7 +707,7 @@ export default function BenefitsByImmigrationStatus() {
         </header>
         <p>2 questions. Have the person's card or I-94 at hand.</p>
         <p className="status-start-actions">
-          <a className="status-primary" {...stepLink(PAPERS)} data-testid="button-start">
+          <a className="usa-button status-primary" {...stepLink(PAPERS)} data-testid="button-start">
             Look up a card
           </a>
           <a {...stepLink({ step: 'list' })} data-testid="link-start-list">
@@ -830,7 +844,7 @@ export default function BenefitsByImmigrationStatus() {
             {message && <FieldError id={codeError} message={message} />}
             <input
               id={codeField}
-              className="status-input status-code-input"
+              className="usa-input status-input status-code-input"
               aria-describedby={message ? `${codeHint} ${codeError}` : codeHint}
               aria-invalid={message ? true : undefined}
               value={typed}
@@ -967,7 +981,7 @@ export default function BenefitsByImmigrationStatus() {
             {message && <FieldError id={errorId} message={message} />}
             <select
               id={picker.id}
-              className="status-input status-select"
+              className="usa-select status-input status-select"
               value={picker.value}
               aria-invalid={message ? true : undefined}
               aria-describedby={message ? errorId : undefined}
@@ -998,7 +1012,7 @@ export default function BenefitsByImmigrationStatus() {
   }
 
   return (
-    <div className={`tool-page status-page status-at-${view.step}`} onClickCapture={onBarClick}>
+    <div className={`tool-page uswds-tool status-page status-at-${view.step}`} onClickCapture={onBarClick}>
       <ToolBar
         name={TOOL_NAME}
         links={[
@@ -1187,7 +1201,7 @@ function AnswerSheet({
 
   const actions = (
     <div className="status-actions">
-      <button type="button" className="status-primary" onClick={() => window.print()} data-testid="button-print-sheet">
+      <button type="button" className="usa-button status-primary" onClick={() => window.print()} data-testid="button-print-sheet">
         Print this answer
       </button>
       <a
@@ -1378,7 +1392,7 @@ function AllStatuses({
       <p className="status-hint">Select a status or a program to see its answer and the rules behind it.</p>
       <PlacePicker value={place} onChange={choosePlace} />
       <div className="status-actions">
-        <button type="button" className="status-primary" onClick={() => window.print()} data-testid="button-print-table">
+        <button type="button" className="usa-button status-primary" onClick={() => window.print()} data-testid="button-print-table">
           Print the table
         </button>
       </div>
