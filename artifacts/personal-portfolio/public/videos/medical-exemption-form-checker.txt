@@ -1,0 +1,45 @@
+A clinic gets a medical exemption form for SNAP and Medicaid. Does the patient need it, and does it ask too much?
+
+The clinic starts on the Tools page.
+
+The checker holds the federal rules for SNAP and Medicaid.
+
+First: does this patient need a form at all?
+
+Each way to skip the form links to the rule behind it.
+
+Next, the clinic checks the form itself against both rules.
+
+Who the form says can sign it.
+
+Whether it asks for a diagnosis.
+
+What it asks the doctor or nurse to decide.
+
+Whether it says clear cases need no form.
+
+Whether it asks for proof before the agency checks its records.
+
+Whether it asks for a medical records release.
+
+How it asks about medical frailty, for Medicaid.
+
+Whether it says how to ask when a condition is not on the list.
+
+4 of 8 parts of this form don't fully match the federal rule.
+
+One line for each program, with the federal minimum for every part of the form.
+
+What the rule says about a diagnosis, with its source.
+
+The clinic can offer a model form that follows the rules.
+
+Or a short letter its provider can sign.
+
+The provider adds the patient's name.
+
+Then the program, the condition and how long it will last.
+
+The letter gives the statement each rule asks for, and prints on one page.
+
+4 of 8 parts of this form don't fully match the federal rule. The clinic has a model form and a one-page letter that ask for no more.
