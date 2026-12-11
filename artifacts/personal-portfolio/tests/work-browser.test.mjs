@@ -312,6 +312,11 @@ const FRAGMENT_ENTRIES = [
   { label: 'Tools by earlier address', path: '/tools#tool-policy-system', target: 'tool-policy-system' },
   { label: 'Work by address', path: '/work#case-yei', target: 'case-yei' },
   { label: 'Work by link', path: '/work', link: 'link-index-chop', target: 'case-chop' },
+  // Dec 11, 2026: Graham asked for navigation on every long page, so each one lists its sections.
+  { label: 'Tools by link', path: '/tools', link: 'link-index-tool-qc-review', target: 'tool-qc-review' },
+  { label: 'Publications by link', path: '/publications', link: 'link-jump-notes', target: 'notes' },
+  { label: 'Resume by link', path: '/resume', link: 'link-index-boards', target: 'boards' },
+  { label: 'Note section by address', path: '/notes/five-questions-before-an-ai-tool-touches-a-benefits-case#the-test', target: 'the-test' },
   { label: 'Glossary by address', path: '/tools/plain-language-public-benefits-glossary#program-12', target: 'program-12' },
   { label: 'Glossary by link', path: '/tools/plain-language-public-benefits-glossary', link: 'link-program-12', target: 'program-12' },
 ];
@@ -376,6 +381,80 @@ for (const width of [320, 390, 768, 1280]) {
     }
   });
 }
+
+// Dec 11, 2026: Graham asked for every long page to have navigation that cuts the scrolling. Each long page lists
+// its sections, as the USWDS in-page navigation and the GOV.UK contents list do: above the content on a phone and
+// beside it, in view, on a wide screen.
+const INDEXED_PAGES = [
+  { path: '/work', index: 'nav-work-index', sections: 'ol.cases > li h2' },
+  { path: '/tools', index: 'nav-tools-index', sections: '.tools-list > li > h2' },
+  { path: '/publications', index: 'nav-publications-index', sections: '.entry-section > h2' },
+  { path: '/resume', index: 'nav-resume-index', sections: '.resume-section > h2' },
+  { path: '/notes/where-ai-touches-a-benefits-case', index: 'nav-note-index', sections: '.article-body > h2' },
+  { path: '/notes/five-questions-before-an-ai-tool-touches-a-benefits-case', index: 'nav-note-index', sections: '.article-body > h2' },
+  { path: '/notes/missing-is-not-no', index: 'nav-note-index', sections: '.article-body > h2' },
+  { path: '/notes/did-the-error-rate-move-or-did-the-ruler', index: 'nav-note-index', sections: '.article-body > h2' },
+];
+
+for (const viewport of [
+  { label: 'phone', width: 390, height: 844 },
+  { label: 'desktop', width: 1280, height: 900 },
+]) {
+  test(`each long page lists its sections in order at ${viewport.label} width`, async () => {
+    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, reducedMotion: 'reduce' });
+    try {
+      for (const entry of INDEXED_PAGES) {
+        await page.goto(`${baseURL}${entry.path}`);
+        const index = page.getByTestId(entry.index);
+        await index.getByRole('link').first().waitFor();
+        assert.equal(await index.getByRole('heading', { level: 2, name: 'On this page' }).isVisible(), true, entry.path);
+        const hrefs = await index.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+        const ids = await page.locator(entry.sections).evaluateAll((headings) => headings.map((heading) => `#${heading.id}`));
+        assert.deepEqual(hrefs, ids, `${entry.path} lists every section heading, in page order`);
+        const indexBox = await index.boundingBox();
+        const firstSection = await page.locator(entry.sections).first().boundingBox();
+        if (viewport.label === 'phone') {
+          assert.ok(indexBox.y + indexBox.height <= firstSection.y, `${entry.path}: on a phone the list sits above the content`);
+        } else {
+          assert.ok(indexBox.x > firstSection.x + firstSection.width, `${entry.path}: on desktop the list sits beside the content`);
+          // Partway down; near the foot the list rides up with the end of the content, as sticky lists do.
+          const count = await page.locator(entry.sections).count();
+          await page.locator(entry.sections).nth(Math.floor(count / 2)).scrollIntoViewIfNeeded();
+          const stuck = await index.boundingBox();
+          assert.ok(stuck.y >= 0 && stuck.y < 200, `${entry.path}: on desktop the list stays in view`);
+        }
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+          `${entry.path} must not scroll sideways at ${viewport.width}px`);
+      }
+    } finally {
+      await page.close();
+    }
+  });
+}
+
+test('Back to top shows after a screen of scrolling and returns to the page heading by keyboard', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  try {
+    await page.goto(`${baseURL}/tools`);
+    const back = page.getByTestId('link-back-to-top');
+    assert.equal(await back.isVisible(), false, 'hidden at the top of the page');
+    await page.evaluate(() => window.scrollTo({ top: innerHeight * 3 }));
+    await back.waitFor({ state: 'visible' });
+    const box = await back.boundingBox();
+    assert.ok(box.y + box.height <= 844 && box.y > 844 / 2, 'it sits at the bottom of the screen');
+    await back.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.scrollY === 0);
+    assert.equal(await page.locator('main').evaluate((element) => element === document.activeElement), true);
+    await back.waitFor({ state: 'hidden' });
+    // A short page never shows it.
+    await page.goto(`${baseURL}/contact`);
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight }));
+    assert.equal(await back.isVisible(), false, 'Contact is too short to need it');
+  } finally {
+    await page.close();
+  }
+});
 
 test('older links to the software on Work and Tools open Tools', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 900 }, reducedMotion: 'reduce' });

@@ -3,6 +3,7 @@ import { PUBLICATIONS, TALKS } from '@/data/publications';
 import { NOTES, notePath } from '@/data/notes';
 import { Reveal } from '@/components/motion';
 import { EntryList, REVEAL_STEP_MS } from '@/components/entry-list';
+import { PageWithIndex } from '@/components/on-this-page';
 
 /** The notes I wrote for this site. Each opens here and is dated by the work it grew out of. */
 function NoteList() {
@@ -61,20 +62,18 @@ export default function Publications() {
           notes I wrote for this site. Each entry identifies my role.
         </p>
       </header>
-      <nav className="jump" aria-label="Publications sections">
+      <PageWithIndex
+        items={SECTIONS.map((s) => ({ id: s.id, label: s.title, count: s.count, testId: `link-jump-${s.id}` }))}
+        testId="nav-publications-index"
+      >
         {SECTIONS.map((s) => (
-          <a key={s.id} href={`#${s.id}`} data-testid={`link-jump-${s.id}`}>
-            {s.title} <span className="count">{s.count}</span>
-          </a>
+          <section key={s.id} aria-labelledby={s.id} className="entry-section" data-page-section>
+            <h2 id={s.id} tabIndex={-1}>{s.title}</h2>
+            <p className="entry-section-intro">{s.intro}</p>
+            {s.list}
+          </section>
         ))}
-      </nav>
-      {SECTIONS.map((s) => (
-        <section key={s.id} aria-labelledby={s.id} className="entry-section">
-          <h2 id={s.id} tabIndex={-1}>{s.title}</h2>
-          <p className="entry-section-intro">{s.intro}</p>
-          {s.list}
-        </section>
-      ))}
+      </PageWithIndex>
     </>
   );
 }

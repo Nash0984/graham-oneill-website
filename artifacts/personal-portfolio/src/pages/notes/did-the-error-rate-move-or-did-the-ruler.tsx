@@ -51,7 +51,7 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
         Thresholds are from the <Cite href={SOURCES.snapErrorTolerance}>FNS error tolerance threshold history</Cite>.
       </p>
 
-      <h2>The ruler kept changing</h2>
+      <h2 id="the-ruler-kept-changing">The ruler kept changing</h2>
       <p>
         Quality control only counts an error above a dollar threshold
         (<Cite href={SOURCES.usc7Section2025}>7 U.S.C. 2025(c)(1)(A)(ii)</Cite>). That threshold was $5 through fiscal
@@ -72,7 +72,7 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
         real? Comparing 2013 with 2023 treats both numbers as if they came off the same ruler. They didn't.
       </p>
 
-      <h2>What doesn't follow</h2>
+      <h2 id="what-doesnt-follow">What doesn't follow</h2>
       <p>
         The common response to a high error rate is tighter verification: more documents, more checks, more proof. I
         haven't seen evidence that this lowers the payment error rate; most of what's cited is correlation. SNAP rules
@@ -88,7 +88,7 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
         from one column into the other.
       </p>
 
-      <h2>How I read the numbers now</h2>
+      <h2 id="how-i-read-the-numbers-now">How I read the numbers now</h2>
       <p>
         Comparisons across years hold only within the same threshold and the same review rules. The payment error
         rate and the case and procedural error rate get read together. Before calling anything a trend, I check what
