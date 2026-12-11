@@ -403,7 +403,17 @@ function ffmpeg(args) {
   if (result.status !== 0) throw new Error(`ffmpeg failed: ffmpeg ${args.join(' ')}`);
 }
 
-/** Writes the MP4 (H.264, no sound), a poster image and the caption file next to each other. */
+/**
+ * The scene descriptions as plain text: each caption once, in order, a blank line between them. Pages link this file
+ * for people who would rather read the walkthrough than watch it.
+ */
+export function buildText(captions) {
+  const lines = [];
+  for (const { text } of captions) if (text && text !== lines.at(-1)) lines.push(text);
+  return `${lines.map((line) => (/[.?!]$/u.test(line) ? line : `${line}.`)).join('\n\n')}\n`;
+}
+
+/** Writes the MP4 (H.264, no sound), a poster image, the caption file and the scene descriptions next to each other. */
 export function saveVideo({ webm, captions, endSeconds, posterAt, trimSeconds = 0 }, outDir, name) {
   mkdirSync(outDir, { recursive: true });
   const mp4 = path.join(outDir, `${name}.mp4`);
@@ -412,5 +422,6 @@ export function saveVideo({ webm, captions, endSeconds, posterAt, trimSeconds = 
   ffmpeg(['-ss', String(posterAt ?? Math.max(0, endSeconds - 2)), '-i', mp4, '-frames:v', '1', '-q:v', '4',
     path.join(outDir, `${name}-poster.jpg`)]);
   writeFileSync(path.join(outDir, `${name}.vtt`), buildVtt(captions, endSeconds));
+  writeFileSync(path.join(outDir, `${name}.txt`), buildText(captions));
   return { mp4, seconds: endSeconds };
 }

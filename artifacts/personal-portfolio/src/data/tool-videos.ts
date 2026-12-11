@@ -30,4 +30,10 @@ export const TOOL_VIDEOS = {
     shows:
       'An agency writer in Pennsylvania must tell a household its SNAP will end, starting from the Tools page. "Fair hearing" is looked up with Pennsylvania picked, showing plain words, an example and the primary source, then eCIS, Pennsylvania\'s benefit system. Then the draft notice is checked, one click swaps in 6 plain words, and the result lists what is left to fix, each with a plain fix and its source.',
   },
+  'tax-and-benefits-policy-navigator': {
+    file: 'tax-and-benefits-policy-navigator',
+    seconds: 120,
+    shows:
+      'A benefits navigator in Philadelphia helps a parent of two, starting from the Tools page and opening the policy navigator.',
+  },
 } satisfies Record<string, ToolVideo>;

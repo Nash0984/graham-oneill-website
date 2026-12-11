@@ -36,6 +36,9 @@
       "artifacts/personal-portfolio/src/tools/plain-language-public-benefits-glossary/*",
       "artifacts/personal-portfolio/src/pages/plain-language-public-benefits-glossary*",
       "artifacts/personal-portfolio/scripts/record-tool-videos/plain-language-public-benefits-glossary.mjs"
+    ],
+    "tax-and-benefits-policy-navigator": [
+      "artifacts/personal-portfolio/scripts/record-tool-videos/tax-and-benefits-policy-navigator.mjs"
     ]
   }
 }
