@@ -3,6 +3,9 @@ Reviewer: document and submit a case
 Sign in as a reviewer
 A quality control reviewer sees only their own cases.
 
+Start from the home page
+The next step and the open cases are listed here.
+
 Open an assigned case
 The case opens from the case list, on its calculation tab.
 

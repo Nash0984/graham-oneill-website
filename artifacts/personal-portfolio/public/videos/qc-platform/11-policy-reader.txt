@@ -1,10 +1,10 @@
-Policy manual: open and read a source
+A reviewer reads the policy behind a rule
 
-Sign in
-Fictional cases in a test copy, seen as the software owner.
+A quality control reviewer signs in
+A password first, then a passkey.
 
-Open the policy manual
-Ask about policy or open the policy reader.
+A reviewer needs the wording of a rule
+Ask about policy, or open the policy reader.
 
-Read a source
+Read the source itself
 Each rule stays linked to the manual section it came from.
