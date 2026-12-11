@@ -1,3 +1,4 @@
+import '@/styles/uswds-tools.scss';
 import './plain-language-public-benefits-glossary.css';
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Link } from 'wouter';
@@ -87,7 +88,7 @@ function CopyButton({ text, name }: { text: string; name: string }) {
   const messages = { idle: '', copied: 'Copied', failed: 'Copy did not work. Select the words and copy them.' };
   return (
     <span className="glossary-copy">
-      <button type="button" className="glossary-text-button" onClick={copy} aria-label={`Copy the plain words for ${name}`}>Copy</button>
+      <button type="button" className="usa-button usa-button--unstyled glossary-text-button" onClick={copy} aria-label={`Copy the plain words for ${name}`}>Copy</button>
       <span role="status" className="glossary-copy-status">{messages[state]}</span>
     </span>
   );
@@ -143,9 +144,9 @@ function SelectField({ label, value, onChange, children, testId }: {
 }) {
   const id = useId();
   return (
-    <div className="glossary-field">
-      <label htmlFor={id}>{label}</label>
-      <select id={id} value={value} onChange={(event) => { onChange(event.target.value); }} data-testid={testId}>{children}</select>
+    <div className="usa-form-group glossary-field">
+      <label className="usa-label" htmlFor={id}>{label}</label>
+      <select className="usa-select" id={id} value={value} onChange={(event) => { onChange(event.target.value); }} data-testid={testId}>{children}</select>
     </div>
   );
 }
@@ -160,9 +161,9 @@ const JurisdictionOptions = () => (
 function DateField({ label, value, onChange, testId }: { label: string; value: string; onChange: (value: string) => void; testId: string }) {
   const id = useId();
   return (
-    <div className="glossary-field">
-      <label htmlFor={id}>{label}</label>
-      <input id={id} type="date" value={value} onChange={(event) => { onChange(event.target.value || todayIso()); }} data-testid={testId} />
+    <div className="usa-form-group glossary-field">
+      <label className="usa-label" htmlFor={id}>{label}</label>
+      <input className="usa-input" id={id} type="date" value={value} onChange={(event) => { onChange(event.target.value || todayIso()); }} data-testid={testId} />
     </div>
   );
 }
@@ -246,7 +247,7 @@ function Lookup({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
         <h2>No term matches "{query.trim()}"{filtered ? ' with these choices' : ''}</h2>
         {hint && <p>{hint}</p>}
         <p>Try one word, such as income, hearing or savings, a program name such as SNAP or WIC, or a citation such as 7 CFR 273.2.</p>
-        {filtered && <p><button type="button" className="glossary-text-button" onClick={reset}>Show every jurisdiction and program</button></p>}
+        {filtered && <p><button type="button" className="usa-button usa-button--unstyled glossary-text-button" onClick={reset}>Show every jurisdiction and program</button></p>}
       </div>
     );
   } else if (found.searched) {
@@ -300,10 +301,10 @@ function Lookup({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
   return (
     <>
       <form className="glossary-controls" role="search" onSubmit={(event) => { event.preventDefault(); }}>
-        <div className="glossary-field glossary-search">
-          <label htmlFor={searchId}>Search for a word, its plain wording or a citation</label>
-          <span className="glossary-hint" id={`${searchId}-hint`}>For example: food stamps, hearing or 7 CFR 273.13</span>
-          <input id={searchId} type="search" value={query} onChange={(event) => { setQuery(event.target.value); }} aria-describedby={`${searchId}-hint`} autoComplete="off" data-testid="input-lookup-search" />
+        <div className="usa-form-group glossary-field glossary-search">
+          <label className="usa-label" htmlFor={searchId}>Search for a word, its plain wording or a citation</label>
+          <span className="usa-hint glossary-hint" id={`${searchId}-hint`}>For example: food stamps, hearing or 7 CFR 273.13</span>
+          <input className="usa-input" id={searchId} type="search" value={query} onChange={(event) => { setQuery(event.target.value); }} aria-describedby={`${searchId}-hint`} autoComplete="off" data-testid="input-lookup-search" />
         </div>
         <SelectField label="Jurisdiction" value={jurisdiction} onChange={setJurisdiction} testId="select-lookup-jurisdiction"><JurisdictionOptions /></SelectField>
         <SelectField label="Program" value={program} onChange={setProgram} testId="select-lookup-program">
@@ -338,6 +339,8 @@ function verdict(report: Report): { tone: string; text: string } {
   ];
   return cases.find((entry) => entry.when) ?? { tone: 'pass', text: `No errors or warnings. ${levelPart}${explain}` };
 }
+
+const ALERT_KIND: Record<string, string> = { error: 'error', warning: 'warning', pass: 'success' };
 
 const READING_SCORE: Record<Language, { name: string; target: string }> = {
   en: { name: 'Reading grade', target: 'target 6.0 or lower' },
@@ -405,17 +408,18 @@ function Checker({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
           <SelectField label="Jurisdiction" value={jurisdiction} onChange={setJurisdiction} testId="select-check-jurisdiction"><JurisdictionOptions /></SelectField>
           <DateField label="Date the text takes effect" value={asOf} onChange={setAsOf} testId="input-check-date" />
         </div>
-        <div className="glossary-field">
-          <label htmlFor={textId}>Notice or screen text</label>
-          <span className="glossary-hint">
+        <div className="usa-form-group glossary-field">
+          <label className="usa-label" htmlFor={textId}>Notice or screen text</label>
+          <span className="usa-hint glossary-hint">
             Paste a draft, or try a{' '}
-            <button type="button" className="glossary-text-button glossary-inline" onClick={() => { loadSample(SAMPLES.notice); }} data-testid="button-sample-notice">sample notice</button>
+            <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(SAMPLES.notice); }} data-testid="button-sample-notice">sample notice</button>
             {' '}or a{' '}
             <span className="glossary-nowrap">
-              <button type="button" className="glossary-text-button glossary-inline" onClick={() => { loadSample(SAMPLES.screen); }} data-testid="button-sample-screen">sample screen</button>.
+              <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(SAMPLES.screen); }} data-testid="button-sample-screen">sample screen</button>.
             </span>
           </span>
           <textarea
+            className="usa-textarea"
             id={textId}
             ref={textRef}
             rows={8}
@@ -426,28 +430,32 @@ function Checker({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
           />
         </div>
         <p className="glossary-actions">
-          <button type="button" className="button glossary-primary" onClick={applyFixes} disabled={fixes.count === 0} data-testid="button-apply-fixes">
+          <button type="button" className="usa-button glossary-primary" onClick={applyFixes} disabled={fixes.count === 0} data-testid="button-apply-fixes">
             {fixes.count ? `Make ${plural(fixes.count, 'plain word swap', 'plain word swaps')}` : 'No plain word swaps to make'}
           </button>
-          {undo !== null && <button type="button" className="glossary-text-button" onClick={restore} data-testid="button-undo-fixes">Undo the swaps</button>}
-          {text && <button type="button" className="glossary-text-button" onClick={() => { setText(''); setOriginal(''); setUndo(null); }}>Clear</button>}
+          {undo !== null && <button type="button" className="usa-button usa-button--unstyled glossary-text-button" onClick={restore} data-testid="button-undo-fixes">Undo the swaps</button>}
+          {text && <button type="button" className="usa-button usa-button--unstyled glossary-text-button" onClick={() => { setText(''); setOriginal(''); setUndo(null); }}>Clear</button>}
         </p>
         <details className="glossary-compare" open={compareOpen} onToggle={(event) => { setCompareOpen(event.currentTarget.open); }}>
           <summary>Compare with the text you are rewriting</summary>
-          <div className="glossary-field">
-            <label htmlFor={originalId}>Original text</label>
-            <span className="glossary-hint" id={`${originalId}-hint`}>The checker lists any number, date or citation the new text drops.</span>
-            <textarea id={originalId} rows={4} lang={language} value={original} onChange={(event) => { setOriginal(event.target.value); }} aria-describedby={`${originalId}-hint`} data-testid="input-check-original" />
+          <div className="usa-form-group glossary-field">
+            <label className="usa-label" htmlFor={originalId}>Original text</label>
+            <span className="usa-hint glossary-hint" id={`${originalId}-hint`}>The checker lists any number, date or citation the new text drops.</span>
+            <textarea className="usa-textarea" id={originalId} rows={4} lang={language} value={original} onChange={(event) => { setOriginal(event.target.value); }} aria-describedby={`${originalId}-hint`} data-testid="input-check-original" />
           </div>
         </details>
       </div>
 
       <section className="glossary-checker-result" aria-labelledby="glossary-result-title" data-testid="section-check-result">
         <h2 id="glossary-result-title">Result</h2>
-        {empty && <p className="glossary-hint">Paste text or load a sample to check it.</p>}
+        {empty && <p className="usa-hint glossary-hint">Paste text or load a sample to check it.</p>}
         {!empty && (
             <>
-              <p className={`glossary-verdict is-${result.tone}`} data-testid="text-check-verdict">{result.text}</p>
+              <div className={`usa-alert usa-alert--slim usa-alert--${ALERT_KIND[result.tone] ?? 'info'} glossary-verdict is-${result.tone}`}>
+                <div className="usa-alert__body">
+                  <p className="usa-alert__text" data-testid="text-check-verdict">{result.text}</p>
+                </div>
+              </div>
               <dl className="glossary-scores">
                 <div>
                   <dt>{READING_SCORE[r.language].name}</dt>
@@ -535,7 +543,7 @@ export default function PlainLanguagePublicBenefitsGlossary() {
   const shared = { jurisdiction, setJurisdiction, asOf, setAsOf };
 
   return (
-    <div className="plain-glossary tool-page">
+    <div className="plain-glossary tool-page uswds-tool">
       <ToolBar
         name={TOOL_NAME}
         links={[

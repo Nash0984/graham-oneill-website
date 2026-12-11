@@ -1,0 +1,56 @@
+// USWDS 3 components for the tool pages that opt in, and nothing else.
+// Every rule is nested under .uswds-tool, so a page without that class cannot change. No html, body, :root,
+// element or @font-face rules are loaded (uswds-global and uswds-typography stay out). Colors are USWDS tokens
+// that match the values in index.css; the font stack puts the site's Source Sans 3 behind USWDS's token.
+@use "sass:meta";
+@use "uswds-core" with (
+  $theme-image-path: "@uswds-dist/img",
+  $theme-font-path: "@uswds-dist/fonts",
+  $theme-show-notifications: false,
+  $theme-show-compile-warnings: false,
+  $theme-color-base-family: "gray-warm",
+  $theme-color-primary-family: "orange-warm",
+  $theme-color-primary: "orange-warm-60",
+  $theme-color-primary-vivid: "orange-warm-60",
+  $theme-color-primary-dark: "orange-warm-70v",
+  $theme-color-primary-darker: "orange-warm-70v",
+  $theme-color-error: "orange-warm-60",
+  $theme-color-error-dark: "orange-warm-70v",
+  $theme-color-error-darker: "orange-warm-70v",
+  $theme-font-type-sans: "source-sans-pro",
+  $theme-font-sans-custom-stack: ("Source Sans 3", "Segoe UI", system-ui, sans-serif),
+  $theme-focus-color: "blue-60v",
+  $theme-focus-offset: "2px"
+);
+
+.uswds-tool {
+  @include meta.load-css("usa-button/src/styles");
+  @include meta.load-css("usa-form-group/src/styles");
+  @include meta.load-css("usa-label/src/styles");
+  @include meta.load-css("usa-hint/src/styles");
+  @include meta.load-css("usa-input/src/styles");
+  @include meta.load-css("usa-select/src/styles");
+  @include meta.load-css("usa-textarea/src/styles");
+  @include meta.load-css("usa-fieldset/src/styles");
+  @include meta.load-css("usa-legend/src/styles");
+  @include meta.load-css("usa-radio/src/styles");
+  @include meta.load-css("usa-error-message/src/styles");
+  @include meta.load-css("usa-alert/src/styles");
+  @include meta.load-css("usa-step-indicator/src/styles");
+  @include meta.load-css("usa-link/src/styles");
+
+  // This site's spec, kept on top of the components: 48px controls and 18px text, the site's border color.
+  .usa-button, .usa-input, .usa-select, .usa-textarea { min-height: 48px; font-size: 1.125rem; max-width: none; }
+  .usa-button { min-width: 0; margin-right: 0; }
+  .usa-button--unstyled, .usa-button--unstyled:visited { min-height: 44px; padding: 0 .25rem; font-size: 1rem; width: auto; color: var(--link); text-decoration: underline; text-underline-offset: .2em; }
+  .usa-button--unstyled:hover, .usa-button--unstyled:active { color: var(--accent-strong); background: none; }
+  .usa-link, .usa-link:visited { color: var(--link); }
+  .usa-button:not(.usa-button--unstyled) { color: var(--on-accent); }
+  .usa-input, .usa-select, .usa-textarea { border-color: var(--control-border); border-width: 2px; }
+  .usa-textarea { height: auto; min-height: 10rem; }
+  .usa-label { font-size: 1.125rem; margin-top: 0; font-weight: 700; max-width: none; }
+  .usa-hint { font-size: 1rem; color: var(--muted); }
+  .usa-error-message { font-size: 1rem; }
+  .usa-alert, .usa-alert__body, .usa-alert__text, .usa-alert__heading { max-width: none; }
+  .usa-alert__text { font-size: 1rem; margin: 0; }
+}
