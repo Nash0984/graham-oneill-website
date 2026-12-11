@@ -252,7 +252,7 @@
       }
     },
     "tax-and-benefits-policy-navigator": {
-      "recordedFrom": "f71e59296c6e300055d85b4b5140b671d5c1b61b",
+      "recordedFrom": "80b8f52c2f42607ad8bd7abba31db7ca91641b66",
       "recordedOn": "2026-12-11",
       "files": {
         "artifacts/personal-portfolio/scripts/record-tool-videos/recording.mjs": "0399dc0a5e6404afe4f14c232cd28314db7472570ad97342cad86fc96f9f654e",
