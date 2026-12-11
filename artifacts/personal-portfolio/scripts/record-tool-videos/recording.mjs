@@ -221,10 +221,14 @@ export async function startRecording(chromium, workDir) {
   const watcher = (async () => {
     while (watching) {
       await page.waitForTimeout(250);
-      if (watching && shown && current?.anchors.length && !(await inFrame(current.anchors).catch(() => true))) {
-        const where = await Promise.all(current.anchors.map((anchor) => measure(anchor).catch(() => null)));
-        const seen = drift.get(current.text) ?? { seconds: 0 };
-        drift.set(current.text, { seconds: seen.seconds + 0.25, at: now().toFixed(1), where: JSON.stringify(where) });
+      // The caption checked is held, because a step can change or end it while the check runs; a caption that changed
+      // or hid meanwhile is not counted.
+      const watched = current;
+      if (watching && shown && watched?.anchors.length && !(await inFrame(watched.anchors).catch(() => true))
+        && watched === current && shown) {
+        const where = await Promise.all(watched.anchors.map((anchor) => measure(anchor).catch(() => null)));
+        const seen = drift.get(watched.text) ?? { seconds: 0 };
+        drift.set(watched.text, { seconds: seen.seconds + 0.25, at: now().toFixed(1), where: JSON.stringify(where) });
       }
       if (watching && current && !shown) hiddenFor.set(current.text, (hiddenFor.get(current.text) ?? 0) + 0.25);
     }
