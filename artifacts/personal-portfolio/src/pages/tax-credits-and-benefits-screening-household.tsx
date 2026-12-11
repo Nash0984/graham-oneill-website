@@ -147,21 +147,21 @@ export function householdSummary(answers: HouseholdAnswers): { key: string; valu
 
 function Check({ id, label, checked, onChange, hint, error }: { id: string; label: string; checked: boolean; onChange: (checked: boolean) => void; hint?: string; error?: string }) {
   return (
-    <div className={`screener-check${error ? ' screener-group-error' : ''}`}>
-      <input type="checkbox" id={id} checked={checked} aria-describedby={[hint ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined} onChange={(event) => { onChange(event.target.checked); }} />
-      <label htmlFor={id}>{label}</label>
-      {hint && <p id={`${id}-hint`} className="screener-hint">{hint}</p>}
-      {error && <p id={`${id}-error`} className="screener-error-message"><span className="sr-only">Error: </span>{error}</p>}
+    <div className={`usa-checkbox screener-check${error ? ' screener-group-error' : ''}`}>
+      <input className="usa-checkbox__input" type="checkbox" id={id} checked={checked} aria-describedby={[hint ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined} onChange={(event) => { onChange(event.target.checked); }} />
+      <label className="usa-checkbox__label" htmlFor={id}>{label}</label>
+      {hint && <p id={`${id}-hint`} className="usa-hint screener-hint">{hint}</p>}
+      {error && <p id={`${id}-error`} className="usa-error-message screener-error-message"><span className="sr-only">Error: </span>{error}</p>}
     </div>
   );
 }
 
 function Field({ id, label, hint, error, children }: { id: string; label: string; hint?: string; error?: string; children: ReactNode }) {
   return (
-    <div className={`screener-field${error ? ' screener-group-error' : ''}`}>
-      <label className="screener-label" htmlFor={id}>{label}</label>
-      {hint && <p id={`${id}-hint`} className="screener-hint">{hint}</p>}
-      {error && <p id={`${id}-error`} className="screener-error-message"><span className="sr-only">Error: </span>{error}</p>}
+    <div className={`usa-form-group screener-field${error ? ' screener-group-error' : ''}`}>
+      <label className="usa-label screener-label" htmlFor={id}>{label}</label>
+      {hint && <p id={`${id}-hint`} className="usa-hint screener-hint">{hint}</p>}
+      {error && <p id={`${id}-error`} className="usa-error-message screener-error-message"><span className="sr-only">Error: </span>{error}</p>}
       {children}
     </div>
   );
@@ -170,7 +170,7 @@ function Field({ id, label, hint, error, children }: { id: string; label: string
 function NumberInput({ id, value, error, hint, onChange }: { id: string; value: string; error?: string; hint?: boolean; onChange: (value: string) => void }) {
   return (
     <input
-      id={id} className="screener-small-input" inputMode="numeric" autoComplete="off" spellCheck={false} value={value}
+      id={id} className="usa-input screener-small-input" inputMode="numeric" autoComplete="off" spellCheck={false} value={value}
       aria-describedby={[hint ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined}
       aria-invalid={error ? true : undefined}
       onChange={(event: ChangeEvent<HTMLInputElement>) => { onChange(event.target.value); }}
@@ -181,7 +181,7 @@ function NumberInput({ id, value, error, hint, onChange }: { id: string; value: 
 function NumberSelect({ id, value, error, onChange }: { id: string; value: NumberTypeId | ''; error?: string; onChange: (value: NumberTypeId | '') => void }) {
   return (
     <select
-      id={id} className="screener-select" value={value} aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-error` : undefined}
+      id={id} className="usa-select screener-select" value={value} aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-error` : undefined}
       onChange={(event) => { onChange(event.target.value as NumberTypeId | ''); }}
     >
       <option value="">Choose one</option>
@@ -206,21 +206,22 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
   return (
     <div className="screener-household">
       {heading}
-      <p className="screener-hint">Use ages on December 31, {TAX_YEAR}. Nothing you type is sent.</p>
+      <p className="usa-hint screener-hint">Use ages on December 31, {TAX_YEAR}. Nothing you type is sent.</p>
 
-      <fieldset className="screener-household-section" aria-describedby={errors.maritalStatus ? `${fieldId('maritalStatus')}-error` : undefined}>
-        <legend>About the filer</legend>
-        {errors.maritalStatus && <p id={`${fieldId('maritalStatus')}-error`} className="screener-error-message"><span className="sr-only">Error: </span>{errors.maritalStatus}</p>}
+      <fieldset className="usa-fieldset screener-household-section" aria-describedby={errors.maritalStatus ? `${fieldId('maritalStatus')}-error` : undefined}>
+        <legend className="usa-legend">About the filer</legend>
+        {errors.maritalStatus && <p id={`${fieldId('maritalStatus')}-error`} className="usa-error-message screener-error-message"><span className="sr-only">Error: </span>{errors.maritalStatus}</p>}
         <div className="screener-radios">
           {(['single', 'married'] as const).map((value, index) => (
-            <div className="screener-radio" key={value}>
+            <div className="usa-radio screener-radio" key={value}>
               <input
+                className="usa-radio__input usa-radio__input--tile"
                 type="radio" id={index === 0 ? fieldId('maritalStatus') : `${fieldId('maritalStatus')}-${value}`} name="marital-status"
                 checked={answers.maritalStatus === value} onChange={() => { set({ maritalStatus: value }); }} data-testid={`button-marital-${value}`}
               />
-              <label htmlFor={index === 0 ? fieldId('maritalStatus') : `${fieldId('maritalStatus')}-${value}`}>
+              <label className="usa-radio__label" htmlFor={index === 0 ? fieldId('maritalStatus') : `${fieldId('maritalStatus')}-${value}`}>
                 {value === 'single' ? 'Not married on December 31' : 'Married on December 31'}
-                <span className="screener-radio-hint">{value === 'single' ? 'Single, divorced, widowed or legally separated' : 'Files one return with their spouse'}</span>
+                <span className="usa-checkbox__label-description screener-radio-hint">{value === 'single' ? 'Single, divorced, widowed or legally separated' : 'Files one return with their spouse'}</span>
               </label>
             </div>
           ))}
@@ -246,8 +247,8 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
       </fieldset>
 
       {married && (
-        <fieldset className="screener-household-section">
-          <legend>About the spouse</legend>
+        <fieldset className="usa-fieldset screener-household-section">
+          <legend className="usa-legend">About the spouse</legend>
           <Field id={fieldId('spouseAge')} label="The spouse's age" error={errors.spouseAge}>
             <NumberInput id={fieldId('spouseAge')} value={answers.spouseAge} error={errors.spouseAge} onChange={(spouseAge) => { set({ spouseAge }); }} />
           </Field>
@@ -259,18 +260,18 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
 
       <section className="screener-household-section" aria-labelledby={`${fieldId('people')}-title`}>
         <h2 id={`${fieldId('people')}-title`} className="screener-section-title">Other people in the home</h2>
-        <p className="screener-hint">
+        <p className="usa-hint screener-hint">
           Add each child and anyone else the filer may claim or who lived with them. Leave this empty if there is no one.
           Up to {HOUSEHOLD_LIMITS.maximumPeople} people.
         </p>
         {answers.people.map((person, index) => {
           const key = (name: string) => fieldId(`person-${index}-${name}`);
           return (
-            <fieldset className="screener-person" key={key('card')}>
-              <legend>Person {index + 1}</legend>
+            <fieldset className="usa-fieldset screener-person" key={key('card')}>
+              <legend className="usa-legend">Person {index + 1}</legend>
               <Field id={key('relationship')} label="How they are related to the filer" error={errors[`person-${index}-relationship`]}>
                 <select
-                  id={key('relationship')} className="screener-select" value={person.relationship}
+                  id={key('relationship')} className="usa-select screener-select" value={person.relationship}
                   aria-invalid={errors[`person-${index}-relationship`] ? true : undefined}
                   aria-describedby={errors[`person-${index}-relationship`] ? `${key('relationship')}-error` : undefined}
                   onChange={(event) => { setPerson(index, { relationship: event.target.value as RelationshipId | '' }); }}
@@ -304,14 +305,14 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
                 <Check id={key('marriedAtYearEnd')} label="Was married on December 31" checked={person.marriedAtYearEnd} onChange={(marriedAtYearEnd) => { setPerson(index, { marriedAtYearEnd }); }} />
                 <Check id={key('filesJoint')} label="Files a joint return, for more than only a refund" checked={person.filesJoint} onChange={(filesJoint) => { setPerson(index, { filesJoint }); }} />
               </div>
-              <button type="button" className="screener-link-button" onClick={() => { set({ people: answers.people.filter((_, position) => position !== index) }); }}>
+              <button type="button" className="usa-button usa-button--unstyled screener-link-button" onClick={() => { set({ people: answers.people.filter((_, position) => position !== index) }); }}>
                 Remove<span className="sr-only"> person {index + 1}</span>
               </button>
             </fieldset>
           );
         })}
         <button
-          type="button" className="screener-secondary" data-testid="button-add-person"
+          type="button" className="usa-button usa-button--outline screener-secondary" data-testid="button-add-person"
           disabled={answers.people.length >= HOUSEHOLD_LIMITS.maximumPeople}
           onClick={() => { set({ people: [...answers.people, { ...BLANK_PERSON }] }); }}
         >

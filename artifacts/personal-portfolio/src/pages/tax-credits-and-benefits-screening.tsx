@@ -1,3 +1,4 @@
+import '@/styles/uswds-tools.scss';
 import './tax-credits-and-benefits-screening.css';
 import { Suspense, lazy, useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode, type RefObject } from 'react';
 import { Link } from 'wouter';
@@ -187,20 +188,27 @@ const STEP_STATES = ['done', 'current', 'next'];
 function StepIndicator({ current }: { current: Question }) {
   const index = QUESTIONS.findIndex((question) => question.id === current);
   return (
-    <nav className="screener-steps" aria-label="Progress">
-      <p className="screener-steps-count">Step {index + 1} of {QUESTIONS.length}</p>
-      <ol>
+    <div className="usa-step-indicator screener-steps" aria-label="Progress">
+      <ol className="usa-step-indicator__segments">
         {QUESTIONS.map((question, order) => {
           const state = STEP_STATES[Math.sign(order - index) + 1];
+          const kind = { done: ' usa-step-indicator__segment--complete', current: ' usa-step-indicator__segment--current', next: '' }[state];
           return (
-            <li key={question.id} className={`screener-step-${state}`} aria-current={state === 'current' ? 'step' : undefined}>
-              <span className="screener-step-label">{question.label}</span>
-              {state === 'done' && <span className="sr-only">, done</span>}
+            <li key={question.id} className={`usa-step-indicator__segment${kind}`} aria-current={state === 'current' ? 'step' : undefined}>
+              <span className="usa-step-indicator__segment-label screener-step-label">
+                {question.label}
+                <span className="sr-only">{state === 'done' ? ', done' : state === 'next' ? ', not done yet' : ''}</span>
+              </span>
             </li>
           );
         })}
       </ol>
-    </nav>
+      <div className="usa-step-indicator__header">
+        <p className="usa-step-indicator__heading">
+          <span className="usa-step-indicator__heading-counter">Step {index + 1} of {QUESTIONS.length}</span>
+        </p>
+      </div>
+    </div>
   );
 }
 
@@ -209,24 +217,26 @@ function ErrorSummary({ errors, fieldId, summaryRef }: { errors: Errors; fieldId
   const entries = Object.entries(errors).filter((entry): entry is [string, string] => entry[1] !== undefined);
   if (entries.length === 0) return null;
   return (
-    <div className="screener-error-summary" role="alert" tabIndex={-1} ref={summaryRef} aria-labelledby="screener-error-title">
-      <h2 id="screener-error-title">There is a problem</h2>
-      <ul>
+    <div className="usa-alert usa-alert--error screener-error-summary" role="alert" tabIndex={-1} ref={summaryRef} aria-labelledby="screener-error-title">
+      <div className="usa-alert__body">
+      <h2 id="screener-error-title" className="usa-alert__heading">There is a problem</h2>
+      <ul className="usa-list usa-list--unstyled">
         {entries.map(([field, message]) => (
           <li key={field}>
-            <a href={`#${fieldId(field)}`} onClick={(event) => { event.preventDefault(); document.getElementById(fieldId(field))?.focus(); }}>
+            <a className="usa-link" href={`#${fieldId(field)}`} onClick={(event) => { event.preventDefault(); document.getElementById(fieldId(field))?.focus(); }}>
               {field in AMOUNT_FIELDS ? `${AMOUNT_FIELDS[field as AmountKey].label}: ` : ''}{message}
             </a>
           </li>
         ))}
       </ul>
+      </div>
     </div>
   );
 }
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
-  return <p id={id} className="screener-error-message"><span className="sr-only">Error: </span>{message}</p>;
+  return <p id={id} className="usa-error-message screener-error-message"><span className="sr-only">Error: </span>{message}</p>;
 }
 
 /** The question heading: the page's h1, which takes focus when the screen opens. */
@@ -252,16 +262,17 @@ function Radios<T extends string | number>({ title, headingRef, hint, name, opti
   const described = [hint ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined;
   return (
     <div className={`screener-group${error ? ' screener-group-error' : ''}`}>
-      <fieldset aria-describedby={described}>
-        <legend><QuestionHeading headingRef={headingRef}>{title}</QuestionHeading></legend>
-        {hint && <p id={`${id}-hint`} className="screener-hint">{hint}</p>}
+      <fieldset className="usa-fieldset" aria-describedby={described}>
+        <legend className="usa-legend"><QuestionHeading headingRef={headingRef}>{title}</QuestionHeading></legend>
+        {hint && <p id={`${id}-hint`} className="usa-hint screener-hint">{hint}</p>}
         <FieldError id={`${id}-error`} message={error} />
         <div className="screener-radios">
           {options.map((option, index) => {
             const optionId = index === 0 ? firstId : `${id}-${option.value}`;
             return (
-              <div className="screener-radio" key={option.value}>
+              <div className="usa-radio screener-radio" key={option.value}>
                 <input
+                  className="usa-radio__input usa-radio__input--tile"
                   type="radio"
                   id={optionId}
                   name={name}
@@ -271,9 +282,9 @@ function Radios<T extends string | number>({ title, headingRef, hint, name, opti
                   onChange={() => { onChange(option.value); }}
                   data-testid={`${testId}-${option.value}`}
                 />
-                <label htmlFor={optionId}>
+                <label className="usa-radio__label" htmlFor={optionId}>
                   {option.label}
-                  {option.hint && <span id={`${optionId}-hint`} className="screener-radio-hint">{option.hint}</span>}
+                  {option.hint && <span id={`${optionId}-hint`} className="usa-checkbox__label-description screener-radio-hint">{option.hint}</span>}
                 </label>
               </div>
             );
@@ -290,12 +301,13 @@ function MoneyField({ id, field, text, error, onChange }: { id: string; field: A
   const { label, hint, testId } = AMOUNT_FIELDS[field];
   return (
     <div className={`screener-field${error ? ' screener-group-error' : ''}`}>
-      <label className="screener-label" htmlFor={id}>{label}</label>
-      <p id={`${id}-hint`} className="screener-hint">{hint}</p>
+      <label className="usa-label screener-label" htmlFor={id}>{label}</label>
+      <p id={`${id}-hint`} className="usa-hint screener-hint">{hint}</p>
       <FieldError id={`${id}-error`} message={error} />
       <div className="screener-money">
         <span aria-hidden="true">$</span>
         <input
+          className="usa-input"
           id={id}
           inputMode="numeric"
           autoComplete="off"
@@ -457,7 +469,7 @@ export default function TaxCreditsAndBenefitsScreening() {
   const backTo = question ? backFrom(question.id, place.change) : null;
 
   return (
-    <div className="tool-page screener">
+    <div className="tool-page screener uswds-tool">
       <ToolBar name={TOOL_NAME} links={[]} />
 
       <div id="screener" key={screen} className={`screener-screen${moved ? ' screener-screen-moved' : ''}`}>
@@ -517,9 +529,9 @@ export default function TaxCreditsAndBenefitsScreening() {
               )}
               {(question.id === 'pay' || question.id === 'costs') && (
                 <div className="screener-group">
-                  <fieldset>
-                    <legend><QuestionHeading headingRef={headingRef}>{question.title}</QuestionHeading></legend>
-                    <p className="screener-hint">Whole dollars{question.id === 'costs' ? ' a month' : ''}.</p>
+                  <fieldset className="usa-fieldset">
+                    <legend className="usa-legend"><QuestionHeading headingRef={headingRef}>{question.title}</QuestionHeading></legend>
+                    <p className="usa-hint screener-hint">Whole dollars{question.id === 'costs' ? ' a month' : ''}.</p>
                     {(FIELDS_ON[question.id] ?? []).map((field) => (
                       <MoneyField key={field} id={fieldId(field)} field={field} text={answers.texts[field]} error={errors[field]} onChange={(text) => { setText(field, text); }} />
                     ))}
@@ -532,7 +544,7 @@ export default function TaxCreditsAndBenefitsScreening() {
               )}
               <button
                 type="submit"
-                className="screener-primary screener-continue"
+                className="usa-button screener-primary screener-continue"
                 // The second click of a double click lands on the next screen's button. It is ignored, so it cannot
                 // send that screen empty, as the GOV.UK button's double-click guard does.
                 onClick={(event) => { if (event.detail > 1) event.preventDefault(); }}
@@ -603,8 +615,8 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
       </header>
       <p>5 questions. Have their W-2s, rent and each person's age at hand.</p>
       <p className="screener-start-actions">
-        <button type="button" className="screener-primary" onClick={onStart}>Run the screening</button>
-        <button type="button" className="screener-link-button" onClick={onSample} data-testid="button-wages-2220000">See an example family</button>
+        <button type="button" className="usa-button screener-primary" onClick={onStart}>Run the screening</button>
+        <button type="button" className="usa-button usa-button--unstyled screener-link-button" onClick={onSample} data-testid="button-wages-2220000">See an example family</button>
       </p>
       <p className="screener-private">Nothing you type is sent.</p>
       <p className="screener-byline">
@@ -633,7 +645,7 @@ function CheckAnswers({ headingRef, answers, onChange }: { headingRef: RefObject
             <dt>{row.key}</dt>
             <dd>{row.value}</dd>
             <dd>
-              <a href={addressOf({ screen: row.screen, change: true })} onClick={(event) => { event.preventDefault(); onChange(row.screen); }}>
+              <a className="usa-link" href={addressOf({ screen: row.screen, change: true })} onClick={(event) => { event.preventDefault(); onChange(row.screen); }}>
                 Change<span className="sr-only"> {row.key.toLowerCase()}</span>
               </a>
             </dd>

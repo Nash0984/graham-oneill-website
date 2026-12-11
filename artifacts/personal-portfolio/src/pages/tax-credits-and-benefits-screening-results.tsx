@@ -235,10 +235,10 @@ export default function Results({ household: input, who, headingRef, isSample, c
         <h2 id="snap-check">Check for SNAP too?</h2>
         <p id="consent-question">This uses the same answers. Saying no does not change their tax help.</p>
         <div className="screener-consent" role="group" aria-labelledby="snap-check">
-          <button type="button" className={consent === 'yes' ? 'screener-primary' : 'screener-secondary'} aria-pressed={consent === 'yes'} onClick={() => { onConsent('yes'); }} data-testid="button-consent-yes">
+          <button type="button" className={consent === 'yes' ? 'usa-button screener-primary' : 'usa-button usa-button--outline screener-secondary'} aria-pressed={consent === 'yes'} onClick={() => { onConsent('yes'); }} data-testid="button-consent-yes">
             Yes, check for SNAP
           </button>
-          <button type="button" className={consent === 'no' ? 'screener-primary' : 'screener-secondary'} aria-pressed={consent === 'no'} onClick={() => { onConsent('no'); }} data-testid="button-consent-no">
+          <button type="button" className={consent === 'no' ? 'usa-button screener-primary' : 'usa-button usa-button--outline screener-secondary'} aria-pressed={consent === 'no'} onClick={() => { onConsent('no'); }} data-testid="button-consent-no">
             No, thanks
           </button>
         </div>
@@ -283,9 +283,9 @@ export default function Results({ household: input, who, headingRef, isSample, c
       </section>
 
       <div className="screener-actions">
-        <button type="button" className="screener-link-button" onClick={onChangeAnswers}>Change answers</button>
-        <button type="button" className="screener-link-button" onClick={() => { window.print(); }}>Print</button>
-        <button type="button" className="screener-link-button" onClick={onStartAgain}>Start again</button>
+        <button type="button" className="usa-button usa-button--unstyled screener-link-button" onClick={onChangeAnswers}>Change answers</button>
+        <button type="button" className="usa-button usa-button--unstyled screener-link-button" onClick={() => { window.print(); }}>Print</button>
+        <button type="button" className="usa-button usa-button--unstyled screener-link-button" onClick={onStartAgain}>Start again</button>
       </div>
     </div>
   );
