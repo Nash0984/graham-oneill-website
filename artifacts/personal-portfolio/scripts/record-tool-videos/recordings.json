@@ -204,23 +204,23 @@
       }
     },
     "medical-exemption-form-checker": {
-      "recordedFrom": "cba3062c158e8dce421cae112dbebe96dfa07030",
+      "recordedFrom": "80b7ee667634a323f08838e43f078b0fd225812c",
       "recordedOn": "2026-12-11",
       "files": {
         "artifacts/personal-portfolio/scripts/record-tool-videos/medical-exemption-form-checker.mjs": "99fd2f77bd9db9a07c377efb8e38ae389c7d6111afb657e97064889bcbfaa335",
         "artifacts/personal-portfolio/scripts/record-tool-videos/recording.mjs": "0399dc0a5e6404afe4f14c232cd28314db7472570ad97342cad86fc96f9f654e",
         "artifacts/personal-portfolio/src/App.tsx": "dcba28d2c8c51c875c106d809679802863a2b30abf5778e7e1dac14f028d75ba",
-        "artifacts/personal-portfolio/src/components/layout.tsx": "3dc4cd40a141924276cd17dcc318966dce1369e673c712b3c669678d54bbb247",
+        "artifacts/personal-portfolio/src/components/layout.tsx": "f86fbf22dc866ae5c2d98029f96920ca1a4dc7fe3ae5c425369d582bcedcd728",
         "artifacts/personal-portfolio/src/components/motion.tsx": "b877bbcbb6c0a141a76789333132c954bc7f4023136472c16b1f6714585749b6",
         "artifacts/personal-portfolio/src/components/tool-parts.tsx": "c7272d7e8f1cd9d4a49b091c319a9c37adcc9512a789585f58a09b0b3967acbb",
-        "artifacts/personal-portfolio/src/index.css": "4872a600b8a3da3bad9f23318b4574c6a66474b35ba3fa4d9d5249a0bf2245d5",
+        "artifacts/personal-portfolio/src/index.css": "779f8f8946c88a07dad092bcdd3c8efe414ea7695fa0023c72cb31e9761ba30a",
         "artifacts/personal-portfolio/src/main.tsx": "e7e03b61f962dc1787ea029d4941424475455366b5a4f079c8fcb4f5df4d076c",
         "artifacts/personal-portfolio/src/pages/medical-exemption-form-checker.css": "ed360adf98dc09995600fea608981313bf8011ab8276b6a7638caf8bc7935a37",
-        "artifacts/personal-portfolio/src/pages/medical-exemption-form-checker.tsx": "d83294385f68d25710273ed18630aa54054f48559344440807e753167d35f8fb",
+        "artifacts/personal-portfolio/src/pages/medical-exemption-form-checker.tsx": "b311a9a48ffdec341e9f7881f7f843be6bce988d59e0e0a5f17de861c0765e17",
         "artifacts/personal-portfolio/src/pages/tools.css": "28673eb8e3f2e0b64e2eb547166f89be9bb2acb5587a9c62f86520b48bbcb520",
-        "artifacts/personal-portfolio/src/pages/tools.tsx": "6ea8dec0ab21bc2d1b8d8efd1e14307ad49e388731e3b6baf0dc38f9f90a46b0",
-        "artifacts/personal-portfolio/src/tools/medical-exemption-form-checker/form-checker.ts": "68dcf753524e87604b7f30901d999bf4bcac9044e4ada36885a855c889bebba6",
-        "artifacts/personal-portfolio/src/tools/medical-exemption-form-checker/form-checks.json": "4653303e90663a9fe99b45d3387ea4d854be722bc96d0bbbea3402b9a0c3f3da"
+        "artifacts/personal-portfolio/src/pages/tools.tsx": "410b29eb229f0fd1534762a166e103ab66636e8fb84035cac15915262829aafe",
+        "artifacts/personal-portfolio/src/tools/medical-exemption-form-checker/form-checker.ts": "0f33d63d6aeee75929fac5d7960e0c4cbc6a8d8487c5a2e1d3c5cde1c1be36ee",
+        "artifacts/personal-portfolio/src/tools/medical-exemption-form-checker/form-checks.json": "e5987687b53310208e5bf7b4bb58e3343d7159eca0ec7332fe465d9fff2da11b"
       }
     },
     "plain-language-public-benefits-glossary": {
