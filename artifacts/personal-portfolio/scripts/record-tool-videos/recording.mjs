@@ -1,6 +1,6 @@
-// Shared steps for the tool walkthrough videos: a browser that records, a step caption at the
-// bottom of the frame, a pointer dot that moves to each control before it is used, and the MP4,
-// poster and caption files made from the recording.
+// Shared steps for the tool walkthrough videos: a browser that records, a title card that sets out whose story the
+// video tells and an end card with the outcome, a step caption at the bottom of the frame, a pointer dot that moves to
+// each control before it is used, and the MP4, poster and caption files made from the recording.
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -51,12 +51,28 @@ const OVERLAY = () => {
         border-radius: 50%; background: rgba(37, 99, 235, 0.35); border: 3px solid #2563eb;
         z-index: 2147483646; pointer-events: none; left: 640px; top: 400px;
         transition: transform 120ms ease, background 120ms ease; }
-      #walkthrough-pointer.pressed { transform: scale(0.7); background: rgba(37, 99, 235, 0.7); }`;
+      #walkthrough-pointer.pressed { transform: scale(0.7); background: rgba(37, 99, 235, 0.7); }
+      #walkthrough-card { position: fixed; inset: 0; z-index: 2147483647; display: flex; flex-direction: column;
+        justify-content: center; padding: 0 120px; background: var(--bg, #f0f0ec); color: var(--text, #2e2e2a);
+        border-top: 8px solid var(--rust, #914734); pointer-events: none; opacity: 0; transition: opacity 450ms ease; }
+      #walkthrough-card.instant { transition: none; }
+      #walkthrough-card .card-label { margin: 0 0 18px; color: var(--rust, #914734);
+        font: 700 18px/1.2 var(--sans, system-ui, sans-serif); letter-spacing: .08em; text-transform: uppercase; }
+      #walkthrough-card .card-title { margin: 0; max-width: 980px; color: var(--ink, #28312a);
+        font: 600 48px/1.15 var(--serif, Georgia, serif); letter-spacing: -.018em; }
+      #walkthrough-card .card-detail { margin: 26px 0 0; max-width: 900px; color: var(--muted, #5d5d52);
+        font: 400 26px/1.4 var(--sans, system-ui, sans-serif); }
+      #walkthrough-card .card-where { margin: 48px 0 0; padding-top: 18px; max-width: 900px;
+        border-top: 1px solid var(--rule, #cac9c0); color: var(--link, #633a32);
+        font: 600 20px/1.3 var(--sans, system-ui, sans-serif); }`;
     const caption = document.createElement('div');
     caption.id = 'walkthrough-caption';
     const pointer = document.createElement('div');
     pointer.id = 'walkthrough-pointer';
-    document.documentElement.append(style, caption, pointer);
+    const card = document.createElement('div');
+    card.id = 'walkthrough-card';
+    card.setAttribute('aria-hidden', 'true');
+    document.documentElement.append(style, caption, pointer, card);
     // The dot follows the real mouse, so it travels to a control the way a hand would.
     addEventListener('mousemove', (event) => {
       pointer.style.left = `${event.clientX}px`;
@@ -148,14 +164,50 @@ export async function startRecording(chromium, workDir) {
     if (value !== null) caption.textContent = value;
     caption.style.opacity = on ? '1' : '0';
   }, [text, visible]);
+  /** Shows or hides the full-frame card. Instant skips the fade, for the first frame of the video. */
+  const paintCard = (story, visible, instant = false) => page.evaluate(([value, on, now]) => {
+    const card = document.getElementById('walkthrough-card');
+    if (!card) return;
+    if (value) {
+      card.replaceChildren();
+      for (const [className, text] of [['card-label', value.label], ['card-title', value.title],
+        ['card-detail', value.detail], ['card-where', value.where]]) {
+        if (!text) continue;
+        const line = document.createElement('p');
+        line.className = className;
+        line.textContent = text;
+        card.append(line);
+      }
+    }
+    card.classList.toggle('instant', now);
+    card.style.opacity = on ? '1' : '0';
+  }, [story, visible, instant]);
+  /** The words of a card, for the caption file, so a viewer who cannot see the frame still gets the story. */
+  const cardText = (story) => [story.title, story.detail].filter(Boolean)
+    .map((line) => (/[.?!]$/u.test(line) ? line : `${line}.`)).join(' ').replace(/\.$/u, '');
+  /**
+   * Waits until the caption on screen has been up long enough to read: 2 seconds, or a third of a second a word
+   * plus half a second, whichever is longer. Captions that change faster than people read get skipped.
+   */
+  let shownSince = 0;
+  /** How long a card stays up: long enough to read its title and detail at the same pace as the captions. */
+  const cardHold = (story) => story.hold ?? Math.max(4, cardText(story).split(/\s+/u).length / 3 + 0.5) * 1000;
+  async function letRead() {
+    if (!shown || !current) return;
+    const words = current.text.split(/\s+/u).length;
+    const wait = Math.max(2, words / 3 + 0.5) * 1000 - (Date.now() - shownSince);
+    if (wait > 0) await page.waitForTimeout(wait);
+  }
   async function showCaption() {
     if (!current || shown) return;
     shown = true;
+    shownSince = Date.now();
     captions.push({ at: now(), text: current.text });
     await paint(null, true);
   }
   async function hideCaption() {
     if (!shown) return;
+    await letRead();
     shown = false;
     captions.push({ at: now(), text: '' });
     await paint(null, false);
@@ -169,10 +221,14 @@ export async function startRecording(chromium, workDir) {
   const watcher = (async () => {
     while (watching) {
       await page.waitForTimeout(250);
-      if (watching && shown && current?.anchors.length && !(await inFrame(current.anchors).catch(() => true))) {
-        const where = await Promise.all(current.anchors.map((anchor) => measure(anchor).catch(() => null)));
-        const seen = drift.get(current.text) ?? { seconds: 0 };
-        drift.set(current.text, { seconds: seen.seconds + 0.25, at: now().toFixed(1), where: JSON.stringify(where) });
+      // The caption checked is held, because a step can change or end it while the check runs; a caption that changed
+      // or hid meanwhile is not counted.
+      const watched = current;
+      if (watching && shown && watched?.anchors.length && !(await inFrame(watched.anchors).catch(() => true))
+        && watched === current && shown) {
+        const where = await Promise.all(watched.anchors.map((anchor) => measure(anchor).catch(() => null)));
+        const seen = drift.get(watched.text) ?? { seconds: 0 };
+        drift.set(watched.text, { seconds: seen.seconds + 0.25, at: now().toFixed(1), where: JSON.stringify(where) });
       }
       if (watching && current && !shown) hiddenFor.set(current.text, (hiddenFor.get(current.text) ?? 0) + 0.25);
     }
@@ -184,12 +240,34 @@ export async function startRecording(chromium, workDir) {
      * Opens the first page after loading the tool once, so the video starts on a ready page and the
      * tool opens without a loading screen. The video and its captions start from here.
      */
-    async begin(url, toolLink) {
+    async begin(url, toolLink, story) {
       await page.goto(url, { waitUntil: 'networkidle' });
       const toolUrl = await toolLink.getAttribute('href');
       if (toolUrl) await page.goto(new URL(toolUrl, page.url()).href, { waitUntil: 'networkidle' });
       await page.goto(url, { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.fonts.ready);
+      if (!story) { startedAt = Date.now(); return; }
+      // The title card covers the page from the first frame, then fades to the page the person starts on.
+      await paintCard(story, true, true);
+      await page.waitForTimeout(120);
       startedAt = Date.now();
+      captions.push({ at: 0, text: cardText(story) });
+      await page.waitForTimeout(cardHold(story));
+      captions.push({ at: now(), text: '' });
+      await paintCard(null, false);
+      await page.waitForTimeout(700);
+    },
+    /**
+     * Ends the video on a card with what the person came away with. The step caption hides first, so the card is the
+     * only words on screen, and the caption file carries the same words.
+     */
+    async end(story) {
+      await hideCaption();
+      current = null;
+      await paintCard(story, true);
+      await page.waitForTimeout(500);
+      captions.push({ at: now(), text: cardText(story) });
+      await page.waitForTimeout(cardHold(story));
     },
     /**
      * Shows a step caption and notes when it started, for the caption file. A closing full stop is dropped. The anchor
@@ -198,8 +276,11 @@ export async function startRecording(chromium, workDir) {
      */
     async say(value, anchor) {
       const text = value.replace(/\.$/u, '');
+      await letRead();
       current = { text, anchors: [anchor].flat().filter(Boolean) };
       shown = false;
+      // A page that is still loading shows no caption: the words wait for what they describe.
+      for (const locator of current.anchors) await locator.first().waitFor({ state: 'visible', timeout: 10_000 }).catch(() => {});
       await paint(text, false);
       await showCaption();
     },
@@ -224,6 +305,7 @@ export async function startRecording(chromium, workDir) {
      * later say, after the part it describes has been scrolled into view.
      */
     async click(locator, next, anchor) {
+      if (next !== undefined) await letRead();
       await helpers.pointAt(locator);
       const box = await locator.boundingBox();
       if (box) {
@@ -235,6 +317,8 @@ export async function startRecording(chromium, workDir) {
         if (next !== undefined) await hideCaption();
         await locator.click();
       }
+      // With next false the caption's part of the story is over: it is not waiting to come back.
+      if (next === false) current = null;
       if (next) await helpers.say(typeof next === 'function' ? await next() : next, anchor);
       await page.waitForTimeout(900);
     },
@@ -253,6 +337,8 @@ export async function startRecording(chromium, workDir) {
     async wheel(distance) {
       // The caption stays when what it describes is in the frame before and after the scroll, and so all along it.
       if (current && shown && !((await inFrame(current.anchors)) && (await inFrame(current.anchors, distance)))) await hideCaption();
+      // A scroll that takes what the caption describes out of the frame moves the story on: that caption is over.
+      if (current && !(await inFrame(current.anchors, distance))) current = null;
       await page.mouse.move(VIEWPORT.width - 140, VIEWPORT.height / 2, { steps: 20 });
       await page.waitForTimeout(180);
       const tick = 110;
@@ -284,6 +370,8 @@ export async function startRecording(chromium, workDir) {
         return Math.round(element.getBoundingClientRect().top - covered - 24);
       });
       if (Math.abs(distance) > 8) await helpers.wheel(distance);
+      // Moving on to a new part of the page ends a caption whose part scrolled away; the next say starts the new one.
+      if (current && !shown) current = null;
     },
     /** Scrolls back to the top of the page with the wheel. */
     async toTop() {
@@ -319,7 +407,17 @@ function ffmpeg(args) {
   if (result.status !== 0) throw new Error(`ffmpeg failed: ffmpeg ${args.join(' ')}`);
 }
 
-/** Writes the MP4 (H.264, no sound), a poster image and the caption file next to each other. */
+/**
+ * The scene descriptions as plain text: each caption once, in order, a blank line between them. Pages link this file
+ * for people who would rather read the walkthrough than watch it.
+ */
+export function buildText(captions) {
+  const lines = [];
+  for (const { text } of captions) if (text && text !== lines.at(-1)) lines.push(text);
+  return `${lines.map((line) => (/[.?!]$/u.test(line) ? line : `${line}.`)).join('\n\n')}\n`;
+}
+
+/** Writes the MP4 (H.264, no sound), a poster image, the caption file and the scene descriptions next to each other. */
 export function saveVideo({ webm, captions, endSeconds, posterAt, trimSeconds = 0 }, outDir, name) {
   mkdirSync(outDir, { recursive: true });
   const mp4 = path.join(outDir, `${name}.mp4`);
@@ -328,5 +426,6 @@ export function saveVideo({ webm, captions, endSeconds, posterAt, trimSeconds = 
   ffmpeg(['-ss', String(posterAt ?? Math.max(0, endSeconds - 2)), '-i', mp4, '-frames:v', '1', '-q:v', '4',
     path.join(outDir, `${name}-poster.jpg`)]);
   writeFileSync(path.join(outDir, `${name}.vtt`), buildVtt(captions, endSeconds));
+  writeFileSync(path.join(outDir, `${name}.txt`), buildText(captions));
   return { mp4, seconds: endSeconds };
 }

@@ -98,14 +98,17 @@ const TOOLS: Tool[] = [
     forWhom: 'Benefits navigators, outreach groups and policy staff',
     where: OWN_SITE,
     more: (
-      <details className="tools-tip">
-        <summary>Before you open it</summary>
-        <p id="tool-policy-navigator-note">
-          It checks what a household may qualify for, answers a policy question in its sources' words, looks up a
-          rule, or compares two years, for federal rules and 10 jurisdictions. The public copy is read-only and runs on a free host, so the first visit after a
-          quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
-        </p>
-      </details>
+      <>
+        <details className="tools-tip">
+          <summary>Before you open it</summary>
+          <p id="tool-policy-navigator-note">
+            It checks what a household may qualify for, answers a policy question in its sources' words, looks up a
+            rule, or compares two years, for federal rules and 10 jurisdictions. The public copy is read-only and runs on a free host, so the first visit after a
+            quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
+          </p>
+        </details>
+        <ToolRowVideo video={TOOL_VIDEOS['tax-and-benefits-policy-navigator']} name="Tax and Benefits Policy Navigator" />
+      </>
     ),
   },
   {

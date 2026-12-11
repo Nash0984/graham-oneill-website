@@ -1,41 +1,48 @@
 # Video inventory
 
-Taken on 2026-12-04 from `main` (after the tool videos were re-recorded in #51). It lists every video on grahamoneill.com, where it is shown, how it is made and what could change. Lengths and sizes come from `ffprobe` and `du` on the files in `artifacts/personal-portfolio/public/videos`.
+Taken on 2026-12-11 from branch `claude/re-record-every-video-2026-12-11`, after every tool and QC Platform video was re-recorded. It lists every video on grahamoneill.com, where it is shown and how it is made. Lengths and sizes come from `ffprobe` and `du` on the files in `artifacts/personal-portfolio/public/videos`.
 
-The site had 15 videos, about 13.8 MB, before the three Partner change reporting walkthroughs below were added (18 videos, about 18.7 MB now), all silent MP4 at 25 frames per second. It has no GIFs, WebM files, iframes or embedded players. One external link goes to a video: the 2023 Prosperity Now webinar on YouTube (`src/data/writing.ts`), which is not embedded.
+The site has 21 videos, about 27 MB, all silent MP4. It has no GIFs, WebM files, iframes or embedded players. One external link goes to a video: the 2023 Prosperity Now webinar on YouTube, which is not embedded.
 
-## Tool walkthroughs (4)
+Every tool and QC video follows one person's task from where a real user starts (the Tools page, or the sign-in screen for QC Platform) to an outcome. None starts on an owner page, and none uses Maryland as the example jurisdiction.
 
-Shown on each tool's own page through `ToolWalkthrough` (`src/components/tool-parts.tsx`). Recorded here by `scripts/record-tool-videos` from the built site, 1280 by 800. Re-recorded on 2026-12-05 from `main` at b29a17a with the plain-marks text sweep. `scripts/check-video-freshness.mjs` reports a video as out of date when a file it shows changed after its recording commit (`scripts/record-tool-videos/recordings.json`) or the video is over 90 days old (`video-sources.json`). In `pnpm test` and the Cloudflare build an out-of-date video is a warning and the build passes. `pnpm run videos:check-fresh` runs it with `--strict`, which fails on one. A mismatch between the two JSON files fails in both. Captions on these four videos last 1.6 to 10.6 seconds and do not follow the 4 second rule used for the QC clips.
+## Tool walkthroughs (5)
 
-| Video | Page | Seconds | Size | Files beside it |
-| --- | --- | --- | --- | --- |
-| `tax-credits-and-benefits-screening` | `/tools/tax-credits-and-benefits-screening` | 77 | 1297 KB | `-poster.jpg`, `.vtt` |
-| `benefits-by-immigration-status` | `/tools/benefits-by-immigration-status` | 34 | 580 KB | `-poster.jpg`, `.vtt` |
-| `medical-exemption-form-checker` | `/tools/medical-exemption-form-checker` | 82 | 1523 KB | `-poster.jpg`, `.vtt` |
-| `plain-language-public-benefits-glossary` | `/tools/plain-language-public-benefits-glossary` | 43 | 790 KB | `-poster.jpg`, `.vtt` |
+Shown on each tool's own page through `ToolWalkthrough` (`src/components/tool-parts.tsx`) and on its Tools row through `ToolRowVideo` (`src/pages/tools.tsx`); the navigator, which has no page here, is on its Tools row only. Recorded here by `scripts/record-tool-videos` from the built site, 1280 by 800, 25 frames per second. Each opens on a title card naming the person and the question, narrates each step as part of that person's task and ends on a card with the outcome read from the tool. A caption shows only while what it describes is in the frame, stays up long enough to read (2 seconds, or a third of a second a word plus half a second) and waits for a page that is still loading. Each video has a poster, a `.vtt` file the pages load as a scene-description track and a `.txt` file of the same descriptions.
+
+`scripts/check-video-freshness.mjs` reports a video as out of date when a file it shows changed after its recording commit (`scripts/record-tool-videos/recordings.json`) or the video is over 90 days old (`video-sources.json`). `pnpm run videos:check-fresh` fails on one.
+
+| Video | Person and task | Seconds | Size |
+| --- | --- | --- | --- |
+| `tax-credits-and-benefits-screening` | A tax site volunteer screens a single parent of two for tax credits and SNAP | 149 | 2160 KB |
+| `benefits-by-immigration-status` | A benefits navigator checks a green card holder in Pennsylvania | 63 | 948 KB |
+| `medical-exemption-form-checker` | A clinic checks a medical exemption form against the SNAP and Medicaid rules | 138 | 2288 KB |
+| `plain-language-public-benefits-glossary` | An agency writer in Pennsylvania makes a SNAP notice plainer | 73 | 1496 KB |
+| `tax-and-benefits-policy-navigator` | A benefits navigator in Philadelphia checks every program for a parent of two | 120 | 3600 KB |
+
+The navigator runs on its own host, which the recorder cannot reach. Its video is recorded from a local copy of `Nash0984/tax-benefits-policy-system` (`uv run policy-system serve --seed-sql-dev`), named with `NAVIGATOR_URL`; the recorder serves that copy's pages at the public address, so the video shows the real journey from the Tools page.
 
 ## QC Platform walkthroughs (11)
 
-Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-videos.tsx`). Recorded in the separate `Nash0984/qc_platform` repo (`test/platform_video_recording.browser.ts` and `scripts/render_platform_videos.py`) and re-recorded on 2026-12-05 from the branch of qc_platform pull request 198 (commit 92d57b2) and copied here. Every clip starts at the sign-in screen and signs in with a password and a passkey. 1440 by 1024.
+Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-videos.tsx`). Recorded in the separate `Nash0984/qc_platform` repo (`test/platform_video_recording.browser.ts`, then `npm run videos:render-platform`) on 2026-12-11 from its `main`, with clips 02, 03 and 10 from the branch that gives them the same story openings, and copied here. Each clip signs in as the staff member it follows, with a password and a passkey, and opens only the workspaces that role can see. 1440 by 900.
 
 | File | Title on the page | Seconds | Size |
 | --- | --- | --- | --- |
-| `01-overview` | Start here: QC Platform overview | 90 | 1659 KB |
-| `02-reviewer-submission` | Reviewer: document and submit a case | 45 | 708 KB |
-| `03-supervisory-clearance` | Supervisor: inspect and clear the review | 31 | 568 KB |
-| `04-casework` | Casework and client-support workspaces | 62 | 1129 KB |
-| `05-policy` | Policy, guidance and training workspaces | 38 | 645 KB |
-| `06-quality` | Quality assurance and follow-up workspaces | 58 | 924 KB |
-| `07-performance` | Performance and reporting workspaces | 66 | 1225 KB |
-| `08-administration` | Agency administration and security workspaces | 80 | 1433 KB |
-| `09-integrations-ai` | Eligibility connections and AI governance workspaces | 45 | 891 KB |
-| `10-reviewer-work-queue` | Reviewer: work queue and case evidence | 38 | 652 KB |
-| `11-policy-reader` | Policy manual: open and read a source | 24 | 410 KB |
+| `01-overview` | Start here: a QC director starts the week | 43 | 744 KB |
+| `02-reviewer-submission` | Reviewer: finish a case and send it on | 41 | 756 KB |
+| `03-supervisory-clearance` | Supervisor: clear a reviewer's case | 30 | 496 KB |
+| `04-casework` | Supervisor: run the casework day | 42 | 716 KB |
+| `05-policy` | Reviewer: check policy before deciding | 31 | 548 KB |
+| `06-quality` | Director: check that reviews are accurate | 43 | 608 KB |
+| `07-performance` | Director: prepare the monthly report | 51 | 912 KB |
+| `08-administration` | New system administrator: the first day | 37 | 648 KB |
+| `09-integrations-ai` | Director: check connections and AI governance | 32 | 552 KB |
+| `10-reviewer-work-queue` | Reviewer: work through assigned cases | 34 | 600 KB |
+| `11-policy-reader` | Reviewer: read the policy behind a rule | 24 | 380 KB |
 
-Each has `.jpg` (poster), `.vtt` and `.txt` files. These pages load the `.vtt` as a scene-description track and link the `.txt`.
+Each has `.jpg` (poster), `.vtt` and `.txt` files. The page loads the `.vtt` as a scene-description track and links the `.txt`. `videos.json` lists the clips for the browser test.
 
-## Partner change reporting walkthroughs (3)
+## Partner change reporting walkthroughs (5)
 
 Shown together on `/tools` in the Partner change reporting row through `PartnerChangeReportingVideos` (`src/pages/partner-change-reporting-videos.tsx`). Added on 2026-12-06 and re-recorded the same day with a title card, an end card, captions in a strip under the page, and a spotlight on key moments. Recorded on the live sample site, https://cpvp.appliedpolicysystems.com, by `docs/videos/record.mjs` in the `Nash0984/partner-change-reporting` repo (pull requests 16, 17 and 18; `docs/videos/README.md` there is the runbook), then re-encoded here with ffmpeg at 25 frames per second, constant rate factor 28, no sound. 1280 by 720. Each clip starts where that person starts: the partner on the Send a report page, the person on the consent page's sign-in with a one-time code, the caseworker on the staff sign in. The three follow one report on sample case C-1001. Each has a `.jpg` poster (the title card), a `.vtt` and a `.txt` file, loaded as a scene-description track and linked, like the QC videos. The `.vtt` times include the 3.6 second title card.
 
@@ -44,45 +51,12 @@ Shown together on `/tools` in the Partner change reporting row through `PartnerC
 | `01-send-a-report` | Partner organization: send a report | 59 | 1553 KB |
 | `02-your-consent` | Person: choose who can send your information | 62 | 1499 KB |
 | `03-review-a-report` | Caseworker: review a report and give a code | 75 | 2425 KB |
+| `04-run-the-service` | Administrator: partners, keys, accounts and the audit log | 94 | 2860 KB |
+| `05-report-medicaid-hours` | Medicaid: report hours and get them approved | 72 | 2264 KB |
 
-They show the redesigned pages (pull request 15 in that repo). When a screen changes, record again there and copy the files here. The Applied Policy Systems site does not show them yet.
+Clips 04 and 05 were added later and are linked from the same row. They were not re-recorded in this pass, because they were recorded on the live service after its redesign. They show the redesigned pages (pull request 15 in that repo). When a screen changes, record again there and copy the files here. The Applied Policy Systems site does not show them yet.
 
-## What each QC video shows
+## Still to check
 
-Scene counts come from each video's `.vtt` file and include the opening Sign in scene. "Tour" means the video clicks through menu items and shows each page; "task" means it works one case from start to finish. The kinds are read from the scene descriptions and from four sampled frames of every video, not from watching each one end to end.
-
-| File | Kind | Scenes | Pages or steps shown |
-| --- | --- | --- | --- |
-| `01-overview` | Overview | 12 | One connected workspace, open casework from the menu, scroll the case list |
-| `02-reviewer-submission` | Task | 5 | Review the prepared case, document the review, submit |
-| `03-supervisory-clearance` | Task | 4 | Open the supervisory queue, inspect the submitted work, return or clear it |
-| `04-casework` | Tour | 9 | Cases, Case board, Extra checks, Letters, Fair hearings, Language access, Benefits mailroom, Disputes and arbitration |
-| `05-policy` | Tour | 5 | Policy manual, Rules and sources, Training, How it works |
-| `06-quality` | Tour | 8 | QA reviews, QA follow-up, Document checks, Post-QA audits, Independent assurance, Flagged cases, Corrective actions |
-| `07-performance` | Tour | 9 | QC summary, Timeliness, Payment error rate, Error results, Findings for my work, Reviewer reports, Unit workload, Federal upload file |
-| `08-administration` | Tour | 11 | Jurisdiction configuration, Accounts, Staff, Audit log, Access settings, Security notices, Access reviews, Emergency access, System health, My account |
-| `09-integrations-ai` | Tour | 6 | Eligibility system, Extra check list, AI governance, Alerts, Notifications |
-| `10-reviewer-work-queue` | Task | 5 | Assigned work, the investigation record, compare the budget figures |
-| `11-policy-reader` | Task | 3 | Open the policy workspace, read a source beside the work |
-
-## Live site check
-
-All 10 routes in the sitemap and the 404 page were opened in a browser on grahamoneill.com with every `<details>` section expanded. Fifteen `<video>` elements were found and nothing else: 11 on `/tools` (each with one scene-description track) and one on each of the four tool pages (no tracks). Home, Work, Writing, Resume and Contact have no videos. The only video link is the 2023 webinar on YouTube from `/writing`. Every file in `public/videos` is used by a page, so there are no unused videos.
-
-The Tools page also links two tools hosted elsewhere, the Tax and Benefits Policy Navigator and the QC Platform itself. This site holds no videos for the Tax and Benefits Policy Navigator.
-
-## What could change
-
-| Item | Finding | Evidence |
-| --- | --- | --- |
-| Tool videos, scene descriptions | `ToolWalkthrough` loads no `<track>`, so the `.vtt` files are never used. The QC videos load theirs. | read |
-| Tool videos, file names | Posters are `<name>-poster.jpg` here and `<id>.jpg` for QC; only QC has `.txt` files. | read |
-| QC videos, scrolling and typing | The six tours (`04` to `09`) only click menu items and show static pages: no wheel scrolling and no typing in any sampled frame. Typing appears only in the task videos, such as the case narrative in `02`. Only `01-overview` says it scrolls, and the `qc_platform` recorder also scrolls in the work-queue video. | sampled frames |
-| QC videos, empty pages | Many tour pages are empty states: "No requests are waiting" (Security notices), "No run yet" (Extra check list), "You have no notifications", "No list yet" (Flagged cases), "QA errors appear here after a QA review". At about 62 seconds, `07-performance` shows a blank "Loading..." page for Unit workload. | sampled frames |
-| QC videos, pacing | In `11-policy-reader` (22 seconds, 2 scenes) the first two sampled frames, at 20% and 40%, show the same page before the reader opens. | sampled frames |
-| QC videos, freshness | Re-recorded 2026-12-05 from `qc_platform` commit 92d57b2. Each opening caption now ends when the home page appears. Captions last 4.6 to 13.6 seconds, because each runs from the start of an action through a 4 second hold. | ran, 3 sampled frames per clip |
-| QC videos, resolution | 1440 by 1024, while the tool videos are 1280 by 800. | ran |
-| QC recorder script | `package.json` lists `videos:record-qc-review`, but `scripts/record-qc-review-video.mjs` no longer exists. | read |
-| Tools index | The cards show no video poster or length, though the files exist. | read |
-| Total weight | About 12.5 MB, 10.0 MB of it the QC videos. Only `01-overview` preloads metadata. | ran |
-| Applied Policy Systems site | Keeps its own copies of the four tool videos and the QC videos, so each change needs a second repo. Out of scope for this record. | read |
+- The navigator's own header still says "Tax and Benefits Policy System", while the Tools row calls it the Tax and Benefits Policy Navigator.
+- The Applied Policy Systems site keeps its own copies of the tool and QC videos, so each re-record needs a copy there too.

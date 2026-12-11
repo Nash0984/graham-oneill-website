@@ -5,7 +5,8 @@
 //   pnpm run videos:record                (every tool)
 //   pnpm run videos:record -- benefits-by-immigration-status
 //
-// SITE_URL changes where the site is read from (default http://127.0.0.1:4173).
+// SITE_URL changes where the site is read from (default http://127.0.0.1:4173). NAVIGATOR_URL is a copy of the
+// Tax and Benefits Policy Navigator for its video, which the Tools page links on its own host.
 // Video needs Playwright's ffmpeg: `pnpm exec playwright install chromium ffmpeg`.
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
@@ -19,8 +20,9 @@ import { video as screening } from './tax-credits-and-benefits-screening.mjs';
 import { video as immigration } from './benefits-by-immigration-status.mjs';
 import { video as formChecker } from './medical-exemption-form-checker.mjs';
 import { video as glossary } from './plain-language-public-benefits-glossary.mjs';
+import { video as navigator } from './tax-and-benefits-policy-navigator.mjs';
 
-export const VIDEOS = [screening, immigration, formChecker, glossary];
+export const VIDEOS = [screening, immigration, formChecker, glossary, navigator];
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.resolve(here, '../../public/videos');

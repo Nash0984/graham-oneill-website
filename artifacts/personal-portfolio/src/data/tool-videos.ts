@@ -1,32 +1,39 @@
 /**
- * The walkthrough video for each tool, made by scripts/record-tool-videos. Each describes what happens on screen,
- * because the videos have no sound. Re-run the recording after a tool changes, then update its seconds here.
+ * The walkthrough video for each tool, made by scripts/record-tool-videos. Each follows one person's task from the
+ * Tools page to the outcome and describes what happens on screen, because the videos have no sound. Re-run the
+ * recording after a tool changes, then update its seconds here.
  */
 export interface ToolVideo { file: string; seconds: number; shows: string }
 
 export const TOOL_VIDEOS = {
   'tax-credits-and-benefits-screening': {
     file: 'tax-credits-and-benefits-screening',
-    seconds: 101,
+    seconds: 149,
     shows:
-      'From the Tools page, a fictional parent and two children, a baby born this year and a 7-year-old, are entered with their ages and Social Security numbers. The baby counts because the home was theirs for more than half the months they were alive. Head of household opens up because a child lived in the home and the parent pays for it. Wages, tax taken out, rent and child care follow, then the answers are checked. The results show what the family could get back credit by credit, who counts for each credit with the law behind each test, how each line is worked out, and then a SNAP check with the monthly estimate.',
+      'A tax site volunteer helps a single parent of two, starting from the Tools page. The parent is 34 and pays more than half the cost of the home. A baby born this year counts because the home was theirs for all 3 months the baby was alive, and a 7-year-old counts too. Head of household opens up, then wages, tax taken out, rent and child care are entered and checked with the parent. The results show about $10,445 back, who counts for each credit with the law behind each test, how each line is worked out, and a SNAP check of about $530 a month from the same answers.',
   },
   'benefits-by-immigration-status': {
     file: 'benefits-by-immigration-status',
-    seconds: 42,
+    seconds: 62,
     shows:
-      'From the Tools page, "Look up a card" opens the tool, a green card is picked and its category code IR1 is typed from the sample card. The answer lists the federal programs the person can get, then changes when Pennsylvania is picked as where they live. The SNAP row opens to show the rule and its primary sources.',
+      'A benefits navigator helps a green card holder in Pennsylvania, starting from the Tools page. The category code IR1 is typed from the sample card, and 13 of 18 federal programs come back. Picking Pennsylvania adds its own rules, for 14 of 18. The SNAP row opens to show the rule and its primary sources.',
   },
   'medical-exemption-form-checker': {
     file: 'medical-exemption-form-checker',
-    seconds: 101,
+    seconds: 138,
     shows:
-      'From the Tools page, "Do I need a form?" shows the ways the federal rules skip a medical form. Then a sample form is checked against the SNAP and Medicaid rules, 8 questions in all: who can sign, a diagnosis, what the doctor or nurse decides, clear cases, agency records first, a medical records release, how it asks about medical frailty and a way to ask when a condition is not on a list. The review gives one line for each program, opens what the rule says about a diagnosis, with its source, and ends on the model form and a short letter a provider can sign.',
+      'A clinic gets a medical exemption form for SNAP and Medicaid, starting from the Tools page. "Do I need a form?" shows the ways the federal rules skip a medical form, each linked to its rule. Then the form is checked against both rules, 8 questions in all: who can sign, a diagnosis, what the doctor or nurse decides, clear cases, agency records first, a medical records release, how it asks about medical frailty and a way to ask when a condition is not on a list. The review finds 4 of 8 parts don\'t fully match, gives one line for each program, opens what the rule says about a diagnosis with its source, and ends on the model form and a one-page letter a provider can sign.',
   },
   'plain-language-public-benefits-glossary': {
     file: 'plain-language-public-benefits-glossary',
-    seconds: 50,
+    seconds: 73,
     shows:
-      'From the Tools page, "fair hearing" is searched with Pennsylvania picked, showing the plain words, an example and the primary source, then Pennsylvania\'s eCIS benefit system from the new State Benefit Systems terms. Then the sample notice is checked, one click swaps in 6 plain words, and the result lists what is left to fix, each with a plain fix and its source.',
+      'An agency writer in Pennsylvania must tell a household its SNAP will end, starting from the Tools page. "Fair hearing" is looked up with Pennsylvania picked, showing plain words, an example and the primary source, then eCIS, Pennsylvania\'s benefit system. Then the draft notice is checked, one click swaps in 6 plain words, and the result lists what is left to fix, each with a plain fix and its source.',
+  },
+  'tax-and-benefits-policy-navigator': {
+    file: 'tax-and-benefits-policy-navigator',
+    seconds: 120,
+    shows:
+      'A benefits navigator in Philadelphia helps a parent of two, starting from the Tools page and opening the policy navigator. The household check runs on Philadelphia, Pennsylvania and federal rules: one parent and two children, wages of $2,300 a month, rent of $1,100 and heat paid, with the homeowner boxes cleared. The tax consent form is left for the client to sign, the answers are read back, and every program is checked at once. The results estimate $551 a month in benefits and $10,581.90 a year in tax credits, give a line for each program, and show the SNAP calculation with its primary sources.',
   },
 } satisfies Record<string, ToolVideo>;
