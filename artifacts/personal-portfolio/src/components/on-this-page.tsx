@@ -14,6 +14,15 @@ export type PageIndexItem = {
   testId?: string;
 };
 
+/** The id in the address's fragment, or nothing when the fragment can't be read. */
+function hashTarget() {
+  try {
+    return decodeURIComponent(window.location.hash.slice(1));
+  } catch {
+    return '';
+  }
+}
+
 /**
  * Which section the reader is on: the first one that crosses a band one third down the screen, as the USWDS
  * in-page navigation marks it. A section is the nearest element marked data-page-section around the heading,
@@ -39,7 +48,11 @@ function useCurrentSection(ids: readonly string[]) {
           if (entry.isIntersecting) inBand.add(id);
           else inBand.delete(id);
         });
-        const first = sections.find((section) => inBand.has(section.id));
+        // Two sections side by side (Resume's focus and education) enter the band together; the one the reader
+        // jumped to wins, and otherwise the first in page order.
+        const inView = sections.filter((section) => inBand.has(section.id));
+        const jumpedTo = hashTarget();
+        const first = inView.find((section) => section.id === jumpedTo) ?? inView[0];
         if (first) setCurrent(first.id);
       },
       { rootMargin: '-30% 0px -60% 0px' },
