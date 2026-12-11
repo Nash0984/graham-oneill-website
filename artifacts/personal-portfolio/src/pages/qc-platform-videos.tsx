@@ -3,14 +3,14 @@ const ROOT = `${import.meta.env.BASE_URL}videos/qc-platform/`;
 const WALKTHROUGHS = [
   ['02-reviewer-submission', 'Reviewer: document and submit a case'],
   ['03-supervisory-clearance', 'Supervisor: inspect and clear the review'],
-  ['04-casework', 'Casework and client-support workspaces'],
-  ['05-policy', 'Policy, guidance and training workspaces'],
-  ['06-quality', 'Quality assurance and follow-up workspaces'],
-  ['07-performance', 'Performance and reporting workspaces'],
-  ['08-administration', 'Agency administration and security workspaces'],
-  ['09-integrations-ai', 'Eligibility connections and AI governance workspaces'],
+  ['04-casework', 'A supervisor runs the casework day'],
+  ['05-policy', 'A reviewer checks policy before deciding'],
+  ['06-quality', 'A director checks that reviews are accurate'],
+  ['07-performance', 'A director prepares the monthly report'],
+  ['08-administration', "A new system administrator's first day"],
+  ['09-integrations-ai', 'A director checks connections and AI governance'],
   ['10-reviewer-work-queue', 'Reviewer: work queue and case evidence'],
-  ['11-policy-reader', 'Policy manual: open and read a source'],
+  ['11-policy-reader', 'A reviewer reads the policy behind a rule'],
 ] as const;
 
 function Recording({ id, title, overview = false }: { id: string; title: string; overview?: boolean }) {
@@ -43,13 +43,12 @@ function Recording({ id, title, overview = false }: { id: string; title: string;
 export function QcPlatformVideos() {
   return (
     <section aria-label="QC Platform video walkthroughs">
-      <Recording id="01-overview" title="Start here: QC Platform overview" overview />
+      <Recording id="01-overview" title="A QC director starts the week" overview />
       <p>Recorded in QC Platform with fictional cases.</p>
       <details className="tools-tip">
         <summary>Watch a focused walkthrough</summary>
         <p>
-          The reviewer and supervisor videos are signed in as those staff members, and their work is saved.
-          The other videos tour each workspace as the software owner, the role that can open every workspace.
+          Each video is signed in as the staff role it shows: a reviewer, a supervisor, a QC director or a system administrator.
         </p>
         {WALKTHROUGHS.map(([id, title]) => (
           <details className="tools-video" key={id}>
