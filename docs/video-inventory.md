@@ -58,5 +58,5 @@ Clips 04 and 05 were added later and are linked from the same row. They were not
 
 ## Still to check
 
-- The navigator's own header still says "Tax and Benefits Policy System", while the Tools row calls it the Tax and Benefits Policy Navigator.
+- The navigator video shows the header from tax-benefits-policy-system pull request 21 (Tax and Benefits Policy Navigator); the live navigator shows it once that pull request is merged.
 - The Applied Policy Systems site keeps its own copies of the tool and QC videos, so each re-record needs a copy there too.
