@@ -44,7 +44,7 @@ export const video = {
     await r.toTop();
     const place = page.getByRole('combobox', { name: 'Jurisdiction' });
     await r.show(place);
-    await r.say('The family lives in Philadelphia, so city, state and federal rules all apply', place);
+    await r.say('The family lives in Philadelphia, so Philadelphia, Pennsylvania and federal rules all apply', place);
     await r.choose(place, 'Philadelphia');
     const audience = page.getByRole('combobox', { name: 'Tailor explanations for' });
     await r.say('Explanations written for a navigator', audience);
