@@ -1,5 +1,7 @@
-import type { ReactNode } from 'react';
-import { Link } from 'wouter';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Link, useLocation } from 'wouter';
+import { PageWithIndex, type PageIndexItem } from '@/components/on-this-page';
+import { useFragmentScroll } from '@/hooks/use-fragment-scroll';
 import { LinkLabelWithArrow } from '@/components/link-label-with-arrow';
 import { NOTES, NOTES_CHECKED_ON, note, notePath, type NoteSlug, type Reading } from '@/data/notes';
 import './notes.css';
@@ -37,6 +39,20 @@ export function NoteTable({ caption, headers, rows }: { caption: string; headers
   );
 }
 
+/**
+ * The note's own section headings, read from the page once it renders, as the USWDS in-page navigation reads
+ * them. Each body heading carries its own id in the note's source, so a link to a section works on its own.
+ */
+function useNoteContents() {
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const [items, setItems] = useState<PageIndexItem[]>([]);
+  useLayoutEffect(() => {
+    const headings = Array.from(bodyRef.current?.querySelectorAll<HTMLHeadingElement>(':scope > h2[id]') ?? []);
+    setItems(headings.map((heading) => ({ id: heading.id, label: heading.textContent ?? '' })));
+  }, []);
+  return { bodyRef, items };
+}
+
 /** Every note: its head, its body, the full list of sources, related reading and the other notes. */
 export function NotePage({ slug, lede, sources, reading, children }: {
   slug: NoteSlug;
@@ -48,6 +64,10 @@ export function NotePage({ slug, lede, sources, reading, children }: {
   children: ReactNode;
 }) {
   const current = note(slug);
+  const contents = useNoteContents();
+  const [location] = useLocation();
+  // A note loads after the page around it, so a link to one of its sections is placed once the note is here.
+  useFragmentScroll(location);
   return (
     <article className="article" aria-labelledby="article-title">
       <header className="page-head">
@@ -59,27 +79,29 @@ export function NotePage({ slug, lede, sources, reading, children }: {
           {NOTES_CHECKED_ON}
         </p>
       </header>
-      <div className="article-body">
-        {children}
-        <h2>Sources</h2>
-        <ul className="article-sources">
-          {sources.map((source, index) => <li key={index}>{source}</li>)}
-        </ul>
-        {reading && reading.length > 0 && (
-          <>
-            <h2>Related reading</h2>
-            <ul className="article-sources">
-              {reading.map((item) => (
-                <li key={item.href}>
-                  {item.href.startsWith('/')
-                    ? <Link href={item.href}>{item.label}</Link>
-                    : <a href={item.href}><LinkLabelWithArrow label={item.label} /></a>}
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </div>
+      <PageWithIndex items={contents.items} testId="nav-note-index">
+        <div className="article-body" ref={contents.bodyRef}>
+          {children}
+          <h2 id="sources">Sources</h2>
+          <ul className="article-sources">
+            {sources.map((source, index) => <li key={index}>{source}</li>)}
+          </ul>
+          {reading && reading.length > 0 && (
+            <>
+              <h2 id="related-reading">Related reading</h2>
+              <ul className="article-sources">
+                {reading.map((item) => (
+                  <li key={item.href}>
+                    {item.href.startsWith('/')
+                      ? <Link href={item.href}>{item.label}</Link>
+                      : <a href={item.href}><LinkLabelWithArrow label={item.label} /></a>}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      </PageWithIndex>
       <nav className="article-more" aria-labelledby="article-more-title">
         <h2 id="article-more-title">More notes</h2>
         <ul>

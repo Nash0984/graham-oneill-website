@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { PartnerChangeReportingVideos } from './partner-change-reporting-videos';
 import { QcPlatformVideos } from './qc-platform-videos';
 import { RelatedReading } from '@/components/related-reading';
+import { PageWithIndex } from '@/components/on-this-page';
 import { toolVideoBase, videoLength } from '@/components/tool-parts';
 import { TOOL_VIDEOS, type ToolVideo } from '@/data/tool-videos';
 import { APS_GUIDE, note, notePath, readingFor, type Reading } from '@/data/notes';
@@ -213,6 +214,9 @@ function ToolRowVideo({ video, name }: { video: ToolVideo; name: string }) {
   );
 }
 
+/** The tools by name, in page order, for the list of sections beside the rows. */
+const INDEX = TOOLS.map((tool) => ({ id: tool.id, label: tool.name, testId: `link-index-${tool.id}` }));
+
 function ToolLink({ tool, className, testId, children }: { tool: Tool; className?: string; testId?: string; children: ReactNode }) {
   if (tool.external) return <a className={className} href={tool.href} data-testid={testId}>{children}</a>;
   return <Link className={className} href={tool.href} data-testid={testId}>{children}</Link>;
@@ -229,29 +233,31 @@ export default function Tools() {
         </p>
       </header>
 
-      <ul className="tools-list" aria-label="Tools">
-        {TOOLS.map((tool) => (
-          <li key={tool.id} className="tools-item">
-            <h2 id={tool.id}>{tool.formerIds?.map((formerId) => <span key={formerId} id={formerId} />)}{tool.name}</h2>
-            <p>{tool.answers}</p>
-            <p className="tools-purpose">{tool.purpose}</p>
-            <p className="tools-for"><span>For</span> {tool.forWhom}</p>
-            <p className="tools-for"><span>Where</span> {tool.where}</p>
-            {READING.has(tool.id) && <RelatedReading items={READING.get(tool.id)!} className="tools-for" testId={`reading-${tool.id}`} />}
-            <p className="tools-action">
-              <ToolLink tool={tool} className="button" testId={tool.testId}>
-                {tool.action}
-                {tool.external && <ArrowUpRight size={18} aria-hidden="true" className="btn-arrow" />}
-              </ToolLink>
-            </p>
-            {tool.more && <div className="tools-more">{tool.more}</div>}
-          </li>
-        ))}
-      </ul>
-      <p className="tools-blueprint">
-        To see where each tool fits in one SNAP or Medicaid case, from application to quality control, read{' '}
-        <Link href={notePath('where-ai-touches-a-benefits-case')} data-testid="link-tools-blueprint">{BLUEPRINT.title}</Link>.
-      </p>
+      <PageWithIndex items={INDEX} testId="nav-tools-index">
+        <ul className="tools-list" aria-label="Tools">
+          {TOOLS.map((tool) => (
+            <li key={tool.id} className="tools-item" data-page-section>
+              <h2 id={tool.id}>{tool.formerIds?.map((formerId) => <span key={formerId} id={formerId} />)}{tool.name}</h2>
+              <p>{tool.answers}</p>
+              <p className="tools-purpose">{tool.purpose}</p>
+              <p className="tools-for"><span>For</span> {tool.forWhom}</p>
+              <p className="tools-for"><span>Where</span> {tool.where}</p>
+              {READING.has(tool.id) && <RelatedReading items={READING.get(tool.id)!} className="tools-for" testId={`reading-${tool.id}`} />}
+              <p className="tools-action">
+                <ToolLink tool={tool} className="button" testId={tool.testId}>
+                  {tool.action}
+                  {tool.external && <ArrowUpRight size={18} aria-hidden="true" className="btn-arrow" />}
+                </ToolLink>
+              </p>
+              {tool.more && <div className="tools-more">{tool.more}</div>}
+            </li>
+          ))}
+        </ul>
+        <p className="tools-blueprint">
+          To see where each tool fits in one SNAP or Medicaid case, from application to quality control, read{' '}
+          <Link href={notePath('where-ai-touches-a-benefits-case')} data-testid="link-tools-blueprint">{BLUEPRINT.title}</Link>.
+        </p>
+      </PageWithIndex>
     </>
   );
 }
