@@ -24,21 +24,21 @@ The navigator runs on its own host, which the recorder cannot reach. Its video i
 
 ## QC Platform walkthroughs (11)
 
-Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-videos.tsx`). Recorded in the separate `Nash0984/qc_platform` repo (`test/platform_video_recording.browser.ts`, then `npm run videos:render-platform`) on 2026-12-11 from its `main`, with clips 02, 03 and 10 from the branch that gives them the same story openings, and copied here. Each clip signs in as the staff member it follows, with a password and a passkey, and opens only the workspaces that role can see. 1440 by 900.
+Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-videos.tsx`). Recorded in the separate `Nash0984/qc_platform` repo (`test/platform_video_recording.browser.ts`, then `scripts/render_platform_videos.py`). The clips are copied from apsllccode `main` (the render from qc_platform PR 234, merge commit 9820f23), the same clips `appliedpolicysystems.com` serves. Each clip signs in as the staff member it follows, with a password and a passkey, and opens only the workspaces that role can see. 1440 by 900.
 
 | File | Title on the page | Seconds | Size |
 | --- | --- | --- | --- |
-| `01-overview` | Start here: a QC director starts the week | 43 | 744 KB |
-| `02-reviewer-submission` | Reviewer: finish a case and send it on | 41 | 756 KB |
-| `03-supervisory-clearance` | Supervisor: clear a reviewer's case | 30 | 496 KB |
-| `04-casework` | Supervisor: run the casework day | 42 | 716 KB |
-| `05-policy` | Reviewer: check policy before deciding | 31 | 548 KB |
-| `06-quality` | Director: check that reviews are accurate | 43 | 608 KB |
-| `07-performance` | Director: prepare the monthly report | 51 | 912 KB |
-| `08-administration` | New system administrator: the first day | 37 | 648 KB |
-| `09-integrations-ai` | Director: check connections and AI governance | 32 | 552 KB |
-| `10-reviewer-work-queue` | Reviewer: work through assigned cases | 34 | 600 KB |
-| `11-policy-reader` | Reviewer: read the policy behind a rule | 24 | 380 KB |
+| `01-overview` | A QC director starts the week | 40 | 828 KB |
+| `02-reviewer-submission` | Reviewer: document and submit a case | 41 | 752 KB |
+| `03-supervisory-clearance` | Supervisor: inspect and clear the review | 30 | 512 KB |
+| `04-casework` | A supervisor runs the casework day | 42 | 728 KB |
+| `05-policy` | A reviewer checks policy before deciding | 31 | 452 KB |
+| `06-quality` | A director checks that reviews are accurate | 43 | 604 KB |
+| `07-performance` | A director prepares the monthly report | 51 | 896 KB |
+| `08-administration` | A new system administrator's first day | 37 | 656 KB |
+| `09-integrations-ai` | A director checks connections and AI governance | 32 | 536 KB |
+| `10-reviewer-work-queue` | Reviewer: work queue and case evidence | 34 | 620 KB |
+| `11-policy-reader` | A reviewer reads the policy behind a rule | 24 | 344 KB |
 
 Each has `.jpg` (poster), `.vtt` and `.txt` files. The page loads the `.vtt` as a scene-description track and links the `.txt`. `videos.json` lists the clips for the browser test.
 

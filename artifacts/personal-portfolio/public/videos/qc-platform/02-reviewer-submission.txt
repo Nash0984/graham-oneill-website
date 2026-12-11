@@ -1,7 +1,7 @@
-A reviewer finishes a case and sends it on
+Reviewer: document and submit a case
 
-A quality control reviewer signs in
-A password first, then a passkey. A reviewer sees only their own cases.
+Sign in as a reviewer
+A quality control reviewer sees only their own cases.
 
 Start from the home page
 The next step and the open cases are listed here.
