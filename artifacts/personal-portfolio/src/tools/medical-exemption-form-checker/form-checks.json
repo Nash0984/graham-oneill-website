@@ -22,7 +22,7 @@
       "url": "https://www.ecfr.gov/current/title-42/section-435.557"
     },
     "frailRuling": {
-      "label": "Massachusetts v. Oz, No. 26-12962 (D. Mass. Oct. 29, 2026)",
+      "label": "Commonwealth of Massachusetts v. Oz, No. 1:26-cv-12962 (D. Mass. Oct. 29, 2026)",
       "url": "https://www.govinfo.gov/app/details/USCOURTS-mad-1_26-cv-12962"
     },
     "goodFaith": {
@@ -331,8 +331,13 @@
       "programs": [
         "medicaid"
       ],
-      "rule": "A person is medically frail or has special medical needs if the person is blind or disabled, has a substance use disorder, has a disabling mental disorder, has a physical, intellectual, or developmental disability that significantly impairs one or more activities of daily living, or has a serious or complex medical condition. The rule also asked that the condition \"significantly impairs the individual's ability to comply with the community engagement requirement.\" A federal court set that part aside on October 29, 2026, in Massachusetts v. Oz.",
+      "rule": "A person is medically frail or has special medical needs if the person is blind or disabled, has a substance use disorder, has a disabling mental disorder, has a physical, intellectual, or developmental disability that significantly impairs one or more activities of daily living, or has a serious or complex medical condition.",
       "plain": "A person with a serious health problem may not have to meet Medicaid's work rule. They must be in one of five groups, such as having a disabling mental disorder. They do not have to show that the problem limits their work. A substance use disorder does not count after 5 years of recovery.",
+      "ruling": {
+        "text": "On October 29, 2026, a federal court vacated the rule's added test that the condition \"significantly impairs the individual's ability to comply with the community engagement requirement.\" Being in one of the five groups the law lists is enough. The court kept the rule's 12-month look-back for records and its limit on signed statements.",
+        "source": "frailRuling",
+        "detail": "Order of Vacatur and Enjoinment, Doc. 148"
+      },
       "ask": {
         "question": "How does the form ask about medical frailty?",
         "hint": "Look for the five groups, a list of diagnoses, or questions about job tasks.",

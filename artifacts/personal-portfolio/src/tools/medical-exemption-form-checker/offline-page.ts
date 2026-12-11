@@ -18,6 +18,7 @@ import {
   medicaidCitation,
   needCitation,
   ruleCitation,
+  rulingCitation,
   type Check,
   type Link,
   type Verdict,
@@ -109,8 +110,15 @@ ${answers}
 </ul></fieldset>
 ${signerNote}
 <p><strong>What the rule says.</strong> ${escape(check.plain)}</p>
-<p class="rule-words">From the ${escape(PROGRAMS[check.programs[0]].name)} rule: ${escape(check.rule)} (${link(ruleCitation(check))})</p>${medicaidRule(check)}
+<p class="rule-words">From the ${escape(PROGRAMS[check.programs[0]].name)} rule: ${escape(check.rule)} (${link(ruleCitation(check))})</p>${rulingNote(check)}${medicaidRule(check)}
 </section>`;
+}
+
+/** A court ruling that changed the rule's text, with a link to the order. */
+function rulingNote(check: Check) {
+  const citation = rulingCitation(check);
+  if (!check.ruling || !citation) return '';
+  return `\n<p>${escape(check.ruling.text)} (${link(citation)})</p>`;
 }
 
 /** The Medicaid wording of a check that serves both programs. */

@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 
 const checker = await import('../src/tools/medical-exemption-form-checker/form-checker.ts');
 const { offlinePage } = await import('../src/tools/medical-exemption-form-checker/offline-page.ts');
-const { AUDIENCES, CHECKS, GLOSSARY, MODEL_FORM, NEED_FORM, OFFLINE_FILE, PROGRAM_QUESTION, SOURCES, buildLetter, checkData, checksFor, countVerdicts, evaluate, needCitation, needMatches, ruleCitation, summarize } = checker;
+const { AUDIENCES, CHECKS, GLOSSARY, MODEL_FORM, NEED_FORM, OFFLINE_FILE, PROGRAM_QUESTION, SOURCES, buildLetter, checkData, checksFor, countVerdicts, evaluate, needCitation, needMatches, ruleCitation, rulingCitation, summarize } = checker;
 
 // Flesch-Kincaid grade level: 0.39 x words per sentence + 11.8 x syllables per word - 15.59. Syllables are
 // counted as vowel groups, less a silent final e, which is the usual approximation for English.
@@ -140,7 +140,7 @@ test('the Medicaid line cites the court ruling, says the statute list is not com
   assert.equal(why.source, 'frailRuling');
   assert.match(SOURCES.frailRule.label, /42 CFR 435\.554\(c\)\(5\)/);
   assert.match(SOURCES.frailRule.url, /ecfr\.gov\/current\/title-42\/section-435\.554/);
-  assert.match(SOURCES.frailRuling.label, /Massachusetts v\. Oz, No\. 26-12962 \(D\. Mass\. Oct\. 29, 2026\)/);
+  assert.match(SOURCES.frailRuling.label, /Commonwealth of Massachusetts v\. Oz, No\. 1:26-cv-12962 \(D\. Mass\. Oct\. 29, 2026\)/);
   assert.equal(SOURCES.frailRuling.url, 'https://www.govinfo.gov/app/details/USCOURTS-mad-1_26-cv-12962');
   assert.match(why.reason, /including/);
   assert.match(why.reason, /Being in one of them is enough/);
@@ -152,8 +152,22 @@ test('no question, letter or result asks a provider to say the condition limits 
   const letter = buildLetter({ name: 'Sample Person', programs: ['medicaid'], groups: [0], duration: '', note: '' });
   assert.equal(letter.some((line) => /significantly impairs the person|ability to meet/.test(line)), false);
   const frailty = CHECKS.find((check) => check.id === 'frailty');
-  assert.match(frailty.rule, /set that part aside on October 29, 2026, in Massachusetts v\. Oz/);
+  assert.doesNotMatch(frailty.rule, /ability to comply/, 'the rule text quotes no vacated words');
   assert.match(frailty.plain, /do not have to show that the problem limits their work/);
+});
+
+test('the frailty check shows the court order that set aside the work-rule test, with a link, in the page and the offline copy', () => {
+  const frailty = CHECKS.find((check) => check.id === 'frailty');
+  assert.match(frailty.ruling.text, /October 29, 2026/);
+  assert.match(frailty.ruling.text, /12-month look-back/);
+  assert.deepEqual(rulingCitation(frailty), {
+    label: 'Commonwealth of Massachusetts v. Oz, No. 1:26-cv-12962 (D. Mass. Oct. 29, 2026), Order of Vacatur and Enjoinment, Doc. 148',
+    url: 'https://www.govinfo.gov/app/details/USCOURTS-mad-1_26-cv-12962',
+  });
+  assert.equal(rulingCitation(CHECKS.find((check) => check.id === 'signers')), null);
+  assert.ok(offlinePage().includes('USCOURTS-mad-1_26-cv-12962'), 'the offline copy links the order');
+  const page = readFileSync(new URL('../src/pages/medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
+  assert.match(page, /check\.ruling && ruling/);
 });
 
 test('the note at the top names disability benefits as a way to skip the statement', () => {

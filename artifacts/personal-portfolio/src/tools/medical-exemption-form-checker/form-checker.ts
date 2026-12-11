@@ -22,6 +22,8 @@ export interface Answer {
 }
 export interface Ask { question: string; hint: string; type: 'radio' | 'checkbox'; answers: Answer[] }
 export type Program = 'snap' | 'medicaid';
+/** A court ruling that changed the rule's text, with the order it comes from. */
+export interface Ruling { text: string; source: SourceKey; detail: string }
 /** What the same part says for Medicaid, when a check serves both programs. */
 export interface MedicaidRule { paragraph: string; source: SourceKey; rule: string; plain: string }
 export interface Check {
@@ -36,6 +38,8 @@ export interface Check {
   /** The source the rule text comes from. SNAP's rule when left out. */
   source?: SourceKey;
   medicaid?: MedicaidRule;
+  /** A court ruling that set aside part of the rule's text. */
+  ruling?: Ruling;
 }
 export interface Audience { id: string; who: string; answer: string; link: string; target: string }
 export interface Term { term: string; meaning: string; source?: string }
@@ -66,6 +70,12 @@ export const longDate = (isoDate: string) =>
 export const ruleCitation = (check: Check): Link => {
   const source = SOURCES[check.source ?? 'rule'];
   return { label: `${source.label}${check.paragraph}`, url: source.url };
+};
+/** The court order's link for a check whose rule a court changed, as "Commonwealth of Massachusetts v. Oz ... , Doc. 148". */
+export const rulingCitation = (check: Check): Link | null => {
+  if (!check.ruling) return null;
+  const source = SOURCES[check.ruling.source];
+  return { label: `${source.label}, ${check.ruling.detail}`, url: source.url };
 };
 /** The Medicaid rule's link with its paragraph, for a check that serves both programs. */
 export const medicaidCitation = (check: Check): Link | null => {
@@ -130,6 +140,7 @@ export function checkData() {
       .filter((answer) => (answer.status === undefined ? check.ask.type === 'radio' : !VERDICTS.includes(answer.status) || !answer.finding))
       .map((answer) => `${check.id}: ${answer.id} has no result`)),
     ...CHECKS.filter((check) => !check.ask.answers.some((answer) => answer.status === 'unsure')).map((check) => `${check.id} has no Not sure answer`),
+    ...CHECKS.filter((check) => check.ruling && !(check.ruling.source in SOURCES)).map((check) => `Unknown ruling source for ${check.id}`),
     ...MODEL_FORM.why.filter((item) => 'source' in item && !(String(item.source) in SOURCES)).map((item) => `Unknown source for ${item.field}`),
     ...GLOSSARY.filter((item) => item.source !== undefined && !(item.source in SOURCES)).map((item) => `Unknown source for ${item.term}`),
   ];
