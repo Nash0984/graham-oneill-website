@@ -209,9 +209,10 @@ test('Tools lists the Tax and Benefits Policy Navigator at its public address an
 
 test('Tools lists partner change reporting at its public address and names no JAWN', () => {
   // Dec 6, 2026: Graham asked to add partner change reporting to both sites ("Add it to both sites").
-  // The app runs on Render; the repository is private, so Tools links the running app and never the repo.
+  // Dec 8, 2026: the link moved to the app's own address on appliedpolicysystems.com (commit 00904d5).
+  // The repository is private, so Tools links the running app and never the repo.
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
-  assert.match(tools, /const PARTNER_REPORTING = 'https:\/\/partner-change-reporting\.onrender\.com';/);
+  assert.match(tools, /const PARTNER_REPORTING = 'https:\/\/cpvp\.appliedpolicysystems\.com';/);
   assert.match(tools, /name: 'Partner change reporting',/);
   assert.match(tools, /testId: 'link-tool-partner-change-reporting-run'/);
   assert.match(tools, /The staff screens need an account/);
