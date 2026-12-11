@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { PartnerChangeReportingVideos } from './partner-change-reporting-videos';
 import { QcPlatformVideos } from './qc-platform-videos';
 import { RelatedReading } from '@/components/related-reading';
+import { PageWithIndex } from '@/components/on-this-page';
 import { toolVideoBase, videoLength } from '@/components/tool-parts';
 import { TOOL_VIDEOS, type ToolVideo } from '@/data/tool-videos';
 import { APS_GUIDE, note, notePath, readingFor, type Reading } from '@/data/notes';
@@ -15,6 +16,7 @@ const PARTNER_REPORTING = 'https://cpvp.appliedpolicysystems.com';
 
 const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
 const OWN_SITE = 'Opens on its own site, on a free host.';
+const OWN_SITE_PARTNER = 'Opens on its own site.';
 
 type Tool = {
   id: string;
@@ -43,7 +45,7 @@ const TOOLS: Tool[] = [
     href: '/tools/tax-credits-and-benefits-screening',
     action: 'Run the screening',
     testId: 'link-tool-tax-credits-run',
-    answers: 'What a family gets back at tax time, who counts for each credit, and what Supplemental Nutrition Assistance Program (SNAP) benefits they may get.',
+    answers: 'What a family gets back at tax time, who counts for each credit, and what Supplemental Nutrition Assistance Program (SNAP) benefits they may get. The SNAP part leaves out utility allowances.',
     purpose: 'Tax help and benefits help often mean two visits and the same questions twice. This answers both from one set of answers, with the rule behind each figure.',
     forWhom: 'Families, tax site volunteers and SNAP outreach workers',
     where: IN_BROWSER,
@@ -55,7 +57,7 @@ const TOOLS: Tool[] = [
     href: '/tools/benefits-by-immigration-status',
     action: 'Look up a card',
     testId: 'link-tool-immigration-status-run',
-    answers: 'Which of 18 federal programs a person can get since H.R. 1, the federal law signed July 4, 2025, from the code on their card, and how 9 jurisdictions change the answer.',
+    answers: 'Which of 18 federal programs a person can get since H.R. 1, the federal law signed July 4, 2025, from the code on their card, and how 9 jurisdictions change the answer for Medicaid and CHIP, SNAP and TANF only.',
     purpose: 'One card can mean a different answer for each program, and staff often read each rule by hand. This gives one answer for each program with its source, so a person is not turned away from help they can get.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
     where: IN_BROWSER,
@@ -103,8 +105,9 @@ const TOOLS: Tool[] = [
           <summary>Before you open it</summary>
           <p id="tool-policy-navigator-note">
             It checks what a household may qualify for, answers a policy question in its sources' words, looks up a
-            rule, or compares two years, for federal rules and 10 jurisdictions. The public copy is read-only and runs on a free host, so the first visit after a
-            quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
+            rule, or compares two years, for federal rules and the jurisdictions it covers. It runs on a free host, so
+            the first visit after a quiet spell can take a moment to load. Results are estimates; the agency that runs
+            each program decides.
           </p>
         </details>
         <ToolRowVideo video={TOOL_VIDEOS['tax-and-benefits-policy-navigator']} name="Tax and Benefits Policy Navigator" />
@@ -118,10 +121,10 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open partner change reporting',
     testId: 'link-tool-partner-change-reporting-run',
-    answers: 'Whether an organization\'s report of a person\'s work hours or exemption can count for SNAP or Medicaid, with each check it passed or failed, in order.',
+    answers: 'Whether an organization\'s report of a person\'s work hours or exemption can count for SNAP or Medicaid, with each check it passed or failed, in order. It also covers the staff tax help (VITA) workflow, from preparing a return to previews of the federal and state e-file returns, which are previews only and are never filed.',
     purpose: 'H.R. 1 puts more people under SNAP and Medicaid work rules, and many earn their hours at job programs and community groups. This lets those groups send the hours to the agency directly, only with the person\'s yes, so the person doesn\'t carry proof back and forth and staff get a signed record they can check later.',
     forWhom: 'Employers, training programs and community organizations that report hours, the agency staff who review them, and the people whose hours they report',
-    where: OWN_SITE,
+    where: OWN_SITE_PARTNER,
     more: (
       <>
         <details className="tools-tip">
@@ -129,8 +132,9 @@ const TOOLS: Tool[] = [
           <p id="tool-partner-change-reporting-note">
             Sample organizations and cases let you send a report and see every check, including the ones that refuse it.
             The staff screens need an account, and the person's consent page needs a one-time code from staff, so the
-            videos below show both. It runs on a free host, so the first visit after a quiet spell can take a moment
-            to load.
+            videos below show both. The tax return screens use real fields, such as case number, filing status and
+            income amounts, so enter no personal information on the public copy; the app itself says to enter no Social
+            Security number or other taxpayer identifier.
           </p>
         </details>
         <PartnerChangeReportingVideos />
@@ -139,7 +143,7 @@ const TOOLS: Tool[] = [
   },
   {
     id: 'tool-qc-review',
-    name: 'QC Platform',
+    name: 'Benefits quality control system',
     href: QC_PLATFORM,
     external: true,
     action: 'Open QC Platform',
@@ -209,9 +213,13 @@ function ToolRowVideo({ video, name }: { video: ToolVideo; name: string }) {
         <a href={`${base}.mp4`}>Download the walkthrough of {name}</a>
       </video>
       <figcaption id={caption} className="tool-video-note">{videoLength(video.seconds)}, no sound. {video.shows}</figcaption>
+      <p><a href={`${base}.txt`} aria-label={`Read the scene descriptions: ${name}`}>Read the scene descriptions</a></p>
     </figure>
   );
 }
+
+/** The tools by name, in page order, for the list of sections beside the rows. */
+const INDEX = TOOLS.map((tool) => ({ id: tool.id, label: tool.name, testId: `link-index-${tool.id}` }));
 
 function ToolLink({ tool, className, testId, children }: { tool: Tool; className?: string; testId?: string; children: ReactNode }) {
   if (tool.external) return <a className={className} href={tool.href} data-testid={testId}>{children}</a>;
@@ -229,29 +237,31 @@ export default function Tools() {
         </p>
       </header>
 
-      <ul className="tools-list" aria-label="Tools">
-        {TOOLS.map((tool) => (
-          <li key={tool.id} className="tools-item">
-            <h2 id={tool.id}>{tool.formerIds?.map((formerId) => <span key={formerId} id={formerId} />)}{tool.name}</h2>
-            <p>{tool.answers}</p>
-            <p className="tools-purpose">{tool.purpose}</p>
-            <p className="tools-for"><span>For</span> {tool.forWhom}</p>
-            <p className="tools-for"><span>Where</span> {tool.where}</p>
-            {READING.has(tool.id) && <RelatedReading items={READING.get(tool.id)!} className="tools-for" testId={`reading-${tool.id}`} />}
-            <p className="tools-action">
-              <ToolLink tool={tool} className="button" testId={tool.testId}>
-                {tool.action}
-                {tool.external && <ArrowUpRight size={18} aria-hidden="true" className="btn-arrow" />}
-              </ToolLink>
-            </p>
-            {tool.more && <div className="tools-more">{tool.more}</div>}
-          </li>
-        ))}
-      </ul>
-      <p className="tools-blueprint">
-        To see where each tool fits in one SNAP or Medicaid case, from application to quality control, read{' '}
-        <Link href={notePath('where-ai-touches-a-benefits-case')} data-testid="link-tools-blueprint">{BLUEPRINT.title}</Link>.
-      </p>
+      <PageWithIndex items={INDEX} testId="nav-tools-index">
+        <ul className="tools-list" aria-label="Tools">
+          {TOOLS.map((tool) => (
+            <li key={tool.id} className="tools-item" data-page-section>
+              <h2 id={tool.id}>{tool.formerIds?.map((formerId) => <span key={formerId} id={formerId} />)}{tool.name}</h2>
+              <p>{tool.answers}</p>
+              <p className="tools-purpose">{tool.purpose}</p>
+              <p className="tools-for"><span>For</span> {tool.forWhom}</p>
+              <p className="tools-for"><span>Where</span> {tool.where}</p>
+              {READING.has(tool.id) && <RelatedReading items={READING.get(tool.id)!} className="tools-for" testId={`reading-${tool.id}`} />}
+              <p className="tools-action">
+                <ToolLink tool={tool} className="button" testId={tool.testId}>
+                  {tool.action}
+                  {tool.external && <ArrowUpRight size={18} aria-hidden="true" className="btn-arrow" />}
+                </ToolLink>
+              </p>
+              {tool.more && <div className="tools-more">{tool.more}</div>}
+            </li>
+          ))}
+        </ul>
+        <p className="tools-blueprint">
+          To see where each tool fits in one SNAP or Medicaid case, from application to quality control, read{' '}
+          <Link href={notePath('where-ai-touches-a-benefits-case')} data-testid="link-tools-blueprint">{BLUEPRINT.title}</Link>.
+        </p>
+      </PageWithIndex>
     </>
   );
 }

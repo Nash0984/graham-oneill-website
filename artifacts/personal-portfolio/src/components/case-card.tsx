@@ -12,7 +12,7 @@ export function caseNumber(index: number) {
 /** One Work example, shown whole. Every reader needs what I did, so nothing is behind a toggle. */
 export function CaseCard({ c, index }: { c: CaseStudy; index: number }) {
   return (
-    <li className={`case accent-${c.accent}`} data-case-id={c.id} data-testid={`card-case-${c.id}`}>
+    <li className={`case accent-${c.accent}`} data-case-id={c.id} data-page-section data-testid={`card-case-${c.id}`}>
       <article aria-labelledby={`case-${c.id}`}>
         <div className="case-top">
           <span className="case-index" aria-hidden="true">{caseNumber(index)}</span>

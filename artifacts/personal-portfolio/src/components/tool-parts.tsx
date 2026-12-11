@@ -233,6 +233,7 @@ export function ToolWalkthrough({ video }: { video: ToolVideo }) {
           <track kind="descriptions" src={`${base}.vtt`} srcLang="en" label="Scene descriptions" />
         </video>
         <figcaption id={id} className="tool-video-note">{length}, no sound. {video.shows}</figcaption>
+        <p><a href={`${base}.txt`}>Read the scene descriptions</a></p>
       </figure>
     </>
   );

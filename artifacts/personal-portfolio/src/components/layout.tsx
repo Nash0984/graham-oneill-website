@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { Link, useLocation } from 'wouter';
 import { EMAIL, LINKEDIN, NAV, SITE_NAME } from '@/data/site';
 import { useFragmentScroll } from '@/hooks/use-fragment-scroll';
+import { BackToTop } from '@/components/back-to-top';
 
 /** A tab is current on its own page, on pages under it, and on pages under any other address it covers. */
 function isCurrent(item: (typeof NAV)[number], location: string) {
@@ -119,6 +120,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="wrap page-enter" key={location}>
           {children}
         </div>
+        <BackToTop location={location} />
       </main>
       <footer className="site-footer">
         <div className="wrap footer-grid">
