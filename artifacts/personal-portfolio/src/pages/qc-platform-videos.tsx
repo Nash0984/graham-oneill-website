@@ -1,16 +1,16 @@
 const ROOT = `${import.meta.env.BASE_URL}videos/qc-platform/`;
 
 const WALKTHROUGHS = [
-  ['02-reviewer-submission', 'Reviewer: document and submit a case'],
-  ['03-supervisory-clearance', 'Supervisor: inspect and clear the review'],
-  ['04-casework', 'Casework and client-support workspaces'],
-  ['05-policy', 'Policy, guidance and training workspaces'],
-  ['06-quality', 'Quality assurance and follow-up workspaces'],
-  ['07-performance', 'Performance and reporting workspaces'],
-  ['08-administration', 'Agency administration and security workspaces'],
-  ['09-integrations-ai', 'Eligibility connections and AI governance workspaces'],
-  ['10-reviewer-work-queue', 'Reviewer: work queue and case evidence'],
-  ['11-policy-reader', 'Policy manual: open and read a source'],
+  ['02-reviewer-submission', 'Reviewer: finish a case and send it on'],
+  ['03-supervisory-clearance', "Supervisor: clear a reviewer's case"],
+  ['04-casework', 'Supervisor: run the casework day'],
+  ['05-policy', 'Reviewer: check policy before deciding'],
+  ['06-quality', 'Director: check that reviews are accurate'],
+  ['07-performance', 'Director: prepare the monthly report'],
+  ['08-administration', 'New system administrator: the first day'],
+  ['09-integrations-ai', 'Director: check connections and AI governance'],
+  ['10-reviewer-work-queue', 'Reviewer: work through assigned cases'],
+  ['11-policy-reader', 'Reviewer: read the policy behind a rule'],
 ] as const;
 
 function Recording({ id, title, overview = false }: { id: string; title: string; overview?: boolean }) {
@@ -43,13 +43,13 @@ function Recording({ id, title, overview = false }: { id: string; title: string;
 export function QcPlatformVideos() {
   return (
     <section aria-label="QC Platform video walkthroughs">
-      <Recording id="01-overview" title="Start here: QC Platform overview" overview />
-      <p>Recorded in QC Platform with fictional cases.</p>
+      <Recording id="01-overview" title="Start here: a QC director starts the week" overview />
+      <p>Recorded in QC Platform with sample cases. Each video follows one staff member, signed in as their own role.</p>
       <details className="tools-tip">
         <summary>Watch a focused walkthrough</summary>
         <p>
-          The reviewer and supervisor videos are signed in as those staff members, and their work is saved.
-          The other videos tour each workspace as the software owner, the role that can open every workspace.
+          Each person sees only the workspaces their role allows. The reviewer and supervisor save real work: a
+          case sent on, then cleared.
         </p>
         {WALKTHROUGHS.map(([id, title]) => (
           <details className="tools-video" key={id}>

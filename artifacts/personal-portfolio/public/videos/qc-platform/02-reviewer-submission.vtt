@@ -1,21 +1,25 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:09.593
-Sign in as a reviewer
-A quality control reviewer sees only their own cases.
+00:00:00.000 --> 00:00:09.071
+A quality control reviewer signs in
+A password first, then a passkey. A reviewer sees only their own cases.
 
-00:00:09.593 --> 00:00:18.696
+00:00:09.718 --> 00:00:13.718
+Start from the home page
+The next step and the open cases are listed here.
+
+00:00:14.324 --> 00:00:18.913
 Open an assigned case
 The case opens from the case list, on its calculation tab.
 
-00:00:18.696 --> 00:00:24.706
+00:00:20.887 --> 00:00:24.887
 Open the narrative
 The reviewer explains the evidence and the result.
 
-00:00:24.706 --> 00:00:35.759
+00:00:25.495 --> 00:00:32.371
 Write the narrative
 It saves when the reviewer leaves the box.
 
-00:00:35.759 --> 00:00:44.786
+00:00:34.562 --> 00:00:39.562
 Send the case to a supervisor
 No one can change the case until a supervisor clears or returns it.

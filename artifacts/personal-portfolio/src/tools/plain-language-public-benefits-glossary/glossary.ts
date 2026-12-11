@@ -2,7 +2,7 @@
 // schema/ are copied unchanged from Graham's v3 package; schema/manifest.json holds their SHA-256 fingerprints.
 // This file loads them for the page and the tests, and carries the lookup's search and ranking from the v3
 // standalone page, so a search here returns the same terms in the same order.
-import './lint_engine.js';
+import * as engineModule from './lint_engine.js';
 import JURISDICTIONS_DATA from './schema/jurisdictions.json' with { type: 'json' };
 import ENTRIES_DATA from './schema/entries.json' with { type: 'json' };
 import BINDINGS_DATA from './schema/bindings.json' with { type: 'json' };
@@ -91,7 +91,11 @@ interface Engine {
   formatPlainDate: (iso: string) => string;
 }
 
-const ENGINE = (globalThis as unknown as { GlossaryEngineV3: Engine }).GlossaryEngineV3;
+// lint_engine.js is a UMD file. A bundler that reads it as CommonJS (Vite 8's Rolldown) hands the engine over as the
+// module's default export and never sets the global; a plain ES module load (Node, Vite 7) sets the global instead.
+const ENGINE = ((engineModule as unknown as { default?: Engine }).default
+  ?? (globalThis as unknown as { GlossaryEngineV3: Engine }).GlossaryEngineV3);
+if (!ENGINE?.createRepository) throw new Error('The plain language glossary engine did not load.');
 
 // The v3 build drops these four fields when it puts the data in its standalone page; they serve its validator
 // and source checks only. The page here leaves them out the same way.

@@ -1,7 +1,7 @@
-Reviewer: work queue and case evidence
+A reviewer works through assigned cases
 
-Sign in as a reviewer
-A quality control reviewer sees only their own cases.
+A quality control reviewer signs in
+A password first, then a passkey. A reviewer sees only their own cases.
 
 Start with assigned work
 A quality control (QC) reviewer's tasks, each with its next step and due date.
