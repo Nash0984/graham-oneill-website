@@ -34,6 +34,8 @@
   @include meta.load-css("usa-fieldset/src/styles");
   @include meta.load-css("usa-legend/src/styles");
   @include meta.load-css("usa-radio/src/styles");
+  @include meta.load-css("usa-checkbox/src/styles");
+  @include meta.load-css("usa-list/src/styles");
   @include meta.load-css("usa-error-message/src/styles");
   @include meta.load-css("usa-alert/src/styles");
   @include meta.load-css("usa-step-indicator/src/styles");

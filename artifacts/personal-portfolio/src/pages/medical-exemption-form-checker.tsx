@@ -1,3 +1,4 @@
+import '@/styles/uswds-tools.scss';
 import './medical-exemption-form-checker.css';
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'wouter';
@@ -122,25 +123,33 @@ function StatusLabel({ verdict }: { verdict: Verdict }) {
   return <span className={`checker-status checker-status-${verdict}`}>{STATUS_LABELS[verdict]}</span>;
 }
 
-/** The USWDS step indicator: "Step 2 of 6" over one thin bar split into a segment per question. */
+/** The USWDS step indicator: a segment per question, "Step 2 of 6" under the bar. */
 function StepIndicator({ step, checks }: { step: string; checks: Check[] }) {
   const questions = [PROGRAM_QUESTION, ...checks];
   const current = questions.findIndex((entry) => entry.id === step);
   return (
-    <div className="checker-steps">
-      <p className="checker-steps-count" aria-hidden="true">Step {current + 1} of {questions.length}</p>
-      <ol className="checker-steps-bar" aria-label={`Progress: step ${current + 1} of ${questions.length}`}>
+    <div className="usa-step-indicator checker-steps" aria-label="progress">
+      <ol className="usa-step-indicator__segments">
         {questions.map((entry, index) => {
-          let state = 'to-do';
-          if (index < current) state = 'done';
-          if (index === current) state = 'current';
+          let kind = '';
+          let words = ' (not done)';
+          if (index < current) [kind, words] = [' usa-step-indicator__segment--complete', ' (done)'];
+          if (index === current) [kind, words] = [' usa-step-indicator__segment--current', ''];
           return (
-            <li key={entry.id} className={`is-${state}`} aria-current={state === 'current' ? 'step' : undefined}>
-              <span className="sr-only">{entry.name}{state === 'done' ? ' (done)' : ''}{state === 'to-do' ? ' (not done)' : ''}</span>
+            <li key={entry.id} className={`usa-step-indicator__segment${kind}`} aria-current={index === current ? 'step' : undefined}>
+              <span className="usa-step-indicator__segment-label checker-steps-name">
+                {entry.name}
+                <span className="sr-only">{words}</span>
+              </span>
             </li>
           );
         })}
       </ol>
+      <div className="usa-step-indicator__header">
+        <p className="usa-step-indicator__heading">
+          <span className="usa-step-indicator__heading-counter">Step {current + 1} of {questions.length}</span>
+        </p>
+      </div>
     </div>
   );
 }
@@ -223,29 +232,32 @@ function Question({ check, picked, error, headingRef, onPick, onContinue }: {
   return (
     <>
       {error && (
-        <div className="checker-error-summary" role="alert" tabIndex={-1} ref={summaryRef} aria-labelledby={`${id}-problem`} data-testid="error-summary">
-          <h2 id={`${id}-problem`}>There is a problem</h2>
-          <ul>
+        <div className="usa-alert usa-alert--error checker-error-summary" role="alert" tabIndex={-1} ref={summaryRef} aria-labelledby={`${id}-problem`} data-testid="error-summary">
+          <div className="usa-alert__body">
+          <h2 id={`${id}-problem`} className="usa-alert__heading">There is a problem</h2>
+          <ul className="usa-list usa-list--unstyled">
             <li>
-              <a href={`#${firstInput}`} onClick={(event) => { event.preventDefault(); document.getElementById(firstInput)?.focus(); }}>{error}</a>
+              <a className="usa-link" href={`#${firstInput}`} onClick={(event) => { event.preventDefault(); document.getElementById(firstInput)?.focus(); }}>{error}</a>
             </li>
           </ul>
+          </div>
         </div>
       )}
       <form onSubmit={submit} noValidate>
-        <fieldset className={`checker-fieldset${error ? ' has-error' : ''}`} aria-describedby={error ? `${id}-hint ${id}-error` : `${id}-hint`}>
-          <legend className="checker-legend">
+        <fieldset className={`usa-fieldset checker-fieldset${error ? ' has-error' : ''}`} aria-describedby={error ? `${id}-hint ${id}-error` : `${id}-hint`}>
+          <legend className="usa-legend checker-legend">
             <h1 ref={headingRef} tabIndex={-1} data-testid="text-question">{check.ask.question}</h1>
           </legend>
-          <p className="checker-hint" id={`${id}-hint`}>{check.ask.hint}</p>
+          <p className="usa-hint checker-hint" id={`${id}-hint`}>{check.ask.hint}</p>
           <RuleTip check={check} />
-          {error && <p className="checker-error-message" id={`${id}-error`}><span className="sr-only">Error: </span>{error}</p>}
+          {error && <p className="usa-error-message checker-error-message" id={`${id}-error`}><span className="sr-only">Error: </span>{error}</p>}
           <div className="checker-options">
             {check.ask.answers.map((answer, index) => (
               <div key={answer.id} className="checker-option-wrap">
                 {index === firstExclusive && index > 0 && <p className="checker-or">or</p>}
-                <label className="checker-option" htmlFor={`${id}-${answer.id}`}>
+                <div className={isBox ? 'usa-checkbox' : 'usa-radio'}>
                   <input
+                    className={isBox ? 'usa-checkbox__input usa-checkbox__input--tile' : 'usa-radio__input usa-radio__input--tile'}
                     id={`${id}-${answer.id}`}
                     type={isBox ? 'checkbox' : 'radio'}
                     name={check.id}
@@ -254,13 +266,13 @@ function Question({ check, picked, error, headingRef, onPick, onContinue }: {
                     onChange={() => { toggle(answer.id, Boolean(answer.exclusive)); }}
                     data-testid={`answer-${check.id}-${answer.id}`}
                   />
-                  <span>{answer.label}</span>
-                </label>
+                  <label className={isBox ? 'usa-checkbox__label' : 'usa-radio__label'} htmlFor={`${id}-${answer.id}`}>{answer.label}</label>
+                </div>
               </div>
             ))}
           </div>
         </fieldset>
-        <button type="submit" className="button checker-primary" data-testid="button-continue">Continue</button>
+        <button type="submit" className="usa-button checker-primary" data-testid="button-continue">Continue</button>
       </form>
     </>
   );
@@ -396,7 +408,7 @@ export default function MedicalExemptionFormChecker() {
         {program === 'snap' || program === 'medicaid' ? null : programLines(checks, findings).map((line) => <p key={line} className="checker-summary">{line}</p>)}
         <p className="checker-next">{answer.next}</p>
         <p className="checker-actions no-print">
-          <button type="button" className="button checker-primary" onClick={() => { window.print(); }} data-testid="button-print-review">Print the review</button>
+          <button type="button" className="usa-button checker-primary" onClick={() => { window.print(); }} data-testid="button-print-review">Print the review</button>
           <a href={stepHref(MODEL)} data-testid="link-model-form">Get the model form</a>
           <a href={stepHref(PROGRAM_STEP)} data-testid="link-check-again">Check another form</a>
         </p>
@@ -438,18 +450,20 @@ export default function MedicalExemptionFormChecker() {
         <BackLink to={START} onBack={() => { goBack(START); }} />
         <h1 ref={headingRef} tabIndex={-1}>{NEED_FORM.title}</h1>
         <p className="checker-intro">{NEED_FORM.intro}</p>
-        <fieldset className="need-list">
+        <fieldset className="usa-fieldset need-list">
           <legend className="sr-only">Ways to skip a medical form</legend>
           {NEED_FORM.items.map((item) => (
-            <label key={item.id} className="need-item">
+            <div key={item.id} className="usa-checkbox need-item">
               <input
+                className="usa-checkbox__input usa-checkbox__input--tile"
+                id={`need-${item.id}`}
                 type="checkbox"
                 data-testid={`need-${item.id}`}
                 checked={ticked.includes(item.id)}
                 onChange={(event) => { setAnswers((current) => ({ ...current, [NEED]: event.target.checked ? [...(current[NEED] ?? []), item.id] : (current[NEED] ?? []).filter((value) => value !== item.id) })); }}
               />
-              <span>{item.label} <span className="need-programs">({item.programs.map((program) => PROGRAMS[program].name).join(' and ')})</span></span>
-            </label>
+              <label className="usa-checkbox__label" htmlFor={`need-${item.id}`}>{item.label} <span className="need-programs">({item.programs.map((program) => PROGRAMS[program].name).join(' and ')})</span></label>
+            </div>
           ))}
         </fieldset>
         <div className="need-result" role="status" aria-live="polite" data-testid="need-result">
@@ -468,7 +482,7 @@ export default function MedicalExemptionFormChecker() {
           <p>{NEED_FORM.ask}</p>
         </div>
         <p className="checker-actions no-print">
-          <a className="button checker-primary" href={stepHref(PROGRAM_STEP)}>Check a form</a>
+          <a className="usa-button checker-primary" href={stepHref(PROGRAM_STEP)}>Check a form</a>
           <a href={stepHref(LETTER_STEP)}>Make a short letter</a>
           <a href={stepHref(MODEL)}>Get the model form</a>
         </p>
@@ -483,7 +497,7 @@ export default function MedicalExemptionFormChecker() {
         <h1 ref={headingRef} tabIndex={-1}>{LETTER.title}</h1>
         <p className="checker-intro">{LETTER.intro}</p>
         <form className="letter-form model-form no-print" aria-label="Fill in the letter" onSubmit={(event) => { event.preventDefault(); }}>
-          <div className="model-form-field"><label htmlFor={`${letterId}-name`}>Person's name</label><input id={`${letterId}-name`} autoComplete="off" value={letter.name} onChange={(event) => { setLetterField({ name: event.target.value }); }} /></div>
+          <div className="model-form-field"><label className="usa-label" htmlFor={`${letterId}-name`}>Person's name</label><input className="usa-input" id={`${letterId}-name`} autoComplete="off" value={letter.name} onChange={(event) => { setLetterField({ name: event.target.value }); }} /></div>
           <fieldset>
             <legend>Which rule is the letter for?</legend>
             <div className="model-form-choices">
@@ -508,17 +522,17 @@ export default function MedicalExemptionFormChecker() {
             </div>
           </fieldset>
           <div className="model-form-field">
-            <label htmlFor={`${letterId}-note`}>Condition or limits (optional)</label>
-            <span className="model-form-hint" id={`${letterId}-note-hint`}>{MODEL_FORM.conditionHint}</span>
-            <textarea id={`${letterId}-note`} rows={2} aria-describedby={`${letterId}-note-hint`} value={letter.note} onChange={(event) => { setLetterField({ note: event.target.value }); }} />
+            <label className="usa-label" htmlFor={`${letterId}-note`}>Condition or limits (optional)</label>
+            <span className="usa-hint model-form-hint" id={`${letterId}-note-hint`}>{MODEL_FORM.conditionHint}</span>
+            <textarea className="usa-textarea" id={`${letterId}-note`} rows={2} aria-describedby={`${letterId}-note-hint`} value={letter.note} onChange={(event) => { setLetterField({ note: event.target.value }); }} />
           </div>
           <div className="model-form-pair">
-            <div className="model-form-field"><label htmlFor={`${letterId}-signer`}>Your name</label><input id={`${letterId}-signer`} autoComplete="off" value={letter.signer} onChange={(event) => { setLetterField({ signer: event.target.value }); }} /></div>
-            <div className="model-form-field"><label htmlFor={`${letterId}-title`}>Your title</label><input id={`${letterId}-title`} autoComplete="off" value={letter.title} onChange={(event) => { setLetterField({ title: event.target.value }); }} /></div>
+            <div className="model-form-field"><label className="usa-label" htmlFor={`${letterId}-signer`}>Your name</label><input className="usa-input" id={`${letterId}-signer`} autoComplete="off" value={letter.signer} onChange={(event) => { setLetterField({ signer: event.target.value }); }} /></div>
+            <div className="model-form-field"><label className="usa-label" htmlFor={`${letterId}-title`}>Your title</label><input className="usa-input" id={`${letterId}-title`} autoComplete="off" value={letter.title} onChange={(event) => { setLetterField({ title: event.target.value }); }} /></div>
           </div>
           <div className="model-form-pair">
-            <div className="model-form-field"><label htmlFor={`${letterId}-phone`}>Phone</label><input id={`${letterId}-phone`} autoComplete="off" value={letter.phone} onChange={(event) => { setLetterField({ phone: event.target.value }); }} /></div>
-            <div className="model-form-field"><label htmlFor={`${letterId}-date`}>Date</label><input id={`${letterId}-date`} autoComplete="off" value={letter.date} onChange={(event) => { setLetterField({ date: event.target.value }); }} /></div>
+            <div className="model-form-field"><label className="usa-label" htmlFor={`${letterId}-phone`}>Phone</label><input className="usa-input" id={`${letterId}-phone`} autoComplete="off" value={letter.phone} onChange={(event) => { setLetterField({ phone: event.target.value }); }} /></div>
+            <div className="model-form-field"><label className="usa-label" htmlFor={`${letterId}-date`}>Date</label><input className="usa-input" id={`${letterId}-date`} autoComplete="off" value={letter.date} onChange={(event) => { setLetterField({ date: event.target.value }); }} /></div>
           </div>
         </form>
         <article className="letter" aria-label="The letter" data-testid="letter">
@@ -531,7 +545,7 @@ export default function MedicalExemptionFormChecker() {
           </p>
         </article>
         <p className="checker-actions no-print">
-          <button type="button" className="button checker-primary" onClick={() => { window.print(); }} data-testid="button-print-letter">Print the letter</button>
+          <button type="button" className="usa-button checker-primary" onClick={() => { window.print(); }} data-testid="button-print-letter">Print the letter</button>
           <a href={stepHref(NEED)}>Do I need a form?</a>
           <a href={stepHref(MODEL)}>Get the model form</a>
         </p>
@@ -547,8 +561,8 @@ export default function MedicalExemptionFormChecker() {
           <h2 id="model-form-title">{MODEL_FORM.title}</h2>
           <p className="model-form-note">{MODEL_FORM.note}</p>
           <div className="model-form-pair">
-            <div className="model-form-field"><label htmlFor={ids.person}>Person's name</label><input id={ids.person} autoComplete="off" /></div>
-            <div className="model-form-field"><label htmlFor={ids.caseNumber}>Case number, if known</label><input id={ids.caseNumber} autoComplete="off" /></div>
+            <div className="model-form-field"><label className="usa-label" htmlFor={ids.person}>Person's name</label><input className="usa-input" id={ids.person} autoComplete="off" /></div>
+            <div className="model-form-field"><label className="usa-label" htmlFor={ids.caseNumber}>Case number, if known</label><input className="usa-input" id={ids.caseNumber} autoComplete="off" /></div>
           </div>
           <fieldset>
             <legend>{MODEL_FORM.question}</legend>
@@ -564,9 +578,9 @@ export default function MedicalExemptionFormChecker() {
             </div>
           </fieldset>
           <div className="model-form-field">
-            <label htmlFor={ids.condition}>Condition or limits (optional)</label>
-            <span className="model-form-hint" id={`${ids.condition}-hint`}>{MODEL_FORM.conditionHint}</span>
-            <textarea id={ids.condition} rows={2} aria-describedby={`${ids.condition}-hint`} />
+            <label className="usa-label" htmlFor={ids.condition}>Condition or limits (optional)</label>
+            <span className="usa-hint model-form-hint" id={`${ids.condition}-hint`}>{MODEL_FORM.conditionHint}</span>
+            <textarea className="usa-textarea" id={ids.condition} rows={2} aria-describedby={`${ids.condition}-hint`} />
           </div>
           <fieldset>
             <legend>Medicaid (optional). {MODEL_FORM.frailQuestion}</legend>
@@ -580,21 +594,21 @@ export default function MedicalExemptionFormChecker() {
               {MODEL_FORM.signers.map((label) => <label key={label}><input type="radio" name="signer" value={label} /> {label}</label>)}
             </div>
             <div className="model-form-field">
-              <label htmlFor={ids.otherSigner}>Other medical staff the agency accepts</label>
-              <input id={ids.otherSigner} autoComplete="off" />
+              <label className="usa-label" htmlFor={ids.otherSigner}>Other medical staff the agency accepts</label>
+              <input className="usa-input" id={ids.otherSigner} autoComplete="off" />
             </div>
           </fieldset>
           <div className="model-form-pair">
-            <div className="model-form-field"><label htmlFor={ids.signerName}>Name</label><input id={ids.signerName} autoComplete="off" /></div>
-            <div className="model-form-field"><label htmlFor={ids.signerTitle}>Title and organization</label><input id={ids.signerTitle} autoComplete="off" /></div>
-            <div className="model-form-field"><label htmlFor={ids.signerPhone}>Phone</label><input id={ids.signerPhone} autoComplete="off" /></div>
-            <div className="model-form-field"><label htmlFor={ids.signerDate}>Date</label><input id={ids.signerDate} autoComplete="off" /></div>
+            <div className="model-form-field"><label className="usa-label" htmlFor={ids.signerName}>Name</label><input className="usa-input" id={ids.signerName} autoComplete="off" /></div>
+            <div className="model-form-field"><label className="usa-label" htmlFor={ids.signerTitle}>Title and organization</label><input className="usa-input" id={ids.signerTitle} autoComplete="off" /></div>
+            <div className="model-form-field"><label className="usa-label" htmlFor={ids.signerPhone}>Phone</label><input className="usa-input" id={ids.signerPhone} autoComplete="off" /></div>
+            <div className="model-form-field"><label className="usa-label" htmlFor={ids.signerDate}>Date</label><input className="usa-input" id={ids.signerDate} autoComplete="off" /></div>
           </div>
           <p className="model-form-signature">Signature <span aria-hidden="true" /></p>
           <p className="model-form-footer">{MODEL_FORM.otherWays} Based on {SOURCES.rule.label}(c)(2) and (l).</p>
           <p className="model-form-actions no-print">
-            <button type="button" className="button checker-primary" onClick={() => { window.print(); }} data-testid="button-print-form">Print the form</button>
-            <button type="reset" className="checker-text-button" data-testid="button-clear-form">Clear the form</button>
+            <button type="button" className="usa-button checker-primary" onClick={() => { window.print(); }} data-testid="button-print-form">Print the form</button>
+            <button type="reset" className="usa-button usa-button--unstyled checker-text-button" data-testid="button-clear-form">Clear the form</button>
           </p>
         </form>
         <details className="checker-tip no-print">
@@ -636,7 +650,7 @@ export default function MedicalExemptionFormChecker() {
           <p className="lede">See the least the federal work rules for the Supplemental Nutrition Assistance Program (SNAP) and Medicaid ask for a medical exemption, and check a form against it one part at a time.</p>
         </header>
         <p className="checker-start-actions">
-          <a className="button checker-primary" href={stepHref(PROGRAM_STEP)} data-testid="button-start">Check a form</a>
+          <a className="usa-button checker-primary" href={stepHref(PROGRAM_STEP)} data-testid="button-start">Check a form</a>
           <a href={stepHref(NEED)}>Do I need a form?</a>
           <a href={stepHref(LETTER_STEP)}>Make a short letter</a>
           <a href={stepHref(MODEL)}>Get a blank model form</a>
@@ -661,7 +675,7 @@ export default function MedicalExemptionFormChecker() {
 
   const onQuestion = Boolean(check);
   return (
-    <div className="form-checker tool-page" data-screen={check ? 'question' : step || 'start'} ref={pageRef}>
+    <div className="form-checker tool-page uswds-tool" data-screen={check ? 'question' : step || 'start'} ref={pageRef}>
       <ToolBar
         name={TOOL_NAME}
         links={onQuestion ? [] : [
