@@ -710,7 +710,7 @@ export default function MedicalExemptionFormChecker() {
             <li>
               For Medicaid, a form that asks whether the person is in one of the five groups follows the rule. A form that
               also asks whether the condition limits meeting the work rule asks for more. A federal court set that test
-              aside on October 29, 2026 (<SourceLink source={{ label: `${SOURCES.frailRuling.label}, Doc. 148`, url: SOURCES.frailRuling.url }} />). The rule says a State keeps a list
+              aside on October 29, 2026 (<SourceLink source={{ label: `${SOURCES.frailRuling.label}, Doc. 147`, url: SOURCES.frailRuling.url }} />). The rule says a State keeps a list
               of conditions and a way to ask when one is missing.
             </li>
             <li>The rules were read on their official pages on {longDate(CHECKED_ON)}. They cover the federal rules only. A State or agency can have its own rules on top of them.</li>
