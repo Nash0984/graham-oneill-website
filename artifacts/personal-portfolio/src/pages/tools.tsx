@@ -209,6 +209,7 @@ function ToolRowVideo({ video, name }: { video: ToolVideo; name: string }) {
         <a href={`${base}.mp4`}>Download the walkthrough of {name}</a>
       </video>
       <figcaption id={caption} className="tool-video-note">{videoLength(video.seconds)}, no sound. {video.shows}</figcaption>
+      <p><a href={`${base}.txt`} aria-label={`Read the scene descriptions: ${name}`}>Read the scene descriptions</a></p>
     </figure>
   );
 }
