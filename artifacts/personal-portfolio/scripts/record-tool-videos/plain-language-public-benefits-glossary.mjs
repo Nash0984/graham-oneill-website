@@ -64,17 +64,28 @@ export const video = {
     await r.click(textTab, false);
     const textBox = page.getByRole('textbox', { name: 'Text message' });
     await r.show(textBox);
+    await r.say('The text the office plans to send goes in here', textBox);
     await r.type(textBox, 'Pennsylvania DHS: This text is your official notice. Your SNAP ends January 31. Details at bit.ly/pa-snap-end');
     await r.pause(1500);
     const textResult = page.getByRole('region', { name: 'Result' });
-    const checks = page.getByTestId('list-text-checks');
+    const fix = (name) => page.locator('[data-testid="list-text-checks"] li.is-error').filter({ hasText: name });
     await r.show(textResult);
     const failed = await page.locator('[data-testid="list-text-checks"] li.is-error').count();
-    await r.say(`It fits in one message, and ${failed} checks need a fix before it goes out`, textResult);
+    await r.say(`It takes one message, and ${failed} checks need a fix before it goes out`, textResult);
     await r.pause(3000);
-    await r.show(checks);
-    await r.say('A text is not a legal notice, and a short link looks like a scam', checks);
-    await r.pause(5000);
+    // Each fix is narrated only while it is in the frame.
+    const link = fix('No shortened links');
+    await r.show(link);
+    await r.say('A short link hides where it goes, and scam texts do the same', link);
+    await r.pause(4000);
+    const notice = fix('Does not call itself a notice');
+    await r.show(notice);
+    await r.say('A text is not a legal notice, so it must not call itself one', notice);
+    await r.pause(4000);
+    const official = fix('Links only official sites');
+    await r.show(official);
+    await r.say('The link should go to the agency\'s own .gov site', official);
+    await r.pause(4000);
     await r.end({
       label: 'The result',
       title: `${swapCount} hard words swapped in the notice, and ${failed} problems caught in the text`,
