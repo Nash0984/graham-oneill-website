@@ -32,6 +32,16 @@ function childCreditCovers(usedCents: number, taxCents: number): string {
 
 const HealthCoverage = lazy(() => import('./tax-credits-and-benefits-screening-coverage'));
 const WicAndLiheap = lazy(() => import('./tax-credits-and-benefits-screening-wic-and-liheap'));
+const SchoolMealsAndTanf = lazy(() => import('./tax-credits-and-benefits-screening-school-meals-and-tanf'));
+const StateEitcRow = lazy(async () => ({ default: (await import('./tax-credits-and-benefits-screening-state-eitc')).StateEitcRow }));
+const StateEitcDetail = lazy(async () => ({ default: (await import('./tax-credits-and-benefits-screening-state-eitc')).StateEitcDetail }));
+
+/** The checks that load with the school meals, Summer EBT and TANF rules, with each check's heading. */
+const LATER_CHECKS = [
+  { check: 'schoolMeals', title: 'School meals screening', loading: 'school meals' },
+  { check: 'summerEbt', title: 'Summer EBT screening', loading: 'Summer EBT' },
+  { check: 'tanf', title: 'TANF cash assistance screening', loading: 'TANF' },
+] as const;
 
 /** The checks that read where the household lives, with the words for each when Part I leaves it blank. */
 const NEEDS_PLACE = 'Not checked: Part I does not say where the household lives, and the limits differ by State.';
@@ -214,7 +224,7 @@ function NotConsented({ testId, stale, onChangeConsents }: { testId: string; sta
   );
 }
 
-export default function Results({ household: input, who, roster, jurisdiction, headingRef, isSample, consentToUse, referral, staleConsents, agency, referralFields, onSample, onShown, onChangeAnswers, onChangeConsents, onStartAgain }: {
+export default function Results({ household: input, who, roster, jurisdiction, county, headingRef, isSample, consentToUse, referral, staleConsents, agency, referralFields, onSample, onShown, onChangeAnswers, onChangeConsents, onStartAgain }: {
   household: Household;
   /** What each person in the household means for the credits, or null when there is no household table. */
   who: HouseholdEvaluation | null;
@@ -222,6 +232,8 @@ export default function Results({ household: input, who, roster, jurisdiction, h
   roster: HouseholdInput | null;
   /** Where the household lives, as a jurisdiction code, or '' when not chosen. */
   jurisdiction: string;
+  /** In Pennsylvania, the county code from Part I, or ''. TANF reads it. */
+  county: string;
   headingRef: RefObject<HTMLHeadingElement | null>;
   isSample: boolean;
   /** The signed consent to use: which checks it allows and when it was signed, or null when there is none. */
@@ -298,6 +310,13 @@ export default function Results({ household: input, who, roster, jurisdiction, h
         )}
         <dl className="screener-rows">
           <div data-testid="row-eitc"><dt>Earned Income Tax Credit</dt><dd>{money(tax.eitcCents)}</dd></div>
+          {jurisdiction ? (
+            <Suspense fallback={<div><dt>State earned income credit</dt><dd className="screener-loading">Working it out</dd></div>}>
+              <StateEitcRow jurisdiction={jurisdiction} federalEitcCents={tax.eitcCents} eitcChildren={tax.eicChildren} roster={roster} who={who} />
+            </Suspense>
+          ) : (
+            <div data-testid="row-state-eitc"><dt>State earned income credit</dt><dd>No State given</dd></div>
+          )}
           <div data-testid="row-child-credit"><dt>Child Tax Credit paid as a refund</dt><dd>{money(tax.refundableChildCreditCents)}</dd></div>
           <div data-testid="row-withheld"><dt>Federal income tax withheld</dt><dd>{money(tax.withheldCents)}</dd></div>
           {tax.taxOwedCents > 0 && <div data-testid="row-tax-left"><dt>Income tax still due</dt><dd>-{money(tax.taxOwedCents)}</dd></div>}
@@ -333,6 +352,11 @@ export default function Results({ household: input, who, roster, jurisdiction, h
           )}
           {chartOpen && <PayLevels household={household} householdSize={snap.householdSize} eitcAndChildCents={tax.eitcCents + tax.refundableChildCreditCents} snapCents={snap.benefitCents} />}
         </Tip>
+        {jurisdiction && (
+          <Suspense fallback={null}>
+            <StateEitcDetail jurisdiction={jurisdiction} federalEitcCents={tax.eitcCents} eitcChildren={tax.eicChildren} roster={roster} who={who} />
+          </Suspense>
+        )}
       </section>
 
       {who && <WhoCounts evaluation={who} />}
@@ -453,6 +477,29 @@ export default function Results({ household: input, who, roster, jurisdiction, h
                     <WicAndLiheap
                       check={check} roster={roster} who={who} jurisdiction={jurisdiction} wagesCents={household.wagesCents} otherIncome={otherIncome}
                       snap={snapForOthers} medicaidConsented={consentToUse.uses.medicaidAndChip}
+                    />
+                  </Suspense>
+                ) : (
+                  <p data-testid={`text-${check}-skipped`}>{NEEDS_PLACE}</p>
+                )}
+              </div>
+            ) : (
+              <NotConsented testId={`text-${check}-not-checked`} stale={staleConsents.use} onChangeConsents={onChangeConsents} />
+            )}
+          </div>
+        ))}
+
+        {LATER_CHECKS.map(({ check, title, loading }) => (
+          <div key={check}>
+            <h3 className="screener-check-title">{title}</h3>
+            {consentToUse?.uses[check] ? (
+              <div className="screener-snap-answer">
+                <ConsentBasis use={check} signedOn={consentToUse.signedOn} />
+                {roster && who && jurisdiction ? (
+                  <Suspense fallback={<p className="screener-loading" role="status">Checking {loading}...</p>}>
+                    <SchoolMealsAndTanf
+                      check={check} roster={roster} who={who} jurisdiction={jurisdiction} county={county}
+                      wagesCents={household.wagesCents} otherIncome={otherIncome} snap={snapForOthers}
                     />
                   </Suspense>
                 ) : (

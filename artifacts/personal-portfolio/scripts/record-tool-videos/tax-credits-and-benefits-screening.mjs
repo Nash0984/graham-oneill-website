@@ -1,16 +1,17 @@
 // Tax credits and benefits screening: one free tax site visit from the volunteer's seat, from the Tools page through
 // the intake, the signed consents and the quality review to a family's refund, the SNAP check with its utility
-// allowance and 7-day test, the Medicaid and CHIP and WIC checks their consent allows and the referral it would send. Opened by a title card and closed by a card with the outcome.
+// allowance and 7-day test, and the Medicaid and CHIP, WIC, school meals and Summer EBT checks their consent allows.
+// Opened by a title card and closed by a card with the outcome.
 // Each caption names what it describes, so the recorder keeps the caption off the screen whenever that is out of frame.
 import { META } from '../../src/data/site.ts';
 
 const TOOL_NAME = META.taxCreditsAndBenefitsScreening.title;
 
 /**
- * The end card's line, from the figures the results show: the SNAP amount, how many people may get Medicaid or CHIP
- * and the WIC answer. A figure the page does not show leaves its sentence as the page words it.
+ * The end card's line, from the figures the results show: the SNAP amount, how many people may get Medicaid or CHIP,
+ * the WIC answer and the school meals answer. A figure the page does not show leaves its sentence as the page words it.
  */
-function endDetail(snapText, expeditedText, coverageText, wicText) {
+function endDetail(snapText, expeditedText, coverageText, wicText, mealsText) {
   const amount = snapText.match(/\$[\d,]+ a month in SNAP/u)?.[0] ?? snapText.replace(/\.$/u, '');
   const days = expeditedText.match(/may get SNAP within (\d+) days/u)?.[1];
   const snap = days ? `${amount}, maybe within ${days} days` : amount;
@@ -18,8 +19,9 @@ function endDetail(snapText, expeditedText, coverageText, wicText) {
   const health = coverage ? `Medicaid or CHIP for ${coverage[1] === coverage[2] ? `all ${coverage[2]}` : `${coverage[1]} of ${coverage[2]}`}` : coverageText.replace(/\.$/u, '');
   const wic = wicText.match(/^(?:The one person|All (\d+) people|(\d+) of the \d+ people) in a WIC group may qualify/u);
   const wicCount = wic ? Number(wic[1] ?? wic[2] ?? 1) : 0;
-  const wicWords = wic ? `WIC for ${wicCount === 1 ? 'one person' : `${wicCount} people`}` : wicText.replace(/\.$/u, '');
-  return `About ${snap}, ${health} and ${wicWords}, each on the parent's signed consent.`;
+  const wicWords = wic ? `WIC for ${wicCount === 1 ? 'one' : wicCount}` : wicText.replace(/\.$/u, '');
+  const meals = /: Free meals\./u.test(mealsText) ? 'free school meals' : mealsText.replace(/\.$/u, '');
+  return `About ${snap}, ${health}, ${wicWords} and ${meals}.`;
 }
 
 export const video = {
@@ -70,6 +72,10 @@ export const video = {
       await r.choose(personNumber.nth(index), 'Social Security number that is valid for work');
       await r.pause(100);
     }
+    const lunch = page.getByTestId('check-person-1-inSchoolWithMeals');
+    await r.show(lunch);
+    await r.say('The 7-year-old\'s school serves lunch', lunch);
+    await r.check(lunch);
     const headOfHousehold = page.getByRole('radio', { name: /^Head of household/ });
     await r.click(continueButton, 'The volunteer settles the filing status: head of household is open', headOfHousehold);
     await r.check(headOfHousehold);
@@ -81,7 +87,7 @@ export const video = {
     const disability = page.getByRole('group', { name: /^Does anyone in the household get disability benefits/u });
     await r.check(page.getByTestId('button-other-income-no'));
     await r.show(disability);
-    await r.say('Site questions for SNAP: no disability benefits, and not a destitute farmworker household', [disability, farmworker]);
+    await r.say('SNAP site questions: no disability benefits, not a farmworker household', [disability, farmworker]);
     await r.check(page.getByTestId('button-disability-benefits-no'));
     await r.check(page.getByTestId('button-destitute-farmworker-no'));
     const rent = page.getByRole('textbox', { name: 'Rent or mortgage' });
@@ -90,19 +96,18 @@ export const video = {
     const cash = page.getByRole('textbox', { name: 'Cash and bank accounts' });
     const utilities = page.getByRole('group', { name: /^Which utilities does the household pay/u });
     await r.click(continueButton, false);
-    await r.pause(700);
+    await r.pause(400);
     await r.show(rent);
-    await r.say('Rent each month, a question the site adds for SNAP', rent);
+    await r.say('Rent each month, a site question for SNAP', rent);
     await r.type(rent, '1100');
     await r.show(utilities);
     await r.pause(400);
-    await r.say('The parent pays for heating apart from the rent', heating);
     await r.check(heating);
     await r.show(allowance);
-    await r.say('California\'s utility allowance, $686, takes the place of the bills', allowance);
-    await r.pause(800);
+    await r.say('Heating is billed apart from rent, so California\'s $686 utility allowance counts', allowance);
+    await r.pause(400);
     await r.show(cash);
-    await r.say('$40 in the bank, for the test of SNAP within 7 days', cash);
+    await r.say('$40 in the bank, for SNAP within 7 days', cash);
     await r.type(cash, '40');
     await r.click(continueButton, false);
     await r.toTop();
@@ -110,68 +115,78 @@ export const video = {
     const snapUse = page.getByRole('checkbox', { name: 'SNAP screening' });
     const healthUse = page.getByRole('checkbox', { name: 'Medicaid and CHIP screening' });
     const wicUse = page.getByRole('checkbox', { name: 'WIC screening' });
-    const liheapUse = page.getByRole('checkbox', { name: 'LIHEAP screening' });
+    const mealsUse = page.getByRole('checkbox', { name: 'School meals screening (free or reduced price)' });
+    const summerUse = page.getByRole('checkbox', { name: 'Summer EBT screening' });
     await r.show(snapUse);
-    await r.say('Two consent forms, as federal rules require. No box starts checked: the parent agrees to each check', [snapUse, liheapUse]);
-    for (const use of [snapUse, healthUse, wicUse, liheapUse]) await r.check(use);
-    await r.pause(500);
+    await r.say('Two consent forms, as federal rules require. No box starts checked', [snapUse, wicUse]);
+    for (const use of [snapUse, healthUse, wicUse]) await r.check(use);
+    await r.show(mealsUse);
+    await r.say('School meals and Summer EBT too', [mealsUse, summerUse]);
+    for (const use of [mealsUse, summerUse]) await r.check(use);
+    await r.pause(400);
     const usePin = page.getByRole('textbox', { name: 'PIN to sign the consent to use' });
     await r.show(usePin);
     await r.say('The parent signs the consent to use with their own PIN, dated today', [usePin, useForm.getByText(/^Date: /u)]);
     await r.type(usePin, '58213');
-    await r.pause(500);
+    await r.pause(400);
     const discloseForm = page.getByTestId('consent-to-disclose');
     const fields = discloseForm.getByTestId('referral-fields');
     await r.show(fields);
     await r.say('The consent to disclose lists each field a referral to California would carry', fields);
-    await r.pause(700);
+    await r.pause(400);
     const referral = page.getByRole('checkbox', { name: /agrees to this referral/ });
     const disclosePin = page.getByRole('textbox', { name: 'PIN to sign the consent to disclose' });
     await r.show(referral);
-    await r.say('The parent agrees to the referral and signs it with a PIN too', [referral, disclosePin]);
+    await r.say('The parent signs the referral too', [referral, disclosePin]);
     await r.check(referral);
     await r.type(disclosePin, '58213');
     await r.pause(300);
     await r.click(continueButton, false);
     await r.toTop();
-    await r.say('The quality review: each answer and both consents, checked with the parent', page.getByRole('heading', { name: 'Quality review' }));
+    await r.say('The quality review, with the parent', page.getByRole('heading', { name: 'Quality review' }));
     await r.pause(300);
     const seeResults = page.getByRole('button', { name: 'See the results' });
     const refund = page.getByRole('heading', { level: 1, name: /could get back/u });
     let refundText = '';
     await r.click(seeResults, async () => (refundText = await r.textOf(refund)), refund);
     await r.markPoster();
-    await r.pause(500);
+    await r.pause(400);
     const snapAmount = page.getByText(/a month in SNAP/u);
     const snapBasis = page.getByTestId('basis-snap');
     const expedited = page.getByTestId('text-snap-expedited');
     await r.show(snapBasis);
-    await r.say('The SNAP check runs on the parent\'s signed consent to use', [snapBasis, snapAmount]);
+    await r.say('SNAP, on the parent\'s signed consent to use', [snapBasis, snapAmount]);
     const snapText = await r.textOf(snapAmount);
-    await r.pause(500);
+    await r.pause(400);
     await r.say('Rent and utilities top income plus cash, so SNAP may come within 7 days', expedited);
     const expeditedText = await r.textOf(expedited);
-    await r.pause(1200);
+    await r.pause(400);
     const coverage = page.getByTestId('medicaid-and-chip');
     const coverageCount = page.getByTestId('text-coverage-count');
     await r.show(coverage);
-    await r.say('Medicaid and CHIP for each person, with California\'s limits', coverage);
+    await r.say('Medicaid and CHIP, with California\'s limits', coverage);
     const coverageText = await r.textOf(coverageCount);
-    await r.pause(600);
+    await r.pause(400);
     const wicCount = page.getByTestId('text-wic-count');
     const wicTitle = page.getByRole('heading', { level: 3, name: 'WIC screening' });
     await r.show(wicTitle);
-    await r.say('WIC for anyone pregnant, after a birth, or under 5', [wicTitle, wicCount]);
+    await r.say('WIC for the 4-year-old, a child under 5', [wicTitle, wicCount]);
     const wicText = await r.textOf(wicCount);
-    await r.pause(700);
-    const referralSection = page.getByTestId('referral');
-    await r.show(referralSection);
-    await r.say('The referral the consent to disclose allows. Nothing is sent', referralSection);
-    await r.pause(1000);
+    await r.pause(400);
+    const meals = page.getByTestId('school-meals-person-1');
+    await r.show(meals);
+    await r.say('Free school meals for the 7-year-old', meals);
+    const mealsText = await r.textOf(meals);
+    await r.pause(400);
+    const summer = page.getByTestId('summer-ebt-person-1');
+    const takesPart = page.getByTestId('text-summer-ebt-takes-part');
+    await r.show(summer);
+    await r.say('Summer EBT for summer 2027 too. California\'s agency decides whether it takes part', [summer, takesPart]);
+    await r.pause(400);
     await r.end({
       label: 'The outcome',
       title: refundText,
-      detail: endDetail(snapText, expeditedText, coverageText, wicText),
+      detail: endDetail(snapText, expeditedText, coverageText, wicText, mealsText),
       where: 'grahamoneill.com/tools/tax-credits-and-benefits-screening',
     });
   },

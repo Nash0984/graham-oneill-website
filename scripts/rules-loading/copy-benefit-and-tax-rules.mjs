@@ -1,6 +1,7 @@
 // Copies the rules the tax credits and benefits screening reads from a local clone of
 // Nash0984/benefit-and-tax-rules into artifacts/personal-portfolio/src/tools/benefit-and-tax-rules, with every rule they refer to,
-// and the rules repository's own engine (engine/run-rule.js and engine/run-rule.d.ts) unchanged beside them.
+// and the rules repository's own engine (rule-engine/rule-book.js and rule-engine/rule-book.d.ts) unchanged in a
+// rule-engine folder beside them, the same path it has in the rules repository.
 //
 //   node scripts/rules-loading/copy-benefit-and-tax-rules.mjs   (from the repository root)
 //
@@ -8,13 +9,14 @@
 // commit to copy checked out. A fixed place, not a path typed on the command line, keeps every file this
 // script reads and writes inside the two clones.
 //
-// It writes rules.json, snap-worksheet-rules.json, medicaid-and-chip-rules.json and wic-and-liheap-rules.json (what the browser needs of each rule, in id order: its id, title, statement, and each
+// It writes rules.json, snap-worksheet-rules.json, medicaid-and-chip-rules.json, wic-and-liheap-rules.json,
+// school-meals-and-summer-ebt-rules.json, tanf-rules.json and state-eitc-rules.json (what the browser needs of each rule, in id order: its id, title, statement, and each
 // version's dates, status, value or logic, the citation and link of each source and the evidence tier; the
 // quotes stay in the rules repo, behind each link and the source file hashes below), worked-examples.json (each rule's
-// own worked examples, which only the tests read), run-rule.js and run-rule.d.ts (the engine, byte for byte) and release.json (the repository, its commit and
+// own worked examples, which only the tests read), rule-engine/rule-book.js and rule-engine/rule-book.d.ts (the engine, byte for byte) and release.json (the repository, its commit and
 // branch on GitHub whose tip it is, and the SHA-256 of each source file). The site's no accents and no typographic marks
 // rule applies here too, so marks in titles, statements and citations become plain ASCII. Do not edit the
-// copied files by hand. rule-book.js, beside them, is the site's own file: it builds the site's rule book from them.
+// copied files by hand. rule-book.js, beside the rule-engine folder, is the site's own file: it builds the site's rule book from them.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -66,6 +68,25 @@ const MEDICAID_AND_CHIP_GROUP_ROOTS = [
   'medicaid.magi.group-gets-five-point-disregard',
   'medicaid.mn.income-limit-percent.young-adults-19-to-20',
 ];
+// The school meals and Summer EBT rules the benefits checks read: each child's free, reduced price or full price
+// result (7 CFR 245.6(c)), categorical eligibility and direct certification (7 CFR 245.2 and 245.6(b)), and Summer EBT
+// eligibility, streamlined certification, the agency's plan and the benefit per child (7 CFR 292).
+const SCHOOL_MEALS_AND_SUMMER_EBT_ROOTS = [
+  'free-and-reduced-price-meals.eligibility',
+  'free-and-reduced-price-meals.categorically-eligible',
+  'free-and-reduced-price-meals.direct-certification',
+  'free-and-reduced-price-meals.free-meals-income-eligibility-guideline-for-household-size.monthly',
+  'free-and-reduced-price-meals.reduced-price-meals-income-eligibility-guideline-for-household-size.monthly',
+  'summer-ebt.eligible-child',
+  'summer-ebt.streamlined-certification',
+  'summer-ebt.jurisdiction-takes-part',
+  'summer-ebt.summer-benefit-per-child',
+];
+// The TANF screening rules: whether the rules hold the jurisdiction's figures, the income test and the maximum grant.
+// Only Pennsylvania is held, by county.
+const TANF_ROOTS = ['tanf.screen.published', 'tanf.screen.income-under-limit', 'tanf.screen.maximum-grant'];
+// The State earned income credit on the tax year 2026 State return, from the federal credit.
+const STATE_EITC_ROOTS = ['state-eitc.published', 'state-eitc.credit-amount'];
 const ROOTS = [
   'federal.income-tax.standard-deduction',
   'federal.income-tax.taxable-income',
@@ -85,6 +106,9 @@ const ROOTS = [
   'fpl.annual.guideline-for-household',
   ...MEDICAID_AND_CHIP_GROUP_ROOTS,
   ...WIC_AND_LIHEAP_ROOTS,
+  ...SCHOOL_MEALS_AND_SUMMER_EBT_ROOTS,
+  ...TANF_ROOTS,
+  ...STATE_EITC_ROOTS,
   ...SNAP_WORKSHEET_ROOTS,
 ];
 // Every jurisdiction's Medicaid and CHIP income standards: the screening picks the record for the place the household lives.
@@ -180,7 +204,7 @@ const prefixRoots = [...byId.keys()].filter((id) => ROOT_PREFIXES.some((prefix) 
 const wanted = reachedFrom([...ROOTS, ...prefixRoots]);
 
 const MARKS = new Map([
-  ['‘', "'"], ['’', "'"], ['“', '"'], ['”', '"'], ['–', '-'], ['—', '-'], ['−', '-'],
+  ['‘', "'"], ['’', "'"], ['“', '"'], ['”', '"'], ['–', '-'], ['—', '-'], ['−', '-'], ['\u2010', '-'], ['\u2011', '-'],
   ['…', '...'], [' ', ' '], ['·', '-'], ['•', '-'], ['×', 'x'], ['′', "'"], ['″', '"'],
 ]);
 function plain(text) {
@@ -216,18 +240,28 @@ const isMedicaidAndChip = (rule) => MEDICAID_AND_CHIP_PREFIXES.some((prefix) => 
 // The WIC and LIHEAP rules go in a file of their own too, which loads only with the WIC and LIHEAP checks.
 const WIC_AND_LIHEAP_PREFIXES = ['wic.', 'liheap.'];
 const isWicAndLiheap = (rule) => WIC_AND_LIHEAP_PREFIXES.some((prefix) => rule.id.startsWith(prefix));
+// The school meals and Summer EBT, TANF and State earned income credit rules each go in a file of their own too, which
+// loads only with its own part of the results.
+const OWN_FILES = [
+  { file: 'school-meals-and-summer-ebt-rules.json', key: 'schoolMealsAndSummerEbtRulesJsonSha256', prefixes: ['free-and-reduced-price-meals.', 'summer-ebt.'] },
+  { file: 'tanf-rules.json', key: 'tanfRulesJsonSha256', prefixes: ['tanf.'] },
+  { file: 'state-eitc-rules.json', key: 'stateEitcRulesJsonSha256', prefixes: ['state-eitc.'] },
+];
+const inOwnFile = (rule) => OWN_FILES.some((own) => own.prefixes.some((prefix) => rule.id.startsWith(prefix)));
+const ownTexts = OWN_FILES.map((own) => ({ ...own, text: `${JSON.stringify(plainRules.filter((rule) => own.prefixes.some((prefix) => rule.id.startsWith(prefix))).map(forBrowser))}\n` }));
 // The SNAP worksheet rules go in a file of their own too, which the build puts in its own chunk, so the results
 // screen's code stays under Vite's 500 kB chunk warning. A rule another root also reads stays in rules.json.
 const readByOthers = reachedFrom([...ROOTS.filter((root) => !SNAP_WORKSHEET_ROOTS.includes(root)), ...prefixRoots]);
 const snapOnly = new Set([...reachedFrom(SNAP_WORKSHEET_ROOTS)].filter((id) => !readByOthers.has(id)));
 const isSnapWorksheet = (rule) => snapOnly.has(rule.id);
-const rulesText = `${JSON.stringify(plainRules.filter((rule) => !isMedicaidAndChip(rule) && !isSnapWorksheet(rule) && !isWicAndLiheap(rule)).map(forBrowser))}\n`;
+const rulesText = `${JSON.stringify(plainRules.filter((rule) => !isMedicaidAndChip(rule) && !isSnapWorksheet(rule) && !isWicAndLiheap(rule) && !inOwnFile(rule)).map(forBrowser))}\n`;
 const snapWorksheetText = `${JSON.stringify(plainRules.filter(isSnapWorksheet).map(forBrowser))}\n`;
 const medicaidAndChipText = `${JSON.stringify(plainRules.filter(isMedicaidAndChip).map(forBrowser))}\n`;
 const wicAndLiheapText = `${JSON.stringify(plainRules.filter(isWicAndLiheap).map(forBrowser))}\n`;
 // The engine is copied byte for byte: the site never keeps its own copy of the evaluator.
-const ENGINE_FILES = ['run-rule.js', 'run-rule.d.ts'];
-const engine = Object.fromEntries(ENGINE_FILES.map((name) => [name, fs.readFileSync(path.join(clone, 'engine', name))]));
+// It keeps the path it has in the rules repository, rule-engine/, so its name never meets the site's own rule-book.js.
+const ENGINE_FILES = ['rule-engine/rule-book.js', 'rule-engine/rule-book.d.ts'];
+const engine = Object.fromEntries(ENGINE_FILES.map((name) => [name, fs.readFileSync(path.join(clone, name))]));
 const examplesText = `${JSON.stringify(Object.fromEntries(plainRules.filter((rule) => rule.tests?.length).map((rule) => [rule.id, rule.tests])), null, 1)}\n`;
 const { branch, commit } = checkedOut();
 const note = branch === 'main' ? null : `The commit is the head of ${branch}, an open pull request branch not yet on main. Copy again from main once it merges.`;
@@ -242,7 +276,8 @@ const release = {
   snapWorksheetRulesJsonSha256: sha256(snapWorksheetText),
   medicaidAndChipRulesJsonSha256: sha256(medicaidAndChipText),
   wicAndLiheapRulesJsonSha256: sha256(wicAndLiheapText),
-  engineSha256: Object.fromEntries(ENGINE_FILES.map((name) => [`engine/${name}`, sha256(engine[name])])),
+  ...Object.fromEntries(ownTexts.map((own) => [own.key, sha256(own.text)])),
+  engineSha256: Object.fromEntries(ENGINE_FILES.map((name) => [name, sha256(engine[name])])),
   workedExamplesJsonSha256: sha256(examplesText),
   sourceFiles: Object.fromEntries(ids.map((id) => [byId.get(id).file, byId.get(id).hash])),
 };
@@ -251,6 +286,8 @@ fs.writeFileSync(path.join(target, 'rules.json'), rulesText);
 fs.writeFileSync(path.join(target, 'snap-worksheet-rules.json'), snapWorksheetText);
 fs.writeFileSync(path.join(target, 'medicaid-and-chip-rules.json'), medicaidAndChipText);
 fs.writeFileSync(path.join(target, 'wic-and-liheap-rules.json'), wicAndLiheapText);
+for (const own of ownTexts) fs.writeFileSync(path.join(target, own.file), own.text);
+fs.mkdirSync(path.join(target, 'rule-engine'), { recursive: true });
 for (const name of ENGINE_FILES) fs.writeFileSync(path.join(target, name), engine[name]);
 fs.writeFileSync(path.join(target, 'worked-examples.json'), examplesText);
 fs.writeFileSync(path.join(target, 'release.json'), `${JSON.stringify(release, null, 2)}\n`);

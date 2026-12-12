@@ -12,6 +12,11 @@ export const BENEFIT_RULES_DAY = SAMPLE_FAMILY.screeningRulesOn;
 export const DEPENDENT_CHILD_UNDER_AGE = 18;
 export const CHILD_RELATIONSHIPS = new Set(['child', 'descendant', 'sibling', 'sibling_descendant']);
 /**
+ * The intake asks whether a person goes to a school that serves school meals, and the statuses that make a child
+ * categorically eligible for free school meals and Summer EBT, of each person under this age, who may still be in school.
+ */
+export const SCHOOL_QUESTIONS_UNDER_AGE = 21;
+/**
  * What a result says when Part III of the intake says someone in the household had income other than wages. The intake
  * asks only whether there was any, not how much, so an answer that wages alone would pass cannot be told.
  */
@@ -52,13 +57,39 @@ export function membersOf(input, evaluation) {
       key: `person-${index}`, label: evaluation.people[index]?.label ?? `Person ${index + 1}`, age: person.age, relation: person.relationship,
       livesHere: person.monthsInHome > 0, student: Boolean(person.student), pregnant: Boolean(person.pregnant), ...afterBirth(person),
       claimedByFiler: Boolean(evaluation.people[index]?.dependentChild), buysFood: person.buysFoodTogether !== false,
-      citizenOrResident: person.citizenOrResident !== false,
+      citizenOrResident: person.citizenOrResident !== false, ...schoolOf(person),
     });
   });
   return members;
 }
 
 export const isTaxUnitAdult = (member) => member.relation === 'self' || member.relation === 'spouse';
+
+/**
+ * What the intake says of a child's school and of the statuses that make a child categorically eligible for free
+ * school meals and Summer EBT (7 CFR 245.2 and 292.2), for school meals and Summer EBT. Each is false when not asked.
+ */
+function schoolOf(person) {
+  return {
+    inSchoolWithMeals: Boolean(person.inSchoolWithMeals), fosterChild: Boolean(person.fosterChild), homelessChild: Boolean(person.homelessChild),
+    migrantChild: Boolean(person.migrantChild), runawayChild: Boolean(person.runawayChild), headStart: Boolean(person.headStart),
+  };
+}
+
+/**
+ * Everyone in the home, the people whose own income the intake does not ask (not the taxpayer, a spouse or a dependent
+ * the return claims), and why the home's income is not known, or null when wages are all of it. `group` names the
+ * program's household in the sentence, such as "family". WIC, LIHEAP, school meals and Summer EBT read it.
+ */
+export function homeOf(input, evaluation, group) {
+  const home = membersOf(input, evaluation).filter((member) => member.livesHere);
+  const unasked = home.filter((member) => !isTaxUnitAdult(member) && !member.claimedByFiler);
+  const why = [
+    unasked.length > 0 ? `The ${group} includes ${unasked.map((other) => other.label).join(' and ')}, whose income this screen does not ask.` : '',
+    input.otherIncome === true ? OTHER_INCOME_NOT_ADDED : '',
+  ].filter(Boolean).join(' ');
+  return { home, incomeNotKnown: why || null };
+}
 
 /** How person b is related to person a, as far as the roster says: each person's relationship is to the filer. */
 function relation(a, b) {

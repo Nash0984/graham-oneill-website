@@ -10,7 +10,7 @@ import type { FilingStatus, Household, NewYorkArea, UtilityKind } from '@/tools/
 import { NEW_YORK, isUtilityKind, newYorkAreaWords, utilityKindWords } from '@/tools/tax-credits-and-benefits-screening/snap-answers.js';
 import {
   BLANK_HOUSEHOLD, HouseholdScreen, SAMPLE_HOUSEHOLD_ANSWERS, SiteQuestion, VolunteerPanel, evaluationFrom, householdInput, householdProblems,
-  householdSummary, inTaxpayerWords, jurisdictionName, relationshipName, restoredHousehold, type HouseholdAnswers,
+  countyName, householdSummary, inTaxpayerWords, jurisdictionName, relationshipName, restoredHousehold, type HouseholdAnswers,
 } from './tax-credits-and-benefits-screening-household';
 import {
   BLANK_CONSENTS, ConsentSources, ConsentsScreen, SAMPLE_PIN, USES, agencyFor, consentProblems, longDate, referralInEffect, restoredConsents,
@@ -208,6 +208,7 @@ function referralFieldsFrom(answers: Answers): ReferralField[] {
   const amount = (field: AmountKey) => money(readAmount(field, answers.texts[field]) ?? 0);
   return [
     { field: 'State where the household lives', value: jurisdictionName(household.jurisdiction) ?? '' },
+    ...(countyName(household) ? [{ field: 'County', value: countyName(household) ?? '' }] : []),
     { field: 'Taxpayer', value: `Age ${household.filerAge}${pregnant(household.filerPregnant)}` },
     ...(household.maritalStatus === 'married' ? [{ field: 'Spouse', value: `Age ${household.spouseAge}${pregnant(household.spousePregnant)}` }] : []),
     ...household.people.map((person, index) => ({
@@ -815,6 +816,7 @@ export default function TaxCreditsAndBenefitsScreening() {
               who={evaluationFrom(answers.household)}
               roster={householdInput(answers.household)}
               jurisdiction={answers.household.jurisdiction ?? ''}
+              county={answers.household.jurisdiction === 'PA' ? answers.household.pennsylvaniaCounty ?? '' : ''}
               headingRef={headingRef}
               isSample={(['filingStatus', 'children', 'withheldCents', 'rentCents', 'childCareCents', 'otherIncome', 'jurisdiction', 'disabilityBenefits', 'destituteFarmworker', 'utilityKind', 'liquidResourcesCents'] as const)
                 .every((key) => results[key] === sample[key]) && !results.medicalCents && !results.utilityCostsCents}
@@ -841,10 +843,10 @@ export default function TaxCreditsAndBenefitsScreening() {
           <ToolWalkthrough video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} />
           <ToolFacts
             facts={[
-              { term: 'Rules', detail: `Federal tax year ${TAX_YEAR}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}, with each jurisdiction's standard utility allowance where the shared rules hold it, and the 7-day expedited service tests. Medicaid and CHIP income limits for the 50 States and DC, with the 2026 poverty guidelines. WIC income guidelines for July 2026 to June 2027. Federal LIHEAP limits for fiscal year 2027.` },
+              { term: 'Rules', detail: `Federal tax year ${TAX_YEAR}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}, with each jurisdiction's standard utility allowance where the shared rules hold it, and the 7-day expedited service tests. Medicaid and CHIP income limits for the 50 States and DC, with the 2026 poverty guidelines. WIC and school meals income guidelines for July 2026 to June 2027, and Summer EBT for summer 2027 with the summer 2026 amount. Federal LIHEAP limits for fiscal year 2027. Pennsylvania's TANF limits by county. State earned income credits for tax year 2026 in the 26 jurisdictions the shared rules hold.` },
               { term: 'Covers', detail: 'W-2 wages up to $100,000, the taxpayer, a spouse and up to 5 other people' },
               { term: 'Consents', detail: 'A consent to use for each benefits check and a consent to disclose for a referral, each signed with a PIN the taxpayer types' },
-              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, the amount of income other than wages, income taxes other than federal, SNAP utility allowances the shared rules do not hold yet, SNAP resource limits, Medicaid for people 65 or older, the WIC nutrition risk check, and LIHEAP limits a jurisdiction sets below the federal maximum' },
+              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, the amount of income other than wages, State income taxes other than the earned income credit, SNAP utility allowances the shared rules do not hold yet, SNAP resource limits, Medicaid for people 65 or older, the WIC nutrition risk check, LIHEAP limits a jurisdiction sets below the federal maximum, whether a State takes part in Summer EBT, TANF outside Pennsylvania, and TANF resources and time limits' },
               { term: 'Your entries', detail: 'Stay in this browser tab. Nothing is sent, and no referral leaves the page.' },
             ]}
           />
@@ -852,7 +854,7 @@ export default function TaxCreditsAndBenefitsScreening() {
           <ul>
             <li>Ask the taxpayer to bring every Form W-2, the Social Security cards or ITIN letters for everyone on the return, and picture ID. Ask for the monthly rent or mortgage, utilities, child care and medical costs too, and how much cash and money in bank accounts the household has today.</li>
             <li>Read each consent with the taxpayer. Each benefits check is its own choice, no box starts checked, and the taxpayer types their own PIN. Saying no changes nothing about the return.</li>
-            <li>Every figure is an estimate. The IRS decides the refund, and the agency that runs each program decides SNAP, Medicaid, CHIP, WIC and LIHEAP.</li>
+            <li>Every figure is an estimate. The IRS and the State tax agency decide the refunds, the school district decides school meals, and the agency that runs each program decides SNAP, Medicaid, CHIP, WIC, LIHEAP, Summer EBT and TANF.</li>
           </ul>
           <h3>Why I built it and how it is checked</h3>
           <p>
@@ -864,8 +866,9 @@ export default function TaxCreditsAndBenefitsScreening() {
             <li>The return follows Rev. Proc. 2025-32 and the Form 1040 tables for tax year {TAX_YEAR}. Each line links to its source under "How is this worked out?"</li>
             <li>The consent forms copy the mandatory statements in <a href="https://www.irs.gov/pub/irs-drop/rp-13-14.pdf">Rev. Proc. 2013-14</a> word for word.</li>
             <li>Each SNAP line comes from the shared rules, with its rule and version: the medical deduction for a member 60 or older or with disability benefits, the jurisdiction's standard utility allowance, and the three tests for SNAP within 7 days. The same screen also runs the calculation code of my SNAP quality control review platform, copied without changes, as a second check, and the page says whether the two agree.</li>
-            <li>Who is in each SNAP and Medicaid household, each Medicaid and CHIP income test, each WIC group and income test, and the federal LIHEAP limits come from the shared rules, run by the rules repository's own engine, with the law behind each one.</li>
-            <li>WIC counts a SNAP or Medicaid result toward its income test only when the taxpayer consented to that check too.</li>
+            <li>Who is in each SNAP and Medicaid household, each Medicaid and CHIP income test, each WIC group and income test, the federal LIHEAP limits, each child's school meals and Summer EBT result, Pennsylvania's TANF tests and grant, and the State earned income credit come from the shared rules, run by the rules repository's own engine, with the law behind each one.</li>
+            <li>Where the intake does not know a fact a rule reads, such as income other than wages or whether a child is of compulsory school age, the screen runs the rule both ways and says "can't tell" when the answers differ.</li>
+            <li>WIC counts a SNAP or Medicaid result toward its income test, and school meals and Summer EBT count a SNAP result, only when the taxpayer consented to that check too.</li>
             <li>Tests check the page's figures against answers worked by hand for 11 households.</li>
             <li>The family is fictional. Nothing you type is sent. It stays in this browser tab until the tab is closed.</li>
           </ul>
@@ -884,11 +887,12 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
         <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
         <p className="lede">
-          Walk one free tax site visit as an IRS-certified volunteer: the intake, an estimate of the refund and its
-          credits, then checks for Supplemental Nutrition Assistance Program (SNAP) benefits, Medicaid, the
-          Children's Health Insurance Program (CHIP), the Special Supplemental Nutrition Program for Women, Infants,
-          and Children (WIC) and the Low Income Home Energy Assistance Program (LIHEAP). Each check runs only on the
-          taxpayer's signed consent.
+          Walk one free tax site visit as an IRS-certified volunteer: the intake, an estimate of the refund, its
+          credits and the State earned income credit, then checks for Supplemental Nutrition Assistance Program (SNAP)
+          benefits, Medicaid, the Children's Health Insurance Program (CHIP), the Special Supplemental Nutrition
+          Program for Women, Infants, and Children (WIC), the Low Income Home Energy Assistance Program (LIHEAP), free
+          or reduced price school meals, Summer EBT and Temporary Assistance for Needy Families (TANF) cash assistance.
+          Each benefits check runs only on the taxpayer's signed consent.
         </p>
       </header>
       <h2 className="screener-start-title">What the taxpayer brings</h2>
@@ -904,7 +908,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
       </p>
       <div className="screener-sample">
         <h2 className="screener-start-title">Or use the sample family</h2>
-        <p>A single parent in Pennsylvania with two children, ages 4 and 7, and $22,200 in wages.</p>
+        <p>A single parent in Philadelphia County, Pennsylvania, with two children, ages 4 and 7, and $22,200 in wages. The 7-year-old goes to a school that serves school meals.</p>
         <div className="usa-checkbox screener-check">
           <input className="usa-checkbox__input" type="checkbox" id={consentsId} checked={withConsents} onChange={(event) => { setWithConsents(event.target.checked); }} data-testid="check-sample-consents" />
           <label className="usa-checkbox__label" htmlFor={consentsId}>Sign both consents for the sample family too</label>
