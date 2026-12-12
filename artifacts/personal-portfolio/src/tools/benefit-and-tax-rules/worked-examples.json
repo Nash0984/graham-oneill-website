@@ -5188,17 +5188,57 @@
    "expect": 110000
   },
   {
-   "name": "Pennsylvania, heating and cooling, October 2026: no figure held, 0",
+   "name": "Pennsylvania, heating and cooling, October 2026: $887 from the State Handbook",
    "on": "2026-12-12",
    "facts": {
     "jurisdiction_code": "PA",
     "snap_utility_allowance_kind": "heating-and-cooling",
     "hh": 3
    },
+   "expect": 88700
+  },
+  {
+   "name": "Pennsylvania, limited (non-heating), October 2026: $505",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "PA",
+    "snap_utility_allowance_kind": "limited",
+    "hh": 3
+   },
+   "expect": 50500
+  },
+  {
+   "name": "Pennsylvania, water alone, October 2026: $132",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "PA",
+    "snap_utility_allowance_kind": "water",
+    "hh": 3
+   },
+   "expect": 13200
+  },
+  {
+   "name": "Pennsylvania, telephone, October 2026: $111",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "PA",
+    "snap_utility_allowance_kind": "telephone",
+    "hh": 3
+   },
+   "expect": 11100
+  },
+  {
+   "name": "Ohio, heating and cooling, October 2026: no figure held, 0",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "OH",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
    "expect": 0
   },
   {
-   "name": "Pennsylvania, heating and cooling, FY 2026: $857 from the FNS table",
+   "name": "Pennsylvania, heating and cooling, FY 2026: $857 from the State Handbook",
    "on": "2026-03-01",
    "facts": {
     "jurisdiction_code": "PA",
@@ -5322,10 +5362,20 @@
    "expect": true
   },
   {
-   "name": "Pennsylvania, October 2026: not held",
+   "name": "Pennsylvania, October 2026: held",
    "on": "2026-12-12",
    "facts": {
     "jurisdiction_code": "PA",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": true
+  },
+  {
+   "name": "Ohio, October 2026: not held",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "OH",
     "snap_utility_allowance_kind": "heating-and-cooling",
     "hh": 3
    },

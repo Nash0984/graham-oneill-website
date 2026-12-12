@@ -114,8 +114,8 @@ test('a California household with a member 64 gets the heating and cooling allow
 });
 
 test('where the shared rules hold no allowance, the screen uses the utility costs the household enters', () => {
-  // Pennsylvania's fiscal year 2027 allowance is not in the shared rules yet.
-  const snap = snapScreen({ ...SINGLE, wagesCents: 1200000, rentCents: 70000, jurisdiction: 'PA', utilityKind: 'heating-and-cooling', utilityCostsCents: 15000 });
+  // Ohio's fiscal year 2027 allowance is not in the shared rules yet.
+  const snap = snapScreen({ ...SINGLE, wagesCents: 1200000, rentCents: 70000, jurisdiction: 'OH', utilityKind: 'heating-and-cooling', utilityCostsCents: 15000 });
   assert.deepEqual([snap.utilities.published, snap.utilities.utilCents], [false, 15000]);
   const entered = snap.lines.find((line) => line.label === 'Utilities the household pays');
   assert.deepEqual([entered.cents, entered.entered], [15000, true]);
@@ -124,6 +124,17 @@ test('where the shared rules hold no allowance, the screen uses the utility cost
   // A household that pays no utilities apart from rent reads no allowance and enters none.
   const none = snapScreen({ ...SINGLE, wagesCents: 1200000, rentCents: 70000, jurisdiction: 'CA', utilityKind: 'none', utilityCostsCents: 15000 });
   assert.equal(none.utilities.utilCents, 0);
+});
+
+test('Pennsylvania reads its own fiscal year 2027 allowances from its SNAP Handbook, Chapter 560 Appendix A', () => {
+  const at = (utilityKind) => snapScreen({ ...SINGLE, wagesCents: 0, rentCents: 0, jurisdiction: 'PA', utilityKind }).utilities;
+  assert.deepEqual([at('heating-and-cooling').utilCents, at('limited').utilCents, at('water').utilCents, at('telephone').utilCents], [88700, 50500, 13200, 11100]);
+  assert.equal(at('heating-and-cooling').published, true);
+  // The filled-in household of 3 in Philadelphia with $1,000 rent and heating billed apart.
+  const family = snapScreen({ filingStatus: 'head_of_household', children: 2, wagesCents: 2220000, withheldCents: 0, rentCents: 100000, childCareCents: 0, jurisdiction: 'PA', utilityKind: 'heating-and-cooling' });
+  // Line 24 is shelter costs: the $1,000 rent plus the $887 allowance.
+  assert.equal(family.lines.find((line) => line.rule?.id === 'snap.l24').cents, 188700);
+  assert.deepEqual(family.crossCheck, { agrees: true, differences: [] });
 });
 
 test('New York reads the allowance for New York City, for Nassau and Suffolk, or for the rest of the State', () => {
