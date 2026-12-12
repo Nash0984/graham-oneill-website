@@ -8,7 +8,7 @@
 // student; TANF serves only a family with a minor child or a pregnant woman (42 U.S.C. 608(a)(1)). Whether the family
 // got TANF in any of the 4 months before applying changes Pennsylvania's test, and the intake does not ask it, so the
 // rule runs both ways. tests/tools-school-meals-summer-ebt-tanf-and-state-eitc.test.mjs checks it.
-import TANF_RULES from '../benefit-and-tax-rules/tanf-rules.json' with { type: 'json' };
+import { TANF_RULES } from '../benefit-and-tax-rules/rule-files.js';
 import { RuleBook } from '../benefit-and-tax-rules/rule-book.js';
 import { withPlainCitations } from './citations.js';
 import { BENEFIT_RULES_DAY, CHILD_RELATIONSHIPS, OTHER_INCOME_NOT_ADDED, isTaxUnitAdult, membersOf } from './households-by-program.js';

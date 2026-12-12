@@ -17,6 +17,7 @@ import {
   referralCovers, sampleConsents, signConsents, todayIso, useInEffect, type Consents, type ReferralField,
 } from './tax-credits-and-benefits-screening-consents';
 import { LIMITS } from './tax-credits-and-benefits-screening-questions.js';
+import { RULES_LOADED } from '@/tools/benefit-and-tax-rules/rule-files.js';
 
 // The results screen carries the tax return, the shared SNAP rules, the copied SNAP rules engine that checks them and the pay chart. It loads in the
 // background once the start screen is up, so the questions open fast and the answer is ready when they end.
@@ -677,6 +678,21 @@ export default function TaxCreditsAndBenefitsScreening() {
   const backTo = question ? backFrom(question.id, place.change) : null;
   const where = jurisdictionName(answers.household.jurisdiction);
   const referralFields = referralFieldsFrom(answers);
+
+  // Neither the rules API nor the bundled copy loaded: say so before the first question, and run nothing.
+  if (!RULES_LOADED) {
+    return (
+      <div className="tool-page screener uswds-tool">
+        <ToolBar name={TOOL_NAME} links={[]} />
+        <div className="usa-alert usa-alert--error" role="alert">
+          <div className="usa-alert__body">
+            <h1 className="usa-alert__heading">The rules could not load</h1>
+            <p className="usa-alert__text">The tax and benefit rules this screening runs did not load, so it cannot start. Nothing you typed was sent anywhere. Reload the page in a minute to try again.</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="tool-page screener uswds-tool">
