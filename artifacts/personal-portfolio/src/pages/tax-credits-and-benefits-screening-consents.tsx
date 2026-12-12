@@ -108,18 +108,24 @@ export function consentProblems(consents: Consents, canRefer: boolean): ConsentE
   return errors;
 }
 
-/** The consent to use in effect: which checks it allows and when it was signed, or null when it is not signed. */
+/** Whether the forms lack the taxpayer's or the tax site's name, which a signed consent must carry (26 CFR 301.7216-3(a)(3)(i)(A)). */
+export const namesMissing = (consents: Consents) => consents.parties.taxpayer.trim() === '' || consents.parties.site.trim() === '';
+
+/**
+ * The consent to use in effect: which checks it allows and when it was signed, or null when it is not signed. A form
+ * without the taxpayer's or the tax site's name, such as one saved before the forms asked for them, is not in effect.
+ */
 export function useInEffect(consents: Consents): { uses: Record<UseId, boolean>; signedOn: string } | null {
   const { use } = consents;
-  if (!anyUse(use) || !isSignature(use.pin) || !use.signedOn || use.signedFor !== usesSigned(use)) return null;
+  if (!anyUse(use) || !isSignature(use.pin) || !use.signedOn || use.signedFor !== usesSigned(use) || namesMissing(consents)) return null;
   return { uses: Object.fromEntries(USE_IDS.map((id) => [id, use[id]])) as Record<UseId, boolean>, signedOn: use.signedOn };
 }
 
-/** The consent to disclose in effect, or null when it is not signed, there is no agency to name, or the agency or the
- *  kinds of information the referral carries changed after signing (covers, from referralCovers). */
+/** The consent to disclose in effect, or null when it is not signed, there is no agency to name, the agency or the
+ *  kinds of information the referral carries changed after signing (covers, from referralCovers), or the form lacks a name. */
 export function referralInEffect(consents: Consents, canRefer: boolean, covers: string): { signedOn: string } | null {
   const { disclose } = consents;
-  if (!canRefer || !disclose.referral || !isSignature(disclose.pin) || !disclose.signedOn || disclose.signedFor !== covers) return null;
+  if (!canRefer || !disclose.referral || !isSignature(disclose.pin) || !disclose.signedOn || disclose.signedFor !== covers || namesMissing(consents)) return null;
   return { signedOn: disclose.signedOn };
 }
 

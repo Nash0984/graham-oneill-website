@@ -1230,6 +1230,32 @@ test('a spouse with only an ITIN: no Earned Income Tax Credit with its reason, a
   }
 });
 
+test('consents saved before the forms asked for names are not in effect until the taxpayer signs again with them', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
+    await page.getByTestId('check-sample-consents').check();
+    await page.getByTestId('button-wages-2220000').click();
+    await page.getByTestId('basis-snap').waitFor();
+    // An earlier save: the same signed consents with no names on the forms.
+    await page.evaluate(() => {
+      const saved = JSON.parse(sessionStorage.getItem('tax-credits-and-benefits-screening'));
+      delete saved.answers.consents.parties;
+      sessionStorage.setItem('tax-credits-and-benefits-screening', JSON.stringify(saved));
+    });
+    await page.reload();
+    await page.getByTestId('text-snap-not-checked').waitFor();
+    assert.match(await page.getByTestId('text-snap-not-checked').innerText(), /lacks the taxpayer's or the tax site's name/);
+    assert.match(await page.getByTestId('text-no-referral').innerText(), /lacks the taxpayer's or the tax site's name/);
+    assert.equal(await page.getByTestId('basis-snap').count(), 0, 'no check rests on an unnamed consent');
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
 test('the screening opens answers saved before the consents screen, with the consents blank', async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = [];

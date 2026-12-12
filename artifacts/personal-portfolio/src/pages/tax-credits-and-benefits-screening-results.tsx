@@ -237,11 +237,14 @@ function ConsentBasis({ use, signedOn }: { use: UseId; signedOn: string }) {
 }
 
 /** The line for a check the taxpayer did not consent to, with the way back to the consent form. */
-function NotConsented({ testId, stale, onChangeConsents }: { testId: string; stale: boolean; onChangeConsents: () => void }) {
+function NotConsented({ testId, stale, namesMissing, onChangeConsents }: { testId: string; stale: boolean; namesMissing: boolean; onChangeConsents: () => void }) {
+  const staleWords = namesMissing
+    ? 'Not checked: the signed form lacks the taxpayer\'s or the tax site\'s name, so the volunteer types them and the taxpayer signs again.'
+    : 'Not checked: the checked uses changed after the taxpayer signed, so the taxpayer signs again.';
   return (
     <p data-testid={testId}>
       <span className="screener-strong">
-        {stale ? 'Not checked: the checked uses changed after the taxpayer signed, so the taxpayer signs again.' : 'Not checked: the taxpayer did not consent to this use.'}
+        {stale ? staleWords : 'Not checked: the taxpayer did not consent to this use.'}
       </span>{' '}
       <button type="button" className="usa-button usa-button--unstyled screener-inline-button" onClick={onChangeConsents}>Change the consents</button>
     </p>
@@ -265,7 +268,8 @@ export default function Results({ household: input, who, roster, jurisdiction, c
   /** The signed consent to disclose, or null when there is none. */
   referral: { signedOn: string } | null;
   /** A consent signed for answers that have since changed, so it is no longer in effect until the taxpayer signs again. */
-  staleConsents: { use: boolean; disclose: boolean };
+  /** namesMissing: a signed form lacks the taxpayer's or the tax site's name, so it is not in effect. */
+  staleConsents: { use: boolean; disclose: boolean; namesMissing: boolean };
   /** The agency a referral would go to, or null when Part I does not say where the household lives. */
   agency: string | null;
   referralFields: ReferralField[];
@@ -498,7 +502,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
             </Tip>
           </div>
         ) : (
-          <NotConsented testId="text-snap-not-checked" stale={staleConsents.use} onChangeConsents={onChangeConsents} />
+          <NotConsented testId="text-snap-not-checked" stale={staleConsents.use} namesMissing={staleConsents.namesMissing} onChangeConsents={onChangeConsents} />
         )}
 
         <h3 className="screener-check-title">Medicaid and CHIP screening</h3>
@@ -514,7 +518,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
             )}
           </div>
         ) : (
-          <NotConsented testId="text-coverage-not-checked" stale={staleConsents.use} onChangeConsents={onChangeConsents} />
+          <NotConsented testId="text-coverage-not-checked" stale={staleConsents.use} namesMissing={staleConsents.namesMissing} onChangeConsents={onChangeConsents} />
         )}
 
         {(['wic', 'liheap'] as const).map((check) => (
@@ -535,7 +539,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
                 )}
               </div>
             ) : (
-              <NotConsented testId={`text-${check}-not-checked`} stale={staleConsents.use} onChangeConsents={onChangeConsents} />
+              <NotConsented testId={`text-${check}-not-checked`} stale={staleConsents.use} namesMissing={staleConsents.namesMissing} onChangeConsents={onChangeConsents} />
             )}
           </div>
         ))}
@@ -558,7 +562,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
                 )}
               </div>
             ) : (
-              <NotConsented testId={`text-${check}-not-checked`} stale={staleConsents.use} onChangeConsents={onChangeConsents} />
+              <NotConsented testId={`text-${check}-not-checked`} stale={staleConsents.use} namesMissing={staleConsents.namesMissing} onChangeConsents={onChangeConsents} />
             )}
           </div>
         ))}
@@ -576,6 +580,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
         ) : (
           <p className="screener-strong" data-testid="text-no-referral">
             {!agency ? 'No referral: Part I does not say where the household lives, so there is no agency to name.'
+              : staleConsents.disclose && staleConsents.namesMissing ? 'No referral: the signed form lacks the taxpayer\'s or the tax site\'s name, so the volunteer types them and the taxpayer signs again.'
               : staleConsents.disclose ? 'No referral: the agency or the information in the referral changed after the taxpayer signed, so the taxpayer signs again.'
                 : 'No referral: the taxpayer did not consent to disclosure.'}
           </p>

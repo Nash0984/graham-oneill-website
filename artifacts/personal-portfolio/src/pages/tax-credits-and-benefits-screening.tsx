@@ -13,7 +13,7 @@ import {
   countyName, householdSummary, inTaxpayerWords, jurisdictionName, relationshipName, restoredHousehold, type HouseholdAnswers,
 } from './tax-credits-and-benefits-screening-household';
 import {
-  BLANK_CONSENTS, ConsentSources, ConsentsScreen, SAMPLE_PARTIES, SAMPLE_PIN, USES, agencyFor, consentProblems, longDate, referralInEffect, restoredConsents,
+  BLANK_CONSENTS, ConsentSources, ConsentsScreen, SAMPLE_PARTIES, SAMPLE_PIN, USES, agencyFor, consentProblems, longDate, namesMissing, referralInEffect, restoredConsents,
   referralCovers, sampleConsents, signConsents, todayIso, useInEffect, type Consents, type ReferralField,
 } from './tax-credits-and-benefits-screening-consents';
 import { LIMITS } from './tax-credits-and-benefits-screening-questions.js';
@@ -841,6 +841,7 @@ export default function TaxCreditsAndBenefitsScreening() {
               staleConsents={{
                 use: answers.consents.use.signedOn !== '' && useInEffect(answers.consents) === null,
                 disclose: answers.consents.disclose.signedOn !== '' && referralInEffect(answers.consents, where !== null, coversOf(answers)) === null,
+                namesMissing: namesMissing(answers.consents),
               }}
               agency={where === null ? null : agencyFor(where)}
               referralFields={referralFields}
@@ -1024,8 +1025,8 @@ function QualityReview({ headingRef, answers, onChange }: { headingRef: RefObjec
     ...(answers.household.jurisdiction === NEW_YORK && answers.newYorkArea ? [{ key: 'Where in New York', value: newYorkAreaWords(answers.newYorkArea), screen: 'expenses' as Question }] : []),
     ...(answers.texts.utilityCostsCents.trim() === '' ? [] : [{ key: AMOUNT_FIELDS.utilityCostsCents.summary, value: money(readAmount('utilityCostsCents', answers.texts.utilityCostsCents) ?? 0), screen: 'expenses' as Question }]),
     { key: AMOUNT_FIELDS.liquidResourcesCents.summary, value: money(readAmount('liquidResourcesCents', answers.texts.liquidResourcesCents) ?? 0), screen: 'expenses' },
-    { key: 'Consent to use', value: use ? `Signed ${longDate(use.signedOn)} for ${usesSigned}` : answers.consents.use.signedOn ? 'The checked uses changed after signing. The taxpayer signs again before any benefits check' : 'Not signed, so no benefits checks', screen: 'consents' },
-    { key: 'Consent to disclose', value: referral && where ? `Signed ${longDate(referral.signedOn)} for a referral to ${agencyFor(where)}` : answers.consents.disclose.signedOn ? 'The agency or the information in the referral changed after signing. The taxpayer signs again before any referral' : 'Not signed, so no referral', screen: 'consents' },
+    { key: 'Consent to use', value: use ? `Signed ${longDate(use.signedOn)} for ${usesSigned}` : answers.consents.use.signedOn ? (namesMissing(answers.consents) ? 'Signed without the taxpayer\'s or the tax site\'s name. Type them and the taxpayer signs again before any benefits check' : 'The checked uses changed after signing. The taxpayer signs again before any benefits check') : 'Not signed, so no benefits checks', screen: 'consents' },
+    { key: 'Consent to disclose', value: referral && where ? `Signed ${longDate(referral.signedOn)} for a referral to ${agencyFor(where)}` : answers.consents.disclose.signedOn ? (namesMissing(answers.consents) ? 'Signed without the taxpayer\'s or the tax site\'s name. Type them and the taxpayer signs again before any referral' : 'The agency or the information in the referral changed after signing. The taxpayer signs again before any referral') : 'Not signed, so no referral', screen: 'consents' },
   ];
   return (
     <>

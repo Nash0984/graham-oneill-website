@@ -5030,6 +5030,16 @@
     "medical": 12000
    },
    "expect": 0
+  },
+  {
+   "name": "California after the demonstration project, $120 of costs: $85 actual over $35",
+   "on": "2029-10-01",
+   "facts": {
+    "jurisdiction_code": "CA",
+    "ed": true,
+    "medical": 12000
+   },
+   "expect": 8500
   }
  ],
  "snap.standard-medical-deduction-applies": [
@@ -5089,6 +5099,16 @@
    "facts": {
     "jurisdiction_code": "CA",
     "ed": false,
+    "medical": 12000
+   },
+   "expect": false
+  },
+  {
+   "name": "California after the demonstration project, $120 of costs: actual costs",
+   "on": "2029-10-01",
+   "facts": {
+    "jurisdiction_code": "CA",
+    "ed": true,
     "medical": 12000
    },
    "expect": false

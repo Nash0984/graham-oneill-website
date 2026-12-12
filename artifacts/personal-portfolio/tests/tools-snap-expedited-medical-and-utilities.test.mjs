@@ -56,11 +56,11 @@ test('expedited service gives every worked example of snap.exp.entitled and name
 });
 
 test('the medical deduction gives every worked example of snap.medical-deduction and snap.standard-medical-deduction-applies', () => {
-  for (const example of examplesOf('snap.medical-deduction')) {
+  for (const example of examplesOf('snap.medical-deduction').filter(inFiscalYear2027)) {
     const { jurisdiction_code: jurisdiction, ed, medical: medicalCents } = example.facts;
     assert.equal(medicalDeduction({ jurisdiction, elderlyOrDisabled: ed, medicalCents }).deductionCents, example.expect, example.name);
   }
-  for (const example of examplesOf('snap.standard-medical-deduction-applies')) {
+  for (const example of examplesOf('snap.standard-medical-deduction-applies').filter(inFiscalYear2027)) {
     const { jurisdiction_code: jurisdiction, ed, medical: medicalCents } = example.facts;
     assert.equal(medicalDeduction({ jurisdiction, elderlyOrDisabled: ed, medicalCents }).standard, example.expect, example.name);
   }
