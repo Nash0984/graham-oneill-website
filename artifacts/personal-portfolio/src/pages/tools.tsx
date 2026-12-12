@@ -96,7 +96,7 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the policy navigator',
     testId: 'link-tool-policy-navigator-run',
-    answers: 'Tax and benefit rules across 14 programs, each with its source\'s exact words.',
+    answers: 'Tax and benefit rules across 44 programs and 61 jurisdictions, each with its source\'s exact words.',
     purpose: 'Tax and benefit rules sit in different manuals and change on different dates. This keeps them in one place, dated and quoted, so staff check one source instead of several.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
     where: OWN_SITE,
@@ -106,7 +106,10 @@ const TOOLS: Tool[] = [
           <summary>Before you open it</summary>
           <p id="tool-policy-navigator-note">
             It checks what a household may qualify for, answers a policy question in its sources' words, looks up a
-            rule, or compares two years, for federal rules and the jurisdictions it covers. It runs on a free host, so
+            rule, or compares two years, for federal rules and the jurisdictions it covers. Other software can ask it the
+            same questions through its REST API, and AI assistants through its MCP server. Its policy chat answers from
+            the stored rule text and sends a question to an outside AI company only when you pick one and agree for that
+            question. It runs on a free host, so
             the first visit after a quiet spell can take a moment to load. Results are estimates; the agency that runs
             each program decides.
           </p>

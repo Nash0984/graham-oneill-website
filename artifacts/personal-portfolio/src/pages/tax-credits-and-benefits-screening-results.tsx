@@ -8,7 +8,7 @@ import { Tip } from './tax-credits-and-benefits-screening';
 import { ReferralTable, USES, longDate, type ReferralField, type UseId } from './tax-credits-and-benefits-screening-consents';
 import { WhoCounts, inTaxpayerWords } from './tax-credits-and-benefits-screening-household';
 import type { HouseholdEvaluation, HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
-import { snapHousehold } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
+import { OTHER_INCOME_NOT_ADDED, snapHousehold } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
 import { SAMPLE_FAMILY, WAGE_CHOICES } from '@/tools/tax-credits-and-benefits-screening/sample-family.js';
 import {
   FILING_STATUSES,
@@ -185,10 +185,13 @@ export default function Results({ household: input, who, roster, jurisdiction, h
   }, [input, snapGroup]);
   const tax = useMemo(() => taxReturn(household), [household]);
   const snap = useMemo(() => snapScreen(household), [household]);
-  // WIC and LIHEAP read the SNAP result only when the taxpayer consented to the SNAP check.
+  // Part III: someone in the household had income other than wages, which the return and the SNAP screen do not add.
+  const otherIncome = household.otherIncome === true;
+  // WIC and LIHEAP read the SNAP result only when the taxpayer consented to the SNAP check. A SNAP answer worked on
+  // wages alone, with other income left out, is not a likely SNAP household for them.
   const snapForOthers = useMemo(
-    () => (consentToUse?.uses.snap && snapGroup ? { likely: snap.eligible, memberKeys: snapGroup.memberKeys } : null),
-    [consentToUse, snapGroup, snap.eligible],
+    () => (consentToUse?.uses.snap && snapGroup ? { likely: snap.eligible && !otherIncome, memberKeys: snapGroup.memberKeys } : null),
+    [consentToUse, snapGroup, snap.eligible, otherIncome],
   );
   const [chartOpen, setChartOpen] = useState(false);
   const months = monthsFrom(SAMPLE_FAMILY.refundMonth, LINKS.refundNotCountedMonths);
@@ -221,6 +224,12 @@ export default function Results({ household: input, who, roster, jurisdiction, h
         <p className="screener-answer-who" data-testid="text-screen-who">
           {isSample ? 'Sample family: ' : ''}{status?.label}, {childrenText(household.children)}, {money(household.wagesCents)} in wages.
         </p>
+        {otherIncome && (
+          <p data-testid="text-other-income-return">
+            Part III says someone in the household had income other than wages. This estimate counts W-2 wages only. Income
+            that goes on the return, such as unemployment or self-employment, changes it.
+          </p>
+        )}
         <dl className="screener-rows">
           <div data-testid="row-eitc"><dt>Earned Income Tax Credit</dt><dd>{money(tax.eitcCents)}</dd></div>
           <div data-testid="row-child-credit"><dt>Child Tax Credit paid as a refund</dt><dd>{money(tax.refundableChildCreditCents)}</dd></div>
@@ -294,13 +303,20 @@ export default function Results({ household: input, who, roster, jurisdiction, h
             <ConsentBasis use="snap" signedOn={consentToUse.signedOn} />
             {snap.eligible ? (
               <p className="screener-snap-lead">
-                They could get about <span className="screener-snap-figure" data-testid="text-snap-estimate">{money(snap.benefitCents)}</span> a month in SNAP.
+                {otherIncome ? 'On wages alone, they could get about ' : 'They could get about '}
+                <span className="screener-snap-figure" data-testid="text-snap-estimate">{money(snap.benefitCents)}</span> a month in SNAP.
               </p>
             ) : (
               <p className="screener-snap-lead" data-testid="text-snap-estimate">
                 {snap.grossFail
                   ? `Their pay, ${money(snap.monthlyPayCents)} a month, is over the ${money(snap.grossLimitCents)} monthly limit for ${peopleIn(snap.householdSize)}.`
                   : `After costs, their income is over the ${money(snap.netLimitCents)} monthly limit for ${peopleIn(snap.householdSize)}.`}
+              </p>
+            )}
+            {otherIncome && snap.eligible && (
+              <p data-testid="text-snap-other-income">
+                {OTHER_INCOME_NOT_ADDED} SNAP counts most income, such as Social Security, unemployment and child support, so
+                the amount would be lower, or none.
               </p>
             )}
             <p>{snapNextStep(snap.eligible)}</p>
@@ -341,7 +357,7 @@ export default function Results({ household: input, who, roster, jurisdiction, h
             <ConsentBasis use="medicaidAndChip" signedOn={consentToUse.signedOn} />
             {roster && who && jurisdiction ? (
               <Suspense fallback={<p className="screener-loading" role="status">Checking Medicaid and CHIP...</p>}>
-                <HealthCoverage roster={roster} who={who} jurisdiction={jurisdiction} wagesCents={household.wagesCents} />
+                <HealthCoverage roster={roster} who={who} jurisdiction={jurisdiction} wagesCents={household.wagesCents} otherIncome={otherIncome} />
               </Suspense>
             ) : (
               <p data-testid="text-coverage-skipped">{NEEDS_PLACE}</p>
@@ -360,7 +376,7 @@ export default function Results({ household: input, who, roster, jurisdiction, h
                 {roster && who && jurisdiction ? (
                   <Suspense fallback={<p className="screener-loading" role="status">Checking {check === 'wic' ? 'WIC' : 'LIHEAP'}...</p>}>
                     <WicAndLiheap
-                      check={check} roster={roster} who={who} jurisdiction={jurisdiction} wagesCents={household.wagesCents}
+                      check={check} roster={roster} who={who} jurisdiction={jurisdiction} wagesCents={household.wagesCents} otherIncome={otherIncome}
                       snap={snapForOthers} medicaidConsented={consentToUse.uses.medicaidAndChip}
                     />
                   </Suspense>

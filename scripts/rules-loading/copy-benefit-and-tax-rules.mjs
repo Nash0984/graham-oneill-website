@@ -11,14 +11,13 @@
 // It writes rules.json, snap-worksheet-rules.json, medicaid-and-chip-rules.json and wic-and-liheap-rules.json (what the browser needs of each rule, in id order: its id, title, statement, and each
 // version's dates, status, value or logic, the citation and link of each source and the evidence tier; the
 // quotes stay in the rules repo, behind each link and the source file hashes below), worked-examples.json (each rule's
-// own worked examples, which only the tests read), run-rule.js and run-rule.d.ts (the engine, byte for byte) and release.json (the repository, its commit,
-// the branch heads a local merge commit joins, and the SHA-256 of each source file as it is in that commit). The site's no accents and no typographic marks
+// own worked examples, which only the tests read), run-rule.js and run-rule.d.ts (the engine, byte for byte) and release.json (the repository, its commit and
+// branch on GitHub whose tip it is, and the SHA-256 of each source file). The site's no accents and no typographic marks
 // rule applies here too, so marks in titles, statements and citations become plain ASCII. Do not edit the
 // copied files by hand. rule-book.js, beside them, is the site's own file: it builds the site's rule book from them.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 // The SNAP worksheet lines (FNS-380 lines 1 to 34) and the eligibility tests the SNAP screen reads.
@@ -41,6 +40,25 @@ const WIC_AND_LIHEAP_ROOTS = [
   'liheap.categorical-eligibility',
   'liheap.within-federal-eligibility-limits',
 ];
+// The Medicaid and CHIP coverage group rules the Medicaid and CHIP screen reads: the age 65 limit on MAGI methods, each
+// coverage group test (they read the dependent child and caretaker relative definitions), the 5 point disregard, and
+// Minnesota's standard for young adults 19 and 20, which its income standards record lacks (the group rule's notes).
+const MEDICAID_AND_CHIP_GROUP_ROOTS = [
+  'medicaid.magi.methods-apply-by-age',
+  'medicaid.dependent-child.fits',
+  'medicaid.caretaker-relative.fits',
+  'medicaid.coverage-group.infants.fits',
+  'medicaid.coverage-group.children-1-to-5.fits',
+  'medicaid.coverage-group.children-6-to-18.fits',
+  'medicaid.coverage-group.young-adults-19-and-20.fits',
+  'medicaid.coverage-group.pregnant-women.fits',
+  'medicaid.coverage-group.parents-and-caretaker-relatives.fits',
+  'medicaid.coverage-group.adult-group.fits',
+  'chip.coverage-group.children.fits',
+  'chip.coverage-group.pregnant-women.fits',
+  'medicaid.magi.group-gets-five-point-disregard',
+  'medicaid.mn.income-limit-percent.young-adults-19-to-20',
+];
 const ROOTS = [
   'federal.income-tax.standard-deduction',
   'federal.income-tax.taxable-income',
@@ -58,6 +76,7 @@ const ROOTS = [
   'medicaid.magi.family-size',
   'medicaid.magi-income-at-or-under-standard',
   'fpl.annual.guideline-for-household',
+  ...MEDICAID_AND_CHIP_GROUP_ROOTS,
   ...WIC_AND_LIHEAP_ROOTS,
   ...SNAP_WORKSHEET_ROOTS,
 ];
@@ -70,66 +89,52 @@ const clone = path.resolve(here, '..', '..', '..', 'benefit-and-tax-rules');
 if (!fs.existsSync(path.join(clone, 'rules'))) throw new Error(`Clone Nash0984/benefit-and-tax-rules to ${clone} first.`);
 
 const sha256 = (data) => crypto.createHash('sha256').update(data).digest('hex');
-/** The commit the clone has checked out, read from its .git folder so no program needs to run. */
-function headCommit() {
-  const gitDir = path.join(clone, '.git');
-  const head = fs.readFileSync(path.join(gitDir, 'HEAD'), 'utf8').trim();
-  if (/^[0-9a-f]{40}$/u.test(head)) return head;
-  const ref = head.replace(/^ref: /u, '');
-  if (!/^refs\/heads\/[A-Za-z0-9._/-]+$/u.test(ref) || ref.includes('..')) throw new Error(`Unexpected HEAD in the clone: ${head}`);
-  const loose = path.join(gitDir, ...ref.split('/'));
-  if (fs.existsSync(loose)) return fs.readFileSync(loose, 'utf8').trim();
-  const packed = fs.readFileSync(path.join(gitDir, 'packed-refs'), 'utf8').split('\n').find((line) => line.endsWith(` ${ref}`));
-  if (!packed) throw new Error(`Cannot find the commit for ${ref} in the clone.`);
-  return packed.split(' ')[0];
-}
 const byCodeUnit = (a, b) => (a < b ? -1 : Number(a > b));
-/** Every branch tip in the clone, local and on origin, as commit -> branch names. */
-function branchTips() {
-  const gitDir = path.join(clone, '.git');
-  const tips = new Map();
-  const add = (commit, ref) => {
-    const name = ref.replace(/^refs\/(heads|remotes\/origin)\//u, '');
-    if (!/^[0-9a-f]{40}$/u.test(commit) || name === ref || name === 'HEAD') return;
-    tips.set(commit, [...new Set([...(tips.get(commit) ?? []), name])]);
-  };
+const gitDir = path.join(clone, '.git');
+const SHA = /^[0-9a-f]{40}$/u;
+/** Every ref in the clone with its commit, read from the .git folder so no program needs to run. */
+function refs() {
+  const out = new Map();
   const packed = path.join(gitDir, 'packed-refs');
   if (fs.existsSync(packed)) {
     for (const line of fs.readFileSync(packed, 'utf8').split('\n')) {
       const [commit, ref] = line.split(' ');
-      if (ref) add(commit, ref);
+      if (SHA.test(commit) && ref) out.set(ref, commit);
     }
   }
   const walkRefs = (dir, prefix) => {
-    if (!fs.existsSync(dir)) return;
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (entry.isDirectory()) walkRefs(path.join(dir, entry.name), `${prefix}${entry.name}/`);
-      else add(fs.readFileSync(path.join(dir, entry.name), 'utf8').trim(), `${prefix}${entry.name}`);
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walkRefs(full, `${prefix}${entry.name}/`);
+      else {
+        const commit = fs.readFileSync(full, 'utf8').trim();
+        if (SHA.test(commit)) out.set(`${prefix}${entry.name}`, commit);
+      }
     }
   };
-  walkRefs(path.join(gitDir, 'refs', 'heads'), 'refs/heads/');
-  walkRefs(path.join(gitDir, 'refs', 'remotes', 'origin'), 'refs/remotes/origin/');
-  return tips;
-}
-/** The parents of a commit stored as a loose object, or [] when it is packed: a merge made in the clone is loose. */
-function parentsOf(commit) {
-  const loose = path.join(clone, '.git', 'objects', commit.slice(0, 2), commit.slice(2));
-  if (!fs.existsSync(loose)) return [];
-  const text = zlib.inflateSync(fs.readFileSync(loose)).toString('utf8');
-  const header = text.slice(text.indexOf('\0') + 1, text.indexOf('\n\n'));
-  return header.split('\n').filter((line) => line.startsWith('parent ')).map((line) => line.slice('parent '.length));
+  walkRefs(path.join(gitDir, 'refs'), 'refs/');
+  return out;
 }
 /**
- * When the checked-out commit is a merge made in the clone (such as open pull requests merged together to copy
- * before they land), the branch each parent is the tip of, so release.json says the copy comes from those branches.
+ * The commit the clone has checked out and the branch on GitHub whose tip it is, as release.json records it. Only a
+ * branch tip on GitHub (origin) is accepted, so release.json only ever names a commit anyone can open: merge the
+ * rules pull requests first, fetch, and copy from main.
  */
-function pullRequestHeads(commit) {
-  const parents = parentsOf(commit);
-  if (parents.length < 2) return null;
-  const tips = branchTips();
-  return parents.map((parent) => ({ branch: (tips.get(parent) ?? []).filter((name) => name !== 'main').sort(byCodeUnit)[0] ?? null, commit: parent }));
+function checkedOut() {
+  const head = fs.readFileSync(path.join(gitDir, 'HEAD'), 'utf8').trim();
+  const all = refs();
+  let commit = head;
+  if (head.startsWith('ref: ')) {
+    const ref = head.slice(5);
+    if (!/^refs\/heads\/[A-Za-z0-9._/-]+$/u.test(ref) || ref.includes('..')) throw new Error(`Unexpected HEAD in the clone: ${head}`);
+    commit = all.get(ref);
+  }
+  if (!SHA.test(commit ?? '')) throw new Error(`Cannot find the commit the clone has checked out (${head}).`);
+  const branches = [...all].filter(([ref, tip]) => tip === commit && ref.startsWith('refs/remotes/origin/') && !ref.endsWith('/HEAD'))
+    .map(([ref]) => ref.slice('refs/remotes/origin/'.length)).sort(byCodeUnit);
+  if (!branches.length) throw new Error(`The clone's ${commit} is not a branch tip on GitHub: push it or check out origin/main, fetch, and copy again.`);
+  return { commit, branch: branches.includes('main') ? 'main' : branches[0] };
 }
-
 
 const byId = new Map();
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)]));
@@ -199,7 +204,7 @@ const ids = [...wanted].sort(byCodeUnit);
 const plainRules = ids.map((id) => toAscii(byId.get(id).rule));
 // The Medicaid and CHIP income rules and every jurisdiction's standards go in a file of their own, which the results
 // screen loads only when it shows Medicaid and CHIP, so the rest of the results stays small.
-const MEDICAID_AND_CHIP_PREFIXES = [...ROOT_PREFIXES, 'fpl.annual.', 'medicaid.magi.family-size', 'medicaid.magi.poverty-guideline-for-family-size', 'medicaid.magi-income-at-or-under-standard'];
+const MEDICAID_AND_CHIP_PREFIXES = [...ROOT_PREFIXES, ...MEDICAID_AND_CHIP_GROUP_ROOTS, 'fpl.annual.', 'medicaid.magi.family-size', 'medicaid.magi.poverty-guideline-for-family-size', 'medicaid.magi-income-at-or-under-standard'];
 const isMedicaidAndChip = (rule) => MEDICAID_AND_CHIP_PREFIXES.some((prefix) => rule.id.startsWith(prefix));
 // The WIC and LIHEAP rules go in a file of their own too, which loads only with the WIC and LIHEAP checks.
 const WIC_AND_LIHEAP_PREFIXES = ['wic.', 'liheap.'];
@@ -217,15 +222,13 @@ const wicAndLiheapText = `${JSON.stringify(plainRules.filter(isWicAndLiheap).map
 const ENGINE_FILES = ['run-rule.js', 'run-rule.d.ts'];
 const engine = Object.fromEntries(ENGINE_FILES.map((name) => [name, fs.readFileSync(path.join(clone, 'engine', name))]));
 const examplesText = `${JSON.stringify(Object.fromEntries(plainRules.filter((rule) => rule.tests?.length).map((rule) => [rule.id, rule.tests])), null, 1)}\n`;
-const commit = headCommit();
-const heads = pullRequestHeads(commit);
+const { branch, commit } = checkedOut();
+const note = branch === 'main' ? null : `The commit is the head of ${branch}, an open pull request branch not yet on main. Copy again from main once it merges.`;
 const release = {
   repository: 'Nash0984/benefit-and-tax-rules',
   commit,
-  ...(heads ? {
-    pullRequestHeads: heads,
-    note: `The commit is a merge made in the local clone and is not on GitHub: it joins the heads of ${heads.map((head) => head.branch ?? head.commit).join(' and ')}, open pull requests not yet on main. Copy again from main once they merge.`,
-  } : {}),
+  branch,
+  ...(note ? { note } : {}),
   roots: ROOTS,
   rules: ids.length,
   rulesJsonSha256: sha256(rulesText),
@@ -244,4 +247,4 @@ fs.writeFileSync(path.join(target, 'wic-and-liheap-rules.json'), wicAndLiheapTex
 for (const name of ENGINE_FILES) fs.writeFileSync(path.join(target, name), engine[name]);
 fs.writeFileSync(path.join(target, 'worked-examples.json'), examplesText);
 fs.writeFileSync(path.join(target, 'release.json'), `${JSON.stringify(release, null, 2)}\n`);
-console.log(`Copied ${ids.length} rules and the engine from ${release.commit}${heads ? ` (${heads.map((head) => head.branch ?? head.commit).join(' + ')})` : ''}.`);
+console.log(`Copied ${ids.length} rules and the engine from ${branch} at ${commit}.`);

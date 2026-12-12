@@ -22,12 +22,14 @@ export interface PersonInput {
   pregnant?: boolean;
   /** Breastfeeding a baby, with the pregnancy ended under a year ago, for WIC. */
   breastfeeding?: boolean;
-  /** A pregnancy ended in the last 6 months, for WIC. */
+  /** A pregnancy ended in the last 6 months, for Medicaid, CHIP and WIC. */
   postpartum?: boolean;
+  /** That pregnancy ended on or after the day in POSTPARTUM_PERIOD_FROM, so the 60-day postpartum period reaches the screening month, for Medicaid and CHIP. */
+  inPostpartumPeriod?: boolean;
   /** Buys food and makes meals with the filer, for SNAP. Left out, yes. */
   buysFoodTogether?: boolean;
 }
-export interface AdultInput { age: number; number: NumberTypeId; pregnant?: boolean; breastfeeding?: boolean; postpartum?: boolean }
+export interface AdultInput { age: number; number: NumberTypeId; pregnant?: boolean; breastfeeding?: boolean; postpartum?: boolean; inPostpartumPeriod?: boolean }
 export interface HouseholdInput {
   maritalStatus: 'single' | 'married';
   taxpayer: AdultInput;

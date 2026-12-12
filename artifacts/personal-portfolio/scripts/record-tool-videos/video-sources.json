@@ -18,6 +18,7 @@
   "videos": {
     "tax-credits-and-benefits-screening": [
       "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/*",
+      "artifacts/personal-portfolio/src/tools/benefit-and-tax-rules/*",
       "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening*",
       "artifacts/personal-portfolio/src/tools/rules-engine/*",
       "artifacts/personal-portfolio/scripts/record-tool-videos/tax-credits-and-benefits-screening.mjs"
