@@ -10,23 +10,31 @@ Each way to skip the form links to the rule behind it.
 
 Next, the clinic checks the form itself against both rules.
 
-Who the form says can sign it.
+The clinic has a photo of the form, so the checker can read it.
 
-Whether it asks for a diagnosis.
+The form is read here, in the browser. Nothing is uploaded or sent.
 
-What it asks the doctor or nurse to decide.
+The checker reads the photo, line by line.
 
-Whether it says clear cases need no form.
+Read 1 page. The checker picked answers for 7 of 8 questions. Check each one against the form.
 
-Whether it asks for proof before the agency checks its records.
+Each answer shows the line of the form it came from.
 
-Whether it asks for a medical records release.
+The form wants a diagnosis, and the clinic confirms it.
 
-How it asks about medical frailty, for Medicaid.
+It asks how much the patient can lift.
 
-Whether it says how to ask when a condition is not on the list.
+The checker found nothing here, so the clinic looks and picks.
 
-4 of 8 parts of this form don't fully match the federal rule.
+It says to send proof first.
+
+It requires a medical records release.
+
+For Medicaid, it asks about job tasks.
+
+It uses no list of conditions.
+
+7 of 8 parts of this form don't fully match the federal rule.
 
 One line for each program, with the federal minimum for every part of the form.
 
@@ -42,4 +50,4 @@ Then the program, the condition and how long it will last.
 
 The letter gives the statement each rule asks for, and prints on one page.
 
-4 of 8 parts of this form don't fully match the federal rule. The clinic has a model form and a one-page letter that ask for no more.
+7 of 8 parts of this form don't fully match the federal rule. The clinic has a model form and a one-page letter that ask for no more.
