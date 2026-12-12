@@ -1,4 +1,4 @@
-/* Tax credits and SNAP screening: one site visit, one part of the intake or one answer a screen, on GOV.UK
+/* The screener: one site visit, one part of the intake or one answer a screen, on GOV.UK
    question-page patterns with a USWDS step indicator. Volunteer-only questions sit in the gray panel of Form 13614-C
    and the consents look like signed forms. Values follow the shared round 2 visual spec: Source Sans 3 inside the tool, an 8px
    spacing grid (.5, 1, 1.5, 2, 3, 4rem), a 40rem step column, 48px controls and closed "Why?" tips. */
@@ -30,6 +30,8 @@
 .screener-screen .screener-sample .screener-start-title { margin-top: 0; }
 .screener-sample .screener-check { margin-bottom: .5rem; }
 .screener-screen .screener-byline { margin: .5rem 0 0; color: var(--muted); font-size: .95rem; }
+.screener-screen .screener-others { margin: 0; }
+.screener-screen .screener-others .usa-list li { max-width: 68ch; }
 
 /* Buttons: the USWDS button. One primary per screen, outline for the secondary, underlined text for the rest. */
 .screener.uswds-tool .screener-primary, .screener.uswds-tool .screener-secondary { padding: 0 1.5rem; font-weight: 700; }

@@ -1,5 +1,6 @@
 import { Link } from 'wouter';
 import { APS_GUIDE, SOURCES, cfr7, cfr29, cfr42 } from '@/data/notes';
+import { META } from '@/data/site';
 import { Cite, NotePage, NoteTable } from './note-parts';
 
 const STAGES = [
@@ -124,7 +125,7 @@ export default function WhereAiTouchesABenefitsCase() {
         The <Link href="/tools">tools on this site</Link> sit at these stages:
       </p>
       <ul>
-        <li>Apply: the tax credits and SNAP screening, and benefits by immigration status</li>
+        <li>Apply: the {META.taxCreditsAndBenefitsScreening.title}, and benefits by immigration status</li>
         <li>Verify: the medical exemption form checker</li>
         <li>Interview and decide: the Tax and Benefits Policy Navigator</li>
         <li>Notice: the plain language benefits glossary</li>
