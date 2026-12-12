@@ -127,19 +127,21 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open partner change reporting',
     testId: 'link-tool-partner-change-reporting-run',
-    answers: 'Whether an organization\'s report of a person\'s work hours or exemption can count for SNAP or Medicaid, with each check it passed or failed, in order. It also covers the staff tax help (VITA) workflow, from preparing a return to previews of the federal and state e-file returns, which are previews only and are never filed.',
-    purpose: 'The 2025 federal law known as H.R. 1 puts more people under SNAP and Medicaid work rules, and many earn their hours at job programs and community groups. This lets those groups send the hours to the agency directly, only with the person\'s yes, so the person doesn\'t carry proof back and forth and staff get a signed record they can check later.',
-    forWhom: 'Employers, training programs and community organizations that report hours, the agency staff who review them, and the people whose hours they report',
+    answers: 'Whether an organization\'s report of a person\'s work hours or exemption can count for SNAP or Medicaid, with each check it passed or failed, in order. A person can also apply without signing in. One short screening carries into a single application for federal benefits and tax credits, plus state and city ones where the tool covers them, such as Philadelphia\'s. Staff can try to renew Medicaid from records the agency already holds, before asking the person for anything. It also covers the staff tax help (VITA) workflow, from preparing a return to previews of the federal and state e-file returns, which are previews only and are never filed.',
+    purpose: 'The 2025 federal law known as H.R. 1 puts more people under SNAP and Medicaid work rules, and many earn their hours at job programs and community groups. This lets those groups send the hours to the agency directly, only with the person\'s yes, so the person doesn\'t carry proof back and forth and staff get a signed record they can check later. The application and renewals follow the same idea: the person answers once, and staff check what the agency already holds before asking for more.',
+    forWhom: 'People applying for benefits, the employers, training programs and community organizations that report hours, the agency staff who review them, and the people whose hours they report',
     where: OWN_SITE_PARTNER,
     more: (
       <>
         <details className="tools-tip">
           <summary>Before you open it</summary>
           <p id="tool-partner-change-reporting-note">
-            Organizations send reports through a signed API, which the app's API directory describes, so there is no form for sending one.
+            The Apply for benefits page and the API directory open without an account. Organizations send reports through a
+            signed API, which the API directory describes, so there is no form for sending one.
             The staff screens need an account, and the person's consent page needs a one-time code from staff, so the
-            videos below show both. The tax return screens use real fields, such as case number, filing status and
-            income amounts, so enter no personal information on the public copy; the app itself says to enter no Social
+            videos below show both.
+            The application and the tax return screens use real fields, such as household income, case number and
+            filing status, so enter no personal information on the public copy; the app itself says to enter no Social
             Security number or other taxpayer identifier.
           </p>
         </details>
