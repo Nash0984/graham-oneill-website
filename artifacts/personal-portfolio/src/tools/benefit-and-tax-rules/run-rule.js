@@ -129,6 +129,26 @@ export class RuleBook {
     }
   }
 
+  /** The latest start day among a rule's version in force and every rule it reads: the day its answer took its current form. */
+  inForceFrom(id, day, stack = []) {
+    if (stack.includes(id)) return '';
+    const version = this.versionOn(id, day);
+    const refs = new Set();
+    const walk = (node) => {
+      if (node === null || typeof node !== 'object') return;
+      if (Array.isArray(node)) { node.forEach(walk); return; }
+      for (const [key, child] of Object.entries(node)) {
+        if ((key === 'ref' || key === 'table' || key === 'addl') && typeof child === 'string') refs.add(child);
+        else walk(child);
+      }
+    };
+    walk(version.logic);
+    return [...refs].reduce((latest, ref) => {
+      const from = this.inForceFrom(ref, day, [...stack, id]);
+      return from > latest ? from : latest;
+    }, version.effective.from);
+  }
+
   /** What a visitor sees for a rule: its id and title, the version's start date, and each source with its link. */
   explain(id, day) {
     const rule = this.rule(id);
@@ -138,6 +158,7 @@ export class RuleBook {
       title: rule.title,
       statement: rule.statement ?? null,
       versionFrom: version.effective.from,
+      inForceFrom: this.inForceFrom(id, day),
       evidenceTier: version.evidence?.tier ?? null,
       sources: (version.legal_basis ?? []).filter((basis) => basis.url).map((basis) => ({ label: basis.citation, url: basis.url, detail: null })),
     };

@@ -16,6 +16,7 @@ export interface Household {
   snapHouseholdSize?: number;
 }
 export interface Source { label: string; url: string; detail: string | null }
+/** versionFrom: the latest start day among the line's rule and the rules it reads, so a line shows when its figures took effect. */
 export interface LineRule { id: string; title: string; versionFrom: string }
 export interface Line { label: string; cents: number; sources: Source[]; entered?: boolean; rule?: LineRule }
 export interface TaxReturn {

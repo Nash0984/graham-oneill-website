@@ -136,7 +136,7 @@ function ruleLine(key) {
   const sources = explained.sources
     .filter((source) => !seen.has(`${source.label}|${source.url}`) && seen.add(`${source.label}|${source.url}`))
     .map((source) => ({ label: source.label, url: source.url, detail: null }));
-  return { rule: { id: explained.id, title: explained.title, versionFrom: explained.versionFrom }, sources };
+  return { rule: { id: explained.id, title: explained.title, versionFrom: explained.inForceFrom }, sources };
 }
 
 /** The federal return for W-2 wages, line by line, each line with the shared rule it reads and that rule's sources. */
@@ -219,7 +219,7 @@ const SNAP_OUTCOMES = {
 /** A SNAP line's rule: its id, title and the day its version starts. */
 function snapRule(id) {
   const explained = SNAP_RULE_BOOK.explain(id, SNAP_RULES_DAY);
-  return { id: explained.id, title: explained.title, versionFrom: explained.versionFrom };
+  return { id: explained.id, title: explained.title, versionFrom: explained.inForceFrom };
 }
 
 /** A SNAP screen on the same pay, a month at a time. The refund is left out, as 26 U.S.C. 6409 requires. */

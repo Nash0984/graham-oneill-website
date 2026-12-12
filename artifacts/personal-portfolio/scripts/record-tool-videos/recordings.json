@@ -2,7 +2,7 @@
   "note": "Written by pnpm run videos:record. recordedFrom is the commit the video was recorded from.",
   "videos": {
     "tax-credits-and-benefits-screening": {
-      "recordedFrom": "49e04ff0f630b5160b68494858f57cb2563f29c9",
+      "recordedFrom": "15e30b853fc378ad56ef43ba391d80e2e14977fc",
       "recordedOn": "2026-12-12",
       "files": {
         "artifacts/personal-portfolio/scripts/record-tool-videos/recording.mjs": "9cfa106f3088cf7bee9dabd366ad8402a5a3b1c07463b3416e26f8241ce0c606",
@@ -18,9 +18,9 @@
         "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening-household.tsx": "0cd3518a62152bcfbbf7708d46026d5c62f2d1241b9ce5363c35a0cce4f20a45",
         "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening-questions.d.ts": "7d3f79fc6afedf9659aa9dfbe605e187814f3c2fd8e4c8b82cfe3f4ee6ff594c",
         "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening-questions.js": "d08ae5191a292b348d738f608186080c557aab9ee7e4f314646aba768dca6975",
-        "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening-results.tsx": "19f4af3b0ff154c07f5091f4df56e1ab131a2bf307827d2ce22ea7739a09b9ef",
+        "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening-results.tsx": "54debe44cfefcbdcc85aa8adf36cfc838be6819766379978d91c5f3a88eb5b7d",
         "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening.css": "68f866196555317942c66798e35ba5b34f639295da2623400c8aaaa663add597",
-        "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening.tsx": "db0a77757d8e4b2c3e47cfaffdfef37337f89d53555a08735afd91d1ce8d822b",
+        "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening.tsx": "e5e07d8210f8a44c1a6d62975a15979fa885e714944026d54162deb0baf10ae2",
         "artifacts/personal-portfolio/src/pages/tools.css": "28673eb8e3f2e0b64e2eb547166f89be9bb2acb5587a9c62f86520b48bbcb520",
         "artifacts/personal-portfolio/src/pages/tools.tsx": "17d0815ab976bcbb5bb5cde985911723e98ef76658e3bb9590f1489f20fbe558",
         "artifacts/personal-portfolio/src/tools/rules-engine/browser-crypto.js": "01029e325d056fb2a0795b87731a63ad06bcb70c6311db1ea188eb6d8301585c",
@@ -181,8 +181,8 @@
         "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/jurisdictions.js": "eec3fbe6d2967d774dcc904b265e3640f306b602e166747e0277cbfedce8a473",
         "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/medicaid-and-chip.d.ts": "16624994f5f5af92130dd3e9c5f45a0f2dd6af0dd57c8783f23e0d7b339c6809",
         "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/medicaid-and-chip.js": "48a6f72e9dcd3191777f817c325b477af6fed89ecaf85696ca8b33472d3c4eea",
-        "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/run-screening.d.ts": "7e2cc84c3fa6782ae03b61d0d032e55e408da6368f13f0fe2b755ff1a355abeb",
-        "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/run-screening.js": "1683c54b55e13c78eee196592e118ab15b3c67ec17df81d15616f0f3485d075a",
+        "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/run-screening.d.ts": "00848c3e23b995079f8746e773bb9c070be90a69c5287becdb7c0931da728ce4",
+        "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/run-screening.js": "95e7d07e75a2d538b39f59a39362c1603577d6169051e878e057d5d0677b5a6b",
         "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/sample-family.js": "6f8d56ec974e079afee89c5cb489a5ca170bb82d49c8b23a4d3d808cb916aafe",
         "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/snap-sources.json": "9ef6790a3ad84d0b29cc22bfcbdb3a8c4b551075e791f4d7439ff566a8d97485"
       }
