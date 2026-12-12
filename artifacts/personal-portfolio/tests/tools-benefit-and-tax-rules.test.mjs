@@ -65,7 +65,9 @@ function unanswered(fileRules, available) {
 
 const ENGINE_FILES = ['run-rule.js', 'run-rule.d.ts'];
 // With the rules clone beside this one (a working session), the copied engine must match it byte for byte, and the
-// clone must be at the commit release.json names. Without it (CI), only the SHA-256 release.json records is checked.
+// clone must be at the commit release.json names (its local merge, when the copy joins open pull requests). Without it
+// (CI), only the SHA-256 release.json records is checked.
+const copiedFrom = release.localMerge ?? release.commit;
 test(hasRulesClone
   ? 'the engine matches the rules clone byte for byte, and the clone is at the commit release.json names'
   : 'the engine matches the SHA-256 release.json records (no rules clone beside this repository, so no byte comparison)', () => {
@@ -74,7 +76,7 @@ test(hasRulesClone
     assert.equal(crypto.createHash('sha256').update(copied).digest('hex'), release.engineSha256[`engine/${name}`], `${name} differs from the engine release.json records`);
   }
   if (!hasRulesClone) return;
-  assert.equal(cloneCommit(), release.commit, `the rules clone at ${rulesClone} is not at the commit release.json names: check out ${release.commit} there, or copy the rules again`);
+  assert.equal(cloneCommit(), copiedFrom, `the rules clone at ${rulesClone} is not at the commit release.json names: check out ${copiedFrom} there, or copy the rules again`);
   for (const name of ENGINE_FILES) {
     assert.deepEqual(fs.readFileSync(path.join(folder, name)), fs.readFileSync(path.join(rulesClone, 'engine', name)), `${name} differs from the rules clone's engine`);
   }
@@ -86,11 +88,24 @@ test('the site keeps no evaluator of its own', () => {
   assert.doesNotMatch(fs.readFileSync(path.join(folder, 'rule-book.js'), 'utf8'), /\bclass\b|function /u, 'rule-book.js only builds the book; the engine evaluates');
 });
 
-test('release.json names the branch its commit heads, and says when that branch is not main', () => {
+test('release.json names a commit on GitHub, and each open pull request a local merge joins', () => {
   assert.match(release.branch, /^(main|claude\/[a-z0-9.-]+)$/u);
-  assert.equal(release.pullRequestHeads, undefined, 'a copy comes from one public commit, never a local merge');
-  if (release.branch === 'main') assert.equal(release.note, undefined);
-  else assert.match(release.note, /open pull request branch not yet on main/u);
+  if (release.localMerge === undefined) {
+    assert.equal(release.pullRequestHeads, undefined);
+    if (release.branch === 'main') assert.equal(release.note, undefined);
+    else assert.match(release.note, /open pull request branch not yet on main/u);
+    return;
+  }
+  // A local merge joins main's tip on GitHub with the heads of open pull requests, each named by branch and commit.
+  assert.equal(release.branch, 'main');
+  assert.match(release.localMerge, /^[0-9a-f]{40}$/u);
+  assert.ok(release.pullRequestHeads.length > 0);
+  for (const head of release.pullRequestHeads) {
+    assert.match(head.branch, /^claude\/[a-z0-9.-]+$/u);
+    assert.match(head.commit, /^[0-9a-f]{40}$/u);
+    assert.ok(release.note.includes(`${head.branch} (${head.commit.slice(0, 7)})`), `the note names ${head.branch}`);
+  }
+  assert.match(release.note, /not on main yet: copy again from main once they merge/u);
 });
 
 test('the engine reads only active versions: a rule that is only a draft decides nothing', () => {
