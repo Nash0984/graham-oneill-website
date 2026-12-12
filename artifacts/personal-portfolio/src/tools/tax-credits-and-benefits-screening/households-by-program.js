@@ -16,6 +16,18 @@ export const CHILD_RELATIONSHIPS = new Set(['child', 'descendant', 'sibling', 's
  * asks only whether there was any, not how much, so an answer that wages alone would pass cannot be told.
  */
 export const OTHER_INCOME_NOT_ADDED = 'Someone in the household had income other than wages, which this screen does not add up.';
+/** Days from the day a pregnancy ends to the last of the 60 days of the postpartum period, which begins that day (42 CFR 435.4). */
+const POSTPARTUM_DAYS_AFTER_END = 59;
+/**
+ * The first day a pregnancy can have ended for the 60-day postpartum period to reach the month the rules are read
+ * in: the period runs to the last day of the month its 60th day falls in, so it reaches that month when the 60th day
+ * is on or after the month's first day. Medicaid and CHIP read it.
+ */
+export const POSTPARTUM_PERIOD_FROM = (() => {
+  const [year, month] = BENEFIT_RULES_DAY.split('-').map(Number);
+  return new Date(Date.UTC(year, month - 1, 1 - POSTPARTUM_DAYS_AFTER_END)).toISOString().slice(0, 10);
+})();
+export const POSTPARTUM_PERIOD_FROM_WORDS = new Date(`${POSTPARTUM_PERIOD_FROM}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
 
 
 const explain = (id) => RULE_BOOK.explain(id, BENEFIT_RULES_DAY);
@@ -24,8 +36,11 @@ const value = (id, facts) => RULE_BOOK.value(id, facts, BENEFIT_RULES_DAY);
 /** Each person in the household, the filer and a spouse first, with what the program rules need to know. */
 export function membersOf(input, evaluation) {
   const married = input.maritalStatus === 'married';
-  // Breastfeeding is asked for WIC; a pregnancy that ended in the last 6 months for WIC, Medicaid and CHIP.
-  const afterBirth = (who) => ({ breastfeeding: Boolean(who.breastfeeding), postpartum: Boolean(who.postpartum) });
+  // Breastfeeding is asked for WIC; a pregnancy that ended in the last 6 months for WIC, Medicaid and CHIP, and whether it
+  // ended on or after POSTPARTUM_PERIOD_FROM for Medicaid and CHIP.
+  const afterBirth = (who) => ({
+    breastfeeding: Boolean(who.breastfeeding), postpartum: Boolean(who.postpartum), inPostpartumPeriod: Boolean(who.postpartum && who.inPostpartumPeriod),
+  });
   const members = [{ key: 'filer', label: 'The filer', age: input.taxpayer.age, relation: 'self', livesHere: true, student: false,
     pregnant: Boolean(input.taxpayer.pregnant), ...afterBirth(input.taxpayer), claimedByFiler: false, buysFood: true, citizenOrResident: true }];
   if (married && input.spouse) {

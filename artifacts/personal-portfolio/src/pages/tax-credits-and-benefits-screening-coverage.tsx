@@ -48,9 +48,10 @@ export default function HealthCoverage({ roster, who, jurisdiction, wagesCents, 
           Each person's Medicaid household follows the tax return: the taxpayer, a spouse and the children they claim. Their 2026 wages
           divided by 12 stand in for current monthly income when Part III says no one had other income. The limits are {coverage.jurisdiction.name}'s from CMS's table as of
           December 1, 2023, the newest CMS publishes, with the 2026 poverty guidelines. The highest limit a person could use adds
-          5 percent of the poverty guideline. A pregnancy that ended in the last 6 months counts as the period after birth, when
-          pregnant women's limits still apply. The screen does not ask about Medicare, the children's other coverage or
-          immigration status; the agency checks those.
+          5 percent of the poverty guideline. Pregnant women's limits apply for 60 days after a pregnancy ends, to the end of that
+          month, and for 12 months where the jurisdiction chose 12 and the person had Medicaid or CHIP while pregnant, which the
+          screen does not ask. CHIP is for children and pregnant women whose income is over the Medicaid limits. The screen does
+          not ask about Medicare, the children's other coverage or immigration status; the agency checks those.
         </p>
         {coverage.people.map((person) => (
           <table className="usa-table usa-table--compact screener-coverage-table" key={person.key}>
@@ -62,7 +63,7 @@ export default function HealthCoverage({ roster, who, jurisdiction, wagesCents, 
               <tr><th scope="row">Poverty guideline for the family, a year</th><td>{money(person.guidelineCents)}</td></tr>
               {person.groups.map((group) => (
                 <tr key={group.id}>
-                  <th scope="row">{group.program === 'chip' ? 'CHIP' : 'Medicaid'}: {group.label}, {group.standard}%{group.disregard ? ` plus ${group.disregard}` : ''}</th>
+                  <th scope="row">{group.program === 'chip' ? 'CHIP' : 'Medicaid'}: {group.label}, {group.standard}%{group.disregard ? ` plus ${group.disregard}` : ''}{group.fitsKnown ? '' : ', if this group applies'}</th>
                   <td>{money(group.limitMonthlyCents)} a month, {group.pass ? 'income is under it' : person.monthlyIncomeCents === null ? 'income not known' : 'income is over it'}</td>
                 </tr>
               ))}

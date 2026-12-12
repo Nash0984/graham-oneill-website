@@ -12,6 +12,8 @@ export interface GroupTest {
   rule: string;
   label: string;
   standard: number;
+  /** False when the person may fit the group: it turns on a fact the screen does not ask, such as coverage while pregnant. */
+  fitsKnown: boolean;
   disregard: number;
   limitMonthlyCents: number;
   pass: boolean;

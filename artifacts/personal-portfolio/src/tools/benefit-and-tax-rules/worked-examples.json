@@ -1,24 +1,26 @@
 {
  "chip.coverage-group.children.fits": [
   {
-   "name": "A newborn in Pennsylvania",
+   "name": "A newborn in Pennsylvania not eligible for Medicaid",
    "on": "2026-12-31",
    "facts": {
     "age": 0,
     "chip_children_from_age": 0,
     "chip_children_under_age": 19,
-    "jurisdiction_covers_group": true
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_children": true
    },
    "expect": true
   },
   {
-   "name": "An 18-year-old in Pennsylvania",
+   "name": "An 18-year-old in Pennsylvania not eligible for Medicaid",
    "on": "2026-12-31",
    "facts": {
     "age": 18,
     "chip_children_from_age": 0,
     "chip_children_under_age": 19,
-    "jurisdiction_covers_group": true
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_children": true
    },
    "expect": true
   },
@@ -29,9 +31,34 @@
     "age": 19,
     "chip_children_from_age": 0,
     "chip_children_under_age": 19,
-    "jurisdiction_covers_group": true
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_children": true
    },
    "expect": false
+  },
+  {
+   "name": "A 5-year-old in Pennsylvania whose income is at or under the Medicaid standard for children 1 to 5",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 5,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 19,
+    "x_found_eligible_or_potentially_eligible_for_medicaid": true,
+    "jurisdiction_covers_chip_children": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 5-year-old in Pennsylvania whose income is above the Medicaid standard for children 1 to 5",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 5,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 19,
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_children": true
+   },
+   "expect": true
   },
   {
    "name": "A newborn in Florida, where CHIP starts at age 1",
@@ -40,7 +67,8 @@
     "age": 0,
     "chip_children_from_age": 1,
     "chip_children_under_age": 19,
-    "jurisdiction_covers_group": true
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_children": true
    },
    "expect": false
   },
@@ -51,31 +79,46 @@
     "age": 1,
     "chip_children_from_age": 1,
     "chip_children_under_age": 19,
-    "jurisdiction_covers_group": true
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_children": true
    },
    "expect": true
   },
   {
-   "name": "A 1-year-old in California, where the CHIP standard in the table covers children under 2",
+   "name": "A 1-year-old in California, where the CHIP standard covers children under 2 statewide",
    "on": "2026-12-31",
    "facts": {
     "age": 1,
     "chip_children_from_age": 0,
     "chip_children_under_age": 2,
-    "jurisdiction_covers_group": true
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_children": true
    },
    "expect": true
   },
   {
-   "name": "A 2-year-old in California",
+   "name": "A 10-year-old in California outside the three counties, where the app passes the statewide ending age of 2",
    "on": "2026-12-31",
    "facts": {
-    "age": 2,
+    "age": 10,
     "chip_children_from_age": 0,
     "chip_children_under_age": 2,
-    "jurisdiction_covers_group": true
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_children": true
    },
    "expect": false
+  },
+  {
+   "name": "A 10-year-old in one of the three California counties where CHIP covers children up to age 19, where the app passes 19",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 10,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 19,
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_children": true
+   },
+   "expect": true
   },
   {
    "name": "A 5-year-old in Minnesota, which has no separate CHIP standard for children",
@@ -84,7 +127,8 @@
     "age": 5,
     "chip_children_from_age": 0,
     "chip_children_under_age": 19,
-    "jurisdiction_covers_group": false
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_children": false
    },
    "expect": false
   },
@@ -95,7 +139,8 @@
     "age": 19,
     "chip_children_from_age": 0,
     "chip_children_under_age": 20,
-    "jurisdiction_covers_group": true
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_children": true
    },
    "expect": false
   }
@@ -107,7 +152,11 @@
    "facts": {
     "x_is_pregnant": true,
     "x_is_in_postpartum_period": false,
-    "jurisdiction_covers_group": true
+    "x_is_in_12_month_postpartum_period": false,
+    "x_was_eligible_for_and_received_chip_while_pregnant": false,
+    "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_pregnant_women": true
    },
    "expect": true
   },
@@ -117,7 +166,11 @@
    "facts": {
     "x_is_pregnant": false,
     "x_is_in_postpartum_period": true,
-    "jurisdiction_covers_group": true
+    "x_is_in_12_month_postpartum_period": true,
+    "x_was_eligible_for_and_received_chip_while_pregnant": false,
+    "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_pregnant_women": true
    },
    "expect": true
   },
@@ -127,7 +180,67 @@
    "facts": {
     "x_is_pregnant": false,
     "x_is_in_postpartum_period": false,
-    "jurisdiction_covers_group": true
+    "x_is_in_12_month_postpartum_period": false,
+    "x_was_eligible_for_and_received_chip_while_pregnant": false,
+    "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_pregnant_women": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A pregnant woman in Virginia found eligible for Medicaid",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": true,
+    "x_is_in_postpartum_period": false,
+    "x_is_in_12_month_postpartum_period": false,
+    "x_was_eligible_for_and_received_chip_while_pregnant": false,
+    "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+    "x_found_eligible_or_potentially_eligible_for_medicaid": true,
+    "jurisdiction_covers_chip_pregnant_women": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A woman 5 months after giving birth who had CHIP while pregnant, where the jurisdiction elected 12 months",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "x_is_in_12_month_postpartum_period": true,
+    "x_was_eligible_for_and_received_chip_while_pregnant": true,
+    "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_pregnant_women": true
+   },
+   "expect": true
+  },
+  {
+   "name": "The same woman where the jurisdiction did not elect 12 months",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "x_is_in_12_month_postpartum_period": true,
+    "x_was_eligible_for_and_received_chip_while_pregnant": true,
+    "jurisdiction_elected_chip_12_month_postpartum_coverage": false,
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_pregnant_women": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A woman 5 months after giving birth who did not have CHIP while pregnant",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "x_is_in_12_month_postpartum_period": true,
+    "x_was_eligible_for_and_received_chip_while_pregnant": false,
+    "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_pregnant_women": true
    },
    "expect": false
   },
@@ -137,7 +250,11 @@
    "facts": {
     "x_is_pregnant": true,
     "x_is_in_postpartum_period": false,
-    "jurisdiction_covers_group": false
+    "x_is_in_12_month_postpartum_period": false,
+    "x_was_eligible_for_and_received_chip_while_pregnant": false,
+    "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_pregnant_women": false
    },
    "expect": false
   }
@@ -1830,9 +1947,10 @@
     "x_is_pregnant": false,
     "x_is_in_postpartum_period": false,
     "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_eligible_for_mandatory_medicaid_group": false,
     "x_enrolled_in_mandatory_medicaid_group": false,
     "x_is_caretaker_of_child_without_coverage": false,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_adult_group": true
    },
    "expect": true
   },
@@ -1844,9 +1962,10 @@
     "x_is_pregnant": false,
     "x_is_in_postpartum_period": false,
     "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_eligible_for_mandatory_medicaid_group": false,
     "x_enrolled_in_mandatory_medicaid_group": false,
     "x_is_caretaker_of_child_without_coverage": false,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_adult_group": true
    },
    "expect": true
   },
@@ -1858,9 +1977,10 @@
     "x_is_pregnant": false,
     "x_is_in_postpartum_period": false,
     "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_eligible_for_mandatory_medicaid_group": false,
     "x_enrolled_in_mandatory_medicaid_group": false,
     "x_is_caretaker_of_child_without_coverage": false,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_adult_group": true
    },
    "expect": false
   },
@@ -1872,9 +1992,10 @@
     "x_is_pregnant": false,
     "x_is_in_postpartum_period": false,
     "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_eligible_for_mandatory_medicaid_group": false,
     "x_enrolled_in_mandatory_medicaid_group": false,
     "x_is_caretaker_of_child_without_coverage": false,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_adult_group": true
    },
    "expect": false
   },
@@ -1886,9 +2007,10 @@
     "x_is_pregnant": false,
     "x_is_in_postpartum_period": false,
     "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_eligible_for_mandatory_medicaid_group": false,
     "x_enrolled_in_mandatory_medicaid_group": false,
     "x_is_caretaker_of_child_without_coverage": false,
-    "jurisdiction_covers_group": false
+    "jurisdiction_covers_medicaid_adult_group": false
    },
    "expect": false
   },
@@ -1900,9 +2022,10 @@
     "x_is_pregnant": true,
     "x_is_in_postpartum_period": false,
     "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_eligible_for_mandatory_medicaid_group": false,
     "x_enrolled_in_mandatory_medicaid_group": false,
     "x_is_caretaker_of_child_without_coverage": false,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_adult_group": true
    },
    "expect": false
   },
@@ -1914,9 +2037,40 @@
     "x_is_pregnant": false,
     "x_is_in_postpartum_period": true,
     "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_eligible_for_mandatory_medicaid_group": false,
     "x_enrolled_in_mandatory_medicaid_group": false,
     "x_is_caretaker_of_child_without_coverage": false,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_adult_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 30-year-old in Pennsylvania 5 months after giving birth, past the 60-day postpartum period, with no Medicaid",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 30,
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_eligible_for_mandatory_medicaid_group": false,
+    "x_enrolled_in_mandatory_medicaid_group": false,
+    "x_is_caretaker_of_child_without_coverage": false,
+    "jurisdiction_covers_medicaid_adult_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A 30-year-old in Pennsylvania 5 months after giving birth, eligible for and enrolled in the pregnant women group through the 12-month postpartum period",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 30,
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_eligible_for_mandatory_medicaid_group": true,
+    "x_enrolled_in_mandatory_medicaid_group": true,
+    "x_is_caretaker_of_child_without_coverage": false,
+    "jurisdiction_covers_medicaid_adult_group": true
    },
    "expect": false
   },
@@ -1928,25 +2082,57 @@
     "x_is_pregnant": false,
     "x_is_in_postpartum_period": false,
     "x_entitled_to_or_enrolled_in_medicare": true,
+    "x_eligible_for_mandatory_medicaid_group": false,
     "x_enrolled_in_mandatory_medicaid_group": false,
     "x_is_caretaker_of_child_without_coverage": false,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_adult_group": true
    },
    "expect": false
   },
   {
-   "name": "A 40-year-old in Pennsylvania already enrolled in the parents group",
+   "name": "A 40-year-old in Pennsylvania eligible for and enrolled in the parents group",
    "on": "2026-12-31",
    "facts": {
     "age": 40,
     "x_is_pregnant": false,
     "x_is_in_postpartum_period": false,
     "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_eligible_for_mandatory_medicaid_group": true,
     "x_enrolled_in_mandatory_medicaid_group": true,
     "x_is_caretaker_of_child_without_coverage": false,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_adult_group": true
    },
    "expect": false
+  },
+  {
+   "name": "A 40-year-old parent in Pennsylvania still enrolled in the parents group whose income now exceeds the parents standard",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 40,
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_eligible_for_mandatory_medicaid_group": false,
+    "x_enrolled_in_mandatory_medicaid_group": true,
+    "x_is_caretaker_of_child_without_coverage": false,
+    "jurisdiction_covers_medicaid_adult_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A 40-year-old parent in Pennsylvania eligible for the parents group but not enrolled in it",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 40,
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_eligible_for_mandatory_medicaid_group": true,
+    "x_enrolled_in_mandatory_medicaid_group": false,
+    "x_is_caretaker_of_child_without_coverage": false,
+    "jurisdiction_covers_medicaid_adult_group": true
+   },
+   "expect": true
   },
   {
    "name": "A 35-year-old parent in Pennsylvania whose 7-year-old has no coverage",
@@ -1956,9 +2142,10 @@
     "x_is_pregnant": false,
     "x_is_in_postpartum_period": false,
     "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_eligible_for_mandatory_medicaid_group": false,
     "x_enrolled_in_mandatory_medicaid_group": false,
     "x_is_caretaker_of_child_without_coverage": true,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_adult_group": true
    },
    "expect": false
   }
@@ -1970,7 +2157,7 @@
    "facts": {
     "age": 1,
     "medicaid_infants_under_age": 1,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_children_1_to_5": true
    },
    "expect": true
   },
@@ -1980,7 +2167,7 @@
    "facts": {
     "age": 5,
     "medicaid_infants_under_age": 1,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_children_1_to_5": true
    },
    "expect": true
   },
@@ -1990,7 +2177,7 @@
    "facts": {
     "age": 6,
     "medicaid_infants_under_age": 1,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_children_1_to_5": true
    },
    "expect": false
   },
@@ -2000,7 +2187,7 @@
    "facts": {
     "age": 0,
     "medicaid_infants_under_age": 1,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_children_1_to_5": true
    },
    "expect": false
   },
@@ -2010,7 +2197,7 @@
    "facts": {
     "age": 1,
     "medicaid_infants_under_age": 2,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_children_1_to_5": true
    },
    "expect": false
   },
@@ -2020,7 +2207,7 @@
    "facts": {
     "age": 2,
     "medicaid_infants_under_age": 2,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_children_1_to_5": true
    },
    "expect": true
   },
@@ -2030,7 +2217,7 @@
    "facts": {
     "age": 3,
     "medicaid_infants_under_age": 1,
-    "jurisdiction_covers_group": false
+    "jurisdiction_covers_medicaid_children_1_to_5": false
    },
    "expect": false
   }
@@ -2041,7 +2228,7 @@
    "on": "2026-12-31",
    "facts": {
     "age": 6,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_children_6_to_18": true
    },
    "expect": true
   },
@@ -2050,7 +2237,7 @@
    "on": "2026-12-31",
    "facts": {
     "age": 18,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_children_6_to_18": true
    },
    "expect": true
   },
@@ -2059,7 +2246,7 @@
    "on": "2026-12-31",
    "facts": {
     "age": 19,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_children_6_to_18": true
    },
    "expect": false
   },
@@ -2068,7 +2255,7 @@
    "on": "2026-12-31",
    "facts": {
     "age": 5,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_children_6_to_18": true
    },
    "expect": false
   },
@@ -2077,7 +2264,7 @@
    "on": "2026-12-31",
    "facts": {
     "age": 12,
-    "jurisdiction_covers_group": false
+    "jurisdiction_covers_medicaid_children_6_to_18": false
    },
    "expect": false
   }
@@ -2089,7 +2276,7 @@
    "facts": {
     "age": 0,
     "medicaid_infants_under_age": 1,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_infants_under_1": true
    },
    "expect": true
   },
@@ -2099,7 +2286,7 @@
    "facts": {
     "age": 1,
     "medicaid_infants_under_age": 1,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_infants_under_1": true
    },
    "expect": false
   },
@@ -2109,7 +2296,7 @@
    "facts": {
     "age": 1,
     "medicaid_infants_under_age": 2,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_infants_under_1": true
    },
    "expect": true
   },
@@ -2119,7 +2306,7 @@
    "facts": {
     "age": 2,
     "medicaid_infants_under_age": 2,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_infants_under_1": true
    },
    "expect": false
   },
@@ -2129,7 +2316,7 @@
    "facts": {
     "age": 0,
     "medicaid_infants_under_age": 1,
-    "jurisdiction_covers_group": false
+    "jurisdiction_covers_medicaid_infants_under_1": false
    },
    "expect": false
   }
@@ -2139,7 +2326,7 @@
    "name": "A father in Pennsylvania living with his 4-year-old",
    "on": "2026-12-31",
    "facts": {
-    "jurisdiction_covers_group": true,
+    "jurisdiction_covers_medicaid_parents_and_caretaker_relatives": true,
     "x_lives_with_spouse_who_is_caretaker_relative": false,
     "x_is_listed_relative_of_child": true,
     "x_qualifies_as_caretaker_under_jurisdiction_option": false,
@@ -2158,7 +2345,7 @@
    "name": "A mother in Texas living with her 9-year-old, where the standard is 12%",
    "on": "2026-12-31",
    "facts": {
-    "jurisdiction_covers_group": true,
+    "jurisdiction_covers_medicaid_parents_and_caretaker_relatives": true,
     "x_lives_with_spouse_who_is_caretaker_relative": false,
     "x_is_listed_relative_of_child": true,
     "x_qualifies_as_caretaker_under_jurisdiction_option": false,
@@ -2177,7 +2364,7 @@
    "name": "The husband of a grandmother raising her grandchild, who does not take primary responsibility for the child's care",
    "on": "2026-12-31",
    "facts": {
-    "jurisdiction_covers_group": true,
+    "jurisdiction_covers_medicaid_parents_and_caretaker_relatives": true,
     "x_lives_with_spouse_who_is_caretaker_relative": true,
     "x_is_listed_relative_of_child": true,
     "x_qualifies_as_caretaker_under_jurisdiction_option": false,
@@ -2193,10 +2380,29 @@
    "expect": true
   },
   {
+   "name": "The spouse of a caretaker relative, with no facts given about the child",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_covers_medicaid_parents_and_caretaker_relatives": true,
+    "x_lives_with_spouse_who_is_caretaker_relative": true,
+    "x_is_listed_relative_of_child": true,
+    "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+    "child_lives_with_x": true,
+    "x_has_primary_responsibility_for_child_care": true,
+    "child_age": 4,
+    "child_is_full_time_secondary_student": false,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": true
+  },
+  {
    "name": "An adult in Pennsylvania with no child at home",
    "on": "2026-12-31",
    "facts": {
-    "jurisdiction_covers_group": true,
+    "jurisdiction_covers_medicaid_parents_and_caretaker_relatives": true,
     "x_lives_with_spouse_who_is_caretaker_relative": false,
     "x_is_listed_relative_of_child": false,
     "x_qualifies_as_caretaker_under_jurisdiction_option": false,
@@ -2215,7 +2421,7 @@
    "name": "A parent in Pennsylvania living with an 18-year-old high school student finishing before 19",
    "on": "2026-12-31",
    "facts": {
-    "jurisdiction_covers_group": true,
+    "jurisdiction_covers_medicaid_parents_and_caretaker_relatives": true,
     "x_lives_with_spouse_who_is_caretaker_relative": false,
     "x_is_listed_relative_of_child": true,
     "x_qualifies_as_caretaker_under_jurisdiction_option": false,
@@ -2234,7 +2440,7 @@
    "name": "A parent in Pennsylvania living only with a 19-year-old",
    "on": "2026-12-31",
    "facts": {
-    "jurisdiction_covers_group": true,
+    "jurisdiction_covers_medicaid_parents_and_caretaker_relatives": true,
     "x_lives_with_spouse_who_is_caretaker_relative": false,
     "x_is_listed_relative_of_child": true,
     "x_qualifies_as_caretaker_under_jurisdiction_option": false,
@@ -2253,7 +2459,7 @@
    "name": "A parent where the record gives no standard for the group",
    "on": "2026-12-31",
    "facts": {
-    "jurisdiction_covers_group": false,
+    "jurisdiction_covers_medicaid_parents_and_caretaker_relatives": false,
     "x_lives_with_spouse_who_is_caretaker_relative": false,
     "x_is_listed_relative_of_child": true,
     "x_qualifies_as_caretaker_under_jurisdiction_option": false,
@@ -2276,7 +2482,10 @@
    "facts": {
     "x_is_pregnant": true,
     "x_is_in_postpartum_period": false,
-    "jurisdiction_covers_group": true
+    "x_is_in_12_month_postpartum_period": false,
+    "x_was_eligible_for_and_received_medicaid_while_pregnant": false,
+    "jurisdiction_elected_medicaid_12_month_postpartum_coverage": true,
+    "jurisdiction_covers_medicaid_pregnant_women": true
    },
    "expect": true
   },
@@ -2286,7 +2495,10 @@
    "facts": {
     "x_is_pregnant": false,
     "x_is_in_postpartum_period": true,
-    "jurisdiction_covers_group": true
+    "x_is_in_12_month_postpartum_period": true,
+    "x_was_eligible_for_and_received_medicaid_while_pregnant": false,
+    "jurisdiction_elected_medicaid_12_month_postpartum_coverage": true,
+    "jurisdiction_covers_medicaid_pregnant_women": true
    },
    "expect": true
   },
@@ -2296,7 +2508,62 @@
    "facts": {
     "x_is_pregnant": false,
     "x_is_in_postpartum_period": false,
-    "jurisdiction_covers_group": true
+    "x_is_in_12_month_postpartum_period": false,
+    "x_was_eligible_for_and_received_medicaid_while_pregnant": false,
+    "jurisdiction_elected_medicaid_12_month_postpartum_coverage": true,
+    "jurisdiction_covers_medicaid_pregnant_women": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A woman 5 months after giving birth who had Medicaid while pregnant, where the jurisdiction elected 12 months",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "x_is_in_12_month_postpartum_period": true,
+    "x_was_eligible_for_and_received_medicaid_while_pregnant": true,
+    "jurisdiction_elected_medicaid_12_month_postpartum_coverage": true,
+    "jurisdiction_covers_medicaid_pregnant_women": true
+   },
+   "expect": true
+  },
+  {
+   "name": "The same woman where the jurisdiction did not elect 12 months",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "x_is_in_12_month_postpartum_period": true,
+    "x_was_eligible_for_and_received_medicaid_while_pregnant": true,
+    "jurisdiction_elected_medicaid_12_month_postpartum_coverage": false,
+    "jurisdiction_covers_medicaid_pregnant_women": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A woman 5 months after giving birth who did not have Medicaid while pregnant, where the jurisdiction elected 12 months",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "x_is_in_12_month_postpartum_period": true,
+    "x_was_eligible_for_and_received_medicaid_while_pregnant": false,
+    "jurisdiction_elected_medicaid_12_month_postpartum_coverage": true,
+    "jurisdiction_covers_medicaid_pregnant_women": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A woman 13 months after giving birth who had Medicaid while pregnant",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "x_is_in_12_month_postpartum_period": false,
+    "x_was_eligible_for_and_received_medicaid_while_pregnant": true,
+    "jurisdiction_elected_medicaid_12_month_postpartum_coverage": true,
+    "jurisdiction_covers_medicaid_pregnant_women": true
    },
    "expect": false
   },
@@ -2306,7 +2573,10 @@
    "facts": {
     "x_is_pregnant": true,
     "x_is_in_postpartum_period": false,
-    "jurisdiction_covers_group": false
+    "x_is_in_12_month_postpartum_period": false,
+    "x_was_eligible_for_and_received_medicaid_while_pregnant": false,
+    "jurisdiction_elected_medicaid_12_month_postpartum_coverage": true,
+    "jurisdiction_covers_medicaid_pregnant_women": false
    },
    "expect": false
   }
@@ -2317,7 +2587,7 @@
    "on": "2026-12-31",
    "facts": {
     "age": 19,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_young_adults_19_and_20": true
    },
    "expect": true
   },
@@ -2326,7 +2596,7 @@
    "on": "2026-12-31",
    "facts": {
     "age": 20,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_young_adults_19_and_20": true
    },
    "expect": true
   },
@@ -2335,7 +2605,7 @@
    "on": "2026-12-31",
    "facts": {
     "age": 21,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_young_adults_19_and_20": true
    },
    "expect": false
   },
@@ -2344,16 +2614,25 @@
    "on": "2026-12-31",
    "facts": {
     "age": 18,
-    "jurisdiction_covers_group": true
+    "jurisdiction_covers_medicaid_young_adults_19_and_20": true
    },
    "expect": false
+  },
+  {
+   "name": "A 20-year-old in Minnesota, whose Eligibility Policy Manual gives children 19 and 20 a 133% standard",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 20,
+    "jurisdiction_covers_medicaid_young_adults_19_and_20": true
+   },
+   "expect": true
   },
   {
    "name": "A 19-year-old in Pennsylvania, whose record gives no standard for the group",
    "on": "2026-12-31",
    "facts": {
     "age": 19,
-    "jurisdiction_covers_group": false
+    "jurisdiction_covers_medicaid_young_adults_19_and_20": false
    },
    "expect": false
   }
