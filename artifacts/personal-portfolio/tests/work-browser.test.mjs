@@ -437,8 +437,10 @@ test('Back to top shows after a screen of scrolling and returns to the page head
   try {
     await page.goto(`${baseURL}/tools`);
     const back = page.getByTestId('link-back-to-top');
-    // goto resolves before the lazy page is drawn. Until the link exists the page is one loading screen tall, a scroll
-    // clamps near the top, and no later scroll event comes, so the link would never show.
+    // goto resolves at the load event, and React may not have drawn the page yet. Until the page's own content is in, the
+    // page is short, a scroll clamps near the top, and no later scroll event comes, so the link would never show. The link
+    // belongs to the layout, so it cannot stand in for the content: wait for the page's heading, then for the link.
+    await page.getByRole('heading', { level: 1, name: 'Tools' }).waitFor();
     await back.waitFor({ state: 'attached' });
     assert.equal(await back.isVisible(), false, 'hidden at the top of the page');
     await page.evaluate(() => window.scrollTo({ top: innerHeight * 3 }));
