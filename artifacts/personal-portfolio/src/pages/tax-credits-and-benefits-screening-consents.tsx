@@ -213,7 +213,8 @@ export function ConsentsScreen({ heading, consents, errors, fieldId, onChange, p
       {heading}
       <p className="screener-intro">
         Hand the taxpayer two separate forms. Each benefits check needs the consent to use, and a referral needs the
-        consent to disclose. Saying no to either changes nothing about the tax return.
+        consent to disclose. Saying no to either changes nothing about the tax return. The checks reuse the intake
+        answers, so the family does not answer them again for each program.
       </p>
       {tip}
 
