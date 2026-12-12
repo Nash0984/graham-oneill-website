@@ -303,6 +303,11 @@ test('the screener page says how it differs from the other tools, and its name l
   const rowIds = [...tools.matchAll(/^ {4}id: '(tool-[a-z-]+)'/gm)].map(([, id]) => id).filter((id) => id !== 'tool-screening');
   const listed = page.slice(page.indexOf('const OTHER_TOOLS'), page.indexOf('];', page.indexOf('const OTHER_TOOLS')));
   assert.deepEqual([...listed.matchAll(/id: '(tool-[a-z-]+)'/g)].map(([, id]) => id), rowIds);
+  // Each line shows the same name as its Tools row, whether the name is written out or read from META.
+  const named = (source) => Object.fromEntries([...source.matchAll(/id: '(tool-[a-z-]+)',(?:\s*formerIds: \[[^\]]*\],)?\s*name: (?:'([^']+)'|META\.(\w+)\.title)/g)]
+    .map(([, id, text, key]) => [id, text ?? META[key].title]));
+  const rowNames = named(tools);
+  assert.deepEqual(named(listed), Object.fromEntries(rowIds.map((id) => [id, rowNames[id]])));
   assert.ok(page.includes('href={`/tools#${tool.id}`}'), 'each line links to its Tools row');
   for (const source of [page, blueprint, JSON.stringify(META)]) assert.doesNotMatch(source, /tax credits and SNAP screening/i);
 });
