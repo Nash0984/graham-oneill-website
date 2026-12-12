@@ -1086,7 +1086,12 @@ test('the screening opens answers saved before the consents screen, with the con
         consent: 'yes',
       }));
     });
-    // The old step name for the check screen opens the quality review.
+    // The old step name for the check screen opens the quality review, once the answers before it are complete. Part III's
+    // other income question came after this save, so the intake opens on it first.
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=check`);
+    await page.getByRole('heading', { level: 1, name: 'Part III: income in 2026' }).waitFor();
+    assert.match(page.url(), /\?step=income$/);
+    await page.getByTestId('button-other-income-no').check();
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=check`);
     await page.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor();
     assert.match(page.url(), /\?step=review$/);
