@@ -1,6 +1,6 @@
 {
   "repository": "Nash0984/benefit-and-tax-rules",
-  "commit": "c4c8c8c96d12b7d5704366a3cf5873302d8bf4fd",
+  "commit": "359f9b5d292f835a5e5dc313e9daea3349711e73",
   "roots": [
     "federal.income-tax.standard-deduction",
     "federal.income-tax.taxable-income",
