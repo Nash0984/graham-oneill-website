@@ -45,9 +45,12 @@ test('a photo of a form is read in the browser, and each pick waits for the pers
     assert.equal(await page.getByTestId('answer-diagnosis-required').isChecked(), true);
     assert.match(await page.getByTestId('text-proposal').textContent(), /Line \d+: .*Diagnosis/u);
 
-    // The picks are kept only in memory: nothing about the form is in the tab's storage.
-    const stored = await page.evaluate(() => JSON.stringify({ ...window.sessionStorage }) + JSON.stringify({ ...window.localStorage }));
-    assert.ok(!stored.includes('Diagnosis'), stored);
+    // The picks and the answers confirmed from them stay in memory only: the tab keeps just the program choice.
+    await page.getByTestId('button-continue').click();
+    await page.getByTestId('text-proposal').waitFor();
+    const stored = await page.evaluate(() => ({ session: { ...window.sessionStorage }, local: { ...window.localStorage } }));
+    assert.deepEqual(stored.local, {});
+    assert.deepEqual(JSON.parse(stored.session['medical-exemption-form-checker']), { program: ['both'] });
     assert.deepEqual(sentOut(requests, site.baseURL), []);
     assert.ok(requests.some((request) => request.url.endsWith('/form-reader/eng.traineddata.gz')), 'the OCR data comes from this site');
     assert.deepEqual(errors, []);

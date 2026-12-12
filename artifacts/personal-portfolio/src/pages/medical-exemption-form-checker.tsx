@@ -326,7 +326,11 @@ export default function MedicalExemptionFormChecker() {
   else if (step === NEED) screenTitle = NEED_FORM.title;
   else if (step === LETTER_STEP) screenTitle = LETTER.title;
 
-  useEffect(() => { keepAnswers(answers); }, [answers]);
+  // Answers to a question the form reader looked at come from the person's own form, so they stay in memory
+  // only, like the picks: a reload forgets them. Answers typed by hand are kept for the tab, as before.
+  useEffect(() => {
+    keepAnswers(Object.fromEntries(Object.entries(answers).filter(([checkId]) => !(checkId in proposals))));
+  }, [answers, proposals]);
 
   useEffect(() => {
     const onPop = () => { moved.current = true; setEntering(true); setError(null); setStep(readStep()); };
