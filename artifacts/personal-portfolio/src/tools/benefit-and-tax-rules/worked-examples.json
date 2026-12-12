@@ -109,6 +109,30 @@
    "expect": false
   },
   {
+   "name": "A 2-year-old in California outside the three counties, where the app passes the statewide ending age of 2",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 2,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 2,
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_children": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 2-year-old in one of the three California counties, where the app passes 19",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 2,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 19,
+    "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+    "jurisdiction_covers_chip_children": true
+   },
+   "expect": true
+  },
+  {
    "name": "A 10-year-old in one of the three California counties where CHIP covers children up to age 19, where the app passes 19",
    "on": "2026-12-31",
    "facts": {
@@ -3517,6 +3541,109 @@
    "expect": 4125000
   }
  ],
+ "snap.exp.entitled": [
+  {
+   "name": "Test (i): $149.99 income and $100 in the bank: entitled",
+   "on": "2026-12-12",
+   "facts": {
+    "hh.monthly_gross_income": 14999,
+    "hh.liquid_resources": 10000,
+    "hh.migrant_or_seasonal_farmworker_destitute": false,
+    "hh.monthly_rent_or_mortgage_and_utilities": 0
+   },
+   "expect": true
+  },
+  {
+   "name": "Test (i): $150 income is not less than $150, no rent: not entitled",
+   "on": "2026-12-12",
+   "facts": {
+    "hh.monthly_gross_income": 15000,
+    "hh.liquid_resources": 0,
+    "hh.migrant_or_seasonal_farmworker_destitute": false,
+    "hh.monthly_rent_or_mortgage_and_utilities": 0
+   },
+   "expect": false
+  },
+  {
+   "name": "Test (i): $100.01 in the bank: not entitled",
+   "on": "2026-12-12",
+   "facts": {
+    "hh.monthly_gross_income": 0,
+    "hh.liquid_resources": 10001,
+    "hh.migrant_or_seasonal_farmworker_destitute": false,
+    "hh.monthly_rent_or_mortgage_and_utilities": 0
+   },
+   "expect": false
+  },
+  {
+   "name": "Test (ii): destitute farmworker household with $900 income and $100 in the bank: entitled",
+   "on": "2026-12-12",
+   "facts": {
+    "hh.monthly_gross_income": 90000,
+    "hh.liquid_resources": 10000,
+    "hh.migrant_or_seasonal_farmworker_destitute": true,
+    "hh.monthly_rent_or_mortgage_and_utilities": 0
+   },
+   "expect": true
+  },
+  {
+   "name": "Test (ii): destitute farmworker household with $150 in the bank and no rent: not entitled",
+   "on": "2026-12-12",
+   "facts": {
+    "hh.monthly_gross_income": 90000,
+    "hh.liquid_resources": 15000,
+    "hh.migrant_or_seasonal_farmworker_destitute": true,
+    "hh.monthly_rent_or_mortgage_and_utilities": 0
+   },
+   "expect": false
+  },
+  {
+   "name": "Test (iii): $1,200 income and $50 in the bank, $900 rent plus a $686 California heating and cooling allowance: entitled",
+   "on": "2026-12-12",
+   "facts": {
+    "hh.monthly_gross_income": 120000,
+    "hh.liquid_resources": 5000,
+    "hh.migrant_or_seasonal_farmworker_destitute": false,
+    "hh.monthly_rent_or_mortgage_and_utilities": 158600
+   },
+   "expect": true
+  },
+  {
+   "name": "Test (iii): $1,586 income and nothing in the bank against $1,586 rent and utilities: not entitled",
+   "on": "2026-12-12",
+   "facts": {
+    "hh.monthly_gross_income": 158600,
+    "hh.liquid_resources": 0,
+    "hh.migrant_or_seasonal_farmworker_destitute": false,
+    "hh.monthly_rent_or_mortgage_and_utilities": 158600
+   },
+   "expect": false
+  }
+ ],
+ "snap.exp.gross-income-max": [
+  {
+   "name": "$150",
+   "on": "2026-12-12",
+   "facts": {},
+   "expect": 15000
+  }
+ ],
+ "snap.exp.issue-days": [
+  {
+   "name": "Benefits by the seventh calendar day after filing",
+   "on": "2026-12-12",
+   "facts": {},
+   "expect": 7
+  }
+ ],
+ "snap.exp.liquid-resources-max": [
+  {
+   "name": "$100",
+   "on": "2026-12-12",
+   "facts": {},
+   "expect": 10000
+  }
+ ],
  "snap.household.same-household": [
   {
    "name": "Two adult roommates who buy and cook food separately",
@@ -3655,6 +3782,439 @@
     "younger_age": 30,
     "younger_is_foster_child": false,
     "younger_under_parental_control_of_older": false
+   },
+   "expect": false
+  }
+ ],
+ "snap.l15": [
+  {
+   "name": "Older member with $120 of medical costs: $85 deducted",
+   "on": "2026-12-12",
+   "facts": {
+    "ed": true,
+    "medical": 12000
+   },
+   "expect": 8500
+  },
+  {
+   "name": "Older member with $35 of medical costs: nothing deducted",
+   "on": "2026-12-12",
+   "facts": {
+    "ed": true,
+    "medical": 3500
+   },
+   "expect": 0
+  },
+  {
+   "name": "No older or disabled member: nothing deducted",
+   "on": "2026-12-12",
+   "facts": {
+    "ed": false,
+    "medical": 12000
+   },
+   "expect": 0
+  }
+ ],
+ "snap.medical-deduction": [
+  {
+   "name": "California, $120 of costs: $150",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "CA",
+    "ed": true,
+    "medical": 12000
+   },
+   "expect": 15000
+  },
+  {
+   "name": "California, $300 of costs: $265 actual over $35",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "CA",
+    "ed": true,
+    "medical": 30000
+   },
+   "expect": 26500
+  },
+  {
+   "name": "California, $20 of costs: nothing",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "CA",
+    "ed": true,
+    "medical": 2000
+   },
+   "expect": 0
+  },
+  {
+   "name": "Pennsylvania, $120 of costs: $85",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "PA",
+    "ed": true,
+    "medical": 12000
+   },
+   "expect": 8500
+  },
+  {
+   "name": "Pennsylvania, no elderly or disabled member: nothing",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "PA",
+    "ed": false,
+    "medical": 12000
+   },
+   "expect": 0
+  }
+ ],
+ "snap.standard-medical-deduction-applies": [
+  {
+   "name": "California, $120 of costs: the $150 standard applies",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "CA",
+    "ed": true,
+    "medical": 12000
+   },
+   "expect": true
+  },
+  {
+   "name": "California, $185 of costs: the standard applies",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "CA",
+    "ed": true,
+    "medical": 18500
+   },
+   "expect": true
+  },
+  {
+   "name": "California, $185.01 of costs: actual costs instead",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "CA",
+    "ed": true,
+    "medical": 18501
+   },
+   "expect": false
+  },
+  {
+   "name": "California, $35 of costs: nothing to deduct",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "CA",
+    "ed": true,
+    "medical": 3500
+   },
+   "expect": false
+  },
+  {
+   "name": "Pennsylvania, $120 of costs: actual costs",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "PA",
+    "ed": true,
+    "medical": 12000
+   },
+   "expect": false
+  },
+  {
+   "name": "California, no elderly or disabled member",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "CA",
+    "ed": false,
+    "medical": 12000
+   },
+   "expect": false
+  }
+ ],
+ "snap.standard-utility-allowance": [
+  {
+   "name": "California, heating and cooling, October 2026: $686",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "CA",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 68600
+  },
+  {
+   "name": "California, limited, October 2026: $176",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "CA",
+    "snap_utility_allowance_kind": "limited",
+    "hh": 3
+   },
+   "expect": 17600
+  },
+  {
+   "name": "California, telephone, October 2026: $21",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "CA",
+    "snap_utility_allowance_kind": "telephone",
+    "hh": 3
+   },
+   "expect": 2100
+  },
+  {
+   "name": "Arizona, heating and cooling, 4 people, October 2026: $454",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "AZ",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 4
+   },
+   "expect": 45400
+  },
+  {
+   "name": "Arizona, limited, 2 people, October 2026: $154",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "AZ",
+    "snap_utility_allowance_kind": "limited",
+    "hh": 2
+   },
+   "expect": 15400
+  },
+  {
+   "name": "Illinois, water alone, October 2026: $80",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "IL",
+    "snap_utility_allowance_kind": "water",
+    "hh": 3
+   },
+   "expect": 8000
+  },
+  {
+   "name": "New York, Rest of State, limited, October 2026: $368",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "NY",
+    "snap_utility_allowance_kind": "limited",
+    "hh": 3,
+    "lives_in_nassau_or_suffolk": false
+   },
+   "expect": 36800
+  },
+  {
+   "name": "New York, Nassau or Suffolk, heating and cooling, October 2026: $1,023",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "NY",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3,
+    "lives_in_nassau_or_suffolk": true
+   },
+   "expect": 102300
+  },
+  {
+   "name": "New York City, heating and cooling, October 2026: $1,100",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "NYC",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 110000
+  },
+  {
+   "name": "Pennsylvania, heating and cooling, October 2026: no figure held, 0",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "PA",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 0
+  },
+  {
+   "name": "Pennsylvania, heating and cooling, FY 2026: $857 from the FNS table",
+   "on": "2026-03-01",
+   "facts": {
+    "jurisdiction_code": "PA",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 85700
+  },
+  {
+   "name": "Tennessee, heating and cooling, 4 people, FY 2026: $503",
+   "on": "2026-03-01",
+   "facts": {
+    "jurisdiction_code": "TN",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 4
+   },
+   "expect": 50300
+  },
+  {
+   "name": "Tennessee, heating and cooling, 12 people, FY 2026: $602",
+   "on": "2026-03-01",
+   "facts": {
+    "jurisdiction_code": "TN",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 12
+   },
+   "expect": 60200
+  },
+  {
+   "name": "North Carolina, heating and cooling, 1 person, FY 2026: $636.74",
+   "on": "2026-03-01",
+   "facts": {
+    "jurisdiction_code": "NC",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 1
+   },
+   "expect": 63674
+  },
+  {
+   "name": "North Carolina, telephone, FY 2026: $42.11",
+   "on": "2026-03-01",
+   "facts": {
+    "jurisdiction_code": "NC",
+    "snap_utility_allowance_kind": "telephone",
+    "hh": 3
+   },
+   "expect": 4211
+  },
+  {
+   "name": "Alaska, Southwest, heating and cooling, FY 2026: $1,064",
+   "on": "2026-03-01",
+   "facts": {
+    "jurisdiction_code": "AK",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3,
+    "alaska_utility_area": "southwest"
+   },
+   "expect": 106400
+  },
+  {
+   "name": "Guam, electricity alone, 5 people, FY 2026: $304",
+   "on": "2026-03-01",
+   "facts": {
+    "jurisdiction_code": "GU",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 5
+   },
+   "expect": 30400
+  },
+  {
+   "name": "Hawaii, water alone, 8 people, FY 2026: $135",
+   "on": "2026-03-01",
+   "facts": {
+    "jurisdiction_code": "HI",
+    "snap_utility_allowance_kind": "water",
+    "hh": 8
+   },
+   "expect": 13500
+  },
+  {
+   "name": "New York, Rest of State, limited, FY 2026: $355 from the State notice",
+   "on": "2026-03-01",
+   "facts": {
+    "jurisdiction_code": "NY",
+    "snap_utility_allowance_kind": "limited",
+    "hh": 3,
+    "lives_in_nassau_or_suffolk": false
+   },
+   "expect": 35500
+  },
+  {
+   "name": "Michigan, limited, FY 2026: Michigan has none, 0",
+   "on": "2026-03-01",
+   "facts": {
+    "jurisdiction_code": "MI",
+    "snap_utility_allowance_kind": "limited",
+    "hh": 3
+   },
+   "expect": 0
+  },
+  {
+   "name": "New Jersey, FY 2026: pending in the FNS table, 0",
+   "on": "2026-03-01",
+   "facts": {
+    "jurisdiction_code": "NJ",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 0
+  }
+ ],
+ "snap.standard-utility-allowance.published": [
+  {
+   "name": "California, heating and cooling, October 2026: held",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "CA",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": true
+  },
+  {
+   "name": "Pennsylvania, October 2026: not held",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "PA",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": false
+  },
+  {
+   "name": "Puerto Rico: not a SNAP State agency",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "PR",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": false
+  },
+  {
+   "name": "Pennsylvania, FY 2026: held",
+   "on": "2026-03-01",
+   "facts": {
+    "jurisdiction_code": "PA",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": true
+  },
+  {
+   "name": "Michigan, limited, FY 2026: Michigan has none",
+   "on": "2026-03-01",
+   "facts": {
+    "jurisdiction_code": "MI",
+    "snap_utility_allowance_kind": "limited",
+    "hh": 3
+   },
+   "expect": false
+  },
+  {
+   "name": "Alaska, Central, electricity, FY 2026: held",
+   "on": "2026-03-01",
+   "facts": {
+    "jurisdiction_code": "AK",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 3,
+    "alaska_utility_area": "central"
+   },
+   "expect": true
+  },
+  {
+   "name": "Alaska, an area code not in the table: not held",
+   "on": "2026-03-01",
+   "facts": {
+    "jurisdiction_code": "AK",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3,
+    "alaska_utility_area": "interior"
    },
    "expect": false
   }

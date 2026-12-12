@@ -20,11 +20,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// The SNAP worksheet lines (FNS-380 lines 1 to 34) and the eligibility tests the SNAP screen reads.
+// The SNAP worksheet lines (FNS-380 lines 1 to 34), the eligibility tests and the other SNAP rules the SNAP screen reads.
 const SNAP_WORKSHEET_ROOTS = [
   'snap.l1', 'snap.l9', 'snap.l10', 'snap.l11', 'snap.l12', 'snap.l13', 'snap.l14', 'snap.l15', 'snap.l17', 'snap.l19',
   'snap.l21', 'snap.l22', 'snap.l23', 'snap.l24', 'snap.l25', 'snap.l26', 'snap.l27', 'snap.l29', 'snap.l30', 'snap.l31',
   'snap.l32', 'snap.l33', 'snap.l34', 'snap.gross-fail', 'snap.net-fail', 'snap.eligible', 'snap.allotment', 'snap.ineligible-reason',
+  // Expedited service within 7 days (7 CFR 273.2(i)), with the new-source figures of a destitute migrant or seasonal
+  // farmworker household that the intake's question explains (7 CFR 273.10(e)(3)); the medical deduction for an elderly
+  // or disabled member and the age that makes a member elderly (7 CFR 273.9(d)(3)); and the jurisdiction's standard
+  // utility allowance (7 CFR 273.9(d)(6)(iii)).
+  'snap.exp.entitled', 'snap.exp.issue-days', 'snap.msfw.new-source-income-threshold-cents', 'snap.msfw.new-source-days-after-application',
+  'snap.elig.elderly-age', 'snap.medical-deduction', 'snap.standard-medical-deduction-applies',
+  'snap.standard-utility-allowance', 'snap.standard-utility-allowance.published',
 ];
 // The WIC and LIHEAP rules the benefits checks read: WIC category, family size, income guideline and income test, and
 // the LIHEAP published-figures check, federal limits, 110 percent floor and categorical eligibility.
