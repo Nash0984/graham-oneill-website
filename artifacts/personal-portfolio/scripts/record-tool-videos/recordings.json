@@ -2,7 +2,7 @@
   "note": "Written by pnpm run videos:record. recordedFrom is the commit the video was recorded from.",
   "videos": {
     "tax-credits-and-benefits-screening": {
-      "recordedFrom": "5f04869bffadd748b557d3137e27ae9b98d5e1ce",
+      "recordedFrom": "6132eeed9a46a9f27d50bdcc793b3d96f5d12d41",
       "recordedOn": "2026-12-12",
       "files": {
         "artifacts/personal-portfolio/scripts/record-tool-videos/recording.mjs": "9cfa106f3088cf7bee9dabd366ad8402a5a3b1c07463b3416e26f8241ce0c606",
@@ -28,7 +28,7 @@
         "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening.css": "b60b6abfd59ff38c61f75bcf8a790a55a5318337d21f70713786e3a08dd1bddc",
         "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening.tsx": "372897437d27d351dbe45b6aba4bed5d61e724f1ef3a167a0e17a280aa118e2e",
         "artifacts/personal-portfolio/src/pages/tools.css": "28673eb8e3f2e0b64e2eb547166f89be9bb2acb5587a9c62f86520b48bbcb520",
-        "artifacts/personal-portfolio/src/pages/tools.tsx": "3e5d8c7f907f4fde9d806ccce730fb2d33d1e309aec2a4608e347972eacd11d5",
+        "artifacts/personal-portfolio/src/pages/tools.tsx": "939e9deac546af24ce29531a9ce95111649ab8af4d9fa3660f73e5545ef0e624",
         "artifacts/personal-portfolio/src/tools/benefit-and-tax-rules/medicaid-and-chip-rules.json": "616536d432716fef39a1ab85521b98cb0dbb708870cbfffe5092e11d09badb07",
         "artifacts/personal-portfolio/src/tools/benefit-and-tax-rules/release.json": "ac5332020619f90785581b6b53f1fac6853297c11e90d41ac24354cb452362b0",
         "artifacts/personal-portfolio/src/tools/benefit-and-tax-rules/rule-book.d.ts": "53f9bef2eeede8bacac9b76f2b5fabc6cdcdd33f28ee90edf85548e835887aca",
