@@ -892,7 +892,7 @@ export default function TaxCreditsAndBenefitsScreening() {
           <h3>Why I built it and how it is checked</h3>
           <p>
             At Campaign for Working Families I trained staff to prepare returns and enroll people in benefits in the
-            same visit, and built the consent steps. This tool walks that visit from the volunteer's seat, with the rule
+            same visit, and built the consent steps. This tool takes a family through that visit, with the rule
             behind each figure and the consent behind each benefits check.
           </p>
           <ul>
@@ -903,7 +903,7 @@ export default function TaxCreditsAndBenefitsScreening() {
             <li>Who is in each SNAP and Medicaid household, each Medicaid and CHIP income test, each WIC group and income test, the federal LIHEAP limits, each child's school meals and Summer EBT result, Pennsylvania's TANF tests and grant, and the State earned income credit come from the shared rules, run by the rules repository's own engine, with the law behind each one.</li>
             <li>Where the intake does not know a fact a rule reads, such as income other than wages or whether a child is of compulsory school age, the screen runs the rule both ways and says "can't tell" when the answers differ.</li>
             <li>A household member with only an ITIN, or a Social Security number not valid for work, may be an ineligible non-citizen. SNAP then leaves that member out and counts part of their income (7 CFR 273.4 and 273.11(c)), which the shared rules do not hold in a form the screen can run, so the SNAP check says "can't tell". On a joint return the same number closes the Earned Income Tax Credit, and the results say why (26 U.S.C. 32(c)(1)(E) and 32(m)).</li>
-            <li>The results put every program side by side and name where one result opens another, with the law: SNAP certifies a child for free school meals with no application (42 U.S.C. 1758(b)(4)), SNAP or school meals enrolls a child in Summer EBT (7 CFR 292.2), SNAP or Medicaid meets WIC's income test (7 CFR 246.7(d)(2)(vi)), and SNAP opens LIHEAP within the federal limits (42 U.S.C. 8624(b)(2)(A)).</li>
+            <li>The results put every program side by side and name where one result opens another, with the law. Each link holds once the family gets the first program: with SNAP, a child gets free school meals with no application (42 U.S.C. 1758(b)(4)); with SNAP or a school meals certification, a child is enrolled in Summer EBT (7 CFR 292.2); SNAP or Medicaid meets WIC's income test (7 CFR 246.7(d)(2)(vi)); and SNAP meets the federal LIHEAP limits (42 U.S.C. 8624(b)(2)(A)).</li>
             <li>A program counts another program's result only when the taxpayer consented to that check too.</li>
             <li>Tests check the page's figures against answers worked by hand for 11 households.</li>
             <li>The filled-in intake describes no real family. Nothing you type is sent. It stays in this browser tab until the tab is closed.</li>
@@ -933,13 +933,13 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
         <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
         <p className="lede">
-          Walk one free tax site visit as an IRS-certified volunteer. It does two jobs from one intake: an estimate of
-          the refund, its credits and the State earned income credit, and cross-enrollment, which means checking the
-          family for every benefit the same answers can screen. Those are Supplemental Nutrition Assistance Program
+          At a free tax site, one intake can do two jobs. It estimates the family's refund, its credits and the State
+          earned income credit, and it checks the family for benefits from the same answers, which is called
+          cross-enrollment. The benefits checks cover Supplemental Nutrition Assistance Program
           (SNAP) benefits, Medicaid, the Children's Health Insurance Program (CHIP), the Special Supplemental Nutrition
           Program for Women, Infants, and Children (WIC), the Low Income Home Energy Assistance Program (LIHEAP), free
           or reduced price school meals, Summer EBT and Temporary Assistance for Needy Families (TANF) cash assistance.
-          Each benefits check runs only on the taxpayer's signed consent.
+          Each check runs only on the taxpayer's signed consent, and the return is prepared either way.
         </p>
       </header>
       <h2 className="screener-start-title">What the taxpayer brings</h2>
@@ -951,11 +951,12 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
       </ul>
       <h2 className="screener-start-title">How one visit reaches every program</h2>
       <ol className="usa-list screener-bring" data-testid="list-one-visit">
-        <li>The volunteer asks the intake questions once, with a few site questions the benefits checks need.</li>
-        <li>The taxpayer picks each benefits check on a signed consent to use, and a referral on a separate consent to disclose.</li>
-        <li>The results show the refund and every program side by side: what the family may get, what to do next, and where one program opens another.</li>
+        <li>A screener goes over Form 13614-C with the taxpayer, with a few site questions the benefits checks need.</li>
+        <li>An IRS-certified volunteer settles the filing status and prepares the return.</li>
+        <li>A benefits screener, often from a partner organization, offers each benefits check on a signed consent to use, and a referral on a separate consent to disclose. The return is prepared whatever the taxpayer decides.</li>
+        <li>A quality reviewer goes over every answer and both consents with the taxpayer. The results show the refund and every program side by side: what the family may get, what to do next, and where one program opens another.</li>
       </ol>
-      <p>The visit has 6 steps: the household, filing status, income, expenses, consents and quality review.</p>
+      <p>The tool covers those parts in 6 steps: the household, filing status, income, expenses, consents and quality review.</p>
       <p className="screener-start-actions">
         <button type="button" className="usa-button screener-primary" onClick={onStart}>Start the intake</button>
       </p>

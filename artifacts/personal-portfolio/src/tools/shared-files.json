@@ -7,7 +7,7 @@
     }
   },
   "files": {
-    "README.md": "08dc60e581cd969c8e6ae2993264ac72f56ab5627630fa5dd6503f0e08082444",
+    "README.md": "8c81d9f3378bd664b96dda38097840c398a46d7c85887ec2b7e274494eacac5e",
     "benefit-and-tax-rules/medicaid-and-chip-rules.json": "616536d432716fef39a1ab85521b98cb0dbb708870cbfffe5092e11d09badb07",
     "benefit-and-tax-rules/release.json": "ac5332020619f90785581b6b53f1fac6853297c11e90d41ac24354cb452362b0",
     "benefit-and-tax-rules/rule-book.d.ts": "53f9bef2eeede8bacac9b76f2b5fabc6cdcdd33f28ee90edf85548e835887aca",
@@ -204,7 +204,7 @@
     "tax-credits-and-benefits-screening/citations.d.ts": "388c8dc4c4fb9c4e13b1358e16901bc50a9e3d394467b169f1af8e63ab3d3bf1",
     "tax-credits-and-benefits-screening/citations.js": "1c2004c6c005377b18aaea9a453507fed149df91e481966597438c83a81ac1e4",
     "tax-credits-and-benefits-screening/cross-enrollment.d.ts": "232029b2b1240d6bcbae5cd90c0bab7daae22d3f0bdf0496a2fa73a953102f32",
-    "tax-credits-and-benefits-screening/cross-enrollment.js": "57e1dd5a83fecc57a9566ae1820bec2289f10ab9225c013a810989fcccc17301",
+    "tax-credits-and-benefits-screening/cross-enrollment.js": "699b874ae9189d7e3ade553accb3e66b1faf219b79ccee2baae84af52020a2eb",
     "tax-credits-and-benefits-screening/expected-results.json": "7dd0d15ea83ff99fdb9dad55ada4b3f00cf733c329b39faac02e768c767e9ce7",
     "tax-credits-and-benefits-screening/federal-tax-rules-2026.json": "5b4f508538c02c2c7b3380b4c1a24ecf262800d62e54e9a64797802be469c29d",
     "tax-credits-and-benefits-screening/household.d.ts": "d04bbcca8b75a60eef829b46f4d79b04cccd6f020a417b6f0a3c3aabaf16ffac",

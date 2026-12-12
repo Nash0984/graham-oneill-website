@@ -31,16 +31,16 @@ test('the sample family with every consent: six of seven programs look likely, a
   assert.equal(summary.checked, 7);
   assert.equal(summary.likely, 6);
   assert.equal(row(summary, 'snap').answer, 'about $539 a month');
-  assert.equal(summaryLead(summary), 'One intake checked 7 of 7 benefits programs: the family may qualify for 6.');
+  assert.equal(summaryLead(summary), 'The intake checked 7 of 7 benefits programs: the family may qualify for 6.');
 });
 
 test('the SNAP result opens school meals with no application, Summer EBT and WIC, each with its law', () => {
   const summary = crossEnrollment(visit());
-  assert.equal(row(summary, 'schoolMeals').nextStep, 'No application: the school district certifies from SNAP records.');
+  assert.equal(row(summary, 'schoolMeals').nextStep, 'No application once the family gets SNAP: the school district certifies from SNAP records.');
   assert.deepEqual(summary.links.map((link) => [link.id, link.source.label]), [
     ['wic', '7 CFR 246.7(d)(2)(vi)'], ['schoolMeals', '42 U.S.C. 1758(b)(4)'], ['summerEbt', '7 CFR 292.2'],
   ]);
-  assert.match(row(summary, 'wic').opensFrom, /^The SNAP result meets WIC's income test\.$/);
+  assert.match(row(summary, 'wic').opensFrom, /^Once they get SNAP, that meets WIC's income test\.$/);
 });
 
 test('without the SNAP consent, no program is opened through SNAP', () => {
@@ -50,7 +50,7 @@ test('without the SNAP consent, no program is opened through SNAP', () => {
   assert.equal(row(summary, 'schoolMeals').nextStep, 'The family fills out the school meals application.');
   // Medicaid still meets WIC's income test, and the school meals certification still enrolls the child in Summer EBT.
   assert.deepEqual(summary.links.map((link) => link.words), [
-    "The Medicaid result meets WIC's income test.", "The child's school meals certification enrolls them with no application.",
+    "Once they get Medicaid, that meets WIC's income test.", 'Once the school certifies the child for free or reduced price meals, the child is enrolled with no application.',
   ]);
 });
 
@@ -76,8 +76,8 @@ test('other income: the SNAP amount is on wages alone and counts as can\'t tell'
 test('a signed consent to disclose makes the referral the next step for SNAP and Medicaid', () => {
   const agency = 'the Pennsylvania agency that runs SNAP, Medicaid and TANF';
   const summary = crossEnrollment(visit({ referralAgency: agency }));
-  assert.equal(row(summary, 'snap').nextStep, `A referral to ${agency} is ready on the signed consent to disclose.`);
-  assert.equal(row(summary, 'medicaidAndChip').nextStep, `A referral to ${agency} is ready on the signed consent to disclose.`);
+  assert.equal(row(summary, 'snap').nextStep, `Referral ready for ${agency}, on the signed consent to disclose.`);
+  assert.equal(row(summary, 'medicaidAndChip').nextStep, `Referral ready for ${agency}, on the signed consent to disclose.`);
 });
 
 test('outside Pennsylvania, TANF is not checked, and the lead does not count it as can\'t tell', () => {
@@ -85,7 +85,7 @@ test('outside Pennsylvania, TANF is not checked, and the lead does not count it 
   assert.equal(row(summary, 'tanf').outcome, 'not_held');
   assert.equal(summary.checked, 6);
   assert.equal(summary.cantTell, 0);
-  assert.equal(summaryLead(summary), 'One intake checked 6 of 7 benefits programs: the family may qualify for 6.');
+  assert.equal(summaryLead(summary), 'The intake checked 6 of 7 benefits programs: the family may qualify for 6.');
 });
 
 test('a consent signed only for checks that cannot run says so, and never says no consent was signed', () => {
