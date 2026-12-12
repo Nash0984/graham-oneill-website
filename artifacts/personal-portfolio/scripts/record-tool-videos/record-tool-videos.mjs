@@ -22,6 +22,10 @@ import { video as formChecker } from './medical-exemption-form-checker.mjs';
 import { video as glossary } from './plain-language-public-benefits-glossary.mjs';
 import { video as navigator } from './tax-and-benefits-policy-navigator.mjs';
 
+/** Longest a video should run before the recording warns, and the length it may never pass. Viewers of a product walkthrough give it 1 to 3 minutes. */
+export const TARGET_SECONDS = 150;
+export const MAX_SECONDS = 180;
+
 export const VIDEOS = [screening, immigration, formChecker, glossary, navigator];
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -47,6 +51,8 @@ async function record(video) {
   await video.run(recorder);
   const saved = saveVideo(await recorder.finish(), outDir, video.name);
   console.log(`${video.name}: ${saved.seconds.toFixed(0)} seconds, ${path.relative(process.cwd(), saved.mp4)}`);
+  if (saved.seconds > MAX_SECONDS) throw new Error(`${video.name} runs ${saved.seconds.toFixed(0)} seconds, over the ${MAX_SECONDS} second limit. Cut steps or split it into two videos.`);
+  if (saved.seconds > TARGET_SECONDS) console.warn(`  WARNING: ${video.name} runs ${saved.seconds.toFixed(0)} seconds, over the ${TARGET_SECONDS} second target. Cut steps or split it.`);
   noteRecording(video.name);
 }
 

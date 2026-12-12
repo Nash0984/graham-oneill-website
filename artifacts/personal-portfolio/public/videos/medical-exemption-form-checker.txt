@@ -22,13 +22,13 @@ Each answer shows the line of the form it came from.
 
 The form wants a diagnosis, and the clinic confirms it.
 
-It asks how much the patient can lift.
+It asks for more than whether the patient can work, such as how much they can lift.
 
 The checker found nothing here, so the clinic looks and picks.
 
 It says to send proof first.
 
-It requires a medical records release.
+It has a records release, but doesn't say the person must sign it.
 
 For Medicaid, it asks about job tasks.
 
