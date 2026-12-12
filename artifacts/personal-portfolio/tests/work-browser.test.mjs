@@ -437,6 +437,9 @@ test('Back to top shows after a screen of scrolling and returns to the page head
   try {
     await page.goto(`${baseURL}/tools`);
     const back = page.getByTestId('link-back-to-top');
+    // goto resolves before the lazy page is drawn. Until the link exists the page is one loading screen tall, a scroll
+    // clamps near the top, and no later scroll event comes, so the link would never show.
+    await back.waitFor({ state: 'attached' });
     assert.equal(await back.isVisible(), false, 'hidden at the top of the page');
     await page.evaluate(() => window.scrollTo({ top: innerHeight * 3 }));
     await back.waitFor({ state: 'visible' });
@@ -521,8 +524,18 @@ test('late fonts do not pull a visitor back after keyboard scrolling', async () 
     await page.goto(`${baseURL}/tools#tool-qc-review`, { waitUntil: 'domcontentloaded' });
     await page.getByRole('heading', { level: 1 }).waitFor();
     await page.waitForFunction(() => window.scrollY > 0 && document.fonts.status === 'loading');
-    await page.keyboard.press('Control+Home');
-    await page.waitForFunction(() => window.scrollY === 0);
+    // Right after load the key can go to an element that keeps it (the page's fragment target can hold focus, and a video
+    // takes Home for itself) or arrive before the page has focus. Drop focus to the page, then press until it answers.
+    for (let attempt = 0; ; attempt += 1) {
+      await page.evaluate(() => { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); });
+      await page.keyboard.press('Control+Home');
+      try {
+        await page.waitForFunction(() => window.scrollY === 0, undefined, { timeout: 4000 });
+        break;
+      } catch (error) {
+        if (attempt === 4) throw error;
+      }
+    }
     releaseFonts();
     await page.evaluate(async () => {
       await document.fonts.ready;
