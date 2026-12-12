@@ -77,7 +77,7 @@ export const APS_GUIDE = {
   guardrails: { label: 'Guardrails that protect access', href: `${APS_GUIDES}/guardrails-that-protect-access` },
   accessMetrics: { label: 'Access metrics for AI tools', href: `${APS_GUIDES}/access-metrics-for-ai-tools` },
   vendorQuestions: { label: 'Questions to ask an AI vendor', href: `${APS_GUIDES}/questions-to-ask-an-ai-vendor` },
-  verifyFromData: { label: 'Verify what the rules require, from data first', href: `${APS_GUIDES}/verify-what-the-rules-require` },
+  verifyFromData: { label: 'Check a rule against its source', href: `${APS_GUIDES}/verify-what-the-rules-require` },
 } as const;
 
 /** A link to related reading: one of my pieces on this site, or one of the firm's guides. */
