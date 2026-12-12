@@ -3,11 +3,11 @@
 // another. It runs no rule of its own. Each answer comes from the same program checks the results screen shows
 // (snapScreen, medicaidAndChip, wic, liheap, schoolMeals, summerEbt and tanf), run on the same intake answers, and
 // a check the taxpayer did not consent to stays unchecked. The links between programs are the federal ones:
-// - SNAP certifies a child for free school meals with no application (42 U.S.C. 1758(b)(4), 7 CFR 245.6).
-// - SNAP, or free or reduced price school meals, enrolls a child in Summer EBT with no application (7 CFR 292.2).
-// - SNAP or Medicaid meets WIC's income test (7 CFR 246.7(d)(2)(vi)); the WIC clinic still checks nutrition risk.
+// - Once the family gets SNAP, a child gets free school meals with no application (42 U.S.C. 1758(b)(4), 7 CFR 245.6).
+// - Once the family gets SNAP, or the child is certified for school meals, the child is enrolled in Summer EBT (7 CFR 292.2).
+// - Getting SNAP or Medicaid meets WIC's income test (7 CFR 246.7(d)(2)(vi)); the WIC clinic still checks nutrition risk.
 // Each link holds once the family gets the first program, so the words say "once": a likely result is not enrollment.
-// - SNAP opens LIHEAP within the federal limits (42 U.S.C. 8624(b)(2)(A)).
+// - Getting SNAP meets the federal LIHEAP limits (42 U.S.C. 8624(b)(2)(A)).
 // tests/tools-cross-enrollment.test.mjs checks it.
 import { medicaidAndChip } from './medicaid-and-chip.js';
 import { schoolMeals, summerEbt } from './school-meals-and-summer-ebt.js';
