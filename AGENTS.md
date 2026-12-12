@@ -37,7 +37,7 @@ These come from the 94 failed Cloudflare builds in December 2026 (43 failed a te
 
 - Run `pnpm run lint` and `pnpm test` before every push, and read the exit code. A `| grep` on the output once hid a failing last step.
 - In a browser test, wait for the page's own content, such as its heading, before scrolling or pressing a key. `goto` returns before a page is drawn. Nineteen failed builds came from tests that acted too early.
-- Cloudflare runs one build at a time for both sites, and a Free plan allows 500 builds a month. Put `[CI Skip]` in the commit message of an in-progress push and leave the last push of a branch without it, so the pull request still gets its build.
+- Cloudflare ran one build at a time across both sites in December 2026 (measured over 37 builds), and Cloudflare's documented Free limit is 500 builds a month. The account's plan is not confirmed. Start the commit message of an in-progress push with `[CF-Pages-Skip]` and leave the last push of a branch without it, so the pull request still gets its build. It skipped the build in 15 of 15 APS commits that used it, but it has not been tried in this project, so after the first use check that no build was created and tell the owner if one was.
 - Say a build passed only after reading its real result: the check run on GitHub, or the deployment and its log through the Cloudflare API. A comment from a bot is not the result.
 - Before fixing a review finding on a branch you did not start, run `git fetch` and read the branch's newest commits. Another session may have fixed it already, and two sessions have fixed the same finding twice.
 
