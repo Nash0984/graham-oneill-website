@@ -1087,6 +1087,9 @@ test('the medical exemption form checker checks a form against the Medicaid rule
     await page.getByTestId('button-start').click();
     await page.getByTestId('answer-program-medicaid').check();
     await page.getByTestId('button-continue').click();
+    // The optional step that reads the form from a file comes next; this test answers by hand.
+    await page.waitForURL(/\?step=read-form$/);
+    await page.getByTestId('button-skip-read').click();
     await page.waitForURL(/\?step=records-first$/);
     await page.getByTestId('answer-records-first-no').check();
     await page.getByTestId('button-continue').click();
@@ -1104,6 +1107,8 @@ test('the medical exemption form checker checks a form against the Medicaid rule
     await page.getByTestId('link-check-again').click();
     await page.getByTestId('answer-program-both').check();
     await page.getByTestId('button-continue').click();
+    await page.waitForURL(/\?step=read-form$/);
+    await page.getByTestId('button-skip-read').click();
     await page.waitForURL(/\?step=signers$/);
     await page.goto(`${baseURL}/tools/medical-exemption-form-checker?step=review`);
     await page.getByTestId('text-answer').waitFor();
@@ -1182,6 +1187,11 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
     assert.equal(await focusedText(), 'Which federal rule do you want to check the form against?', 'the first question picks the rule');
     await answer('answer-program-snap');
     await next();
+    // The optional read step takes focus on its heading, and its skip button works from the keyboard.
+    await page.waitForURL(/\?step=read-form$/);
+    assert.equal(await focusedText(), 'Do you have the form as a file or a photo?');
+    await page.getByTestId('button-skip-read').focus();
+    await page.keyboard.press('Enter');
     await page.waitForURL(/\?step=signers$/);
     assert.equal(await focusedText(), 'Who does the form say can sign it?', 'focus moves to the question');
     assert.equal(await page.locator('.checker-tip[open]').count(), 0, 'the rule behind the question starts closed');
