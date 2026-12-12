@@ -144,3 +144,13 @@ test('the reader\'s workers may compile WebAssembly and reach only this site; th
   assert.ok(!page.includes('wasm-unsafe-eval'));
   assert.match(page, /connect-src 'self'/);
 });
+
+test('a file must start the way its type says, so a BMP named as a PNG never reaches the OCR decoders', async () => {
+  const { readFormFile, FormReadError } = await import('../src/tools/medical-exemption-form-checker/read-form-file.ts');
+  const bmp = new File([new Uint8Array([0x42, 0x4d, 0x36, 0x00, 0x0c, 0x00])], 'form.png', { type: 'image/png' });
+  await assert.rejects(readFormFile(bmp), (error) => error instanceof FormReadError && /not the kind its name says/.test(error.message));
+  const tiffNamedButPng = new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47])], 'form.tif', { type: 'image/tiff' });
+  await assert.rejects(readFormFile(tiffNamedButPng), FormReadError);
+  const text = new File(['not a form'], 'notes.txt', { type: 'text/plain' });
+  await assert.rejects(readFormFile(text), (error) => /PDF, PNG, JPEG and TIFF/.test(error.message));
+});

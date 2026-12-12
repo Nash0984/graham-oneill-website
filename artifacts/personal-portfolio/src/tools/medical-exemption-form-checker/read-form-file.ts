@@ -124,11 +124,34 @@ async function readPdf(file: File, onProgress: (progress: ReadProgress) => void)
   }
 }
 
+/**
+ * The first bytes each accepted type starts with, in hex. A file must start the way its type says, so a file with another
+ * format inside, such as a BMP named .png, never reaches the OCR library's own decoders: PNG and JPEG are drawn
+ * by the browser first, and only a real TIFF is handed to the OCR library as it is.
+ */
+const FILE_SIGNATURES: Record<string, string[]> = {
+  'application/pdf': ['25504446'],
+  'image/png': ['89504e47'],
+  'image/jpeg': ['ffd8ff'],
+  'image/tiff': ['49492a00', '4d4d002a'],
+};
+const SIGNATURE_BYTES = 4;
+const HEX = 16;
+const HEX_DIGITS = 2;
+
+async function startsAsItsType(file: File): Promise<boolean> {
+  const head = Array.from(new Uint8Array(await file.slice(0, SIGNATURE_BYTES).arrayBuffer()))
+    .map((byte) => byte.toString(HEX).padStart(HEX_DIGITS, '0'))
+    .join('');
+  return (FILE_SIGNATURES[file.type] ?? []).some((signature) => head.startsWith(signature));
+}
+
 /** The form's text, read in this browser. Throws FormReadError with a plain message when the file cannot be read. */
 export async function readFormFile(file: File, onProgress: (progress: ReadProgress) => void = () => undefined): Promise<FormText> {
   onProgress({ step: 'opening' });
   if (file.size > MAX_FILE_BYTES) throw new FormReadError(`The file is larger than ${MAX_FILE_MEGABYTES} MB. Try a smaller scan or a photo of each page.`);
   if (!ACCEPTED_TYPES.includes(file.type)) throw new FormReadError('The checker reads PDF, PNG, JPEG and TIFF files. Save or photograph the form in one of those.');
+  if (!(await startsAsItsType(file))) throw new FormReadError('This file is not the kind its name says. Save or photograph the form again as a PDF, PNG, JPEG or TIFF.');
   try {
     return file.type === 'application/pdf' ? await readPdf(file, onProgress) : await readImage(file, onProgress);
   } catch (error) {
