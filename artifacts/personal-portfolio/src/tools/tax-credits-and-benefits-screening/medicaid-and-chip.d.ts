@@ -1,14 +1,19 @@
 // Types for medicaid-and-chip.js, so the site's pages type-check against the Medicaid and CHIP rules.
 import type { RuleExplanation } from '../benefit-and-tax-rules/rule-book.js';
-import type { HouseholdEvaluation, HouseholdInput } from './household.js';
+import type { HouseholdEvaluation } from './household.js';
+import type { ScreeningIncome } from './households-by-program.js';
 
 export { JURISDICTIONS } from './jurisdictions.js';
 export const STANDARDS_IDS: string[];
 export interface GroupTest {
   program: 'medicaid' | 'chip';
   id: string;
+  /** The id of the coverage group rule that says the person fits the group. */
+  rule: string;
   label: string;
   standard: number;
+  /** False when the person may fit the group: it turns on a fact the screen does not ask, such as coverage while pregnant. */
+  fitsKnown: boolean;
   disregard: number;
   limitMonthlyCents: number;
   pass: boolean;
@@ -32,4 +37,4 @@ export interface MedicaidAndChip {
   people: PersonCoverage[];
   rules: RuleExplanation[];
 }
-export function medicaidAndChip(input: HouseholdInput & { wagesCents: number }, evaluation: HouseholdEvaluation, jurisdictionCode: string): MedicaidAndChip;
+export function medicaidAndChip(input: ScreeningIncome, evaluation: HouseholdEvaluation, jurisdictionCode: string): MedicaidAndChip;

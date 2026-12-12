@@ -1,13 +1,19 @@
 // Screens each person for Medicaid and CHIP: their MAGI household from households-by-program.js, their family size,
-// the 2026 HHS poverty guideline for it and the MAGI income standards of the jurisdiction where they live. Each decision
-// comes from a rule copied from Nash0984/benefit-and-tax-rules: medicaid.magi.family-size,
-// medicaid.magi.poverty-guideline-for-family-size and medicaid.magi-income-at-or-under-standard, with the figures in
-// medicaid.magi-income-standards.<jurisdiction>. Those rules sit in medicaid-and-chip-rules.json, which loads only
-// with this file. tests/tools-households-by-program.test.mjs checks it.
+// the 2026 HHS poverty guideline for it and the MAGI income standards of the jurisdiction where they live. Every
+// eligibility decision is a rule copied from Nash0984/benefit-and-tax-rules and run by the shared engine:
+// medicaid.magi.methods-apply-by-age (the age 65 limit), medicaid.dependent-child.fits and medicaid.caretaker-relative.fits,
+// one medicaid.coverage-group.<group>.fits or chip.coverage-group.<group>.fits rule for each coverage group (Minnesota's
+// young adults read medicaid.mn.income-limit-percent.young-adults-19-to-20), medicaid.magi.group-gets-five-point-disregard, medicaid.magi.family-size, medicaid.magi.poverty-guideline-for-family-size
+// and medicaid.magi-income-at-or-under-standard, with the figures in medicaid.magi-income-standards.<jurisdiction>. Those
+// rules sit in medicaid-and-chip-rules.json, which loads only with this file. This file builds each rule's facts from
+// the roster and the jurisdiction's record and reads the answers. What the screen does not ask (immigration status,
+// other people's income, the kind and amount of income other than wages when Part III says someone had it, and
+// coverage while pregnant) stays here as the screen's own limits: NOT_ASKED, CHILD_NOT_ASKED and the facts it tries
+// both ways, NOT_ASKED_WHILE_PREGNANT and ELECTIONS. tests/tools-households-by-program.test.mjs checks it.
 import RULES from '../benefit-and-tax-rules/rules.json' with { type: 'json' };
 import MEDICAID_AND_CHIP_RULES from '../benefit-and-tax-rules/medicaid-and-chip-rules.json' with { type: 'json' };
 import { RuleBook } from '../benefit-and-tax-rules/rule-book.js';
-import { BENEFIT_RULES_DAY, CHILD_RELATIONSHIPS, DEPENDENT_CHILD_UNDER_AGE, inMagiHousehold, isTaxUnitAdult, membersOf } from './households-by-program.js';
+import { BENEFIT_RULES_DAY, CHILD_RELATIONSHIPS, OTHER_INCOME_NOT_ADDED, inMagiHousehold, isTaxUnitAdult, membersOf } from './households-by-program.js';
 import { JURISDICTIONS } from './jurisdictions.js';
 
 const BOOK = new RuleBook([...RULES, ...MEDICAID_AND_CHIP_RULES]);
@@ -15,12 +21,99 @@ const STANDARDS_PREFIX = 'medicaid.magi-income-standards.';
 const MONTHS_PER_YEAR = 12;
 const PERCENT_TIMES_MONTHS = 1200;
 const DISREGARD_POINTS = 5;
-const ADULT_GROUP_FROM_AGE = 19;
-const ADULT_GROUP_UNDER_AGE = 65;
-const CHILD_UNDER_AGE = 19;
-const YOUNG_ADULT_UNDER_AGE = 21;
-const CHILDREN_1_TO_5_UNDER_AGE = 6;
 const EXPECTED_BABIES = 1;
+/** The ages of the adult group (19 to 64), for the note on a jurisdiction's Basic Health Program. */
+const ADULT_AGES = { from: 19, under: 65 };
+/** CHIP covers children under 19 at most (42 CFR 457.320(a)(2)). */
+const CHIP_CHILD_UNDER_AGE = 19;
+
+/**
+ * Each coverage group the screen tests, in the order the results list them: the rule that says whether a person
+ * fits it and the field of the jurisdiction's income standards record that holds its standard. Each rule reads its
+ * own coverage fact, jurisdiction_covers_ and the field's name. The mandatory groups of 42 CFR part 435 subpart B are
+ * the ones the adult group rule's x_eligible_for_mandatory_medicaid_group speaks of (435.119(b)(4)).
+ */
+const COVERAGE_GROUPS = [
+  { program: 'medicaid', id: 'infants', rule: 'medicaid.coverage-group.infants.fits', standard: 'medicaid_infants_under_1', mandatory: true, label: (standards) => `Infants under ${standards.medicaid_infants_under_age}` },
+  { program: 'medicaid', id: 'children-1-to-5', rule: 'medicaid.coverage-group.children-1-to-5.fits', standard: 'medicaid_children_1_to_5', mandatory: true, label: () => 'Children 1 to 5' },
+  { program: 'medicaid', id: 'children-6-to-18', rule: 'medicaid.coverage-group.children-6-to-18.fits', standard: 'medicaid_children_6_to_18', mandatory: true, label: () => 'Children 6 to 18' },
+  { program: 'medicaid', id: 'young-adults', rule: 'medicaid.coverage-group.young-adults-19-and-20.fits', standard: 'medicaid_young_adults_19_and_20', mandatory: false, label: () => 'Young adults 19 and 20' },
+  { program: 'medicaid', id: 'pregnant', rule: 'medicaid.coverage-group.pregnant-women.fits', standard: 'medicaid_pregnant_women', mandatory: true, label: () => 'Pregnant women' },
+  { program: 'medicaid', id: 'parents', rule: 'medicaid.coverage-group.parents-and-caretaker-relatives.fits', standard: 'medicaid_parents_and_caretaker_relatives', mandatory: true, label: () => 'Parents and other caretaker relatives' },
+  { program: 'medicaid', id: 'adults', rule: 'medicaid.coverage-group.adult-group.fits', standard: 'medicaid_adult_group', mandatory: false, label: () => 'The adult group, ages 19 to 64' },
+  { program: 'chip', id: 'chip-children', rule: 'chip.coverage-group.children.fits', standard: 'chip_children', mandatory: false, label: () => 'Children in CHIP' },
+  { program: 'chip', id: 'chip-pregnant', rule: 'chip.coverage-group.pregnant-women.fits', standard: 'chip_pregnant_women', mandatory: false, label: () => 'Pregnant women in CHIP' },
+];
+const MEDICAID_GROUPS = COVERAGE_GROUPS.filter((group) => group.program === 'medicaid' && group.id !== 'adults');
+const ADULT_GROUP = COVERAGE_GROUPS.find((group) => group.id === 'adults');
+const CHIP_GROUPS = COVERAGE_GROUPS.filter((group) => group.program === 'chip');
+
+/**
+ * Standards a jurisdiction's income standards record lacks, read from a rule of the jurisdiction's own. CMS's table has
+ * no footnote for Minnesota's young adults 19 and 20, so the young adults group rule's notes send an app to Minnesota's
+ * own standard (Minnesota DHS Eligibility Policy Manual 2.2.3.3).
+ */
+const JURISDICTION_STANDARD_RULES = { mn: { medicaid_young_adults_19_and_20: 'medicaid.mn.income-limit-percent.young-adults-19-to-20' } };
+
+/**
+ * Where CHIP covers children older than the record's statewide ending age in part of a jurisdiction. Note 6 of CMS's
+ * table, quoted in chip.coverage-group.children.fits: California's CHIP covers children under 2 statewide and under 19
+ * in three counties, which neither the record nor CMS names. The screen asks no county, so it passes the statewide age
+ * and says so in the result.
+ */
+const COUNTY_CHIP_AGES = { ca: { underAge: CHIP_CHILD_UNDER_AGE, where: 'three California counties' } };
+
+/**
+ * Facts the screen does not ask, with the value it passes for each. The agency checks each one on the application.
+ * - x_entitled_to_or_enrolled_in_medicare: false. The screen does not ask about Medicare; under 65 it comes mostly
+ *   with disability benefits, which the screen also does not ask.
+ * - x_enrolled_in_mandatory_medicaid_group: false, as the adult group rule's notes say for a screen that has not
+ *   enrolled anyone. x_eligible_for_mandatory_medicaid_group beside it is worked out from the mandatory groups.
+ * - x_is_caretaker_of_child_without_coverage: false. The screen does not ask whether the children have coverage; it
+ *   screens them for Medicaid and CHIP in the same household, and the family applies for them together.
+ * - age_is_condition_of_eligibility: true, as the methods-by-age rule's notes say for a screen that tests no group for
+ *   people 65 or older.
+ */
+const NOT_ASKED = {
+  x_entitled_to_or_enrolled_in_medicare: false,
+  x_enrolled_in_mandatory_medicaid_group: false,
+  x_is_caretaker_of_child_without_coverage: false,
+  age_is_condition_of_eligibility: true,
+};
+
+/**
+ * Facts the screen cannot settle, which it tries both ways: a group whose answer differs between them is one the
+ * person may fit, and an answer that rests on it is "can't tell".
+ * - x_was_eligible_for_and_received_medicaid_while_pregnant and x_was_eligible_for_and_received_chip_while_pregnant:
+ *   the screen does not ask what coverage someone had while pregnant.
+ * - jurisdiction_elected_medicaid_12_month_postpartum_coverage and jurisdiction_elected_chip_12_month_postpartum_coverage:
+ *   read from the jurisdiction's income standards record (elected_medicaid_12_month_postpartum_coverage and
+ *   elected_chip_12_month_postpartum_coverage) where it holds them; CMS's table, and so every record copied, does not.
+ */
+const NOT_ASKED_WHILE_PREGNANT = ['x_was_eligible_for_and_received_medicaid_while_pregnant', 'x_was_eligible_for_and_received_chip_while_pregnant'];
+const ELECTIONS = ['jurisdiction_elected_medicaid_12_month_postpartum_coverage', 'jurisdiction_elected_chip_12_month_postpartum_coverage'];
+
+/**
+ * Facts about a child that the screen does not ask, with the value it passes for each.
+ * - child_expected_to_finish_school_before_19: true for an 18-year-old the roster marks as a full-time student. The
+ *   screen does not ask when they finish.
+ * - jurisdiction_counts_18_year_old_students: true. The State plan option is not in the income standards record; the
+ *   screen counts such students so it does not miss their parents, and the agency applies its own plan.
+ * - jurisdiction_dropped_deprivation_requirement: true, with child_deprived_of_parental_support false. The record does
+ *   not say whether the jurisdiction dropped the deprivation requirement and the screen does not ask about the other
+ *   parent; the screen treats the requirement as dropped, and the agency applies its own plan.
+ * - x_qualifies_as_caretaker_under_jurisdiction_option: false. The record does not say whether the jurisdiction took
+ *   paragraph (3) of the caretaker relative definition.
+ */
+const CHILD_NOT_ASKED = {
+  child_expected_to_finish_school_before_19: true,
+  jurisdiction_counts_18_year_old_students: true,
+  jurisdiction_dropped_deprivation_requirement: true,
+  child_deprived_of_parental_support: false,
+  x_qualifies_as_caretaker_under_jurisdiction_option: false,
+};
+/** Stands in for the child when a person lives with no one else, so the parents group rule has every fact it reads. */
+const NO_CHILD = { key: 'no-child', relation: 'not_related', livesHere: false, age: 0, student: false };
 
 /** The ids of the copied jurisdiction income standards records, for the test that keeps jurisdictions.js in step. */
 export const STANDARDS_IDS = MEDICAID_AND_CHIP_RULES.map((rule) => rule.id).filter((id) => id.startsWith(STANDARDS_PREFIX));
@@ -28,23 +121,116 @@ export { JURISDICTIONS };
 
 const explain = (id) => BOOK.explain(id, BENEFIT_RULES_DAY);
 const value = (id, facts) => BOOK.value(id, facts, BENEFIT_RULES_DAY);
-
-/** The groups a person could be in and the income standard of each, from the jurisdiction's record. */
-function groupsFor(member, isCaretaker, standards) {
-  const groups = [];
-  const add = (program, id, label, standard) => { if (Number.isInteger(standard)) groups.push({ program, id, label, standard }); };
-  const { age } = member;
-  if (age < standards.medicaid_infants_under_age) add('medicaid', 'infants', `Infants under ${standards.medicaid_infants_under_age}`, standards.medicaid_infants_under_1);
-  else if (age < CHILDREN_1_TO_5_UNDER_AGE) add('medicaid', 'children-1-to-5', 'Children 1 to 5', standards.medicaid_children_1_to_5);
-  else if (age < CHILD_UNDER_AGE) add('medicaid', 'children-6-to-18', 'Children 6 to 18', standards.medicaid_children_6_to_18);
-  if (age >= CHILD_UNDER_AGE && age < YOUNG_ADULT_UNDER_AGE) add('medicaid', 'young-adults', 'Young adults 19 and 20', standards.medicaid_young_adults_19_and_20);
-  if (member.pregnant) add('medicaid', 'pregnant', 'Pregnant women', standards.medicaid_pregnant_women);
-  if (isCaretaker) add('medicaid', 'parents', 'Parents and other caretaker relatives', standards.medicaid_parents_and_caretaker_relatives);
-  if (age >= ADULT_GROUP_FROM_AGE && age < ADULT_GROUP_UNDER_AGE && !member.pregnant) add('medicaid', 'adults', 'The adult group, ages 19 to 64', standards.medicaid_adult_group);
-  if (age >= standards.chip_children_from_age && age < standards.chip_children_under_age) add('chip', 'chip-children', 'Children in CHIP', standards.chip_children);
-  if (member.pregnant) add('chip', 'chip-pregnant', 'Pregnant women in CHIP', standards.chip_pregnant_women);
-  return groups;
+const RULES_BY_ID = new Map([...RULES, ...MEDICAID_AND_CHIP_RULES].map((rule) => [rule.id, rule]));
+const factsReadCache = new Map();
+/** Every fact a rule reads, through the rules it refers to, so only those are tried both ways. */
+function factsRead(id) {
+  if (!factsReadCache.has(id)) {
+    const read = new Set();
+    const walk = (node) => {
+      if (Array.isArray(node)) node.forEach(walk);
+      else if (node && typeof node === 'object') {
+        if (typeof node.fact === 'string') read.add(node.fact);
+        if (typeof node.ref === 'string') factsRead(node.ref).forEach((fact) => read.add(fact));
+        Object.values(node).forEach(walk);
+      }
+    };
+    for (const version of RULES_BY_ID.get(id)?.versions ?? []) walk(version.logic);
+    factsReadCache.set(id, read);
+  }
+  return factsReadCache.get(id);
 }
+/** A rule's answers for every true or false value of the facts not known, given in `notKnown`. */
+const answersOver = (id, facts, [first, ...rest]) => (first === undefined
+  ? [value(id, facts)] : [false, true].flatMap((each) => answersOver(id, { ...facts, [first]: each }, rest)));
+/** A rule's answer, or null when it turns on a fact the screen does not know. */
+function answer(id, facts, notKnown) {
+  const read = factsRead(id);
+  const answers = new Set(answersOver(id, facts, notKnown.filter((fact) => read.has(fact))));
+  return answers.size === 1 ? [...answers][0] : null;
+}
+/** True, false, or null (not known), for a fact some of whose cases are not known: true if any case is, null if any is not known. */
+const anyOf = (values) => {
+  if (values.includes(true)) return true;
+  return values.includes(null) ? null : false;
+};
+
+/**
+ * The caretaker relative facts for one adult and one child (42 CFR 435.4). The roster gives each person's relationship
+ * to the filer only, so the filer and a spouse are the adults it can place. A child, grandchild, brother, sister,
+ * niece or nephew makes the filer a listed relative (paragraph (1)); a great-grandchild would need the jurisdiction's
+ * option, which the roster does not tell apart. The spouse of a listed relative is one too (paragraph (2)). The screen
+ * does not ask who takes primary responsibility for the child's care: it takes the filer and a spouse, who claim or
+ * keep the child, as doing so, and no one else.
+ */
+function caretakerFacts(adult, child) {
+  return {
+    ...CHILD_NOT_ASKED,
+    x_is_listed_relative_of_child: isTaxUnitAdult(adult) && CHILD_RELATIONSHIPS.has(child.relation),
+    child_lives_with_x: adult.livesHere && child.livesHere,
+    x_has_primary_responsibility_for_child_care: isTaxUnitAdult(adult),
+    child_age: child.age,
+    child_is_full_time_secondary_student: child.student,
+  };
+}
+
+/** Whether an adult is a caretaker relative of any child in the home (rule medicaid.caretaker-relative.fits). */
+const isCaretakerRelative = (adult, members) => members.some((child) => child.key !== adult.key
+  && value('medicaid.caretaker-relative.fits', caretakerFacts(adult, child)) === true);
+
+/** A group's standard: the jurisdiction's record, or the jurisdiction's own rule where the record lacks it. */
+function standardOf(group, standards, code) {
+  const rule = JURISDICTION_STANDARD_RULES[code]?.[group.standard];
+  return rule ? value(rule, {}) : standards[group.standard];
+}
+
+/**
+ * The facts every coverage group rule reads about one person. The pregnancy facts:
+ * - x_is_in_postpartum_period is the 60-day period of 42 CFR 435.4, which runs to the end of the month of its 60th day.
+ *   It is true when the roster says a pregnancy ended in the last 6 months, on or after POSTPARTUM_PERIOD_FROM.
+ * - x_is_in_12_month_postpartum_period is true for any pregnancy that ended in the last 6 months: the 12-month period
+ *   (section 1902(e)(16) of the Social Security Act) runs to the end of the month of its twelfth month. Breastfeeding
+ *   alone does not say when the pregnancy ended, so it counts for WIC only.
+ */
+function personFacts(member, members, standards, code) {
+  const spouseRelation = { self: 'spouse', spouse: 'self' }[member.relation];
+  const spouse = spouseRelation ? members.find((other) => other.relation === spouseRelation) : undefined;
+  const covers = Object.fromEntries(COVERAGE_GROUPS.map((group) => [`jurisdiction_covers_${group.standard}`, Number.isInteger(standardOf(group, standards, code))]));
+  const elections = Object.fromEntries(ELECTIONS.map((fact) => [fact, standards[fact.slice('jurisdiction_'.length)]]).filter(([, elected]) => typeof elected === 'boolean'));
+  return {
+    facts: {
+      ...NOT_ASKED,
+      ...covers,
+      ...elections,
+      age: member.age,
+      x_is_pregnant: member.pregnant,
+      x_is_in_postpartum_period: member.postpartum && member.inPostpartumPeriod,
+      x_is_in_12_month_postpartum_period: member.postpartum,
+      x_lives_with_spouse_who_is_caretaker_relative: Boolean(spouse?.livesHere && member.livesHere && isCaretakerRelative(spouse, members)),
+      medicaid_infants_under_age: standards.medicaid_infants_under_age,
+      chip_children_from_age: standards.chip_children_from_age,
+      chip_children_under_age: standards.chip_children_under_age,
+    },
+    notKnown: [...NOT_ASKED_WHILE_PREGNANT, ...ELECTIONS.filter((fact) => !(fact in elections))],
+  };
+}
+
+/** Whether a person fits a group: true, false or null when it turns on a fact the screen does not know. */
+function fits(group, facts, notKnown, member, members) {
+  if (group.id !== 'parents') return answer(group.rule, facts, notKnown);
+  // The parents group rule reads one child: the person fits it if any child in the home makes it true.
+  const others = members.filter((other) => other.key !== member.key);
+  return anyOf((others.length > 0 ? others : [NO_CHILD]).map((child) => answer(group.rule, { ...facts, ...caretakerFacts(member, child) }, notKnown)));
+}
+
+/**
+ * Why Medicaid cannot tell when someone had income other than wages: MAGI counts some kinds and leaves out others
+ * (42 CFR 435.603(e)), and the intake asks neither the kind nor the amount.
+ */
+/** A group's label inside a sentence: its first letter in lower case, so CHIP stays in capitals. */
+const lowerFirst = (label) => `${label.charAt(0).toLowerCase()}${label.slice(1)}`;
+
+const OTHER_INCOME_FOR_MAGI = `${OTHER_INCOME_NOT_ADDED} Medicaid counts some kinds, such as Social Security and unemployment, and not others, such as child support and SSI.`;
 
 /** Medicaid and CHIP for each person, with the household, income, standard and rule behind each answer. */
 export function medicaidAndChip(input, evaluation, jurisdictionCode) {
@@ -54,9 +240,9 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
   const jurisdiction = JURISDICTIONS.find((entry) => entry.code === jurisdictionCode.toUpperCase());
   const married = input.maritalStatus === 'married';
   const members = membersOf(input, evaluation);
-  const caretakerChild = members.some((member) => member.livesHere && CHILD_RELATIONSHIPS.has(member.relation)
-    && (member.age < DEPENDENT_CHILD_UNDER_AGE || (member.age === DEPENDENT_CHILD_UNDER_AGE && member.student)));
   const place = { lives_in_alaska: code === 'ak', lives_in_hawaii: code === 'hi' };
+  const otherIncome = input.otherIncome === true;
+  const countyChip = COUNTY_CHIP_AGES[code];
 
   const people = members.map((member) => {
     const household = members.filter((other) => inMagiHousehold(member, other, married));
@@ -67,43 +253,94 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
     const guidelineCents = value('medicaid.magi.poverty-guideline-for-family-size', { ...family, ...place });
     const unknownIncome = household.filter((other) => !isTaxUnitAdult(other) && !other.claimedByFiler);
     const monthlyIncomeCents = household.some(isTaxUnitAdult) ? Math.round(input.wagesCents / MONTHS_PER_YEAR) : 0;
-    const groups = groupsFor(member, isTaxUnitAdult(member) && caretakerChild, standards);
-    const highest = { medicaid: Math.max(0, ...groups.filter((g) => g.program === 'medicaid').map((g) => g.standard)),
-      chip: Math.max(0, ...groups.filter((g) => g.program === 'chip').map((g) => g.standard)) };
-    const tested = groups.map((group) => {
-      const withDisregard = group.standard === highest[group.program];
+    const magiMethods = value('medicaid.magi.methods-apply-by-age', { ...NOT_ASKED, age: member.age }) === true;
+    const { facts, notKnown } = personFacts(member, members, standards, code);
+
+    /** The groups among `groups` the person fits or may fit, each with its standard and whether `known` it fits. */
+    const fitting = (groups, extra, extraNotKnown) => groups.map((group) => ({ group, fit: fits(group, { ...facts, ...extra }, [...notKnown, ...extraNotKnown], member, members) }))
+      .filter(({ fit }) => fit !== false)
+      .map(({ group, fit }) => ({ program: group.program, id: group.id, rule: group.rule, mandatory: group.mandatory, label: group.label(standards), standard: standardOf(group, standards, code), fitsKnown: fit === true }));
+    // Whether wages alone are at or under each group's limit. The 5 point disregard goes to the highest standard among
+    // the groups the person fits in one program (42 CFR 435.603(d)(4)); a group the person only may fit counts as theirs
+    // when its own limit is worked, so each answer holds whether or not it applies. With other income, a pass on wages
+    // alone cannot be told.
+    const tested = (groups) => groups.map((group) => {
+      const known = groups.filter((other) => other.program === group.program && (other.fitsKnown || other === group));
+      const highest = Math.max(...known.map((other) => other.standard));
+      const withDisregard = value('medicaid.magi.group-gets-five-point-disregard', {
+        income_standard_percent_fpl: group.standard, highest_income_standard_percent_fpl: highest,
+      }) === true;
       const points = group.standard + (withDisregard ? DISREGARD_POINTS : 0);
+      const wagesPass = unknownIncome.length === 0 && value('medicaid.magi-income-at-or-under-standard', {
+        household_monthly_magi_cents: monthlyIncomeCents, income_standard_percent_fpl: group.standard,
+        group_has_highest_income_standard: withDisregard, ...family, ...place,
+      }) === true;
       return {
         ...group, disregard: withDisregard ? DISREGARD_POINTS : 0,
-        limitMonthlyCents: Math.floor((points * guidelineCents) / PERCENT_TIMES_MONTHS),
-        pass: unknownIncome.length === 0 && value('medicaid.magi-income-at-or-under-standard', {
-          household_monthly_magi_cents: monthlyIncomeCents, income_standard_percent_fpl: group.standard,
-          group_has_highest_income_standard: withDisregard, ...family, ...place,
-        }) === true,
+        limitMonthlyCents: Math.floor((points * guidelineCents) / PERCENT_TIMES_MONTHS), wagesPass, pass: wagesPass && !otherIncome,
       };
     });
+    /** True when wages pass a group the person surely fits, null when only a group they may fit, false otherwise. */
+    const passOn = (groups) => anyOf(groups.filter((group) => group.wagesPass).map((group) => (group.fitsKnown ? true : null)));
+    /** A fact for a rule: its value, or the fact goes in the not-known list. */
+    const asFact = (name, known) => (known === null ? [{}, [name]] : [{ [name]: known }, []]);
+
+    let groups = [];
+    if (magiMethods) {
+      // The Medicaid groups other than the adult group, then the adult group, which leaves out a person eligible for and
+      // enrolled in a mandatory group (x_eligible_for_mandatory_medicaid_group: wages pass a mandatory group they fit).
+      const others = fitting(MEDICAID_GROUPS, {}, []);
+      const eligibleFor = (medicaid) => passOn(medicaid.filter((group) => group.mandatory));
+      // The adult group's limit and disregard rest on whether the person fits it, and whether they are eligible for a
+      // mandatory group rests on the disregard, so the first pass tries the adult group with that fact both ways.
+      const firstPass = tested([...others, ...fitting([ADULT_GROUP], {}, ['x_eligible_for_mandatory_medicaid_group'])]);
+      const [eligibleFact, eligibleNotKnown] = asFact('x_eligible_for_mandatory_medicaid_group', eligibleFor(firstPass));
+      const medicaid = tested([...others, ...fitting([ADULT_GROUP], eligibleFact, eligibleNotKnown)]);
+      // CHIP leaves out a person found eligible or potentially eligible for Medicaid (42 CFR 457.310(b)(2)(i)): true when
+      // wages pass a Medicaid group they fit. With income other than wages, wages stand in; the answer is "can't tell" then.
+      const [foundFact, foundNotKnown] = asFact('x_found_eligible_or_potentially_eligible_for_medicaid', passOn(medicaid));
+      groups = [...medicaid, ...tested(fitting(CHIP_GROUPS, foundFact, foundNotKnown))];
+    }
+    const incomeNotKnown = unknownIncome.length > 0 || otherIncome;
+    const passing = (program) => groups.find((group) => group.program === program && group.pass && group.fitsKnown);
+    const mayPass = groups.find((group) => group.pass && !group.fitsKnown);
 
     let result; let reason;
-    if (member.age >= ADULT_GROUP_UNDER_AGE) { result = 'cant_tell'; reason = 'Medicaid for people 65 or older uses other income and savings rules, which this screen does not cover.'; }
+    if (!magiMethods) { result = 'cant_tell'; reason = 'Medicaid for people 65 or older uses other income and savings rules, which this screen does not cover.'; }
     else if (!member.citizenOrResident) { result = 'cant_tell'; reason = 'Medicaid and CHIP depend on immigration status, which this screen does not ask.'; }
     else if (unknownIncome.includes(member)) { result = 'cant_tell'; reason = 'This screen asks only the filer\'s wages, not this person\'s own income.'; }
     else if (unknownIncome.length > 0) { result = 'cant_tell'; reason = `Their Medicaid household includes ${unknownIncome.map((other) => other.label).join(' and ')}, whose income this screen does not ask.`; }
-    else if (tested.some((group) => group.program === 'medicaid' && group.pass)) { result = 'medicaid'; reason = `Income is at or under the limit for ${tested.find((group) => group.program === 'medicaid' && group.pass).label.toLowerCase()}.`; }
-    else if (tested.some((group) => group.program === 'chip' && group.pass)) { result = 'chip'; reason = 'Income is over the Medicaid limits but at or under the CHIP limit.'; }
-    else if (tested.length === 0) { result = 'not_likely'; reason = `${jurisdiction.name} has no Medicaid group for adults like them who are not pregnant and not raising a child.`; }
-    else { result = 'not_likely'; reason = 'Income is over the limit for every group they could be in.'; }
-    if (result === 'not_likely' && standards.basic_health_program_adults_up_to && member.age >= ADULT_GROUP_FROM_AGE && member.age < ADULT_GROUP_UNDER_AGE) {
+    else if (otherIncome && groups.some((group) => group.wagesPass)) { result = 'cant_tell'; reason = `Wages alone are at or under a limit they could use. ${OTHER_INCOME_FOR_MAGI}`; }
+    else if (passing('medicaid')) { result = 'medicaid'; reason = `Income is at or under the limit for ${lowerFirst(passing('medicaid').label)}.`; }
+    else if (mayPass) {
+      const program = mayPass.program === 'chip' ? 'CHIP' : 'Medicaid';
+      const election = `jurisdiction_elected_${mayPass.program}_12_month_postpartum_coverage`;
+      result = 'cant_tell';
+      reason = `Income is at or under the limit for ${lowerFirst(mayPass.label)}, which covers the 12 months after a pregnancy only for someone who had ${program} while pregnant, where the jurisdiction chose 12 months. This screen does not ask the first${election in facts ? '' : `, and its record for ${jurisdiction.name} does not say the second`}.`;
+    }
+    else if (passing('chip')) { result = 'chip'; reason = 'Income is over the Medicaid limits but at or under the CHIP limit.'; }
+    else if (groups.length === 0) { result = 'not_likely'; reason = `${jurisdiction.name} has no Medicaid group for adults like them who are not pregnant and not raising a child.`; }
+    else { result = 'not_likely'; reason = `${otherIncome ? 'Wages alone are' : 'Income is'} over the limit for every group they could be in.`; }
+    if (result === 'not_likely' && standards.basic_health_program_adults_up_to && member.age >= ADULT_AGES.from && member.age < ADULT_AGES.under) {
       reason += ` ${jurisdiction.name} covers adults up to ${standards.basic_health_program_adults_up_to}% of the poverty guideline through its Basic Health Program.`;
+    }
+    if (countyChip && result !== 'medicaid' && magiMethods && member.age >= standards.chip_children_under_age && member.age < countyChip.underAge) {
+      reason += ` In ${countyChip.where}, CHIP covers children under ${countyChip.underAge} up to ${standards.chip_children}% of the poverty guideline; this screen asks no county, so it uses the statewide age, under ${standards.chip_children_under_age}.`;
     }
 
     return {
       key: member.key, label: member.label, age: member.age, familySize, household: household.map((other) => other.label),
-      monthlyIncomeCents: unknownIncome.length > 0 ? null : monthlyIncomeCents, guidelineCents, groups: tested, result, reason,
+      monthlyIncomeCents: incomeNotKnown ? null : monthlyIncomeCents, guidelineCents,
+      groups: groups.map(({ wagesPass, mandatory, ...group }) => group), result, reason,
     };
   });
 
   return {
     jurisdiction, asOf: standards.as_of, people,
-    rules: [standardsId, 'medicaid.magi-household.member', 'medicaid.magi.family-size', 'medicaid.magi.poverty-guideline-for-family-size', 'medicaid.magi-income-at-or-under-standard'].map(explain),
+    rules: [
+      standardsId, ...Object.values(JURISDICTION_STANDARD_RULES[code] ?? {}), 'medicaid.magi-household.member', 'medicaid.magi.family-size', 'medicaid.magi.poverty-guideline-for-family-size',
+      'medicaid.magi.methods-apply-by-age', 'medicaid.dependent-child.fits', 'medicaid.caretaker-relative.fits',
+      ...COVERAGE_GROUPS.map((group) => group.rule), 'medicaid.magi.group-gets-five-point-disregard', 'medicaid.magi-income-at-or-under-standard',
+    ].map(explain),
   };
 }

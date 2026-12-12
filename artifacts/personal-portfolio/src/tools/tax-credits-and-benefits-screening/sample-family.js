@@ -12,6 +12,8 @@ export const SAMPLE_FAMILY = {
   withheldCents: 0,
   rentCents: 100000,
   childCareCents: 0,
+  /** Part III: no one in the household had income other than wages. */
+  otherIncome: false,
   filedMonthName: 'February 2027',
   screeningRulesOn: '2027-02-01',
   refundMonth: '2027-03',
@@ -25,6 +27,7 @@ export const SAMPLE_HOUSEHOLD = {
   withheldCents: SAMPLE_FAMILY.withheldCents,
   rentCents: SAMPLE_FAMILY.rentCents,
   childCareCents: SAMPLE_FAMILY.childCareCents,
+  otherIncome: SAMPLE_FAMILY.otherIncome,
 };
 
 /** Quick picks for W-2 wages, with the sample family's own wages first. */

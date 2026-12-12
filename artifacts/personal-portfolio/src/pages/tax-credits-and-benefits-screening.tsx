@@ -43,7 +43,7 @@ type Screen = 'start' | Question | 'results';
 const QUESTIONS: { id: Question; label: string; title: string }[] = [
   { id: 'household', label: 'Household', title: 'Parts I and II: the taxpayer and the household' },
   { id: 'filing', label: 'Filing status', title: `Filing status for the ${TAX_YEAR} return` },
-  { id: 'income', label: 'Income', title: `Income: wages from jobs in ${TAX_YEAR}` },
+  { id: 'income', label: 'Income', title: `Part III: income in ${TAX_YEAR}` },
   { id: 'expenses', label: 'Expenses', title: 'Expenses: child care, rent and utilities' },
   { id: 'consents', label: 'Consents', title: 'Consents for the benefits checks' },
   { id: 'review', label: 'Quality review', title: 'Quality review' },
@@ -55,7 +55,8 @@ const FORMER_STEPS: Record<string, Screen> = { pay: 'income', costs: 'expenses',
 type AmountKey = 'wagesCents' | 'withheldCents' | 'rentCents' | 'childCareCents';
 type Errors = Partial<Record<string, string>>;
 type Texts = Record<AmountKey, string>;
-interface Answers { household: HouseholdAnswers; filingStatus: FilingStatus | null; texts: Texts; consents: Consents }
+/** otherIncome: Part III's answer to whether anyone in the household had income other than wages, or null before it is answered. */
+interface Answers { household: HouseholdAnswers; filingStatus: FilingStatus | null; texts: Texts; otherIncome: boolean | null; consents: Consents }
 
 /** The typed amounts. A blank optional amount counts as $0, so "none" needs no typing. */
 const AMOUNT_FIELDS: Record<AmountKey, { label: string; summary: string; hint: string; maximumCents: number; optional: boolean; testId: string; siteQuestion?: boolean }> = {
@@ -68,7 +69,7 @@ const FIELDS_ON: Partial<Record<Question, AmountKey[]>> = {
   income: ['wagesCents', 'withheldCents'],
   expenses: ['childCareCents', 'rentCents'],
 };
-const BLANK: Answers = { household: BLANK_HOUSEHOLD, filingStatus: null, texts: { wagesCents: '', withheldCents: '', rentCents: '', childCareCents: '' }, consents: BLANK_CONSENTS };
+const BLANK: Answers = { household: BLANK_HOUSEHOLD, filingStatus: null, texts: { wagesCents: '', withheldCents: '', rentCents: '', childCareCents: '' }, otherIncome: null, consents: BLANK_CONSENTS };
 
 const answersFor = (household: Household, consents: Consents): Answers => ({
   household: SAMPLE_HOUSEHOLD_ANSWERS,
@@ -79,6 +80,7 @@ const answersFor = (household: Household, consents: Consents): Answers => ({
     rentCents: String(household.rentCents / CENTS_PER_DOLLAR),
     childCareCents: String(household.childCareCents / CENTS_PER_DOLLAR),
   },
+  otherIncome: household.otherIncome === true,
   consents,
 });
 
@@ -115,6 +117,7 @@ function problemsOn(question: Question, answers: Answers): Errors {
   (FIELDS_ON[question] ?? [])
     .filter((field) => readAmount(field, answers.texts[field]) === null)
     .forEach((field) => { errors[field] = `Enter whole dollars from $0 to ${money(AMOUNT_FIELDS[field].maximumCents)}.`; });
+  if (question === 'income' && answers.otherIncome === null) errors.otherIncome = 'Select whether anyone in the household had income other than wages.';
   if (question === 'income' && !errors.wagesCents && !errors.withheldCents) {
     if ((readAmount('withheldCents', answers.texts.withheldCents) ?? 0) > (readAmount('wagesCents', answers.texts.wagesCents) ?? 0)) {
       errors.withheldCents = 'Tax withheld cannot be more than the wages.';
@@ -142,6 +145,7 @@ function householdFrom(answers: Answers): Household | null {
     withheldCents: amount('withheldCents'),
     rentCents: amount('rentCents'),
     childCareCents: amount('childCareCents'),
+    otherIncome: answers.otherIncome === true,
   };
 }
 
@@ -209,9 +213,11 @@ function saved(): Saved | null {
         household: restoredHousehold(answers.household),
         filingStatus: answers.filingStatus ?? null,
         texts: { ...BLANK.texts, ...answers.texts },
+        otherIncome: typeof answers.otherIncome === 'boolean' ? answers.otherIncome : null,
         consents: restoredConsents(answers.consents),
       },
-      results: raw?.results ?? null,
+      // Results saved before Part III asked about other income are worked out again once it is answered.
+      results: typeof raw?.results?.otherIncome === 'boolean' ? raw.results : null,
     };
   } catch {
     return null;
@@ -379,15 +385,57 @@ function MoneyField({ id, field, text, error, onChange }: { id: string; field: A
   );
 }
 
+/** The quality review's words for Part III's other income answer, by its value. */
+const OTHER_INCOME_WORDS: Record<string, string> = { true: 'Yes, someone in the household', false: 'No', null: '' };
+
+/**
+ * Part III's other income question, as yes or no. The intake asks only whether there was any: the screen does not add it
+ * up, and each result says where it leaves the answer unknown.
+ */
+function OtherIncomeQuestion({ id, value, error, onChange }: { id: string; value: boolean | null; error?: string; onChange: (value: boolean) => void }) {
+  const described = [`${id}-hint`, error ? `${id}-error` : ''].filter(Boolean).join(' ');
+  return (
+    <div className={`screener-field screener-other-income${error ? ' screener-group-error' : ''}`}>
+      <SiteQuestion />
+      <fieldset className="usa-fieldset" aria-describedby={described}>
+        <legend className="usa-legend screener-label">Did anyone in the household have income other than wages in {TAX_YEAR}?</legend>
+        <p id={`${id}-hint`} className="usa-hint screener-hint">For example Social Security, SSI, unemployment, child support, self-employment, a pension or disability payments.</p>
+        <FieldError id={`${id}-error`} message={error} />
+        <div className="screener-radios">
+          {([true, false] as const).map((option) => {
+            const optionId = option ? id : `${id}-no`;
+            return (
+              <div className="usa-radio screener-radio" key={String(option)}>
+                <input
+                  className="usa-radio__input usa-radio__input--tile" type="radio" id={optionId} name="other-income"
+                  checked={value === option} onChange={() => { onChange(option); }} data-testid={`button-other-income-${option ? 'yes' : 'no'}`}
+                />
+                <label className="usa-radio__label" htmlFor={optionId}>{option ? 'Yes' : 'No'}</label>
+              </div>
+            );
+          })}
+        </div>
+      </fieldset>
+    </div>
+  );
+}
+
 /** The tip beside each money question. */
 const MONEY_TIPS: Partial<Record<Question, { summary: string; body: ReactNode }>> = {
   income: {
     summary: 'Where on the W-2?',
     body: (
-      <p>
-        Each employer sends a Form W-2 by the end of January. Box 1 is wages and box 2 is federal income tax withheld.
-        Add up every W-2. This screen covers wages up to $100,000 and no other income.
-      </p>
+      <>
+        <p>
+          Each employer sends a Form W-2 by the end of January. Box 1 is wages and box 2 is federal income tax withheld.
+          Add up every W-2. This screen covers wages up to $100,000.
+        </p>
+        <p>
+          Part III of Form 13614-C lists other kinds of income, such as unemployment, Social Security and self-employment.
+          This site also asks about anyone else in the household and about child support, which the benefits checks count.
+          The screen does not add that income up: where it could change an answer, the results say they cannot tell.
+        </p>
+      </>
     ),
   },
   expenses: {
@@ -622,6 +670,12 @@ export default function TaxCreditsAndBenefitsScreening() {
                     {(FIELDS_ON[question.id] ?? []).map((field) => (
                       <MoneyField key={field} id={fieldId(field)} field={field} text={answers.texts[field]} error={errors[field]} onChange={(text) => { setText(field, text); }} />
                     ))}
+                    {question.id === 'income' && (
+                      <OtherIncomeQuestion
+                        id={fieldId('otherIncome')} value={answers.otherIncome} error={errors.otherIncome}
+                        onChange={(otherIncome) => { setAnswers((current) => ({ ...current, otherIncome })); }}
+                      />
+                    )}
                   </fieldset>
                   <Tip summary={MONEY_TIPS[question.id]?.summary ?? ''}>{MONEY_TIPS[question.id]?.body}</Tip>
                 </div>
@@ -671,7 +725,7 @@ export default function TaxCreditsAndBenefitsScreening() {
               roster={householdInput(answers.household)}
               jurisdiction={answers.household.jurisdiction ?? ''}
               headingRef={headingRef}
-              isSample={(['filingStatus', 'children', 'withheldCents', 'rentCents', 'childCareCents'] as const).every((key) => results[key] === sample[key])}
+              isSample={(['filingStatus', 'children', 'withheldCents', 'rentCents', 'childCareCents', 'otherIncome'] as const).every((key) => results[key] === sample[key])}
               consentToUse={useInEffect(answers.consents)}
               referral={referralInEffect(answers.consents, where !== null, coversOf(answers))}
               staleConsents={{
@@ -698,7 +752,7 @@ export default function TaxCreditsAndBenefitsScreening() {
               { term: 'Rules', detail: `Federal tax year ${TAX_YEAR}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}. Medicaid and CHIP income limits for the 50 States and DC, with the 2026 poverty guidelines. WIC income guidelines for July 2026 to June 2027. Federal LIHEAP limits for fiscal year 2027.` },
               { term: 'Covers', detail: 'W-2 wages up to $100,000, the taxpayer, a spouse and up to 5 other people' },
               { term: 'Consents', detail: 'A consent to use for each benefits check and a consent to disclose for a referral, each signed with a PIN the taxpayer types' },
-              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, other income, income taxes other than federal, SNAP standard utility allowances, Medicaid for people 65 or older, the WIC nutrition risk check, and LIHEAP limits a jurisdiction sets below the federal maximum' },
+              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, the amount of income other than wages, income taxes other than federal, SNAP standard utility allowances, Medicaid for people 65 or older, the WIC nutrition risk check, and LIHEAP limits a jurisdiction sets below the federal maximum' },
               { term: 'Your entries', detail: 'Stay in this browser tab. Nothing is sent, and no referral leaves the page.' },
             ]}
           />
@@ -793,6 +847,7 @@ function QualityReview({ headingRef, answers, onChange }: { headingRef: RefObjec
       value: money(readAmount(field, answers.texts[field]) ?? 0),
       screen: (field === 'wagesCents' || field === 'withheldCents' ? 'income' : 'expenses') as Question,
     })),
+    { key: 'Income other than wages', value: OTHER_INCOME_WORDS[String(answers.otherIncome)], screen: 'income' },
     { key: 'Consent to use', value: use ? `Signed ${longDate(use.signedOn)} for ${usesSigned}` : answers.consents.use.signedOn ? 'The checked uses changed after signing. The taxpayer signs again before any benefits check' : 'Not signed, so no benefits checks', screen: 'consents' },
     { key: 'Consent to disclose', value: referral && where ? `Signed ${longDate(referral.signedOn)} for a referral to ${agencyFor(where)}` : answers.consents.disclose.signedOn ? 'The agency or the information in the referral changed after signing. The taxpayer signs again before any referral' : 'Not signed, so no referral', screen: 'consents' },
   ];
