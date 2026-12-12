@@ -20,7 +20,7 @@ export const TOOL_VIDEOS = {
   },
   'medical-exemption-form-checker': {
     file: 'medical-exemption-form-checker',
-    seconds: 138,
+    seconds: 140,
     shows:
       'A clinic gets a medical exemption form for SNAP and Medicaid, starting from the Tools page. "Do I need a form?" shows the ways the federal rules skip a medical form, each linked to its rule. Then the form is checked against both rules, 8 questions in all: who can sign, a diagnosis, what the doctor or nurse decides, clear cases, agency records first, a medical records release, how it asks about medical frailty and a way to ask when a condition is not on a list. The review finds 4 of 8 parts don\'t fully match, gives one line for each program, opens what the rule says about a diagnosis with its source, and ends on the model form and a one-page letter a provider can sign.',
   },
@@ -32,7 +32,7 @@ export const TOOL_VIDEOS = {
   },
   'tax-and-benefits-policy-navigator': {
     file: 'tax-and-benefits-policy-navigator',
-    seconds: 120,
+    seconds: 121,
     shows:
       'A benefits navigator in Philadelphia helps a parent of two, starting from the Tools page and opening the policy navigator. The household check runs on Philadelphia, Pennsylvania and federal rules: one parent and two children, wages of $2,300 a month, rent of $1,100 and heat paid, with the homeowner boxes cleared. The tax consent form is left for the client to sign, the answers are read back, and every program is checked at once. The results estimate $551 a month in benefits and $10,581.90 a year in tax credits, give a line for each program, and show the SNAP calculation with its primary sources.',
   },

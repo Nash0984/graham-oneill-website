@@ -130,7 +130,7 @@ const TOOLS: Tool[] = [
         <details className="tools-tip">
           <summary>Before you open it</summary>
           <p id="tool-partner-change-reporting-note">
-            Sample organizations and cases let you send a report and see every check, including the ones that refuse it.
+            Organizations send reports through a signed API, which the app's API directory describes, so there is no form for sending one.
             The staff screens need an account, and the person's consent page needs a one-time code from staff, so the
             videos below show both. The tax return screens use real fields, such as case number, filing status and
             income amounts, so enter no personal information on the public copy; the app itself says to enter no Social

@@ -20,6 +20,8 @@ export const video = {
     const tool = page.getByTestId('link-tool-policy-navigator-run');
     const number = (label) => page.getByRole('spinbutton', { name: label });
     const box = (label) => page.getByRole('checkbox', { name: label });
+    // USWDS draws each checkbox on its label and moves the real input off screen, so a visitor clicks the label.
+    const boxLabel = (label) => page.locator('label.usa-checkbox__label').filter({ hasText: label });
     const next = page.getByRole('button', { name: 'Continue' });
     await r.begin('/tools', tool, {
       label: 'Tax and Benefits Policy Navigator',
@@ -67,13 +69,15 @@ export const video = {
     await r.type(rent, '1100');
     const owns = box(/^Someone in the household owns the home/u);
     const taxes = box(/^Property taxes are paid up/u);
-    await r.show(owns);
-    await r.say('The family rents, so the homeowner boxes are cleared', [owns, taxes]);
-    await r.click(owns);
-    await r.click(taxes);
+    const ownsLabel = boxLabel(/^Someone in the household owns the home/u);
+    const taxesLabel = boxLabel(/^Property taxes are paid up/u);
+    await r.show(ownsLabel);
+    await r.say('The family rents, so the homeowner boxes are cleared', [ownsLabel, taxesLabel]);
+    if (await owns.isChecked()) await r.click(ownsLabel);
+    if (await taxes.isChecked()) await r.click(taxesLabel);
     if ((await owns.isChecked()) || (await taxes.isChecked())) throw new Error('The homeowner boxes did not clear.');
     await r.click(next, false);
-    const consent = box(/^I confirm the client signed the IRS consent form/u);
+    const consent = boxLabel(/^I confirm the client signed the IRS consent form/u);
     await r.show(consent);
     await r.say('Tax facts go into a benefit check only after the client signs a consent form', consent);
     await r.pause(1500);
@@ -99,9 +103,12 @@ export const video = {
     await r.show(snap);
     await r.say('Each result shows its calculation', snap);
     await r.pause(2000);
-    const sources = page.getByRole('group').filter({ hasText: /^Sources for this program/u }).first();
-    await r.show(sources);
-    await r.click(sources.locator('summary'), 'And the primary sources behind it', sources);
+    // The SNAP result's own sources: a USWDS accordion whose button opens the list.
+    const snapResult = page.locator('li').filter({ has: snap }).first();
+    const sourcesButton = snapResult.getByRole('button', { name: /^Sources for this program/u });
+    const sources = snapResult.locator('.usa-accordion.sources');
+    await r.show(sourcesButton);
+    await r.click(sourcesButton, 'And the primary sources behind it', sources);
     await r.pause(3500);
     await r.end({
       label: 'The estimate',
