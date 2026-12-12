@@ -12,8 +12,11 @@ export interface Household {
   ctcChildren?: number;
   otherDependents?: number;
   earnedCreditOpen?: boolean;
+  /** People in the SNAP household from the household table (rule snap.household.same-household). Left out, the filer, a spouse and the children. */
+  snapHouseholdSize?: number;
 }
 export interface Source { label: string; url: string; detail: string | null }
+/** versionFrom: the latest start day among the line's rule and the rules it reads, so a line shows when its figures took effect. */
 export interface LineRule { id: string; title: string; versionFrom: string }
 export interface Line { label: string; cents: number; sources: Source[]; entered?: boolean; rule?: LineRule }
 export interface TaxReturn {
@@ -48,6 +51,8 @@ export interface SnapScreen {
   maximumBenefitCents: number;
   grossLimitCents: number;
   netLimitCents: number;
+  /** The same worksheet worked by qc_platform's calc(); `differences` names each shared rule whose value the two ways disagree on. */
+  crossCheck: { agrees: boolean; differences: string[] };
   lines: Line[];
 }
 export interface PayPoint { wagesCents: number; eitcCents: number; refundableChildCreditCents: number; snapYearCents: number; totalCents: number }
@@ -60,4 +65,5 @@ export function payCurve(household: Household, options?: { stepCents?: number; t
 export const LINKS: { refundNotCounted: Source; consentToShare: Source; refundNotCountedMonths: number };
 export const FILING_STATUSES: { id: FilingStatus; label: string; needsChild: boolean }[];
 export const TAX_RULES_DAY: string;
+export const SNAP_RULES_DAY: string;
 export const TAX_RULE_IDS: Record<'standardDeductionCents' | 'taxableCents' | 'taxCents' | 'childCreditCents' | 'childCreditUsedCents' | 'refundableChildCreditCents' | 'eitcCents', string>;

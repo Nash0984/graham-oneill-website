@@ -8,9 +8,9 @@ export interface ToolVideo { file: string; seconds: number; shows: string }
 export const TOOL_VIDEOS = {
   'tax-credits-and-benefits-screening': {
     file: 'tax-credits-and-benefits-screening',
-    seconds: 149,
+    seconds: 171,
     shows:
-      'A tax site volunteer helps a single parent of two, starting from the Tools page. The parent is 34 and pays more than half the cost of the home. A baby born this year counts because the home was theirs for all 3 months the baby was alive, and a 7-year-old counts too. Head of household opens up, then wages, tax taken out, rent and child care are entered and checked with the parent. The results show about $10,445 back, who counts for each credit with the law behind each test, how each line is worked out, and a SNAP check of about $530 a month from the same answers.',
+      'A tax site volunteer walks a single parent of two in Pennsylvania through a free tax site visit, starting from the Tools page. After what to bring, the intake follows Form 13614-C: the State, the parent\'s age and number, not married, and in the volunteer-only panel that the parent pays over half the cost of the home. A 4-year-old and a 7-year-old live with the parent all year. The volunteer settles head of household, then enters W-2 wages, tax withheld, child care, and rent and utilities as the site\'s added benefits question. The parent signs two separate consents with the wording federal rules require: a consent to use, choosing SNAP and Medicaid and CHIP screening one by one, and a consent to disclose that lists every field a referral to the Pennsylvania agency would carry. After the quality review, the results show about $10,445 back, who counts for each credit, a SNAP check of about $530 a month and Medicaid or CHIP likely for all 3 people, each on the consent it rests on, and the referral, with nothing sent.',
   },
   'benefits-by-immigration-status': {
     file: 'benefits-by-immigration-status',
@@ -20,7 +20,7 @@ export const TOOL_VIDEOS = {
   },
   'medical-exemption-form-checker': {
     file: 'medical-exemption-form-checker',
-    seconds: 140,
+    seconds: 141,
     shows:
       'A clinic gets a medical exemption form for SNAP and Medicaid, starting from the Tools page. "Do I need a form?" shows the ways the federal rules skip a medical form, each linked to its rule. Then the form is checked against both rules, 8 questions in all: who can sign, a diagnosis, what the doctor or nurse decides, clear cases, agency records first, a medical records release, how it asks about medical frailty and a way to ask when a condition is not on a list. The review finds 4 of 8 parts don\'t fully match, gives one line for each program, opens what the rule says about a diagnosis with its source, and ends on the model form and a one-page letter a provider can sign.',
   },
@@ -32,7 +32,7 @@ export const TOOL_VIDEOS = {
   },
   'tax-and-benefits-policy-navigator': {
     file: 'tax-and-benefits-policy-navigator',
-    seconds: 121,
+    seconds: 122,
     shows:
       'A benefits navigator in Philadelphia helps a parent of two, starting from the Tools page and opening the policy navigator. The household check runs on Philadelphia, Pennsylvania and federal rules: one parent and two children, wages of $2,300 a month, rent of $1,100 and heat paid, with the homeowner boxes cleared. The tax consent form is left for the client to sign, the answers are read back, and every program is checked at once. The results estimate $551 a month in benefits and $10,581.90 a year in tax credits, give a line for each program, and show the SNAP calculation with its primary sources.',
   },

@@ -1,5 +1,6 @@
-/* Tax credits and SNAP screening: one question or one answer a screen, on GOV.UK question-page patterns with a
-   USWDS step indicator. Values follow the shared round 2 visual spec: Source Sans 3 inside the tool, an 8px
+/* Tax credits and SNAP screening: one site visit, one part of the intake or one answer a screen, on GOV.UK
+   question-page patterns with a USWDS step indicator. Volunteer-only questions sit in the gray panel of Form 13614-C
+   and the consents look like signed forms. Values follow the shared round 2 visual spec: Source Sans 3 inside the tool, an 8px
    spacing grid (.5, 1, 1.5, 2, 3, 4rem), a 40rem step column, 48px controls and closed "Why?" tips. */
 .screener {
   --screener-error: #b50909; /* USWDS red-60v */
@@ -7,7 +8,7 @@
 }
 .screener-screen { max-width: 40rem; font-size: var(--text-base); line-height: 1.5; }
 .screener-screen p { margin: 0 0 1rem; }
-.screener-screen h1, .screener-screen h2 { font-family: var(--sans); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: var(--text); }
+.screener-screen h1, .screener-screen h2, .screener-screen h3, .screener-screen h4 { font-family: var(--sans); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: var(--text); }
 .screener-screen h2 { margin: 3rem 0 1rem; font-size: 1.5rem; }
 .screener-screen :is(h1, h2):focus { outline: none; }
 .screener-screen :is(h1, h2):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -22,7 +23,12 @@
 .screener-start > p { max-width: 38rem; }
 .screener-start-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 1.5rem 0 1rem; }
 .screener-start-actions .screener-link-button { font-size: 1.125rem; }
-.screener-private { margin: 0; color: var(--muted); font-size: .95rem; }
+.screener-screen .screener-private { margin: 1.5rem 0 0; color: var(--muted); font-size: .95rem; }
+.screener-screen .screener-start-title { margin: 2rem 0 .5rem; font-size: 1.25rem; }
+.screener.uswds-tool .screener-bring { margin: 0 0 1rem; }
+.screener-sample { margin: 2rem 0 0; padding: 1rem 1.5rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
+.screener-screen .screener-sample .screener-start-title { margin-top: 0; }
+.screener-sample .screener-check { margin-bottom: .5rem; }
 .screener-screen .screener-byline { margin: .5rem 0 0; color: var(--muted); font-size: .95rem; }
 
 /* Buttons: the USWDS button. One primary per screen, outline for the secondary, underlined text for the rest. */
@@ -80,6 +86,40 @@
 .screener.uswds-tool .screener-person > .usa-legend { padding: 0 .5rem; font-weight: 700; width: auto; }
 .screener-person .screener-link-button { margin-top: 1rem; }
 .screener-household .screener-secondary { margin-top: 1.5rem; }
+.screener-household-table { font-size: 1rem; }
+.screener-intro { max-width: 38rem; }
+
+/* The gray panel of Form 13614-C, over the questions only a certified volunteer answers. */
+.screener-volunteer { margin: 1.5rem 0 0; padding: 1rem 1rem 1.25rem; background: var(--surface-2); border: 1px solid var(--control-border); border-radius: 4px; }
+.screener-screen .screener-volunteer-title { margin: 0 0 .5rem; font-size: var(--text-sm); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--text); }
+.screener.uswds-tool .screener-volunteer .screener-check:first-of-type { margin-top: .5rem; }
+.screener.uswds-tool .screener-volunteer .screener-radio .usa-radio__input--tile:not(:disabled) + .usa-radio__label { background: var(--surface); }
+/* A question this site adds for the benefits checks: a tag, then the question. */
+.screener-tag { display: inline-block; margin: 0 0 .25rem; padding: .125rem .5rem; color: var(--text); background: var(--surface); border: 1px solid var(--control-border); border-radius: 2px; font-size: var(--text-sm); font-weight: 700; }
+.screener-site-question { margin: 1.5rem 0 0; }
+.screener.uswds-tool .screener-site-question .screener-check:first-of-type { margin-top: .5rem; }
+
+/* The consent forms: each a signed paper, with its mandatory statements, the choices, the PIN and the date. */
+.screener-form { margin: 2rem 0 0; padding: 1.5rem; background: var(--surface); border: 2px solid var(--control-border); border-radius: 4px; }
+.screener-screen .screener-form-title { margin: 0 0 1rem; font-size: 1.375rem; }
+.screener-parties { display: grid; gap: .25rem; margin: 0 0 1rem; padding: 0 0 1rem; border-bottom: 1px solid var(--rule); }
+.screener-parties div { display: flex; gap: .5rem; }
+.screener-parties dt { min-width: 6rem; font-weight: 700; }
+.screener-parties dd { margin: 0; }
+.screener-form p, .screener-form .screener-referral { font-size: 1rem; }
+.screener.uswds-tool .screener-form-choices { margin: 1rem 0; }
+.screener.uswds-tool .screener-form-legend { font-weight: 700; }
+.screener-signature { margin: 1.5rem 0 0; padding: 1rem 0 0; border-top: 2px solid var(--text); }
+.screener-signature.screener-group-error { padding-left: 1rem; }
+.screener.uswds-tool .screener-pin { max-width: 14rem; margin: 0; }
+.screener.uswds-tool .screener-pin[aria-invalid="true"] { border-color: var(--screener-error); }
+.screener-screen .screener-signature-date { margin: .75rem 0 0; font-weight: 700; }
+.screener.uswds-tool .screener-alert { margin: 0; }
+.screener-referral { margin: 1rem 0; border-top: 1px solid var(--rule); }
+.screener-referral div { display: grid; gap: 0 1rem; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+.screener-referral dt { font-weight: 700; }
+.screener-referral dd { margin: 0; }
+@media (min-width: 40em) { .screener-referral div { grid-template-columns: 14rem 1fr; } }
 
 /* Who counts for each credit */
 .screener-who { margin: 2rem 0 0; }
@@ -147,8 +187,11 @@
 .screener-rows dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .screener-strong { font-weight: 700; }
 .screener-loading { color: var(--muted); }
-.screener-consent { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; }
-.screener-snap-answer:not(:empty) { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.screener-snap-answer:not(:empty) { margin-top: .5rem; }
+.screener-screen .screener-check-title { margin: 2rem 0 .5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); font-size: 1.25rem; }
+.screener-screen .screener-basis { margin: 0 0 1rem; color: var(--muted); font-size: var(--text-sm); }
+.screener.uswds-tool .screener-inline-button { min-height: 44px; font-size: 1rem; font-weight: 700; }
+.screener-screen .screener-coverage-place { margin: 1rem 0 .5rem; font-size: 1.125rem; font-weight: 700; }
 .screener-snap-lead { font-size: 1.25rem; font-weight: 700; }
 .screener-snap-figure { font-variant-numeric: tabular-nums; }
 .screener-samples { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 0 0 1.5rem; }
@@ -183,7 +226,7 @@
 
 @media print {
   .screener-screen { max-width: none; animation: none; }
-  .screener-actions, .screener-consent, .screener-samples, .screener-back, .screener-steps, .screener-primary { display: none; }
+  .screener-actions, .screener-inline-button, .screener-samples, .screener-back, .screener-steps, .screener-primary { display: none; }
   .screener-tip > summary { color: black; font-weight: 700; text-decoration: none; }
   .screener-tip > summary::before { display: none; }
 }

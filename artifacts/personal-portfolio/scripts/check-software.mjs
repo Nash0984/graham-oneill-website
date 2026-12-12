@@ -56,16 +56,11 @@ try {
       }
     }
     await page.goto(`${base}/tools/tax-credits-and-benefits-screening`);
+    // The sample family with both consents signed: the return, then the SNAP check the consent to use allows.
+    await page.getByTestId('check-sample-consents').check();
+    await page.getByTestId('button-wages-2220000').click();
     assert.equal(await page.getByTestId('text-screen-refund').innerText(), '$10,271');
-    await page.getByTestId('button-filing-status-married_filing_jointly').click();
-    await page.getByTestId('button-children-3').click();
-    await page.getByTestId('input-wages').fill('39000');
-    await page.getByTestId('input-rent').fill('1400');
-    assert.equal(await page.getByTestId('text-screen-refund').innerText(), '$11,675');
-    await page.getByTestId('button-consent-yes').click();
-    assert.equal(await page.getByTestId('text-snap-estimate').innerText(), '$587');
-    await page.getByTestId('button-children-0').click();
-    assert.equal(await page.getByTestId('button-filing-status-head_of_household').isDisabled(), true);
+    assert.equal(await page.getByTestId('text-snap-estimate').innerText(), '$539');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Screening overflow ${width}`);
     await page.screenshot({ path: `${output}/screening-${width}.png`, fullPage: true });
     for (const route of ['writing', 'resume', 'contact']) {

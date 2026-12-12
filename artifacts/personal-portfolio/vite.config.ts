@@ -59,6 +59,19 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, 'dist/public'),
     emptyOutDir: true,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          // The screening results read the shared SNAP worksheet rules and check them with qc_platform's copied rules
+          // engine. Each loads beside the results in a chunk of its own, so no chunk passes the 500 kB warning
+          // (Vite 8 chunking strategy: rolldownOptions.output.codeSplitting).
+          groups: [
+            { name: 'snap-worksheet-rules', test: /\/src\/tools\/benefit-and-tax-rules\/snap-worksheet-rules\.json$/ },
+            { name: 'qc-platform-snap-worksheet', test: /\/src\/tools\/rules-engine\// },
+          ],
+        },
+      },
+    },
   },
   css: {
     preprocessorOptions: {

@@ -1,10 +1,14 @@
-// The results screen of the tax credits and SNAP screening. It loads on its own, after the questions, because it
-// carries the tax return, the copied SNAP rules engine and the pay chart: the question screens open without them.
-import { useEffect, useMemo, useState, type ReactNode, type RefObject } from 'react';
+// The results screen of the tax credits and SNAP screening: the return estimate first, then each benefits check the
+// taxpayer signed a consent to use for, then what a referral would carry if they signed a consent to disclose. It
+// loads on its own, after the questions, because it carries the tax return, the copied SNAP rules engine and the
+// pay chart: the question screens open without them.
+import { Suspense, lazy, useEffect, useMemo, useState, type ReactNode, type RefObject } from 'react';
 import { LinesTable, SourceLink, money, peopleIn } from '@/components/tool-parts';
 import { Tip } from './tax-credits-and-benefits-screening';
-import { WhoCounts } from './tax-credits-and-benefits-screening-household';
-import type { HouseholdEvaluation } from '@/tools/tax-credits-and-benefits-screening/household.js';
+import { ReferralTable, USES, longDate, type ReferralField, type UseId } from './tax-credits-and-benefits-screening-consents';
+import { WhoCounts, inTaxpayerWords } from './tax-credits-and-benefits-screening-household';
+import type { HouseholdEvaluation, HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
+import { snapHousehold } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
 import { SAMPLE_FAMILY, WAGE_CHOICES } from '@/tools/tax-credits-and-benefits-screening/sample-family.js';
 import {
   FILING_STATUSES,
@@ -25,10 +29,9 @@ function childCreditCovers(usedCents: number, taxCents: number): string {
     : ` The Child Tax Credit first covers ${money(usedCents)} of the ${money(taxCents)} income tax.`;
 }
 
-export type Consent = 'yes' | 'no' | null;
+const HealthCoverage = lazy(() => import('./tax-credits-and-benefits-screening-coverage'));
 
 const FULL_WIDTH = 100;
-const FREE_TAX_HELP = { label: 'Free tax return preparation for qualifying taxpayers', url: 'https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers' };
 const percentOf = (part: number, whole: number) => `${whole > 0 ? Math.max(0, Math.min(FULL_WIDTH, (part / whole) * FULL_WIDTH)) : 0}%`;
 const CHILDREN_WORDS: Record<number, string> = { 0: 'no children', 1: '1 child' };
 const childrenText = (count: number) => CHILDREN_WORDS[count] ?? `${count} children`;
@@ -123,24 +126,59 @@ function PayLevels({ household, householdSize, eitcAndChildCents, snapCents }: {
 
 function snapNextStep(eligible: boolean) {
   return eligible
-    ? 'They apply with the SNAP agency where they live. The agency decides.'
-    : 'They can still apply with the SNAP agency where they live. The agency decides.';
+    ? 'The household applies with the SNAP agency where they live. The agency decides.'
+    : 'The household can still apply with the SNAP agency where they live. The agency decides.';
 }
 
-export default function Results({ household: input, who, headingRef, isSample, consent, onConsent, onSample, onShown, onChangeAnswers, onStartAgain }: {
+/** The line under a benefits check that names the signed consent it rests on. */
+function ConsentBasis({ use, signedOn }: { use: UseId; signedOn: string }) {
+  const name = USES.find((entry) => entry.id === use)?.name ?? '';
+  return <p className="screener-basis" data-testid={`basis-${use}`}>Rests on the consent to use, signed {longDate(signedOn)}, for {name}.</p>;
+}
+
+/** The line for a check the taxpayer did not consent to, with the way back to the consent form. */
+function NotConsented({ testId, stale, onChangeConsents }: { testId: string; stale: boolean; onChangeConsents: () => void }) {
+  return (
+    <p data-testid={testId}>
+      <span className="screener-strong">
+        {stale ? 'Not checked: the checked uses changed after the taxpayer signed, so the taxpayer signs again.' : 'Not checked: the taxpayer did not consent to this use.'}
+      </span>{' '}
+      <button type="button" className="usa-button usa-button--unstyled screener-inline-button" onClick={onChangeConsents}>Change the consents</button>
+    </p>
+  );
+}
+
+export default function Results({ household: input, who, roster, jurisdiction, headingRef, isSample, consentToUse, referral, staleConsents, agency, referralFields, onSample, onShown, onChangeAnswers, onChangeConsents, onStartAgain }: {
   household: Household;
   /** What each person in the household means for the credits, or null when there is no household table. */
   who: HouseholdEvaluation | null;
+  /** The household table in the form the program rules read, or null when there is none. */
+  roster: HouseholdInput | null;
+  /** Where the household lives, as a jurisdiction code, or '' when not chosen. */
+  jurisdiction: string;
   headingRef: RefObject<HTMLHeadingElement | null>;
   isSample: boolean;
-  consent: Consent;
-  onConsent: (answer: 'yes' | 'no') => void;
+  /** The signed consent to use: which checks it allows and when it was signed, or null when there is none. */
+  consentToUse: { uses: Record<UseId, boolean>; signedOn: string } | null;
+  /** The signed consent to disclose, or null when there is none. */
+  referral: { signedOn: string } | null;
+  /** A consent signed for answers that have since changed, so it is no longer in effect until the taxpayer signs again. */
+  staleConsents: { use: boolean; disclose: boolean };
+  /** The agency a referral would go to, or null when Part I does not say where the household lives. */
+  agency: string | null;
+  referralFields: ReferralField[];
   onSample: (cents: number) => void;
   onShown: () => void;
   onChangeAnswers: () => void;
+  onChangeConsents: () => void;
   onStartAgain: () => void;
 }) {
-  const household = useMemo(() => { checkHousehold(input); return input; }, [input]);
+  const snapGroup = useMemo(() => (roster && who ? snapHousehold(roster, who) : null), [roster, who]);
+  const household = useMemo(() => {
+    const withSnapSize = snapGroup ? { ...input, snapHouseholdSize: snapGroup.size } : input;
+    checkHousehold(withSnapSize);
+    return withSnapSize;
+  }, [input, snapGroup]);
   const tax = useMemo(() => taxReturn(household), [household]);
   const snap = useMemo(() => snapScreen(household), [household]);
   const [chartOpen, setChartOpen] = useState(false);
@@ -172,12 +210,12 @@ export default function Results({ household: input, who, headingRef, isSample, c
           <span className="screener-answer-figure" data-testid="text-screen-refund">{money(Math.abs(tax.refundCents))}</span>
         </h1>
         <p className="screener-answer-who" data-testid="text-screen-who">
-          {isSample ? 'Example family: ' : ''}{status?.label}, {childrenText(household.children)}, {money(household.wagesCents)} in wages.
+          {isSample ? 'Sample family: ' : ''}{status?.label}, {childrenText(household.children)}, {money(household.wagesCents)} in wages.
         </p>
         <dl className="screener-rows">
           <div data-testid="row-eitc"><dt>Earned Income Tax Credit</dt><dd>{money(tax.eitcCents)}</dd></div>
           <div data-testid="row-child-credit"><dt>Child Tax Credit paid as a refund</dt><dd>{money(tax.refundableChildCreditCents)}</dd></div>
-          <div data-testid="row-withheld"><dt>Federal tax taken out</dt><dd>{money(tax.withheldCents)}</dd></div>
+          <div data-testid="row-withheld"><dt>Federal income tax withheld</dt><dd>{money(tax.withheldCents)}</dd></div>
           {tax.taxOwedCents > 0 && <div data-testid="row-tax-left"><dt>Income tax still due</dt><dd>-{money(tax.taxOwedCents)}</dd></div>}
         </dl>
         <Tip summary="How is this worked out?" testId="tip-refund" onOpen={() => { setChartOpen(true); }}>
@@ -216,9 +254,10 @@ export default function Results({ household: input, who, headingRef, isSample, c
       {who && <WhoCounts evaluation={who} />}
 
       <section aria-labelledby="next-steps">
-        <h2 id="next-steps">What to do next</h2>
+        <h2 id="next-steps">Next at this site</h2>
         <p>
-          <a href={FREE_TAX_HELP.url}>Find a free tax site</a> run by IRS-certified volunteers.
+          The volunteer prepares the return in the site's tax software. A second certified volunteer reviews it with the
+          taxpayer before it is filed.
         </p>
         {owes ? (
           <p>They may owe about {money(Math.abs(tax.refundCents))}, so no refund is expected.</p>
@@ -236,55 +275,90 @@ export default function Results({ household: input, who, headingRef, isSample, c
         )}
       </section>
 
-      <section aria-labelledby="snap-check">
-        <h2 id="snap-check">Check for SNAP too?</h2>
-        <p id="consent-question">This uses the same answers. Saying no does not change their tax help.</p>
-        <div className="screener-consent" role="group" aria-labelledby="snap-check">
-          <button type="button" className={consent === 'yes' ? 'usa-button screener-primary' : 'usa-button usa-button--outline screener-secondary'} aria-pressed={consent === 'yes'} onClick={() => { onConsent('yes'); }} data-testid="button-consent-yes">
-            Yes, check for SNAP
-          </button>
-          <button type="button" className={consent === 'no' ? 'usa-button screener-primary' : 'usa-button usa-button--outline screener-secondary'} aria-pressed={consent === 'no'} onClick={() => { onConsent('no'); }} data-testid="button-consent-no">
-            No, thanks
-          </button>
-        </div>
-        <Tip summary="Why ask first?" testId="tip-consent">
-          <p>A tax site must ask before it uses anything from a tax return for another purpose, such as a benefits check.</p>
-          <p>Source: <SourceLink source={LINKS.consentToShare} />.</p>
-        </Tip>
-        <div aria-live="polite" className="screener-snap-answer">
-          {consent === 'no' && <p className="screener-strong" data-testid="text-snap-declined">Nothing was checked for SNAP. Their tax help is the same.</p>}
-          {consent === 'yes' && (
-            <>
-              {snap.eligible ? (
-                <p className="screener-snap-lead">
-                  They could get about <span className="screener-snap-figure" data-testid="text-snap-estimate">{money(snap.benefitCents)}</span> a month in SNAP.
-                </p>
-              ) : (
-                <p className="screener-snap-lead" data-testid="text-snap-estimate">
-                  {snap.grossFail
-                    ? `Their pay, ${money(snap.monthlyPayCents)} a month, is over the ${money(snap.grossLimitCents)} monthly limit for ${peopleIn(snap.householdSize)}.`
-                    : `After costs, their income is over the ${money(snap.netLimitCents)} monthly limit for ${peopleIn(snap.householdSize)}.`}
+      <section aria-labelledby="benefits-checks" data-testid="benefits-checks">
+        <h2 id="benefits-checks">Benefits checks</h2>
+        <p>Each check uses the intake answers only if the taxpayer signed a consent to use for it. Nothing is sent anywhere.</p>
+
+        <h3 className="screener-check-title">SNAP screening</h3>
+        {consentToUse?.uses.snap ? (
+          <div className="screener-snap-answer">
+            <ConsentBasis use="snap" signedOn={consentToUse.signedOn} />
+            {snap.eligible ? (
+              <p className="screener-snap-lead">
+                They could get about <span className="screener-snap-figure" data-testid="text-snap-estimate">{money(snap.benefitCents)}</span> a month in SNAP.
+              </p>
+            ) : (
+              <p className="screener-snap-lead" data-testid="text-snap-estimate">
+                {snap.grossFail
+                  ? `Their pay, ${money(snap.monthlyPayCents)} a month, is over the ${money(snap.grossLimitCents)} monthly limit for ${peopleIn(snap.householdSize)}.`
+                  : `After costs, their income is over the ${money(snap.netLimitCents)} monthly limit for ${peopleIn(snap.householdSize)}.`}
+              </p>
+            )}
+            <p>{snapNextStep(snap.eligible)}</p>
+            <Tip summary="How is this worked out?" testId="tip-snap">
+              <p>
+                SNAP for {peopleIn(snap.householdSize)} on {money(snap.monthlyPayCents)} of pay a month, with the federal figures for
+                the 48 States and DC in {SAMPLE_FAMILY.filedMonthName}. The refund is not counted.
+              </p>
+              {snap.eligible && (
+                <div className="screener-bar">
+                  <div className="screener-bar-track" aria-hidden="true">
+                    <div className="screener-bar-fill" style={{ width: percentOf(snap.benefitCents, snap.maximumBenefitCents) }} />
+                  </div>
+                  <p>{money(snap.benefitCents)} of the {money(snap.maximumBenefitCents)} maximum for {peopleIn(snap.householdSize)}.</p>
+                </div>
+              )}
+              {snapGroup && (
+                <p data-testid="text-snap-household">
+                  SNAP household: {inTaxpayerWords(snapGroup.members.join(', '))}.{snapGroup.outside.length > 0 ? ` Not in it: ${inTaxpayerWords(snapGroup.outside.join(', '))}.` : ''}{' '}
+                  Rule: {inTaxpayerWords(snapGroup.rule.title)}, <SourceLink source={snapGroup.rule.sources[0]} />.
                 </p>
               )}
-              <p>{snapNextStep(snap.eligible)}</p>
-              <Tip summary="How is this worked out?" testId="tip-snap">
-                <p>
-                  SNAP for {peopleIn(snap.householdSize)} on {money(snap.monthlyPayCents)} of pay a month, with the federal figures for
-                  the 48 States and DC in {SAMPLE_FAMILY.filedMonthName}. The refund is not counted.
-                </p>
-                {snap.eligible && (
-                  <div className="screener-bar">
-                    <div className="screener-bar-track" aria-hidden="true">
-                      <div className="screener-bar-fill" style={{ width: percentOf(snap.benefitCents, snap.maximumBenefitCents) }} />
-                    </div>
-                    <p>{money(snap.benefitCents)} of the {money(snap.maximumBenefitCents)} maximum for {peopleIn(snap.householdSize)}.</p>
-                  </div>
-                )}
-                <LinesTable caption="Lines of the SNAP screen" lines={snap.lines} />
-              </Tip>
-            </>
-          )}
-        </div>
+              <LinesTable caption="Lines of the SNAP screen" lines={snap.lines} />
+              <p data-testid="snap-cross-check">
+                {snap.crossCheck.agrees
+                  ? 'Each line was worked two ways, from the shared benefit and tax rules and from the calculation code of my SNAP quality control review platform, and both give the same amount.'
+                  : `The shared rules and the SNAP quality control review platform's calculation disagree on ${snap.crossCheck.differences.length} ${snap.crossCheck.differences.length === 1 ? 'line' : 'lines'}, so treat this estimate with care.`}
+              </p>
+            </Tip>
+          </div>
+        ) : (
+          <NotConsented testId="text-snap-not-checked" stale={staleConsents.use} onChangeConsents={onChangeConsents} />
+        )}
+
+        <h3 className="screener-check-title">Medicaid and CHIP screening</h3>
+        {consentToUse?.uses.medicaidAndChip ? (
+          <div className="screener-snap-answer">
+            <ConsentBasis use="medicaidAndChip" signedOn={consentToUse.signedOn} />
+            {roster && who && jurisdiction ? (
+              <Suspense fallback={<p className="screener-loading" role="status">Checking Medicaid and CHIP...</p>}>
+                <HealthCoverage roster={roster} who={who} jurisdiction={jurisdiction} wagesCents={household.wagesCents} />
+              </Suspense>
+            ) : (
+              <p data-testid="text-coverage-skipped">Not checked: Part I does not say where the household lives, and the limits differ by State.</p>
+            )}
+          </div>
+        ) : (
+          <NotConsented testId="text-coverage-not-checked" stale={staleConsents.use} onChangeConsents={onChangeConsents} />
+        )}
+      </section>
+
+      <section aria-labelledby="referral" data-testid="referral">
+        <h2 id="referral">Referral</h2>
+        {referral && agency ? (
+          <>
+            <p className="screener-basis">Rests on the consent to disclose, signed {longDate(referral.signedOn)}.</p>
+            <p>A referral to {agency} would carry these fields, and nothing else from the return:</p>
+            <ReferralTable fields={referralFields} label="Fields the referral would carry" />
+            <p className="screener-strong" data-testid="text-referral-not-sent">Nothing was sent. This is a demonstration.</p>
+          </>
+        ) : (
+          <p className="screener-strong" data-testid="text-no-referral">
+            {!agency ? 'No referral: Part I does not say where the household lives, so there is no agency to name.'
+              : staleConsents.disclose ? 'No referral: the agency or the information in the referral changed after the taxpayer signed, so the taxpayer signs again.'
+                : 'No referral: the taxpayer did not consent to disclosure.'}
+          </p>
+        )}
       </section>
 
       <div className="screener-actions">

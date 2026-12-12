@@ -1,0 +1,281 @@
+// The consents screen of the tax credits and SNAP screening: the taxpayer's consent to use and consent to disclose
+// tax return information, as two separate signed forms. A benefits check runs only on a signed consent to use, and a
+// referral shows only on a signed consent to disclose (26 CFR 301.7216-3). The mandatory statements are copied word
+// for word from Rev. Proc. 2013-14. Each use and the referral are chosen on their own, no box starts checked, and the
+// taxpayer signs by typing a PIN of at least 5 characters, which the page never fills in for them.
+import type { ReactNode } from 'react';
+import { SourceLink } from '@/components/tool-parts';
+import { Check } from './tax-credits-and-benefits-screening-household';
+
+/** The two benefits checks a taxpayer can consent to, each on its own. */
+export type UseId = 'snap' | 'medicaidAndChip';
+export interface Consents {
+  /** signedFor records what the taxpayer signed for: the uses chosen, or the agency and the kinds of information a
+   *  referral carries. A consent stays in effect only while those still match (26 CFR 301.7216-3(a)(3)(i)(B), (C)). */
+  use: Record<UseId, boolean> & { pin: string; signedOn: string; signedFor: string };
+  disclose: { referral: boolean; pin: string; signedOn: string; signedFor: string };
+}
+export type ConsentErrors = Partial<Record<string, string>>;
+
+export const BLANK_CONSENTS: Consents = {
+  use: { snap: false, medicaidAndChip: false, pin: '', signedOn: '', signedFor: '' },
+  disclose: { referral: false, pin: '', signedOn: '', signedFor: '' },
+};
+
+/** The uses a consent to use covers, as one line, so a later change of the boxes shows up as a different line. */
+const usesSigned = (use: Record<UseId, boolean>) => USE_IDS.filter((id) => use[id]).join(',');
+const USE_IDS: UseId[] = ['snap', 'medicaidAndChip'];
+
+/** The PIN the sample family signs with, shown on the start screen. A real taxpayer types their own. */
+export const SAMPLE_PIN = '13579';
+
+/** Both consents signed for the sample family, when the visitor asks for them. */
+export const sampleConsents = (signedOn: string, referralCovers: string): Consents => ({
+  use: { snap: true, medicaidAndChip: true, pin: SAMPLE_PIN, signedOn, signedFor: 'snap,medicaidAndChip' },
+  disclose: { referral: true, pin: SAMPLE_PIN, signedOn, signedFor: referralCovers },
+});
+
+/** Rev. Proc. 2013-14, section 6: the taxpayer signs electronically by typing a PIN of at least 5 characters. */
+const MINIMUM_PIN_LENGTH = 5;
+const isSignature = (pin: string) => pin.trim().length >= MINIMUM_PIN_LENGTH;
+
+/** The mandatory statements, word for word, in the order the forms show them. */
+export const STATEMENTS = {
+  useFirst: 'Federal law requires this consent form be provided to you. Unless authorized by law, we cannot use your tax return information for purposes other than the preparation and filing of your tax return without your consent.',
+  useSecond: 'You are not required to complete this form to engage our tax return preparation services. If we obtain your signature on this form by conditioning our tax return preparation services on your consent, your consent will not be valid. Your consent is valid for the amount of time that you specify. If you do not specify the duration of your consent, your consent is valid for one year from the date of signature.',
+  discloseFirst: 'Federal law requires this consent form be provided to you. Unless authorized by law, we cannot disclose your tax return information to third parties for purposes other than the preparation and filing of your tax return without your consent. If you consent to the disclosure of your tax return information, Federal law may not protect your tax return information from further use or distribution.',
+  discloseSecond: 'You are not required to complete this form to engage our tax return preparation services. If we obtain your signature on this form by conditioning our tax return preparation services on your consent, your consent will not be valid. If you agree to the disclosure of your tax return information, your consent is valid for the amount of time that you specify. If you do not specify the duration of your consent, your consent is valid for one year from the date of signature.',
+  tigta: 'If you believe your tax return information has been disclosed or used improperly in a manner unauthorized by law or without your permission, you may contact the Treasury Inspector General for Tax Administration (TIGTA) by telephone at 1-800-366-4484, or by email at complaints@tigta.treas.gov.',
+} as const;
+
+/** Each use the consent to use offers: its name and the intake answers it reads. */
+export const USES: { id: UseId; name: string; reads: string }[] = [
+  { id: 'snap', name: 'SNAP screening', reads: 'Reads the household members and their ages, who buys food together, W-2 wages, rent and utilities, and child care.' },
+  { id: 'medicaidAndChip', name: 'Medicaid and CHIP screening', reads: 'Reads the State, the household members, their ages and who is pregnant, who the return claims, and W-2 wages.' },
+];
+
+export const CONSENT_SOURCES = [
+  { label: '26 CFR 301.7216-3', url: 'https://www.ecfr.gov/current/title-26/section-301.7216-3', detail: 'consent before any use or disclosure' },
+  { label: 'Rev. Proc. 2013-14', url: 'https://www.irs.gov/pub/irs-drop/rp-13-14.pdf', detail: 'the mandatory statements and the PIN signature' },
+  { label: 'Publication 4299', url: 'https://www.irs.gov/pub/irs-pdf/p4299.pdf', detail: 'privacy and consent rules for VITA and TCE sites' },
+];
+
+/** The agency a referral would go to, named by where the household lives. No agency's own name is guessed. */
+export const agencyFor = (place: string) => `the ${place} agency that runs SNAP and Medicaid`;
+
+// A number in a referral value, with any dollar sign, commas and decimals: "$28,000", "34" and "3" match; the comma
+// after "daughter" does not. Try it: https://regex101.com/?regex=%5C%24%3F%5Cd%5B%5Cd%2C.%5D*&flags=g&testString=Son%20or%20daughter%2C%20age%204%2C%2012%20months%20in%20the%20home%0A%2428%2C000
+const NUMBER_IN_VALUE = /\$?\d[\d,.]*/g;
+
+/** What a consent to disclose covers: the agency it names and, for each row, the kinds of information it carries, such
+ *  as a person's relationship or that they are pregnant. A changed amount or age keeps the same kinds; another
+ *  jurisdiction, a different person or a newly shared fact does not, so the taxpayer signs again. */
+export const referralCovers = (place: string | null, fields: ReferralField[]) => JSON.stringify({
+  agency: place ? agencyFor(place) : '',
+  fields: fields.map((entry) => [entry.field, entry.value.replace(NUMBER_IN_VALUE, '#')]),
+});
+
+/** The problems on the consents screen. A blank form is a valid answer: it means the taxpayer said no. */
+export function consentProblems(consents: Consents, canRefer: boolean): ConsentErrors {
+  const errors: ConsentErrors = {};
+  const { use, disclose } = consents;
+  const anyUse = use.snap || use.medicaidAndChip;
+  if (anyUse && !isSignature(use.pin)) errors.usePin = 'Consent to use: the taxpayer types a PIN of at least 5 characters to sign, or clear the checked uses to say no.';
+  if (!anyUse && use.pin.trim() !== '') errors.useChoice = 'Consent to use: check each use the taxpayer agrees to, or clear the PIN to say no.';
+  if (canRefer) {
+    if (disclose.referral && !isSignature(disclose.pin)) errors.disclosePin = 'Consent to disclose: the taxpayer types a PIN of at least 5 characters to sign, or clear the box to say no.';
+    if (!disclose.referral && disclose.pin.trim() !== '') errors.discloseChoice = 'Consent to disclose: check the box if the taxpayer agrees to the referral, or clear the PIN to say no.';
+  }
+  return errors;
+}
+
+/** The consent to use in effect: which checks it allows and when it was signed, or null when it is not signed. */
+export function useInEffect(consents: Consents): { uses: Record<UseId, boolean>; signedOn: string } | null {
+  const { use } = consents;
+  if (!(use.snap || use.medicaidAndChip) || !isSignature(use.pin) || !use.signedOn || use.signedFor !== usesSigned(use)) return null;
+  return { uses: { snap: use.snap, medicaidAndChip: use.medicaidAndChip }, signedOn: use.signedOn };
+}
+
+/** The consent to disclose in effect, or null when it is not signed, there is no agency to name, or the agency or the
+ *  kinds of information the referral carries changed after signing (covers, from referralCovers). */
+export function referralInEffect(consents: Consents, canRefer: boolean, covers: string): { signedOn: string } | null {
+  const { disclose } = consents;
+  if (!canRefer || !disclose.referral || !isSignature(disclose.pin) || !disclose.signedOn || disclose.signedFor !== covers) return null;
+  return { signedOn: disclose.signedOn };
+}
+
+/** The consents as signed today: a signed form takes today's date, and a form the taxpayer said no to keeps none. */
+export function signConsents(consents: Consents, today: string, canRefer: boolean, referralCovers: string): Consents {
+  const useSigned = (consents.use.snap || consents.use.medicaidAndChip) && isSignature(consents.use.pin);
+  const referralSigned = canRefer && consents.disclose.referral && isSignature(consents.disclose.pin);
+  return {
+    use: { ...consents.use, signedOn: useSigned ? today : '', signedFor: useSigned ? usesSigned(consents.use) : '' },
+    disclose: { ...consents.disclose, signedOn: referralSigned ? today : '', signedFor: referralSigned ? referralCovers : '' },
+  };
+}
+
+/** Consents saved in this browser tab, or blank ones when the save is from before the consents screen or unreadable. */
+export function restoredConsents(saved: unknown): Consents {
+  if (!saved || typeof saved !== 'object') return BLANK_CONSENTS;
+  const { use, disclose } = saved as Partial<Consents>;
+  const text = (value: unknown) => (typeof value === 'string' ? value : '');
+  return {
+    use: { snap: use?.snap === true, medicaidAndChip: use?.medicaidAndChip === true, pin: text(use?.pin), signedOn: text(use?.signedOn), signedFor: text(use?.signedFor) },
+    disclose: { referral: disclose?.referral === true, pin: text(disclose?.pin), signedOn: text(disclose?.signedOn), signedFor: text(disclose?.signedFor) },
+  };
+}
+
+/** Digits in the month and the day of a date such as 2026-12-12. */
+const DATE_PART_DIGITS = 2;
+const twoDigits = (value: number) => String(value).padStart(DATE_PART_DIGITS, '0');
+
+/** Today in the visitor's own time zone, as 2026-12-12. */
+export function todayIso() {
+  const now = new Date();
+  return `${now.getFullYear()}-${twoDigits(now.getMonth() + 1)}-${twoDigits(now.getDate())}`;
+}
+
+/** A date such as 2026-12-12 in words: December 12, 2026. */
+export function longDate(iso: string) {
+  const [year, month, day] = iso.split('-').map(Number);
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+}
+
+/** One line of what a referral would carry: the field and its value from the intake. */
+export interface ReferralField { field: string; value: string }
+
+/** The referral's fields as a list, the same on the consent form and in the results. */
+export function ReferralTable({ fields, label }: { fields: ReferralField[]; label: string }) {
+  return (
+    <dl className="screener-referral" aria-label={label} data-testid="referral-fields">
+      {fields.map((row) => (
+        <div key={row.field}><dt>{row.field}</dt><dd>{row.value}</dd></div>
+      ))}
+    </dl>
+  );
+}
+
+function Signature({ id, label, pin, date, error, onChange, testId }: { id: string; label: string; pin: string; date: string; error?: string; onChange: (pin: string) => void; testId: string }) {
+  return (
+    <div className={`screener-signature${error ? ' screener-group-error' : ''}`}>
+      <label className="usa-label screener-label" htmlFor={id}>{label}</label>
+      <p id={`${id}-hint`} className="usa-hint screener-hint">The taxpayer types at least 5 letters or numbers. Leave it blank to say no.</p>
+      {error && <p id={`${id}-error`} className="usa-error-message screener-error-message"><span className="sr-only">Error: </span>{error}</p>}
+      <input
+        className="usa-input screener-pin" id={id} autoComplete="off" spellCheck={false} value={pin}
+        aria-describedby={error ? `${id}-hint ${id}-error` : `${id}-hint`} aria-invalid={error ? true : undefined}
+        onChange={(event) => { onChange(event.target.value); }} data-testid={testId}
+      />
+      <p className="screener-signature-date">Date: {longDate(date)}</p>
+    </div>
+  );
+}
+
+/** The names every consent form must carry: who prepares the return and whose information it is. */
+function Parties() {
+  return (
+    <dl className="screener-parties">
+      <div><dt>Preparer</dt><dd>this VITA site</dd></div>
+      <div><dt>Taxpayer</dt><dd>the taxpayer</dd></div>
+    </dl>
+  );
+}
+
+/** Both consent forms. The consent to disclose shows only when Part I says where the household lives. */
+export function ConsentsScreen({ heading, consents, errors, fieldId, onChange, place, referralFields, today, tip }: {
+  heading: ReactNode;
+  consents: Consents;
+  errors: ConsentErrors;
+  fieldId: (key: string) => string;
+  onChange: (next: Consents) => void;
+  /** Where the household lives, or null when Part I leaves it blank. */
+  place: string | null;
+  referralFields: ReferralField[];
+  today: string;
+  tip: ReactNode;
+}) {
+  const setUse = (patch: Partial<Consents['use']>) => { onChange({ ...consents, use: { ...consents.use, ...patch } }); };
+  const setDisclose = (patch: Partial<Consents['disclose']>) => { onChange({ ...consents, disclose: { ...consents.disclose, ...patch } }); };
+  const useChoiceError = errors.useChoice;
+  const discloseChoiceError = errors.discloseChoice;
+  return (
+    <div className="screener-consents">
+      {heading}
+      <p className="screener-intro">
+        Hand the taxpayer two separate forms. Each benefits check needs the consent to use, and a referral needs the
+        consent to disclose. Saying no to either changes nothing about the tax return.
+      </p>
+      {tip}
+
+      <section className="screener-form" aria-labelledby={`${fieldId('use')}-title`} data-testid="consent-to-use">
+        <h2 id={`${fieldId('use')}-title`} className="screener-form-title">Consent to use tax return information</h2>
+        <Parties />
+        <p className="screener-mandatory">{STATEMENTS.useFirst}</p>
+        <fieldset className={`usa-fieldset screener-form-choices${useChoiceError ? ' screener-group-error' : ''}`} aria-describedby={useChoiceError ? `${fieldId('useChoice')}-group-error` : undefined}>
+          <legend className="usa-legend screener-form-legend">The taxpayer lets this VITA site use the information on this return for:</legend>
+          {useChoiceError && <p id={`${fieldId('useChoice')}-group-error`} className="usa-error-message screener-error-message"><span className="sr-only">Error: </span>{useChoiceError}</p>}
+          {USES.map((entry, index) => (
+            <Check
+              key={entry.id} id={index === 0 ? fieldId('useChoice') : fieldId(`use-${entry.id}`)} label={entry.name} hint={entry.reads}
+              checked={consents.use[entry.id]} onChange={(checked) => { setUse({ [entry.id]: checked }); }} testId={`check-use-${entry.id}`}
+            />
+          ))}
+        </fieldset>
+        <p><strong>How long it lasts:</strong> one year from the date signed.</p>
+        <p className="screener-mandatory">{STATEMENTS.useSecond}</p>
+        <p className="screener-mandatory">{STATEMENTS.tigta}</p>
+        <Signature
+          id={fieldId('usePin')} label="PIN to sign the consent to use" pin={consents.use.pin} date={consents.use.signedOn || today}
+          error={errors.usePin} onChange={(pin) => { setUse({ pin }); }} testId="input-use-pin"
+        />
+      </section>
+
+      <section className="screener-form" aria-labelledby={`${fieldId('disclose')}-title`} data-testid="consent-to-disclose">
+        <h2 id={`${fieldId('disclose')}-title`} className="screener-form-title">Consent to disclose tax return information</h2>
+        {place === null ? (
+          <div className="usa-alert usa-alert--info usa-alert--slim screener-alert">
+            <div className="usa-alert__body">
+              <p className="usa-alert__text">
+                Part I does not say where the household lives, so there is no agency to name and no referral to sign.
+              </p>
+            </div>
+          </div>
+        ) : (
+          <>
+            <Parties />
+            <p className="screener-mandatory">{STATEMENTS.discloseFirst}</p>
+            <p>
+              <strong>Who would receive it:</strong> {agencyFor(place)}, as a referral for SNAP, Medicaid and CHIP.
+            </p>
+            <p><strong>What would be disclosed:</strong> these fields from the intake, and nothing else from the return.</p>
+            <ReferralTable fields={referralFields} label="Fields the referral would carry" />
+            <fieldset className={`usa-fieldset screener-form-choices${discloseChoiceError ? ' screener-group-error' : ''}`} aria-describedby={discloseChoiceError ? `${fieldId('discloseChoice')}-group-error` : undefined}>
+              <legend className="usa-legend screener-form-legend">The taxpayer's choice</legend>
+              {discloseChoiceError && <p id={`${fieldId('discloseChoice')}-group-error`} className="usa-error-message screener-error-message"><span className="sr-only">Error: </span>{discloseChoiceError}</p>}
+              <Check
+                id={fieldId('discloseChoice')} label={`The taxpayer agrees to this referral to ${agencyFor(place)}`}
+                checked={consents.disclose.referral} onChange={(referral) => { setDisclose({ referral }); }} testId="check-disclose-referral"
+              />
+            </fieldset>
+            <p><strong>How long it lasts:</strong> one year from the date signed.</p>
+            <p className="screener-mandatory">{STATEMENTS.discloseSecond}</p>
+            <p className="screener-mandatory">{STATEMENTS.tigta}</p>
+            <Signature
+              id={fieldId('disclosePin')} label="PIN to sign the consent to disclose" pin={consents.disclose.pin} date={consents.disclose.signedOn || today}
+              error={errors.disclosePin} onChange={(pin) => { setDisclose({ pin }); }} testId="input-disclose-pin"
+            />
+          </>
+        )}
+      </section>
+    </div>
+  );
+}
+
+/** The sources behind the consent forms, for the tip on the consents screen. */
+export function ConsentSources() {
+  return (
+    <ul className="usa-list">
+      {CONSENT_SOURCES.map((source) => <li key={source.label}><SourceLink source={source} /></li>)}
+    </ul>
+  );
+}

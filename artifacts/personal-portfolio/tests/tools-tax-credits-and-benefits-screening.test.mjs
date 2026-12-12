@@ -1,13 +1,14 @@
-// The tax credits and SNAP screening works the federal return in run-screening.js and asks qc_platform's
-// calc() for the SNAP screen. These tests check each household in expected-results.json against its
-// hand-worked answers, the Tax Table and EIC Table methods against rows of the IRS's own 2025 tables, and
-// that every line built on a published figure links to its source.
+// The tax credits and SNAP screening works the federal return and the SNAP screen in run-screening.js from the
+// shared rules, with the IRS tables and qc_platform's calc() as the second way for each. These tests check each
+// household in expected-results.json against its hand-worked answers, the Tax Table and EIC Table methods against
+// rows of the IRS's own 2025 tables, that the two ways agree across a grid of households, and that every line
+// built on a published figure links to its source.
 import './support/qc-platform-hooks.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-const { checkHousehold, earnedIncomeCredit, payCurve, snapScreen, taxFromTable, taxReturn } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
+const { SNAP_RULES_DAY, checkHousehold, earnedIncomeCredit, payCurve, snapScreen, taxFromTable, taxReturn } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
 const { SAMPLE_HOUSEHOLD, WAGE_CHOICES } = await import('../src/tools/tax-credits-and-benefits-screening/sample-family.js');
 const EXPECTED = JSON.parse(readFileSync(new URL('../src/tools/tax-credits-and-benefits-screening/expected-results.json', import.meta.url), 'utf8'));
 
@@ -114,4 +115,43 @@ test('each line of the return names the shared rule it reads and that rule versi
     assert.match(line.rule.id, /^federal\./u, line.label);
     assert.equal(line.rule.versionFrom, '2026-01-01', line.label);
   }
+});
+
+test('the shared SNAP rules and qc_platform calc() give the same worksheet for every household size, pay, rent and child care', () => {
+  const differences = [];
+  const seen = { eligible: 0, grossFail: 0, minimumBenefit: 0, fullBenefit: 0 };
+  for (let snapHouseholdSize = 1; snapHouseholdSize <= 7; snapHouseholdSize += 1) {
+    for (let wagesCents = 0; wagesCents <= 10_000_000; wagesCents += 50_000) {
+      for (const rentCents of [0, 80_000, 150_000]) {
+        for (const childCareCents of [0, 30_000]) {
+          const snap = snapScreen({ filingStatus: 'single', children: 0, wagesCents, withheldCents: 0, rentCents, childCareCents, snapHouseholdSize });
+          if (!snap.crossCheck.agrees) differences.push(`${snapHouseholdSize} people, ${wagesCents} cents a year, rent ${rentCents}, child care ${childCareCents}: ${snap.crossCheck.differences.join(', ')}`);
+          if (snap.eligible) seen.eligible += 1;
+          if (snap.grossFail) seen.grossFail += 1;
+          if (snap.eligible && snap.benefitCents === 2_500) seen.minimumBenefit += 1;
+          if (snap.eligible && snap.benefitCents === snap.maximumBenefitCents) seen.fullBenefit += 1;
+        }
+      }
+    }
+  }
+  assert.deepEqual(differences, []);
+  // The grid reaches each outcome these households can have: eligible, over the gross limit, the $25 minimum for 1 or
+  // 2 people, and the full maximum. With pay as the only income, the 20% earned income deduction and the standard
+  // deduction always bring income that passes the gross test (130% of poverty) under the net limit (100%), so no
+  // household here fails only the net test.
+  for (const [what, count] of Object.entries(seen)) assert.ok(count > 0, `the grid has no household where ${what}`);
+});
+
+test('each SNAP line names the shared rule it reads and the version in force in February 2027', () => {
+  const snap = snapScreen(SAMPLE_HOUSEHOLD);
+  assert.equal(SNAP_RULES_DAY, '2027-02-01');
+  for (const line of snap.lines) {
+    assert.match(line.rule.id, /^snap\./u, line.label);
+    assert.ok(line.rule.versionFrom <= SNAP_RULES_DAY, `${line.label}: ${line.rule.versionFrom}`);
+  }
+  assert.deepEqual(snap.lines.map((line) => line.rule.id), [
+    'snap.l9', 'snap.l10', 'snap.l11', 'snap.l13', 'snap.l17', 'snap.l22', 'snap.l24', 'snap.l23', 'snap.l29', 'snap.l30', 'snap.l31', 'snap.l33', 'snap.l32', 'snap.allotment',
+  ]);
+  assert.equal(snap.lines.find((line) => line.rule.id === 'snap.l32').rule.versionFrom, '2026-10-01', 'the maximum allotment reads the fiscal year 2027 version');
+  assert.deepEqual(snap.crossCheck, { agrees: true, differences: [] });
 });

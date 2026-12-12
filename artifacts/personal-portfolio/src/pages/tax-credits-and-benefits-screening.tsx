@@ -3,65 +3,74 @@ import './tax-credits-and-benefits-screening.css';
 import { Suspense, lazy, useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode, type RefObject } from 'react';
 import { Link } from 'wouter';
 import { ToolAbout, ToolBar, ToolFacts, money, ToolWalkthrough } from '@/components/tool-parts';
+import { META } from '@/data/site';
 import { TOOL_VIDEOS } from '@/data/tool-videos';
 import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY, SAMPLE_HOUSEHOLD } from '@/tools/tax-credits-and-benefits-screening/sample-family.js';
 import type { FilingStatus, Household } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
 import {
-  BLANK_HOUSEHOLD, HouseholdScreen, SAMPLE_HOUSEHOLD_ANSWERS, evaluationFrom, householdProblems, householdSummary,
-  type HouseholdAnswers,
+  BLANK_HOUSEHOLD, HouseholdScreen, SAMPLE_HOUSEHOLD_ANSWERS, SiteQuestion, VolunteerPanel, evaluationFrom, householdInput, householdProblems,
+  householdSummary, inTaxpayerWords, jurisdictionName, relationshipName, restoredHousehold, type HouseholdAnswers,
 } from './tax-credits-and-benefits-screening-household';
+import {
+  BLANK_CONSENTS, ConsentSources, ConsentsScreen, SAMPLE_PIN, USES, agencyFor, consentProblems, longDate, referralInEffect, restoredConsents,
+  referralCovers, sampleConsents, signConsents, todayIso, useInEffect, type Consents, type ReferralField,
+} from './tax-credits-and-benefits-screening-consents';
 import { LIMITS } from './tax-credits-and-benefits-screening-questions.js';
-import type { Consent } from './tax-credits-and-benefits-screening-results';
 
-// The results screen carries the tax return, the copied SNAP rules engine and the pay chart. It loads in the
+// The results screen carries the tax return, the shared SNAP rules, the copied SNAP rules engine that checks them and the pay chart. It loads in the
 // background once the start screen is up, so the questions open fast and the answer is ready when they end.
 const loadResults = () => import('./tax-credits-and-benefits-screening-results');
 const Results = lazy(loadResults);
 
-const TOOL_NAME = 'Tax credits and SNAP screening';
+/** The tool's name, kept once in the site's page list. */
+const TOOL_NAME = META.taxCreditsAndBenefitsScreening.title;
 const CENTS_PER_DOLLAR = 100;
 const MAXIMUM_WAGES_CENTS = LIMITS.maximumWagesCents;
+const TAX_YEAR = SAMPLE_FAMILY.taxYear;
 
-/** What each way of filing means, in the words a caseworker uses at the desk. */
+/** What each filing status is called on the return. */
 const FILING_NAMES: Record<FilingStatus, string> = {
   single: 'Single',
   head_of_household: 'Head of household',
   married_filing_jointly: 'Married filing jointly',
 };
 
-// The screener's screens, in order. Each question screen asks one thing; the step indicator counts the four
-// questions and the check of the answers. The screen is kept in the address (?step=pay), so the browser's Back
-// button walks back through the screens.
-type Question = 'household' | 'filing' | 'pay' | 'costs' | 'check';
+// The screens of one site visit, in the order of Form 13614-C: the household (Parts I and II), the filing status a
+// certified volunteer settles, income, expenses, the two consents and the quality review. The screen is kept in the
+// address (?step=income), so the browser's Back button walks back through the visit.
+type Question = 'household' | 'filing' | 'income' | 'expenses' | 'consents' | 'review';
 type Screen = 'start' | Question | 'results';
 const QUESTIONS: { id: Question; label: string; title: string }[] = [
-  { id: 'household', label: 'Household', title: 'Who is in the household?' },
-  { id: 'filing', label: 'Filing', title: `How will they file their ${SAMPLE_FAMILY.taxYear} taxes?` },
-  { id: 'pay', label: 'Pay', title: `How much did they earn from jobs in ${SAMPLE_FAMILY.taxYear}?` },
-  { id: 'costs', label: 'Costs', title: 'What do they pay each month?' },
-  { id: 'check', label: 'Check', title: 'Check the answers' },
+  { id: 'household', label: 'Household', title: 'Parts I and II: the taxpayer and the household' },
+  { id: 'filing', label: 'Filing status', title: `Filing status for the ${TAX_YEAR} return` },
+  { id: 'income', label: 'Income', title: `Income: wages from jobs in ${TAX_YEAR}` },
+  { id: 'expenses', label: 'Expenses', title: 'Expenses: child care, rent and utilities' },
+  { id: 'consents', label: 'Consents', title: 'Consents for the benefits checks' },
+  { id: 'review', label: 'Quality review', title: 'Quality review' },
 ];
 const SCREENS: Screen[] = ['start', ...QUESTIONS.map((question) => question.id), 'results'];
+/** Step names an earlier version kept in the address, so an old link still opens its screen. */
+const FORMER_STEPS: Record<string, Screen> = { pay: 'income', costs: 'expenses', check: 'review' };
 
 type AmountKey = 'wagesCents' | 'withheldCents' | 'rentCents' | 'childCareCents';
 type Errors = Partial<Record<string, string>>;
 type Texts = Record<AmountKey, string>;
-interface Answers { household: HouseholdAnswers; filingStatus: FilingStatus | null; texts: Texts }
+interface Answers { household: HouseholdAnswers; filingStatus: FilingStatus | null; texts: Texts; consents: Consents }
 
 /** The typed amounts. A blank optional amount counts as $0, so "none" needs no typing. */
-const AMOUNT_FIELDS: Record<AmountKey, { label: string; summary: string; hint: string; maximumCents: number; optional: boolean; testId: string }> = {
-  wagesCents: { label: 'Wages', summary: 'Wages from jobs', hint: 'Box 1 of the W-2. Add up all their W-2s.', maximumCents: MAXIMUM_WAGES_CENTS, optional: false, testId: 'input-wages' },
-  withheldCents: { label: 'Federal tax taken out', summary: 'Federal tax taken out', hint: 'Box 2 of the W-2. Leave blank if none.', maximumCents: MAXIMUM_WAGES_CENTS, optional: true, testId: 'input-withheld' },
-  rentCents: { label: 'Rent', summary: 'Rent a month', hint: 'Include any utilities they pay.', maximumCents: MAXIMUM_MONTHLY_COST_CENTS, optional: false, testId: 'input-rent' },
-  childCareCents: { label: 'Child care', summary: 'Child care a month', hint: 'Care that lets them work. Leave blank if none.', maximumCents: MAXIMUM_MONTHLY_COST_CENTS, optional: true, testId: 'input-child-care' },
+const AMOUNT_FIELDS: Record<AmountKey, { label: string; summary: string; hint: string; maximumCents: number; optional: boolean; testId: string; siteQuestion?: boolean }> = {
+  wagesCents: { label: 'Wages', summary: 'Wages from jobs', hint: 'Box 1 of Form W-2. Add up every W-2.', maximumCents: MAXIMUM_WAGES_CENTS, optional: false, testId: 'input-wages' },
+  withheldCents: { label: 'Federal income tax withheld', summary: 'Federal income tax withheld', hint: 'Box 2 of Form W-2. Leave blank if none.', maximumCents: MAXIMUM_WAGES_CENTS, optional: true, testId: 'input-withheld' },
+  childCareCents: { label: 'Child care', summary: 'Child care a month', hint: 'Care that lets the taxpayer work, a month. Leave blank if none.', maximumCents: MAXIMUM_MONTHLY_COST_CENTS, optional: true, testId: 'input-child-care' },
+  rentCents: { label: 'Rent and utilities', summary: 'Rent and utilities a month', hint: 'Rent plus the utilities the household pays, a month.', maximumCents: MAXIMUM_MONTHLY_COST_CENTS, optional: false, testId: 'input-rent', siteQuestion: true },
 };
 const FIELDS_ON: Partial<Record<Question, AmountKey[]>> = {
-  pay: ['wagesCents', 'withheldCents'],
-  costs: ['rentCents', 'childCareCents'],
+  income: ['wagesCents', 'withheldCents'],
+  expenses: ['childCareCents', 'rentCents'],
 };
-const BLANK: Answers = { household: BLANK_HOUSEHOLD, filingStatus: null, texts: { wagesCents: '', withheldCents: '', rentCents: '', childCareCents: '' } };
+const BLANK: Answers = { household: BLANK_HOUSEHOLD, filingStatus: null, texts: { wagesCents: '', withheldCents: '', rentCents: '', childCareCents: '' }, consents: BLANK_CONSENTS };
 
-const answersFor = (household: Household): Answers => ({
+const answersFor = (household: Household, consents: Consents): Answers => ({
   household: SAMPLE_HOUSEHOLD_ANSWERS,
   filingStatus: household.filingStatus,
   texts: {
@@ -70,6 +79,7 @@ const answersFor = (household: Household): Answers => ({
     rentCents: String(household.rentCents / CENTS_PER_DOLLAR),
     childCareCents: String(household.childCareCents / CENTS_PER_DOLLAR),
   },
+  consents,
 });
 
 // Dollar signs, commas and spaces a visitor may type: "$1,200" becomes "1200"; letters such as "abc" stay.
@@ -88,27 +98,33 @@ function readAmount(field: AmountKey, text: string) {
   return cents !== null && cents <= maximumCents ? cents : null;
 }
 
+/** Whether Part I names where the household lives, which a referral needs. */
+const canRefer = (answers: Answers) => jurisdictionName(answers.household.jurisdiction) !== null;
+/** What a consent to disclose signed now would cover: the agency and the kinds of information in the referral. */
+const coversOf = (answers: Answers) => referralCovers(jurisdictionName(answers.household.jurisdiction), referralFieldsFrom(answers));
+
 /** The problems on one question screen, each with the message the screen shows. */
 function problemsOn(question: Question, answers: Answers): Errors {
   const errors: Errors = {};
   if (question === 'household') Object.assign(errors, householdProblems(answers.household));
   if (question === 'filing') {
     const open = evaluationFrom(answers.household)?.filingStatuses.find((entry) => entry.id === answers.filingStatus);
-    if (answers.filingStatus === null || !open?.allowed) errors.filingStatus = 'Select how they will file.';
+    if (answers.filingStatus === null || !open?.allowed) errors.filingStatus = 'Select the filing status that fits.';
   }
+  if (question === 'consents') Object.assign(errors, consentProblems(answers.consents, canRefer(answers)));
   (FIELDS_ON[question] ?? [])
     .filter((field) => readAmount(field, answers.texts[field]) === null)
     .forEach((field) => { errors[field] = `Enter whole dollars from $0 to ${money(AMOUNT_FIELDS[field].maximumCents)}.`; });
-  if (question === 'pay' && !errors.wagesCents && !errors.withheldCents) {
+  if (question === 'income' && !errors.wagesCents && !errors.withheldCents) {
     if ((readAmount('withheldCents', answers.texts.withheldCents) ?? 0) > (readAmount('wagesCents', answers.texts.wagesCents) ?? 0)) {
-      errors.withheldCents = 'Tax taken out cannot be more than the wages.';
+      errors.withheldCents = 'Tax withheld cannot be more than the wages.';
     }
   }
   return errors;
 }
 
-/** The first question still unanswered, or null when every answer reads. */
-const firstGap = (answers: Answers) => QUESTIONS.find(({ id }) => id !== 'check' && Object.keys(problemsOn(id, answers)).length > 0)?.id ?? null;
+/** The first screen still unanswered, or null when every answer reads. */
+const firstGap = (answers: Answers) => QUESTIONS.find(({ id }) => id !== 'review' && Object.keys(problemsOn(id, answers)).length > 0)?.id ?? null;
 
 function householdFrom(answers: Answers): Household | null {
   const evaluation = evaluationFrom(answers.household);
@@ -129,10 +145,33 @@ function householdFrom(answers: Answers): Household | null {
   };
 }
 
+/**
+ * The fields a referral would carry, with what the intake says for each. Only what SNAP, Medicaid and CHIP need goes:
+ * no identification numbers, no refund and no benefits estimate.
+ */
+function referralFieldsFrom(answers: Answers): ReferralField[] {
+  const { household } = answers;
+  const pregnant = (yes: boolean | undefined) => (yes ? ', pregnant' : '');
+  const amount = (field: AmountKey) => money(readAmount(field, answers.texts[field]) ?? 0);
+  return [
+    { field: 'State where the household lives', value: jurisdictionName(household.jurisdiction) ?? '' },
+    { field: 'Taxpayer', value: `Age ${household.filerAge}${pregnant(household.filerPregnant)}` },
+    ...(household.maritalStatus === 'married' ? [{ field: 'Spouse', value: `Age ${household.spouseAge}${pregnant(household.spousePregnant)}` }] : []),
+    ...household.people.map((person, index) => ({
+      field: `Person ${index + 1}`,
+      value: `${relationshipName(person.relationship)}, age ${person.age}, ${person.monthsInHome} months in the home${pregnant(person.pregnant)}${person.buysFoodTogether === false ? ', buys food apart' : ''}`,
+    })),
+    { field: 'Filing status', value: answers.filingStatus ? FILING_NAMES[answers.filingStatus] : '' },
+    { field: `W-2 wages for ${TAX_YEAR}`, value: amount('wagesCents') },
+    { field: 'Child care a month', value: amount('childCareCents') },
+    { field: 'Rent and utilities a month', value: amount('rentCents') },
+  ];
+}
+
 /** The screen the answers allow: a screen is shown only once the screens before it are answered. */
 function allowed(screen: Screen, answers: Answers, results: Household | null): Screen {
   if (screen === 'start') return 'start';
-  if (screen === 'results') return results ? 'results' : allowed('check', answers, null);
+  if (screen === 'results') return results ? 'results' : allowed('review', answers, null);
   const gap = firstGap(answers);
   if (gap === null) return screen;
   const order = QUESTIONS.findIndex((question) => question.id === screen);
@@ -143,8 +182,9 @@ function allowed(screen: Screen, answers: Answers, results: Household | null): S
 interface Place { screen: Screen; change: boolean }
 function readPlace(): Place {
   const params = new URLSearchParams(window.location.search);
-  const step = params.get('step') as Screen | null;
-  return { screen: step && SCREENS.includes(step) ? step : 'start', change: params.get('change') === '1' };
+  const step = params.get('step') ?? '';
+  const screen = FORMER_STEPS[step] ?? (SCREENS.includes(step as Screen) ? (step as Screen) : 'start');
+  return { screen, change: params.get('change') === '1' };
 }
 function addressOf({ screen, change }: Place) {
   if (screen === 'start') return window.location.pathname;
@@ -152,13 +192,27 @@ function addressOf({ screen, change }: Place) {
 }
 
 const SAVED_KEY = 'tax-credits-and-benefits-screening';
-interface Saved { answers: Answers; results: Household | null; consent: Consent }
+interface Saved { answers: Answers; results: Household | null }
 
-/** The answers kept in this browser tab, or null when there are none or the browser blocks storage. */
+/**
+ * The answers kept in this browser tab, or null when there are none or the browser blocks storage. A save from an
+ * earlier version, before the consents screen, opens with blank consents: its old yes or no was never signed.
+ */
 function saved(): Saved | null {
   try {
     const text = window.sessionStorage.getItem(SAVED_KEY);
-    return text ? (JSON.parse(text) as Saved) : null;
+    if (!text) return null;
+    const raw = JSON.parse(text) as { answers?: Partial<Answers>; results?: Household | null } | null;
+    const answers = raw?.answers ?? {};
+    return {
+      answers: {
+        household: restoredHousehold(answers.household),
+        filingStatus: answers.filingStatus ?? null,
+        texts: { ...BLANK.texts, ...answers.texts },
+        consents: restoredConsents(answers.consents),
+      },
+      results: raw?.results ?? null,
+    };
   } catch {
     return null;
   }
@@ -184,7 +238,7 @@ export function Tip({ summary, children, onOpen, testId }: { summary: string; ch
 
 const STEP_STATES = ['done', 'current', 'next'];
 
-/** Progress through the questions, after the USWDS step indicator: "Step 2 of 5" over one thin segmented bar. */
+/** Progress through the visit, after the USWDS step indicator: "Step 2 of 6" over one thin segmented bar. */
 function StepIndicator({ current }: { current: Question }) {
   const index = QUESTIONS.findIndex((question) => question.id === current);
   return (
@@ -296,11 +350,13 @@ function Radios<T extends string | number>({ title, headingRef, hint, name, opti
   );
 }
 
-/** A dollar amount the visitor types. The field keeps whatever was typed, so an error shows next to it. */
+/** A dollar amount the volunteer types. The field keeps whatever was typed, so an error shows next to it. A question
+ * the site adds for the benefits checks carries its tag. */
 function MoneyField({ id, field, text, error, onChange }: { id: string; field: AmountKey; text: string; error?: string; onChange: (text: string) => void }) {
-  const { label, hint, testId } = AMOUNT_FIELDS[field];
+  const { label, hint, testId, siteQuestion } = AMOUNT_FIELDS[field];
   return (
     <div className={`screener-field${error ? ' screener-group-error' : ''}`}>
+      {siteQuestion && <SiteQuestion />}
       <label className="usa-label screener-label" htmlFor={id}>{label}</label>
       <p id={`${id}-hint`} className="usa-hint screener-hint">{hint}</p>
       <FieldError id={`${id}-error`} message={error} />
@@ -324,20 +380,34 @@ function MoneyField({ id, field, text, error, onChange }: { id: string; field: A
 }
 
 /** The tip beside each money question. */
-const MONEY_TIPS: Partial<Record<Question, { summary: string; text: string }>> = {
-  pay: {
-    summary: 'Where do I find these?',
-    text: 'Each job sends a W-2 form in January. Box 1 is wages. Box 2 is federal income tax taken out. This tool covers wages up to $100,000.',
+const MONEY_TIPS: Partial<Record<Question, { summary: string; body: ReactNode }>> = {
+  income: {
+    summary: 'Where on the W-2?',
+    body: (
+      <p>
+        Each employer sends a Form W-2 by the end of January. Box 1 is wages and box 2 is federal income tax withheld.
+        Add up every W-2. This screen covers wages up to $100,000 and no other income.
+      </p>
+    ),
   },
-  costs: {
-    summary: 'Why do we ask?',
-    text: 'Rent and child care change only the SNAP estimate. SNAP takes part of them off income before it works out the amount. They do not change the tax refund.',
+  expenses: {
+    summary: 'Why ask about rent?',
+    body: (
+      <>
+        <p>
+          Form 13614-C asks about child care but not rent. This site adds rent and utilities for the SNAP check, as a
+          partner site may add questions without changing the form. Rent and child care change only the SNAP estimate,
+          never the return.
+        </p>
+        <p>Source: <a href="https://www.irs.gov/pub/irs-pdf/p5838.pdf" target="_blank" rel="noreferrer">Publication 5838<span className="sr-only"> (opens in a new tab)</span></a>.</p>
+      </>
+    ),
   },
 };
 
-/** The Back link: to the screen before, or back to the check of the answers when the visitor came to change one. */
+/** The Back link: to the screen before, or back to the quality review when the volunteer came to change an answer. */
 function backFrom(question: Question, change: boolean): Screen {
-  if (change && question !== 'check') return 'check';
+  if (change && question !== 'review') return 'review';
   return SCREENS[SCREENS.indexOf(question) - 1];
 }
 
@@ -345,13 +415,14 @@ export default function TaxCreditsAndBenefitsScreening() {
   const sample = SAMPLE_HOUSEHOLD as Household;
   const idBase = useId();
   const fieldId = (key: string) => `${idBase}-${key}`;
-  const [answers, setAnswers] = useState<Answers>(() => saved()?.answers ?? BLANK);
-  const [results, setResults] = useState<Household | null>(() => saved()?.results ?? null);
+  const [restored] = useState(saved);
+  const [answers, setAnswers] = useState<Answers>(restored?.answers ?? BLANK);
+  const [results, setResults] = useState<Household | null>(restored?.results ?? null);
   const [place, setPlace] = useState<Place>(readPlace);
   const [errors, setErrors] = useState<Errors>({});
   const [errorRound, setErrorRound] = useState(0);
   const [statusCleared, setStatusCleared] = useState(false);
-  const [consent, setConsent] = useState<Consent>(() => saved()?.consent ?? null);
+  const [today] = useState(todayIso);
   // The fade between screens runs on a step change only, never on the first paint.
   const [moved, setMoved] = useState(false);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
@@ -371,7 +442,7 @@ export default function TaxCreditsAndBenefitsScreening() {
   };
 
   // A reload keeps the answers: they stay in this browser tab, and Start again clears them.
-  useEffect(() => { save({ answers, results, consent }); }, [answers, results, consent]);
+  useEffect(() => { save({ answers, results }); }, [answers, results]);
 
   // Each new screen starts at the top with focus on its heading, so a screen reader reads the question first. The
   // results screen loads on its own, so it calls this again once its heading is there.
@@ -399,9 +470,11 @@ export default function TaxCreditsAndBenefitsScreening() {
     return () => { window.removeEventListener('popstate', onPop); };
   }, []);
 
-  // An address for a screen not yet reached, such as a reloaded question, shows the first open question instead.
+  // An address for a screen not yet reached, such as a reloaded question, shows the first open screen instead. An
+  // old step name in the address is rewritten to its new one.
   useEffect(() => {
-    if (screen !== place.screen) {
+    const step = new URLSearchParams(window.location.search).get('step');
+    if (screen !== place.screen || (step !== null && step in FORMER_STEPS)) {
       window.history.replaceState(null, '', addressOf({ screen, change: false }));
       setPlace({ screen, change: false });
     }
@@ -432,7 +505,7 @@ export default function TaxCreditsAndBenefitsScreening() {
       return;
     }
     if (from === 'household') setStatusCleared(false);
-    // A change to the household can close the way they chose to file, so the visitor picks again.
+    // A change to the household can close the filing status chosen, so the volunteer picks again.
     if (from === 'household' && answers.filingStatus !== null) {
       const open = evaluationFrom(answers.household)?.filingStatuses.find((entry) => entry.id === answers.filingStatus);
       if (!open?.allowed) {
@@ -442,18 +515,23 @@ export default function TaxCreditsAndBenefitsScreening() {
         return;
       }
     }
-    if (from === 'check') {
+    // A signed form takes today's date; a form left blank is the taxpayer's no.
+    if (from === 'consents') {
+      setAnswers((current) => ({ ...current, consents: signConsents(current.consents, today, canRefer(current), coversOf(current)) }));
+    }
+    if (from === 'review') {
       setResults(householdFrom(answers));
       go({ screen: 'results', change: false });
       return;
     }
-    const next = place.change ? 'check' : QUESTIONS[QUESTIONS.findIndex((entry) => entry.id === from) + 1].id;
+    const next = place.change ? 'review' : QUESTIONS[QUESTIONS.findIndex((entry) => entry.id === from) + 1].id;
     go({ screen: next, change: false });
   };
 
-  const showSample = (wagesCents: number) => {
+  /** The sample family at a level of pay. Its consents are kept as they are, or set when the visitor asks. */
+  const showSample = (wagesCents: number, consents: Consents = answers.consents) => {
     const household = { ...sample, wagesCents };
-    setAnswers(answersFor(household));
+    setAnswers(answersFor(household, consents));
     setResults(household);
     go({ screen: 'results', change: false }, { replace: screen === 'results', focus: screen !== 'results' });
   };
@@ -461,12 +539,13 @@ export default function TaxCreditsAndBenefitsScreening() {
   const startAgain = () => {
     setAnswers(BLANK);
     setResults(null);
-    setConsent(null);
     setStatusCleared(false);
     go({ screen: 'start', change: false });
   };
 
   const backTo = question ? backFrom(question.id, place.change) : null;
+  const where = jurisdictionName(answers.household.jurisdiction);
+  const referralFields = referralFieldsFrom(answers);
 
   return (
     <div className="tool-page screener uswds-tool">
@@ -474,7 +553,11 @@ export default function TaxCreditsAndBenefitsScreening() {
 
       <div id="screener" key={screen} className={`screener-screen${moved ? ' screener-screen-moved' : ''}`}>
         {screen === 'start' && (
-          <StartScreen headingRef={headingRef} onStart={() => { go({ screen: 'household', change: false }); }} onSample={() => { showSample(sample.wagesCents); }} />
+          <StartScreen
+            headingRef={headingRef}
+            onStart={() => { go({ screen: 'household', change: false }); }}
+            onSample={(withConsents) => { showSample(sample.wagesCents, withConsents ? sampleConsents(today, coversOf(answersFor(sample, BLANK_CONSENTS))) : BLANK_CONSENTS); }}
+          />
         )}
 
         {question && (
@@ -501,46 +584,73 @@ export default function TaxCreditsAndBenefitsScreening() {
                 />
               )}
               {question.id === 'filing' && (
-                <Radios<FilingStatus>
-                  title={question.title}
-                  headingRef={headingRef}
-                  hint={statusCleared ? 'The household changed, so pick how they will file again.' : undefined}
-                  name="filing-status"
-                  options={(evaluationFrom(answers.household)?.filingStatuses ?? []).map((entry) => ({
-                    value: entry.id,
-                    label: FILING_NAMES[entry.id],
-                    disabled: !entry.allowed,
-                    hint: entry.reason,
-                  }))}
-                  value={answers.filingStatus}
-                  error={errors.filingStatus}
-                  onChange={(filingStatus) => { setAnswers((current) => ({ ...current, filingStatus })); }}
-                  testId="button-filing-status"
-                  firstId={fieldId('filingStatus')}
-                  tip={(
-                    <Tip summary="Not sure which?">
-                      <p>
-                        A parent who is not married and pays most of the cost of the home usually gets a bigger refund as
-                        head of household. The tax site checks this with them.
-                      </p>
-                    </Tip>
-                  )}
-                />
+                <VolunteerPanel id={fieldId('filing-panel')}>
+                  <Radios<FilingStatus>
+                    title={question.title}
+                    headingRef={headingRef}
+                    hint={statusCleared ? 'The household changed, so choose the filing status again.' : 'Statuses the household rules out are shown but cannot be chosen.'}
+                    name="filing-status"
+                    options={(evaluationFrom(answers.household)?.filingStatuses ?? []).map((entry) => ({
+                      value: entry.id,
+                      label: FILING_NAMES[entry.id],
+                      disabled: !entry.allowed,
+                      hint: inTaxpayerWords(entry.reason),
+                    }))}
+                    value={answers.filingStatus}
+                    error={errors.filingStatus}
+                    onChange={(filingStatus) => { setAnswers((current) => ({ ...current, filingStatus })); }}
+                    testId="button-filing-status"
+                    firstId={fieldId('filingStatus')}
+                    tip={(
+                      <Tip summary="Which status fits?">
+                        <p>
+                          The filing status decision tree in Publication 4012 asks the same questions. A taxpayer who is
+                          not married, paid more than half the cost of the home and had a qualifying child there for
+                          more than half the year can file as head of household, which usually means a bigger refund.
+                        </p>
+                        <p>Source: <a href="https://www.irs.gov/pub/irs-pdf/p4012.pdf" target="_blank" rel="noreferrer">Publication 4012<span className="sr-only"> (opens in a new tab)</span></a>.</p>
+                      </Tip>
+                    )}
+                  />
+                </VolunteerPanel>
               )}
-              {(question.id === 'pay' || question.id === 'costs') && (
+              {(question.id === 'income' || question.id === 'expenses') && (
                 <div className="screener-group">
                   <fieldset className="usa-fieldset">
                     <legend className="usa-legend"><QuestionHeading headingRef={headingRef}>{question.title}</QuestionHeading></legend>
-                    <p className="usa-hint screener-hint">Whole dollars{question.id === 'costs' ? ' a month' : ''}.</p>
+                    <p className="usa-hint screener-hint">{question.id === 'income' ? `Whole dollars for all of ${TAX_YEAR}.` : 'Whole dollars a month.'}</p>
                     {(FIELDS_ON[question.id] ?? []).map((field) => (
                       <MoneyField key={field} id={fieldId(field)} field={field} text={answers.texts[field]} error={errors[field]} onChange={(text) => { setText(field, text); }} />
                     ))}
                   </fieldset>
-                  <Tip summary={MONEY_TIPS[question.id]?.summary ?? ''}><p>{MONEY_TIPS[question.id]?.text}</p></Tip>
+                  <Tip summary={MONEY_TIPS[question.id]?.summary ?? ''}>{MONEY_TIPS[question.id]?.body}</Tip>
                 </div>
               )}
-              {question.id === 'check' && (
-                <CheckAnswers headingRef={headingRef} answers={answers} onChange={(target) => { go({ screen: target, change: true }); }} />
+              {question.id === 'consents' && (
+                <ConsentsScreen
+                  heading={<QuestionHeading headingRef={headingRef}>{question.title}</QuestionHeading>}
+                  consents={answers.consents}
+                  errors={errors}
+                  fieldId={fieldId}
+                  onChange={(consents) => { setAnswers((current) => ({ ...current, consents })); }}
+                  place={where}
+                  referralFields={referralFields}
+                  today={today}
+                  tip={(
+                    <Tip summary="Why two forms, and why no box starts checked?" testId="tip-consent">
+                      <p>
+                        Federal rules let a tax site use or disclose return information for anything beyond the return
+                        only with the taxpayer's signed consent. Using it and disclosing it take separate forms. Each use
+                        is chosen on its own, no box is checked ahead of time, and the taxpayer types their own PIN. A
+                        site cannot make the return depend on a yes.
+                      </p>
+                      <ConsentSources />
+                    </Tip>
+                  )}
+                />
+              )}
+              {question.id === 'review' && (
+                <QualityReview headingRef={headingRef} answers={answers} onChange={(target) => { go({ screen: target, change: true }); }} />
               )}
               <button
                 type="submit"
@@ -548,7 +658,7 @@ export default function TaxCreditsAndBenefitsScreening() {
                 // The second click of a double click lands on the next screen's button. It is ignored, so it cannot
                 // send that screen empty, as the GOV.UK button's double-click guard does.
                 onClick={(event) => { if (event.detail > 1) event.preventDefault(); }}
-              >{question.id === 'check' ? 'See the results' : 'Continue'}</button>
+              >{question.id === 'review' ? 'See the results' : 'Continue'}</button>
             </form>
           </div>
         )}
@@ -558,13 +668,22 @@ export default function TaxCreditsAndBenefitsScreening() {
             <Results
               household={results}
               who={evaluationFrom(answers.household)}
+              roster={householdInput(answers.household)}
+              jurisdiction={answers.household.jurisdiction ?? ''}
               headingRef={headingRef}
               isSample={(['filingStatus', 'children', 'withheldCents', 'rentCents', 'childCareCents'] as const).every((key) => results[key] === sample[key])}
-              consent={consent}
-              onConsent={setConsent}
-              onSample={showSample}
+              consentToUse={useInEffect(answers.consents)}
+              referral={referralInEffect(answers.consents, where !== null, coversOf(answers))}
+              staleConsents={{
+                use: answers.consents.use.signedOn !== '' && useInEffect(answers.consents) === null,
+                disclose: answers.consents.disclose.signedOn !== '' && referralInEffect(answers.consents, where !== null, coversOf(answers)) === null,
+              }}
+              agency={where === null ? null : agencyFor(where)}
+              referralFields={referralFields}
+              onSample={(cents) => { showSample(cents); }}
               onShown={focusHeading}
-              onChangeAnswers={() => { go({ screen: 'check', change: false }); }}
+              onChangeAnswers={() => { go({ screen: 'review', change: false }); }}
+              onChangeConsents={() => { go({ screen: 'consents', change: true }); }}
               onStartAgain={startAgain}
             />
           </Suspense>
@@ -576,26 +695,30 @@ export default function TaxCreditsAndBenefitsScreening() {
           <ToolWalkthrough video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} />
           <ToolFacts
             facts={[
-              { term: 'Rules', detail: `Federal tax year ${SAMPLE_FAMILY.taxYear}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}.` },
-              { term: 'Covers', detail: 'W-2 wages up to $100,000, the filer, a spouse and up to 5 other people' },
-              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, other income, income taxes other than federal, and SNAP standard utility allowances' },
-              { term: 'Your entries', detail: 'Stay in this browser tab' },
+              { term: 'Rules', detail: `Federal tax year ${TAX_YEAR}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}. Medicaid and CHIP income limits for the 50 States and DC, with the 2026 poverty guidelines.` },
+              { term: 'Covers', detail: 'W-2 wages up to $100,000, the taxpayer, a spouse and up to 5 other people' },
+              { term: 'Consents', detail: 'A consent to use for each benefits check and a consent to disclose for a referral, each signed with a PIN the taxpayer types' },
+              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, other income, income taxes other than federal, SNAP standard utility allowances, and Medicaid for people 65 or older' },
+              { term: 'Your entries', detail: 'Stay in this browser tab. Nothing is sent, and no referral leaves the page.' },
             ]}
           />
-          <h3>Use it with clients</h3>
+          <h3>Use it at a tax site</h3>
           <ul>
-            <li>Have the W-2s and the monthly rent at hand. Box 1 is wages and Box 2 is federal tax taken out.</li>
-            <li>The results ask before they use anything from the return for SNAP, the way a tax site must. Saying no changes nothing about the return.</li>
-            <li>Every figure is an estimate. The IRS decides the refund and the SNAP agency decides SNAP.</li>
+            <li>Ask the taxpayer to bring every Form W-2, the Social Security cards or ITIN letters for everyone on the return, and picture ID. Ask for the monthly rent, utilities and child care too.</li>
+            <li>Read each consent with the taxpayer. Each benefits check is its own choice, no box starts checked, and the taxpayer types their own PIN. Saying no changes nothing about the return.</li>
+            <li>Every figure is an estimate. The IRS decides the refund, and the agency that runs each program decides SNAP, Medicaid and CHIP.</li>
           </ul>
           <h3>Why I built it and how it is checked</h3>
           <p>
             At Campaign for Working Families I trained staff to prepare returns and enroll people in benefits in the
-            same visit, and built the consent steps. This tool walks that visit with the rules behind each figure.
+            same visit, and built the consent steps. This tool walks that visit from the volunteer's seat, with the rule
+            behind each figure and the consent behind each benefits check.
           </p>
           <ul>
-            <li>The return follows Rev. Proc. 2025-32 and the Form 1040 tables for tax year {SAMPLE_FAMILY.taxYear}. Each line links to its source under "How is this worked out?"</li>
-            <li>The SNAP screen runs the same calculation code as my SNAP quality control review platform, copied without changes.</li>
+            <li>The return follows Rev. Proc. 2025-32 and the Form 1040 tables for tax year {TAX_YEAR}. Each line links to its source under "How is this worked out?"</li>
+            <li>The consent forms copy the mandatory statements in <a href="https://www.irs.gov/pub/irs-drop/rp-13-14.pdf">Rev. Proc. 2013-14</a> word for word.</li>
+            <li>Each SNAP line comes from the shared rules, with its rule and version. The same screen also runs the calculation code of my SNAP quality control review platform, copied without changes, as a second check, and the page says whether the two agree.</li>
+            <li>Who is in each SNAP and Medicaid household, and each Medicaid and CHIP income test, come from the shared rules, with the law behind each one.</li>
             <li>Tests check the page's figures against answers worked by hand for 11 households.</li>
             <li>The family is fictional. Nothing you type is sent. It stays in this browser tab until the tab is closed.</li>
           </ul>
@@ -605,19 +728,41 @@ export default function TaxCreditsAndBenefitsScreening() {
   );
 }
 
-function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<HTMLHeadingElement | null>; onStart: () => void; onSample: () => void }) {
+function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<HTMLHeadingElement | null>; onStart: () => void; onSample: (withConsents: boolean) => void }) {
+  const [withConsents, setWithConsents] = useState(false);
+  const consentsId = useId();
   return (
     <div className="screener-start">
       <header className="page-head">
         <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
         <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
-        <p className="lede">See what a family may get back at tax time, who counts for each credit, and whether they may get Supplemental Nutrition Assistance Program (SNAP) benefits.</p>
+        <p className="lede">
+          Walk one free tax site visit as an IRS-certified volunteer: the intake, an estimate of the refund and its
+          credits, then checks for Supplemental Nutrition Assistance Program (SNAP) benefits, Medicaid and the
+          Children's Health Insurance Program (CHIP) that run only on the taxpayer's signed consent.
+        </p>
       </header>
-      <p>5 questions. Have their W-2s, rent and each person's age at hand.</p>
+      <h2 className="screener-start-title">What the taxpayer brings</h2>
+      <ul className="usa-list screener-bring">
+        <li>Every Form W-2 from {TAX_YEAR}</li>
+        <li>Social Security cards or ITIN letters for everyone on the return</li>
+        <li>Picture ID</li>
+        <li>The monthly rent, utilities and child care, for the benefits checks</li>
+      </ul>
+      <p>The visit has 6 steps: the household, filing status, income, expenses, consents and quality review.</p>
       <p className="screener-start-actions">
-        <button type="button" className="usa-button screener-primary" onClick={onStart}>Run the screening</button>
-        <button type="button" className="usa-button usa-button--unstyled screener-link-button" onClick={onSample} data-testid="button-wages-2220000">See an example family</button>
+        <button type="button" className="usa-button screener-primary" onClick={onStart}>Start the intake</button>
       </p>
+      <div className="screener-sample">
+        <h2 className="screener-start-title">Or use the sample family</h2>
+        <p>A single parent in Pennsylvania with two children, ages 4 and 7, and $22,200 in wages.</p>
+        <div className="usa-checkbox screener-check">
+          <input className="usa-checkbox__input" type="checkbox" id={consentsId} checked={withConsents} onChange={(event) => { setWithConsents(event.target.checked); }} data-testid="check-sample-consents" />
+          <label className="usa-checkbox__label" htmlFor={consentsId}>Sign both consents for the sample family too</label>
+          <p className="usa-hint screener-hint">Signed with the PIN {SAMPLE_PIN}. At a real visit the taxpayer types their own.</p>
+        </div>
+        <button type="button" className="usa-button usa-button--outline screener-secondary" onClick={() => { onSample(withConsents); }} data-testid="button-wages-2220000">Use the sample family</button>
+      </div>
       <p className="screener-private">Nothing you type is sent.</p>
       <p className="screener-byline">
         Built from the same-visit tax and benefits help I trained staff to give at Campaign for Working Families.
@@ -626,19 +771,27 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
   );
 }
 
-function CheckAnswers({ headingRef, answers, onChange }: { headingRef: RefObject<HTMLHeadingElement | null>; answers: Answers; onChange: (screen: Question) => void }) {
+/** The quality review: every intake answer and both consents, each with a link to change it. */
+function QualityReview({ headingRef, answers, onChange }: { headingRef: RefObject<HTMLHeadingElement | null>; answers: Answers; onChange: (screen: Question) => void }) {
+  const use = useInEffect(answers.consents);
+  const where = jurisdictionName(answers.household.jurisdiction);
+  const referral = referralInEffect(answers.consents, where !== null, coversOf(answers));
+  const usesSigned = use ? USES.filter((entry) => use.uses[entry.id]).map((entry) => entry.name).join(' and ') : '';
   const rows: { key: string; value: string; screen: Question }[] = [
     ...householdSummary(answers.household).map((row) => ({ ...row, screen: 'household' as Question })),
-    { key: 'How they file', value: answers.filingStatus ? FILING_NAMES[answers.filingStatus] : '', screen: 'filing' },
-    ...(['wagesCents', 'withheldCents', 'rentCents', 'childCareCents'] as AmountKey[]).map((field) => ({
+    { key: 'Filing status', value: answers.filingStatus ? FILING_NAMES[answers.filingStatus] : '', screen: 'filing' },
+    ...(['wagesCents', 'withheldCents', 'childCareCents', 'rentCents'] as AmountKey[]).map((field) => ({
       key: AMOUNT_FIELDS[field].summary,
       value: money(readAmount(field, answers.texts[field]) ?? 0),
-      screen: (field === 'wagesCents' || field === 'withheldCents' ? 'pay' : 'costs') as Question,
+      screen: (field === 'wagesCents' || field === 'withheldCents' ? 'income' : 'expenses') as Question,
     })),
+    { key: 'Consent to use', value: use ? `Signed ${longDate(use.signedOn)} for ${usesSigned}` : answers.consents.use.signedOn ? 'The checked uses changed after signing. The taxpayer signs again before any benefits check' : 'Not signed, so no benefits checks', screen: 'consents' },
+    { key: 'Consent to disclose', value: referral && where ? `Signed ${longDate(referral.signedOn)} for a referral to ${agencyFor(where)}` : answers.consents.disclose.signedOn ? 'The agency or the information in the referral changed after signing. The taxpayer signs again before any referral' : 'Not signed, so no referral', screen: 'consents' },
   ];
   return (
     <>
-      <QuestionHeading headingRef={headingRef}>Check the answers</QuestionHeading>
+      <QuestionHeading headingRef={headingRef}>Quality review</QuestionHeading>
+      <p className="screener-intro">Go over each answer and both consents with the taxpayer. Change anything that is wrong, then see the results.</p>
       <dl className="screener-summary">
         {rows.map((row) => (
           <div key={row.key}>
