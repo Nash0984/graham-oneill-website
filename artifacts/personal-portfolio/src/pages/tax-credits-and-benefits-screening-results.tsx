@@ -186,6 +186,11 @@ export default function Results({ household: input, who, headingRef, isSample, c
             {tax.childCreditUsedCents > 0 ? childCreditCovers(tax.childCreditUsedCents, tax.taxCents) : ''}
           </p>
           <LinesTable caption="Lines of the family's federal return" lines={tax.lines} />
+          <p data-testid="tax-cross-check">
+            {tax.crossCheck.agrees
+              ? 'Each line was worked two ways, from the shared benefit and tax rules and from the IRS tables, and both give the same amount.'
+              : `The shared rules and the IRS tables disagree on ${tax.crossCheck.differences.length} ${tax.crossCheck.differences.length === 1 ? 'line' : 'lines'}, so treat this estimate with care.`}
+          </p>
           <h2 className="screener-tip-heading" id="pay-levels">At other levels of pay</h2>
           {isSample && (
             <div className="screener-samples" role="group" aria-labelledby="pay-levels">

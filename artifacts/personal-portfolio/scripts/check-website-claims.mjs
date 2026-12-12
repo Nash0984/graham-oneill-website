@@ -27,6 +27,9 @@ function listSourceFiles(directory) {
       // Rule data built from Graham's rules workbook and sheets, not site copy: amounts in the law, such as the
       // Child Tax Credit's $400,000 phase-out, can match a career figure by chance. No page shows these files.
       if (relativePath.startsWith("artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/")) return [];
+      // The same holds for the rules copied from Nash0984/benefit-and-tax-rules. Pages show only the rule ids,
+      // dates and source links, never these amounts as career figures.
+      if (relativePath.startsWith("artifacts/personal-portfolio/src/tools/benefit-and-tax-rules/")) return [];
       return [relativePath];
     });
 }

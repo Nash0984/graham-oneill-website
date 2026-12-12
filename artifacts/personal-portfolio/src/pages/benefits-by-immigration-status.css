@@ -228,7 +228,7 @@
 .status-page.uswds-tool .usa-radio { background: transparent; }
 .status-page.uswds-tool .usa-radio__input--tile + .usa-radio__label { margin-top: .5rem; padding: .75rem 1rem .75rem 3rem; background: var(--surface); border-color: var(--control-border); }
 .status-page.uswds-tool .usa-radio__input--tile:checked + .usa-radio__label { background: var(--surface-2); border-color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
-.status-page.uswds-tool .usa-radio__label .status-option-hint { display: block; color: var(--muted); }
+.status-page.uswds-tool .usa-radio__label .status-option-hint { display: block; color: var(--muted); font-size: 1rem; }
 .status-page.uswds-tool .status-error-summary { margin: 0 0 2rem; }
 .status-page.uswds-tool .status-error-summary:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
 .status-page.uswds-tool .status-progress { margin: 0 0 1.5rem; }

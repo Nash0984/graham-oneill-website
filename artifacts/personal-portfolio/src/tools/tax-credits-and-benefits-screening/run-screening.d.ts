@@ -14,7 +14,8 @@ export interface Household {
   earnedCreditOpen?: boolean;
 }
 export interface Source { label: string; url: string; detail: string | null }
-export interface Line { label: string; cents: number; sources: Source[]; entered?: boolean }
+export interface LineRule { id: string; title: string; versionFrom: string }
+export interface Line { label: string; cents: number; sources: Source[]; entered?: boolean; rule?: LineRule }
 export interface TaxReturn {
   filingStatus: FilingStatus;
   children: number;
@@ -32,6 +33,8 @@ export interface TaxReturn {
   eitcCents: number;
   taxOwedCents: number;
   refundCents: number;
+  /** The same return worked from the IRS tables; `differences` names any line where the two ways disagree. */
+  crossCheck: { agrees: boolean; differences: string[] };
   lines: Line[];
 }
 export interface SnapScreen {
@@ -56,3 +59,5 @@ export function snapScreen(household: Household): SnapScreen;
 export function payCurve(household: Household, options?: { stepCents?: number; topCents?: number }): PayPoint[];
 export const LINKS: { refundNotCounted: Source; consentToShare: Source; refundNotCountedMonths: number };
 export const FILING_STATUSES: { id: FilingStatus; label: string; needsChild: boolean }[];
+export const TAX_RULES_DAY: string;
+export const TAX_RULE_IDS: Record<'standardDeductionCents' | 'taxableCents' | 'taxCents' | 'childCreditCents' | 'childCreditUsedCents' | 'refundableChildCreditCents' | 'eitcCents', string>;
