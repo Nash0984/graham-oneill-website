@@ -1271,6 +1271,11 @@ test('consents saved before the forms asked for names are not in effect until th
     await page.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor();
     await page.getByRole('button', { name: 'See the results' }).click();
     await page.getByTestId('basis-snap').waitFor();
+    // A changed volunteer name is a change to the signed form too.
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=consents&change=1`);
+    await page.getByTestId('input-preparer-name').fill('Alex Kim');
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=results`);
+    await page.getByTestId('text-snap-not-checked').waitFor();
     assert.deepEqual(errors, []);
   } finally {
     await page.close();

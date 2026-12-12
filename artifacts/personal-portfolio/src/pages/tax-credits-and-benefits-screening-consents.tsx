@@ -30,8 +30,8 @@ export const BLANK_CONSENTS: Consents = {
 
 /** The uses a consent to use covers, as one line, so a later change of the boxes shows up as a different line. */
 const usesSigned = (use: Record<UseId, boolean>) => USE_IDS.filter((id) => use[id]).join(',');
-/** The names a form was signed with, kept in what the taxpayer signed for, so a name typed or changed later needs a new signature. */
-const namesSigned = (parties: Parties) => `${parties.taxpayer.trim()}|${parties.site.trim()}`;
+/** The names a form was signed with, the volunteer preparer's included, kept in what the taxpayer signed for, so a name typed or changed later needs a new signature. */
+const namesSigned = (parties: Parties) => `${parties.taxpayer.trim()}|${parties.site.trim()}|${parties.preparer.trim()}`;
 /** What a consent to use covers: its uses and the names on the form. */
 const useSignedFor = (consents: Pick<Consents, 'use' | 'parties'>) => `${usesSigned(consents.use)}#${namesSigned(consents.parties)}`;
 /** What a consent to disclose covers: the referral (from referralCovers) and the names on the form. */
