@@ -11,14 +11,13 @@
 // It writes rules.json, snap-worksheet-rules.json, medicaid-and-chip-rules.json and wic-and-liheap-rules.json (what the browser needs of each rule, in id order: its id, title, statement, and each
 // version's dates, status, value or logic, the citation and link of each source and the evidence tier; the
 // quotes stay in the rules repo, behind each link and the source file hashes below), worked-examples.json (each rule's
-// own worked examples, which only the tests read), run-rule.js and run-rule.d.ts (the engine, byte for byte) and release.json (the repository, its commit,
-// the branch heads a local merge commit joins, and the SHA-256 of each source file as it is in that commit). The site's no accents and no typographic marks
+// own worked examples, which only the tests read), run-rule.js and run-rule.d.ts (the engine, byte for byte) and release.json (the repository, its commit and
+// branch, which must be on GitHub, and the SHA-256 of each source file as it is in that commit). The site's no accents and no typographic marks
 // rule applies here too, so marks in titles, statements and citations become plain ASCII. Do not edit the
 // copied files by hand. rule-book.js, beside them, is the site's own file: it builds the site's rule book from them.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 // The SNAP worksheet lines (FNS-380 lines 1 to 34) and the eligibility tests the SNAP screen reads.
@@ -88,69 +87,31 @@ const clone = path.resolve(here, '..', '..', '..', 'benefit-and-tax-rules');
 if (!fs.existsSync(path.join(clone, 'rules'))) throw new Error(`Clone Nash0984/benefit-and-tax-rules to ${clone} first.`);
 
 const sha256 = (data) => crypto.createHash('sha256').update(data).digest('hex');
-/** The commit the clone has checked out, read from its .git folder so no program needs to run. */
-function headCommit() {
+/** The commit a ref names in the clone, read from its .git folder so no program needs to run, or null. */
+function refCommit(ref) {
   const gitDir = path.join(clone, '.git');
-  const head = fs.readFileSync(path.join(gitDir, 'HEAD'), 'utf8').trim();
-  if (/^[0-9a-f]{40}$/u.test(head)) return head;
-  const ref = head.replace(/^ref: /u, '');
-  if (!/^refs\/heads\/[A-Za-z0-9._/-]+$/u.test(ref) || ref.includes('..')) throw new Error(`Unexpected HEAD in the clone: ${head}`);
   const loose = path.join(gitDir, ...ref.split('/'));
   if (fs.existsSync(loose)) return fs.readFileSync(loose, 'utf8').trim();
-  const packed = fs.readFileSync(path.join(gitDir, 'packed-refs'), 'utf8').split('\n').find((line) => line.endsWith(` ${ref}`));
-  if (!packed) throw new Error(`Cannot find the commit for ${ref} in the clone.`);
-  return packed.split(' ')[0];
-}
-const byCodeUnit = (a, b) => (a < b ? -1 : Number(a > b));
-/** Every branch tip in the clone, local and on origin, as commit -> branch names. */
-function branchTips() {
-  const gitDir = path.join(clone, '.git');
-  const tips = new Map();
-  const add = (commit, ref) => {
-    const name = ref.replace(/^refs\/(heads|remotes\/origin)\//u, '');
-    if (!/^[0-9a-f]{40}$/u.test(commit) || name === ref || name === 'HEAD') return;
-    tips.set(commit, [...new Set([...(tips.get(commit) ?? []), name])]);
-  };
-  const packed = path.join(gitDir, 'packed-refs');
-  if (fs.existsSync(packed)) {
-    for (const line of fs.readFileSync(packed, 'utf8').split('\n')) {
-      const [commit, ref] = line.split(' ');
-      if (ref) add(commit, ref);
-    }
-  }
-  const walkRefs = (dir, prefix) => {
-    if (!fs.existsSync(dir)) return;
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (entry.isDirectory()) walkRefs(path.join(dir, entry.name), `${prefix}${entry.name}/`);
-      else add(fs.readFileSync(path.join(dir, entry.name), 'utf8').trim(), `${prefix}${entry.name}`);
-    }
-  };
-  walkRefs(path.join(gitDir, 'refs', 'heads'), 'refs/heads/');
-  walkRefs(path.join(gitDir, 'refs', 'remotes', 'origin'), 'refs/remotes/origin/');
-  return tips;
-}
-/** The parents of a commit stored as a loose object, or [] when it is packed: a merge made in the clone is loose. */
-function parentsOf(commit) {
-  const loose = path.join(clone, '.git', 'objects', commit.slice(0, 2), commit.slice(2));
-  if (!fs.existsSync(loose)) return [];
-  const text = zlib.inflateSync(fs.readFileSync(loose)).toString('utf8');
-  const header = text.slice(text.indexOf('\0') + 1, text.indexOf('\n\n'));
-  return header.split('\n').filter((line) => line.startsWith('parent ')).map((line) => line.slice('parent '.length));
+  const packedFile = path.join(gitDir, 'packed-refs');
+  if (!fs.existsSync(packedFile)) return null;
+  const packed = fs.readFileSync(packedFile, 'utf8').split('\n').find((line) => line.endsWith(` ${ref}`));
+  return packed ? packed.split(' ')[0] : null;
 }
 /**
- * When the checked-out commit is a merge made in the clone (such as open pull requests merged together to copy
- * before they land), the branch each parent is the tip of, so release.json says the copy comes from those branches.
+ * The branch the clone has checked out and its commit. The commit must be that branch's tip on GitHub (origin), so
+ * release.json only ever names a commit anyone can open: push the rules branch, then fetch, before copying.
  */
-function pullRequestHeads(commit) {
-  if (parentsOf(commit).length < 2) return null;
-  const tips = branchTips();
-  const branchOf = (parent) => (tips.get(parent) ?? []).filter((name) => name !== 'main').sort(byCodeUnit)[0] ?? null;
-  // A parent that is itself a local merge with no branch of its own stands for the branches it joins.
-  const heads = (merge) => parentsOf(merge).flatMap((parent) => (!branchOf(parent) && parentsOf(parent).length > 1
-    ? heads(parent) : [{ branch: branchOf(parent), commit: parent }]));
-  return heads(commit);
+function checkedOut() {
+  const head = fs.readFileSync(path.join(clone, '.git', 'HEAD'), 'utf8').trim();
+  const ref = head.replace(/^ref: /u, '');
+  if (ref === head || !/^refs\/heads\/[A-Za-z0-9._/-]+$/u.test(ref) || ref.includes('..')) throw new Error(`Check out a branch in the clone, not ${head}.`);
+  const branch = ref.slice('refs/heads/'.length);
+  const commit = refCommit(ref);
+  const onGitHub = refCommit(`refs/remotes/origin/${branch}`);
+  if (!commit || commit !== onGitHub) throw new Error(`${branch} in the clone is at ${commit}, but origin/${branch} is at ${onGitHub}: copy only a commit that is on GitHub.`);
+  return { branch, commit };
 }
-
+const byCodeUnit = (a, b) => (a < b ? -1 : Number(a > b));
 
 const byId = new Map();
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)]));
@@ -238,17 +199,12 @@ const wicAndLiheapText = `${JSON.stringify(plainRules.filter(isWicAndLiheap).map
 const ENGINE_FILES = ['run-rule.js', 'run-rule.d.ts'];
 const engine = Object.fromEntries(ENGINE_FILES.map((name) => [name, fs.readFileSync(path.join(clone, 'engine', name))]));
 const examplesText = `${JSON.stringify(Object.fromEntries(plainRules.filter((rule) => rule.tests?.length).map((rule) => [rule.id, rule.tests])), null, 1)}\n`;
-/** A list in words: a, b and c. */
-const inWords = (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
-const commit = headCommit();
-const heads = pullRequestHeads(commit);
+const { branch, commit } = checkedOut();
 const release = {
   repository: 'Nash0984/benefit-and-tax-rules',
   commit,
-  ...(heads ? {
-    pullRequestHeads: heads,
-    note: `The commit is a merge made in the local clone and is not on GitHub: it joins the heads of ${inWords(heads.map((head) => head.branch ?? head.commit))}, open pull requests not yet on main. Copy again from main once they merge.`,
-  } : {}),
+  branch,
+  ...(branch === 'main' ? {} : { note: `The commit is the head of ${branch}, an open pull request branch not yet on main. Copy again from main once it merges.` }),
   roots: ROOTS,
   rules: ids.length,
   rulesJsonSha256: sha256(rulesText),
@@ -267,4 +223,4 @@ fs.writeFileSync(path.join(target, 'wic-and-liheap-rules.json'), wicAndLiheapTex
 for (const name of ENGINE_FILES) fs.writeFileSync(path.join(target, name), engine[name]);
 fs.writeFileSync(path.join(target, 'worked-examples.json'), examplesText);
 fs.writeFileSync(path.join(target, 'release.json'), `${JSON.stringify(release, null, 2)}\n`);
-console.log(`Copied ${ids.length} rules and the engine from ${release.commit}${heads ? ` (${heads.map((head) => head.branch ?? head.commit).join(' + ')})` : ''}.`);
+console.log(`Copied ${ids.length} rules and the engine from ${branch} at ${commit}.`);

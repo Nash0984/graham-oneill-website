@@ -1,21 +1,8 @@
 {
   "repository": "Nash0984/benefit-and-tax-rules",
-  "commit": "7f505b878c368836de10efe5a7d3226f0b9a47d8",
-  "pullRequestHeads": [
-    {
-      "branch": "claude/wic-and-liheap-rules",
-      "commit": "07bcf4d947c2277648f385a7214ac1431b41b584"
-    },
-    {
-      "branch": "claude/shared-rule-engine",
-      "commit": "7441b3dc59df7eaff3ef57400f760f84db90743c"
-    },
-    {
-      "branch": "claude/medicaid-coverage-groups",
-      "commit": "d6dfd76f91e4abae32aeafa4ef2760b05ce608d5"
-    }
-  ],
-  "note": "The commit is a merge made in the local clone and is not on GitHub: it joins the heads of claude/wic-and-liheap-rules, claude/shared-rule-engine and claude/medicaid-coverage-groups, open pull requests not yet on main. Copy again from main once they merge.",
+  "commit": "cf447b1566f6bf93fadede506d8ad0b49af8171c",
+  "branch": "claude/medicaid-coverage-groups",
+  "note": "The commit is the head of claude/medicaid-coverage-groups, an open pull request branch not yet on main. Copy again from main once it merges.",
   "roots": [
     "federal.income-tax.standard-deduction",
     "federal.income-tax.taxable-income",
