@@ -1,8 +1,7 @@
 {
   "repository": "Nash0984/benefit-and-tax-rules",
-  "commit": "84bc3ec8963e681c0165ca57cb5e1eaa9a94fd54",
-  "branch": "claude/state-rule-ids-and-snap-screening",
-  "note": "The commit is the head of claude/state-rule-ids-and-snap-screening, an open pull request branch not yet on main. Copy again from main once it merges.",
+  "commit": "5ae78253366d018d145bead8090a41bb4d3910fc",
+  "branch": "main",
   "roots": [
     "federal.income-tax.standard-deduction",
     "federal.income-tax.taxable-income",
