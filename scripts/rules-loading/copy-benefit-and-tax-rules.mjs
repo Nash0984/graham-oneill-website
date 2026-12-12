@@ -12,10 +12,9 @@
 // version's dates, status, value or logic, the citation and link of each source and the evidence tier; the
 // quotes stay in the rules repo, behind each link and the source file hashes below), worked-examples.json (each rule's
 // own worked examples, which only the tests read), run-rule.js and run-rule.d.ts (the engine, byte for byte) and release.json (the repository, its commit and
-// branch on GitHub, the open pull request heads and local merge when the clone joins them, and the SHA-256 of each source file). The site's no accents and no typographic marks
+// branch on GitHub whose tip it is, and the SHA-256 of each source file). The site's no accents and no typographic marks
 // rule applies here too, so marks in titles, statements and citations become plain ASCII. Do not edit the
 // copied files by hand. rule-book.js, beside them, is the site's own file: it builds the site's rule book from them.
-import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -90,40 +89,51 @@ const clone = path.resolve(here, '..', '..', '..', 'benefit-and-tax-rules');
 if (!fs.existsSync(path.join(clone, 'rules'))) throw new Error(`Clone Nash0984/benefit-and-tax-rules to ${clone} first.`);
 
 const sha256 = (data) => crypto.createHash('sha256').update(data).digest('hex');
-/** Runs git in the clone and returns its output, trimmed. */
-const git = (...args) => execFileSync('git', ['-C', clone, ...args], { encoding: 'utf8' }).trim();
 const byCodeUnit = (a, b) => (a < b ? -1 : Number(a > b));
+const gitDir = path.join(clone, '.git');
+const SHA = /^[0-9a-f]{40}$/u;
+/** Every ref in the clone with its commit, read from the .git folder so no program needs to run. */
+function refs() {
+  const out = new Map();
+  const packed = path.join(gitDir, 'packed-refs');
+  if (fs.existsSync(packed)) {
+    for (const line of fs.readFileSync(packed, 'utf8').split('\n')) {
+      const [commit, ref] = line.split(' ');
+      if (SHA.test(commit) && ref) out.set(ref, commit);
+    }
+  }
+  const walkRefs = (dir, prefix) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walkRefs(full, `${prefix}${entry.name}/`);
+      else {
+        const commit = fs.readFileSync(full, 'utf8').trim();
+        if (SHA.test(commit)) out.set(`${prefix}${entry.name}`, commit);
+      }
+    }
+  };
+  walkRefs(path.join(gitDir, 'refs'), 'refs/');
+  return out;
+}
 /**
- * What the clone has checked out, as release.json records it. Either the commit is a branch's tip on GitHub (origin),
- * or it is a merge made in the clone of main's tip on GitHub and the heads of open pull request branches, each on
- * GitHub, so the site can use rules that wait on those pull requests. Then release.json names main's commit, each
- * head and the local merge, and says to copy again from main once the pull requests merge. Any other commit that is
- * not on GitHub is refused, so release.json only ever names commits anyone can open.
+ * The commit the clone has checked out and the branch on GitHub whose tip it is, as release.json records it. Only a
+ * branch tip on GitHub (origin) is accepted, so release.json only ever names a commit anyone can open: merge the
+ * rules pull requests first, fetch, and copy from main.
  */
 function checkedOut() {
-  const commit = git('rev-parse', 'HEAD');
-  const tips = new Map();
-  for (const line of git('for-each-ref', '--format=%(objectname) %(refname:strip=3)', 'refs/remotes/origin').split('\n')) {
-    const [tip, branch] = line.split(' ');
-    if (branch && branch !== 'HEAD') tips.set(tip, [...(tips.get(tip) ?? []), branch].sort(byCodeUnit));
+  const head = fs.readFileSync(path.join(gitDir, 'HEAD'), 'utf8').trim();
+  const all = refs();
+  let commit = head;
+  if (head.startsWith('ref: ')) {
+    const ref = head.slice(5);
+    if (!/^refs\/heads\/[A-Za-z0-9._/-]+$/u.test(ref) || ref.includes('..')) throw new Error(`Unexpected HEAD in the clone: ${head}`);
+    commit = all.get(ref);
   }
-  const mainTip = git('rev-parse', 'refs/remotes/origin/main');
-  const own = tips.get(commit);
-  if (own) return { commit, branch: own.includes('main') ? 'main' : own[0] };
-  const isAncestor = (a, b) => { try { git('merge-base', '--is-ancestor', a, b); return true; } catch { return false; } };
-  if (!isAncestor(mainTip, commit)) throw new Error(`The clone's ${commit} does not contain origin/main (${mainTip}): fetch and merge main first.`);
-  /** The pull request heads a local merge joins: each parent is a branch tip on GitHub or another local merge. */
-  const heads = (local) => {
-    const parents = git('rev-list', '--parents', '-n', '1', local).split(' ').slice(1);
-    if (parents.length < 2) throw new Error(`${local} is not on GitHub and is not a merge: push it, fetch, and copy again.`);
-    return parents.flatMap((parent) => {
-      if (parent === mainTip || isAncestor(parent, mainTip)) return [];
-      const branches = (tips.get(parent) ?? []).filter((name) => name !== 'main');
-      return branches.length ? [{ branch: branches[0], commit: parent }] : heads(parent);
-    });
-  };
-  const pullRequestHeads = [...new Map(heads(commit).map((head) => [head.commit, head])).values()].sort((a, b) => byCodeUnit(a.branch, b.branch));
-  return { commit: mainTip, branch: 'main', pullRequestHeads, localMerge: commit };
+  if (!SHA.test(commit ?? '')) throw new Error(`Cannot find the commit the clone has checked out (${head}).`);
+  const branches = [...all].filter(([ref, tip]) => tip === commit && ref.startsWith('refs/remotes/origin/') && !ref.endsWith('/HEAD'))
+    .map(([ref]) => ref.slice('refs/remotes/origin/'.length)).sort(byCodeUnit);
+  if (!branches.length) throw new Error(`The clone's ${commit} is not a branch tip on GitHub: push it or check out origin/main, fetch, and copy again.`);
+  return { commit, branch: branches.includes('main') ? 'main' : branches[0] };
 }
 
 const byId = new Map();
@@ -212,21 +222,12 @@ const wicAndLiheapText = `${JSON.stringify(plainRules.filter(isWicAndLiheap).map
 const ENGINE_FILES = ['run-rule.js', 'run-rule.d.ts'];
 const engine = Object.fromEntries(ENGINE_FILES.map((name) => [name, fs.readFileSync(path.join(clone, 'engine', name))]));
 const examplesText = `${JSON.stringify(Object.fromEntries(plainRules.filter((rule) => rule.tests?.length).map((rule) => [rule.id, rule.tests])), null, 1)}\n`;
-const { branch, commit, pullRequestHeads, localMerge } = checkedOut();
-/** A list in words: a, b and c. */
-const inWords = (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
-const short = (sha) => sha.slice(0, 7);
-let note;
-if (localMerge) {
-  note = `The rules are main at ${short(commit)} with the heads of ${inWords(pullRequestHeads.map((head) => `${head.branch} (${short(head.commit)})`))} merged in the local clone as ${short(localMerge)}, which is not on GitHub. Those pull requests are not on main yet: copy again from main once they merge.`;
-} else if (branch !== 'main') {
-  note = `The commit is the head of ${branch}, an open pull request branch not yet on main. Copy again from main once it merges.`;
-}
+const { branch, commit } = checkedOut();
+const note = branch === 'main' ? null : `The commit is the head of ${branch}, an open pull request branch not yet on main. Copy again from main once it merges.`;
 const release = {
   repository: 'Nash0984/benefit-and-tax-rules',
   commit,
   branch,
-  ...(localMerge ? { pullRequestHeads, localMerge } : {}),
   ...(note ? { note } : {}),
   roots: ROOTS,
   rules: ids.length,
@@ -246,4 +247,4 @@ fs.writeFileSync(path.join(target, 'wic-and-liheap-rules.json'), wicAndLiheapTex
 for (const name of ENGINE_FILES) fs.writeFileSync(path.join(target, name), engine[name]);
 fs.writeFileSync(path.join(target, 'worked-examples.json'), examplesText);
 fs.writeFileSync(path.join(target, 'release.json'), `${JSON.stringify(release, null, 2)}\n`);
-console.log(`Copied ${ids.length} rules and the engine from ${branch} at ${commit}${localMerge ? ` with ${pullRequestHeads.map((head) => head.branch).join(' + ')} (local merge ${localMerge})` : ''}.`);
+console.log(`Copied ${ids.length} rules and the engine from ${branch} at ${commit}.`);
