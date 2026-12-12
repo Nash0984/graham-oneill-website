@@ -695,10 +695,10 @@ export default function TaxCreditsAndBenefitsScreening() {
           <ToolWalkthrough video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} />
           <ToolFacts
             facts={[
-              { term: 'Rules', detail: `Federal tax year ${TAX_YEAR}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}. Medicaid and CHIP income limits for the 50 States and DC, with the 2026 poverty guidelines.` },
+              { term: 'Rules', detail: `Federal tax year ${TAX_YEAR}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}. Medicaid and CHIP income limits for the 50 States and DC, with the 2026 poverty guidelines. WIC income guidelines for July 2026 to June 2027. Federal LIHEAP limits for fiscal year 2027.` },
               { term: 'Covers', detail: 'W-2 wages up to $100,000, the taxpayer, a spouse and up to 5 other people' },
               { term: 'Consents', detail: 'A consent to use for each benefits check and a consent to disclose for a referral, each signed with a PIN the taxpayer types' },
-              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, other income, income taxes other than federal, SNAP standard utility allowances, and Medicaid for people 65 or older' },
+              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, other income, income taxes other than federal, SNAP standard utility allowances, Medicaid for people 65 or older, the WIC nutrition risk check, and LIHEAP limits a jurisdiction sets below the federal maximum' },
               { term: 'Your entries', detail: 'Stay in this browser tab. Nothing is sent, and no referral leaves the page.' },
             ]}
           />
@@ -706,7 +706,7 @@ export default function TaxCreditsAndBenefitsScreening() {
           <ul>
             <li>Ask the taxpayer to bring every Form W-2, the Social Security cards or ITIN letters for everyone on the return, and picture ID. Ask for the monthly rent, utilities and child care too.</li>
             <li>Read each consent with the taxpayer. Each benefits check is its own choice, no box starts checked, and the taxpayer types their own PIN. Saying no changes nothing about the return.</li>
-            <li>Every figure is an estimate. The IRS decides the refund, and the agency that runs each program decides SNAP, Medicaid and CHIP.</li>
+            <li>Every figure is an estimate. The IRS decides the refund, and the agency that runs each program decides SNAP, Medicaid, CHIP, WIC and LIHEAP.</li>
           </ul>
           <h3>Why I built it and how it is checked</h3>
           <p>
@@ -718,7 +718,8 @@ export default function TaxCreditsAndBenefitsScreening() {
             <li>The return follows Rev. Proc. 2025-32 and the Form 1040 tables for tax year {TAX_YEAR}. Each line links to its source under "How is this worked out?"</li>
             <li>The consent forms copy the mandatory statements in <a href="https://www.irs.gov/pub/irs-drop/rp-13-14.pdf">Rev. Proc. 2013-14</a> word for word.</li>
             <li>Each SNAP line comes from the shared rules, with its rule and version. The same screen also runs the calculation code of my SNAP quality control review platform, copied without changes, as a second check, and the page says whether the two agree.</li>
-            <li>Who is in each SNAP and Medicaid household, and each Medicaid and CHIP income test, come from the shared rules, with the law behind each one.</li>
+            <li>Who is in each SNAP and Medicaid household, each Medicaid and CHIP income test, each WIC group and income test, and the federal LIHEAP limits come from the shared rules, run by the rules repository's own engine, with the law behind each one.</li>
+            <li>WIC counts a SNAP or Medicaid result toward its income test only when the taxpayer consented to that check too.</li>
             <li>Tests check the page's figures against answers worked by hand for 11 households.</li>
             <li>The family is fictional. Nothing you type is sent. It stays in this browser tab until the tab is closed.</li>
           </ul>
@@ -738,8 +739,10 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
         <p className="lede">
           Walk one free tax site visit as an IRS-certified volunteer: the intake, an estimate of the refund and its
-          credits, then checks for Supplemental Nutrition Assistance Program (SNAP) benefits, Medicaid and the
-          Children's Health Insurance Program (CHIP) that run only on the taxpayer's signed consent.
+          credits, then checks for Supplemental Nutrition Assistance Program (SNAP) benefits, Medicaid, the
+          Children's Health Insurance Program (CHIP), the Special Supplemental Nutrition Program for Women, Infants,
+          and Children (WIC) and the Low Income Home Energy Assistance Program (LIHEAP). Each check runs only on the
+          taxpayer's signed consent.
         </p>
       </header>
       <h2 className="screener-start-title">What the taxpayer brings</h2>
@@ -771,12 +774,17 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
   );
 }
 
+/** Names as one phrase: "A", "A and B", "A, B and C". */
+function listWords(names: string[]) {
+  return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+}
+
 /** The quality review: every intake answer and both consents, each with a link to change it. */
 function QualityReview({ headingRef, answers, onChange }: { headingRef: RefObject<HTMLHeadingElement | null>; answers: Answers; onChange: (screen: Question) => void }) {
   const use = useInEffect(answers.consents);
   const where = jurisdictionName(answers.household.jurisdiction);
   const referral = referralInEffect(answers.consents, where !== null, coversOf(answers));
-  const usesSigned = use ? USES.filter((entry) => use.uses[entry.id]).map((entry) => entry.name).join(' and ') : '';
+  const usesSigned = use ? listWords(USES.filter((entry) => use.uses[entry.id]).map((entry) => entry.name)) : '';
   const rows: { key: string; value: string; screen: Question }[] = [
     ...householdSummary(answers.household).map((row) => ({ ...row, screen: 'household' as Question })),
     { key: 'Filing status', value: answers.filingStatus ? FILING_NAMES[answers.filingStatus] : '', screen: 'filing' },

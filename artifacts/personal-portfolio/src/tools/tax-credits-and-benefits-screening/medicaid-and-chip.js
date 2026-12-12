@@ -6,7 +6,7 @@
 // with this file. tests/tools-households-by-program.test.mjs checks it.
 import RULES from '../benefit-and-tax-rules/rules.json' with { type: 'json' };
 import MEDICAID_AND_CHIP_RULES from '../benefit-and-tax-rules/medicaid-and-chip-rules.json' with { type: 'json' };
-import { RuleBook } from '../benefit-and-tax-rules/run-rule.js';
+import { RuleBook } from '../benefit-and-tax-rules/rule-book.js';
 import { BENEFIT_RULES_DAY, CHILD_RELATIONSHIPS, DEPENDENT_CHILD_UNDER_AGE, inMagiHousehold, isTaxUnitAdult, membersOf } from './households-by-program.js';
 import { JURISDICTIONS } from './jurisdictions.js';
 

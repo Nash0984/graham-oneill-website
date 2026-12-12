@@ -1,5 +1,5 @@
 // Types for medicaid-and-chip.js, so the site's pages type-check against the Medicaid and CHIP rules.
-import type { RuleExplanation } from '../benefit-and-tax-rules/run-rule.js';
+import type { RuleExplanation } from '../benefit-and-tax-rules/rule-book.js';
 import type { HouseholdEvaluation, HouseholdInput } from './household.js';
 
 export { JURISDICTIONS } from './jurisdictions.js';

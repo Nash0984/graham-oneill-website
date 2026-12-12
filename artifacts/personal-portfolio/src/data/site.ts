@@ -39,7 +39,7 @@ export const META = {
     // The tool's one display name: its page, its Tools row and its walkthrough script all read it from here.
     title: 'Tax credits and SNAP screening',
     description:
-      'Walk a free tax site visit as a volunteer: intake, a 2026 refund estimate with its sources, and SNAP, Medicaid and CHIP checks run only on signed consent.',
+      'Walk a free tax site visit as a volunteer: intake, a 2026 refund estimate with its sources, and SNAP, Medicaid, CHIP, WIC and LIHEAP checks on signed consent.',
   },
   benefitsByImmigrationStatus: {
     title: 'Benefits by immigration status',

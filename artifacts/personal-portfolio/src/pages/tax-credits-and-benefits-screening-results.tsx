@@ -30,6 +30,10 @@ function childCreditCovers(usedCents: number, taxCents: number): string {
 }
 
 const HealthCoverage = lazy(() => import('./tax-credits-and-benefits-screening-coverage'));
+const WicAndLiheap = lazy(() => import('./tax-credits-and-benefits-screening-wic-and-liheap'));
+
+/** The checks that read where the household lives, with the words for each when Part I leaves it blank. */
+const NEEDS_PLACE = 'Not checked: Part I does not say where the household lives, and the limits differ by State.';
 
 const FULL_WIDTH = 100;
 const percentOf = (part: number, whole: number) => `${whole > 0 ? Math.max(0, Math.min(FULL_WIDTH, (part / whole) * FULL_WIDTH)) : 0}%`;
@@ -181,6 +185,11 @@ export default function Results({ household: input, who, roster, jurisdiction, h
   }, [input, snapGroup]);
   const tax = useMemo(() => taxReturn(household), [household]);
   const snap = useMemo(() => snapScreen(household), [household]);
+  // WIC and LIHEAP read the SNAP result only when the taxpayer consented to the SNAP check.
+  const snapForOthers = useMemo(
+    () => (consentToUse?.uses.snap && snapGroup ? { likely: snap.eligible, memberKeys: snapGroup.memberKeys } : null),
+    [consentToUse, snapGroup, snap.eligible],
+  );
   const [chartOpen, setChartOpen] = useState(false);
   const months = monthsFrom(SAMPLE_FAMILY.refundMonth, LINKS.refundNotCountedMonths);
   const status = FILING_STATUSES.find((entry) => entry.id === (household.filingStatus as FilingStatus));
@@ -335,12 +344,35 @@ export default function Results({ household: input, who, roster, jurisdiction, h
                 <HealthCoverage roster={roster} who={who} jurisdiction={jurisdiction} wagesCents={household.wagesCents} />
               </Suspense>
             ) : (
-              <p data-testid="text-coverage-skipped">Not checked: Part I does not say where the household lives, and the limits differ by State.</p>
+              <p data-testid="text-coverage-skipped">{NEEDS_PLACE}</p>
             )}
           </div>
         ) : (
           <NotConsented testId="text-coverage-not-checked" stale={staleConsents.use} onChangeConsents={onChangeConsents} />
         )}
+
+        {(['wic', 'liheap'] as const).map((check) => (
+          <div key={check}>
+            <h3 className="screener-check-title">{check === 'wic' ? 'WIC screening' : 'LIHEAP screening'}</h3>
+            {consentToUse?.uses[check] ? (
+              <div className="screener-snap-answer">
+                <ConsentBasis use={check} signedOn={consentToUse.signedOn} />
+                {roster && who && jurisdiction ? (
+                  <Suspense fallback={<p className="screener-loading" role="status">Checking {check === 'wic' ? 'WIC' : 'LIHEAP'}...</p>}>
+                    <WicAndLiheap
+                      check={check} roster={roster} who={who} jurisdiction={jurisdiction} wagesCents={household.wagesCents}
+                      snap={snapForOthers} medicaidConsented={consentToUse.uses.medicaidAndChip}
+                    />
+                  </Suspense>
+                ) : (
+                  <p data-testid={`text-${check}-skipped`}>{NEEDS_PLACE}</p>
+                )}
+              </div>
+            ) : (
+              <NotConsented testId={`text-${check}-not-checked`} stale={staleConsents.use} onChangeConsents={onChangeConsents} />
+            )}
+          </div>
+        ))}
       </section>
 
       <section aria-labelledby="referral" data-testid="referral">
