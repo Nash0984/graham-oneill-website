@@ -227,7 +227,7 @@ test('Tools lists partner change reporting at its public address and names no JA
   assert.match(tools, /testId: 'link-tool-partner-change-reporting-run'/);
   assert.match(tools, /The staff screens need an account/);
   // Dec 11, 2026: the app runs on its own domain, so its row says "Opens on its own site." with no free-host line.
-  // The QC and Navigator rows still run on Render's free plan and keep OWN_SITE.
+  // The QC and Navigator rows run on free plans and keep OWN_SITE (the Navigator moved to Vercel's on Dec 12, 2026).
   assert.match(tools, /const OWN_SITE_PARTNER = 'Opens on its own site\.';/);
   const partnerRow = tools.slice(tools.indexOf("id: 'tool-partner-change-reporting'"), tools.indexOf("id: 'tool-qc-review'"));
   assert.match(partnerRow, /where: OWN_SITE_PARTNER,/);
@@ -238,7 +238,9 @@ test('Tools lists partner change reporting at its public address and names no JA
   assert.doesNotMatch(partnerRow, /Maryland|\bfiled with\b/);
   const ownSiteRows = tools.match(/where: OWN_SITE,/g) ?? [];
   assert.equal(ownSiteRows.length, 2, 'Navigator and the quality control system keep the free host line');
-  assert.doesNotMatch(tools, /github\.com\/Nash0984\/partner-change-reporting|vercel\.app/);
+  // The partner app's old Vercel copy is retired; the only vercel.app address left is the Navigator's.
+  assert.doesNotMatch(tools, /github\.com\/Nash0984\/partner-change-reporting|partner-change-reporting[\w-]*\.vercel\.app/);
+  assert.deepEqual(tools.match(/https:\/\/[\w.-]+\.vercel\.app/g), ['https://tax-benefits-policy-system.vercel.app']);
   assert.doesNotMatch(tools, /\bJAWN\b|\btenant\b/i);
   const blueprint = readFileSync(new URL('../src/pages/notes/where-ai-touches-a-benefits-case.tsx', import.meta.url), 'utf8');
   assert.match(blueprint, /<li>Report changes and renew: partner change reporting<\/li>/);
