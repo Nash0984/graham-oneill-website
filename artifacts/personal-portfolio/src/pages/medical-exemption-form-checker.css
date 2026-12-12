@@ -33,6 +33,18 @@
 .checker-screen a:not(.button), .checker-start a:not(.button), .checker-tip-panel a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .checker-screen a:not(.button):hover, .checker-start a:not(.button):hover { text-decoration-thickness: 2px; }
 
+/* "Read my form": a lead line, a private note, the file chooser, a status line and the two ways on. */
+.checker-lead { margin: 0 0 1rem; }
+.checker-read-private { margin: 0 0 1.5rem; }
+.checker-file-input { display: block; max-width: 100%; min-height: 44px; margin-top: .5rem; padding: .5rem; border: 1px solid var(--rule); border-radius: 4px; font-size: 1rem; }
+.checker-read-status { min-height: 1.5em; margin: 1rem 0; font-size: 1rem; }
+.checker-read-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 0; }
+/* The form reader's pick above a question, with the lines of the form it read. */
+.checker-proposal { margin: 0 0 1rem; }
+.checker-proposal-lines { margin: .5rem 0 0; padding-left: 1.25rem; font-size: 1rem; }
+.checker-proposal-lines q { overflow-wrap: anywhere; }
+.checker-rule-record { color: var(--muted); font-size: .95rem; }
+
 /* Back link */
 .checker-back { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin: 0 0 1rem; color: var(--text); font-size: 1rem; }
 .checker-back::before { content: ""; width: .5rem; height: .5rem; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }

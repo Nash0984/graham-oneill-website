@@ -1,0 +1,29 @@
+{
+  "checkedOn": "2026-12-12",
+  "sources": {
+    "alphabet": {
+      "label": "3GPP TS 23.038, section 6.2.1",
+      "url": "https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=745"
+    },
+    "segments": {
+      "label": "3GPP TS 23.040, concatenated short messages",
+      "url": "https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=747"
+    },
+    "notice": {
+      "label": "7 CFR 273.13",
+      "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-E/section-273.13"
+    },
+    "medicaidNotice": {
+      "label": "42 CFR 431.201",
+      "url": "https://www.ecfr.gov/current/title-42/part-431/section-431.201"
+    },
+    "scams": {
+      "label": "USDA Food and Nutrition Service, SNAP scam alerts",
+      "url": "https://www.fns.usda.gov/snap/scam-alerts"
+    },
+    "dotGov": {
+      "label": "CISA, eligibility for .gov domains",
+      "url": "https://get.gov/domains/eligibility"
+    }
+  }
+}

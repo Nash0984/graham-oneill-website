@@ -1,3 +1,5 @@
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 import path from 'path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -7,6 +9,7 @@ import { staticPageMetadata } from '../../lib/website-metadata/vite-page-metadat
 import { PORTFOLIO_METADATA } from './src/data/site.ts';
 import { OFFLINE_FILE } from './src/tools/medical-exemption-form-checker/form-checker.ts';
 import { offlinePage } from './src/tools/medical-exemption-form-checker/offline-page.ts';
+import { FORM_READER_FILES, FORM_READER_FOLDER } from './src/tools/medical-exemption-form-checker/form-reader-files.ts';
 
 /** Builds the form checker's offline copy, one HTML file, from the same data as its page. */
 function offlineFormChecker(): Plugin {
@@ -20,6 +23,40 @@ function offlineFormChecker(): Plugin {
     },
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: OFFLINE_FILE, source: offlinePage() });
+    },
+  };
+}
+
+/** The folder of an npm package, found from this project or, for a package one of them depends on, from tesseract.js. */
+function packageFolder(name: string): string {
+  const fromHere = createRequire(path.resolve(import.meta.dirname, 'package.json'));
+  try {
+    return path.dirname(fromHere.resolve(`${name}/package.json`));
+  } catch {
+    return path.dirname(createRequire(fromHere.resolve('tesseract.js/package.json')).resolve(`${name}/package.json`));
+  }
+}
+
+/**
+ * Serves the form reader's OCR and PDF files from this site, at /form-reader/, in development and in the build, so
+ * the form checker loads nothing from another site. The files come from their npm packages, so none is committed.
+ */
+function formReaderFiles(): Plugin {
+  const source = (entry: (typeof FORM_READER_FILES)[number]) => path.join(packageFolder(entry.from), entry.file);
+  return {
+    name: 'form-reader-files',
+    configureServer(server) {
+      server.middlewares.use(`/${FORM_READER_FOLDER}/`, (request, response, next) => {
+        const entry = FORM_READER_FILES.find((file) => `/${file.served}` === request.url?.split('?')[0]);
+        if (!entry) { next(); return; }
+        response.setHeader('Content-Type', entry.served.endsWith('.wasm') ? 'application/wasm' : entry.served.endsWith('.gz') ? 'application/gzip' : entry.served.endsWith('.txt') ? 'text/plain; charset=utf-8' : 'text/javascript');
+        response.end(readFileSync(source(entry)));
+      });
+    },
+    generateBundle() {
+      FORM_READER_FILES.forEach((entry) => {
+        this.emitFile({ type: 'asset', fileName: `${FORM_READER_FOLDER}/${entry.served}`, source: readFileSync(source(entry)) });
+      });
     },
   };
 }
@@ -41,6 +78,7 @@ export default defineConfig({
     tailwindcss(),
     staticPageMetadata(PORTFOLIO_METADATA),
     offlineFormChecker(),
+    formReaderFiles(),
   ],
   resolve: {
     alias: {

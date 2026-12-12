@@ -1,0 +1,398 @@
+{
+ "repository": "Nash0984/benefit-and-tax-rules",
+ "commit": "385cf9ea30e0c14383c49422bd5cd02aa907531c",
+ "sourceFiles": {
+  "rules/US/snap/snap-abawd-medically-unfit-exception.json": "52474d0f6cd89fa4ae7c394ca8e1217c7a2086d684bb89c40f7b05f23d9c336d",
+  "rules/US/snap/snap-abawd-medical-statement-signers.json": "0c839d45c7c09786e5083698d651daf73a5401c4b5ce31320b54e5f61360d968",
+  "rules/US/snap/snap-abawd-verify-exception-records-first.json": "91105582ffccf73d19b15b10e4c9019e9fcbe4cd3856f237d37604ebeeeb19c1",
+  "rules/US/medicaid/medicaid-community-engagement-medically-frail.json": "450db567eecae27ce8b28c83cfd5d6ef159743796a90d336eac38fa1c20d5419",
+  "rules/US/medicaid/medicaid-community-engagement-specified-excluded-individual.json": "3cb6780b7d89d593caee12ebf8f4e953787b09cde2a12da6a20df02686e10ab8",
+  "rules/US/medicaid/medicaid-community-engagement-frailty-list-and-request-route.json": "92505610b3f3eec9aa1f4c3cc7f16fa36ad389bdd9941a7046979a2274fde68a",
+  "rules/US/medicaid/medicaid-community-engagement-frailty-verification.json": "95e546377d705469adcd553690942813d7ccddbbf32aa52faa8e87c42bd3df12",
+  "rules/US/medicaid/medicaid-community-engagement-good-faith-exemption-duration.json": "f93aca6ac299ce83a2ccae405bcaa8316080e2bd8975ddff78e5705b3be87328"
+ },
+ "rules": [
+  {
+   "id": "snap-abawd-medically-unfit-exception",
+   "title": "SNAP work requirement exception: medically certified as unfit for employment",
+   "statement": "A person is excepted from the SNAP work requirement for able-bodied adults when medically certified as physically or mentally unfit for employment: the person receives disability benefits, or is obviously unfit as the State agency determines, or provides a statement from listed medical personnel.",
+   "jurisdiction": "US",
+   "program": "snap",
+   "kind": "test",
+   "versions": [
+    {
+     "effective": {
+      "from": "2025-07-04"
+     },
+     "status": "active",
+     "legal_basis": [
+      {
+       "citation": "P.L. 119-21, sec. 10102(a), new section 6(o)(3)(B) of the Food and Nutrition Act of 2008 (7 U.S.C. 2015(o)(3)(B))",
+       "locator": "sec. 10102(a), new section 6(o)(3)(B) of the Food and Nutrition Act of 2008 (7 U.S.C. 2015(o)(3)(B))",
+       "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+       "quote": "(3) Exceptions.--Paragraph (2) shall not apply to an individual if the individual is-- (A) under 18, or over 65, years of age; (B) medically certified as physically or mentally unfit for employment;",
+       "quote_sha256": "12b06549e44af8d437018f1dde15cc848d2c757b3f4ae90b611381cd9c0fd231"
+      },
+      {
+       "citation": "7 CFR 273.24 (eCFR, up to date as of 2026-12-02), 7 CFR 273.24(c)(2)(i) to (iii)",
+       "locator": "7 CFR 273.24(c)(2)(i) to (iii)",
+       "url": "https://www.ecfr.gov/current/title-7/section-273.24",
+       "quote": "(2) Determined by the State agency to be medically certified as physically or mentally unfit for employment. An individual is medically certified as physically or mentally unfit for employment if he or she: (i) Is receiving temporary or permanent disability benefits issued by governmental or private sources; (ii) Is obviously mentally or physically unfit for employment as determined by the State agency; or (iii) If the unfitness is not obvious, provides a statement from a physician, physician's assistant, nurse, nurse practitioner, designated representative of the physician's office, a licensed or certified psychologist, a social worker, or any other medical personnel the State agency determines appropriate, that he or she is physically or mentally unfit for employment.",
+       "quote_sha256": "4eb4cf9d3f8ee751967bd4f80d2e2a59f450e155cdcea79977e248fcec377c14"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "snap-abawd-medical-statement-signers",
+   "title": "SNAP unfitness statement: who may sign and what it says",
+   "statement": "When unfitness is not obvious, the statement may come from a physician, physician's assistant, nurse, nurse practitioner, designated representative of the physician's office, licensed or certified psychologist, social worker, or other medical personnel the State agency determines appropriate. It says the person is physically or mentally unfit for employment. The rule asks for no diagnosis.",
+   "jurisdiction": "US",
+   "program": "snap",
+   "kind": "parameter",
+   "versions": [
+    {
+     "effective": {
+      "from": "2021-03-08"
+     },
+     "status": "active",
+     "value": {
+      "signers": [
+       "physician",
+       "physician's assistant",
+       "nurse",
+       "nurse practitioner",
+       "designated representative of the physician's office",
+       "licensed or certified psychologist",
+       "social worker",
+       "other medical personnel the State agency determines appropriate"
+      ],
+      "statement_says": "physically or mentally unfit for employment"
+     },
+     "legal_basis": [
+      {
+       "citation": "7 CFR 273.24 (eCFR, up to date as of 2026-12-02), 7 CFR 273.24(c)(2)(iii)",
+       "locator": "7 CFR 273.24(c)(2)(iii)",
+       "url": "https://www.ecfr.gov/current/title-7/section-273.24",
+       "quote": "(iii) If the unfitness is not obvious, provides a statement from a physician, physician's assistant, nurse, nurse practitioner, designated representative of the physician's office, a licensed or certified psychologist, a social worker, or any other medical personnel the State agency determines appropriate, that he or she is physically or mentally unfit for employment.",
+       "quote_sha256": "e6a67627893bbc5fb091384148b45f1237135f5b451341d8e8ffd6e598cee07d"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "snap-abawd-verify-exception-records-first",
+   "title": "SNAP exception status: check records before asking for documents",
+   "statement": "When a person's exception status is questionable, the State agency must first try to verify it with information it already has, such as data sharing with other public assistance programs, before requiring documentary evidence.",
+   "jurisdiction": "US",
+   "program": "snap",
+   "kind": "gate",
+   "versions": [
+    {
+     "effective": {
+      "from": "2025-01-16"
+     },
+     "status": "active",
+     "legal_basis": [
+      {
+       "citation": "7 CFR 273.24 (eCFR, up to date as of 2026-12-02), 7 CFR 273.24(l)",
+       "locator": "7 CFR 273.24(l)",
+       "url": "https://www.ecfr.gov/current/title-7/section-273.24",
+       "quote": "(l) Verification of exceptions. If the State agency determines an individual's exception status under paragraph (c) of this section is questionable, the State agency must first attempt to verify exception status using information available to the State agency, such as information from other public assistance programs through data sharing, before requiring individuals provide documentary evidence or other sources of verification.",
+       "quote_sha256": "f9ec6ef2f1497c0a8cd0688bfc911564bb1670aa419968fca514c18ba6bbbff5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medicaid-community-engagement-medically-frail",
+   "title": "Medicaid community engagement: medically frail or special medical needs",
+   "statement": "A person is medically frail or has special medical needs, and so is excluded from the community engagement requirement, if blind or disabled, or has a substance use disorder (unless in stable recovery of 5 or more years), a disabling mental disorder, a physical, intellectual or developmental disability that significantly impairs one or more activities of daily living, or a serious or complex medical condition. Since the court vacated the added test on 2026-10-29, the person need not also show the condition significantly impairs the ability to comply.",
+   "jurisdiction": "US",
+   "program": "medicaid",
+   "kind": "test",
+   "versions": [
+    {
+     "effective": {
+      "from": "2026-07-31",
+      "to": "2026-10-28"
+     },
+     "status": "active",
+     "legal_basis": [
+      {
+       "citation": "P.L. 119-21, sec. 71119(a), new section 1902(xx)(9)(A)(ii)(V) of the Social Security Act (42 U.S.C. 1396a(xx)(9)(A)(ii)(V))",
+       "locator": "sec. 71119(a), new section 1902(xx)(9)(A)(ii)(V) of the Social Security Act (42 U.S.C. 1396a(xx)(9)(A)(ii)(V))",
+       "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+       "quote": "(V) who is medically frail or otherwise has special medical needs (as defined by the Secretary), including an individual-- (aa) who is blind or disabled (as defined in section 1614); (bb) with a substance use disorder; (cc) with a disabling mental disorder; (dd) with a physical, intellectual or developmental disability that significantly impairs their ability to perform 1 or more activities of daily living; or (ee) with a serious or complex medical condition;",
+       "quote_sha256": "3b7d213cea062527488e03743662f13be7a24c5001ab801b0dcf0c43d37d6a62"
+      },
+      {
+       "citation": "42 CFR 435.554 (eCFR, up to date as of 2026-12-02), 42 CFR 435.554(c)(5)(i)(A) to (E)",
+       "locator": "42 CFR 435.554(c)(5)(i)(A) to (E)",
+       "url": "https://www.ecfr.gov/current/title-42/section-435.554",
+       "quote": "(5) The individual is medically frail or otherwise has special medical needs. For purposes of this exclusion: (i) An individual who is medically frail or otherwise has special medical needs is defined as an individual whose physical, mental, or other behavioral health condition significantly impairs the individual's ability to comply with the community engagement requirement in this subpart and is an individual: (A) Who is blind or disabled (as defined in section 1614 of the Social Security Act); (B) With a substance use disorder, excluding an individual in stable recovery (which means, an individual who is in recovery for 5 or more years); (C) With a disabling mental disorder; (D) With a physical, intellectual, or developmental disability that significantly impairs their ability to perform one or more activities of daily living; or (E) With a serious or complex medical condition which is a medical condition that is life threatening, seriously disabling without necessarily being life threatening, causing significant pain or discomfort that can cause serious interruptions to life activities, requiring a major time or effort commitment from caregivers for a substantial period of time, requiring frequent monitoring, associated with severe consequences or negative consequences for someone else, affecting multiple organ systems, requiring management to tight physiological parameters, requiring coordination of multiple specialties, requiring treatment that carries a risk of serious complications, or requiring adjustment in non-medical environments.",
+       "quote_sha256": "c6c20b0db9b2d222bb31836801447d9f7c6cb8e75736b76c4d24fe49dadeded8"
+      }
+     ]
+    },
+    {
+     "effective": {
+      "from": "2026-10-29"
+     },
+     "status": "active",
+     "legal_basis": [
+      {
+       "citation": "P.L. 119-21, sec. 71119(a), new section 1902(xx)(9)(A)(ii)(V) of the Social Security Act (42 U.S.C. 1396a(xx)(9)(A)(ii)(V))",
+       "locator": "sec. 71119(a), new section 1902(xx)(9)(A)(ii)(V) of the Social Security Act (42 U.S.C. 1396a(xx)(9)(A)(ii)(V))",
+       "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+       "quote": "(V) who is medically frail or otherwise has special medical needs (as defined by the Secretary), including an individual-- (aa) who is blind or disabled (as defined in section 1614); (bb) with a substance use disorder; (cc) with a disabling mental disorder; (dd) with a physical, intellectual or developmental disability that significantly impairs their ability to perform 1 or more activities of daily living; or (ee) with a serious or complex medical condition;",
+       "quote_sha256": "3b7d213cea062527488e03743662f13be7a24c5001ab801b0dcf0c43d37d6a62"
+      },
+      {
+       "citation": "42 CFR 435.554 (eCFR, up to date as of 2026-12-02), 42 CFR 435.554(c)(5)(i)(A) to (E)",
+       "locator": "42 CFR 435.554(c)(5)(i)(A) to (E)",
+       "url": "https://www.ecfr.gov/current/title-42/section-435.554",
+       "quote": "(5) The individual is medically frail or otherwise has special medical needs. For purposes of this exclusion: (i) An individual who is medically frail or otherwise has special medical needs is defined as an individual whose physical, mental, or other behavioral health condition significantly impairs the individual's ability to comply with the community engagement requirement in this subpart and is an individual: (A) Who is blind or disabled (as defined in section 1614 of the Social Security Act); (B) With a substance use disorder, excluding an individual in stable recovery (which means, an individual who is in recovery for 5 or more years); (C) With a disabling mental disorder; (D) With a physical, intellectual, or developmental disability that significantly impairs their ability to perform one or more activities of daily living; or (E) With a serious or complex medical condition which is a medical condition that is life threatening, seriously disabling without necessarily being life threatening, causing significant pain or discomfort that can cause serious interruptions to life activities, requiring a major time or effort commitment from caregivers for a substantial period of time, requiring frequent monitoring, associated with severe consequences or negative consequences for someone else, affecting multiple organ systems, requiring management to tight physiological parameters, requiring coordination of multiple specialties, requiring treatment that carries a risk of serious complications, or requiring adjustment in non-medical environments.",
+       "quote_sha256": "c6c20b0db9b2d222bb31836801447d9f7c6cb8e75736b76c4d24fe49dadeded8"
+      },
+      {
+       "citation": "Commonwealth of Massachusetts v. Oz, No. 1:26-cv-12962-RGS (D. Mass. Oct. 29, 2026), Part II (holding)",
+       "locator": "Part II (holding)",
+       "url": "https://www.govinfo.gov/content/pkg/USCOURTS-mad-1_26-cv-12962/pdf/USCOURTS-mad-1_26-cv-12962-1.pdf",
+       "quote": "The portion of the IFR imposing a limitation that the individual's \"physical, mental, or other behavioral health condition significantly impairs the individual's ability to comply with the community engagement requirement\" is beyond the powers of CMS (ultra vires) and thus contrary to law.",
+       "quote_sha256": "ed103042ceec47dd0fe6e38c3a4cf4fb7e326ae58023fad971502a8a0b098348"
+      },
+      {
+       "citation": "Commonwealth of Massachusetts v. Oz, No. 1:26-cv-12962-RGS (D. Mass. Oct. 29, 2026), Part III (relief)",
+       "locator": "Part III (relief)",
+       "url": "https://www.govinfo.gov/content/pkg/USCOURTS-mad-1_26-cv-12962/pdf/USCOURTS-mad-1_26-cv-12962-1.pdf",
+       "quote": "The court agrees with the States that vacatur of the offending language is warranted here.",
+       "quote_sha256": "9008716837c27ef6c7a8d57213a68ce8a837e9c31b1ff6893f000999677a8b9d"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medicaid-community-engagement-specified-excluded-individual",
+   "title": "Medicaid community engagement: specified excluded individuals",
+   "statement": "A person is a specified excluded individual, and community engagement is not a condition of eligibility, if the person is in one of ten groups: former foster care, Indian, parent or caregiver, veteran rated 100 percent, medically frail, compliant with section 407 requirements, in a SNAP household not exempt from its work requirement, in a drug or alcohol treatment program, an inmate of a public institution, or pregnant or postpartum.",
+   "jurisdiction": "US",
+   "program": "medicaid",
+   "kind": "test",
+   "versions": [
+    {
+     "effective": {
+      "from": "2026-07-31"
+     },
+     "status": "active",
+     "legal_basis": [
+      {
+       "citation": "42 CFR 435.554 (eCFR, up to date as of 2026-12-02), 42 CFR 435.554(b)",
+       "locator": "42 CFR 435.554(b)",
+       "url": "https://www.ecfr.gov/current/title-42/section-435.554",
+       "quote": "(b) An individual who meets the criteria for one or more of the categories described in paragraph (c) of this section is excluded from the definition of an applicable individual as defined at section 435.551. Community engagement is not a condition of eligibility for specified excluded individuals.",
+       "quote_sha256": "6e1c554ae87061a70697bb195b424a4fd9f0c39ac00d8cc6a44e64092716d058"
+      },
+      {
+       "citation": "42 CFR 435.554 (eCFR, up to date as of 2026-12-02), 42 CFR 435.554(c)(5)",
+       "locator": "42 CFR 435.554(c)(5)",
+       "url": "https://www.ecfr.gov/current/title-42/section-435.554",
+       "quote": "(5) The individual is medically frail or otherwise has special medical needs. For purposes of this exclusion:",
+       "quote_sha256": "b281c7f672618654ba192dee763de6d6cdff1e49ca8c5267036fdca2d77a2142"
+      },
+      {
+       "citation": "42 CFR 435.554 (eCFR, up to date as of 2026-12-02), 42 CFR 435.554(c)(1)",
+       "locator": "42 CFR 435.554(c)(1)",
+       "url": "https://www.ecfr.gov/current/title-42/section-435.554",
+       "quote": "(1) The individual meets the definition of the eligibility group serving former foster care children, described at section 1902(a)(10)(A)(i)(IX) of the Act as amended by Public Law 115-271, regardless of whether the individual turned age 18 on or after January 1, 2023.",
+       "quote_sha256": "cede31474ddf219d07386e2331326869e3ef8d935844ccd127cfb66391205856"
+      },
+      {
+       "citation": "42 CFR 435.554 (eCFR, up to date as of 2026-12-02), 42 CFR 435.554(c)(2)",
+       "locator": "42 CFR 435.554(c)(2)",
+       "url": "https://www.ecfr.gov/current/title-42/section-435.554",
+       "quote": "(2) The individual meets the definition of Indian at section 447.51 of this subchapter.",
+       "quote_sha256": "982093ebfdf36c479f7f69cefe651cbf2672f3516a9eac29ad0978e7d7f65bee"
+      },
+      {
+       "citation": "42 CFR 435.554 (eCFR, up to date as of 2026-12-02), 42 CFR 435.554(c)(3)",
+       "locator": "42 CFR 435.554(c)(3)",
+       "url": "https://www.ecfr.gov/current/title-42/section-435.554",
+       "quote": "(3) The individual is a parent, guardian, caretaker relative, or family caregiver, as each is defined in this section, and for family caregivers, meets one of the criteria identified at paragraphs (c)(1)(i)(A) through (C) of this section. For purposes of this exclusion: (i) An individual who is a family caregiver as defined in this section is a specified excluded individual if he or she meets one of the following criteria: (A) The individual primarily resides with a dependent child or disabled individual, as these terms are defined in this section, for whom he or she provides assistance that occurs on a regular basis and is not solely incidental in nature. (B) The individual is a relative (as specified in the \"caretaker relative\" definition in this section, without regard to the requirements to live with and to assume primary responsibility) of a dependent child or disabled individual, as these terms are defined in this section, for whom he or she provides assistance that occurs on a regular basis and is not solely incidental in nature, and with whom he or she does not reside. (C) The individual does not reside with and is not a relative (as specified in the \"caretaker relative\" definition in this section, without regard to the requirements to live with and to assume primary responsibility) of a dependent child or disabled individual, as these terms are defined in this section, for whom he or she provides not less than 80 hours of assistance that is not solely incidental in nature per month.",
+       "quote_sha256": "377da179e7817b716848bbe3d6082154c76016220288cc2e1ffdeeef4f38323c"
+      },
+      {
+       "citation": "42 CFR 435.554 (eCFR, up to date as of 2026-12-02), 42 CFR 435.554(c)(4)",
+       "locator": "42 CFR 435.554(c)(4)",
+       "url": "https://www.ecfr.gov/current/title-42/section-435.554",
+       "quote": "(4) The individual is a veteran with a temporary or permanent disability from the Department of Veterans Affairs, rated as 100 percent (total) under 38 U.S.C. 1155.",
+       "quote_sha256": "92f804d256ddfee22f7a240b493af5c7017724e87679b28a01f3a36682d9104c"
+      },
+      {
+       "citation": "42 CFR 435.554 (eCFR, up to date as of 2026-12-02), 42 CFR 435.554(c)(6)",
+       "locator": "42 CFR 435.554(c)(6)",
+       "url": "https://www.ecfr.gov/current/title-42/section-435.554",
+       "quote": "(6) The individual is compliant with any requirements imposed by the State, in accordance with section 407 of the Act.",
+       "quote_sha256": "11d25afd3dfb8c152436d10be2bafa488678adaf22d8f0e11c5db52c9ea79e7b"
+      },
+      {
+       "citation": "42 CFR 435.554 (eCFR, up to date as of 2026-12-02), 42 CFR 435.554(c)(7)",
+       "locator": "42 CFR 435.554(c)(7)",
+       "url": "https://www.ecfr.gov/current/title-42/section-435.554",
+       "quote": "(7) The individual is a member of a household that receives Supplemental Nutrition Assistance Program (SNAP) benefits under 7 U.S.C. 2015 and is not exempt from a work requirement under such Act.",
+       "quote_sha256": "0305f7f82b182cd0ed2983410ea04903504832b22300e58352aa1733677e0d3e"
+      },
+      {
+       "citation": "42 CFR 435.554 (eCFR, up to date as of 2026-12-02), 42 CFR 435.554(c)(8)",
+       "locator": "42 CFR 435.554(c)(8)",
+       "url": "https://www.ecfr.gov/current/title-42/section-435.554",
+       "quote": "(8) The individual is participating in a drug addiction or alcoholic treatment and rehabilitation program, as defined in section 3(h) of the Food and Nutrition Act of 2008 (7 U.S.C. 2012(h)). States may establish a minimum time commitment, consistent with appropriate clinical guidelines, for participation in such a program.",
+       "quote_sha256": "0304d4528ae47cc5fc856bd3553f09ee5a652b9107894b6c581acc26bcfbd093"
+      },
+      {
+       "citation": "42 CFR 435.554 (eCFR, up to date as of 2026-12-02), 42 CFR 435.554(c)(9)",
+       "locator": "42 CFR 435.554(c)(9)",
+       "url": "https://www.ecfr.gov/current/title-42/section-435.554",
+       "quote": "(9) The individual is an inmate of a public institution, as defined at section 435.1010.",
+       "quote_sha256": "fffb1d2202833571dd01df7c6546a1f465df18b135d8bd68b35808e69f9ab1b8"
+      },
+      {
+       "citation": "42 CFR 435.554 (eCFR, up to date as of 2026-12-02), 42 CFR 435.554(c)(10)",
+       "locator": "42 CFR 435.554(c)(10)",
+       "url": "https://www.ecfr.gov/current/title-42/section-435.554",
+       "quote": "(10) The individual is pregnant or entitled to postpartum medical assistance under section 1902(e)(5) or (16) of the Act.",
+       "quote_sha256": "0cf85bae1441112cb9fe9e392fb298e35251ccefe56ba2a99bc00260e183c830"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medicaid-community-engagement-frailty-list-and-request-route",
+   "title": "Medicaid medical frailty: the State list and a way to ask",
+   "statement": "The State must keep a list of conditions that is auditable, justifiable and consistent with the five groups, revise it on a regular basis, and have reasonable processes for a person whose condition is not on the list to ask for consideration.",
+   "jurisdiction": "US",
+   "program": "medicaid",
+   "kind": "validation",
+   "versions": [
+    {
+     "effective": {
+      "from": "2026-07-31"
+     },
+     "status": "active",
+     "legal_basis": [
+      {
+       "citation": "42 CFR 435.554 (eCFR, up to date as of 2026-12-02), 42 CFR 435.554(c)(5)(ii)(A) to (C)",
+       "locator": "42 CFR 435.554(c)(5)(ii)(A) to (C)",
+       "url": "https://www.ecfr.gov/current/title-42/section-435.554",
+       "quote": "(ii) The State must develop a list of diseases, diagnoses, disorders, or other health conditions to identify individuals who meet the criteria in paragraphs (a)(5)(i)(A) through (E) of this section. (A) The list must be auditable, justifiable, and consistent with the definitions established in paragraphs (a)(5)(i)(A) through (E) of this section. (B) The State must revise this list on a regular basis to add or remove diseases, diagnoses, disorders, or health conditions based on the State's experience applying this exclusion. (C) If an individual does not have a disease, diagnosis, disorder, or health condition on this list, the State must have reasonable processes and criteria in place for such individual to request consideration for the exclusion for individuals who are medically frail or otherwise have special medical needs.",
+       "quote_sha256": "74e9ccc069524914a61434d459f426b40e91dfe6a786e3d6ec6e72a85c809d9c"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medicaid-community-engagement-frailty-verification",
+   "title": "Medicaid medical frailty: how the State verifies it",
+   "statement": "The State first checks reliable information it has, including claims from the past 12 months and encounter data. Before 2028-01-01 it may require documentation or accept a statement under penalty of perjury each time. From 2028-01-01 it may accept such a statement only once during the period of enrollment, then must verify at the next regular redetermination. It reverifies at least every 12 months.",
+   "jurisdiction": "US",
+   "program": "medicaid",
+   "kind": "parameter",
+   "versions": [
+    {
+     "effective": {
+      "from": "2026-07-31",
+      "to": "2027-12-31"
+     },
+     "status": "active",
+     "value": {
+      "check_reliable_information_first": true,
+      "claims_look_back_months": 12,
+      "reverify_at_least_every_months": 12,
+      "when_no_reliable_information": "may require documentation or accept a statement or other information under penalty of perjury, each time medical frailty is verified"
+     },
+     "legal_basis": [
+      {
+       "citation": "42 CFR 435.557 (eCFR, up to date as of 2026-12-02), 42 CFR 435.557(f)(1), (f)(1)(i) and (f)(1)(iii)",
+       "locator": "42 CFR 435.557(f)(1), (f)(1)(i) and (f)(1)(iii)",
+       "url": "https://www.ecfr.gov/current/title-42/section-435.557",
+       "quote": "(f) Verification of medical frailty and privacy requirements for certain populations. (1) The agency must attempt to verify that an individual is a specified excluded individual on the basis that the individual is medically frail or otherwise has special medical needs as defined at section 435.554(c)(5) using reliable information available to the State, including claim(s) relevant to the individual that have been adjudicated in the preceding 12 months, including those that have been paid, pended or denied, and encounter data, as relevant to the individual. (i) Before January 1, 2028, when there is no reliable information available to the State or the reliable information is not reasonably compatible with the information provided by or on behalf of the individual, the agency may require documentation or accept a statement or other information under penalty of perjury that provides sufficient information, as determined by the State, to verify an applicant or beneficiary is medically frail or otherwise has special medical needs, each time the State verifies an individual's medical frailty. (iii) After verifying an individual's specified excluded individual status on the basis of being medically frail or otherwise having special medical needs using reliable information available to the State or documentation submitted by or on behalf of the individual, the agency must reverify this status at least every 12 months.",
+       "quote_sha256": "07d39f1ea754d5ce5142a8649270d2d8aa82c60dded2b145fc1dd6325ee1887a"
+      }
+     ]
+    },
+    {
+     "effective": {
+      "from": "2028-01-01"
+     },
+     "status": "active",
+     "value": {
+      "check_reliable_information_first": true,
+      "claims_look_back_months": 12,
+      "reverify_at_least_every_months": 12,
+      "when_no_reliable_information": "may accept a statement or other information under penalty of perjury only once during the period of enrollment",
+      "then": "verify with reliable information or documents at the first regularly scheduled redetermination after the statement"
+     },
+     "legal_basis": [
+      {
+       "citation": "42 CFR 435.557 (eCFR, up to date as of 2026-12-02), 42 CFR 435.557(f)(1), (f)(1)(ii), (f)(1)(ii)(A) and (f)(1)(iii)",
+       "locator": "42 CFR 435.557(f)(1), (f)(1)(ii), (f)(1)(ii)(A) and (f)(1)(iii)",
+       "url": "https://www.ecfr.gov/current/title-42/section-435.557",
+       "quote": "(f) Verification of medical frailty and privacy requirements for certain populations. (1) The agency must attempt to verify that an individual is a specified excluded individual on the basis that the individual is medically frail or otherwise has special medical needs as defined at section 435.554(c)(5) using reliable information available to the State, including claim(s) relevant to the individual that have been adjudicated in the preceding 12 months, including those that have been paid, pended or denied, and encounter data, as relevant to the individual. (ii) Beginning on January 1, 2028, the agency may accept a statement or other information provided under penalty of perjury that provides sufficient information, as determined by the State, to verify qualification for the exclusion only once during the beneficiary's period of enrollment defined at paragraph (a) of this section when there is no reliable information available to the State or the reliable information available to the State is not reasonably compatible with the information provided by or on behalf of the individual. (A) At the individual's first regularly scheduled redetermination after such status was determined using the individual's statement provided under penalty of perjury or other information as described in this paragraph (f)(1)(ii), the agency must verify that the individual is medically frail or otherwise has special medical needs using reliable information available to the State, or, if reliable information available to the State is not sufficient for verification, using documentation submitted by or on behalf of the individual. (iii) After verifying an individual's specified excluded individual status on the basis of being medically frail or otherwise having special medical needs using reliable information available to the State or documentation submitted by or on behalf of the individual, the agency must reverify this status at least every 12 months.",
+       "quote_sha256": "04063e1460f175831c66c9887c7db6c7b12d8fab07b1f8c0588a9e2301313a96"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medicaid-community-engagement-good-faith-exemption-duration",
+   "title": "Medicaid community engagement: good faith effort exemption length",
+   "statement": "CMS may exempt a State that shows a good faith effort to comply. An initial exemption lasts no more than 6 months, CMS may extend it while the State keeps showing good faith effort, and no exemption lasts past 2028-12-31.",
+   "jurisdiction": "US",
+   "program": "medicaid",
+   "kind": "parameter",
+   "versions": [
+    {
+     "effective": {
+      "from": "2026-07-31"
+     },
+     "status": "active",
+     "value": {
+      "initial_exemption_max_months": 6,
+      "extension_allowed_while_state_shows_good_faith_effort": true,
+      "expires_no_later_than": "2028-12-31"
+     },
+     "legal_basis": [
+      {
+       "citation": "P.L. 119-21, sec. 71119(a), new section 1902(xx)(11)(A) of the Social Security Act (42 U.S.C. 1396a(xx)(11)(A))",
+       "locator": "sec. 71119(a), new section 1902(xx)(11)(A) of the Social Security Act (42 U.S.C. 1396a(xx)(11)(A))",
+       "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+       "quote": "Subject to subparagraph (C), the Secretary may exempt a State from compliance with the requirements of this subsection if-- (i) the State submits to the Secretary a request for such exemption, made in such form and at such time as the Secretary may require, and including the information specified in subparagraph (B); and (ii) the Secretary determines that based on such request, the State is demonstrating a good faith effort to comply with the requirements of this subsection.",
+       "quote_sha256": "10c067c37d61c3bd53434c8665de574e30f6b5dd88b5c89c0eb788ed29278b88"
+      },
+      {
+       "citation": "P.L. 119-21, sec. 71119(a), new section 1902(xx)(11)(C)(i) of the Social Security Act (42 U.S.C. 1396a(xx)(11)(C)(i))",
+       "locator": "sec. 71119(a), new section 1902(xx)(11)(C)(i) of the Social Security Act (42 U.S.C. 1396a(xx)(11)(C)(i))",
+       "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+       "quote": "An exemption granted under subparagraph (A) shall expire not later than December 31, 2028, and may not be renewed beyond such date.",
+       "quote_sha256": "7d45e1064676f89f32526a931d875435b5f7d2d3e31db9bc67eaa1e1b0d8863e"
+      },
+      {
+       "citation": "42 CFR 435.560 (eCFR, up to date as of 2026-12-02), 42 CFR 435.560(c) and (c)(1)",
+       "locator": "42 CFR 435.560(c) and (c)(1)",
+       "url": "https://www.ecfr.gov/current/title-42/section-435.560",
+       "quote": "(c) Duration of exemption. An exemption granted under paragraph (a) of this section shall expire no later than December 31, 2028, and may not be renewed beyond such date. (1) CMS will approve initial good faith effort exemptions for a period not to exceed 6 months.",
+       "quote_sha256": "831d94cabadbc2f3e654043cc8f6eeaa6cf0aaeef9ff8c75eddf030315fc64bd"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
