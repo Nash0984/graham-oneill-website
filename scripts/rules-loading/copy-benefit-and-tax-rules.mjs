@@ -1,7 +1,11 @@
 // Copies the rules the tax credits and benefits screening reads from a local clone of
 // Nash0984/benefit-and-tax-rules into artifacts/personal-portfolio/src/tools/benefit-and-tax-rules, with every rule they refer to.
 //
-//   node scripts/rules-loading/copy-benefit-and-tax-rules.mjs <path to the rules clone>   (from the repository root)
+//   node scripts/rules-loading/copy-benefit-and-tax-rules.mjs   (from the repository root)
+//
+// The rules clone must sit beside this repository's clone, in a folder named benefit-and-tax-rules, with the
+// commit to copy checked out. A fixed place, not a path typed on the command line, keeps every file this
+// script reads and writes inside the two clones.
 //
 // It writes rules.json (what the browser needs of each rule, in id order: its id, title, statement, and each
 // version's dates, status, value or logic, the citation and link of each source and the evidence tier; the
@@ -33,8 +37,8 @@ const ROOTS = [
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const target = path.resolve(here, '..', '..', 'artifacts', 'personal-portfolio', 'src', 'tools', 'benefit-and-tax-rules');
-const clone = path.resolve(process.argv[2] ?? '');
-if (!fs.existsSync(path.join(clone, 'rules'))) throw new Error('Give the path to a clone of Nash0984/benefit-and-tax-rules.');
+const clone = path.resolve(here, '..', '..', '..', 'benefit-and-tax-rules');
+if (!fs.existsSync(path.join(clone, 'rules'))) throw new Error(`Clone Nash0984/benefit-and-tax-rules to ${clone} first.`);
 
 const sha256 = (data) => crypto.createHash('sha256').update(data).digest('hex');
 /** The commit the clone has checked out, read from its .git folder so no program needs to run. */
@@ -43,6 +47,7 @@ function headCommit() {
   const head = fs.readFileSync(path.join(gitDir, 'HEAD'), 'utf8').trim();
   if (/^[0-9a-f]{40}$/u.test(head)) return head;
   const ref = head.replace(/^ref: /u, '');
+  if (!/^refs\/heads\/[A-Za-z0-9._/-]+$/u.test(ref) || ref.includes('..')) throw new Error(`Unexpected HEAD in the clone: ${head}`);
   const loose = path.join(gitDir, ...ref.split('/'));
   if (fs.existsSync(loose)) return fs.readFileSync(loose, 'utf8').trim();
   const packed = fs.readFileSync(path.join(gitDir, 'packed-refs'), 'utf8').split('\n').find((line) => line.endsWith(` ${ref}`));
