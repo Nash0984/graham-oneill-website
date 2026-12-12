@@ -12,24 +12,28 @@ const folder = path.resolve(here, '..', 'src', 'tools', 'benefit-and-tax-rules')
 const release = JSON.parse(fs.readFileSync(path.join(folder, 'release.json'), 'utf8'));
 const rulesText = fs.readFileSync(path.join(folder, 'rules.json'), 'utf8');
 const rules = JSON.parse(rulesText);
+const snapWorksheetText = fs.readFileSync(path.join(folder, 'snap-worksheet-rules.json'), 'utf8');
+const snapWorksheetRules = JSON.parse(snapWorksheetText);
 const medicaidAndChipText = fs.readFileSync(path.join(folder, 'medicaid-and-chip-rules.json'), 'utf8');
 const medicaidAndChipRules = JSON.parse(medicaidAndChipText);
 // The examples of the Medicaid and CHIP rules need both files, as medicaid-and-chip.js loads them.
-const BOTH = new RuleBook([...rules, ...medicaidAndChipRules]);
+const BOTH = new RuleBook([...rules, ...snapWorksheetRules, ...medicaidAndChipRules]);
 const examplesText = fs.readFileSync(path.join(folder, 'worked-examples.json'), 'utf8');
 const examples = JSON.parse(examplesText);
 
 test('the copied rules are the ones release.json records', () => {
   assert.equal(crypto.createHash('sha256').update(rulesText).digest('hex'), release.rulesJsonSha256);
   assert.equal(crypto.createHash('sha256').update(examplesText).digest('hex'), release.workedExamplesJsonSha256);
+  assert.equal(crypto.createHash('sha256').update(snapWorksheetText).digest('hex'), release.snapWorksheetRulesJsonSha256);
   assert.equal(crypto.createHash('sha256').update(medicaidAndChipText).digest('hex'), release.medicaidAndChipRulesJsonSha256);
-  assert.equal(rules.length + medicaidAndChipRules.length, release.rules);
+  assert.equal(rules.length + snapWorksheetRules.length + medicaidAndChipRules.length, release.rules);
   assert.equal(Object.keys(release.sourceFiles).length, release.rules);
   assert.match(release.commit, /^[0-9a-f]{40}$/u);
 });
 
-test('every rule a copied rule refers to was copied too', () => {
-  const ids = new Set(rules.map((rule) => rule.id));
+/** The references a file's rules make that no rule in `available` answers. */
+function unanswered(fileRules, available) {
+  const ids = new Set(available.map((rule) => rule.id));
   const missing = [];
   const walk = (node, from) => {
     if (Array.isArray(node)) node.forEach((item) => walk(item, from));
@@ -38,13 +42,19 @@ test('every rule a copied rule refers to was copied too', () => {
       Object.values(node).forEach((value) => walk(value, from));
     }
   };
-  for (const rule of rules) for (const version of rule.versions) walk(version.logic, rule.id);
-  assert.deepEqual(missing, []);
+  for (const rule of fileRules) for (const version of rule.versions) walk(version.logic, rule.id);
+  return missing;
+}
+
+test('every rule a copied rule refers to was copied too', () => {
+  assert.deepEqual(unanswered(rules, rules), []);
+  // run-screening.js reads the SNAP worksheet rules on their own, so that file answers every reference it makes.
+  assert.deepEqual(unanswered(snapWorksheetRules, snapWorksheetRules), []);
 });
 
 test('every source a copied rule cites links to its page', () => {
   const missing = [];
-  for (const rule of rules) for (const version of rule.versions) for (const basis of version.legal_basis) {
+  for (const rule of [...rules, ...snapWorksheetRules]) for (const version of rule.versions) for (const basis of version.legal_basis) {
     if (basis.url && !/^https:\/\//u.test(basis.url)) missing.push(`${rule.id}: ${basis.url}`);
   }
   assert.deepEqual(missing, []);

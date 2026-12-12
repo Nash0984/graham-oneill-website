@@ -7,7 +7,7 @@
 // commit to copy checked out. A fixed place, not a path typed on the command line, keeps every file this
 // script reads and writes inside the two clones.
 //
-// It writes rules.json and medicaid-and-chip-rules.json (what the browser needs of each rule, in id order: its id, title, statement, and each
+// It writes rules.json, snap-worksheet-rules.json and medicaid-and-chip-rules.json (what the browser needs of each rule, in id order: its id, title, statement, and each
 // version's dates, status, value or logic, the citation and link of each source and the evidence tier; the
 // quotes stay in the rules repo, behind each link and the source file hashes below), worked-examples.json (each rule's
 // own worked examples, which only the tests read) and release.json (the repository, its commit, and the SHA-256
@@ -19,6 +19,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// The SNAP worksheet lines (FNS-380 lines 1 to 34) and the eligibility tests the SNAP screen reads.
+const SNAP_WORKSHEET_ROOTS = [
+  'snap.l1', 'snap.l9', 'snap.l10', 'snap.l11', 'snap.l12', 'snap.l13', 'snap.l14', 'snap.l15', 'snap.l17', 'snap.l19',
+  'snap.l21', 'snap.l22', 'snap.l23', 'snap.l24', 'snap.l25', 'snap.l26', 'snap.l27', 'snap.l29', 'snap.l30', 'snap.l31',
+  'snap.l32', 'snap.l33', 'snap.l34', 'snap.gross-fail', 'snap.net-fail', 'snap.eligible', 'snap.allotment', 'snap.ineligible-reason',
+];
 const ROOTS = [
   'federal.income-tax.standard-deduction',
   'federal.income-tax.taxable-income',
@@ -35,6 +41,7 @@ const ROOTS = [
   'medicaid.magi-household.member',
   'medicaid.magi.family-size',
   'medicaid.magi-income-at-or-under-standard',
+  ...SNAP_WORKSHEET_ROOTS,
 ];
 // Every jurisdiction's Medicaid and CHIP income standards: the screening picks the record for the place the household lives.
 const ROOT_PREFIXES = ['medicaid.magi-income-standards.'];
@@ -78,17 +85,23 @@ function references(node, out) {
   }
 }
 
-const wanted = new Set();
-const queue = [...ROOTS, ...[...byId.keys()].filter((id) => ROOT_PREFIXES.some((prefix) => id.startsWith(prefix))).sort()];
-while (queue.length) {
-  const id = queue.shift();
-  if (wanted.has(id)) continue;
-  if (!byId.has(id)) throw new Error(`The rules clone has no rule ${id}.`);
-  wanted.add(id);
-  const found = new Set();
-  for (const version of byId.get(id).rule.versions) references(version.logic, found);
-  queue.push(...found);
+/** Every rule the given roots read, the roots included. */
+function reachedFrom(roots) {
+  const reached = new Set();
+  const queue = [...roots];
+  while (queue.length) {
+    const id = queue.shift();
+    if (reached.has(id)) continue;
+    if (!byId.has(id)) throw new Error(`The rules clone has no rule ${id}.`);
+    reached.add(id);
+    const found = new Set();
+    for (const version of byId.get(id).rule.versions) references(version.logic, found);
+    queue.push(...found);
+  }
+  return reached;
 }
+const prefixRoots = [...byId.keys()].filter((id) => ROOT_PREFIXES.some((prefix) => id.startsWith(prefix))).sort();
+const wanted = reachedFrom([...ROOTS, ...prefixRoots]);
 
 const MARKS = new Map([
   ['‘', "'"], ['’', "'"], ['“', '"'], ['”', '"'], ['–', '-'], ['—', '-'], ['−', '-'],
@@ -124,7 +137,13 @@ const plainRules = ids.map((id) => toAscii(byId.get(id).rule));
 // screen loads only when it shows Medicaid and CHIP, so the rest of the results stays small.
 const MEDICAID_AND_CHIP_PREFIXES = [...ROOT_PREFIXES, 'fpl.annual.', 'medicaid.magi.family-size', 'medicaid.magi-income-at-or-under-standard'];
 const isMedicaidAndChip = (rule) => MEDICAID_AND_CHIP_PREFIXES.some((prefix) => rule.id.startsWith(prefix));
-const rulesText = `${JSON.stringify(plainRules.filter((rule) => !isMedicaidAndChip(rule)).map(forBrowser))}\n`;
+// The SNAP worksheet rules go in a file of their own too, which the build puts in its own chunk, so the results
+// screen's code stays under Vite's 500 kB chunk warning. A rule another root also reads stays in rules.json.
+const readByOthers = reachedFrom([...ROOTS.filter((root) => !SNAP_WORKSHEET_ROOTS.includes(root)), ...prefixRoots]);
+const snapOnly = new Set([...reachedFrom(SNAP_WORKSHEET_ROOTS)].filter((id) => !readByOthers.has(id)));
+const isSnapWorksheet = (rule) => snapOnly.has(rule.id);
+const rulesText = `${JSON.stringify(plainRules.filter((rule) => !isMedicaidAndChip(rule) && !isSnapWorksheet(rule)).map(forBrowser))}\n`;
+const snapWorksheetText = `${JSON.stringify(plainRules.filter(isSnapWorksheet).map(forBrowser))}\n`;
 const medicaidAndChipText = `${JSON.stringify(plainRules.filter(isMedicaidAndChip).map(forBrowser))}\n`;
 const examplesText = `${JSON.stringify(Object.fromEntries(plainRules.filter((rule) => rule.tests?.length).map((rule) => [rule.id, rule.tests])), null, 1)}\n`;
 const release = {
@@ -133,12 +152,14 @@ const release = {
   roots: ROOTS,
   rules: ids.length,
   rulesJsonSha256: sha256(rulesText),
+  snapWorksheetRulesJsonSha256: sha256(snapWorksheetText),
   medicaidAndChipRulesJsonSha256: sha256(medicaidAndChipText),
   workedExamplesJsonSha256: sha256(examplesText),
   sourceFiles: Object.fromEntries(ids.map((id) => [byId.get(id).file, byId.get(id).hash])),
 };
 fs.mkdirSync(target, { recursive: true });
 fs.writeFileSync(path.join(target, 'rules.json'), rulesText);
+fs.writeFileSync(path.join(target, 'snap-worksheet-rules.json'), snapWorksheetText);
 fs.writeFileSync(path.join(target, 'medicaid-and-chip-rules.json'), medicaidAndChipText);
 fs.writeFileSync(path.join(target, 'worked-examples.json'), examplesText);
 fs.writeFileSync(path.join(target, 'release.json'), `${JSON.stringify(release, null, 2)}\n`);

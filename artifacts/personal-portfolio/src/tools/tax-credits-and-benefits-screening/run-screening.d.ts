@@ -50,6 +50,8 @@ export interface SnapScreen {
   maximumBenefitCents: number;
   grossLimitCents: number;
   netLimitCents: number;
+  /** The same worksheet worked by qc_platform's calc(); `differences` names each shared rule whose value the two ways disagree on. */
+  crossCheck: { agrees: boolean; differences: string[] };
   lines: Line[];
 }
 export interface PayPoint { wagesCents: number; eitcCents: number; refundableChildCreditCents: number; snapYearCents: number; totalCents: number }
@@ -62,4 +64,5 @@ export function payCurve(household: Household, options?: { stepCents?: number; t
 export const LINKS: { refundNotCounted: Source; consentToShare: Source; refundNotCountedMonths: number };
 export const FILING_STATUSES: { id: FilingStatus; label: string; needsChild: boolean }[];
 export const TAX_RULES_DAY: string;
+export const SNAP_RULES_DAY: string;
 export const TAX_RULE_IDS: Record<'standardDeductionCents' | 'taxableCents' | 'taxCents' | 'childCreditCents' | 'childCreditUsedCents' | 'refundableChildCreditCents' | 'eitcCents', string>;

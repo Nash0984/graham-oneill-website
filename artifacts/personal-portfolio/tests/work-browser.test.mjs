@@ -903,6 +903,9 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     assert.equal(await row('text-no-referral'), 'No referral: the taxpayer did not consent to disclosure.');
     await openTip('tip-snap');
     assert.ok(await page.getByTestId('tip-snap').locator('a[href^="https://www.usda.gov/"]').count() > 0, 'the SNAP lines link to the USDA memo');
+    // The SNAP lines read the shared rules, and qc_platform's calc() works the same worksheet as the check.
+    await page.getByTestId('tip-snap').getByText('Rule snap.l32, in force from October 1, 2026').waitFor();
+    await page.getByTestId('snap-cross-check').filter({ hasText: 'both give the same amount' }).waitFor();
     await openTip('tip-refund');
     await page.getByTestId('tip-refund').getByRole('img', { name: /Tax credits and a year of SNAP from \$0 to \$100,000 of pay/ }).waitFor();
     // The return's lines read the shared rules, which cite Rev. Proc. 2025-32 as printed in Internal Revenue Bulletin 2025-45.

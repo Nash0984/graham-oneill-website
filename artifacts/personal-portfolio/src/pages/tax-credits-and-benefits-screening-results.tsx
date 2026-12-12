@@ -311,6 +311,11 @@ export default function Results({ household: input, who, roster, jurisdiction, h
                 </p>
               )}
               <LinesTable caption="Lines of the SNAP screen" lines={snap.lines} />
+              <p data-testid="snap-cross-check">
+                {snap.crossCheck.agrees
+                  ? 'Each line was worked two ways, from the shared benefit and tax rules and from the calculation code of my SNAP quality control review platform, and both give the same amount.'
+                  : `The shared rules and the SNAP quality control review platform's calculation disagree on ${snap.crossCheck.differences.length} ${snap.crossCheck.differences.length === 1 ? 'line' : 'lines'}, so treat this estimate with care.`}
+              </p>
             </Tip>
           </div>
         ) : (

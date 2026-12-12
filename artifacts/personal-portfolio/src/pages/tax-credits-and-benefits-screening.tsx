@@ -17,7 +17,7 @@ import {
 } from './tax-credits-and-benefits-screening-consents';
 import { LIMITS } from './tax-credits-and-benefits-screening-questions.js';
 
-// The results screen carries the tax return, the copied SNAP rules engine and the pay chart. It loads in the
+// The results screen carries the tax return, the shared SNAP rules, the copied SNAP rules engine that checks them and the pay chart. It loads in the
 // background once the start screen is up, so the questions open fast and the answer is ready when they end.
 const loadResults = () => import('./tax-credits-and-benefits-screening-results');
 const Results = lazy(loadResults);
@@ -709,7 +709,7 @@ export default function TaxCreditsAndBenefitsScreening() {
           <ul>
             <li>The return follows Rev. Proc. 2025-32 and the Form 1040 tables for tax year {TAX_YEAR}. Each line links to its source under "How is this worked out?"</li>
             <li>The consent forms copy the mandatory statements in <a href="https://www.irs.gov/pub/irs-drop/rp-13-14.pdf">Rev. Proc. 2013-14</a> word for word.</li>
-            <li>The SNAP screen runs the same calculation code as my SNAP quality control review platform, copied without changes.</li>
+            <li>Each SNAP line comes from the shared rules, with its rule and version. The same screen also runs the calculation code of my SNAP quality control review platform, copied without changes, as a second check, and the page says whether the two agree.</li>
             <li>Who is in each SNAP and Medicaid household, and each Medicaid and CHIP income test, come from the shared rules, with the law behind each one.</li>
             <li>Tests check the page's figures against answers worked by hand for 11 households.</li>
             <li>The family is fictional. Nothing you type is sent. It stays in this browser tab until the tab is closed.</li>

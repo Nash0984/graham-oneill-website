@@ -7,12 +7,13 @@
     }
   },
   "files": {
-    "README.md": "147a58523331487bb0a34b69c9286a512b857374d8b11fe944c796b099b8e2c3",
+    "README.md": "cf727f830e298ca000043dd5c63641c67cd6c0138dc49ed935a4bde846155773",
     "benefit-and-tax-rules/medicaid-and-chip-rules.json": "0d6509f5e0407dac6b3efd3fa567263688cfe688b9cfcde131e3f1cb9f9ce81b",
-    "benefit-and-tax-rules/release.json": "1fc91f8f35bff41c113b5b899bdf1982bc2e734ab262b5eaac38ee60f5762da6",
+    "benefit-and-tax-rules/release.json": "69120e055e3181655637d1fc07f4cd6e3d441d2a257c66215d37a2204d1dfbc1",
     "benefit-and-tax-rules/rules.json": "7b9abe7d85afd96838dda5649c757e76eb50698e6263218b1f3d58de3be3aff1",
     "benefit-and-tax-rules/run-rule.d.ts": "129297180291dbe3290d46b8f38ab419ef7d71f425183495d85bb08d079c3748",
     "benefit-and-tax-rules/run-rule.js": "5c5bed37de3840f3cffafa739cf9dfd93bd4950f9c7cd8e9e47394c74fc0b1ae",
+    "benefit-and-tax-rules/snap-worksheet-rules.json": "6a919f6c5624ecbbc46cb0b710d3bfb5fe657741c202d7c0a9ff3dc177c1aa43",
     "benefit-and-tax-rules/worked-examples.json": "08ff5740ae7330f9fa158a23abded151ea8d0cbc0f9b91a343dd3b28d78acf5f",
     "benefits-by-immigration-status/crosswalk.json": "c85c1b2e5e87af729466f8adf983a8b7bb02eb3533abe3a764a8e79aad927d37",
     "benefits-by-immigration-status/jurisdiction-rules.json": "c83de085f1229b651acdde25f87c726e980549d863bffd425b76235c7287684b",
@@ -191,8 +192,8 @@
     "tax-credits-and-benefits-screening/jurisdictions.js": "eec3fbe6d2967d774dcc904b265e3640f306b602e166747e0277cbfedce8a473",
     "tax-credits-and-benefits-screening/medicaid-and-chip.d.ts": "16624994f5f5af92130dd3e9c5f45a0f2dd6af0dd57c8783f23e0d7b339c6809",
     "tax-credits-and-benefits-screening/medicaid-and-chip.js": "48a6f72e9dcd3191777f817c325b477af6fed89ecaf85696ca8b33472d3c4eea",
-    "tax-credits-and-benefits-screening/run-screening.d.ts": "7e2cc84c3fa6782ae03b61d0d032e55e408da6368f13f0fe2b755ff1a355abeb",
-    "tax-credits-and-benefits-screening/run-screening.js": "1683c54b55e13c78eee196592e118ab15b3c67ec17df81d15616f0f3485d075a",
+    "tax-credits-and-benefits-screening/run-screening.d.ts": "4563693b478a1974462202f4c7131106cdcb1c48a6b25b74401a70506680625c",
+    "tax-credits-and-benefits-screening/run-screening.js": "befa983fb67b54f89c0001a08c54b0233188f1cfd43d2831f5b3d60c85f459c0",
     "tax-credits-and-benefits-screening/sample-family.js": "6f8d56ec974e079afee89c5cb489a5ca170bb82d49c8b23a4d3d808cb916aafe",
     "tax-credits-and-benefits-screening/snap-sources.json": "9ef6790a3ad84d0b29cc22bfcbdb3a8c4b551075e791f4d7439ff566a8d97485"
   }

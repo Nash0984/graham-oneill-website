@@ -2,12 +2,15 @@
 // household or a married couple filing jointly with 0 to 5 children under 17, comes from the rules copied from
 // Nash0984/benefit-and-tax-rules (../benefit-and-tax-rules). The same return is also worked a second way, from
 // the IRS Tax Table, EIC Table and Schedule 8812 figures in federal-tax-rules-2026.json, and the two must
-// agree line for line; any difference is listed in `crossCheck`. The SNAP
-// screen asks qc_platform's calc(), copied unchanged into ../rules-engine/qc-platform, with the federal
-// figures for the 48 States and DC, and shows its worksheet lines with the sources in snap-sources.json.
+// agree line for line; any difference is listed in `crossCheck`. The SNAP screen works the FNS-380
+// worksheet from the shared SNAP rules (../benefit-and-tax-rules/snap-worksheet-rules.json) with the federal
+// figures for the 48 States and DC, and shows its lines with the sources in snap-sources.json. qc_platform's
+// calc(), copied unchanged into ../rules-engine/qc-platform, works the same worksheet as the second way, and
+// any line where the two differ is listed in the screen's `crossCheck`.
 import { calc } from '../rules-engine/qc-platform/server/domain/calc.ts';
 import { loadSnapWorksheetRuleSet } from '../rules-engine/qc-platform-snap-worksheet-rules.js';
-import { RULE_BOOK } from '../benefit-and-tax-rules/run-rule.js';
+import { RULE_BOOK, RuleBook } from '../benefit-and-tax-rules/run-rule.js';
+import SNAP_WORKSHEET_RULES from '../benefit-and-tax-rules/snap-worksheet-rules.json' with { type: 'json' };
 import RULES from './federal-tax-rules-2026.json' with { type: 'json' };
 import SNAP_SOURCES from './snap-sources.json' with { type: 'json' };
 import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY } from './sample-family.js';
@@ -195,16 +198,37 @@ export function taxReturn(input) {
   };
 }
 
-const SNAP_RULES = loadSnapWorksheetRuleSet();
-const SNAP_CONTEXT = { rules: SNAP_RULES, scope: { jurisdiction: 'US', rulesInForceOn: SAMPLE_FAMILY.screeningRulesOn } };
+/** February 2027, the month the family files: the day the SNAP rules are read for (fiscal year 2027 figures). */
+export const SNAP_RULES_DAY = SAMPLE_FAMILY.screeningRulesOn;
+const SNAP_RULE_BOOK = new RuleBook(SNAP_WORKSHEET_RULES);
+const SNAP_CONTEXT = { rules: loadSnapWorksheetRuleSet(), scope: { jurisdiction: 'US', rulesInForceOn: SNAP_RULES_DAY } };
 const S = SNAP_SOURCES;
+
+/** The FNS-380 worksheet lines qc_platform's calc() returns, by line number. Each is the shared rule snap.l<number>. */
+const SNAP_LINES = [1, 9, 10, 11, 12, 13, 14, 15, 17, 19, 21, 22, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 34];
+
+/** The shared rules the screen reads besides the lines, with the field of calc()'s result that answers the same question. */
+const SNAP_OUTCOMES = {
+  'snap.gross-fail': 'grossFail',
+  'snap.net-fail': 'netFail',
+  'snap.eligible': 'elig',
+  'snap.allotment': 'allot',
+  'snap.ineligible-reason': 'reason',
+};
+
+/** A SNAP line's rule: its id, title and the day its version starts. */
+function snapRule(id) {
+  const explained = SNAP_RULE_BOOK.explain(id, SNAP_RULES_DAY);
+  return { id: explained.id, title: explained.title, versionFrom: explained.versionFrom };
+}
 
 /** A SNAP screen on the same pay, a month at a time. The refund is left out, as 26 U.S.C. 6409 requires. */
 export function snapScreen(input) {
   const household = checkHousehold(input);
   const size = household.snapHouseholdSize ?? household.householdSize;
   const monthlyPayCents = Math.round(household.wagesCents / MONTHS_PER_YEAR);
-  const result = calc({
+  // No elderly or disabled member, no categorical eligibility, no other income or costs, not homeless, not the first month.
+  const facts = {
     hh: size,
     ed: false,
     cat: false,
@@ -216,38 +240,55 @@ export function snapScreen(input) {
     rent: household.rentCents,
     util: 0,
     homeless: false,
-  }, SNAP_CONTEXT);
-  const L = result.L;
+    homeless_actual: false,
+    initial: false,
+  };
+  const read = (id) => SNAP_RULE_BOOK.value(id, facts, SNAP_RULES_DAY);
+  const worked = Object.fromEntries([...SNAP_LINES.map((n) => `snap.l${n}`), ...Object.keys(SNAP_OUTCOMES)].map((id) => [id, read(id)]));
+  // The second way: qc_platform's calc() on the same facts and the same day.
+  const { homeless_actual: homelessActual, ...calcInputs } = facts;
+  const second = calc({ ...calcInputs, homelessActual }, SNAP_CONTEXT);
+  const secondById = {
+    ...Object.fromEntries(SNAP_LINES.map((n) => [`snap.l${n}`, second.L[n]])),
+    ...Object.fromEntries(Object.entries(SNAP_OUTCOMES).map(([id, field]) => [id, second[field]])),
+  };
+  const differences = Object.keys(worked).filter((id) => worked[id] !== secondById[id]);
+  const L = (n) => worked[`snap.l${n}`];
+  const eligible = worked['snap.eligible'];
+  const grossFail = worked['snap.gross-fail'];
+  const benefitCents = worked['snap.allotment'];
+  const line = (label, id, sources, extra = {}) => ({ label, cents: worked[id], sources, ...extra, rule: snapRule(id) });
   const people = `${size} ${size === 1 ? 'person' : 'people'}`;
   const grossLines = [
-    { label: 'Gross monthly pay', cents: L[9], sources: [] },
-    { label: `Gross income limit for ${people} (130% of poverty)`, cents: L[10], sources: [cite(S.cola), cite(S.incomeLimits)] },
+    line('Gross monthly pay', 'snap.l9', []),
+    line(`Gross income limit for ${people} (130% of poverty)`, 'snap.l10', [cite(S.cola), cite(S.incomeLimits)]),
   ];
-  const netLines = result.grossFail ? [] : [
-    { label: 'Earned income deduction (20% of pay)', cents: L[11], sources: [cite(S.earnedIncomeDeduction)] },
-    { label: `Standard deduction for ${people}`, cents: L[13], sources: [cite(S.cola), cite(S.standardDeduction)] },
-    { label: 'Child care (dependent care deduction)', cents: L[17], sources: [cite(S.dependentCareDeduction)] },
-    { label: 'Income after these deductions', cents: L[22], sources: [] },
-    { label: 'Rent, utilities included', cents: L[24], sources: [], entered: true },
-    { label: 'Half of income after deductions', cents: L[23], sources: [cite(S.shelterDeduction)] },
-    { label: `Shelter deduction: rent over that half, up to ${money(L[27])}`, cents: L[29], sources: [cite(S.cola), cite(S.shelterDeduction)] },
-    { label: 'Net income', cents: L[30], sources: [cite(S.netIncomeRounding)] },
-    { label: `Net income limit for ${people} (100% of poverty)`, cents: L[31], sources: [cite(S.cola), cite(S.incomeLimits)] },
-    { label: 'Household share: 30% of net income, rounded up', cents: L[33], sources: [cite(S.householdShare)] },
-    { label: `Maximum SNAP for ${people}`, cents: L[32], sources: [cite(S.cola)] },
-    { label: 'Estimated SNAP a month', cents: result.allot, sources: [] },
+  const netLines = grossFail ? [] : [
+    line('Earned income deduction (20% of pay)', 'snap.l11', [cite(S.earnedIncomeDeduction)]),
+    line(`Standard deduction for ${people}`, 'snap.l13', [cite(S.cola), cite(S.standardDeduction)]),
+    line('Child care (dependent care deduction)', 'snap.l17', [cite(S.dependentCareDeduction)]),
+    line('Income after these deductions', 'snap.l22', []),
+    line('Rent, utilities included', 'snap.l24', [], { entered: true }),
+    line('Half of income after deductions', 'snap.l23', [cite(S.shelterDeduction)]),
+    line(`Shelter deduction: rent over that half, up to ${money(L(27))}`, 'snap.l29', [cite(S.cola), cite(S.shelterDeduction)]),
+    line('Net income', 'snap.l30', [cite(S.netIncomeRounding)]),
+    line(`Net income limit for ${people} (100% of poverty)`, 'snap.l31', [cite(S.cola), cite(S.incomeLimits)]),
+    line('Household share: 30% of net income, rounded up', 'snap.l33', [cite(S.householdShare)]),
+    line(`Maximum SNAP for ${people}`, 'snap.l32', [cite(S.cola)]),
+    line('Estimated SNAP a month', 'snap.allotment', []),
   ];
   return {
     householdSize: size,
     monthlyPayCents,
-    eligible: result.elig,
-    grossFail: result.grossFail,
-    netFail: result.netFail,
-    ineligibleReason: result.elig ? null : result.reason,
-    benefitCents: result.allot,
-    maximumBenefitCents: L[32],
-    grossLimitCents: L[10],
-    netLimitCents: L[31],
+    eligible,
+    grossFail,
+    netFail: worked['snap.net-fail'],
+    ineligibleReason: eligible ? null : worked['snap.ineligible-reason'],
+    benefitCents,
+    maximumBenefitCents: L(32),
+    grossLimitCents: L(10),
+    netLimitCents: L(31),
+    crossCheck: { agrees: differences.length === 0, differences },
     lines: [...grossLines, ...netLines],
   };
 }
