@@ -829,12 +829,25 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     }
     assert.equal(await page.getByTestId('text-snap-estimate').count(), 0, 'no SNAP figure without a consent to use');
     assert.equal(await row('text-no-referral'), 'No referral: the taxpayer did not consent to disclosure.');
+    // The cross-enrollment summary sits under the refund and lists all 7 programs, none checked without a consent.
+    assert.equal(await row('text-cross-enrollment-lead'), 'The intake can check 7 benefits programs, but the taxpayer signed no consent to use, so none was checked.');
+    assert.equal(await page.getByTestId('table-cross-enrollment').locator('tbody tr').count(), 7);
 
     // The sample family with both consents signed, which the visitor chooses on the start screen.
     await page.getByRole('button', { name: 'Start again' }).click();
     await page.getByTestId('check-sample-consents').check();
     await page.getByTestId('button-wages-2220000').click();
     await page.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
+    // Every program from the one visit, side by side, with where SNAP opens school meals, Summer EBT and WIC.
+    await page.getByTestId('cross-enrollment').waitFor();
+    assert.equal(await row('text-cross-enrollment-lead'), 'One intake checked 7 of 7 benefits programs: the family may qualify for 6.');
+    assert.match(await row('program-snap'), /SNAP food benefits\s*May qualify: about \$539 a month/);
+    assert.match(await row('program-schoolMeals'), /No application: the school district certifies from SNAP records\./);
+    assert.match(await page.getByTestId('list-cross-enrollment-links').innerText(), /42 U\.S\.C\. 1758\(b\)\(4\)/);
+    assert.ok(
+      await page.evaluate(() => document.querySelector('[data-testid="cross-enrollment"]').compareDocumentPosition(document.querySelector('[data-testid="benefits-checks"]')) & Node.DOCUMENT_POSITION_FOLLOWING),
+      'the summary comes before the checks it sums up',
+    );
     assert.match(await row('basis-snap'), /^Rests on the consent to use, signed [A-Z][a-z]+ \d{1,2}, \d{4}, for SNAP screening\.$/);
     await page.getByTestId('medicaid-and-chip').waitFor();
     assert.match(await page.getByTestId('medicaid-and-chip').innerText(), /The taxpayer, age 34: Medicaid likely/, 'the rules\' "filer" reads as the taxpayer');

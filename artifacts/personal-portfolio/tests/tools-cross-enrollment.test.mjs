@@ -1,0 +1,100 @@
+// The cross-enrollment summary in cross-enrollment.js: every program the one visit checks, side by side, and the
+// federal links where one program's result opens another. Each answer must be the same program check's answer the
+// results screen shows, and a check the taxpayer did not consent to must stay unchecked.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import { crossEnrollment, summaryLead, PROGRAMS } from '../src/tools/tax-credits-and-benefits-screening/cross-enrollment.js';
+import { evaluateHousehold } from '../src/tools/tax-credits-and-benefits-screening/household.js';
+import { snapHousehold } from '../src/tools/tax-credits-and-benefits-screening/households-by-program.js';
+
+const child = (age, extra) => ({
+  relationship: 'child', age, monthsInHome: 12, number: 'ssn_work', citizenOrResident: true,
+  student: false, disabled: false, paysOwnSupport: false, filesJoint: false, marriedAtYearEnd: false, ...extra,
+});
+/** The sample family: a single parent, 34, with a 4-year-old and a 7-year-old whose school serves meals, $22,200 in wages. */
+const roster = { maritalStatus: 'single', taxpayer: { age: 34, number: 'ssn_work' }, keepsUpHome: true, people: [child(4), child(7, { inSchoolWithMeals: true })] };
+const who = evaluateHousehold(roster);
+const input = { ...roster, wagesCents: 2220000, otherIncome: false };
+const memberKeys = snapHousehold(roster, who).memberKeys;
+const ALL = Object.fromEntries(PROGRAMS.map(({ id }) => [id, true]));
+const snapLikely = { likely: true, benefitCents: 53900, otherIncome: false, expeditedDays: null, memberKeys };
+const visit = (overrides) => ({ input, who, jurisdiction: 'PA', county: 'philadelphia', uses: ALL, snap: snapLikely, referralAgency: null, ...overrides });
+const row = (summary, id) => summary.rows.find((entry) => entry.id === id);
+
+test('the sample family with every consent: six of seven programs look likely, and TANF does not', () => {
+  const summary = crossEnrollment(visit());
+  assert.deepEqual(summary.rows.map((entry) => [entry.id, entry.outcome]), [
+    ['snap', 'likely'], ['medicaidAndChip', 'likely'], ['wic', 'likely'], ['liheap', 'likely'],
+    ['schoolMeals', 'likely'], ['summerEbt', 'likely'], ['tanf', 'not_likely'],
+  ]);
+  assert.equal(summary.checked, 7);
+  assert.equal(summary.likely, 6);
+  assert.equal(row(summary, 'snap').answer, 'about $539 a month');
+  assert.equal(summaryLead(summary), 'One intake checked 7 of 7 benefits programs: the family may qualify for 6.');
+});
+
+test('the SNAP result opens school meals with no application, Summer EBT and WIC, each with its law', () => {
+  const summary = crossEnrollment(visit());
+  assert.equal(row(summary, 'schoolMeals').nextStep, 'No application: the school district certifies from SNAP records.');
+  assert.deepEqual(summary.links.map((link) => [link.id, link.source.label]), [
+    ['wic', '7 CFR 246.7(d)(2)(vi)'], ['schoolMeals', '42 U.S.C. 1758(b)(4)'], ['summerEbt', '7 CFR 292.2'],
+  ]);
+  assert.match(row(summary, 'wic').opensFrom, /^The SNAP result meets WIC's income test\.$/);
+});
+
+test('without the SNAP consent, no program is opened through SNAP', () => {
+  const summary = crossEnrollment(visit({ uses: { ...ALL, snap: false } }));
+  assert.equal(row(summary, 'snap').outcome, 'not_consented');
+  assert.equal(summary.links.some((link) => /SNAP/.test(link.words)), false);
+  assert.equal(row(summary, 'schoolMeals').nextStep, 'The family fills out the school meals application.');
+  // Medicaid still meets WIC's income test, and the school meals certification still enrolls the child in Summer EBT.
+  assert.deepEqual(summary.links.map((link) => link.words), [
+    "The Medicaid result meets WIC's income test.", "The child's school meals certification enrolls them with no application.",
+  ]);
+});
+
+test('no consent to use: nothing is checked, and the lead says so', () => {
+  const summary = crossEnrollment(visit({ uses: null }));
+  assert.equal(summary.checked, 0);
+  assert.ok(summary.rows.every((entry) => entry.outcome === 'not_consented'));
+  assert.equal(summaryLead(summary), 'The intake can check 7 benefits programs, but the taxpayer signed no consent to use, so none was checked.');
+});
+
+test('no State in Part I: SNAP still runs on federal figures, and the State programs wait for the place', () => {
+  const summary = crossEnrollment(visit({ jurisdiction: '' }));
+  assert.equal(row(summary, 'snap').outcome, 'likely');
+  assert.ok(summary.rows.filter((entry) => entry.id !== 'snap').every((entry) => entry.outcome === 'needs_place'));
+});
+
+test('other income: the SNAP amount is on wages alone and counts as can\'t tell', () => {
+  const summary = crossEnrollment(visit({ input: { ...input, otherIncome: true }, snap: { ...snapLikely, otherIncome: true } }));
+  assert.equal(row(summary, 'snap').outcome, 'cant_tell');
+  assert.equal(row(summary, 'snap').answer, 'on wages alone, about $539 a month');
+});
+
+test('a signed consent to disclose makes the referral the next step for SNAP and Medicaid', () => {
+  const agency = 'the Pennsylvania agency that runs SNAP, Medicaid and TANF';
+  const summary = crossEnrollment(visit({ referralAgency: agency }));
+  assert.equal(row(summary, 'snap').nextStep, `A referral to ${agency} is ready on the signed consent to disclose.`);
+  assert.equal(row(summary, 'medicaidAndChip').nextStep, `A referral to ${agency} is ready on the signed consent to disclose.`);
+});
+
+test('outside Pennsylvania, TANF is not checked, and the lead does not count it as can\'t tell', () => {
+  const summary = crossEnrollment(visit({ jurisdiction: 'OH', county: '' }));
+  assert.equal(row(summary, 'tanf').outcome, 'not_held');
+  assert.equal(summary.checked, 6);
+  assert.equal(summary.cantTell, 0);
+  assert.equal(summaryLead(summary), 'One intake checked 6 of 7 benefits programs: the family may qualify for 6.');
+});
+
+test('a consent signed only for checks that cannot run says so, and never says no consent was signed', () => {
+  const onlyWic = Object.fromEntries(PROGRAMS.map(({ id }) => [id, id === 'wic']));
+  const summary = crossEnrollment(visit({ jurisdiction: '', uses: onlyWic }));
+  assert.equal(row(summary, 'wic').outcome, 'needs_place');
+  assert.equal(summary.checked, 0);
+  assert.equal(summary.consented, 1);
+  assert.equal(summaryLead(summary), 'The taxpayer signed a consent to use, but none of those checks can run yet. Each row says why.');
+  const onlyTanf = crossEnrollment(visit({ jurisdiction: 'OH', county: '', uses: Object.fromEntries(PROGRAMS.map(({ id }) => [id, id === 'tanf'])) }));
+  assert.equal(summaryLead(onlyTanf), 'The taxpayer signed a consent to use, but none of those checks can run yet. Each row says why.');
+});

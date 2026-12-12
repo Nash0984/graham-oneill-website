@@ -34,6 +34,7 @@ const HealthCoverage = lazy(() => import('./tax-credits-and-benefits-screening-c
 const WicAndLiheap = lazy(() => import('./tax-credits-and-benefits-screening-wic-and-liheap'));
 const SchoolMealsAndTanf = lazy(() => import('./tax-credits-and-benefits-screening-school-meals-and-tanf'));
 const StateEitcRow = lazy(async () => ({ default: (await import('./tax-credits-and-benefits-screening-state-eitc')).StateEitcRow }));
+const CrossEnrollmentSummary = lazy(() => import('./tax-credits-and-benefits-screening-cross-enrollment'));
 const StateEitcDetail = lazy(async () => ({ default: (await import('./tax-credits-and-benefits-screening-state-eitc')).StateEitcDetail }));
 
 /** The checks that load with the school meals, Summer EBT and TANF rules, with each check's heading. */
@@ -44,7 +45,7 @@ const LATER_CHECKS = [
 ] as const;
 
 /** The checks that read where the household lives, with the words for each when Part I leaves it blank. */
-const NEEDS_PLACE = 'Not checked: Part I does not say where the household lives, and the limits differ by State.';
+const NEEDS_PLACE = 'Not checked: Part I does not say where the household lives, and the limits differ by jurisdiction.';
 
 const FULL_WIDTH = 100;
 const percentOf = (part: number, whole: number) => `${whole > 0 ? Math.max(0, Math.min(FULL_WIDTH, (part / whole) * FULL_WIDTH)) : 0}%`;
@@ -271,6 +272,10 @@ export default function Results({ household: input, who, roster, jurisdiction, c
     () => (consentToUse?.uses.snap && snapGroup ? { likely: snap.eligible && !otherIncome, memberKeys: snapGroup.memberKeys } : null),
     [consentToUse, snapGroup, snap.eligible, otherIncome],
   );
+  const snapSummary = useMemo(
+    () => ({ likely: snap.eligible, benefitCents: snap.benefitCents, otherIncome, expeditedDays: snap.expedited?.entitled ? snap.expedited.issueDays : null, memberKeys: snapGroup?.memberKeys ?? [] }),
+    [snap, otherIncome, snapGroup],
+  );
   const [chartOpen, setChartOpen] = useState(false);
   const months = monthsFrom(SAMPLE_FAMILY.refundMonth, LINKS.refundNotCountedMonths);
   const status = FILING_STATUSES.find((entry) => entry.id === (household.filingStatus as FilingStatus));
@@ -358,6 +363,13 @@ export default function Results({ household: input, who, roster, jurisdiction, c
           </Suspense>
         )}
       </section>
+
+      <Suspense fallback={<p className="screener-loading" role="status">Checking every program...</p>}>
+        <CrossEnrollmentSummary
+          roster={roster} who={who} jurisdiction={jurisdiction} county={county} wagesCents={household.wagesCents} otherIncome={otherIncome}
+          uses={consentToUse?.uses ?? null} snap={snapSummary} referralAgency={referral && agency ? agency : null} onChangeConsents={onChangeConsents}
+        />
+      </Suspense>
 
       {who && <WhoCounts evaluation={who} />}
 
