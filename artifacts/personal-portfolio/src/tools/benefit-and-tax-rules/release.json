@@ -1,8 +1,7 @@
 {
   "repository": "Nash0984/benefit-and-tax-rules",
-  "commit": "6e2078104ceabaae1877c7a5f386793bd8940992",
-  "branch": "claude/pennsylvania-utility-allowances",
-  "note": "The commit is the head of claude/pennsylvania-utility-allowances, an open pull request branch not yet on main. Copy again from main once it merges.",
+  "commit": "f2be182b4905bbfc18704483f9bfa84ab51985cb",
+  "branch": "main",
   "roots": [
     "federal.income-tax.standard-deduction",
     "federal.income-tax.taxable-income",
