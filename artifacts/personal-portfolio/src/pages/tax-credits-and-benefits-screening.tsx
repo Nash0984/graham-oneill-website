@@ -912,6 +912,34 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         </div>
         <button type="button" className="usa-button usa-button--outline screener-secondary" onClick={() => { onSample(withConsents); }} data-testid="button-wages-2220000">Use the sample family</button>
       </div>
+      <section className="screener-others" aria-labelledby="screener-others-title">
+        <h2 id="screener-others-title" className="screener-start-title">How it differs from my other tools</h2>
+        <p>
+          This screener follows one free tax site visit: the intake in Form 13614-C order, the federal return, then
+          only the benefits checks the taxpayer signs for. For other questions, use these:
+        </p>
+        <ul className="usa-list" data-testid="list-screener-others">
+          <li>
+            <Link href="/tools#tool-policy-navigator">Tax and Benefits Policy Navigator</Link>: look up, quote or compare
+            a tax or benefit rule, or check a household outside a tax visit, across 44 programs and 61 jurisdictions.
+            It runs on its own site.
+          </li>
+          <li>
+            <Link href="/tools/benefits-by-immigration-status">{META.benefitsByImmigrationStatus.title}</Link>: see which
+            of 18 federal programs the code on a green card, I-94 or work permit opens. This screener doesn't ask about
+            immigration status.
+          </li>
+          <li>
+            <Link href="/tools/medical-exemption-form-checker">{META.medicalExemptionFormChecker.title}</Link>: see if a
+            person needs a medical exemption form under the SNAP and Medicaid work rules, and check one. This screener
+            doesn't cover the work rules.
+          </li>
+          <li>
+            <Link href="/tools/plain-language-public-benefits-glossary">{META.plainLanguagePublicBenefitsGlossary.title}</Link>:
+            find the plain words for a benefits term, or check a notice or text message before it goes out.
+          </li>
+        </ul>
+      </section>
       <p className="screener-private">Nothing you type is sent.</p>
       <p className="screener-byline">
         Built from the same-visit tax and benefits help I trained staff to give at Campaign for Working Families.

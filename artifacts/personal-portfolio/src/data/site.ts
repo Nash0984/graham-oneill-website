@@ -33,11 +33,13 @@ export const META = {
   tools: {
     title: 'Tools',
     description:
-      'Run the tax credits and SNAP screening, find benefits by immigration status, check exemption forms, look up tax and benefit rules with their sources, and more.',
+      'Screen for tax credits and benefits, find benefits by immigration status, check exemption forms, look up tax and benefit rules with their sources, and more.',
   },
   taxCreditsAndBenefitsScreening: {
-    // The tool's one display name: its page, its Tools row and its walkthrough script all read it from here.
-    title: 'Tax credits and SNAP screening',
+    // The tool's one display name: its page, its Tools row, the notes that name it and its walkthrough script all
+    // read it from here. Dec 12, 2026: working name, matching the Tax and Benefits Policy Navigator, until Graham
+    // confirms it. The route and file names still say tax-credits-and-benefits-screening.
+    title: 'Tax and Benefits Screener',
     description:
       'Walk a free tax site visit as a volunteer: intake, a 2026 refund estimate with its sources, and SNAP, Medicaid, CHIP, WIC and LIHEAP checks on signed consent.',
   },

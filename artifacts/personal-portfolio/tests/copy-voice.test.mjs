@@ -289,3 +289,17 @@ test('Tools links QC Platform and describes example records and authorized sign-
   assert.doesNotMatch(tools, /Sign in as a QC reviewer|Example State/);
   assert.doesNotMatch(tools, /\bJAWN\b|synthetic|Maryland/i);
 });
+
+test('the screener page says how it differs from the other tools, and its name lives in one place', () => {
+  // Dec 12, 2026: Graham asked that the screener's name match the Tax and Benefits Policy Navigator and that
+  // the page say how it differs from the other tools. The name is a working name until he confirms it.
+  const page = readFileSync(new URL('../src/pages/tax-credits-and-benefits-screening.tsx', import.meta.url), 'utf8');
+  const blueprint = readFileSync(new URL('../src/pages/notes/where-ai-touches-a-benefits-case.tsx', import.meta.url), 'utf8');
+  assert.equal(META.taxCreditsAndBenefitsScreening.title, 'Tax and Benefits Screener');
+  assert.match(page, /How it differs from my other tools/);
+  for (const href of ['/tools#tool-policy-navigator', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary']) {
+    assert.ok(page.includes(`href="${href}"`), `the screener links ${href}`);
+  }
+  assert.match(page, /doesn't ask about\s+immigration status/);
+  for (const source of [page, blueprint, JSON.stringify(META)]) assert.doesNotMatch(source, /tax credits and SNAP screening/i);
+});
