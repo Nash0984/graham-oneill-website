@@ -1,19 +1,7 @@
 {
   "repository": "Nash0984/benefit-and-tax-rules",
-  "commit": "f7787b6fc532fd03c2090cc3fcb254653c42d1eb",
+  "commit": "385cf9ea30e0c14383c49422bd5cd02aa907531c",
   "branch": "main",
-  "pullRequestHeads": [
-    {
-      "branch": "claude/engine-review-fixes",
-      "commit": "479b51f6334333272b9100776270a5db6385673f"
-    },
-    {
-      "branch": "claude/medicaid-coverage-groups",
-      "commit": "0d8d25ae5ad70e3cd88e043f08d60eccf352b457"
-    }
-  ],
-  "localMerge": "314e011631f0bb5ec39a4e49e3bb797637756f92",
-  "note": "The rules are main at f7787b6 with the heads of claude/engine-review-fixes (479b51f) and claude/medicaid-coverage-groups (0d8d25a) merged in the local clone as 314e011, which is not on GitHub. Those pull requests are not on main yet: copy again from main once they merge.",
   "roots": [
     "federal.income-tax.standard-deduction",
     "federal.income-tax.taxable-income",
