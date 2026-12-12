@@ -6,7 +6,8 @@ import { ToolAbout, ToolBar, ToolFacts, money, ToolWalkthrough } from '@/compone
 import { META } from '@/data/site';
 import { TOOL_VIDEOS } from '@/data/tool-videos';
 import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY, SAMPLE_HOUSEHOLD } from '@/tools/tax-credits-and-benefits-screening/sample-family.js';
-import type { FilingStatus, Household } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
+import type { FilingStatus, Household, NewYorkArea, UtilityKind } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
+import { NEW_YORK, isUtilityKind, newYorkAreaWords, utilityKindWords } from '@/tools/tax-credits-and-benefits-screening/snap-answers.js';
 import {
   BLANK_HOUSEHOLD, HouseholdScreen, SAMPLE_HOUSEHOLD_ANSWERS, SiteQuestion, VolunteerPanel, evaluationFrom, householdInput, householdProblems,
   householdSummary, inTaxpayerWords, jurisdictionName, relationshipName, restoredHousehold, type HouseholdAnswers,
@@ -21,6 +22,11 @@ import { LIMITS } from './tax-credits-and-benefits-screening-questions.js';
 // background once the start screen is up, so the questions open fast and the answer is ready when they end.
 const loadResults = () => import('./tax-credits-and-benefits-screening-results');
 const Results = lazy(loadResults);
+// The SNAP questions read the shared SNAP rules: who counts as elderly, the farmworker test's figures and whether the
+// jurisdiction's utility allowance is known. They load in the background with the results screen.
+const loadSnapQuestions = () => import('./tax-credits-and-benefits-screening-snap-questions');
+const SnapIncomeQuestions = lazy(async () => ({ default: (await loadSnapQuestions()).SnapIncomeQuestions }));
+const SnapCostQuestions = lazy(async () => ({ default: (await loadSnapQuestions()).SnapCostQuestions }));
 
 /** The tool's name, kept once in the site's page list. */
 const TOOL_NAME = META.taxCreditsAndBenefitsScreening.title;
@@ -44,7 +50,7 @@ const QUESTIONS: { id: Question; label: string; title: string }[] = [
   { id: 'household', label: 'Household', title: 'Parts I and II: the taxpayer and the household' },
   { id: 'filing', label: 'Filing status', title: `Filing status for the ${TAX_YEAR} return` },
   { id: 'income', label: 'Income', title: `Part III: income in ${TAX_YEAR}` },
-  { id: 'expenses', label: 'Expenses', title: 'Expenses: child care, rent and utilities' },
+  { id: 'expenses', label: 'Expenses', title: 'Expenses, cash and bank accounts' },
   { id: 'consents', label: 'Consents', title: 'Consents for the benefits checks' },
   { id: 'review', label: 'Quality review', title: 'Quality review' },
 ];
@@ -52,24 +58,45 @@ const SCREENS: Screen[] = ['start', ...QUESTIONS.map((question) => question.id),
 /** Step names an earlier version kept in the address, so an old link still opens its screen. */
 const FORMER_STEPS: Record<string, Screen> = { pay: 'income', costs: 'expenses', check: 'review' };
 
-type AmountKey = 'wagesCents' | 'withheldCents' | 'rentCents' | 'childCareCents';
-type Errors = Partial<Record<string, string>>;
+export type AmountKey = 'wagesCents' | 'withheldCents' | 'rentCents' | 'childCareCents' | 'medicalCents' | 'utilityCostsCents' | 'liquidResourcesCents';
+export type Errors = Partial<Record<string, string>>;
 type Texts = Record<AmountKey, string>;
-/** otherIncome: Part III's answer to whether anyone in the household had income other than wages, or null before it is answered. */
-interface Answers { household: HouseholdAnswers; filingStatus: FilingStatus | null; texts: Texts; otherIncome: boolean | null; consents: Consents }
+/**
+ * otherIncome, disabilityBenefits and destituteFarmworker: Part III's yes or no answers, or null before they are
+ * answered. utilityKind: the utilities the household pays apart from rent, and newYorkArea where in New York it lives,
+ * which New York's utility allowance reads; each null before it is answered.
+ */
+export interface Answers {
+  household: HouseholdAnswers;
+  filingStatus: FilingStatus | null;
+  texts: Texts;
+  otherIncome: boolean | null;
+  disabilityBenefits: boolean | null;
+  destituteFarmworker: boolean | null;
+  utilityKind: UtilityKind | null;
+  newYorkArea: NewYorkArea | null;
+  consents: Consents;
+}
 
 /** The typed amounts. A blank optional amount counts as $0, so "none" needs no typing. */
 const AMOUNT_FIELDS: Record<AmountKey, { label: string; summary: string; hint: string; maximumCents: number; optional: boolean; testId: string; siteQuestion?: boolean }> = {
   wagesCents: { label: 'Wages', summary: 'Wages from jobs', hint: 'Box 1 of Form W-2. Add up every W-2.', maximumCents: MAXIMUM_WAGES_CENTS, optional: false, testId: 'input-wages' },
   withheldCents: { label: 'Federal income tax withheld', summary: 'Federal income tax withheld', hint: 'Box 2 of Form W-2. Leave blank if none.', maximumCents: MAXIMUM_WAGES_CENTS, optional: true, testId: 'input-withheld' },
   childCareCents: { label: 'Child care', summary: 'Child care a month', hint: 'Care that lets the taxpayer work, a month. Leave blank if none.', maximumCents: MAXIMUM_MONTHLY_COST_CENTS, optional: true, testId: 'input-child-care' },
-  rentCents: { label: 'Rent and utilities', summary: 'Rent and utilities a month', hint: 'Rent plus the utilities the household pays, a month.', maximumCents: MAXIMUM_MONTHLY_COST_CENTS, optional: false, testId: 'input-rent', siteQuestion: true },
+  rentCents: { label: 'Rent or mortgage', summary: 'Rent or mortgage a month', hint: 'Rent or the mortgage payment, a month, without utilities billed apart from it.', maximumCents: MAXIMUM_MONTHLY_COST_CENTS, optional: false, testId: 'input-rent', siteQuestion: true },
+  medicalCents: { label: 'Medical costs', summary: 'Medical costs a month', hint: 'What the household pays itself a month for the care of these members: doctor and dentist bills, prescriptions, health insurance premiums and trips to care. Leave blank if none.', maximumCents: MAXIMUM_MONTHLY_COST_CENTS, optional: true, testId: 'input-medical', siteQuestion: true },
+  utilityCostsCents: { label: 'Utilities the household pays', summary: 'Utilities a month', hint: 'What the household pays a month for these utilities. Leave blank if none.', maximumCents: MAXIMUM_MONTHLY_COST_CENTS, optional: true, testId: 'input-utility-costs', siteQuestion: true },
+  liquidResourcesCents: { label: 'Cash and bank accounts', summary: 'Cash and bank accounts', hint: 'Cash on hand plus money in checking and savings accounts today, for everyone in the household. Enter 0 if none.', maximumCents: MAXIMUM_WAGES_CENTS, optional: false, testId: 'input-cash-and-bank', siteQuestion: true },
 };
 const FIELDS_ON: Partial<Record<Question, AmountKey[]>> = {
   income: ['wagesCents', 'withheldCents'],
-  expenses: ['childCareCents', 'rentCents'],
+  expenses: ['childCareCents', 'rentCents', 'medicalCents', 'utilityCostsCents', 'liquidResourcesCents'],
 };
-const BLANK: Answers = { household: BLANK_HOUSEHOLD, filingStatus: null, texts: { wagesCents: '', withheldCents: '', rentCents: '', childCareCents: '' }, otherIncome: null, consents: BLANK_CONSENTS };
+const BLANK_TEXTS: Texts = { wagesCents: '', withheldCents: '', rentCents: '', childCareCents: '', medicalCents: '', utilityCostsCents: '', liquidResourcesCents: '' };
+const BLANK: Answers = {
+  household: BLANK_HOUSEHOLD, filingStatus: null, texts: BLANK_TEXTS, otherIncome: null, disabilityBenefits: null, destituteFarmworker: null,
+  utilityKind: null, newYorkArea: null, consents: BLANK_CONSENTS,
+};
 
 const answersFor = (household: Household, consents: Consents): Answers => ({
   household: SAMPLE_HOUSEHOLD_ANSWERS,
@@ -79,8 +106,15 @@ const answersFor = (household: Household, consents: Consents): Answers => ({
     withheldCents: String(household.withheldCents / CENTS_PER_DOLLAR),
     rentCents: String(household.rentCents / CENTS_PER_DOLLAR),
     childCareCents: String(household.childCareCents / CENTS_PER_DOLLAR),
+    medicalCents: household.medicalCents ? String(household.medicalCents / CENTS_PER_DOLLAR) : '',
+    utilityCostsCents: household.utilityCostsCents ? String(household.utilityCostsCents / CENTS_PER_DOLLAR) : '',
+    liquidResourcesCents: String((household.liquidResourcesCents ?? 0) / CENTS_PER_DOLLAR),
   },
   otherIncome: household.otherIncome === true,
+  disabilityBenefits: household.disabilityBenefits === true,
+  destituteFarmworker: household.destituteFarmworker === true,
+  utilityKind: household.utilityKind ?? 'none',
+  newYorkArea: household.newYorkArea ?? null,
   consents,
 });
 
@@ -92,7 +126,7 @@ const AMOUNT_DECORATION = /[$,\s]/g;
 const WHOLE_DOLLARS = /^\d{1,7}$/;
 
 /** Whole dollars from $0 to the maximum, as cents, or null. A blank optional field reads as $0. */
-function readAmount(field: AmountKey, text: string) {
+export function readAmount(field: AmountKey, text: string) {
   const { maximumCents, optional } = AMOUNT_FIELDS[field];
   const digits = text.replace(AMOUNT_DECORATION, '');
   if (digits === '' && optional) return 0;
@@ -118,6 +152,12 @@ function problemsOn(question: Question, answers: Answers): Errors {
     .filter((field) => readAmount(field, answers.texts[field]) === null)
     .forEach((field) => { errors[field] = `Enter whole dollars from $0 to ${money(AMOUNT_FIELDS[field].maximumCents)}.`; });
   if (question === 'income' && answers.otherIncome === null) errors.otherIncome = 'Select whether anyone in the household had income other than wages.';
+  if (question === 'income' && answers.disabilityBenefits === null) errors.disabilityBenefits = 'Select whether anyone in the household gets disability benefits.';
+  if (question === 'income' && answers.destituteFarmworker === null) errors.destituteFarmworker = 'Select whether the household is a destitute migrant or seasonal farmworker household.';
+  if (question === 'expenses' && answers.utilityKind === null) errors.utilityKind = 'Select the utilities the household pays apart from rent or mortgage.';
+  if (question === 'expenses' && answers.household.jurisdiction === NEW_YORK && answers.utilityKind !== null && answers.utilityKind !== 'none' && answers.newYorkArea === null) {
+    errors.newYorkArea = 'Select where in New York the household lives.';
+  }
   if (question === 'income' && !errors.wagesCents && !errors.withheldCents) {
     if ((readAmount('withheldCents', answers.texts.withheldCents) ?? 0) > (readAmount('wagesCents', answers.texts.wagesCents) ?? 0)) {
       errors.withheldCents = 'Tax withheld cannot be more than the wages.';
@@ -146,6 +186,15 @@ function householdFrom(answers: Answers): Household | null {
     rentCents: amount('rentCents'),
     childCareCents: amount('childCareCents'),
     otherIncome: answers.otherIncome === true,
+    jurisdiction: answers.household.jurisdiction ?? '',
+    disabilityBenefits: answers.disabilityBenefits === true,
+    destituteFarmworker: answers.destituteFarmworker === true,
+    medicalCents: amount('medicalCents'),
+    utilityKind: answers.utilityKind ?? 'none',
+    // Where in New York matters only for New York's allowance; another jurisdiction keeps none.
+    newYorkArea: answers.household.jurisdiction === NEW_YORK ? answers.newYorkArea : null,
+    utilityCostsCents: amount('utilityCostsCents'),
+    liquidResourcesCents: amount('liquidResourcesCents'),
   };
 }
 
@@ -168,7 +217,10 @@ function referralFieldsFrom(answers: Answers): ReferralField[] {
     { field: 'Filing status', value: answers.filingStatus ? FILING_NAMES[answers.filingStatus] : '' },
     { field: `W-2 wages for ${TAX_YEAR}`, value: amount('wagesCents') },
     { field: 'Child care a month', value: amount('childCareCents') },
-    { field: 'Rent and utilities a month', value: amount('rentCents') },
+    { field: 'Rent or mortgage a month', value: amount('rentCents') },
+    { field: 'Utilities paid apart from rent', value: utilityKindWords(answers.utilityKind) },
+    { field: 'Gets disability benefits', value: OTHER_INCOME_WORDS[String(answers.disabilityBenefits)] },
+    ...(readAmount('medicalCents', answers.texts.medicalCents) ? [{ field: 'Medical costs a month', value: amount('medicalCents') }] : []),
   ];
 }
 
@@ -214,10 +266,14 @@ function saved(): Saved | null {
         filingStatus: answers.filingStatus ?? null,
         texts: { ...BLANK.texts, ...answers.texts },
         otherIncome: typeof answers.otherIncome === 'boolean' ? answers.otherIncome : null,
+        disabilityBenefits: typeof answers.disabilityBenefits === 'boolean' ? answers.disabilityBenefits : null,
+        destituteFarmworker: typeof answers.destituteFarmworker === 'boolean' ? answers.destituteFarmworker : null,
+        utilityKind: isUtilityKind(answers.utilityKind) ? answers.utilityKind : null,
+        newYorkArea: answers.newYorkArea ?? null,
         consents: restoredConsents(answers.consents),
       },
-      // Results saved before Part III asked about other income are worked out again once it is answered.
-      results: typeof raw?.results?.otherIncome === 'boolean' ? raw.results : null,
+      // Results saved before the intake asked about other income or the SNAP questions are worked out again once those are answered.
+      results: typeof raw?.results?.otherIncome === 'boolean' && raw.results.liquidResourcesCents !== undefined ? raw.results : null,
     };
   } catch {
     return null;
@@ -294,7 +350,7 @@ function ErrorSummary({ errors, fieldId, summaryRef }: { errors: Errors; fieldId
   );
 }
 
-function FieldError({ id, message }: { id: string; message?: string }) {
+export function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return <p id={id} className="usa-error-message screener-error-message"><span className="sr-only">Error: </span>{message}</p>;
 }
@@ -358,7 +414,7 @@ function Radios<T extends string | number>({ title, headingRef, hint, name, opti
 
 /** A dollar amount the volunteer types. The field keeps whatever was typed, so an error shows next to it. A question
  * the site adds for the benefits checks carries its tag. */
-function MoneyField({ id, field, text, error, onChange }: { id: string; field: AmountKey; text: string; error?: string; onChange: (text: string) => void }) {
+export function MoneyField({ id, field, text, error, onChange }: { id: string; field: AmountKey; text: string; error?: string; onChange: (text: string) => void }) {
   const { label, hint, testId, siteQuestion } = AMOUNT_FIELDS[field];
   return (
     <div className={`screener-field${error ? ' screener-group-error' : ''}`}>
@@ -385,21 +441,24 @@ function MoneyField({ id, field, text, error, onChange }: { id: string; field: A
   );
 }
 
-/** The quality review's words for Part III's other income answer, by its value. */
+/** The quality review's words for a yes or no answer, by its value. */
 const OTHER_INCOME_WORDS: Record<string, string> = { true: 'Yes, someone in the household', false: 'No', null: '' };
+const YES_NO_WORDS: Record<string, string> = { true: 'Yes', false: 'No', null: '' };
 
 /**
- * Part III's other income question, as yes or no. The intake asks only whether there was any: the screen does not add it
- * up, and each result says where it leaves the answer unknown.
+ * A yes or no question the site adds to the intake, such as Part III's other income question. The intake asks only
+ * whether there is any: the screen does not add other income up, and each result says where it leaves the answer unknown.
  */
-function OtherIncomeQuestion({ id, value, error, onChange }: { id: string; value: boolean | null; error?: string; onChange: (value: boolean) => void }) {
+export function YesNoQuestion({ id, legend, hint, value, error, onChange, testId }: {
+  id: string; legend: string; hint: ReactNode; value: boolean | null; error?: string; onChange: (value: boolean) => void; testId: string;
+}) {
   const described = [`${id}-hint`, error ? `${id}-error` : ''].filter(Boolean).join(' ');
   return (
     <div className={`screener-field screener-other-income${error ? ' screener-group-error' : ''}`}>
       <SiteQuestion />
       <fieldset className="usa-fieldset" aria-describedby={described}>
-        <legend className="usa-legend screener-label">Did anyone in the household have income other than wages in {TAX_YEAR}?</legend>
-        <p id={`${id}-hint`} className="usa-hint screener-hint">For example Social Security, SSI, unemployment, child support, self-employment, a pension or disability payments.</p>
+        <legend className="usa-legend screener-label">{legend}</legend>
+        <p id={`${id}-hint`} className="usa-hint screener-hint">{hint}</p>
         <FieldError id={`${id}-error`} message={error} />
         <div className="screener-radios">
           {([true, false] as const).map((option) => {
@@ -407,8 +466,8 @@ function OtherIncomeQuestion({ id, value, error, onChange }: { id: string; value
             return (
               <div className="usa-radio screener-radio" key={String(option)}>
                 <input
-                  className="usa-radio__input usa-radio__input--tile" type="radio" id={optionId} name="other-income"
-                  checked={value === option} onChange={() => { onChange(option); }} data-testid={`button-other-income-${option ? 'yes' : 'no'}`}
+                  className="usa-radio__input usa-radio__input--tile" type="radio" id={optionId} name={testId}
+                  checked={value === option} onChange={() => { onChange(option); }} data-testid={`button-${testId}-${option ? 'yes' : 'no'}`}
                 />
                 <label className="usa-radio__label" htmlFor={optionId}>{option ? 'Yes' : 'No'}</label>
               </div>
@@ -439,15 +498,25 @@ const MONEY_TIPS: Partial<Record<Question, { summary: string; body: ReactNode }>
     ),
   },
   expenses: {
-    summary: 'Why ask about rent?',
+    summary: 'Why ask about rent, utilities and bank accounts?',
     body: (
       <>
         <p>
-          Form 13614-C asks about child care but not rent. This site adds rent and utilities for the SNAP check, as a
-          partner site may add questions without changing the form. Rent and child care change only the SNAP estimate,
-          never the return.
+          Form 13614-C asks about child care but not rent. This site adds rent, utilities, medical costs, and cash and
+          bank accounts for the SNAP check, as a partner site may add questions without changing the form. They change
+          only the SNAP answers, never the return. Cash and bank accounts tell whether the household may get SNAP within
+          days of applying.
         </p>
-        <p>Source: <a href="https://www.irs.gov/pub/irs-pdf/p5838.pdf" target="_blank" rel="noreferrer">Publication 5838<span className="sr-only"> (opens in a new tab)</span></a>.</p>
+        <p>
+          SNAP deducts shelter costs over half of the household's income. Most agencies count utilities with a standard
+          allowance, set each October, in place of the bills, and the kind of utilities a household pays picks the
+          allowance. Medical costs count only for a member who is elderly or gets disability benefits.
+        </p>
+        <p>
+          Sources: <a href="https://www.irs.gov/pub/irs-pdf/p5838.pdf" target="_blank" rel="noreferrer">Publication 5838<span className="sr-only"> (opens in a new tab)</span></a>;{' '}
+          <a href="https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(d)(6)(iii)" target="_blank" rel="noreferrer">7 CFR 273.9(d)(6)(iii)<span className="sr-only"> (opens in a new tab)</span></a>;{' '}
+          <a href="https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(i)(1)" target="_blank" rel="noreferrer">7 CFR 273.2(i)(1)<span className="sr-only"> (opens in a new tab)</span></a>.
+        </p>
       </>
     ),
   },
@@ -505,7 +574,7 @@ export default function TaxCreditsAndBenefitsScreening() {
   // screen, so the first question never waits for it.
   useEffect(() => {
     const idle = window.requestIdleCallback ?? ((callback: () => void) => window.setTimeout(callback, 1));
-    const prefetch = () => { idle(() => { void loadResults(); }); };
+    const prefetch = () => { idle(() => { void loadResults(); void loadSnapQuestions(); }); };
     if (document.readyState === 'complete') prefetch();
     else window.addEventListener('load', prefetch, { once: true });
     return () => { window.removeEventListener('load', prefetch); };
@@ -666,15 +735,37 @@ export default function TaxCreditsAndBenefitsScreening() {
                 <div className="screener-group">
                   <fieldset className="usa-fieldset">
                     <legend className="usa-legend"><QuestionHeading headingRef={headingRef}>{question.title}</QuestionHeading></legend>
-                    <p className="usa-hint screener-hint">{question.id === 'income' ? `Whole dollars for all of ${TAX_YEAR}.` : 'Whole dollars a month.'}</p>
-                    {(FIELDS_ON[question.id] ?? []).map((field) => (
+                    <p className="usa-hint screener-hint">{question.id === 'income' ? `Whole dollars for all of ${TAX_YEAR}.` : 'Whole dollars a month, and the cash and bank accounts the household has today.'}</p>
+                    {(question.id === 'income' ? FIELDS_ON.income ?? [] : ['childCareCents', 'rentCents'] as AmountKey[]).map((field) => (
                       <MoneyField key={field} id={fieldId(field)} field={field} text={answers.texts[field]} error={errors[field]} onChange={(text) => { setText(field, text); }} />
                     ))}
                     {question.id === 'income' && (
-                      <OtherIncomeQuestion
-                        id={fieldId('otherIncome')} value={answers.otherIncome} error={errors.otherIncome}
-                        onChange={(otherIncome) => { setAnswers((current) => ({ ...current, otherIncome })); }}
-                      />
+                      <>
+                        <YesNoQuestion
+                          id={fieldId('otherIncome')} testId="other-income" value={answers.otherIncome} error={errors.otherIncome}
+                          legend={`Did anyone in the household have income other than wages in ${TAX_YEAR}?`}
+                          hint="For example Social Security, SSI, unemployment, child support, self-employment, a pension or disability payments."
+                          onChange={(otherIncome) => { setAnswers((current) => ({ ...current, otherIncome })); }}
+                        />
+                        <Suspense fallback={<p className="screener-loading" role="status">Loading the SNAP questions...</p>}>
+                          <SnapIncomeQuestions answers={answers} errors={errors} fieldId={fieldId} onChange={(change) => { setAnswers((current) => ({ ...current, ...change })); }} />
+                        </Suspense>
+                      </>
+                    )}
+                    {question.id === 'expenses' && (
+                      <>
+                        <Suspense fallback={<p className="screener-loading" role="status">Loading the SNAP questions...</p>}>
+                          <SnapCostQuestions
+                            answers={answers} errors={errors} fieldId={fieldId}
+                            onChange={(change) => { setAnswers((current) => ({ ...current, ...change })); }}
+                            onText={setText}
+                          />
+                        </Suspense>
+                        <MoneyField
+                          id={fieldId('liquidResourcesCents')} field="liquidResourcesCents" text={answers.texts.liquidResourcesCents} error={errors.liquidResourcesCents}
+                          onChange={(text) => { setText('liquidResourcesCents', text); }}
+                        />
+                      </>
                     )}
                   </fieldset>
                   <Tip summary={MONEY_TIPS[question.id]?.summary ?? ''}>{MONEY_TIPS[question.id]?.body}</Tip>
@@ -725,7 +816,8 @@ export default function TaxCreditsAndBenefitsScreening() {
               roster={householdInput(answers.household)}
               jurisdiction={answers.household.jurisdiction ?? ''}
               headingRef={headingRef}
-              isSample={(['filingStatus', 'children', 'withheldCents', 'rentCents', 'childCareCents', 'otherIncome'] as const).every((key) => results[key] === sample[key])}
+              isSample={(['filingStatus', 'children', 'withheldCents', 'rentCents', 'childCareCents', 'otherIncome', 'jurisdiction', 'disabilityBenefits', 'destituteFarmworker', 'utilityKind', 'liquidResourcesCents'] as const)
+                .every((key) => results[key] === sample[key]) && !results.medicalCents && !results.utilityCostsCents}
               consentToUse={useInEffect(answers.consents)}
               referral={referralInEffect(answers.consents, where !== null, coversOf(answers))}
               staleConsents={{
@@ -749,16 +841,16 @@ export default function TaxCreditsAndBenefitsScreening() {
           <ToolWalkthrough video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} />
           <ToolFacts
             facts={[
-              { term: 'Rules', detail: `Federal tax year ${TAX_YEAR}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}. Medicaid and CHIP income limits for the 50 States and DC, with the 2026 poverty guidelines. WIC income guidelines for July 2026 to June 2027. Federal LIHEAP limits for fiscal year 2027.` },
+              { term: 'Rules', detail: `Federal tax year ${TAX_YEAR}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}, with each jurisdiction's standard utility allowance where the shared rules hold it, and the 7-day expedited service tests. Medicaid and CHIP income limits for the 50 States and DC, with the 2026 poverty guidelines. WIC income guidelines for July 2026 to June 2027. Federal LIHEAP limits for fiscal year 2027.` },
               { term: 'Covers', detail: 'W-2 wages up to $100,000, the taxpayer, a spouse and up to 5 other people' },
               { term: 'Consents', detail: 'A consent to use for each benefits check and a consent to disclose for a referral, each signed with a PIN the taxpayer types' },
-              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, the amount of income other than wages, income taxes other than federal, SNAP standard utility allowances, Medicaid for people 65 or older, the WIC nutrition risk check, and LIHEAP limits a jurisdiction sets below the federal maximum' },
+              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, the amount of income other than wages, income taxes other than federal, SNAP utility allowances the shared rules do not hold yet, SNAP resource limits, Medicaid for people 65 or older, the WIC nutrition risk check, and LIHEAP limits a jurisdiction sets below the federal maximum' },
               { term: 'Your entries', detail: 'Stay in this browser tab. Nothing is sent, and no referral leaves the page.' },
             ]}
           />
           <h3>Use it at a tax site</h3>
           <ul>
-            <li>Ask the taxpayer to bring every Form W-2, the Social Security cards or ITIN letters for everyone on the return, and picture ID. Ask for the monthly rent, utilities and child care too.</li>
+            <li>Ask the taxpayer to bring every Form W-2, the Social Security cards or ITIN letters for everyone on the return, and picture ID. Ask for the monthly rent or mortgage, utilities, child care and medical costs too, and how much cash and money in bank accounts the household has today.</li>
             <li>Read each consent with the taxpayer. Each benefits check is its own choice, no box starts checked, and the taxpayer types their own PIN. Saying no changes nothing about the return.</li>
             <li>Every figure is an estimate. The IRS decides the refund, and the agency that runs each program decides SNAP, Medicaid, CHIP, WIC and LIHEAP.</li>
           </ul>
@@ -771,7 +863,7 @@ export default function TaxCreditsAndBenefitsScreening() {
           <ul>
             <li>The return follows Rev. Proc. 2025-32 and the Form 1040 tables for tax year {TAX_YEAR}. Each line links to its source under "How is this worked out?"</li>
             <li>The consent forms copy the mandatory statements in <a href="https://www.irs.gov/pub/irs-drop/rp-13-14.pdf">Rev. Proc. 2013-14</a> word for word.</li>
-            <li>Each SNAP line comes from the shared rules, with its rule and version. The same screen also runs the calculation code of my SNAP quality control review platform, copied without changes, as a second check, and the page says whether the two agree.</li>
+            <li>Each SNAP line comes from the shared rules, with its rule and version: the medical deduction for a member 60 or older or with disability benefits, the jurisdiction's standard utility allowance, and the three tests for SNAP within 7 days. The same screen also runs the calculation code of my SNAP quality control review platform, copied without changes, as a second check, and the page says whether the two agree.</li>
             <li>Who is in each SNAP and Medicaid household, each Medicaid and CHIP income test, each WIC group and income test, and the federal LIHEAP limits come from the shared rules, run by the rules repository's own engine, with the law behind each one.</li>
             <li>WIC counts a SNAP or Medicaid result toward its income test only when the taxpayer consented to that check too.</li>
             <li>Tests check the page's figures against answers worked by hand for 11 households.</li>
@@ -842,12 +934,17 @@ function QualityReview({ headingRef, answers, onChange }: { headingRef: RefObjec
   const rows: { key: string; value: string; screen: Question }[] = [
     ...householdSummary(answers.household).map((row) => ({ ...row, screen: 'household' as Question })),
     { key: 'Filing status', value: answers.filingStatus ? FILING_NAMES[answers.filingStatus] : '', screen: 'filing' },
-    ...(['wagesCents', 'withheldCents', 'childCareCents', 'rentCents'] as AmountKey[]).map((field) => ({
-      key: AMOUNT_FIELDS[field].summary,
-      value: money(readAmount(field, answers.texts[field]) ?? 0),
-      screen: (field === 'wagesCents' || field === 'withheldCents' ? 'income' : 'expenses') as Question,
-    })),
+    ...(['wagesCents', 'withheldCents'] as AmountKey[]).map((field) => ({ key: AMOUNT_FIELDS[field].summary, value: money(readAmount(field, answers.texts[field]) ?? 0), screen: 'income' as Question })),
     { key: 'Income other than wages', value: OTHER_INCOME_WORDS[String(answers.otherIncome)], screen: 'income' },
+    { key: 'Disability benefits', value: OTHER_INCOME_WORDS[String(answers.disabilityBenefits)], screen: 'income' },
+    { key: 'Destitute migrant or seasonal farmworker household', value: YES_NO_WORDS[String(answers.destituteFarmworker)], screen: 'income' },
+    ...(['childCareCents', 'rentCents'] as AmountKey[]).map((field) => ({ key: AMOUNT_FIELDS[field].summary, value: money(readAmount(field, answers.texts[field]) ?? 0), screen: 'expenses' as Question })),
+    // Medical costs and utility costs show only when the screen asked for them and they were given.
+    ...(answers.texts.medicalCents.trim() === '' ? [] : [{ key: AMOUNT_FIELDS.medicalCents.summary, value: money(readAmount('medicalCents', answers.texts.medicalCents) ?? 0), screen: 'expenses' as Question }]),
+    { key: 'Utilities paid apart from rent', value: utilityKindWords(answers.utilityKind), screen: 'expenses' },
+    ...(answers.household.jurisdiction === NEW_YORK && answers.newYorkArea ? [{ key: 'Where in New York', value: newYorkAreaWords(answers.newYorkArea), screen: 'expenses' as Question }] : []),
+    ...(answers.texts.utilityCostsCents.trim() === '' ? [] : [{ key: AMOUNT_FIELDS.utilityCostsCents.summary, value: money(readAmount('utilityCostsCents', answers.texts.utilityCostsCents) ?? 0), screen: 'expenses' as Question }]),
+    { key: AMOUNT_FIELDS.liquidResourcesCents.summary, value: money(readAmount('liquidResourcesCents', answers.texts.liquidResourcesCents) ?? 0), screen: 'expenses' },
     { key: 'Consent to use', value: use ? `Signed ${longDate(use.signedOn)} for ${usesSigned}` : answers.consents.use.signedOn ? 'The checked uses changed after signing. The taxpayer signs again before any benefits check' : 'Not signed, so no benefits checks', screen: 'consents' },
     { key: 'Consent to disclose', value: referral && where ? `Signed ${longDate(referral.signedOn)} for a referral to ${agencyFor(where)}` : answers.consents.disclose.signedOn ? 'The agency or the information in the referral changed after signing. The taxpayer signs again before any referral' : 'Not signed, so no referral', screen: 'consents' },
   ];

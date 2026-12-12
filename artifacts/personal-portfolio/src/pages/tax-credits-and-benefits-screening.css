@@ -230,3 +230,8 @@
   .screener-tip > summary { color: black; font-weight: 700; text-decoration: none; }
   .screener-tip > summary::before { display: none; }
 }
+/* The SNAP questions' longer lists of answers use plain USWDS radios, one line each, in place of tiles. */
+.screener.uswds-tool .screener-radio-compact .usa-radio__label { margin-top: .5rem; font-size: 1.0625rem; }
+.screener.uswds-tool .screener-allowance { margin-block: 1rem; }
+.screener.uswds-tool .screener-expedited { margin-block: 1rem; }
+.screener.uswds-tool .screener-expedited .screen-rule { display: block; margin-top: .25rem; color: var(--muted); font-size: var(--text-sm); }

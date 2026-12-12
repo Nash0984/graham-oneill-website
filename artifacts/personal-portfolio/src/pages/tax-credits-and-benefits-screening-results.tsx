@@ -8,7 +8,7 @@ import { Tip } from './tax-credits-and-benefits-screening';
 import { ReferralTable, USES, longDate, type ReferralField, type UseId } from './tax-credits-and-benefits-screening-consents';
 import { WhoCounts, inTaxpayerWords } from './tax-credits-and-benefits-screening-household';
 import type { HouseholdEvaluation, HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
-import { OTHER_INCOME_NOT_ADDED, snapHousehold } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
+import { OTHER_INCOME_NOT_ADDED, membersOf, snapHousehold } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
 import { SAMPLE_FAMILY, WAGE_CHOICES } from '@/tools/tax-credits-and-benefits-screening/sample-family.js';
 import {
   FILING_STATUSES,
@@ -20,6 +20,7 @@ import {
   type FilingStatus,
   type Household,
   type PayPoint,
+  type SnapScreen,
 } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
 
 /** How much of the income tax the Child Tax Credit pays off first, said once when it is all of it. */
@@ -134,6 +135,67 @@ function snapNextStep(eligible: boolean) {
     : 'The household can still apply with the SNAP agency where they live. The agency decides.';
 }
 
+/** The words for each test of expedited service, with the limits the rules set. */
+function expeditedTestWords(test: { id: string }, expedited: NonNullable<SnapScreen['expedited']>) {
+  const gross = money(expedited.grossIncomeLimitCents);
+  const cash = money(expedited.liquidResourcesLimitCents);
+  return {
+    i: `Monthly gross income under ${gross}, with ${cash} or less in cash and bank accounts`,
+    ii: `A destitute migrant or seasonal farmworker household, with ${cash} or less in cash and bank accounts`,
+    iii: 'Monthly gross income plus cash and bank accounts less than rent or mortgage plus utilities',
+  }[test.id] ?? '';
+}
+
+/**
+ * Expedited service: whether the household may get SNAP within the days rule snap.exp.issue-days gives, the test that
+ * passed, and each rule with the day it took its current form.
+ */
+function ExpeditedAnswer({ snap }: { snap: SnapScreen }) {
+  const { expedited } = snap;
+  if (!expedited) return null;
+  const passed = expedited.tests.filter((test) => test.passed);
+  return (
+    <div className={`usa-alert usa-alert--slim screener-expedited ${expedited.entitled ? 'usa-alert--success' : 'usa-alert--info'}`} data-testid="text-snap-expedited">
+      <div className="usa-alert__body">
+        {expedited.entitled ? (
+          <p className="usa-alert__text">
+            <strong>They may get SNAP within {expedited.issueDays} days</strong> of applying{snap.eligible ? '' : ', if the agency finds them eligible'}.
+            {' '}{passed.length === 1 ? 'Test passed' : 'Tests passed'}:{' '}
+            {passed.map((test, index) => (
+              <span key={test.id}>{index > 0 ? '; ' : ''}{expeditedTestWords(test, expedited)}{test.source && <> (<SourceLink source={test.source} />)</>}</span>
+            ))}.
+          </p>
+        ) : (
+          <p className="usa-alert__text">
+            No test for SNAP within {expedited.issueDays} days passed, so the agency decides on its usual schedule.
+          </p>
+        )}
+        <p className="usa-alert__text screen-rule">
+          Rule {expedited.rule.id}, in force from {longDate(expedited.rule.versionFrom)}. Rule {expedited.issueRule.id}, in force from {longDate(expedited.issueRule.versionFrom)}.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** Each test of expedited service with its answer and source, and the figures the tests read. */
+function ExpeditedDetail({ expedited }: { expedited: NonNullable<SnapScreen['expedited']> }) {
+  return (
+    <>
+      <h4 className="screener-tip-heading">SNAP within {expedited.issueDays} days</h4>
+      <ul className="usa-list" data-testid="list-snap-expedited-tests">
+        {expedited.tests.map((test) => (
+          <li key={test.id}>
+            {test.passed ? 'Passed' : 'Not passed'}: {expeditedTestWords(test, expedited)}
+            {test.source && <> (<SourceLink source={test.source} />)</>}
+          </li>
+        ))}
+      </ul>
+      <LinesTable caption={`Figures for SNAP within ${expedited.issueDays} days`} lines={expedited.lines} />
+    </>
+  );
+}
+
 /** The line under a benefits check that names the signed consent it rests on. */
 function ConsentBasis({ use, signedOn }: { use: UseId; signedOn: string }) {
   const name = USES.find((entry) => entry.id === use)?.name ?? '';
@@ -179,10 +241,14 @@ export default function Results({ household: input, who, roster, jurisdiction, h
 }) {
   const snapGroup = useMemo(() => (roster && who ? snapHousehold(roster, who) : null), [roster, who]);
   const household = useMemo(() => {
-    const withSnapSize = snapGroup ? { ...input, snapHouseholdSize: snapGroup.size } : input;
+    // The SNAP household's size and ages: the ages say whether a member is elderly for the medical deduction.
+    const snapMemberAges = snapGroup && roster && who
+      ? membersOf(roster, who).filter((member) => snapGroup.memberKeys.includes(member.key)).map((member) => member.age)
+      : undefined;
+    const withSnapSize = snapGroup ? { ...input, snapHouseholdSize: snapGroup.size, snapMemberAges } : input;
     checkHousehold(withSnapSize);
     return withSnapSize;
-  }, [input, snapGroup]);
+  }, [input, snapGroup, roster, who]);
   const tax = useMemo(() => taxReturn(household), [household]);
   const snap = useMemo(() => snapScreen(household), [household]);
   // Part III: someone in the household had income other than wages, which the return and the SNAP screen do not add.
@@ -319,6 +385,14 @@ export default function Results({ household: input, who, roster, jurisdiction, h
                 the amount would be lower, or none.
               </p>
             )}
+            <ExpeditedAnswer snap={snap} />
+            {snap.utilities.kind !== 'none' && !snap.utilities.published && (
+              <p data-testid="text-snap-utilities-unknown">
+                {jurisdiction
+                  ? `The screen cannot tell the standard utility allowance where they live, so it uses the ${money(snap.utilities.utilCents)} a month they pay. The agency uses its own allowance, which may change the amount.`
+                  : `Part I does not say where they live, so the screen cannot tell the standard utility allowance and uses the ${money(snap.utilities.utilCents)} a month they pay.`}
+              </p>
+            )}
             <p>{snapNextStep(snap.eligible)}</p>
             <Tip summary="How is this worked out?" testId="tip-snap">
               <p>
@@ -340,6 +414,7 @@ export default function Results({ household: input, who, roster, jurisdiction, h
                 </p>
               )}
               <LinesTable caption="Lines of the SNAP screen" lines={snap.lines} />
+              {snap.expedited && <ExpeditedDetail expedited={snap.expedited} />}
               <p data-testid="snap-cross-check">
                 {snap.crossCheck.agrees
                   ? 'Each line was worked two ways, from the shared benefit and tax rules and from the calculation code of my SNAP quality control review platform, and both give the same amount.'
