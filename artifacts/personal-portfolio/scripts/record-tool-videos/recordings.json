@@ -2,7 +2,7 @@
   "note": "Written by pnpm run videos:record. recordedFrom is the commit the video was recorded from.",
   "videos": {
     "tax-credits-and-benefits-screening": {
-      "recordedFrom": "ed523cd16adb90dd8b3a51fa213795f0fe9d49e5",
+      "recordedFrom": "cfb20e5f305ffe7b964dc96a0c7c2b6571c89ee2",
       "recordedOn": "2026-12-12",
       "files": {
         "artifacts/personal-portfolio/scripts/record-tool-videos/recording.mjs": "9cfa106f3088cf7bee9dabd366ad8402a5a3b1c07463b3416e26f8241ce0c606",
@@ -192,7 +192,7 @@
       }
     },
     "benefits-by-immigration-status": {
-      "recordedFrom": "ed523cd16adb90dd8b3a51fa213795f0fe9d49e5",
+      "recordedFrom": "cfb20e5f305ffe7b964dc96a0c7c2b6571c89ee2",
       "recordedOn": "2026-12-12",
       "files": {
         "artifacts/personal-portfolio/scripts/record-tool-videos/benefits-by-immigration-status.mjs": "883a427059241f78f52bbe1f074dc3f5e8c7b2b7b4ba5f7ccc8e555ae789ad83",
@@ -216,7 +216,7 @@
       }
     },
     "medical-exemption-form-checker": {
-      "recordedFrom": "ed523cd16adb90dd8b3a51fa213795f0fe9d49e5",
+      "recordedFrom": "cfb20e5f305ffe7b964dc96a0c7c2b6571c89ee2",
       "recordedOn": "2026-12-12",
       "files": {
         "artifacts/personal-portfolio/scripts/record-tool-videos/medical-exemption-form-checker.mjs": "99fd2f77bd9db9a07c377efb8e38ae389c7d6111afb657e97064889bcbfaa335",
@@ -236,7 +236,7 @@
       }
     },
     "plain-language-public-benefits-glossary": {
-      "recordedFrom": "ed523cd16adb90dd8b3a51fa213795f0fe9d49e5",
+      "recordedFrom": "cfb20e5f305ffe7b964dc96a0c7c2b6571c89ee2",
       "recordedOn": "2026-12-12",
       "files": {
         "artifacts/personal-portfolio/scripts/record-tool-videos/plain-language-public-benefits-glossary.mjs": "b03b09c37d5096f4df7bc07b07980eacd2a7941074bf67a41bf1f113ae865403",
