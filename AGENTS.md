@@ -41,6 +41,14 @@ These come from the 94 failed Cloudflare builds in December 2026 (43 failed a te
 - Say a build passed only after reading its real result: the check run on GitHub, or the deployment and its log through the Cloudflare API. A comment from a bot is not the result.
 - Before fixing a review finding on a branch you did not start, run `git fetch` and read the branch's newest commits. Another session may have fixed it already, and two sessions have fixed the same finding twice.
 
+## PR Check Findings
+
+- Read the SonarCloud findings for a pull request before deciding anything. Use the organization `nash0984` and project `Nash0984_graham-oneill-website`, with the environment's saved token. Never write the token into a file, commit or pull request.
+- Fix a finding on the pull request's own branch only after `git fetch` and reading that branch's newest commits, since another session may have fixed it.
+- Run `pnpm run lint`, `pnpm test` and `pnpm run build` after a fix, and read each exit code.
+- Security findings stay open until the owner decides. Optional or minor findings never start a push.
+- Merging a pull request stays the owner's decision.
+
 ## Maintain Memory Safely
 
 Use the topic-file and index rules in `.agents/memory/README.md`. Never record secrets, credentials, unnecessary personal or sensitive information, or conversation-local task identifiers. Source code, file names, and current configuration are discoverable from the project and do not need redundant long-term memory entries.
