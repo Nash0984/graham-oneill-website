@@ -11,7 +11,7 @@ import { APS_GUIDE, note, notePath, readingFor, type Reading } from '@/data/note
 import { META } from '@/data/site';
 import './tools.css';
 
-const POLICY_NAVIGATOR = 'https://tax-benefits-policy-system.onrender.com';
+const POLICY_NAVIGATOR = 'https://tax-benefits-policy-system.vercel.app';
 const QC_PLATFORM = 'https://qc.appliedpolicysystems.com';
 const PARTNER_REPORTING = 'https://cpvp.appliedpolicysystems.com';
 

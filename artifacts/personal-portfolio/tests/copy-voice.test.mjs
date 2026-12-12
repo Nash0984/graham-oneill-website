@@ -192,8 +192,9 @@ test('Tools lists the Tax and Benefits Policy Navigator at its public address an
   // Nov 30, 2026: Graham added his live policy system to Tools. It opens on its own free host.
   // Dec 5, 2026: Graham renamed it from the Living Policy Manual to the Tax and Benefits Policy System.
   // Dec 6, 2026: renamed again, to the Tax and Benefits Policy Navigator. Its hosted address keeps the older name.
+  // Dec 12, 2026: Graham moved its hosting from Render to Vercel.
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
-  assert.match(tools, /const POLICY_NAVIGATOR = 'https:\/\/tax-benefits-policy-system\.onrender\.com';/);
+  assert.match(tools, /const POLICY_NAVIGATOR = 'https:\/\/tax-benefits-policy-system\.vercel\.app';/);
   assert.match(tools, /name: 'Tax and Benefits Policy Navigator',/);
   assert.match(tools, /action: 'Open the policy navigator',/);
   assert.match(tools, /testId: 'link-tool-policy-navigator-run'/);
