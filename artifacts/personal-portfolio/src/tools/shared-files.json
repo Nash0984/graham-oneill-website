@@ -7,7 +7,7 @@
     }
   },
   "files": {
-    "README.md": "2fd3ff4f8aee01dc9e4e082a5419f381f19a68d07e2ddd4673c87c4e73aafbf3",
+    "README.md": "1634e563862c4bad5aa9713d3364580e2758c1a82e7176c913885956e2631ef4",
     "benefit-and-tax-rules/medicaid-and-chip-rules.json": "921636002e0cc704f44df855dafa9e6c854f8955fe698feb4ff049ef7e404c7a",
     "benefit-and-tax-rules/release.json": "87b37f0da16f00477fadce187e5ab7ecb99417c22a68512be665140c6960aae2",
     "benefit-and-tax-rules/rule-book.d.ts": "4b5eb068f18a583b0f2352683d576f32f9827accd3c0af218b72200a047780d8",
@@ -26,7 +26,13 @@
     "benefits-by-immigration-status/sample-work-permit.webp": "c5f78c0403956ca3a9d274ac687f8245cdec8c336930aad5f475a54586518234",
     "medical-exemption-form-checker/form-checker.ts": "b8475a7d37b059ed4c8c2965987ec1f5665d40a78da44aea2726c33502c2c5b4",
     "medical-exemption-form-checker/form-checks.json": "6a6aa55adb16372e175f078c6a00bf4aee8f0962d8047f18a9e1944dd6dd1f8c",
+    "medical-exemption-form-checker/form-reader-files.ts": "2c317a1fd79e69b9c4663fce0d0abc6b0f97f30287e86b36bee6aa5732fad298",
+    "medical-exemption-form-checker/form-reading-terms.json": "d73a4222ec127ed644b53bdc7361f12b493f65c2144f790bd362aa257e0ebaf5",
+    "medical-exemption-form-checker/form-reading.ts": "6cab8bf052e401ba78c2dd7bf2c94a396e85a78478b9675fc93dfb8dba1a3902",
     "medical-exemption-form-checker/offline-page.ts": "e5b2ab08192da3d395debfde2a8c8d0ba5636e44b402eb509db73155b94fa2c7",
+    "medical-exemption-form-checker/read-form-file.ts": "b7f276056262ef7933eabd9750374d7270a8ea1924feac8d346a40a2561143b7",
+    "medical-exemption-form-checker/shared-rules.json": "4338f383249556c4fbeb58fa393b111d01b12f26d484eaf5efeab15bed0c91c7",
+    "medical-exemption-form-checker/shared-rules.ts": "3bc8f3c808a0112b2b9ea212b789c88837e45e9c2df555e73b779951682880d1",
     "plain-language-public-benefits-glossary/glossary.ts": "5ee9e63d9338d02bb4fc7fa7f643aeaf92735597e2196a2be0f6da6a18c52481",
     "plain-language-public-benefits-glossary/lint_engine.js": "ab8d5f258dc23c4bcde577f1445ab2b1177da2a075df02fff9f556724be14965",
     "plain-language-public-benefits-glossary/schema-extensions/organization-functions.json": "0961092dc741fdc76ca9f2a2e8c02e5f11357101d9d5de23baa5bdb976ff7655",

@@ -49,7 +49,7 @@ export const META = {
   medicalExemptionFormChecker: {
     title: 'Medical exemption form checker',
     description:
-      'See whether a person needs a SNAP or Medicaid medical exemption form, check a form against the federal work rules, and print a model form or short letter.',
+      'See if a person needs a SNAP or Medicaid medical exemption form, check a form or a photo of it against the federal work rules, and print a model form or letter.',
   },
   plainLanguagePublicBenefitsGlossary: {
     title: 'Plain language benefits glossary',

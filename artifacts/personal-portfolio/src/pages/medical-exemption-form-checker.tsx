@@ -34,6 +34,9 @@ import {
   type SourceKey,
   type Verdict,
 } from '@/tools/medical-exemption-form-checker/form-checker.ts';
+import { rulesForCheck } from '@/tools/medical-exemption-form-checker/shared-rules.ts';
+import type { Proposal } from '@/tools/medical-exemption-form-checker/form-reading.ts';
+import { ProposalNote, ReadFormScreen, type Proposals } from './medical-exemption-form-checker-read-form';
 
 // The checker is a GOV.UK question flow: a start screen, one question per screen, the answer, and the model form.
 // Each screen has its own address (?step=), so the browser's Back button works. A question screen shows the
@@ -49,7 +52,9 @@ const PROGRAM_STEP = 'program';
 // Two more ways in, apart from the checks: a list of ways to skip the form, and a short letter to print.
 const NEED = 'need';
 const LETTER_STEP = 'letter';
-const ALL_STEPS = [PROGRAM_STEP, ...CHECKS.map((check) => check.id), REVIEW, MODEL, NEED, LETTER_STEP];
+// After the program, an optional screen reads the form from a file or photo and picks a first answer to each question.
+const READ_STEP = 'read-form';
+const ALL_STEPS = [PROGRAM_STEP, READ_STEP, ...CHECKS.map((check) => check.id), REVIEW, MODEL, NEED, LETTER_STEP];
 const AUDIENCE_STEPS: Record<string, string> = { check: PROGRAM_STEP, [MODEL]: MODEL, [NEED]: NEED, [LETTER_STEP]: LETTER_STEP };
 // Answers describe the wording of a form, not a person. They stay in this browser tab so a reload keeps them,
 // and they clear when the tab closes. Nothing is sent.
@@ -63,6 +68,8 @@ const STATUS_MEANINGS: Record<Verdict, string> = {
 };
 
 type Answers = Record<string, string[]>;
+const ISO_DATE_LENGTH = 'YYYY-MM-DD'.length;
+const todayIso = () => new Date().toISOString().slice(0, ISO_DATE_LENGTH);
 
 const stepHref = (step: string) => (step === START ? '?' : `?step=${step}`);
 const readStep = () => {
@@ -162,6 +169,14 @@ function BackLink({ to, onBack }: { to: string; onBack: () => void }) {
   );
 }
 
+/** The shared rule record, or records, behind a check, with the date the version in force took effect. */
+function SharedRuleLine({ check }: { check: Check }) {
+  const records = rulesForCheck(check.id, todayIso());
+  if (records.length === 0) return null;
+  const named = records.map(({ rule, version }) => `${rule.title}${version ? `, in force since ${longDate(version.effective.from)}` : ''}`);
+  return <p className="checker-rule-record" data-testid={`text-shared-rule-${check.id}`}>Shared rule: {named.join('; ')}.</p>;
+}
+
 /** A closed tip beside the part it explains: the rule in plain words, in its own words, and its source. */
 function RuleTip({ check }: { check: Check }) {
   if (!check.rule) return null;
@@ -174,6 +189,7 @@ function RuleTip({ check }: { check: Check }) {
         <p>{check.plain}</p>
         <p className="checker-quote">From the {PROGRAMS[check.programs[0]].name} rule: {check.rule}</p>
         <p className="checker-cite"><SourceLink source={ruleCitation(check)} /></p>
+        <SharedRuleLine check={check} />
         {check.ruling && ruling ? (
           <>
             <p>{check.ruling.text}</p>
@@ -207,9 +223,10 @@ function programLines(checks: Check[], findings: (Finding | null)[]): string[] {
   });
 }
 
-function Question({ check, picked, error, headingRef, onPick, onContinue }: {
+function Question({ check, picked, proposal, error, headingRef, onPick, onContinue }: {
   check: Check;
   picked: string[];
+  proposal?: Proposal;
   error: string | null;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
   onPick: (picked: string[]) => void;
@@ -249,6 +266,7 @@ function Question({ check, picked, error, headingRef, onPick, onContinue }: {
             <h1 ref={headingRef} tabIndex={-1} data-testid="text-question">{check.ask.question}</h1>
           </legend>
           <p className="usa-hint checker-hint" id={`${id}-hint`}>{check.ask.hint}</p>
+          <ProposalNote check={check} proposal={proposal} />
           <RuleTip check={check} />
           {error && <p className="usa-error-message checker-error-message" id={`${id}-error`}><span className="sr-only">Error: </span>{error}</p>}
           <div className="checker-options">
@@ -284,6 +302,9 @@ export default function MedicalExemptionFormChecker() {
   const [error, setError] = useState<string | null>(null);
   const [backToReview, setBackToReview] = useState(false);
   const [entering, setEntering] = useState(false);
+  // What the form reader picked for each question. It stays in memory for this visit and is never stored, since a
+  // filled-in form can hold health details; an answer counts only once the person confirms it with Continue.
+  const [proposals, setProposals] = useState<Proposals>({});
   const headingRef = useRef<HTMLHeadingElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
@@ -294,7 +315,7 @@ export default function MedicalExemptionFormChecker() {
 
   const program = (answers[PROGRAM_STEP] ?? [])[0] ?? '';
   const checks = checksFor(program);
-  const flow = [PROGRAM_STEP, ...checks.map((entry) => entry.id), REVIEW];
+  const flow = [PROGRAM_STEP, READ_STEP, ...checks.map((entry) => entry.id), REVIEW];
   const check = step === PROGRAM_STEP ? PROGRAM_QUESTION : CHECKS.find((entry) => entry.id === step);
   const findings = checks.map((entry) => evaluate(entry, answers[entry.id] ?? []));
   const answer = headline(findings, checks.length);
@@ -360,23 +381,27 @@ export default function MedicalExemptionFormChecker() {
       if (event.defaultPrevented || !anchor || !pageRef.current?.contains(anchor) || !href?.startsWith('?') || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       const next = new URLSearchParams(href.slice(1)).get('step') ?? START;
-      if (next === PROGRAM_STEP && readStep() !== PROGRAM_STEP) { setAnswers({}); setBackToReview(false); }
+      if (next === PROGRAM_STEP && readStep() !== PROGRAM_STEP) { setAnswers({}); setProposals({}); setBackToReview(false); }
       go(next);
     };
     document.addEventListener('click', follow);
     return () => { document.removeEventListener('click', follow); };
   });
 
+  const pickedFor = (entry: Check) => answers[entry.id] ?? proposals[entry.id]?.answers ?? [];
   const onContinue = () => {
     if (!check) return;
-    if (!evaluate(check, answers[check.id] ?? [])) {
+    const picked = pickedFor(check);
+    if (!evaluate(check, picked)) {
       setError(check.id === PROGRAM_STEP ? 'Select the rule to check the form against' : check.ask.type === 'checkbox' ? 'Select each kind of signer the form names, or select Not sure' : 'Select the answer that matches the form, or select Not sure');
       return;
     }
+    setAnswers((current) => ({ ...current, [check.id]: picked }));
     const next = backToReview ? REVIEW : flow[flow.indexOf(check.id) + 1];
     if (next === REVIEW) setBackToReview(false);
     go(next);
   };
+  const firstCheck = flow[flow.indexOf(READ_STEP) + 1];
   const change = (checkId: string) => { setBackToReview(true); go(checkId); };
   const previous = flow.indexOf(step) > 0 ? flow[flow.indexOf(step) - 1] : START;
   const screenClass = `checker-screen${entering ? ' is-entering' : ''}`;
@@ -389,11 +414,29 @@ export default function MedicalExemptionFormChecker() {
         <StepIndicator step={step} checks={checks} />
         <Question
           check={check}
-          picked={answers[check.id] ?? []}
+          picked={pickedFor(check)}
+          proposal={proposals[check.id]}
           error={error}
           headingRef={headingRef}
           onPick={(picked) => { setError(null); setAnswers((current) => ({ ...current, [check.id]: picked })); }}
           onContinue={onContinue}
+        />
+      </div>
+    );
+  } else if (step === READ_STEP) {
+    screen = (
+      <div className={screenClass} key={READ_STEP}>
+        <BackLink to={PROGRAM_STEP} onBack={() => { goBack(PROGRAM_STEP); }} />
+        <ReadFormScreen
+          checks={checks}
+          headingRef={headingRef}
+          onRead={(found) => {
+            // A new read replaces earlier answers, so each pick is shown for the person to confirm again.
+            setAnswers((current) => ({ [PROGRAM_STEP]: current[PROGRAM_STEP] ?? [] }));
+            setProposals(found);
+            go(firstCheck);
+          }}
+          onSkip={() => { setProposals({}); go(firstCheck); }}
         />
       </div>
     );
@@ -655,7 +698,7 @@ export default function MedicalExemptionFormChecker() {
           <a href={stepHref(LETTER_STEP)}>Make a short letter</a>
           <a href={stepHref(MODEL)}>Get a blank model form</a>
         </p>
-        <p className="checker-private">Nothing you type is sent.</p>
+        <p className="checker-private">You can have it read the form from a file or photo. Nothing you type or upload is sent.</p>
         <p className="checker-byline">Built from the rules' own text, read on their official pages on {longDate(CHECKED_ON)}.</p>
         <section className="checker-questions" aria-labelledby="questions-title">
           <h2 id="questions-title">Common questions</h2>
@@ -709,6 +752,7 @@ export default function MedicalExemptionFormChecker() {
           <ul>
             <li>Ask the worker first. SNAP needs no statement when it is clear the person cannot work, and for Medicaid the State checks its own records first.</li>
             <li>Check the form the person was given, then print the review to show where it asks for more than the rule.</li>
+            <li>Have the checker read the form from a PDF or a phone photo. It picks a first answer to each question and shows the line it read, and you confirm each one. Use a blank form when you have one.</li>
             <li>Print the model form for a doctor, nurse, social worker or anyone else the rule lists to fill in. It covers SNAP and Medicaid. The agency decides which forms it takes.</li>
             <li>At an outreach table with no internet, use the <a href={OFFLINE_URL} download>one-file copy</a>. It holds every question, the rule's words and the model form.</li>
           </ul>
@@ -739,6 +783,12 @@ export default function MedicalExemptionFormChecker() {
               it (<SourceLink source={SOURCES.frailCategories} />).
             </li>
             <li>Your answers stay in this browser tab, so a reload keeps them. They clear when you close the tab. Nothing you type is sent.</li>
+            <li>
+              A form you have it read stays in this browser too. PDF text is read with pdf.js, and a photo or scanned
+              page with Tesseract, both running here and loaded from this site. The checker's text reader looks for the
+              words each part of the rule is about, such as the signers the SNAP rule lists, and picks an answer only
+              when it finds them. A part it finds nothing for is left for you to answer. What it read is not stored.
+            </li>
             <li>Tests check that every link goes to an official page and that the model form prints on one Letter page.</li>
           </ul>
           <details>
