@@ -202,6 +202,8 @@ test('web addresses are found by host, and only government hosts and listed Stat
     ['SNAP: Renew at dhs.pa.gov@evil.example/login by Jan 15.', 'evil.example'],
     ['SNAP: Renew at https://dhs.p\u0430.gov/renew by Jan 15.', 'dhs.xn--p-8sb.gov'],
     ['SNAP: Renew at fake-benefits.com:8080/renew by Jan 15.', 'fake-benefits.com'],
+    ['SNAP: Renew at fake-benefits.com\\renew by Jan 15.', 'fake-benefits.com'],
+    ['SNAP: Renew at fake.com\\@dhs.pa.gov by Jan 15.', 'fake.com'],
   ].forEach(([text, host]) => {
     const report = hidden(text);
     assert.deepEqual(report.unofficialWebsites, [host], text);

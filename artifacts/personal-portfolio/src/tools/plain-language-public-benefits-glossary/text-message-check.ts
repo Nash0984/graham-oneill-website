@@ -80,10 +80,11 @@ const SHOWN_CHARACTERS: Record<string, string> = { '\u00a0': 'a no-break space',
 // into two; "dhs.pa.gov" does not split, since no space follows the dots.
 // Try it: https://regex101.com/?regex=%28%3F%3C%3D%5B.%21%3F%5D%29%5Cs%2B%7C%5Cn%2B&testString=Renew%20now.%20Never%20send%20your%20PIN.&flavor=javascript
 const SENTENCE_BREAK = /(?<=[.!?])\s+|\n+/;
-// The host part of a word, the letters before any / ? or #: "dhs.pa.gov/snap" gives "dhs.pa.gov"; "Renew" has
-// no dot, so the host test below rejects it.
-// Try it: https://regex101.com/?regex=%5B%2F%3F%23%5D&testString=dhs.pa.gov%2Fsnap&flavor=javascript
-const PATH_START = /[/?#]/;
+// The host part of a word, the letters before any / \ ? or #. A browser reads a backslash in a web address as a
+// slash, so "fake-benefits.com\renew" gives "fake-benefits.com", as "dhs.pa.gov/snap" gives "dhs.pa.gov"; "Renew"
+// has no dot, so the host test below rejects it.
+// Try it: https://regex101.com/?regex=%5B%2F%5C%5C%3F%23%5D&testString=dhs.pa.gov%2Fsnap%0Afake-benefits.com%5Crenew&flavor=javascript
+const PATH_START = /[/\\?#]/;
 // A host name: letters, digits, dots and hyphens only. "www.dhs.pa.gov" matches; "mail@agency.gov" does not.
 // Try it: https://regex101.com/?regex=%5E%5Ba-z0-9.-%5D%2B%24&testString=www.dhs.pa.gov%0Amail%40agency.gov&flavor=javascript&flags=i
 const HOST_CHARACTERS = /^[a-z0-9.-]+$/i;
