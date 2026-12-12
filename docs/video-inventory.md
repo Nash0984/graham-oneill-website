@@ -14,7 +14,7 @@ Shown on each tool's own page through `ToolWalkthrough` (`src/components/tool-pa
 
 | Video | Person and task | Seconds | Size |
 | --- | --- | --- | --- |
-| `tax-credits-and-benefits-screening` | A tax site volunteer screens a single parent of two for tax credits, SNAP, Medicaid, CHIP, WIC and LIHEAP | 177 | 2977 KB |
+| `tax-credits-and-benefits-screening` | A tax site volunteer screens a single parent of two for tax credits, SNAP, Medicaid, CHIP, WIC and LIHEAP | 177 | 3073 KB |
 | `benefits-by-immigration-status` | A benefits navigator checks a green card holder in Pennsylvania | 63 | 1178 KB |
 | `medical-exemption-form-checker` | A clinic checks a medical exemption form against the SNAP and Medicaid rules | 141 | 2546 KB |
 | `plain-language-public-benefits-glossary` | An agency writer in Pennsylvania makes a SNAP notice plainer | 73 | 1671 KB |

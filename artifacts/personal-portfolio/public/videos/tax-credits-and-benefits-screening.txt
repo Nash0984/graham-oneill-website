@@ -1,24 +1,26 @@
-A tax site volunteer helps a single parent of two. How much can the family get back at tax time, and which benefits can they get too?
+A tax site volunteer helps a single parent of two. What can they get back, and which benefits too?
 
 The volunteer starts on the Tools page.
 
 What the taxpayer brings to the visit.
 
-Part I: the family lives in Pennsylvania, whose limits the benefits checks use.
+Part I: the family lives in Pennsylvania, whose limits the checks use.
 
 The parent is 34, with a Social Security number.
 
 Part II: not married on December 31.
 
-The gray panel is for certified volunteers: the parent pays over half the home's cost.
+Gray panels are for certified volunteers: the parent pays over half the home's cost.
 
-Two children live with the parent all year: a 4-year-old, with a Social Security number.
+Two children live there all year: a 4-year-old with a Social Security number.
 
 And a 7-year-old, with a Social Security number.
 
 The volunteer settles the filing status: head of household is open.
 
-Wages and federal tax withheld, from the parent's W-2.
+Part III: wages and federal tax withheld, from the parent's W-2.
+
+No other income in the home, such as Social Security.
 
 Child care each month.
 
@@ -26,11 +28,11 @@ Rent and utilities, a question the site adds for the benefits checks.
 
 Two separate consent forms, with the wording federal rules require.
 
-No box starts checked. The parent agrees to each benefits check on its own.
+No box starts checked: the parent agrees to each check on its own.
 
-The parent signs the consent to use by typing their own PIN, dated today.
+The parent signs the consent to use with their own PIN, dated today.
 
-The consent to disclose lists every field a referral to the Pennsylvania agency would carry.
+The consent to disclose lists each field a referral to Pennsylvania would carry.
 
 The parent agrees to the referral and signs it with a PIN too.
 
