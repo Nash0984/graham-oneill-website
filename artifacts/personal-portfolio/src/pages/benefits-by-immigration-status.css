@@ -246,6 +246,11 @@
 .status-page.uswds-tool .usa-step-indicator__segment-label { color: var(--muted); font-size: .95rem; }
 .status-page.uswds-tool .usa-step-indicator__segment--current .usa-step-indicator__segment-label { color: var(--text); font-weight: 700; }
 .status-page.uswds-tool .usa-alert__heading { font-family: var(--sans); font-size: var(--text-lg); font-weight: 700; margin-block: 0 .25rem; }
+/* Links beside the Continue button and the "Why?" button keep their spacing, 44px height and icon gap. */
+.status-page.uswds-tool .status-aside { margin: 1.5rem 0 0; font-size: 1rem; }
+.status-page.uswds-tool .status-aside a, .status-page.uswds-tool .status-text-action { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); text-decoration: underline; text-underline-offset: .15em; }
+.status-page.uswds-tool .status-aside a:hover, .status-page.uswds-tool .status-text-action:hover { text-decoration-thickness: 2px; }
+.status-page.uswds-tool .status-tip-button { display: inline-flex; align-items: center; gap: .5rem; text-align: left; }
 .status-page.uswds-tool .usa-alert .usa-list--unstyled { list-style: none; margin: 0; padding: 0; }
 .status-page.uswds-tool .usa-alert .usa-link { font-weight: 700; }
 .status-page.uswds-tool .usa-step-indicator, .status-page.uswds-tool .usa-step-indicator__header, .status-page.uswds-tool .usa-step-indicator__segments { background: transparent; }
