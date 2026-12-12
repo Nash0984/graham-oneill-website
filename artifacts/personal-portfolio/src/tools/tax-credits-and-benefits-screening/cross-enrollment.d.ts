@@ -19,6 +19,8 @@ export interface CrossEnrollmentRow {
 export interface CrossEnrollment {
   rows: CrossEnrollmentRow[];
   checked: number;
+  /** Programs the consent to use names, whether or not their check could run. */
+  consented: number;
   likely: number;
   cantTell: number;
   links: { id: CrossEnrollmentId; program: string; words: string; source: LinkSource }[];
@@ -34,4 +36,4 @@ export function crossEnrollment(visit: {
   snap: { likely: boolean; benefitCents: number; otherIncome: boolean; expeditedDays: number | null; memberKeys: string[] };
   referralAgency: string | null;
 }): CrossEnrollment;
-export function summaryLead(summary: { checked: number; likely: number; cantTell: number }, total?: number): string;
+export function summaryLead(summary: { checked: number; consented: number; likely: number; cantTell: number }, total?: number): string;

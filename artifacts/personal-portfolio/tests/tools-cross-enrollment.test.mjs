@@ -87,3 +87,14 @@ test('outside Pennsylvania, TANF is not checked, and the lead does not count it 
   assert.equal(summary.cantTell, 0);
   assert.equal(summaryLead(summary), 'One intake checked 6 of 7 benefits programs: the family may qualify for 6.');
 });
+
+test('a consent signed only for checks that cannot run says so, and never says no consent was signed', () => {
+  const onlyWic = Object.fromEntries(PROGRAMS.map(({ id }) => [id, id === 'wic']));
+  const summary = crossEnrollment(visit({ jurisdiction: '', uses: onlyWic }));
+  assert.equal(row(summary, 'wic').outcome, 'needs_place');
+  assert.equal(summary.checked, 0);
+  assert.equal(summary.consented, 1);
+  assert.equal(summaryLead(summary), 'The taxpayer signed a consent to use, but none of those checks can run yet. Each row says why.');
+  const onlyTanf = crossEnrollment(visit({ jurisdiction: 'OH', county: '', uses: Object.fromEntries(PROGRAMS.map(({ id }) => [id, id === 'tanf'])) }));
+  assert.equal(summaryLead(onlyTanf), 'The taxpayer signed a consent to use, but none of those checks can run yet. Each row says why.');
+});

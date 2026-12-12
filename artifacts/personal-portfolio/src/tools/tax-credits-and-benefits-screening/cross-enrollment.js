@@ -177,6 +177,7 @@ export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, 
   return {
     rows,
     checked,
+    consented: rows.filter((row) => row.outcome !== 'not_consented').length,
     likely: count('likely'),
     cantTell: count('cant_tell'),
     links: rows.filter((row) => row.opensFrom !== null).map((row) => ({ id: row.id, program: row.program, words: row.opensFrom, source: LINK_SOURCES[row.id] })),
@@ -184,8 +185,9 @@ export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, 
 }
 
 /** The line over the summary: how many programs the one visit checked and how many the family may get. */
-export function summaryLead({ checked, likely, cantTell }, total = PROGRAMS.length) {
-  if (checked === 0) return `The intake can check ${total} benefits programs, but the taxpayer signed no consent to use, so none was checked.`;
+export function summaryLead({ checked, consented, likely, cantTell }, total = PROGRAMS.length) {
+  if (consented === 0) return `The intake can check ${total} benefits programs, but the taxpayer signed no consent to use, so none was checked.`;
+  if (checked === 0) return 'The taxpayer signed a consent to use, but none of those checks can run yet. Each row says why.';
   const may = likely === 0 ? 'none looks likely' : `the family may qualify for ${likely}`;
   const unsure = cantTell > 0 ? `, and the screen can't tell yet for ${cantTell}` : '';
   return `One intake checked ${checked} of ${total} benefits ${plural(total, 'program', 'programs')}: ${may}${unsure}.`;
