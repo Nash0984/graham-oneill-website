@@ -13,7 +13,7 @@ import RULES from '../benefit-and-tax-rules/rules.json' with { type: 'json' };
 import MEDICAID_AND_CHIP_RULES from '../benefit-and-tax-rules/medicaid-and-chip-rules.json' with { type: 'json' };
 import WIC_AND_LIHEAP_RULES from '../benefit-and-tax-rules/wic-and-liheap-rules.json' with { type: 'json' };
 import { RuleBook } from '../benefit-and-tax-rules/rule-book.js';
-import { BENEFIT_RULES_DAY, OTHER_INCOME_NOT_ADDED, isTaxUnitAdult, membersOf } from './households-by-program.js';
+import { BENEFIT_RULES_DAY, homeOf } from './households-by-program.js';
 import { JURISDICTIONS } from './jurisdictions.js';
 
 const BOOK = new RuleBook([...RULES, ...MEDICAID_AND_CHIP_RULES, ...WIC_AND_LIHEAP_RULES]);
@@ -32,20 +32,6 @@ const line = (label, cents, id) => { const explained = explain(id); return { lab
 
 /** What the place adds to every rule's facts: the Alaska and Hawaii poverty guidelines differ. */
 const placeFacts = (code) => ({ lives_in_alaska: code === 'AK', lives_in_hawaii: code === 'HI' });
-
-/**
- * Everyone in the home, the people whose own income the intake does not ask (not the taxpayer, a spouse or a dependent
- * the return claims), and why the home's income is not known, or null when wages are all of it.
- */
-function homeOf(input, evaluation, group) {
-  const home = membersOf(input, evaluation).filter((member) => member.livesHere);
-  const unasked = home.filter((member) => !isTaxUnitAdult(member) && !member.claimedByFiler);
-  const why = [
-    unasked.length > 0 ? `The ${group} includes ${unasked.map((other) => other.label).join(' and ')}, whose income this screen does not ask.` : '',
-    input.otherIncome === true ? OTHER_INCOME_NOT_ADDED : '',
-  ].filter(Boolean).join(' ');
-  return { home, incomeNotKnown: why || null };
-}
 
 /** The facts wic.category reads for one person. Ages are on December 31, in whole years. */
 const categoryFacts = (member) => ({
