@@ -849,7 +849,10 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
     assert.ok(await page.getByTestId('tip-snap').locator('a[href^="https://www.usda.gov/"]').count() > 0, 'the SNAP lines link to the USDA memo');
     await openTip('tip-refund');
     await page.getByTestId('tip-refund').getByRole('img', { name: /Tax credits and a year of SNAP from \$0 to \$100,000 of pay/ }).waitFor();
-    assert.ok(await page.getByTestId('tip-refund').locator('a[href^="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"]').count() > 0, 'the return lines link to Rev. Proc. 2025-32');
+    // The return's lines read the shared rules, which cite Rev. Proc. 2025-32 as printed in Internal Revenue Bulletin 2025-45.
+    assert.ok(await page.getByTestId('tip-refund').locator('a[href^="https://www.irs.gov/irb/2025-45_IRB"]').count() > 0, 'the return lines link to Rev. Proc. 2025-32');
+    await page.getByTestId('tip-refund').getByText('Rule federal.income-tax.regular-tax, in force from January 1, 2026').waitFor();
+    await page.getByTestId('tax-cross-check').filter({ hasText: 'both give the same amount' }).waitFor();
     await openTip('tip-refund-benefits');
     assert.ok(await page.getByTestId('tip-refund-benefits').locator('a').count() > 0, 'the refund rule links its source');
     await openTip('tip-consent');
