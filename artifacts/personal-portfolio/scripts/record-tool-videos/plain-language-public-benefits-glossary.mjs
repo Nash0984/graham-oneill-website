@@ -1,5 +1,6 @@
 // Plain language benefits glossary: one agency writer's story, from the Tools page to a hearing notice checked and made
-// plainer before it goes out, opened by a title card and closed by a card with the result.
+// plainer before it goes out, then the text reminder that goes with it checked against what scam texts do, opened by
+// a title card and closed by a card with the result.
 // Each caption names what it describes, so the recorder keeps the caption off the screen whenever that is out of frame.
 export const video = {
   name: 'plain-language-public-benefits-glossary',
@@ -55,10 +56,29 @@ export const video = {
     await r.show(result);
     await r.say('What is left to fix, each with a plain fix and its source', result);
     await r.pause(5000);
+    // The office also texts the household that a letter is coming. The writer checks that text in its own tab.
+    await r.toTop();
+    const textTab = page.getByRole('tab', { name: 'Check a text message' });
+    await r.say('The office also texts the household, so the writer checks the text', textTab);
+    await r.pause(800);
+    await r.click(textTab, false);
+    const textBox = page.getByRole('textbox', { name: 'Text message' });
+    await r.show(textBox);
+    await r.type(textBox, 'Pennsylvania DHS: This text is your official notice. Your SNAP ends January 31. Details at bit.ly/pa-snap-end');
+    await r.pause(1500);
+    const textResult = page.getByRole('region', { name: 'Result' });
+    const checks = page.getByTestId('list-text-checks');
+    await r.show(textResult);
+    const failed = await page.locator('[data-testid="list-text-checks"] li.is-error').count();
+    await r.say(`It fits in one message, and ${failed} checks need a fix before it goes out`, textResult);
+    await r.pause(3000);
+    await r.show(checks);
+    await r.say('A text is not a legal notice, and a short link looks like a scam', checks);
+    await r.pause(5000);
     await r.end({
       label: 'The result',
-      title: `${swapCount} hard words swapped before the notice goes out`,
-      detail: 'Each fix left has plain wording and its source.',
+      title: `${swapCount} hard words swapped in the notice, and ${failed} problems caught in the text`,
+      detail: 'Each fix has plain wording and its source.',
       where: 'grahamoneill.com/tools/plain-language-public-benefits-glossary',
     });
   },
