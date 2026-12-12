@@ -12,13 +12,18 @@ const folder = path.resolve(here, '..', 'src', 'tools', 'benefit-and-tax-rules')
 const release = JSON.parse(fs.readFileSync(path.join(folder, 'release.json'), 'utf8'));
 const rulesText = fs.readFileSync(path.join(folder, 'rules.json'), 'utf8');
 const rules = JSON.parse(rulesText);
+const medicaidAndChipText = fs.readFileSync(path.join(folder, 'medicaid-and-chip-rules.json'), 'utf8');
+const medicaidAndChipRules = JSON.parse(medicaidAndChipText);
+// The examples of the Medicaid and CHIP rules need both files, as medicaid-and-chip.js loads them.
+const BOTH = new RuleBook([...rules, ...medicaidAndChipRules]);
 const examplesText = fs.readFileSync(path.join(folder, 'worked-examples.json'), 'utf8');
 const examples = JSON.parse(examplesText);
 
 test('the copied rules are the ones release.json records', () => {
   assert.equal(crypto.createHash('sha256').update(rulesText).digest('hex'), release.rulesJsonSha256);
   assert.equal(crypto.createHash('sha256').update(examplesText).digest('hex'), release.workedExamplesJsonSha256);
-  assert.equal(rules.length, release.rules);
+  assert.equal(crypto.createHash('sha256').update(medicaidAndChipText).digest('hex'), release.medicaidAndChipRulesJsonSha256);
+  assert.equal(rules.length + medicaidAndChipRules.length, release.rules);
   assert.equal(Object.keys(release.sourceFiles).length, release.rules);
   assert.match(release.commit, /^[0-9a-f]{40}$/u);
 });
@@ -51,7 +56,7 @@ test('the browser runner gives every worked example the rules carry', () => {
   for (const [id, list] of Object.entries(examples)) for (const example of list) {
     ran += 1;
     try {
-      const got = RULE_BOOK.value(id, example.facts, example.on);
+      const got = BOTH.value(id, example.facts, example.on);
       if (got !== example.expect) failed.push(`${id}: "${example.name}" gave ${JSON.stringify(got)}, expected ${JSON.stringify(example.expect)}`);
     } catch (error) {
       failed.push(`${id}: "${example.name}" could not run: ${error.message}`);

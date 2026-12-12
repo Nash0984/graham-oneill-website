@@ -14,7 +14,7 @@ export const video = {
     await r.begin('/tools', tool, {
       label: 'Tax credits and SNAP screening',
       title: 'A tax site volunteer helps a single parent of two',
-      detail: 'What can the family get back at tax time, and can they get SNAP too?',
+      detail: 'What can the family get back at tax time, and can they get SNAP, Medicaid or CHIP too?',
       where: 'grahamoneill.com/tools/tax-credits-and-benefits-screening',
     });
     await r.say('The volunteer starts on the Tools page', page.getByRole('heading', { level: 1, name: 'Tools' }));
@@ -24,6 +24,11 @@ export const video = {
     await r.click(page.getByRole('button', { name: 'Run the screening' }), false);
     const filerAge = page.getByRole('textbox', { name: 'The filer\'s age' });
     const filerNumber = page.getByRole('combobox', { name: 'The filer\'s taxpayer ID number' });
+    const place = page.getByRole('combobox', { name: 'Where the household lives' });
+    await r.show(place);
+    await r.say('The family lives in Pennsylvania, which sets the Medicaid and CHIP limits', place);
+    await r.choose(place, 'Pennsylvania');
+    await r.pause(600);
     await r.show(page.getByText('About the filer', { exact: true }));
     await r.say('The parent is single', page.getByTestId('button-marital-single'));
     await r.check(page.getByTestId('button-marital-single'));
@@ -109,18 +114,25 @@ export const video = {
     await r.show(worked.locator('table').first());
     await r.say('Each line shows how it was worked out', worked.locator('table').first());
     await r.pause(3500);
-    const snap = page.getByRole('region', { name: 'Check for SNAP too?' });
+    const snap = page.getByRole('region', { name: 'Check for SNAP, Medicaid and CHIP too?' });
     await r.show(snap);
     await r.say('A SNAP check with the same answers, only if they say yes', snap);
     await r.pause(1500);
     const snapAmount = page.getByText(/a month in SNAP/u);
     let snapText = '';
-    await r.click(page.getByRole('button', { name: 'Yes, check for SNAP' }), async () => (snapText = await r.textOf(snapAmount)), snapAmount);
+    await r.click(page.getByRole('button', { name: 'Yes, check for benefits' }), async () => (snapText = await r.textOf(snapAmount)), snapAmount);
+    await r.pause(4000);
+    const coverage = page.getByTestId('medicaid-and-chip');
+    const coverageCount = page.getByTestId('text-coverage-count');
+    let coverageText = '';
+    await r.show(coverage);
+    await r.say('Medicaid and CHIP for each person, with Pennsylvania\'s limits', coverage);
+    coverageText = await r.textOf(coverageCount);
     await r.pause(4000);
     await r.end({
       label: 'The outcome',
       title: refundText,
-      detail: `${snapText.replace(/\.$/u, '')}, from the same answers.`,
+      detail: `${snapText.replace(/\.$/u, '')}, and ${coverageText.replace(/\.$/u, '')}, from the same answers.`,
       where: 'grahamoneill.com/tools/tax-credits-and-benefits-screening',
     });
   },

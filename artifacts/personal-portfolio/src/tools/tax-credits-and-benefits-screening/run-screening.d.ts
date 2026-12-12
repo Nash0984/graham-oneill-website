@@ -12,6 +12,8 @@ export interface Household {
   ctcChildren?: number;
   otherDependents?: number;
   earnedCreditOpen?: boolean;
+  /** People in the SNAP household from the household table (rule snap.household.same-household). Left out, the filer, a spouse and the children. */
+  snapHouseholdSize?: number;
 }
 export interface Source { label: string; url: string; detail: string | null }
 export interface LineRule { id: string; title: string; versionFrom: string }

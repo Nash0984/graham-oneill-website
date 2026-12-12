@@ -1,8 +1,10 @@
-A tax site volunteer helps a single parent of two. What can the family get back at tax time, and can they get SNAP too?
+A tax site volunteer helps a single parent of two. What can the family get back at tax time, and can they get SNAP, Medicaid or CHIP too?
 
 The volunteer starts on the Tools page.
 
 5 questions, and nothing typed leaves the browser.
+
+The family lives in Pennsylvania, which sets the Medicaid and CHIP limits.
 
 The parent is single.
 
@@ -44,4 +46,6 @@ A SNAP check with the same answers, only if they say yes.
 
 They could get about $530 a month in SNAP.
 
-They could get back about $10,445. They could get about $530 a month in SNAP, from the same answers.
+Medicaid and CHIP for each person, with Pennsylvania's limits.
+
+They could get back about $10,445. They could get about $530 a month in SNAP, and 3 of 3 people may qualify for Medicaid or CHIP, from the same answers.

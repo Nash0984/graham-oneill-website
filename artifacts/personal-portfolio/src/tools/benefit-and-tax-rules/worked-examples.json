@@ -1063,6 +1063,68 @@
    "expect": 4390000
   }
  ],
+ "fpl.annual.guideline-for-household": [
+  {
+   "name": "One person in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 1,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 1596000
+  },
+  {
+   "name": "Three people in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 3,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 2732000
+  },
+  {
+   "name": "Eight people, the last row of the table",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 8,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 5572000
+  },
+  {
+   "name": "Nine people adds $5,680 to the row for 8",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 9,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 6140000
+  },
+  {
+   "name": "Two people in Alaska",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 2,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 2705000
+  },
+  {
+   "name": "Four people in Hawaii",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 4,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 3795000
+  }
+ ],
  "medicaid.magi-household.member": [
   {
    "name": "The person themself",
@@ -1545,6 +1607,118 @@
     "state_elects_age_21_for_full_time_students": false
    },
    "expect": false
+  }
+ ],
+ "medicaid.magi-income-at-or-under-standard": [
+  {
+   "name": "Parent and two children on $1,850 a month, children 1 to 5 standard 157%",
+   "on": "2026-12-31",
+   "facts": {
+    "household_monthly_magi_cents": 185000,
+    "income_standard_percent_fpl": 157,
+    "group_has_highest_income_standard": true,
+    "household_size": 3,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Adult group 133% for 3: $3,141.80 a month is exactly 138% of $27,320 / 12",
+   "on": "2026-12-31",
+   "facts": {
+    "household_monthly_magi_cents": 314180,
+    "income_standard_percent_fpl": 133,
+    "group_has_highest_income_standard": true,
+    "household_size": 3,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": true
+  },
+  {
+   "name": "One cent over 138% fails",
+   "on": "2026-12-31",
+   "facts": {
+    "household_monthly_magi_cents": 314181,
+    "income_standard_percent_fpl": 133,
+    "group_has_highest_income_standard": true,
+    "household_size": 3,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Without the disregard, 133% for 3 is $3,027.96 a month or less",
+   "on": "2026-12-31",
+   "facts": {
+    "household_monthly_magi_cents": 302796,
+    "income_standard_percent_fpl": 133,
+    "group_has_highest_income_standard": false,
+    "household_size": 3,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Without the disregard, $3,027.97 a month fails 133% for 3",
+   "on": "2026-12-31",
+   "facts": {
+    "household_monthly_magi_cents": 302797,
+    "income_standard_percent_fpl": 133,
+    "group_has_highest_income_standard": false,
+    "household_size": 3,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": false
+  },
+  {
+   "name": "One person in Alaska at 138% of $19,950",
+   "on": "2026-12-31",
+   "facts": {
+    "household_monthly_magi_cents": 229425,
+    "income_standard_percent_fpl": 133,
+    "group_has_highest_income_standard": true,
+    "household_size": 1,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": true
+  }
+ ],
+ "medicaid.magi.family-size": [
+  {
+   "name": "A parent with two children",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 3,
+    "x_is_pregnant": false,
+    "x_children_expected_to_deliver": 0
+   },
+   "expect": 3
+  },
+  {
+   "name": "A pregnant woman living alone, one baby expected",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 1,
+    "x_is_pregnant": true,
+    "x_children_expected_to_deliver": 1
+   },
+   "expect": 2
+  },
+  {
+   "name": "A pregnant woman with one child, twins expected",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 2,
+    "x_is_pregnant": true,
+    "x_children_expected_to_deliver": 2
+   },
+   "expect": 4
   }
  ],
  "snap.household.same-household": [

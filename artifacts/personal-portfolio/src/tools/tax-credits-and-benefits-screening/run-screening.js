@@ -16,6 +16,8 @@ const CENTS_PER_DOLLAR = 100;
 const PERCENT = 100;
 const BASIS_POINTS = 10_000;
 const MONTHS_PER_YEAR = 12;
+/** The most people a SNAP household from the household table can hold: the filer, a spouse and the most other people. */
+const MAXIMUM_SNAP_HOUSEHOLD = 7;
 const SOURCE = RULES.sources;
 
 /** A source a visitor can open: its label, a link, and the part of it a line relies on. */
@@ -45,6 +47,9 @@ export function checkHousehold(household) {
   if (!isWholeCents(household.withheldCents, household.wagesCents)) throw new RangeError('Tax withheld cannot be more than the wages.');
   for (const [field, name] of [['rentCents', 'Rent'], ['childCareCents', 'Child care']]) {
     if (!isWholeCents(household[field], MAXIMUM_MONTHLY_COST_CENTS)) throw new RangeError(`${name} must be from $0 to $10,000 a month.`);
+  }
+  if (household.snapHouseholdSize !== undefined && (!Number.isInteger(household.snapHouseholdSize) || household.snapHouseholdSize < 1 || household.snapHouseholdSize > MAXIMUM_SNAP_HOUSEHOLD)) {
+    throw new RangeError(`Choose a SNAP household of 1 to ${MAXIMUM_SNAP_HOUSEHOLD} people.`);
   }
   return { ...household, status, householdSize: status.adults + household.children };
 }
@@ -197,7 +202,7 @@ const S = SNAP_SOURCES;
 /** A SNAP screen on the same pay, a month at a time. The refund is left out, as 26 U.S.C. 6409 requires. */
 export function snapScreen(input) {
   const household = checkHousehold(input);
-  const size = household.householdSize;
+  const size = household.snapHouseholdSize ?? household.householdSize;
   const monthlyPayCents = Math.round(household.wagesCents / MONTHS_PER_YEAR);
   const result = calc({
     hh: size,

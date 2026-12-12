@@ -7,7 +7,7 @@
 // commit to copy checked out. A fixed place, not a path typed on the command line, keeps every file this
 // script reads and writes inside the two clones.
 //
-// It writes rules.json (what the browser needs of each rule, in id order: its id, title, statement, and each
+// It writes rules.json and medicaid-and-chip-rules.json (what the browser needs of each rule, in id order: its id, title, statement, and each
 // version's dates, status, value or logic, the citation and link of each source and the evidence tier; the
 // quotes stay in the rules repo, behind each link and the source file hashes below), worked-examples.json (each rule's
 // own worked examples, which only the tests read) and release.json (the repository, its commit, and the SHA-256
@@ -33,7 +33,11 @@ const ROOTS = [
   'snap.household.same-household',
   'medicaid.magi-household.uses-non-filer-rules',
   'medicaid.magi-household.member',
+  'medicaid.magi.family-size',
+  'medicaid.magi-income-at-or-under-standard',
 ];
+// Every jurisdiction's Medicaid and CHIP income standards: the screening picks the record for the place the household lives.
+const ROOT_PREFIXES = ['medicaid.magi-income-standards.'];
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const target = path.resolve(here, '..', '..', 'artifacts', 'personal-portfolio', 'src', 'tools', 'benefit-and-tax-rules');
@@ -75,7 +79,7 @@ function references(node, out) {
 }
 
 const wanted = new Set();
-const queue = [...ROOTS];
+const queue = [...ROOTS, ...[...byId.keys()].filter((id) => ROOT_PREFIXES.some((prefix) => id.startsWith(prefix))).sort()];
 while (queue.length) {
   const id = queue.shift();
   if (wanted.has(id)) continue;
@@ -116,7 +120,12 @@ const forBrowser = (rule) => ({
 });
 const ids = [...wanted].sort(byCodeUnit);
 const plainRules = ids.map((id) => toAscii(byId.get(id).rule));
-const rulesText = `${JSON.stringify(plainRules.map(forBrowser))}\n`;
+// The Medicaid and CHIP income rules and every jurisdiction's standards go in a file of their own, which the results
+// screen loads only when it shows Medicaid and CHIP, so the rest of the results stays small.
+const MEDICAID_AND_CHIP_PREFIXES = [...ROOT_PREFIXES, 'fpl.annual.', 'medicaid.magi.family-size', 'medicaid.magi-income-at-or-under-standard'];
+const isMedicaidAndChip = (rule) => MEDICAID_AND_CHIP_PREFIXES.some((prefix) => rule.id.startsWith(prefix));
+const rulesText = `${JSON.stringify(plainRules.filter((rule) => !isMedicaidAndChip(rule)).map(forBrowser))}\n`;
+const medicaidAndChipText = `${JSON.stringify(plainRules.filter(isMedicaidAndChip).map(forBrowser))}\n`;
 const examplesText = `${JSON.stringify(Object.fromEntries(plainRules.filter((rule) => rule.tests?.length).map((rule) => [rule.id, rule.tests])), null, 1)}\n`;
 const release = {
   repository: 'Nash0984/benefit-and-tax-rules',
@@ -124,11 +133,13 @@ const release = {
   roots: ROOTS,
   rules: ids.length,
   rulesJsonSha256: sha256(rulesText),
+  medicaidAndChipRulesJsonSha256: sha256(medicaidAndChipText),
   workedExamplesJsonSha256: sha256(examplesText),
   sourceFiles: Object.fromEntries(ids.map((id) => [byId.get(id).file, byId.get(id).hash])),
 };
 fs.mkdirSync(target, { recursive: true });
 fs.writeFileSync(path.join(target, 'rules.json'), rulesText);
+fs.writeFileSync(path.join(target, 'medicaid-and-chip-rules.json'), medicaidAndChipText);
 fs.writeFileSync(path.join(target, 'worked-examples.json'), examplesText);
 fs.writeFileSync(path.join(target, 'release.json'), `${JSON.stringify(release, null, 2)}\n`);
 console.log(`Copied ${ids.length} rules from ${release.commit}.`);

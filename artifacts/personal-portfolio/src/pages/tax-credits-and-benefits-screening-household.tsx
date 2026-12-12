@@ -7,6 +7,7 @@ import {
   LIMITS as HOUSEHOLD_LIMITS, NUMBER_TYPES, RELATIONSHIPS, evaluateHousehold,
   type HouseholdEvaluation, type HouseholdInput, type NumberTypeId, type RelationshipId,
 } from '@/tools/tax-credits-and-benefits-screening/household.js';
+import { JURISDICTIONS } from '@/tools/tax-credits-and-benefits-screening/jurisdictions.js';
 
 const TAX_YEAR = 2026;
 const MAXIMUM_AGE = 120;
@@ -32,8 +33,14 @@ export interface PersonAnswers {
   paysOwnSupport: boolean;
   filesJoint: boolean;
   marriedAtYearEnd: boolean;
+  pregnant: boolean;
+  buysFoodTogether: boolean;
 }
 export interface HouseholdAnswers {
+  /** Where the household lives, as a jurisdiction code, or '' when not chosen. */
+  jurisdiction: string;
+  filerPregnant: boolean;
+  spousePregnant: boolean;
   maritalStatus: 'single' | 'married' | null;
   filerAge: string;
   filerNumber: NumberTypeId | '';
@@ -47,15 +54,15 @@ export type HouseholdErrors = Partial<Record<string, string>>;
 
 export const BLANK_PERSON: PersonAnswers = {
   relationship: '', age: '', monthsInHome: '12', bornOrDied: false, monthsAlive: '', number: '', citizenOrResident: true,
-  student: false, disabled: false, paysOwnSupport: false, filesJoint: false, marriedAtYearEnd: false,
+  student: false, disabled: false, paysOwnSupport: false, filesJoint: false, marriedAtYearEnd: false, pregnant: false, buysFoodTogether: true,
 };
 export const BLANK_HOUSEHOLD: HouseholdAnswers = {
-  maritalStatus: null, filerAge: '', filerNumber: '', spouseAge: '', spouseNumber: '', keepsUpHome: false, claimedByOther: false, people: [],
+  jurisdiction: '', filerPregnant: false, spousePregnant: false, maritalStatus: null, filerAge: '', filerNumber: '', spouseAge: '', spouseNumber: '', keepsUpHome: false, claimedByOther: false, people: [],
 };
 
-/** The example family: a parent with two children, ages 4 and 7, who live with them all year. */
+/** The example family: a parent in Pennsylvania with two children, ages 4 and 7, who live with them all year. */
 export const SAMPLE_HOUSEHOLD_ANSWERS: HouseholdAnswers = {
-  maritalStatus: 'single', filerAge: '34', filerNumber: 'ssn_work', spouseAge: '', spouseNumber: '', keepsUpHome: true, claimedByOther: false,
+  jurisdiction: 'PA', filerPregnant: false, spousePregnant: false, maritalStatus: 'single', filerAge: '34', filerNumber: 'ssn_work', spouseAge: '', spouseNumber: '', keepsUpHome: true, claimedByOther: false,
   people: [
     { ...BLANK_PERSON, relationship: 'child', age: '4', number: 'ssn_work' },
     { ...BLANK_PERSON, relationship: 'child', age: '7', number: 'ssn_work' },
@@ -103,8 +110,8 @@ export function householdInput(answers: HouseholdAnswers): HouseholdInput | null
   const filerAge = readAge(answers.filerAge, MAXIMUM_AGE, MINIMUM_ADULT_AGE) ?? 0;
   return {
     maritalStatus: answers.maritalStatus,
-    taxpayer: { age: filerAge, number: answers.filerNumber as NumberTypeId },
-    spouse: answers.maritalStatus === 'married' ? { age: readAge(answers.spouseAge, MAXIMUM_AGE, MINIMUM_ADULT_AGE) ?? 0, number: answers.spouseNumber as NumberTypeId } : undefined,
+    taxpayer: { age: filerAge, number: answers.filerNumber as NumberTypeId, pregnant: Boolean(answers.filerPregnant) },
+    spouse: answers.maritalStatus === 'married' ? { age: readAge(answers.spouseAge, MAXIMUM_AGE, MINIMUM_ADULT_AGE) ?? 0, number: answers.spouseNumber as NumberTypeId, pregnant: Boolean(answers.spousePregnant) } : undefined,
     keepsUpHome: answers.keepsUpHome,
     people: answers.people.map((person, index) => ({
       label: `Person ${index + 1}, age ${readAge(person.age, MAXIMUM_AGE) ?? 0}`,
@@ -119,6 +126,8 @@ export function householdInput(answers: HouseholdAnswers): HouseholdInput | null
       paysOwnSupport: person.paysOwnSupport,
       filesJoint: person.filesJoint,
       marriedAtYearEnd: person.marriedAtYearEnd,
+      pregnant: Boolean(person.pregnant),
+      buysFoodTogether: person.buysFoodTogether !== false,
     })),
   };
 }
@@ -135,7 +144,9 @@ const relationshipLabel = (id: RelationshipId | '') => RELATIONSHIPS.find((entry
 /** The household as short rows for the check screen. */
 export function householdSummary(answers: HouseholdAnswers): { key: string; value: string }[] {
   const married = answers.maritalStatus === 'married';
+  const place = JURISDICTIONS.find((entry) => entry.code === answers.jurisdiction);
   return [
+    { key: 'Lives in', value: place ? place.name : 'Not chosen; Medicaid and CHIP are skipped' },
     { key: 'Filer', value: `${married ? 'Married' : 'Not married'}, age ${answers.filerAge}` },
     ...(married ? [{ key: 'Spouse', value: `Age ${answers.spouseAge}` }] : []),
     {
@@ -208,6 +219,16 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
       {heading}
       <p className="usa-hint screener-hint">Use ages on December 31, {TAX_YEAR}. Nothing you type is sent.</p>
 
+      <Field id={fieldId('jurisdiction')} label="Where the household lives" hint="Sets the Medicaid and CHIP income limits. Leave it blank to skip Medicaid and CHIP.">
+        <select
+          id={fieldId('jurisdiction')} className="usa-select screener-select" value={answers.jurisdiction ?? ''} aria-describedby={`${fieldId('jurisdiction')}-hint`}
+          onChange={(event) => { set({ jurisdiction: event.target.value }); }} data-testid="select-jurisdiction"
+        >
+          <option value="">Choose a State or DC</option>
+          {JURISDICTIONS.map((entry) => <option key={entry.code} value={entry.code}>{entry.name}</option>)}
+        </select>
+      </Field>
+
       <fieldset className="usa-fieldset screener-household-section" aria-describedby={errors.maritalStatus ? `${fieldId('maritalStatus')}-error` : undefined}>
         <legend className="usa-legend">About the filer</legend>
         {errors.maritalStatus && <p id={`${fieldId('maritalStatus')}-error`} className="usa-error-message screener-error-message"><span className="sr-only">Error: </span>{errors.maritalStatus}</p>}
@@ -244,6 +265,7 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
           hint="For example, a parent can claim a young adult who lives at home and is a full-time student." checked={answers.claimedByOther}
           error={errors.claimedByOther} onChange={(claimedByOther) => { set({ claimedByOther }); }}
         />
+        <Check id={fieldId('filerPregnant')} label="The filer is pregnant now" hint="For Medicaid and CHIP, which count one expected baby." checked={Boolean(answers.filerPregnant)} onChange={(filerPregnant) => { set({ filerPregnant }); }} />
       </fieldset>
 
       {married && (
@@ -255,6 +277,7 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
           <Field id={fieldId('spouseNumber')} label="The spouse's taxpayer ID number" error={errors.spouseNumber}>
             <NumberSelect id={fieldId('spouseNumber')} value={answers.spouseNumber} error={errors.spouseNumber} onChange={(spouseNumber) => { set({ spouseNumber }); }} />
           </Field>
+          <Check id={fieldId('spousePregnant')} label="The spouse is pregnant now" hint="For Medicaid and CHIP, which count one expected baby." checked={Boolean(answers.spousePregnant)} onChange={(spousePregnant) => { set({ spousePregnant }); }} />
         </fieldset>
       )}
 
@@ -304,6 +327,8 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
                 <Check id={key('paysOwnSupport')} label="Paid for more than half of their own support" checked={person.paysOwnSupport} onChange={(paysOwnSupport) => { setPerson(index, { paysOwnSupport }); }} />
                 <Check id={key('marriedAtYearEnd')} label="Was married on December 31" checked={person.marriedAtYearEnd} onChange={(marriedAtYearEnd) => { setPerson(index, { marriedAtYearEnd }); }} />
                 <Check id={key('filesJoint')} label="Files a joint return, for more than only a refund" checked={person.filesJoint} onChange={(filesJoint) => { setPerson(index, { filesJoint }); }} />
+                <Check id={key('pregnant')} label="Is pregnant now" checked={Boolean(person.pregnant)} onChange={(pregnant) => { setPerson(index, { pregnant }); }} />
+                <Check id={key('buysFoodTogether')} label="Buys food and makes meals with the filer" hint="For SNAP. A spouse and the filer's children under 22 count with the filer either way." checked={person.buysFoodTogether !== false} onChange={(buysFoodTogether) => { setPerson(index, { buysFoodTogether }); }} />
               </div>
               <button type="button" className="usa-button usa-button--unstyled screener-link-button" onClick={() => { set({ people: answers.people.filter((_, position) => position !== index) }); }}>
                 Remove<span className="sr-only"> person {index + 1}</span>

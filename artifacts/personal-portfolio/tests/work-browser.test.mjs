@@ -794,7 +794,7 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
     assert.match(await row('row-eitc'), /Earned Income Tax Credit\s*\$7,316/);
     // Nothing explanatory is open until the visitor asks for it.
     assert.equal(await page.locator('.screener-results details[open]').count(), 0, 'every tip starts closed');
-    await page.getByRole('button', { name: 'Yes, check for SNAP' }).click();
+    await page.getByRole('button', { name: 'Yes, check for benefits' }).click();
     await page.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
     await openTip('tip-refund');
     await page.getByRole('button', { name: /\$30,000/ }).click();
@@ -803,7 +803,7 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
     await page.getByRole('button', { name: /\$45,000/ }).click();
     await page.getByText(/over the \$2,960 monthly limit for 3 people/).waitFor();
     await page.getByRole('button', { name: 'No, thanks' }).click();
-    await page.getByText('Nothing was checked for SNAP. Their tax help is the same.').waitFor();
+    await page.getByText('Nothing was checked for SNAP, Medicaid or CHIP. Their tax help is the same.').waitFor();
     // A printed result opens every tip, so its figures and sources are on paper.
     await page.emulateMedia({ media: 'print' });
     await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
@@ -843,7 +843,7 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
     await page.goForward();
     await seeResults();
     await page.getByTestId('text-screen-refund').filter({ hasText: '$11,675' }).waitFor();
-    await page.getByRole('button', { name: 'Yes, check for SNAP' }).click();
+    await page.getByRole('button', { name: 'Yes, check for benefits' }).click();
     await page.getByTestId('text-snap-estimate').filter({ hasText: '$587' }).waitFor();
     await openTip('tip-snap');
     assert.ok(await page.getByTestId('tip-snap').locator('a[href^="https://www.usda.gov/"]').count() > 0, 'the SNAP lines link to the USDA memo');

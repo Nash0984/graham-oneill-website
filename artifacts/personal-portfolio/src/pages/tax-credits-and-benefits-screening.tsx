@@ -7,7 +7,7 @@ import { TOOL_VIDEOS } from '@/data/tool-videos';
 import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY, SAMPLE_HOUSEHOLD } from '@/tools/tax-credits-and-benefits-screening/sample-family.js';
 import type { FilingStatus, Household } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
 import {
-  BLANK_HOUSEHOLD, HouseholdScreen, SAMPLE_HOUSEHOLD_ANSWERS, evaluationFrom, householdProblems, householdSummary,
+  BLANK_HOUSEHOLD, HouseholdScreen, SAMPLE_HOUSEHOLD_ANSWERS, evaluationFrom, householdInput, householdProblems, householdSummary,
   type HouseholdAnswers,
 } from './tax-credits-and-benefits-screening-household';
 import { LIMITS } from './tax-credits-and-benefits-screening-questions.js';
@@ -558,6 +558,8 @@ export default function TaxCreditsAndBenefitsScreening() {
             <Results
               household={results}
               who={evaluationFrom(answers.household)}
+              roster={householdInput(answers.household)}
+              jurisdiction={answers.household.jurisdiction ?? ''}
               headingRef={headingRef}
               isSample={(['filingStatus', 'children', 'withheldCents', 'rentCents', 'childCareCents'] as const).every((key) => results[key] === sample[key])}
               consent={consent}
@@ -576,17 +578,17 @@ export default function TaxCreditsAndBenefitsScreening() {
           <ToolWalkthrough video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} />
           <ToolFacts
             facts={[
-              { term: 'Rules', detail: `Federal tax year ${SAMPLE_FAMILY.taxYear}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}.` },
+              { term: 'Rules', detail: `Federal tax year ${SAMPLE_FAMILY.taxYear}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}. Medicaid and CHIP income limits for the 50 States and DC, with the 2026 poverty guidelines.` },
               { term: 'Covers', detail: 'W-2 wages up to $100,000, the filer, a spouse and up to 5 other people' },
-              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, other income, income taxes other than federal, and SNAP standard utility allowances' },
+              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, other income, income taxes other than federal, SNAP standard utility allowances, and Medicaid for people 65 or older' },
               { term: 'Your entries', detail: 'Stay in this browser tab' },
             ]}
           />
           <h3>Use it with clients</h3>
           <ul>
             <li>Have the W-2s and the monthly rent at hand. Box 1 is wages and Box 2 is federal tax taken out.</li>
-            <li>The results ask before they use anything from the return for SNAP, the way a tax site must. Saying no changes nothing about the return.</li>
-            <li>Every figure is an estimate. The IRS decides the refund and the SNAP agency decides SNAP.</li>
+            <li>The results ask before they use anything from the return for SNAP, Medicaid or CHIP, the way a tax site must. Saying no changes nothing about the return.</li>
+            <li>Every figure is an estimate. The IRS decides the refund, and the State agency decides SNAP, Medicaid and CHIP.</li>
           </ul>
           <h3>Why I built it and how it is checked</h3>
           <p>
@@ -596,6 +598,7 @@ export default function TaxCreditsAndBenefitsScreening() {
           <ul>
             <li>The return follows Rev. Proc. 2025-32 and the Form 1040 tables for tax year {SAMPLE_FAMILY.taxYear}. Each line links to its source under "How is this worked out?"</li>
             <li>The SNAP screen runs the same calculation code as my SNAP quality control review platform, copied without changes.</li>
+            <li>Who is in each SNAP and Medicaid household, and each Medicaid and CHIP income test, come from the shared rules, with the law behind each one.</li>
             <li>Tests check the page's figures against answers worked by hand for 11 households.</li>
             <li>The family is fictional. Nothing you type is sent. It stays in this browser tab until the tab is closed.</li>
           </ul>
@@ -611,7 +614,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
       <header className="page-head">
         <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
         <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
-        <p className="lede">See what a family may get back at tax time, who counts for each credit, and whether they may get Supplemental Nutrition Assistance Program (SNAP) benefits.</p>
+        <p className="lede">See what a family may get back at tax time, who counts for each credit, and whether they may get Supplemental Nutrition Assistance Program (SNAP) benefits, Medicaid or the Children's Health Insurance Program (CHIP).</p>
       </header>
       <p>5 questions. Have their W-2s, rent and each person's age at hand.</p>
       <p className="screener-start-actions">

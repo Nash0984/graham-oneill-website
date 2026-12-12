@@ -1,10 +1,11 @@
 // The results screen of the tax credits and SNAP screening. It loads on its own, after the questions, because it
 // carries the tax return, the copied SNAP rules engine and the pay chart: the question screens open without them.
-import { useEffect, useMemo, useState, type ReactNode, type RefObject } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState, type ReactNode, type RefObject } from 'react';
 import { LinesTable, SourceLink, money, peopleIn } from '@/components/tool-parts';
 import { Tip } from './tax-credits-and-benefits-screening';
 import { WhoCounts } from './tax-credits-and-benefits-screening-household';
-import type { HouseholdEvaluation } from '@/tools/tax-credits-and-benefits-screening/household.js';
+import type { HouseholdEvaluation, HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
+import { snapHousehold } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
 import { SAMPLE_FAMILY, WAGE_CHOICES } from '@/tools/tax-credits-and-benefits-screening/sample-family.js';
 import {
   FILING_STATUSES,
@@ -26,6 +27,8 @@ function childCreditCovers(usedCents: number, taxCents: number): string {
 }
 
 export type Consent = 'yes' | 'no' | null;
+
+const HealthCoverage = lazy(() => import('./tax-credits-and-benefits-screening-coverage'));
 
 const FULL_WIDTH = 100;
 const FREE_TAX_HELP = { label: 'Free tax return preparation for qualifying taxpayers', url: 'https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers' };
@@ -127,10 +130,14 @@ function snapNextStep(eligible: boolean) {
     : 'They can still apply with the SNAP agency where they live. The agency decides.';
 }
 
-export default function Results({ household: input, who, headingRef, isSample, consent, onConsent, onSample, onShown, onChangeAnswers, onStartAgain }: {
+export default function Results({ household: input, who, roster, jurisdiction, headingRef, isSample, consent, onConsent, onSample, onShown, onChangeAnswers, onStartAgain }: {
   household: Household;
   /** What each person in the household means for the credits, or null when there is no household table. */
   who: HouseholdEvaluation | null;
+  /** The household table in the form the program rules read, or null when there is none. */
+  roster: HouseholdInput | null;
+  /** Where the household lives, as a jurisdiction code, or '' when not chosen. */
+  jurisdiction: string;
   headingRef: RefObject<HTMLHeadingElement | null>;
   isSample: boolean;
   consent: Consent;
@@ -140,7 +147,12 @@ export default function Results({ household: input, who, headingRef, isSample, c
   onChangeAnswers: () => void;
   onStartAgain: () => void;
 }) {
-  const household = useMemo(() => { checkHousehold(input); return input; }, [input]);
+  const snapGroup = useMemo(() => (roster && who ? snapHousehold(roster, who) : null), [roster, who]);
+  const household = useMemo(() => {
+    const withSnapSize = snapGroup ? { ...input, snapHouseholdSize: snapGroup.size } : input;
+    checkHousehold(withSnapSize);
+    return withSnapSize;
+  }, [input, snapGroup]);
   const tax = useMemo(() => taxReturn(household), [household]);
   const snap = useMemo(() => snapScreen(household), [household]);
   const [chartOpen, setChartOpen] = useState(false);
@@ -237,11 +249,11 @@ export default function Results({ household: input, who, headingRef, isSample, c
       </section>
 
       <section aria-labelledby="snap-check">
-        <h2 id="snap-check">Check for SNAP too?</h2>
+        <h2 id="snap-check">Check for SNAP, Medicaid and CHIP too?</h2>
         <p id="consent-question">This uses the same answers. Saying no does not change their tax help.</p>
         <div className="screener-consent" role="group" aria-labelledby="snap-check">
           <button type="button" className={consent === 'yes' ? 'usa-button screener-primary' : 'usa-button usa-button--outline screener-secondary'} aria-pressed={consent === 'yes'} onClick={() => { onConsent('yes'); }} data-testid="button-consent-yes">
-            Yes, check for SNAP
+            Yes, check for benefits
           </button>
           <button type="button" className={consent === 'no' ? 'usa-button screener-primary' : 'usa-button usa-button--outline screener-secondary'} aria-pressed={consent === 'no'} onClick={() => { onConsent('no'); }} data-testid="button-consent-no">
             No, thanks
@@ -252,7 +264,7 @@ export default function Results({ household: input, who, headingRef, isSample, c
           <p>Source: <SourceLink source={LINKS.consentToShare} />.</p>
         </Tip>
         <div aria-live="polite" className="screener-snap-answer">
-          {consent === 'no' && <p className="screener-strong" data-testid="text-snap-declined">Nothing was checked for SNAP. Their tax help is the same.</p>}
+          {consent === 'no' && <p className="screener-strong" data-testid="text-snap-declined">Nothing was checked for SNAP, Medicaid or CHIP. Their tax help is the same.</p>}
           {consent === 'yes' && (
             <>
               {snap.eligible ? (
@@ -280,8 +292,21 @@ export default function Results({ household: input, who, headingRef, isSample, c
                     <p>{money(snap.benefitCents)} of the {money(snap.maximumBenefitCents)} maximum for {peopleIn(snap.householdSize)}.</p>
                   </div>
                 )}
+                {snapGroup && (
+                  <p data-testid="text-snap-household">
+                    SNAP household: {snapGroup.members.join(', ')}.{snapGroup.outside.length > 0 ? ` Not in it: ${snapGroup.outside.join(', ')}.` : ''}{' '}
+                    Rule: {snapGroup.rule.title}, <SourceLink source={snapGroup.rule.sources[0]} />.
+                  </p>
+                )}
                 <LinesTable caption="Lines of the SNAP screen" lines={snap.lines} />
               </Tip>
+              {roster && who && jurisdiction ? (
+                <Suspense fallback={<p className="screener-loading" role="status">Checking Medicaid and CHIP...</p>}>
+                  <HealthCoverage roster={roster} who={who} jurisdiction={jurisdiction} wagesCents={household.wagesCents} />
+                </Suspense>
+              ) : (
+                <p data-testid="text-coverage-skipped">Medicaid and CHIP were not checked: choose where the household lives on the household screen to check them.</p>
+              )}
             </>
           )}
         </div>
