@@ -114,8 +114,15 @@ async function fromPublishedRelease() {
   const get = async (route, as = 'json') => {
     let response;
     try { response = await fetch(`${api}${route}`, { headers: { accept: as === 'json' ? 'application/json' : '*/*' } }); } catch (error) { throw new ApiUnavailable(`${api} could not be reached (${error.cause?.code ?? error.message}).`); }
-    if (response.status === 503 || response.status >= 500) throw new ApiUnavailable(`${api}${route} answered ${response.status}.`);
-    if (!response.ok) throw new Error(`${api}${route} answered ${response.status}: ${await response.text()}`);
+    if (!response.ok) {
+      const body = await response.text();
+      let code;
+      try { code = JSON.parse(body).error?.code; } catch { code = undefined; }
+      // An answer that is not the rules API's own error (no Worker deployed yet, a Cloudflare error page) or a 5xx
+      // means the API is not there; the API's own 4xx means the request or the release is wrong.
+      if (!code || response.status >= 500) throw new ApiUnavailable(`${api}${route} answered ${response.status}${code ? ` (${code})` : ''}.`);
+      throw new Error(`${api}${route} answered ${response.status}: ${body.slice(0, 300)}`);
+    }
     return as === 'json' ? response.json() : response.text();
   };
   const wanted = process.env.RULES_RELEASE_COMMIT;
