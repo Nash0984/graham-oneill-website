@@ -92,6 +92,7 @@
 .glossary-findings p { margin: 0 0 .25rem; }
 .glossary-severity { font-weight: 700; }
 .glossary-findings li.is-error .glossary-severity { color: var(--accent); }
+.glossary-findings li.is-pass .glossary-severity { color: var(--green); }
 .glossary-finding-head q { font-weight: 700; }
 
 @media print {
