@@ -46,7 +46,7 @@ const TOOLS: Tool[] = [
     href: '/tools/tax-credits-and-benefits-screening',
     action: 'Walk a tax site visit',
     testId: 'link-tool-tax-credits-run',
-    answers: 'What a family could get back at tax time and who counts for each credit, then, only on the taxpayer\'s signed consent, whether they may get Supplemental Nutrition Assistance Program (SNAP) benefits, Medicaid or the Children\'s Health Insurance Program (CHIP) where they live. The SNAP part leaves out utility allowances.',
+    answers: 'What a family could get back at tax time and who counts for each credit, then, only on the taxpayer\'s signed consent, whether they may get Supplemental Nutrition Assistance Program (SNAP) benefits, Medicaid, the Children\'s Health Insurance Program (CHIP), the Special Supplemental Nutrition Program for Women, Infants, and Children (WIC) or help with energy bills from the Low Income Home Energy Assistance Program (LIHEAP) where they live. The SNAP part leaves out utility allowances.',
     purpose: 'At a free tax site the intake already holds what a benefits check needs, but federal law lets the site use it only with the taxpayer\'s signed consent. This walks one visit from the volunteer\'s seat, from Form 13614-C to a separate consent to use and consent to disclose, with the rule behind each figure. The return reads the same shared rules as my other tools and is checked against the IRS tables.',
     forWhom: 'Free tax site volunteers and coordinators, and the benefits outreach partners who work beside them',
     where: IN_BROWSER,

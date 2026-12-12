@@ -35,6 +35,8 @@ export interface PersonAnswers {
   filesJoint: boolean;
   marriedAtYearEnd: boolean;
   pregnant: boolean;
+  breastfeeding: boolean;
+  postpartum: boolean;
   buysFoodTogether: boolean;
 }
 export interface HouseholdAnswers {
@@ -42,6 +44,10 @@ export interface HouseholdAnswers {
   jurisdiction: string;
   filerPregnant: boolean;
   spousePregnant: boolean;
+  filerBreastfeeding: boolean;
+  filerPostpartum: boolean;
+  spouseBreastfeeding: boolean;
+  spousePostpartum: boolean;
   maritalStatus: 'single' | 'married' | null;
   filerAge: string;
   filerNumber: NumberTypeId | '';
@@ -55,15 +61,15 @@ export type HouseholdErrors = Partial<Record<string, string>>;
 
 export const BLANK_PERSON: PersonAnswers = {
   relationship: '', age: '', monthsInHome: '12', bornOrDied: false, monthsAlive: '', number: '', citizenOrResident: true,
-  student: false, disabled: false, paysOwnSupport: false, filesJoint: false, marriedAtYearEnd: false, pregnant: false, buysFoodTogether: true,
+  student: false, disabled: false, paysOwnSupport: false, filesJoint: false, marriedAtYearEnd: false, pregnant: false, breastfeeding: false, postpartum: false, buysFoodTogether: true,
 };
 export const BLANK_HOUSEHOLD: HouseholdAnswers = {
-  jurisdiction: '', filerPregnant: false, spousePregnant: false, maritalStatus: null, filerAge: '', filerNumber: '', spouseAge: '', spouseNumber: '', keepsUpHome: false, claimedByOther: false, people: [],
+  jurisdiction: '', filerPregnant: false, spousePregnant: false, filerBreastfeeding: false, filerPostpartum: false, spouseBreastfeeding: false, spousePostpartum: false, maritalStatus: null, filerAge: '', filerNumber: '', spouseAge: '', spouseNumber: '', keepsUpHome: false, claimedByOther: false, people: [],
 };
 
 /** The sample family: a parent in Pennsylvania with two children, ages 4 and 7, who live with them all year. */
 export const SAMPLE_HOUSEHOLD_ANSWERS: HouseholdAnswers = {
-  jurisdiction: 'PA', filerPregnant: false, spousePregnant: false, maritalStatus: 'single', filerAge: '34', filerNumber: 'ssn_work', spouseAge: '', spouseNumber: '', keepsUpHome: true, claimedByOther: false,
+  jurisdiction: 'PA', filerPregnant: false, spousePregnant: false, filerBreastfeeding: false, filerPostpartum: false, spouseBreastfeeding: false, spousePostpartum: false, maritalStatus: 'single', filerAge: '34', filerNumber: 'ssn_work', spouseAge: '', spouseNumber: '', keepsUpHome: true, claimedByOther: false,
   people: [
     { ...BLANK_PERSON, relationship: 'child', age: '4', number: 'ssn_work' },
     { ...BLANK_PERSON, relationship: 'child', age: '7', number: 'ssn_work' },
@@ -111,8 +117,14 @@ export function householdInput(answers: HouseholdAnswers): HouseholdInput | null
   const filerAge = readAge(answers.filerAge, MAXIMUM_AGE, MINIMUM_ADULT_AGE) ?? 0;
   return {
     maritalStatus: answers.maritalStatus,
-    taxpayer: { age: filerAge, number: answers.filerNumber as NumberTypeId, pregnant: Boolean(answers.filerPregnant) },
-    spouse: answers.maritalStatus === 'married' ? { age: readAge(answers.spouseAge, MAXIMUM_AGE, MINIMUM_ADULT_AGE) ?? 0, number: answers.spouseNumber as NumberTypeId, pregnant: Boolean(answers.spousePregnant) } : undefined,
+    taxpayer: {
+      age: filerAge, number: answers.filerNumber as NumberTypeId, pregnant: Boolean(answers.filerPregnant),
+      breastfeeding: Boolean(answers.filerBreastfeeding), postpartum: Boolean(answers.filerPostpartum),
+    },
+    spouse: answers.maritalStatus === 'married' ? {
+      age: readAge(answers.spouseAge, MAXIMUM_AGE, MINIMUM_ADULT_AGE) ?? 0, number: answers.spouseNumber as NumberTypeId, pregnant: Boolean(answers.spousePregnant),
+      breastfeeding: Boolean(answers.spouseBreastfeeding), postpartum: Boolean(answers.spousePostpartum),
+    } : undefined,
     keepsUpHome: answers.keepsUpHome,
     people: answers.people.map((person, index) => ({
       label: `Person ${index + 1}, age ${readAge(person.age, MAXIMUM_AGE) ?? 0}`,
@@ -128,6 +140,8 @@ export function householdInput(answers: HouseholdAnswers): HouseholdInput | null
       filesJoint: person.filesJoint,
       marriedAtYearEnd: person.marriedAtYearEnd,
       pregnant: Boolean(person.pregnant),
+      breastfeeding: Boolean(person.breastfeeding),
+      postpartum: Boolean(person.postpartum),
       buysFoodTogether: person.buysFoodTogether !== false,
     })),
   };
@@ -165,16 +179,16 @@ export const jurisdictionName = (code: string) => JURISDICTIONS.find((entry) => 
 /** The household as short rows for the quality review. */
 export function householdSummary(answers: HouseholdAnswers): { key: string; value: string }[] {
   const married = answers.maritalStatus === 'married';
-  const pregnant = (yes: boolean) => (yes ? ', pregnant' : '');
+  const pregnant = (yes: boolean, breastfeeding = false, postpartum = false) => [yes ? ', pregnant' : '', breastfeeding ? ', breastfeeding' : '', postpartum ? ', pregnancy ended in the last 6 months' : ''].join('');
   return [
-    { key: 'Lives in', value: jurisdictionName(answers.jurisdiction) ?? 'Not given, so no Medicaid and CHIP check and no referral' },
-    { key: 'Taxpayer', value: `${married ? 'Married' : 'Not married'}, age ${answers.filerAge}, ${numberLabel(answers.filerNumber)}${pregnant(Boolean(answers.filerPregnant))}` },
-    ...(married ? [{ key: 'Spouse', value: `Age ${answers.spouseAge}, ${numberLabel(answers.spouseNumber)}${pregnant(Boolean(answers.spousePregnant))}` }] : []),
+    { key: 'Lives in', value: jurisdictionName(answers.jurisdiction) ?? 'Not given, so no Medicaid, CHIP, WIC or LIHEAP check and no referral' },
+    { key: 'Taxpayer', value: `${married ? 'Married' : 'Not married'}, age ${answers.filerAge}, ${numberLabel(answers.filerNumber)}${pregnant(Boolean(answers.filerPregnant), Boolean(answers.filerBreastfeeding), Boolean(answers.filerPostpartum))}` },
+    ...(married ? [{ key: 'Spouse', value: `Age ${answers.spouseAge}, ${numberLabel(answers.spouseNumber)}${pregnant(Boolean(answers.spousePregnant), Boolean(answers.spouseBreastfeeding), Boolean(answers.spousePostpartum))}` }] : []),
     {
       key: 'Household members',
       value: answers.people.length === 0
         ? 'None'
-        : answers.people.map((person, index) => `${index + 1}. ${relationshipName(person.relationship)}, age ${person.age}, ${person.monthsInHome} months in the home`).join('; '),
+        : answers.people.map((person, index) => `${index + 1}. ${relationshipName(person.relationship)}, age ${person.age}, ${person.monthsInHome} months in the home${pregnant(Boolean(person.pregnant), Boolean(person.breastfeeding), Boolean(person.postpartum))}`).join('; '),
     },
   ];
 }
@@ -237,6 +251,11 @@ export function VolunteerPanel({ id, children }: { id: string; children: ReactNo
   );
 }
 
+/** The hints on the questions about pregnancy and a new baby, which the benefits checks read. */
+const PREGNANT_HINT = 'For Medicaid, CHIP and WIC, which count one expected baby.';
+const BREASTFEEDING_HINT = 'For WIC, up to the baby\'s first birthday.';
+const POSTPARTUM_HINT = 'For WIC. Infants and children under 5 count by their age.';
+
 /** The tag on a question this site adds for the benefits checks. Form 13614-C does not ask it. */
 export function SiteQuestion() {
   return <span className="screener-tag">Site question for benefits</span>;
@@ -262,7 +281,7 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
 
       <fieldset className="usa-fieldset screener-household-section">
         <legend className="usa-legend">Part I: the taxpayer</legend>
-        <Field id={fieldId('jurisdiction')} label="State where the household lives" hint="Part I asks for the address. The screen needs only the State, for the Medicaid and CHIP limits and a referral. Leave it blank to skip both.">
+        <Field id={fieldId('jurisdiction')} label="State where the household lives" hint="Part I asks for the address. The screen needs only the State or DC, for the Medicaid, CHIP, WIC and LIHEAP limits and a referral. Leave it blank to skip those.">
           <select
             id={fieldId('jurisdiction')} className="usa-select screener-select" value={answers.jurisdiction ?? ''} aria-describedby={`${fieldId('jurisdiction')}-hint`}
             onChange={(event) => { set({ jurisdiction: event.target.value }); }} data-testid="select-jurisdiction"
@@ -284,7 +303,9 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
         />
         <div className="screener-site-question">
           <SiteQuestion />
-          <Check id={fieldId('filerPregnant')} label="The taxpayer is pregnant now" hint="For Medicaid and CHIP, which count one expected baby." checked={Boolean(answers.filerPregnant)} onChange={(filerPregnant) => { set({ filerPregnant }); }} />
+          <Check id={fieldId('filerPregnant')} label="The taxpayer is pregnant now" hint={PREGNANT_HINT} checked={Boolean(answers.filerPregnant)} onChange={(filerPregnant) => { set({ filerPregnant }); }} />
+          <Check id={fieldId('filerBreastfeeding')} label="The taxpayer is breastfeeding a baby under 1" hint={BREASTFEEDING_HINT} checked={Boolean(answers.filerBreastfeeding)} onChange={(filerBreastfeeding) => { set({ filerBreastfeeding }); }} />
+          <Check id={fieldId('filerPostpartum')} label="The taxpayer gave birth or a pregnancy ended in the last 6 months" hint={POSTPARTUM_HINT} checked={Boolean(answers.filerPostpartum)} onChange={(filerPostpartum) => { set({ filerPostpartum }); }} />
         </div>
       </fieldset>
 
@@ -319,7 +340,9 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
           </Field>
           <div className="screener-site-question">
             <SiteQuestion />
-            <Check id={fieldId('spousePregnant')} label="The spouse is pregnant now" hint="For Medicaid and CHIP, which count one expected baby." checked={Boolean(answers.spousePregnant)} onChange={(spousePregnant) => { set({ spousePregnant }); }} />
+            <Check id={fieldId('spousePregnant')} label="The spouse is pregnant now" hint={PREGNANT_HINT} checked={Boolean(answers.spousePregnant)} onChange={(spousePregnant) => { set({ spousePregnant }); }} />
+            <Check id={fieldId('spouseBreastfeeding')} label="The spouse is breastfeeding a baby under 1" hint={BREASTFEEDING_HINT} checked={Boolean(answers.spouseBreastfeeding)} onChange={(spouseBreastfeeding) => { set({ spouseBreastfeeding }); }} />
+            <Check id={fieldId('spousePostpartum')} label="The spouse gave birth or a pregnancy ended in the last 6 months" hint={POSTPARTUM_HINT} checked={Boolean(answers.spousePostpartum)} onChange={(spousePostpartum) => { set({ spousePostpartum }); }} />
           </div>
         </fieldset>
       )}
@@ -401,7 +424,9 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
               </VolunteerPanel>
               <div className="screener-site-question">
                 <SiteQuestion />
-                <Check id={key('pregnant')} label="Is pregnant now" hint="For Medicaid and CHIP." checked={Boolean(person.pregnant)} onChange={(pregnant) => { setPerson(index, { pregnant }); }} />
+                <Check id={key('pregnant')} label="Is pregnant now" hint={PREGNANT_HINT} checked={Boolean(person.pregnant)} onChange={(pregnant) => { setPerson(index, { pregnant }); }} />
+                <Check id={key('breastfeeding')} label="Is breastfeeding a baby under 1" hint={BREASTFEEDING_HINT} checked={Boolean(person.breastfeeding)} onChange={(breastfeeding) => { setPerson(index, { breastfeeding }); }} />
+                <Check id={key('postpartum')} label="Gave birth or a pregnancy ended in the last 6 months" hint={POSTPARTUM_HINT} checked={Boolean(person.postpartum)} onChange={(postpartum) => { setPerson(index, { postpartum }); }} />
                 <Check id={key('buysFoodTogether')} label="Buys food and makes meals with the taxpayer" hint="For SNAP. A spouse and the taxpayer's children under 22 count with the taxpayer either way." checked={person.buysFoodTogether !== false} onChange={(buysFoodTogether) => { setPerson(index, { buysFoodTogether }); }} />
               </div>
               <button type="button" className="usa-button usa-button--unstyled screener-link-button" onClick={() => { set({ people: answers.people.filter((_, position) => position !== index) }); }}>

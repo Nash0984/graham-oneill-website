@@ -821,7 +821,7 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     assert.match(await row('row-eitc'), /Earned Income Tax Credit\s*\$7,316/);
     // Nothing explanatory is open until the visitor asks for it.
     assert.equal(await page.locator('.screener-results details[open]').count(), 0, 'every tip starts closed');
-    for (const testId of ['text-snap-not-checked', 'text-coverage-not-checked']) {
+    for (const testId of ['text-snap-not-checked', 'text-coverage-not-checked', 'text-wic-not-checked', 'text-liheap-not-checked']) {
       assert.match(await row(testId), /Not checked: the taxpayer did not consent to this use\./);
     }
     assert.equal(await page.getByTestId('text-snap-estimate').count(), 0, 'no SNAP figure without a consent to use');
@@ -835,6 +835,19 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     assert.match(await row('basis-snap'), /^Rests on the consent to use, signed [A-Z][a-z]+ \d{1,2}, \d{4}, for SNAP screening\.$/);
     await page.getByTestId('medicaid-and-chip').waitFor();
     assert.match(await page.getByTestId('medicaid-and-chip').innerText(), /The taxpayer, age 34: Medicaid likely/, 'the rules\' "filer" reads as the taxpayer');
+    // WIC: only the 4-year-old is in a WIC group, and $1,850 a month is under the $4,212 limit for 3.
+    await page.getByTestId('wic').waitFor();
+    assert.match(await row('wic-person-0'), /^Person 1, age 4, a child under 5: WIC likely\./);
+    assert.match(await row('basis-wic'), /for WIC screening\.$/);
+    await openTip('tip-wic');
+    await page.getByTestId('tip-wic').getByText('Rule wic.monthly-income-eligibility-guideline-for-family-size, in force from July 1, 2026').first().waitFor();
+    assert.ok(await page.getByTestId('tip-wic').locator('a[href^="https://www.govinfo.gov/"]').count() > 0, 'the WIC limit links to the Federal Register');
+    // LIHEAP: $22,200 is under 110 percent of the $27,320 poverty guideline for 3.
+    await page.getByTestId('liheap').waitFor();
+    assert.equal(await row('text-liheap-answer'), 'Within the federal LIHEAP income limit.');
+    await openTip('tip-liheap');
+    await page.getByTestId('tip-liheap').getByText('Rule liheap.sixty-percent-of-state-median-income-for-household, in force from October 1, 2026').first().waitFor();
+    await page.getByTestId('tip-liheap').getByText('$65,359').waitFor();
     assert.match(await page.getByTestId('referral').innerText(), /Rests on the consent to disclose[\s\S]*the Pennsylvania agency that runs SNAP and Medicaid[\s\S]*Rent and utilities a month\s*\$1,000/);
     assert.equal(await row('text-referral-not-sent'), 'Nothing was sent. This is a demonstration.');
     await openTip('tip-refund');

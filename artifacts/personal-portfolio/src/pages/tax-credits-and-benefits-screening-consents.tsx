@@ -8,7 +8,7 @@ import { SourceLink } from '@/components/tool-parts';
 import { Check } from './tax-credits-and-benefits-screening-household';
 
 /** The two benefits checks a taxpayer can consent to, each on its own. */
-export type UseId = 'snap' | 'medicaidAndChip';
+export type UseId = 'snap' | 'medicaidAndChip' | 'wic' | 'liheap';
 export interface Consents {
   /** signedFor records what the taxpayer signed for: the uses chosen, or the agency and the kinds of information a
    *  referral carries. A consent stays in effect only while those still match (26 CFR 301.7216-3(a)(3)(i)(B), (C)). */
@@ -18,20 +18,21 @@ export interface Consents {
 export type ConsentErrors = Partial<Record<string, string>>;
 
 export const BLANK_CONSENTS: Consents = {
-  use: { snap: false, medicaidAndChip: false, pin: '', signedOn: '', signedFor: '' },
+  use: { snap: false, medicaidAndChip: false, wic: false, liheap: false, pin: '', signedOn: '', signedFor: '' },
   disclose: { referral: false, pin: '', signedOn: '', signedFor: '' },
 };
 
 /** The uses a consent to use covers, as one line, so a later change of the boxes shows up as a different line. */
 const usesSigned = (use: Record<UseId, boolean>) => USE_IDS.filter((id) => use[id]).join(',');
-const USE_IDS: UseId[] = ['snap', 'medicaidAndChip'];
+const USE_IDS: UseId[] = ['snap', 'medicaidAndChip', 'wic', 'liheap'];
+const anyUse = (use: Record<UseId, boolean>) => USE_IDS.some((id) => use[id]);
 
 /** The PIN the sample family signs with, shown on the start screen. A real taxpayer types their own. */
 export const SAMPLE_PIN = '13579';
 
 /** Both consents signed for the sample family, when the visitor asks for them. */
 export const sampleConsents = (signedOn: string, referralCovers: string): Consents => ({
-  use: { snap: true, medicaidAndChip: true, pin: SAMPLE_PIN, signedOn, signedFor: 'snap,medicaidAndChip' },
+  use: { snap: true, medicaidAndChip: true, wic: true, liheap: true, pin: SAMPLE_PIN, signedOn, signedFor: USE_IDS.join(',') },
   disclose: { referral: true, pin: SAMPLE_PIN, signedOn, signedFor: referralCovers },
 });
 
@@ -52,6 +53,8 @@ export const STATEMENTS = {
 export const USES: { id: UseId; name: string; reads: string }[] = [
   { id: 'snap', name: 'SNAP screening', reads: 'Reads the household members and their ages, who buys food together, W-2 wages, rent and utilities, and child care.' },
   { id: 'medicaidAndChip', name: 'Medicaid and CHIP screening', reads: 'Reads the State, the household members, their ages and who is pregnant, who the return claims, and W-2 wages.' },
+  { id: 'wic', name: 'WIC screening', reads: 'Reads the State, the household members, their ages, who is pregnant, breastfeeding or had a pregnancy end in the last 6 months, and W-2 wages. Uses the SNAP and Medicaid results only when those checks are chosen too.' },
+  { id: 'liheap', name: 'LIHEAP screening', reads: 'Reads the State, how many people live in the home, who the return claims, and W-2 wages. Uses the SNAP result only when that check is chosen too.' },
 ];
 
 export const CONSENT_SOURCES = [
@@ -79,9 +82,9 @@ export const referralCovers = (place: string | null, fields: ReferralField[]) =>
 export function consentProblems(consents: Consents, canRefer: boolean): ConsentErrors {
   const errors: ConsentErrors = {};
   const { use, disclose } = consents;
-  const anyUse = use.snap || use.medicaidAndChip;
-  if (anyUse && !isSignature(use.pin)) errors.usePin = 'Consent to use: the taxpayer types a PIN of at least 5 characters to sign, or clear the checked uses to say no.';
-  if (!anyUse && use.pin.trim() !== '') errors.useChoice = 'Consent to use: check each use the taxpayer agrees to, or clear the PIN to say no.';
+  const chosen = anyUse(use);
+  if (chosen && !isSignature(use.pin)) errors.usePin = 'Consent to use: the taxpayer types a PIN of at least 5 characters to sign, or clear the checked uses to say no.';
+  if (!chosen && use.pin.trim() !== '') errors.useChoice = 'Consent to use: check each use the taxpayer agrees to, or clear the PIN to say no.';
   if (canRefer) {
     if (disclose.referral && !isSignature(disclose.pin)) errors.disclosePin = 'Consent to disclose: the taxpayer types a PIN of at least 5 characters to sign, or clear the box to say no.';
     if (!disclose.referral && disclose.pin.trim() !== '') errors.discloseChoice = 'Consent to disclose: check the box if the taxpayer agrees to the referral, or clear the PIN to say no.';
@@ -92,8 +95,8 @@ export function consentProblems(consents: Consents, canRefer: boolean): ConsentE
 /** The consent to use in effect: which checks it allows and when it was signed, or null when it is not signed. */
 export function useInEffect(consents: Consents): { uses: Record<UseId, boolean>; signedOn: string } | null {
   const { use } = consents;
-  if (!(use.snap || use.medicaidAndChip) || !isSignature(use.pin) || !use.signedOn || use.signedFor !== usesSigned(use)) return null;
-  return { uses: { snap: use.snap, medicaidAndChip: use.medicaidAndChip }, signedOn: use.signedOn };
+  if (!anyUse(use) || !isSignature(use.pin) || !use.signedOn || use.signedFor !== usesSigned(use)) return null;
+  return { uses: { snap: use.snap, medicaidAndChip: use.medicaidAndChip, wic: use.wic, liheap: use.liheap }, signedOn: use.signedOn };
 }
 
 /** The consent to disclose in effect, or null when it is not signed, there is no agency to name, or the agency or the
@@ -106,7 +109,7 @@ export function referralInEffect(consents: Consents, canRefer: boolean, covers: 
 
 /** The consents as signed today: a signed form takes today's date, and a form the taxpayer said no to keeps none. */
 export function signConsents(consents: Consents, today: string, canRefer: boolean, referralCovers: string): Consents {
-  const useSigned = (consents.use.snap || consents.use.medicaidAndChip) && isSignature(consents.use.pin);
+  const useSigned = anyUse(consents.use) && isSignature(consents.use.pin);
   const referralSigned = canRefer && consents.disclose.referral && isSignature(consents.disclose.pin);
   return {
     use: { ...consents.use, signedOn: useSigned ? today : '', signedFor: useSigned ? usesSigned(consents.use) : '' },
@@ -120,7 +123,10 @@ export function restoredConsents(saved: unknown): Consents {
   const { use, disclose } = saved as Partial<Consents>;
   const text = (value: unknown) => (typeof value === 'string' ? value : '');
   return {
-    use: { snap: use?.snap === true, medicaidAndChip: use?.medicaidAndChip === true, pin: text(use?.pin), signedOn: text(use?.signedOn), signedFor: text(use?.signedFor) },
+    use: {
+      snap: use?.snap === true, medicaidAndChip: use?.medicaidAndChip === true, wic: use?.wic === true, liheap: use?.liheap === true,
+      pin: text(use?.pin), signedOn: text(use?.signedOn), signedFor: text(use?.signedFor),
+    },
     disclose: { referral: disclose?.referral === true, pin: text(disclose?.pin), signedOn: text(disclose?.signedOn), signedFor: text(disclose?.signedFor) },
   };
 }
