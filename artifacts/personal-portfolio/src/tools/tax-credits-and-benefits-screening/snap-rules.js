@@ -48,7 +48,7 @@ const allowanceJurisdiction = (jurisdiction, newYorkArea) => (jurisdiction === N
  * snap.standard-utility-allowance.published: false means the shared rules hold no figure for that jurisdiction, kind
  * and month, so the screen cannot tell the allowance and uses the costs the household enters.
  */
-export function utilityAllowance({ jurisdiction = '', newYorkArea = null, kind = 'none', size }) {
+export function utilityAllowance({ jurisdiction = '', newYorkArea = '', kind = 'none', size }) {
   if (kind === 'none') return { kind, published: false, allowanceCents: 0, facts: null };
   const facts = {
     jurisdiction_code: allowanceJurisdiction(jurisdiction, newYorkArea),
