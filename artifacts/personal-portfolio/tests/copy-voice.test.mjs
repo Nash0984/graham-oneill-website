@@ -297,9 +297,12 @@ test('the screener page says how it differs from the other tools, and its name l
   const blueprint = readFileSync(new URL('../src/pages/notes/where-ai-touches-a-benefits-case.tsx', import.meta.url), 'utf8');
   assert.equal(META.taxCreditsAndBenefitsScreening.title, 'Tax and Benefits Screener');
   assert.match(page, /How it differs from my other tools/);
-  for (const href of ['/tools#tool-policy-navigator', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary']) {
-    assert.ok(page.includes(`href="${href}"`), `the screener links ${href}`);
-  }
-  assert.match(page, /doesn't ask about\s+immigration status/);
+  // Dec 12, 2026: Graham meant every other tool on the site. Each Tools row after the screener gets one line,
+  // in Tools page order, linked to its row.
+  const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
+  const rowIds = [...tools.matchAll(/^ {4}id: '(tool-[a-z-]+)'/gm)].map(([, id]) => id).filter((id) => id !== 'tool-screening');
+  const listed = page.slice(page.indexOf('const OTHER_TOOLS'), page.indexOf('];', page.indexOf('const OTHER_TOOLS')));
+  assert.deepEqual([...listed.matchAll(/id: '(tool-[a-z-]+)'/g)].map(([, id]) => id), rowIds);
+  assert.ok(page.includes('href={`/tools#${tool.id}`}'), 'each line links to its Tools row');
   for (const source of [page, blueprint, JSON.stringify(META)]) assert.doesNotMatch(source, /tax credits and SNAP screening/i);
 });

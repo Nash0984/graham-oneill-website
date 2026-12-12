@@ -878,6 +878,16 @@ export default function TaxCreditsAndBenefitsScreening() {
   );
 }
 
+/** The site's other tools, in the order of the Tools page, each with the one job it does. */
+const OTHER_TOOLS = [
+  { id: 'tool-immigration-status', name: META.benefitsByImmigrationStatus.title, does: 'shows which of 18 federal programs a person can get from the code on their green card, I-94 or work permit.' },
+  { id: 'tool-form-checker', name: META.medicalExemptionFormChecker.title, does: 'shows whether a person needs a SNAP or Medicaid medical exemption form, and whether a form asks for more than the federal rules.' },
+  { id: 'tool-plain-language-glossary', name: META.plainLanguagePublicBenefitsGlossary.title, does: 'gives the plain words for a benefits term with the rule behind it, and checks whether a notice or text message reads plainly.' },
+  { id: 'tool-policy-navigator', name: 'Tax and Benefits Policy Navigator', does: 'quotes tax and benefit rules across 44 programs and 61 jurisdictions in their sources\' exact words.' },
+  { id: 'tool-partner-change-reporting', name: 'Partner change reporting', does: 'lets an organization report a person\'s work hours or exemption for SNAP or Medicaid, and checks whether the report can count.' },
+  { id: 'tool-qc-review', name: 'Benefits quality control system', does: 'keeps a SNAP quality control review in one place, from the case record to supervisor clearance.' },
+];
+
 function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<HTMLHeadingElement | null>; onStart: () => void; onSample: (withConsents: boolean) => void }) {
   const [withConsents, setWithConsents] = useState(false);
   const consentsId = useId();
@@ -920,28 +930,12 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         <h2 id="screener-others-title" className="screener-start-title">How it differs from my other tools</h2>
         <p>
           This screener follows one free tax site visit: the intake in Form 13614-C order, the federal return, then
-          only the benefits checks the taxpayer signs for. For other questions, use these:
+          only the benefits checks the taxpayer signs for. Each of my other tools does a different job:
         </p>
         <ul className="usa-list" data-testid="list-screener-others">
-          <li>
-            <Link href="/tools#tool-policy-navigator">Tax and Benefits Policy Navigator</Link>: look up, quote or compare
-            a tax or benefit rule, or check a household outside a tax visit, across 44 programs and 61 jurisdictions.
-            It runs on its own site.
-          </li>
-          <li>
-            <Link href="/tools/benefits-by-immigration-status">{META.benefitsByImmigrationStatus.title}</Link>: see which
-            of 18 federal programs the code on a green card, I-94 or work permit opens. This screener doesn't ask about
-            immigration status.
-          </li>
-          <li>
-            <Link href="/tools/medical-exemption-form-checker">{META.medicalExemptionFormChecker.title}</Link>: see if a
-            person needs a medical exemption form under the SNAP and Medicaid work rules, and check one. This screener
-            doesn't cover the work rules.
-          </li>
-          <li>
-            <Link href="/tools/plain-language-public-benefits-glossary">{META.plainLanguagePublicBenefitsGlossary.title}</Link>:
-            find the plain words for a benefits term, or check a notice or text message before it goes out.
-          </li>
+          {OTHER_TOOLS.map((tool) => (
+            <li key={tool.id}><Link href={`/tools#${tool.id}`}>{tool.name}</Link> {tool.does}</li>
+          ))}
         </ul>
       </section>
       <p className="screener-private">Nothing you type is sent.</p>
