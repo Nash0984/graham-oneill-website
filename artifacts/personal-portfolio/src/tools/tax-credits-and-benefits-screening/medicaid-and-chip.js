@@ -10,8 +10,7 @@
 // other people's income, the kind and amount of income other than wages when Part III says someone had it, and
 // coverage while pregnant) stays here as the screen's own limits: NOT_ASKED, CHILD_NOT_ASKED and the facts it tries
 // both ways, NOT_ASKED_WHILE_PREGNANT and ELECTIONS. tests/tools-households-by-program.test.mjs checks it.
-import RULES from '../benefit-and-tax-rules/rules.json' with { type: 'json' };
-import MEDICAID_AND_CHIP_RULES from '../benefit-and-tax-rules/medicaid-and-chip-rules.json' with { type: 'json' };
+import { RULES, MEDICAID_AND_CHIP_RULES } from '../benefit-and-tax-rules/rule-files.js';
 import { RuleBook } from '../benefit-and-tax-rules/rule-book.js';
 import { BENEFIT_RULES_DAY, CHILD_RELATIONSHIPS, OTHER_INCOME_NOT_ADDED, inMagiHousehold, isTaxUnitAdult, membersOf } from './households-by-program.js';
 import { JURISDICTIONS } from './jurisdictions.js';

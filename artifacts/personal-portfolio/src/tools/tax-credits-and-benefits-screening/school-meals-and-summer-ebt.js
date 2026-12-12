@@ -10,7 +10,7 @@
 // reason: income other than wages (run again with more income than any limit), and whether a child of 5 to 18 is of
 // compulsory school age in their State. Without consent to the SNAP check, no one is taken to get SNAP, and the reason
 // says when SNAP would change the answer. tests/tools-school-meals-summer-ebt-tanf-and-state-eitc.test.mjs checks it.
-import SCHOOL_MEALS_AND_SUMMER_EBT_RULES from '../benefit-and-tax-rules/school-meals-and-summer-ebt-rules.json' with { type: 'json' };
+import { SCHOOL_MEALS_AND_SUMMER_EBT_RULES } from '../benefit-and-tax-rules/rule-files.js';
 import { RuleBook } from '../benefit-and-tax-rules/rule-book.js';
 import { withPlainCitations } from './citations.js';
 import { BENEFIT_RULES_DAY, SCHOOL_QUESTIONS_UNDER_AGE, homeOf, isTaxUnitAdult } from './households-by-program.js';
