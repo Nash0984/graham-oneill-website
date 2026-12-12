@@ -41,7 +41,7 @@ export const META = {
     // confirms it. The route and file names still say tax-credits-and-benefits-screening.
     title: 'Tax and Benefits Screener',
     description:
-      'Walk one free tax site visit as a volunteer: a 2026 refund estimate, then SNAP, Medicaid, WIC, school meals and more, side by side on signed consent.',
+      'Walk one free tax site visit: a 2026 refund estimate, then SNAP, Medicaid, WIC, school meals and more, side by side on signed consent.',
   },
   benefitsByImmigrationStatus: {
     title: 'Benefits by immigration status',

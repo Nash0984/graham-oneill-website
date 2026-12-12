@@ -840,9 +840,9 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     await page.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
     // Every program from the one visit, side by side, with where SNAP opens school meals, Summer EBT and WIC.
     await page.getByTestId('cross-enrollment').waitFor();
-    assert.equal(await row('text-cross-enrollment-lead'), 'One intake checked 7 of 7 benefits programs: the family may qualify for 6.');
+    assert.equal(await row('text-cross-enrollment-lead'), 'The intake checked 7 of 7 benefits programs: the family may qualify for 6.');
     assert.match(await row('program-snap'), /SNAP food benefits\s*May qualify: about \$539 a month/);
-    assert.match(await row('program-schoolMeals'), /No application: the school district certifies from SNAP records\./);
+    assert.match(await row('program-schoolMeals'), /No application once the family gets SNAP: the school district certifies from SNAP records\./);
     assert.match(await page.getByTestId('list-cross-enrollment-links').innerText(), /42 U\.S\.C\. 1758\(b\)\(4\)/);
     assert.ok(
       await page.evaluate(() => document.querySelector('[data-testid="cross-enrollment"]').compareDocumentPosition(document.querySelector('[data-testid="benefits-checks"]')) & Node.DOCUMENT_POSITION_FOLLOWING),

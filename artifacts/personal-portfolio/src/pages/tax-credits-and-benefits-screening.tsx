@@ -859,7 +859,7 @@ export default function TaxCreditsAndBenefitsScreening() {
           <h3>Why I built it and how it is checked</h3>
           <p>
             At Campaign for Working Families I trained staff to prepare returns and enroll people in benefits in the
-            same visit, and built the consent steps. This tool walks that visit from the volunteer's seat, with the rule
+            same visit, and built the consent steps. This tool walks that visit from the volunteers' side, with the rule
             behind each figure and the consent behind each benefits check.
           </p>
           <ul>
@@ -898,13 +898,13 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
         <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
         <p className="lede">
-          Walk one free tax site visit as an IRS-certified volunteer. It does two jobs from one intake: an estimate of
-          the refund, its credits and the State earned income credit, and cross-enrollment, which means checking the
-          family for every benefit the same answers can screen. Those are Supplemental Nutrition Assistance Program
+          Walk one free tax site visit from the volunteers' side. One intake does two jobs: it estimates the refund,
+          its credits and the State earned income credit, and it checks the family for benefits from the same answers,
+          which is called cross-enrollment. The benefits checks cover Supplemental Nutrition Assistance Program
           (SNAP) benefits, Medicaid, the Children's Health Insurance Program (CHIP), the Special Supplemental Nutrition
           Program for Women, Infants, and Children (WIC), the Low Income Home Energy Assistance Program (LIHEAP), free
           or reduced price school meals, Summer EBT and Temporary Assistance for Needy Families (TANF) cash assistance.
-          Each benefits check runs only on the taxpayer's signed consent.
+          Each check runs only on the taxpayer's signed consent, and the return is prepared either way.
         </p>
       </header>
       <h2 className="screener-start-title">What the taxpayer brings</h2>
@@ -916,11 +916,12 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
       </ul>
       <h2 className="screener-start-title">How one visit reaches every program</h2>
       <ol className="usa-list screener-bring" data-testid="list-one-visit">
-        <li>The volunteer asks the intake questions once, with a few site questions the benefits checks need.</li>
-        <li>The taxpayer picks each benefits check on a signed consent to use, and a referral on a separate consent to disclose.</li>
-        <li>The results show the refund and every program side by side: what the family may get, what to do next, and where one program opens another.</li>
+        <li>A screener goes over Form 13614-C with the taxpayer, with a few site questions the benefits checks need.</li>
+        <li>An IRS-certified volunteer settles the filing status and prepares the return.</li>
+        <li>A benefits screener, often from a partner organization, offers each benefits check on a signed consent to use, and a referral on a separate consent to disclose. The return is prepared whatever the taxpayer decides.</li>
+        <li>A quality reviewer goes over every answer and both consents with the taxpayer. The results show the refund and every program side by side: what the family may get, what to do next, and where one program opens another.</li>
       </ol>
-      <p>The visit has 6 steps: the household, filing status, income, expenses, consents and quality review.</p>
+      <p>The tool walks those parts in 6 steps: the household, filing status, income, expenses, consents and quality review.</p>
       <p className="screener-start-actions">
         <button type="button" className="usa-button screener-primary" onClick={onStart}>Start the intake</button>
       </p>
