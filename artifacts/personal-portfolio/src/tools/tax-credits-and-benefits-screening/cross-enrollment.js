@@ -1,0 +1,192 @@
+// The cross-enrollment summary of the tax credits and benefits screening: every benefits program the one tax site
+// visit checks, side by side, with the result, what the family does next and where one program's result opens
+// another. It runs no rule of its own. Each answer comes from the same program checks the results screen shows
+// (snapScreen, medicaidAndChip, wic, liheap, schoolMeals, summerEbt and tanf), run on the same intake answers, and
+// a check the taxpayer did not consent to stays unchecked. The links between programs are the federal ones:
+// - SNAP certifies a child for free school meals with no application (42 U.S.C. 1758(b)(4), 7 CFR 245.6).
+// - SNAP, or free or reduced price school meals, enrolls a child in Summer EBT with no application (7 CFR 292.2).
+// - SNAP or Medicaid meets WIC's income test (7 CFR 246.7(d)(2)(vi)); the WIC clinic still checks nutrition risk.
+// - SNAP opens LIHEAP within the federal limits (42 U.S.C. 8624(b)(2)(A)).
+// tests/tools-cross-enrollment.test.mjs checks it.
+import { medicaidAndChip } from './medicaid-and-chip.js';
+import { schoolMeals, summerEbt } from './school-meals-and-summer-ebt.js';
+import { tanf } from './tanf.js';
+import { liheap, wic } from './wic-and-liheap.js';
+
+/** The programs in the order the results screen shows their checks, with the consent each check rests on. */
+export const PROGRAMS = [
+  { id: 'snap', program: 'SNAP food benefits' },
+  { id: 'medicaidAndChip', program: 'Medicaid and CHIP health coverage' },
+  { id: 'wic', program: 'WIC nutrition help' },
+  { id: 'liheap', program: 'LIHEAP help with energy bills' },
+  { id: 'schoolMeals', program: 'Free or reduced price school meals' },
+  { id: 'summerEbt', program: 'Summer EBT food money for children' },
+  { id: 'tanf', program: 'TANF cash assistance' },
+];
+
+/** The federal links between programs, each with the law behind it. */
+export const LINK_SOURCES = {
+  schoolMeals: { label: '42 U.S.C. 1758(b)(4)', url: 'https://www.govinfo.gov/link/uscode/42/1758', detail: 'direct certification for school meals' },
+  summerEbt: { label: '7 CFR 292.2', url: 'https://www.ecfr.gov/current/title-7/section-292.2', detail: 'streamlined certification for Summer EBT' },
+  wic: { label: '7 CFR 246.7(d)(2)(vi)', url: 'https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(d)(2)(vi)', detail: 'adjunctive income eligibility for WIC' },
+  liheap: { label: '42 U.S.C. 8624(b)(2)(A)', url: 'https://www.govinfo.gov/link/uscode/42/8624', detail: 'categorical eligibility for LIHEAP' },
+};
+
+const MONEY = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const dollars = (cents) => MONEY.format(Math.round(cents / 100));
+const plural = (count, one, many) => (count === 1 ? one : many);
+const someOf = (likely, of, who) => (likely === of ? `${of === 1 ? 'the one' : `all ${of}`} ${who}` : `${likely} of ${of} ${who}`);
+
+/**
+ * Which result enrolls a child in Summer EBT with no application: SNAP, or the child's certification for free or
+ * reduced price school meals (7 CFR 292.2), or null when neither does.
+ */
+function streamlinedWords(streamlined, snapKeys) {
+  if (streamlined.length === 0) return null;
+  return streamlined.some((person) => snapKeys?.includes(person.key))
+    ? 'The SNAP result enrolls the child with no application.'
+    : 'The child\'s school meals certification enrolls them with no application.';
+}
+
+/** The reason for a "can't tell" in the summary; the program's own section below gives the exact one. */
+const CANT_TELL = 'the screen cannot tell from the intake';
+
+/** A row for a program that was not checked, and why. */
+function unchecked(id, outcome, answer, nextStep) {
+  return { id, outcome, answer, nextStep, opensFrom: null };
+}
+
+/**
+ * Every program the visit checks, with its outcome: 'likely', 'not_likely', 'cant_tell', 'not_consented',
+ * 'needs_place' or 'not_held' (a program the screen holds no rules for in that jurisdiction). A check runs only on a consent to use that names it, exactly as the results screen's checks do.
+ *
+ * @param {{
+ *   input: import('./households-by-program.js').ScreeningIncome | null,
+ *   who: import('./household.js').HouseholdEvaluation | null,
+ *   jurisdiction: string,
+ *   county: string,
+ *   uses: Record<string, boolean> | null,
+ *   snap: { likely: boolean, benefitCents: number, otherIncome: boolean, expeditedDays: number | null, memberKeys: string[] },
+ *   referralAgency: string | null,
+ * }} visit
+ */
+export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, referralAgency }) {
+  const consented = (id) => uses?.[id] === true;
+  const placed = input !== null && who !== null && jurisdiction !== '';
+  // The other checks count SNAP as known only when wages are all the income, as the results screen's checks do.
+  const snapCounts = snap.likely && !snap.otherIncome;
+  const snapKnown = consented('snap') ? { snapKeys: snapCounts ? snap.memberKeys : [] } : { snapKeys: null };
+  const referred = (program) => (referralAgency ? `A referral to ${referralAgency} is ready on the signed consent to disclose.` : `The household applies with the ${program} agency where they live.`);
+  const medicaidPeople = consented('medicaidAndChip') && placed ? medicaidAndChip(input, who, jurisdiction).people : null;
+
+  const rows = PROGRAMS.map(({ id, program }) => {
+    if (!consented(id)) return { program, ...unchecked(id, 'not_consented', 'the taxpayer did not sign for this check', 'The taxpayer can sign a consent to use for this check.') };
+    if (id !== 'snap' && !placed) return { program, ...unchecked(id, 'needs_place', 'Part I does not say where the household lives', 'Add where the household lives in Part I.') };
+    return { program, ...rowFor(id) };
+  });
+
+  function rowFor(id) {
+    if (id === 'snap') {
+      if (!snap.likely) return unchecked(id, 'not_likely', 'wages are over the SNAP limits', 'The household can still apply. The SNAP agency decides.');
+      const amount = `${snap.otherIncome ? 'on wages alone, about' : 'about'} ${dollars(snap.benefitCents)} a month`;
+      const fast = snap.expeditedDays ? `, possibly within ${snap.expeditedDays} days` : '';
+      return { id, outcome: snap.otherIncome ? 'cant_tell' : 'likely', answer: `${amount}${fast}`, nextStep: referred('SNAP'), opensFrom: null };
+    }
+    if (id === 'medicaidAndChip') {
+      const likely = medicaidPeople.filter((person) => person.result === 'medicaid' || person.result === 'chip').length;
+      const cantTell = medicaidPeople.filter((person) => person.result === 'cant_tell').length;
+      if (likely > 0) return { id, outcome: 'likely', answer: `${someOf(likely, medicaidPeople.length, plural(medicaidPeople.length, 'person', 'people'))}`, nextStep: referred('Medicaid'), opensFrom: null };
+      return unchecked(id, cantTell > 0 ? 'cant_tell' : 'not_likely', cantTell > 0 ? CANT_TELL : 'no one is under the income limits', 'The Medicaid agency decides.');
+    }
+    if (id === 'wic') {
+      const medicaidKeys = medicaidPeople ? medicaidPeople.filter((person) => person.result === 'medicaid').map((person) => person.key) : null;
+      const result = wic(input, who, jurisdiction, { snapKeys: snapKnown.snapKeys, medicaidKeys });
+      if (result.people.length === 0) return unchecked(id, 'not_likely', 'no one is pregnant, breastfeeding, up to 6 months after a pregnancy ended, an infant or a child under 5', 'Nothing to do now. A pregnancy or a new baby changes this.');
+      const likely = result.people.filter((person) => person.result === 'wic');
+      const through = likely.filter((person) => snapKnown.snapKeys?.includes(person.key) || medicaidKeys?.includes(person.key));
+      if (likely.length === 0) {
+        const cantTell = result.people.some((person) => person.result === 'cant_tell');
+        return unchecked(id, cantTell ? 'cant_tell' : 'not_likely', cantTell ? CANT_TELL : 'family income is over the WIC limit', 'The WIC clinic decides.');
+      }
+      const programs = [...new Set(through.map((person) => (snapKnown.snapKeys?.includes(person.key) ? 'SNAP' : 'Medicaid')))].join(' and ');
+      return {
+        id,
+        outcome: 'likely',
+        answer: `${someOf(likely.length, result.people.length, plural(result.people.length, 'person in a WIC group', 'people in a WIC group'))}`,
+        nextStep: 'The family contacts the WIC clinic, which checks nutrition risk and decides.',
+        opensFrom: through.length > 0 ? `The ${programs} result meets WIC's income test.` : null,
+      };
+    }
+    if (id === 'liheap') {
+      const result = liheap(input, who, jurisdiction, consented('snap') ? snapCounts : null);
+      const answers = { within: 'within the federal income limit', through_snap: 'within the federal limits through SNAP', not_likely: 'over the federal income limit', cant_tell: CANT_TELL };
+      const outcome = { within: 'likely', through_snap: 'likely', not_likely: 'not_likely', cant_tell: 'cant_tell' }[result.result];
+      return {
+        id, outcome, answer: answers[result.result],
+        nextStep: 'The household applies with the LIHEAP agency where they live, which sets its own limits.',
+        opensFrom: result.result === 'through_snap' ? 'The SNAP result opens LIHEAP within the federal limits.' : null,
+      };
+    }
+    if (id === 'schoolMeals') {
+      const result = schoolMeals(input, who, jurisdiction, snapKnown);
+      if (result.people.length === 0) return unchecked(id, 'not_likely', 'no child goes to a school that serves meals', 'Nothing to do now.');
+      const likely = result.people.filter((person) => person.result === 'free' || person.result === 'reduced-price');
+      const direct = likely.filter((person) => person.certification === 'required');
+      if (likely.length === 0) {
+        const cantTell = result.people.some((person) => person.result === 'cant_tell');
+        return unchecked(id, cantTell ? 'cant_tell' : 'not_likely', cantTell ? CANT_TELL : 'family income is over the reduced price limit', 'The school district decides.');
+      }
+      return {
+        id,
+        outcome: 'likely',
+        answer: `${someOf(likely.length, result.people.length, plural(result.people.length, 'child checked', 'children checked'))}, for ${likely.every((person) => person.result === 'free') ? 'free' : 'free or reduced price'} meals`,
+        nextStep: direct.length === likely.length ? 'No application: the school district certifies from SNAP records.' : 'The family fills out the school meals application.',
+        opensFrom: direct.length > 0 ? 'The SNAP result certifies the child for free meals with no application.' : null,
+      };
+    }
+    if (id === 'summerEbt') {
+      const result = summerEbt(input, who, jurisdiction, snapKnown);
+      if (result.people.length === 0) return unchecked(id, 'not_likely', 'no child of school age to check', 'Nothing to do now.');
+      const likely = result.people.filter((person) => person.result === 'eligible');
+      const streamlined = likely.filter((person) => person.streamlined);
+      if (likely.length === 0) {
+        const cantTell = result.people.some((person) => person.result === 'cant_tell');
+        return unchecked(id, cantTell ? 'cant_tell' : 'not_likely', cantTell ? CANT_TELL : 'family income is over the limit', `${result.jurisdiction.name}'s agency decides.`);
+      }
+      return {
+        id,
+        outcome: 'likely',
+        answer: `${someOf(likely.length, result.people.length, plural(result.people.length, 'child checked', 'children checked'))}, for summer ${result.summer}`,
+        nextStep: `${result.jurisdiction.name}'s agency decides whether it takes part. ${streamlined.length === likely.length ? 'No application where it does.' : 'The family applies where it does.'}`,
+        opensFrom: streamlinedWords(streamlined, snapKnown.snapKeys),
+      };
+    }
+    const result = tanf(input, who, jurisdiction, county);
+    const answers = {
+      may_be_eligible: 'within the limits', only_if_recent: 'only if the family got TANF in the last 4 months', not_likely: 'family income is over the limits',
+      cant_tell: CANT_TELL, no_minor_child: 'no child or pregnant woman in the family', needs_county: 'Part I gives no county', not_held: 'the screen holds no TANF limits for this jurisdiction yet',
+    };
+    const outcome = { may_be_eligible: 'likely', only_if_recent: 'cant_tell', not_likely: 'not_likely', no_minor_child: 'not_likely', not_held: 'not_held' }[result.result] ?? 'cant_tell';
+    const grant = result.result === 'may_be_eligible' && result.maximumGrantCents !== null ? `, a grant of up to ${dollars(result.maximumGrantCents)} a month` : '';
+    const nextStep = { likely: referred('TANF'), not_held: 'The household can ask the TANF agency where they live.' }[outcome] ?? 'The TANF agency decides.';
+    return { id, outcome, answer: `${answers[result.result]}${grant}`, nextStep, opensFrom: null };
+  }
+
+  const count = (outcome) => rows.filter((row) => row.outcome === outcome).length;
+  const checked = rows.filter((row) => !['not_consented', 'needs_place', 'not_held'].includes(row.outcome)).length;
+  return {
+    rows,
+    checked,
+    likely: count('likely'),
+    cantTell: count('cant_tell'),
+    links: rows.filter((row) => row.opensFrom !== null).map((row) => ({ id: row.id, program: row.program, words: row.opensFrom, source: LINK_SOURCES[row.id] })),
+  };
+}
+
+/** The line over the summary: how many programs the one visit checked and how many the family may get. */
+export function summaryLead({ checked, likely, cantTell }, total = PROGRAMS.length) {
+  if (checked === 0) return `The intake can check ${total} benefits programs, but the taxpayer signed no consent to use, so none was checked.`;
+  const may = likely === 0 ? 'none looks likely' : `the family may qualify for ${likely}`;
+  const unsure = cantTell > 0 ? `, and the screen can't tell yet for ${cantTell}` : '';
+  return `One intake checked ${checked} of ${total} benefits ${plural(total, 'program', 'programs')}: ${may}${unsure}.`;
+}

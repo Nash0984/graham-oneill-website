@@ -868,7 +868,8 @@ export default function TaxCreditsAndBenefitsScreening() {
             <li>Each SNAP line comes from the shared rules, with its rule and version: the medical deduction for a member 60 or older or with disability benefits, the jurisdiction's standard utility allowance, and the three tests for SNAP within 7 days. The same screen also runs the calculation code of my SNAP quality control review platform, copied without changes, as a second check, and the page says whether the two agree.</li>
             <li>Who is in each SNAP and Medicaid household, each Medicaid and CHIP income test, each WIC group and income test, the federal LIHEAP limits, each child's school meals and Summer EBT result, Pennsylvania's TANF tests and grant, and the State earned income credit come from the shared rules, run by the rules repository's own engine, with the law behind each one.</li>
             <li>Where the intake does not know a fact a rule reads, such as income other than wages or whether a child is of compulsory school age, the screen runs the rule both ways and says "can't tell" when the answers differ.</li>
-            <li>WIC counts a SNAP or Medicaid result toward its income test, and school meals and Summer EBT count a SNAP result, only when the taxpayer consented to that check too.</li>
+            <li>The results put every program side by side and name where one result opens another, with the law: SNAP certifies a child for free school meals with no application (42 U.S.C. 1758(b)(4)), SNAP or school meals enrolls a child in Summer EBT (7 CFR 292.2), SNAP or Medicaid meets WIC's income test (7 CFR 246.7(d)(2)(vi)), and SNAP opens LIHEAP within the federal limits (42 U.S.C. 8624(b)(2)(A)).</li>
+            <li>A program counts another program's result only when the taxpayer consented to that check too.</li>
             <li>Tests check the page's figures against answers worked by hand for 11 households.</li>
             <li>The family is fictional. Nothing you type is sent. It stays in this browser tab until the tab is closed.</li>
           </ul>
@@ -897,9 +898,10 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
         <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
         <p className="lede">
-          Walk one free tax site visit as an IRS-certified volunteer: the intake, an estimate of the refund, its
-          credits and the State earned income credit, then checks for Supplemental Nutrition Assistance Program (SNAP)
-          benefits, Medicaid, the Children's Health Insurance Program (CHIP), the Special Supplemental Nutrition
+          Walk one free tax site visit as an IRS-certified volunteer. It does two jobs from one intake: an estimate of
+          the refund, its credits and the State earned income credit, and cross-enrollment, which means checking the
+          family for every benefit the same answers can screen. Those are Supplemental Nutrition Assistance Program
+          (SNAP) benefits, Medicaid, the Children's Health Insurance Program (CHIP), the Special Supplemental Nutrition
           Program for Women, Infants, and Children (WIC), the Low Income Home Energy Assistance Program (LIHEAP), free
           or reduced price school meals, Summer EBT and Temporary Assistance for Needy Families (TANF) cash assistance.
           Each benefits check runs only on the taxpayer's signed consent.
@@ -912,6 +914,12 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         <li>Picture ID</li>
         <li>The monthly rent, utilities and child care, for the benefits checks</li>
       </ul>
+      <h2 className="screener-start-title">How one visit reaches every program</h2>
+      <ol className="usa-list screener-bring" data-testid="list-one-visit">
+        <li>The volunteer asks the intake questions once, with a few site questions the benefits checks need.</li>
+        <li>The taxpayer picks each benefits check on a signed consent to use, and a referral on a separate consent to disclose.</li>
+        <li>The results show the refund and every program side by side: what the family may get, what to do next, and where one program opens another.</li>
+      </ol>
       <p>The visit has 6 steps: the household, filing status, income, expenses, consents and quality review.</p>
       <p className="screener-start-actions">
         <button type="button" className="usa-button screener-primary" onClick={onStart}>Start the intake</button>
@@ -930,7 +938,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         <h2 id="screener-others-title" className="screener-start-title">How it differs from my other tools</h2>
         <p>
           This screener follows one free tax site visit: the intake in Form 13614-C order, the federal return, then
-          only the benefits checks the taxpayer signs for. Each of my other tools does a different job:
+          every benefits check the taxpayer signs for, side by side. Each of my other tools does a different job:
         </p>
         <ul className="usa-list" data-testid="list-screener-others">
           {OTHER_TOOLS.map((tool) => (

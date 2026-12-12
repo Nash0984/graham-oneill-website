@@ -237,3 +237,9 @@
 .screener.uswds-tool .screener-allowance { margin-block: 1rem; }
 .screener.uswds-tool .screener-expedited { margin-block: 1rem; }
 .screener.uswds-tool .screener-expedited .screen-rule { display: block; margin-top: .25rem; color: var(--muted); font-size: var(--text-sm); }
+
+/* The cross-enrollment summary: every program from the one visit, side by side, under the refund. */
+.screener-programs { margin-top: 2rem; }
+.screener-programs-table th[scope="row"] { font-weight: 700; }
+.screener-program-opens { display: block; margin-top: .25rem; color: var(--muted); }
+@media (min-width: 40em) { .screener-programs-table th[scope="row"] { width: 30%; } .screener-programs-table td[data-label="Result"] { width: 36%; } }
