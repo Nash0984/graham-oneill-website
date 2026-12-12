@@ -8,7 +8,7 @@ export interface ToolVideo { file: string; seconds: number; shows: string }
 export const TOOL_VIDEOS = {
   'tax-credits-and-benefits-screening': {
     file: 'tax-credits-and-benefits-screening',
-    seconds: 177,
+    seconds: 178,
     shows:
       'A tax site volunteer walks a single parent of two in California, whose job ended in the spring, through a free tax site visit, starting from the Tools page. The intake follows Form 13614-C: the State, the parent\'s age and number, not married, and in the volunteer-only panel that the parent pays over half the cost of the home. A 4-year-old and a 7-year-old live with the parent all year, and the 7-year-old\'s school serves lunch. The volunteer settles head of household, then enters $9,000 of W-2 wages and answers the site questions for SNAP: no other income, no disability benefits and not a farmworker household. Rent of $1,100 follows, the parent pays for heating apart from it, and California\'s $686 standard utility allowance takes the place of the bills; the household has $40 in the bank. The volunteer types the parent\'s name and the tax site\'s name, which both forms carry, and the parent signs two separate consents with the wording federal rules require: a consent to use, choosing SNAP, Medicaid and CHIP, WIC, school meals and Summer EBT screening one by one, and a consent to disclose that lists every field a referral to the California agency would carry. After the quality review, the results show about $4,585 back, a SNAP check of about $808 a month that may come within 7 days because rent and utilities top income plus cash, Medicaid or CHIP likely for all 3 people, WIC likely for the 4-year-old, free school meals for the 7-year-old through the SNAP result, and Summer EBT for summer 2027, with California\'s agency deciding whether it takes part, each on the consent it rests on.',
   },
@@ -26,7 +26,7 @@ export const TOOL_VIDEOS = {
   },
   'plain-language-public-benefits-glossary': {
     file: 'plain-language-public-benefits-glossary',
-    seconds: 120,
+    seconds: 121,
     shows:
       'An agency writer in Pennsylvania must tell a household its SNAP will end, starting from the Tools page. "Fair hearing" is looked up with Pennsylvania picked, showing plain words, an example and the primary source, then eCIS, Pennsylvania\'s benefit system. Then the draft notice is checked, one click swaps in 6 plain words, and the result lists what is left to fix, each with a plain fix and its source. The office\'s text message about the notice is checked too: it takes one message, and 3 checks need a fix, a short link, a text that calls itself a notice and a link that is not an official site.',
   },
