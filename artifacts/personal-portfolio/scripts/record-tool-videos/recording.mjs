@@ -135,13 +135,14 @@ async function scrollNeeded(locator) {
 }
 
 /**
- * The smallest scroll, in pixels, that brings every locator's element above the caption bar without pushing any of
- * them under a bar at the top of the screen; 0 when they are all in the frame or cannot all fit.
+ * The smallest scroll, in pixels, that puts every locator's element in the frame as inFrame counts it: all of a short
+ * element, or its first SEEN pixels of a tall one, above the caption bar and below any bar at the top of the screen.
+ * 0 when they are all in the frame already or cannot all fit.
  */
 async function scrollToFrame(locators) {
   const boxes = (await Promise.all(locators.map((locator) => measure(locator)))).filter((box) => box && box.height > 0);
   if (!boxes.length) return 0;
-  const below = Math.max(...boxes.map((box) => box.bottom - (box.viewport - CAPTION_ZONE) + 16));
+  const below = Math.max(...boxes.map((box) => box.top + Math.min(box.height, SEEN) - (box.viewport - CAPTION_ZONE) + 16));
   const room = Math.min(...boxes.map((box) => box.top - box.covered - 24));
   if (below <= 0 || room < below) return 0;
   return Math.round(below);

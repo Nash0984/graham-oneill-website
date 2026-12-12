@@ -14,7 +14,7 @@ export const TOOL_VIDEOS = {
   },
   'benefits-by-immigration-status': {
     file: 'benefits-by-immigration-status',
-    seconds: 62,
+    seconds: 63,
     shows:
       'A benefits navigator helps a green card holder in Pennsylvania, starting from the Tools page. The category code IR1 is typed from the sample card, and 13 of 18 federal programs come back. Picking Pennsylvania adds its own rules, for 14 of 18. The SNAP row opens to show the rule and its primary sources.',
   },
