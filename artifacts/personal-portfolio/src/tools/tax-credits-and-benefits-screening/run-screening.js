@@ -4,16 +4,20 @@
 // the IRS Tax Table, EIC Table and Schedule 8812 figures in federal-tax-rules-2026.json, and the two must
 // agree line for line; any difference is listed in `crossCheck`. The SNAP screen works the FNS-380
 // worksheet from the shared SNAP rules (../benefit-and-tax-rules/snap-worksheet-rules.json) with the federal
-// figures for the 48 States and DC, and shows its lines with the sources in snap-sources.json. qc_platform's
-// calc(), copied unchanged into ../rules-engine/qc-platform, works the same worksheet as the second way, and
-// any line where the two differ is listed in the screen's `crossCheck`.
+// figures for the 48 States and DC, and shows its lines with the sources in snap-sources.json. The medical deduction
+// for an elderly or disabled member, the jurisdiction's standard utility allowance and expedited service within 7 days
+// come from the shared rules too, through snap-rules.js. qc_platform's calc(), copied unchanged into
+// ../rules-engine/qc-platform, works the same worksheet as the second way, and any line where the two differ is
+// listed in the screen's `crossCheck`.
 import { calc } from '../rules-engine/qc-platform/server/domain/calc.ts';
 import { loadSnapWorksheetRuleSet } from '../rules-engine/qc-platform-snap-worksheet-rules.js';
-import { RULE_BOOK, RuleBook } from '../benefit-and-tax-rules/rule-book.js';
-import SNAP_WORKSHEET_RULES from '../benefit-and-tax-rules/snap-worksheet-rules.json' with { type: 'json' };
+import { RULE_BOOK } from '../benefit-and-tax-rules/rule-book.js';
 import RULES from './federal-tax-rules-2026.json' with { type: 'json' };
 import SNAP_SOURCES from './snap-sources.json' with { type: 'json' };
 import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY } from './sample-family.js';
+import {
+  NEW_YORK_AREAS, SNAP_RULES_DAY, SNAP_RULE_BOOK, elderlyOrDisabled, expeditedService, isUtilityKind, medicalDeduction, shownRule, utilityAllowance,
+} from './snap-rules.js';
 
 const CENTS_PER_DOLLAR = 100;
 const PERCENT = 100;
@@ -50,6 +54,15 @@ export function checkHousehold(household) {
   if (!isWholeCents(household.withheldCents, household.wagesCents)) throw new RangeError('Tax withheld cannot be more than the wages.');
   for (const [field, name] of [['rentCents', 'Rent'], ['childCareCents', 'Child care']]) {
     if (!isWholeCents(household[field], MAXIMUM_MONTHLY_COST_CENTS)) throw new RangeError(`${name} must be from $0 to $10,000 a month.`);
+  }
+  for (const [field, name] of [['medicalCents', 'Medical costs'], ['utilityCostsCents', 'Utilities']]) {
+    if (household[field] !== undefined && !isWholeCents(household[field], MAXIMUM_MONTHLY_COST_CENTS)) throw new RangeError(`${name} must be from $0 to $10,000 a month.`);
+  }
+  if (household.liquidResourcesCents !== undefined && !isWholeCents(household.liquidResourcesCents, RULES.limits.maximumWagesCents)) throw new RangeError('Cash and bank accounts must be from $0 to $100,000.');
+  if (household.utilityKind !== undefined && !isUtilityKind(household.utilityKind)) throw new RangeError('Choose the utilities the household pays.');
+  if (household.newYorkArea != null && !NEW_YORK_AREAS.some((area) => area.id === household.newYorkArea)) throw new RangeError('Choose where in New York the household lives.');
+  if (household.snapMemberAges !== undefined && !(Array.isArray(household.snapMemberAges) && household.snapMemberAges.every((age) => Number.isInteger(age) && age >= 0))) {
+    throw new RangeError('Ages must be whole numbers.');
   }
   if (household.snapHouseholdSize !== undefined && (!Number.isInteger(household.snapHouseholdSize) || household.snapHouseholdSize < 1 || household.snapHouseholdSize > MAXIMUM_SNAP_HOUSEHOLD)) {
     throw new RangeError(`Choose a SNAP household of 1 to ${MAXIMUM_SNAP_HOUSEHOLD} people.`);
@@ -198,9 +211,7 @@ export function taxReturn(input) {
   };
 }
 
-/** February 2027, the month the family files: the day the SNAP rules are read for (fiscal year 2027 figures). */
-export const SNAP_RULES_DAY = SAMPLE_FAMILY.screeningRulesOn;
-const SNAP_RULE_BOOK = new RuleBook(SNAP_WORKSHEET_RULES);
+export { SNAP_RULES_DAY };
 const SNAP_CONTEXT = { rules: loadSnapWorksheetRuleSet(), scope: { jurisdiction: 'US', rulesInForceOn: SNAP_RULES_DAY } };
 const S = SNAP_SOURCES;
 
@@ -222,23 +233,47 @@ function snapRule(id) {
   return { id: explained.id, title: explained.title, versionFrom: explained.inForceFrom };
 }
 
-/** A SNAP screen on the same pay, a month at a time. The refund is left out, as 26 U.S.C. 6409 requires. */
+/** The words for a utility allowance kind in a line label. */
+const KIND_LABELS = {
+  'heating-and-cooling': 'heating and cooling',
+  limited: 'limited utilities',
+  electricity: 'electricity',
+  'gas-and-fuel': 'gas and fuel',
+  water: 'water',
+  sewage: 'sewer',
+  trash: 'trash',
+  telephone: 'telephone',
+};
+
+/**
+ * A SNAP screen on the same pay, a month at a time. The refund is left out, as 26 U.S.C. 6409 requires. The medical
+ * costs, utilities, cash and bank accounts and farmworker answers are optional: left out, the household has no elderly
+ * or disabled member, pays no utilities apart from its rent, and gets no expedited service check.
+ */
 export function snapScreen(input) {
   const household = checkHousehold(input);
   const size = household.snapHouseholdSize ?? household.householdSize;
   const monthlyPayCents = Math.round(household.wagesCents / MONTHS_PER_YEAR);
-  // No elderly or disabled member, no categorical eligibility, no other income or costs, not homeless, not the first month.
+  const jurisdiction = household.jurisdiction ?? '';
+  const ed = elderlyOrDisabled({ memberAges: household.snapMemberAges, disabilityBenefits: household.disabilityBenefits === true });
+  const medical = medicalDeduction({ jurisdiction, elderlyOrDisabled: ed.elderlyOrDisabled, medicalCents: household.medicalCents ?? 0 });
+  const kind = household.utilityKind ?? 'none';
+  const allowance = utilityAllowance({ jurisdiction, newYorkArea: household.newYorkArea ?? '', kind, size });
+  // Where the shared rules hold the jurisdiction's allowance, the worksheet takes it in place of the costs; elsewhere
+  // the household's own utility costs, which the intake asks for only then.
+  const utilCents = kind === 'none' ? 0 : allowance.published ? allowance.allowanceCents : household.utilityCostsCents ?? 0;
+  // No categorical eligibility, no income other than wages, not homeless, not the first month.
   const facts = {
     hh: size,
-    ed: false,
+    ed: ed.elderlyOrDisabled,
     cat: false,
     earned: monthlyPayCents,
     unearned: 0,
-    medical: 0,
+    medical: medical.worksheetMedicalCents,
     depcare: household.childCareCents,
     child: 0,
     rent: household.rentCents,
-    util: 0,
+    util: utilCents,
     homeless: false,
     homeless_actual: false,
     initial: false,
@@ -253,30 +288,76 @@ export function snapScreen(input) {
     ...Object.fromEntries(Object.entries(SNAP_OUTCOMES).map(([id, field]) => [id, second[field]])),
   };
   const differences = Object.keys(worked).filter((id) => worked[id] !== secondById[id]);
+  // Line 15 of both worksheets must equal the medical deduction rule's answer.
+  if (worked['snap.l15'] !== medical.deductionCents || second.L[15] !== medical.deductionCents) differences.push('snap.medical-deduction');
   const L = (n) => worked[`snap.l${n}`];
   const eligible = worked['snap.eligible'];
   const grossFail = worked['snap.gross-fail'];
   const benefitCents = worked['snap.allotment'];
   const line = (label, id, sources, extra = {}) => ({ label, cents: worked[id], sources, ...extra, rule: snapRule(id) });
+  const ruleLine = (label, cents, id, ruleFacts, keep) => ({ label, cents, ...shownRule(id, ruleFacts, keep) });
+  const federalOnly = (source) => source.label.startsWith('7 CFR');
+  // The allowance line links the paragraph that sets standard utility allowances and the State notice with the figure.
+  const allowanceSources = (source) => !source.label.startsWith('7 CFR') || source.label === '7 CFR 273.9(d)(6)(iii)(A)';
   const people = `${size} ${size === 1 ? 'person' : 'people'}`;
+  const edWords = `a member ${ed.age} or older or with disability benefits`;
   const grossLines = [
     line('Gross monthly pay', 'snap.l9', []),
-    line(`Gross income limit for ${people} (130% of poverty)`, 'snap.l10', [cite(S.cola), cite(S.incomeLimits)]),
+    line(ed.elderlyOrDisabled
+      ? `Gross income limit for ${people} (130% of poverty), which does not apply with ${edWords}`
+      : `Gross income limit for ${people} (130% of poverty)`, 'snap.l10', [cite(S.cola), cite(S.incomeLimits)]),
+  ];
+  const medicalLines = !ed.elderlyOrDisabled ? [] : [
+    medical.standard
+      ? ruleLine(`Medical deduction: the State's standard, for costs over ${money(medical.thresholdCents)}`, medical.deductionCents, 'snap.medical-deduction', {})
+      : ruleLine(`Medical costs over ${money(medical.thresholdCents)} (medical deduction)`, medical.deductionCents, 'snap.medical-deduction', {}, federalOnly),
+  ];
+  const utilityLines = kind === 'none' ? [] : [
+    allowance.published
+      ? ruleLine(`Standard utility allowance, ${KIND_LABELS[kind]}`, utilCents, 'snap.standard-utility-allowance', allowance.facts, allowanceSources)
+      : { label: 'Utilities the household pays', cents: utilCents, sources: [], entered: true },
   ];
   const netLines = grossFail ? [] : [
     line('Earned income deduction (20% of pay)', 'snap.l11', [cite(S.earnedIncomeDeduction)]),
     line(`Standard deduction for ${people}`, 'snap.l13', [cite(S.cola), cite(S.standardDeduction)]),
+    ...medicalLines,
     line('Child care (dependent care deduction)', 'snap.l17', [cite(S.dependentCareDeduction)]),
     line('Income after these deductions', 'snap.l22', []),
-    line('Rent, utilities included', 'snap.l24', [], { entered: true }),
+    { label: 'Rent or mortgage', cents: household.rentCents, sources: [], entered: true },
+    ...utilityLines,
+    line('Rent or mortgage plus utilities', 'snap.l24', []),
     line('Half of income after deductions', 'snap.l23', [cite(S.shelterDeduction)]),
-    line(`Shelter deduction: rent over that half, up to ${money(L(27))}`, 'snap.l29', [cite(S.cola), cite(S.shelterDeduction)]),
+    line(ed.elderlyOrDisabled
+      ? `Shelter deduction: costs over that half, with no cap for ${edWords}`
+      : `Shelter deduction: costs over that half, up to ${money(L(27))}`, 'snap.l29', [cite(S.cola), cite(S.shelterDeduction)]),
     line('Net income', 'snap.l30', [cite(S.netIncomeRounding)]),
     line(`Net income limit for ${people} (100% of poverty)`, 'snap.l31', [cite(S.cola), cite(S.incomeLimits)]),
     line('Household share: 30% of net income, rounded up', 'snap.l33', [cite(S.householdShare)]),
     line(`Maximum SNAP for ${people}`, 'snap.l32', [cite(S.cola)]),
     line('Estimated SNAP a month', 'snap.allotment', []),
   ];
+  // Expedited service: only when the intake gave the cash and bank accounts and the farmworker answer.
+  const expedited = household.liquidResourcesCents === undefined || household.destituteFarmworker === undefined ? null : (() => {
+    const rentAndUtilitiesCents = household.rentCents + utilCents;
+    const answer = expeditedService({
+      monthlyGrossIncomeCents: L(9),
+      liquidResourcesCents: household.liquidResourcesCents,
+      destituteFarmworker: household.destituteFarmworker,
+      rentOrMortgageAndUtilitiesCents: rentAndUtilitiesCents,
+    });
+    return {
+      ...answer,
+      rule: shownRule('snap.exp.entitled').rule,
+      issueRule: shownRule('snap.exp.issue-days').rule,
+      lines: [
+        line('Monthly gross income', 'snap.l9', []),
+        ruleLine('Gross income limit for expedited service', answer.grossIncomeLimitCents, 'snap.exp.gross-income-max', {}),
+        { label: 'Cash and bank accounts', cents: household.liquidResourcesCents, sources: [], entered: true },
+        ruleLine('Cash and bank accounts limit for expedited service', answer.liquidResourcesLimitCents, 'snap.exp.liquid-resources-max', {}),
+        { label: 'Rent or mortgage plus utilities, for expedited service', cents: rentAndUtilitiesCents, sources: [], entered: kind === 'none' || !allowance.published },
+      ],
+    };
+  })();
   return {
     householdSize: size,
     monthlyPayCents,
@@ -288,6 +369,10 @@ export function snapScreen(input) {
     maximumBenefitCents: L(32),
     grossLimitCents: L(10),
     netLimitCents: L(31),
+    elderlyOrDisabled: ed,
+    medical: { deductionCents: medical.deductionCents, standard: medical.standard, thresholdCents: medical.thresholdCents },
+    utilities: { kind, published: allowance.published, allowanceCents: allowance.allowanceCents, utilCents, jurisdiction, ...(kind === 'none' ? {} : shownRule('snap.standard-utility-allowance.published')) },
+    expedited,
     crossCheck: { agrees: differences.length === 0, differences },
     lines: [...grossLines, ...netLines],
   };

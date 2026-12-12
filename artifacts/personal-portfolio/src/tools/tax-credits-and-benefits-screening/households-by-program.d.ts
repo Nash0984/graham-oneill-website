@@ -9,4 +9,6 @@ export const POSTPARTUM_PERIOD_FROM_WORDS: string;
 /** The roster with W-2 wages for the year and Part III's answer to whether anyone in the household had income other than wages. */
 export type ScreeningIncome = HouseholdInput & { wagesCents: number; otherIncome: boolean };
 export interface SnapHousehold { size: number; members: string[]; memberKeys: string[]; outside: string[]; rule: RuleExplanation }
+/** Each person in the household, the filer first, with what the program rules read; `key` matches SnapHousehold.memberKeys. */
+export function membersOf(input: HouseholdInput, evaluation: HouseholdEvaluation): { key: string; label: string; age: number }[];
 export function snapHousehold(input: HouseholdInput, evaluation: HouseholdEvaluation): SnapHousehold;

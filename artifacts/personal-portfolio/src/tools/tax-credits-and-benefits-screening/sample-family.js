@@ -10,10 +10,18 @@ export const SAMPLE_FAMILY = {
   childAges: 'ages 4 and 7',
   wagesCents: 2220000,
   withheldCents: 0,
+  /** Rent a month, with the utilities included in it, so the household pays none apart from rent. */
   rentCents: 100000,
   childCareCents: 0,
-  /** Part III: no one in the household had income other than wages. */
+  /** Part III: no one in the household had income other than wages, and no one gets disability benefits. */
   otherIncome: false,
+  disabilityBenefits: false,
+  /** Not a destitute migrant or seasonal farmworker household. */
+  destituteFarmworker: false,
+  utilityKind: 'none',
+  /** Cash on hand and money in checking and savings accounts. */
+  liquidResourcesCents: 20000,
+  jurisdiction: 'PA',
   filedMonthName: 'February 2027',
   screeningRulesOn: '2027-02-01',
   refundMonth: '2027-03',
@@ -28,6 +36,11 @@ export const SAMPLE_HOUSEHOLD = {
   rentCents: SAMPLE_FAMILY.rentCents,
   childCareCents: SAMPLE_FAMILY.childCareCents,
   otherIncome: SAMPLE_FAMILY.otherIncome,
+  disabilityBenefits: SAMPLE_FAMILY.disabilityBenefits,
+  destituteFarmworker: SAMPLE_FAMILY.destituteFarmworker,
+  utilityKind: SAMPLE_FAMILY.utilityKind,
+  liquidResourcesCents: SAMPLE_FAMILY.liquidResourcesCents,
+  jurisdiction: SAMPLE_FAMILY.jurisdiction,
 };
 
 /** Quick picks for W-2 wages, with the sample family's own wages first. */
@@ -38,5 +51,5 @@ export const WAGE_CHOICES = [
   { cents: 4500000, label: '$45,000', note: 'Over the SNAP limit for 3' },
 ];
 
-/** Highest monthly rent or child care a visitor can enter. */
+/** Highest monthly rent, child care, medical costs or utilities a visitor can enter. */
 export const MAXIMUM_MONTHLY_COST_CENTS = 1000000;

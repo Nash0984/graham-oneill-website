@@ -145,13 +145,15 @@ test('the shared SNAP rules and qc_platform calc() give the same worksheet for e
 test('each SNAP line names the shared rule it reads and the version in force in February 2027', () => {
   const snap = snapScreen(SAMPLE_HOUSEHOLD);
   assert.equal(SNAP_RULES_DAY, '2027-02-01');
-  for (const line of snap.lines) {
+  // Every line but the typed rent names its rule.
+  assert.deepEqual(snap.lines.filter((line) => !line.rule).map((line) => line.label), ['Rent or mortgage']);
+  for (const line of snap.lines.filter((entry) => entry.rule)) {
     assert.match(line.rule.id, /^snap\./u, line.label);
     assert.ok(line.rule.versionFrom <= SNAP_RULES_DAY, `${line.label}: ${line.rule.versionFrom}`);
   }
-  assert.deepEqual(snap.lines.map((line) => line.rule.id), [
+  assert.deepEqual(snap.lines.filter((line) => line.rule).map((line) => line.rule.id), [
     'snap.l9', 'snap.l10', 'snap.l11', 'snap.l13', 'snap.l17', 'snap.l22', 'snap.l24', 'snap.l23', 'snap.l29', 'snap.l30', 'snap.l31', 'snap.l33', 'snap.l32', 'snap.allotment',
   ]);
-  assert.equal(snap.lines.find((line) => line.rule.id === 'snap.l32').rule.versionFrom, '2026-10-01', 'the maximum allotment reads the fiscal year 2027 version');
+  assert.equal(snap.lines.find((line) => line.rule?.id === 'snap.l32').rule.versionFrom, '2026-10-01', 'the maximum allotment reads the fiscal year 2027 version');
   assert.deepEqual(snap.crossCheck, { agrees: true, differences: [] });
 });

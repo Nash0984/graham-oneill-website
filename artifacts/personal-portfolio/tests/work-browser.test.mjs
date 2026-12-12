@@ -848,7 +848,7 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     await openTip('tip-liheap');
     await page.getByTestId('tip-liheap').getByText('Rule liheap.sixty-percent-of-state-median-income-for-household, in force from October 1, 2026').first().waitFor();
     await page.getByTestId('tip-liheap').getByText('$65,359').waitFor();
-    assert.match(await page.getByTestId('referral').innerText(), /Rests on the consent to disclose[\s\S]*the Pennsylvania agency that runs SNAP and Medicaid[\s\S]*Rent and utilities a month\s*\$1,000/);
+    assert.match(await page.getByTestId('referral').innerText(), /Rests on the consent to disclose[\s\S]*the Pennsylvania agency that runs SNAP and Medicaid[\s\S]*Rent or mortgage a month\s*\$1,000/);
     assert.equal(await row('text-referral-not-sent'), 'Nothing was sent. This is a demonstration.');
     await openTip('tip-refund');
     await page.getByRole('button', { name: /\$30,000/ }).click();
@@ -865,7 +865,7 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     await page.emulateMedia({ media: 'screen' });
 
     // A household the volunteer sets, one part of the intake a screen: married filing jointly, three children,
-    // $39,000, $1,400 rent and utilities (hand-worked in expected-results.json). Blank optional amounts count as $0.
+    // $39,000, $1,400 rent with no utilities apart from it (hand-worked in expected-results.json). Blank optional amounts count as $0.
     await page.getByRole('button', { name: 'Start again' }).click();
     assert.equal(await page.getByTestId('check-sample-consents').isChecked(), false, 'the sample consents start unchecked');
     await page.getByRole('button', { name: 'Start the intake', exact: true }).click();
@@ -894,11 +894,29 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     await next();
     // Part III asks whether anyone in the household had other income: yes or no, with nothing chosen ahead of time.
     await page.getByRole('alert').filter({ hasText: 'Select whether anyone in the household had income other than wages.' }).waitFor();
-    assert.match(await page.locator('.screener-other-income').innerText(), /Site question for benefits/);
+    assert.match(await page.locator('.screener-other-income').first().innerText(), /Site question for benefits/);
     await page.getByTestId('button-other-income-no').check();
+    // The SNAP questions in Part III: disability benefits, and the farmworker test explained with the rule's figures.
+    await page.getByRole('alert').filter({ hasText: 'Select whether anyone in the household gets disability benefits.' }).waitFor();
+    assert.match(await page.locator('.screener-other-income', { has: page.getByTestId('button-destitute-farmworker-no') }).innerText(), /will not pay more than \$25 by the 10th day after it applies/);
+    await page.getByTestId('button-disability-benefits-no').check();
+    await page.getByTestId('button-destitute-farmworker-no').check();
     await next();
     assert.match(await page.locator('.screener-field', { has: page.getByTestId('input-rent') }).innerText(), /Site question for benefits/);
     await page.getByTestId('input-rent').fill('1400');
+    // No one is 60 or older or gets disability benefits, so the screen asks no medical costs.
+    await page.getByTestId('button-utility-kind-none').waitFor();
+    assert.equal(await page.getByTestId('input-medical').count(), 0);
+    await next();
+    await page.getByRole('alert').filter({ hasText: 'Select the utilities the household pays apart from rent or mortgage.' }).waitFor();
+    await page.getByRole('alert').filter({ hasText: 'Cash and bank accounts: Enter whole dollars' }).waitFor();
+    // Pennsylvania's fiscal year 2027 allowance is not in the shared rules, so the screen says so and asks what they pay.
+    await page.getByTestId('button-utility-kind-heating-and-cooling').check();
+    assert.match(await row('text-utility-allowance-unknown'), /cannot tell Pennsylvania's standard utility allowance for February 2027/);
+    await page.getByTestId('input-utility-costs').waitFor();
+    await page.getByTestId('button-utility-kind-none').check();
+    assert.equal(await page.getByTestId('input-utility-costs').count(), 0);
+    await page.getByTestId('input-cash-and-bank').fill('500');
     await next();
 
     // The consents: two forms, the mandatory statements word for word, nothing checked, and a typed PIN to sign.
@@ -990,7 +1008,7 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     await changeAnswer('household members');
     await addChild('12');
     await next();
-    await changeAnswer('rent and utilities a month');
+    await changeAnswer('rent or mortgage a month');
     await page.getByTestId('input-rent').fill('1200');
     await next();
     await seeResults();
@@ -1067,6 +1085,58 @@ test('a signed consent stops counting when the answers it covers change, until t
   }
 });
 
+test('the SNAP check uses the jurisdiction\'s utility allowance, the medical deduction and the 7-day test', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  const next = async () => { await page.getByRole('button', { name: 'Continue' }).click(); };
+  const review = async () => { await page.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor(); };
+  try {
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
+    await page.getByTestId('check-sample-consents').check();
+    await page.getByTestId('button-wages-2220000').click();
+    await page.getByTestId('text-snap-expedited').waitFor();
+    assert.match(await page.getByTestId('text-snap-expedited').innerText(), /No test for SNAP within 7 days passed/);
+    // The family moves to California, the parent gets disability benefits and earned $9,000.
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=household&change=1`);
+    await page.getByTestId('select-jurisdiction').selectOption('CA');
+    await next();
+    await review();
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=income&change=1`);
+    await page.getByTestId('input-wages').fill('9000');
+    await page.getByTestId('button-disability-benefits-yes').check();
+    await next();
+    await review();
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=expenses&change=1`);
+    // A member with disability benefits brings the medical costs question, with the rule's $35 threshold.
+    assert.match(await page.getByTestId('text-medical-why').innerText(), /disability benefits, so SNAP counts their medical costs over \$35 a month/);
+    await page.getByTestId('input-medical').fill('120');
+    await page.getByTestId('button-utility-kind-heating-and-cooling').check();
+    assert.match(await page.getByTestId('text-utility-allowance').innerText(), /California's standard utility allowance for this is \$686 a month in February 2027[\s\S]*Rule snap.standard-utility-allowance, in force from October 1, 2026/);
+    assert.equal(await page.getByTestId('input-utility-costs').count(), 0, 'the allowance takes the place of the bills');
+    await page.getByTestId('input-cash-and-bank').fill('50');
+    await next();
+    await review();
+    assert.match(await page.locator('.screener-summary').innerText(), /Utilities paid apart from rent\s*Heating or cooling, billed apart from rent/);
+    await page.getByRole('button', { name: 'See the results' }).click();
+    // $750 of pay and $50 is less than $1,000 rent and the $686 allowance: test (iii) of 7 CFR 273.2(i)(1).
+    await page.getByTestId('text-snap-estimate').filter({ hasText: '$808' }).waitFor();
+    const expedited = await page.getByTestId('text-snap-expedited').innerText();
+    assert.match(expedited, /They may get SNAP within 7 days of applying\. Test passed: Monthly gross income plus cash and bank accounts less than rent or mortgage plus utilities \(7 CFR 273\.2\(i\)\(1\)\(iii\)\)/);
+    assert.match(expedited, /Rule snap\.exp\.entitled, in force from December 22, 2016\. Rule snap\.exp\.issue-days, in force from December 22, 2016\./);
+    await page.getByTestId('tip-snap').locator('summary').click();
+    const tip = page.getByTestId('tip-snap');
+    await tip.getByText('Standard utility allowance, heating and cooling').waitFor();
+    await tip.getByText('Medical deduction: the State\'s standard, for costs over $35').waitFor();
+    await tip.getByText('Rule snap.medical-deduction, in force from October 1, 2025').waitFor();
+    assert.ok(await tip.locator('a[href^="https://cdss.ca.gov/"]').count() > 0, 'the allowance links to the State notice');
+    await page.getByTestId('snap-cross-check').filter({ hasText: 'both give the same amount' }).waitFor();
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
 test('the screening opens answers saved before the consents screen, with the consents blank', async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = [];
@@ -1087,11 +1157,19 @@ test('the screening opens answers saved before the consents screen, with the con
       }));
     });
     // The old step name for the check screen opens the quality review, once the answers before it are complete. Part III's
-    // other income question came after this save, so the intake opens on it first.
+    // other income question and the SNAP questions came after this save, so the intake opens on them first.
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=check`);
     await page.getByRole('heading', { level: 1, name: 'Part III: income in 2026' }).waitFor();
     assert.match(page.url(), /\?step=income$/);
     await page.getByTestId('button-other-income-no').check();
+    await page.getByTestId('button-disability-benefits-no').check();
+    await page.getByTestId('button-destitute-farmworker-no').check();
+    // The SNAP questions on utilities and cash and bank accounts came after this save too.
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=check`);
+    await page.getByRole('heading', { level: 1, name: 'Expenses, cash and bank accounts' }).waitFor();
+    assert.equal(await page.getByTestId('input-rent').inputValue(), '1000', 'the saved rent is kept');
+    await page.getByTestId('button-utility-kind-none').check();
+    await page.getByTestId('input-cash-and-bank').fill('0');
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=check`);
     await page.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor();
     assert.match(page.url(), /\?step=review$/);
