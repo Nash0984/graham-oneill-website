@@ -1,16 +1,16 @@
-A tax site volunteer helps a single parent of two. What can the family get back at tax time, and, with the parent's signed consent, can they get SNAP, Medicaid or CHIP too?
+A tax site volunteer helps a single parent of two. How much can the family get back at tax time, and which benefits can they get too?
 
 The volunteer starts on the Tools page.
 
 What the taxpayer brings to the visit.
 
-Part I: the family lives in Pennsylvania, which sets the Medicaid and CHIP limits.
+Part I: the family lives in Pennsylvania, whose limits the benefits checks use.
 
 The parent is 34, with a Social Security number.
 
 Part II: not married on December 31.
 
-In the gray panel only a certified volunteer fills in: the parent pays over half the cost of the home.
+The gray panel is for certified volunteers: the parent pays over half the home's cost.
 
 Two children live with the parent all year: a 4-year-old, with a Social Security number.
 
@@ -42,10 +42,14 @@ They could get back about $10,445.
 
 Who counts for each credit, with the law behind each test.
 
-The SNAP check runs because the parent signed the consent to use for it.
+The SNAP check runs on the parent's signed consent to use.
 
 Medicaid and CHIP for each person, with Pennsylvania's limits.
 
+WIC for anyone pregnant, after a birth, or under 5.
+
+LIHEAP help with energy bills, against the federal income limits.
+
 The referral the consent to disclose allows. Nothing is sent.
 
-They could get back about $10,445. They could get about $530 a month in SNAP, and 3 of 3 people may qualify for Medicaid or CHIP, each on the parent's signed consent.
+They could get back about $10,445. About $530 a month in SNAP, Medicaid or CHIP for all 3 and WIC for one person, each on the parent's signed consent.
