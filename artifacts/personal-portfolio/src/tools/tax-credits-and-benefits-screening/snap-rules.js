@@ -58,7 +58,9 @@ export function utilityAllowance({ jurisdiction = '', newYorkArea = null, kind =
     // Alaska's allowances differ by area. The shared rules hold no Alaska figure for fiscal year 2027, so no area is asked.
     alaska_utility_area: '',
   };
-  const published = value('snap.standard-utility-allowance.published', facts) === true;
+  // The rule answers true or false; anything else would be a broken copy, read here as no figure held.
+  const answer = value('snap.standard-utility-allowance.published', facts);
+  const published = typeof answer === 'boolean' && answer;
   return { kind, published, allowanceCents: published ? value('snap.standard-utility-allowance', facts) : 0, facts };
 }
 
