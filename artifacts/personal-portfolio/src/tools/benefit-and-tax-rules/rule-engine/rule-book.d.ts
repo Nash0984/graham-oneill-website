@@ -1,4 +1,4 @@
-// Types for run-rule.js, for apps written in TypeScript.
+// Types for rule-book.js, for apps written in TypeScript.
 export type RuleValue = number | boolean | string | Record<string, number>;
 export type Facts = Record<string, number | boolean | string>;
 export interface RuleSource { label: string; url: string; detail: string | null }

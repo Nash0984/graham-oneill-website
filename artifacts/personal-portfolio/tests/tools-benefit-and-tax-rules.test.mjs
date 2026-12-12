@@ -72,7 +72,7 @@ function unanswered(fileRules, available) {
   return missing;
 }
 
-const ENGINE_FILES = ['run-rule.js', 'run-rule.d.ts'];
+const ENGINE_FILES = ['rule-engine/rule-book.js', 'rule-engine/rule-book.d.ts'];
 // With the rules clone beside this one (a working session), the copied engine must match it byte for byte, and the
 // clone must be at the commit release.json names. Without it (CI), only the SHA-256 release.json records is checked.
 const copiedFrom = release.commit;
@@ -81,18 +81,18 @@ test(hasRulesClone
   : 'the engine matches the SHA-256 release.json records (no rules clone beside this repository, so no byte comparison)', () => {
   for (const name of ENGINE_FILES) {
     const copied = fs.readFileSync(path.join(folder, name));
-    assert.equal(crypto.createHash('sha256').update(copied).digest('hex'), release.engineSha256[`engine/${name}`], `${name} differs from the engine release.json records`);
+    assert.equal(crypto.createHash('sha256').update(copied).digest('hex'), release.engineSha256[name], `${name} differs from the engine release.json records`);
   }
   if (!hasRulesClone) return;
   assert.equal(cloneCommit(), copiedFrom, `the rules clone at ${rulesClone} is not at the commit release.json names: check out ${copiedFrom} there, or copy the rules again`);
   for (const name of ENGINE_FILES) {
-    assert.deepEqual(fs.readFileSync(path.join(folder, name)), fs.readFileSync(path.join(rulesClone, 'engine', name)), `${name} differs from the rules clone's engine`);
+    assert.deepEqual(fs.readFileSync(path.join(folder, name)), fs.readFileSync(path.join(rulesClone, name)), `${name} differs from the rules clone's engine`);
   }
 });
 
 test('the site keeps no evaluator of its own', () => {
-  const siteFiles = fs.readdirSync(folder).filter((name) => name.endsWith('.js'));
-  assert.deepEqual(siteFiles.sort(), ['rule-book.js', 'run-rule.js']);
+  const siteFiles = fs.readdirSync(folder, { recursive: true }).filter((name) => name.endsWith('.js')).map((name) => name.split(path.sep).join('/'));
+  assert.deepEqual(siteFiles.sort(), ['rule-book.js', 'rule-engine/rule-book.js']);
   assert.doesNotMatch(fs.readFileSync(path.join(folder, 'rule-book.js'), 'utf8'), /\bclass\b|function /u, 'rule-book.js only builds the book; the engine evaluates');
 });
 

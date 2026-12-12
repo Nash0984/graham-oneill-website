@@ -5,9 +5,9 @@
 // toward plus infinity for a negative one), and `pct` takes a rate
 // with up to 4 decimals and rounds with its stated mode ("floor", "ceil", anything else half up) to its `step`.
 // A `ref` reads the referenced rule's version in force on the same day. Only active versions decide outcomes
-// (docs/rule-format.md): a draft is read only when `includeDrafts` is set, as the worked-example checks do.
-// scripts/check-worked-examples.mjs runs every rule's worked examples through this file, and
-// scripts/check-worked-examples.py runs them through a separate Python copy; both must pass.
+// (rule-format/rule-format.md): a draft is read only when `includeDrafts` is set, as the worked-example checks do.
+// rule-checks/check-worked-examples.mjs runs every rule's worked examples through this file, and
+// rule-checks/check-worked-examples.py runs them through a separate Python copy; both must pass.
 
 export class RuleError extends Error {}
 

@@ -1,8 +1,7 @@
 {
   "repository": "Nash0984/benefit-and-tax-rules",
-  "commit": "d8dd2eafe4ca78c7238f99b9b2d6bbe53f9f67b9",
-  "branch": "claude/tanf-and-state-eitc",
-  "note": "The commit is the head of claude/tanf-and-state-eitc, an open pull request branch not yet on main. Copy again from main once it merges.",
+  "commit": "2615fdda351f7b35527f6ceb64d8bab1bb98820a",
+  "branch": "main",
   "roots": [
     "federal.income-tax.standard-deduction",
     "federal.income-tax.taxable-income",
@@ -105,8 +104,8 @@
   "tanfRulesJsonSha256": "28088bea226d5544631277d9094fef4b0855882c6461e10cbf67777ee382cba8",
   "stateEitcRulesJsonSha256": "8375c5b0e54607295546d2d675c7e507729711a27dde8cf22590a6932582f714",
   "engineSha256": {
-    "engine/run-rule.js": "cf2955cfe3158eda8dc656a42a120d09a8d7c3f80937d881433eed77a68583d8",
-    "engine/run-rule.d.ts": "1174e35c976a8681a16d9499832062c0f5f23d1b18779d7afe5cd24dfcf988e4"
+    "rule-engine/rule-book.js": "b5df3cc17e732098feda91974771640fb62da2942db734fe5996f31fc79abaed",
+    "rule-engine/rule-book.d.ts": "e62b7b8eba54dbbe5f7b91c7ad58b2b964b44d0e805edb33a10f845638d60e86"
   },
   "workedExamplesJsonSha256": "411a053069c7c11b3d4e83235b0b4927de6f129d568790d614a57395ebb62380",
   "sourceFiles": {
