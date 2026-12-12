@@ -19,16 +19,18 @@ const value = (id, facts) => RULE_BOOK.value(id, facts, BENEFIT_RULES_DAY);
 /** Each person in the household, the filer and a spouse first, with what the program rules need to know. */
 export function membersOf(input, evaluation) {
   const married = input.maritalStatus === 'married';
+  // Breastfeeding and a pregnancy that ended in the last 6 months are asked for WIC only.
+  const afterBirth = (who) => ({ breastfeeding: Boolean(who.breastfeeding), postpartum: Boolean(who.postpartum) });
   const members = [{ key: 'filer', label: 'The filer', age: input.taxpayer.age, relation: 'self', livesHere: true, student: false,
-    pregnant: Boolean(input.taxpayer.pregnant), claimedByFiler: false, buysFood: true, citizenOrResident: true }];
+    pregnant: Boolean(input.taxpayer.pregnant), ...afterBirth(input.taxpayer), claimedByFiler: false, buysFood: true, citizenOrResident: true }];
   if (married && input.spouse) {
     members.push({ key: 'spouse', label: 'The spouse', age: input.spouse.age, relation: 'spouse', livesHere: true, student: false,
-      pregnant: Boolean(input.spouse.pregnant), claimedByFiler: false, buysFood: true, citizenOrResident: true });
+      pregnant: Boolean(input.spouse.pregnant), ...afterBirth(input.spouse), claimedByFiler: false, buysFood: true, citizenOrResident: true });
   }
   input.people.forEach((person, index) => {
     members.push({
       key: `person-${index}`, label: evaluation.people[index]?.label ?? `Person ${index + 1}`, age: person.age, relation: person.relationship,
-      livesHere: person.monthsInHome > 0, student: Boolean(person.student), pregnant: Boolean(person.pregnant),
+      livesHere: person.monthsInHome > 0, student: Boolean(person.student), pregnant: Boolean(person.pregnant), ...afterBirth(person),
       claimedByFiler: Boolean(evaluation.people[index]?.dependentChild), buysFood: person.buysFoodTogether !== false,
       citizenOrResident: person.citizenOrResident !== false,
     });
@@ -80,6 +82,7 @@ export function snapHousehold(input, evaluation) {
   return {
     size: inside.length,
     members: inside.map((member) => member.label),
+    memberKeys: inside.map((member) => member.key),
     outside: members.filter((member) => !inside.includes(member)).map((member) => member.label),
     rule: explain('snap.household.same-household'),
   };

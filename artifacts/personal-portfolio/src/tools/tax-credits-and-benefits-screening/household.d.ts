@@ -18,12 +18,16 @@ export interface PersonInput {
   paysOwnSupport: boolean;
   filesJoint: boolean;
   marriedAtYearEnd: boolean;
-  /** Pregnant now, for Medicaid and CHIP. */
+  /** Pregnant now, for Medicaid, CHIP and WIC. */
   pregnant?: boolean;
+  /** Breastfeeding a baby, with the pregnancy ended under a year ago, for WIC. */
+  breastfeeding?: boolean;
+  /** A pregnancy ended in the last 6 months, for WIC. */
+  postpartum?: boolean;
   /** Buys food and makes meals with the filer, for SNAP. Left out, yes. */
   buysFoodTogether?: boolean;
 }
-export interface AdultInput { age: number; number: NumberTypeId; pregnant?: boolean }
+export interface AdultInput { age: number; number: NumberTypeId; pregnant?: boolean; breastfeeding?: boolean; postpartum?: boolean }
 export interface HouseholdInput {
   maritalStatus: 'single' | 'married';
   taxpayer: AdultInput;

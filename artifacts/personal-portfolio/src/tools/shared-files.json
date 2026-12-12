@@ -187,10 +187,10 @@
     "rules-engine/z3-solver-stand-in.js": "84adc35ee457dd10617d35fd903fe6bb4182876083b68475d7c93c187345c254",
     "tax-credits-and-benefits-screening/expected-results.json": "7dd0d15ea83ff99fdb9dad55ada4b3f00cf733c329b39faac02e768c767e9ce7",
     "tax-credits-and-benefits-screening/federal-tax-rules-2026.json": "5b4f508538c02c2c7b3380b4c1a24ecf262800d62e54e9a64797802be469c29d",
-    "tax-credits-and-benefits-screening/household.d.ts": "6a60f91fd3d5a8281b09f18cd8ca0c14d1db7ce62866aa92b89968f751d0f4b5",
+    "tax-credits-and-benefits-screening/household.d.ts": "8d526aff13a0aa843707811c9f7bcd19c0f2000ab3f344f15023bd23709fd870",
     "tax-credits-and-benefits-screening/household.js": "65a42aedb79f6ff9440c11366440e2413ea4fcbf2b2b1d01f6eb22f7d11fb522",
-    "tax-credits-and-benefits-screening/households-by-program.d.ts": "3a4826ea38d2eb3177fcae07d1e42276df585cd9fde327b1e68bd616c300088e",
-    "tax-credits-and-benefits-screening/households-by-program.js": "8dcd6d5cc266d720bf4b8ec5a26017af02b384f702902cdc0c703acacdd77ea9",
+    "tax-credits-and-benefits-screening/households-by-program.d.ts": "ddc5d7d7006c71fb21ee585b93954c869c105aec98bba0b69ab1cbef81eea687",
+    "tax-credits-and-benefits-screening/households-by-program.js": "7058fc36772bc9080f0c31a2ed4b478ba1500fdc264ad8cca6af964cac88f0e1",
     "tax-credits-and-benefits-screening/jurisdictions.d.ts": "e18ee921c3bf322b2799a61b2f88339f3203f9d3c54e3df345e07bfcb8e2a968",
     "tax-credits-and-benefits-screening/jurisdictions.js": "eec3fbe6d2967d774dcc904b265e3640f306b602e166747e0277cbfedce8a473",
     "tax-credits-and-benefits-screening/medicaid-and-chip.d.ts": "85696bfec08e810f4e8e923e87a54c14eb51717129ff7337251c9e2b66b08a94",
@@ -198,6 +198,8 @@
     "tax-credits-and-benefits-screening/run-screening.d.ts": "00848c3e23b995079f8746e773bb9c070be90a69c5287becdb7c0931da728ce4",
     "tax-credits-and-benefits-screening/run-screening.js": "5e3b32abc010d0be0ad86a8134f013536ef91d4d6ba1200624c52d034e671d38",
     "tax-credits-and-benefits-screening/sample-family.js": "6f8d56ec974e079afee89c5cb489a5ca170bb82d49c8b23a4d3d808cb916aafe",
-    "tax-credits-and-benefits-screening/snap-sources.json": "9ef6790a3ad84d0b29cc22bfcbdb3a8c4b551075e791f4d7439ff566a8d97485"
+    "tax-credits-and-benefits-screening/snap-sources.json": "9ef6790a3ad84d0b29cc22bfcbdb3a8c4b551075e791f4d7439ff566a8d97485",
+    "tax-credits-and-benefits-screening/wic-and-liheap.d.ts": "df4e63ae3e60c5ca574b4aed7fb705bd0b709034b032a3eb2871488c11a94320",
+    "tax-credits-and-benefits-screening/wic-and-liheap.js": "4d3345d982087e6ccc12466500b75ceeb14e0c42f901fc00ff391e152d28de03"
   }
 }
