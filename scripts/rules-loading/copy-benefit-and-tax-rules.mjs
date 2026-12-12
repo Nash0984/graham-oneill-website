@@ -140,7 +140,9 @@ async function fromPublishedRelease() {
     throw error;
   }
   if (!SHA.test(release.commit ?? '')) throw new Error('The API named no release commit.');
-  const base = `/v1/releases/${encodeURIComponent(release.commit)}`;
+  // The commit goes into the next addresses only as numbers rebuilt into hex, so no text from an answer reaches a URL.
+  const commit = release.commit.match(/[0-9a-f]{8}/gu).map((part) => Number.parseInt(part, 16).toString(16).padStart(8, '0')).join('');
+  const base = `/v1/releases/${commit}`;
   const manifest = await get(`${base}/manifest`, 'text');
   if (sha256(manifest) !== release.manifestSha256) throw new Error(`The manifest of ${release.commit} does not have the SHA-256 the release records.`);
   const listed = new Map(manifest.trim().split('\n').map((line) => { const [full, running, id] = line.split(' '); return [id, { full, running }]; }));
