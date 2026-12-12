@@ -67,8 +67,10 @@ allowBuilds:
   workerd: false
 
 overrides:
-  # The latest ESLint/parser graph still selects minimatch 10, affected by
-  # GHSA-g3hv-75wg-m249. Scope to that major; verify lint and its rule tests.
+  # Guard against minimatch 10, affected by GHSA-g3hv-75wg-m249. As of
+  # 2026-12-12, eslint 10.16.0 and typescript-estree 8.74.0 request minimatch 11,
+  # so nothing in the graph selects 10 and this override has no effect today.
+  # Keep it until a lint and rule-test run passes without it.
   "minimatch@^10": "^11.0.1"
   "proxy-addr@^2": "^2.0.8"
   "source-map-js@^1": "^1.2.2"
