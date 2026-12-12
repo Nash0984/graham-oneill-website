@@ -143,8 +143,8 @@ async function scrollToFrame(locators) {
   if (!boxes.length) return 0;
   const below = Math.max(...boxes.map((box) => box.bottom - (box.viewport - CAPTION_ZONE) + 16));
   const room = Math.min(...boxes.map((box) => box.top - box.covered - 24));
-  if (below <= 0) return 0;
-  return Math.round(Math.min(below, room));
+  if (below <= 0 || room < below) return 0;
+  return Math.round(below);
 }
 
 /** Opens a recording browser. Set PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH to use a Chromium already on the machine. */
