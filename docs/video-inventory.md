@@ -14,11 +14,11 @@ Shown on each tool's own page through `ToolWalkthrough` (`src/components/tool-pa
 
 | Video | Person and task | Seconds | Size |
 | --- | --- | --- | --- |
-| `tax-credits-and-benefits-screening` | A tax site volunteer screens a single parent of two for tax credits and SNAP | 149 | 2160 KB |
-| `benefits-by-immigration-status` | A benefits navigator checks a green card holder in Pennsylvania | 63 | 948 KB |
-| `medical-exemption-form-checker` | A clinic checks a medical exemption form against the SNAP and Medicaid rules | 138 | 2288 KB |
-| `plain-language-public-benefits-glossary` | An agency writer in Pennsylvania makes a SNAP notice plainer | 73 | 1496 KB |
-| `tax-and-benefits-policy-navigator` | A benefits navigator in Philadelphia checks every program for a parent of two | 120 | 3600 KB |
+| `tax-credits-and-benefits-screening` | A tax site volunteer screens a single parent of two for tax credits and SNAP | 150 | 2208 KB |
+| `benefits-by-immigration-status` | A benefits navigator checks a green card holder in Pennsylvania | 62 | 1000 KB |
+| `medical-exemption-form-checker` | A clinic checks a medical exemption form against the SNAP and Medicaid rules | 139 | 2436 KB |
+| `plain-language-public-benefits-glossary` | An agency writer in Pennsylvania makes a SNAP notice plainer | 73 | 1548 KB |
+| `tax-and-benefits-policy-navigator` | A benefits navigator in Philadelphia checks every program for a parent of two | 121 | 3468 KB |
 
 The navigator runs on its own host, which the recorder cannot reach. Its video is recorded from a local copy of `Nash0984/tax-benefits-policy-system` (`uv run policy-system serve --seed-sql-dev`), named with `NAVIGATOR_URL`; the recorder serves that copy's pages at the public address, so the video shows the real journey from the Tools page.
 

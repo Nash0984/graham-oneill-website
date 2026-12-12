@@ -134,6 +134,19 @@ async function scrollNeeded(locator) {
   return 0;
 }
 
+/**
+ * The smallest scroll, in pixels, that brings every locator's element above the caption bar without pushing any of
+ * them under a bar at the top of the screen; 0 when they are all in the frame or cannot all fit.
+ */
+async function scrollToFrame(locators) {
+  const boxes = (await Promise.all(locators.map((locator) => measure(locator)))).filter((box) => box && box.height > 0);
+  if (!boxes.length) return 0;
+  const below = Math.max(...boxes.map((box) => box.bottom - (box.viewport - CAPTION_ZONE) + 16));
+  const room = Math.min(...boxes.map((box) => box.top - box.covered - 24));
+  if (below <= 0) return 0;
+  return Math.round(Math.min(below, room));
+}
+
 /** Opens a recording browser. Set PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH to use a Chromium already on the machine. */
 export async function startRecording(chromium, workDir) {
   rmSync(workDir, { recursive: true, force: true });
@@ -282,6 +295,11 @@ export async function startRecording(chromium, workDir) {
       // A page that is still loading shows no caption: the words wait for what they describe.
       for (const locator of current.anchors) await locator.first().waitFor({ state: 'visible', timeout: 10_000 }).catch(() => {});
       await paint(text, false);
+      // A new page can leave what the caption describes under the caption bar: the visitor scrolls it up first.
+      if (current.anchors.length && !(await inFrame(current.anchors))) {
+        const distance = await scrollToFrame(current.anchors);
+        if (distance > 0) await helpers.wheel(distance);
+      }
       await showCaption();
     },
     pause: (ms) => page.waitForTimeout(ms),
