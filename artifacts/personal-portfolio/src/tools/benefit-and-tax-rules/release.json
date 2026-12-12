@@ -1,6 +1,6 @@
 {
   "repository": "Nash0984/benefit-and-tax-rules",
-  "commit": "1be667974d2066f590c54c9dab3f5f3e71c9d4e3",
+  "commit": "23423a54a4d43b1f2ec892e348c4555e21193861",
   "roots": [
     "federal.income-tax.standard-deduction",
     "federal.income-tax.taxable-income",
@@ -17,8 +17,8 @@
     "medicaid.magi-household.member"
   ],
   "rules": 69,
-  "rulesJsonSha256": "97f6824a3716777e19aa481c1097cc058d919c6ec0050f21c82f558e88e59d38",
-  "workedExamplesJsonSha256": "9243b93cd03172ff86e597124194ac8fa94ecb62094523c7178e014bcd55c95a",
+  "rulesJsonSha256": "dc90fa1e83935d18fb5fcb54c7ed920e277fd80d1231e6938a0c093baf608aba",
+  "workedExamplesJsonSha256": "9207cf0485fd19c06722160a5e20657d6f36622f2aadb60331d8f64c9796e0c4",
   "sourceFiles": {
     "rules/US/child-tax-credit-and-credit-for-other-dependents/drive-fact-register-credit-for-other-dependents-nonrefundable-us.json": "78a9cdb54e5a0eea4a40d3cf5b2f4410685dfd48a51d098a543fe686642dbef8",
     "rules/US/child-tax-credit/federal-ctc-additional-child-tax-credit.json": "f1d601d25883a70f7175d9ebcaaf80989f4a4fc5ab39b447d42d9304bdf857da",
@@ -86,7 +86,7 @@
     "rules/US/policy-parameters/register-fed-tax-bracket-upper-cents-single-b6-us.json": "85fea8d727dc2008f3a4e34d50cf4924b6d217912772d5578f3ea9c4a6654ff6",
     "rules/US/snap/snap-hh-combine-under-age-with-parent.json": "61c8280e3d1bcfdb0ba92c922ce7559ff670c3642bd3bbaf53647b7ba6a4027e",
     "rules/US/snap/snap-hh-parental-control-child-age-under.json": "d6e52bbf531aed5503d0d627debdf1e7d61c7490ec69e4b6908f8e072cabbac6",
-    "rules/US/snap/snap-household-same-household.json": "28a3da222cc13546ca252d5d2a4bcebcd0015d0cd33c38cbdf96cfe195d968c7",
+    "rules/US/snap/snap-household-same-household.json": "91dbe3ff5fdf64572ce988381ea62266e5d5d23edcc2e54d64aced73f27fa245",
     "rules/US/child-tax-credit/workbook-yaml-tax-ctc-ctc-phaseout-start-joint-cents-us.json": "6ec401e57b0796b6d7e9350a9c6741a4ac1f513f48c0ffaded9d8d7d88b5341b",
     "rules/US/child-tax-credit/workbook-yaml-tax-ctc-ctc-phaseout-start-single-cents-us.json": "f16e91f9dd6de3603dd2de3e90cef21523c3cb4d44b8c05e54b9073114971838"
   }
