@@ -1,0 +1,23 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { DEFAULT_TOOL_LINKS, readToolLink, readToolLinks } from '../src/data/tool-links.ts';
+
+test('tool addresses come from build settings', () => {
+  assert.deepEqual(readToolLinks({}), DEFAULT_TOOL_LINKS);
+  assert.equal(DEFAULT_TOOL_LINKS.qcPlatform, '', 'the quality control system has no link until it is served again');
+  assert.doesNotMatch(Object.values(DEFAULT_TOOL_LINKS).join(' '), /onrender\.com/);
+  const links = readToolLinks({ VITE_TOOL_URL_QC_PLATFORM: 'https://qc.example.org/app' });
+  assert.equal(links.qcPlatform, 'https://qc.example.org/app');
+  assert.equal(links.policyNavigator, DEFAULT_TOOL_LINKS.policyNavigator);
+});
+
+test('empty or off turns a link off', () => {
+  for (const value of ['', '  ', 'off', 'OFF']) assert.equal(readToolLink(value, 'https://example.org/'), '', JSON.stringify(value));
+});
+
+test('anything that is not a plain https address falls back to the default', () => {
+  const fallback = 'https://example.org/';
+  for (const value of ['http://example.org', 'javascript:alert(1)', 'not a url', 'https://user:pw@example.org', '//example.org']) {
+    assert.equal(readToolLink(value, fallback), fallback, value);
+  }
+});
