@@ -100,7 +100,7 @@ function reachedFrom(roots) {
   }
   return reached;
 }
-const prefixRoots = [...byId.keys()].filter((id) => ROOT_PREFIXES.some((prefix) => id.startsWith(prefix))).sort();
+const prefixRoots = [...byId.keys()].filter((id) => ROOT_PREFIXES.some((prefix) => id.startsWith(prefix))).sort(byCodeUnit);
 const wanted = reachedFrom([...ROOTS, ...prefixRoots]);
 
 const MARKS = new Map([
@@ -135,7 +135,7 @@ const ids = [...wanted].sort(byCodeUnit);
 const plainRules = ids.map((id) => toAscii(byId.get(id).rule));
 // The Medicaid and CHIP income rules and every jurisdiction's standards go in a file of their own, which the results
 // screen loads only when it shows Medicaid and CHIP, so the rest of the results stays small.
-const MEDICAID_AND_CHIP_PREFIXES = [...ROOT_PREFIXES, 'fpl.annual.', 'medicaid.magi.family-size', 'medicaid.magi-income-at-or-under-standard'];
+const MEDICAID_AND_CHIP_PREFIXES = [...ROOT_PREFIXES, 'fpl.annual.', 'medicaid.magi.family-size', 'medicaid.magi.poverty-guideline-for-family-size', 'medicaid.magi-income-at-or-under-standard'];
 const isMedicaidAndChip = (rule) => MEDICAID_AND_CHIP_PREFIXES.some((prefix) => rule.id.startsWith(prefix));
 // The SNAP worksheet rules go in a file of their own too, which the build puts in its own chunk, so the results
 // screen's code stays under Vite's 500 kB chunk warning. A rule another root also reads stays in rules.json.

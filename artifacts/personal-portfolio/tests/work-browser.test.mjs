@@ -970,6 +970,39 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
   }
 });
 
+test('a signed consent stops counting when the answers it covers change, until the taxpayer signs again', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
+    await page.getByTestId('check-sample-consents').check();
+    await page.getByTestId('button-wages-2220000').click();
+    await page.getByTestId('referral').waitFor();
+    // Another jurisdiction names another agency, so the consent to disclose no longer covers the referral.
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=household&change=1`);
+    await page.getByLabel('State where the household lives').selectOption('OH');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor();
+    assert.match(await page.locator('.screener-summary').innerText(), /Consent to disclose\s*The agency or the information in the referral changed after signing/);
+    // The consent to use still covers the same two checks, so both still run.
+    assert.match(await page.locator('.screener-summary').innerText(), /Consent to use\s*Signed/);
+    await page.getByRole('button', { name: 'See the results' }).click();
+    assert.match(await page.getByTestId('text-no-referral').innerText(), /changed after the taxpayer signed/);
+    await page.getByTestId('basis-snap').waitFor();
+    // A use changed after signing, and left without signing again, is not signed for: no benefits check runs until the taxpayer signs again.
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=consents&change=1`);
+    await page.getByTestId('consent-to-use').getByText('SNAP screening', { exact: true }).click();
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=review`);
+    assert.match(await page.locator('.screener-summary').innerText(), /Consent to use\s*The checked uses changed after signing/);
+    await page.getByRole('button', { name: 'See the results' }).click();
+    assert.match(await page.getByTestId('text-snap-not-checked').innerText(), /changed after the taxpayer signed/);
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
 test('the screening opens answers saved before the consents screen, with the consents blank', async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = [];

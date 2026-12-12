@@ -1,6 +1,6 @@
 {
   "repository": "Nash0984/benefit-and-tax-rules",
-  "commit": "6886ba17ff67eff5030e44bea1a13e62e166c4c6",
+  "commit": "c4c8c8c96d12b7d5704366a3cf5873302d8bf4fd",
   "roots": [
     "federal.income-tax.standard-deduction",
     "federal.income-tax.taxable-income",
@@ -49,8 +49,8 @@
   "rules": 176,
   "rulesJsonSha256": "7b9abe7d85afd96838dda5649c757e76eb50698e6263218b1f3d58de3be3aff1",
   "snapWorksheetRulesJsonSha256": "6a919f6c5624ecbbc46cb0b710d3bfb5fe657741c202d7c0a9ff3dc177c1aa43",
-  "medicaidAndChipRulesJsonSha256": "0d6509f5e0407dac6b3efd3fa567263688cfe688b9cfcde131e3f1cb9f9ce81b",
-  "workedExamplesJsonSha256": "08ff5740ae7330f9fa158a23abded151ea8d0cbc0f9b91a343dd3b28d78acf5f",
+  "medicaidAndChipRulesJsonSha256": "d52efa4cbfb27cf2cb5873e417f1507dfc80c95497a6a2fdb0e20d05a7549456",
+  "workedExamplesJsonSha256": "1176b9eea0dfc4f5b47146a4f415a6e11be63074bec4c72c04641feb4c4b03ab",
   "sourceFiles": {
     "rules/US/child-tax-credit-and-credit-for-other-dependents/drive-fact-register-credit-for-other-dependents-nonrefundable-us.json": "b00049a401508af41095794c01123200209dd995e1696486400f476deece516b",
     "rules/US/child-tax-credit/federal-ctc-additional-child-tax-credit.json": "f1d601d25883a70f7175d9ebcaaf80989f4a4fc5ab39b447d42d9304bdf857da",
@@ -72,10 +72,9 @@
     "rules/US/federal-poverty-guidelines/fpl-annual-first-person-48-states-and-dc.json": "52082ba80b35892ef1933faab7df7d888cdbb81e0346f556f778b68da0d706dd",
     "rules/US/federal-poverty-guidelines/fpl-annual-first-person-alaska.json": "73eb61b5d9e3448dd218a0f5c8401b923a18942848c75a624aebdf1cfba465d5",
     "rules/US/federal-poverty-guidelines/fpl-annual-first-person-hawaii.json": "fdbfebf051624bbe24ed3c1a4032a162af2d7d8a79814871d69a7092cd663d5e",
-    "rules/US/federal-poverty-guidelines/fpl-annual-guideline-for-household.json": "914d3778dc74e29ad4b12360f7ef30814e23294914d1ab8f080b178be6467143",
     "rules/US/medicaid/medicaid-magi-household-member.json": "708f0dc3b107a339bbb70481841ba1181db124c07e4dd8d8ba228ae749eded23",
     "rules/US/medicaid/medicaid-magi-household-uses-non-filer-rules.json": "901a9cac6ebf7fb1d35b860f41298b887cdb8838eb0e9da68af72b978e3cf2a3",
-    "rules/US/medicaid/medicaid-magi-income-at-or-under-standard.json": "331aab8663ee68bb2538a8ff77d941b5b4aaf8b3b9bf107a8a609dbb37c63e7d",
+    "rules/US/medicaid/medicaid-magi-income-at-or-under-standard.json": "7bb901e2078839a0cd2130422c610ec0795be3bdb02cf82d0dc70aeac0377b9d",
     "rules/AK/medicaid/medicaid-magi-income-standards-ak.json": "8e0e366bb07c3c32a97d506ae364f84c738f90ec73f6c5a43e22de64945191a1",
     "rules/AL/medicaid/medicaid-magi-income-standards-al.json": "6f58c16b3aaac2cfe3c8769b610ead972b2b123401ef21212445ab53a6c9de73",
     "rules/AR/medicaid/medicaid-magi-income-standards-ar.json": "094e83ed0fbd9c5d9d2a9e1e1549123aa7289761f872cb7f3cafe6b52001cfaf",
@@ -128,6 +127,7 @@
     "rules/WV/medicaid/medicaid-magi-income-standards-wv.json": "b8efd53dfce7d8b38a6314d5ffa6ed366af33c1248ce56120a2a200b78ea17d6",
     "rules/WY/medicaid/medicaid-magi-income-standards-wy.json": "18a7ca1b236334e0f02f31e94b2e597e1ef785bdcc0b724318fd8a499fa0887c",
     "rules/US/medicaid/medicaid-magi-family-size.json": "5738d6b0be9ccf3a9cce0bd04d209d7271d21615ef3ea76f1fc8e32f86b09cba",
+    "rules/US/medicaid/medicaid-magi-poverty-guideline-for-family-size.json": "758c75122c2a1ffe061a9253b225c445249839a4afd2eb11bdd479cc98df4bc3",
     "rules/US/child-tax-credit/register-actc-earned-income-floor-cents-default-us.json": "6ab6a40f77e7cd54b584df1e130769a3d7a9dfe653a0d3f5329af54bd30570d9",
     "rules/US/child-tax-credit/register-actc-phase-in-bps-default-us.json": "52a85b14daf9124924a1fc7773edab3b760351d3068c9f83c101953c2dbb8a75",
     "rules/US/child-tax-credit/register-actc-refundable-cap-cents-default-us.json": "87d339160817a575d804ce4d6528c17f8a2d863ace52ab8c29f5db9401ace8b5",

@@ -1,7 +1,7 @@
 // Screens each person for Medicaid and CHIP: their MAGI household from households-by-program.js, their family size,
 // the 2026 HHS poverty guideline for it and the MAGI income standards of the jurisdiction where they live. Each decision
 // comes from a rule copied from Nash0984/benefit-and-tax-rules: medicaid.magi.family-size,
-// fpl.annual.guideline-for-household and medicaid.magi-income-at-or-under-standard, with the figures in
+// medicaid.magi.poverty-guideline-for-family-size and medicaid.magi-income-at-or-under-standard, with the figures in
 // medicaid.magi-income-standards.<jurisdiction>. Those rules sit in medicaid-and-chip-rules.json, which loads only
 // with this file. tests/tools-households-by-program.test.mjs checks it.
 import RULES from '../benefit-and-tax-rules/rules.json' with { type: 'json' };
@@ -60,10 +60,11 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
 
   const people = members.map((member) => {
     const household = members.filter((other) => inMagiHousehold(member, other, married));
-    const familySize = value('medicaid.magi.family-size', {
+    const family = {
       household_size: household.length, x_is_pregnant: member.pregnant, x_children_expected_to_deliver: member.pregnant ? EXPECTED_BABIES : 0,
-    });
-    const guidelineCents = value('fpl.annual.guideline-for-household', { household_size: familySize, ...place });
+    };
+    const familySize = value('medicaid.magi.family-size', family);
+    const guidelineCents = value('medicaid.magi.poverty-guideline-for-family-size', { ...family, ...place });
     const unknownIncome = household.filter((other) => !isTaxUnitAdult(other) && !other.claimedByFiler);
     const monthlyIncomeCents = household.some(isTaxUnitAdult) ? Math.round(input.wagesCents / MONTHS_PER_YEAR) : 0;
     const groups = groupsFor(member, isTaxUnitAdult(member) && caretakerChild, standards);
@@ -77,7 +78,7 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
         limitMonthlyCents: Math.floor((points * guidelineCents) / PERCENT_TIMES_MONTHS),
         pass: unknownIncome.length === 0 && value('medicaid.magi-income-at-or-under-standard', {
           household_monthly_magi_cents: monthlyIncomeCents, income_standard_percent_fpl: group.standard,
-          group_has_highest_income_standard: withDisregard, household_size: familySize, ...place,
+          group_has_highest_income_standard: withDisregard, ...family, ...place,
         }) === true,
       };
     });
@@ -103,6 +104,6 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
 
   return {
     jurisdiction, asOf: standards.as_of, people,
-    rules: [standardsId, 'medicaid.magi-household.member', 'medicaid.magi.family-size', 'fpl.annual.guideline-for-household', 'medicaid.magi-income-at-or-under-standard'].map(explain),
+    rules: [standardsId, 'medicaid.magi-household.member', 'medicaid.magi.family-size', 'medicaid.magi.poverty-guideline-for-family-size', 'medicaid.magi-income-at-or-under-standard'].map(explain),
   };
 }

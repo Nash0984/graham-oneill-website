@@ -10,23 +10,29 @@ import { Check } from './tax-credits-and-benefits-screening-household';
 /** The two benefits checks a taxpayer can consent to, each on its own. */
 export type UseId = 'snap' | 'medicaidAndChip';
 export interface Consents {
-  use: Record<UseId, boolean> & { pin: string; signedOn: string };
-  disclose: { referral: boolean; pin: string; signedOn: string };
+  /** signedFor records what the taxpayer signed for: the uses chosen, or the agency and the kinds of information a
+   *  referral carries. A consent stays in effect only while those still match (26 CFR 301.7216-3(a)(3)(i)(B), (C)). */
+  use: Record<UseId, boolean> & { pin: string; signedOn: string; signedFor: string };
+  disclose: { referral: boolean; pin: string; signedOn: string; signedFor: string };
 }
 export type ConsentErrors = Partial<Record<string, string>>;
 
 export const BLANK_CONSENTS: Consents = {
-  use: { snap: false, medicaidAndChip: false, pin: '', signedOn: '' },
-  disclose: { referral: false, pin: '', signedOn: '' },
+  use: { snap: false, medicaidAndChip: false, pin: '', signedOn: '', signedFor: '' },
+  disclose: { referral: false, pin: '', signedOn: '', signedFor: '' },
 };
+
+/** The uses a consent to use covers, as one line, so a later change of the boxes shows up as a different line. */
+const usesSigned = (use: Record<UseId, boolean>) => USE_IDS.filter((id) => use[id]).join(',');
+const USE_IDS: UseId[] = ['snap', 'medicaidAndChip'];
 
 /** The PIN the sample family signs with, shown on the start screen. A real taxpayer types their own. */
 export const SAMPLE_PIN = '13579';
 
 /** Both consents signed for the sample family, when the visitor asks for them. */
-export const sampleConsents = (signedOn: string): Consents => ({
-  use: { snap: true, medicaidAndChip: true, pin: SAMPLE_PIN, signedOn },
-  disclose: { referral: true, pin: SAMPLE_PIN, signedOn },
+export const sampleConsents = (signedOn: string, referralCovers: string): Consents => ({
+  use: { snap: true, medicaidAndChip: true, pin: SAMPLE_PIN, signedOn, signedFor: 'snap,medicaidAndChip' },
+  disclose: { referral: true, pin: SAMPLE_PIN, signedOn, signedFor: referralCovers },
 });
 
 /** Rev. Proc. 2013-14, section 6: the taxpayer signs electronically by typing a PIN of at least 5 characters. */
@@ -57,6 +63,10 @@ export const CONSENT_SOURCES = [
 /** The agency a referral would go to, named by where the household lives. No agency's own name is guessed. */
 export const agencyFor = (place: string) => `the ${place} agency that runs SNAP and Medicaid`;
 
+/** What a consent to disclose covers: the agency it names and the kinds of information the referral carries. A changed
+ *  amount keeps the same kinds; a new person or another jurisdiction does not, so the taxpayer signs again. */
+export const referralCovers = (place: string | null, fields: ReferralField[]) => JSON.stringify({ agency: place ? agencyFor(place) : '', fields: fields.map((entry) => entry.field) });
+
 /** The problems on the consents screen. A blank form is a valid answer: it means the taxpayer said no. */
 export function consentProblems(consents: Consents, canRefer: boolean): ConsentErrors {
   const errors: ConsentErrors = {};
@@ -74,24 +84,25 @@ export function consentProblems(consents: Consents, canRefer: boolean): ConsentE
 /** The consent to use in effect: which checks it allows and when it was signed, or null when it is not signed. */
 export function useInEffect(consents: Consents): { uses: Record<UseId, boolean>; signedOn: string } | null {
   const { use } = consents;
-  if (!(use.snap || use.medicaidAndChip) || !isSignature(use.pin) || !use.signedOn) return null;
+  if (!(use.snap || use.medicaidAndChip) || !isSignature(use.pin) || !use.signedOn || use.signedFor !== usesSigned(use)) return null;
   return { uses: { snap: use.snap, medicaidAndChip: use.medicaidAndChip }, signedOn: use.signedOn };
 }
 
-/** The consent to disclose in effect, or null when it is not signed or there is no agency to name. */
-export function referralInEffect(consents: Consents, canRefer: boolean): { signedOn: string } | null {
+/** The consent to disclose in effect, or null when it is not signed, there is no agency to name, or the agency or the
+ *  kinds of information the referral carries changed after signing (covers, from referralCovers). */
+export function referralInEffect(consents: Consents, canRefer: boolean, covers: string): { signedOn: string } | null {
   const { disclose } = consents;
-  if (!canRefer || !disclose.referral || !isSignature(disclose.pin) || !disclose.signedOn) return null;
+  if (!canRefer || !disclose.referral || !isSignature(disclose.pin) || !disclose.signedOn || disclose.signedFor !== covers) return null;
   return { signedOn: disclose.signedOn };
 }
 
 /** The consents as signed today: a signed form takes today's date, and a form the taxpayer said no to keeps none. */
-export function signConsents(consents: Consents, today: string, canRefer: boolean): Consents {
+export function signConsents(consents: Consents, today: string, canRefer: boolean, referralCovers: string): Consents {
   const useSigned = (consents.use.snap || consents.use.medicaidAndChip) && isSignature(consents.use.pin);
   const referralSigned = canRefer && consents.disclose.referral && isSignature(consents.disclose.pin);
   return {
-    use: { ...consents.use, signedOn: useSigned ? today : '' },
-    disclose: { ...consents.disclose, signedOn: referralSigned ? today : '' },
+    use: { ...consents.use, signedOn: useSigned ? today : '', signedFor: useSigned ? usesSigned(consents.use) : '' },
+    disclose: { ...consents.disclose, signedOn: referralSigned ? today : '', signedFor: referralSigned ? referralCovers : '' },
   };
 }
 
@@ -101,8 +112,8 @@ export function restoredConsents(saved: unknown): Consents {
   const { use, disclose } = saved as Partial<Consents>;
   const text = (value: unknown) => (typeof value === 'string' ? value : '');
   return {
-    use: { snap: use?.snap === true, medicaidAndChip: use?.medicaidAndChip === true, pin: text(use?.pin), signedOn: text(use?.signedOn) },
-    disclose: { referral: disclose?.referral === true, pin: text(disclose?.pin), signedOn: text(disclose?.signedOn) },
+    use: { snap: use?.snap === true, medicaidAndChip: use?.medicaidAndChip === true, pin: text(use?.pin), signedOn: text(use?.signedOn), signedFor: text(use?.signedFor) },
+    disclose: { referral: disclose?.referral === true, pin: text(disclose?.pin), signedOn: text(disclose?.signedOn), signedFor: text(disclose?.signedFor) },
   };
 }
 

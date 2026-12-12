@@ -8,7 +8,7 @@ export interface ToolVideo { file: string; seconds: number; shows: string }
 export const TOOL_VIDEOS = {
   'tax-credits-and-benefits-screening': {
     file: 'tax-credits-and-benefits-screening',
-    seconds: 172,
+    seconds: 171,
     shows:
       'A tax site volunteer walks a single parent of two in Pennsylvania through a free tax site visit, starting from the Tools page. After what to bring, the intake follows Form 13614-C: the State, the parent\'s age and number, not married, and in the volunteer-only panel that the parent pays over half the cost of the home. A 4-year-old and a 7-year-old live with the parent all year. The volunteer settles head of household, then enters W-2 wages, tax withheld, child care, and rent and utilities as the site\'s added benefits question. The parent signs two separate consents with the wording federal rules require: a consent to use, choosing SNAP and Medicaid and CHIP screening one by one, and a consent to disclose that lists every field a referral to the Pennsylvania agency would carry. After the quality review, the results show about $10,445 back, who counts for each credit, a SNAP check of about $530 a month and Medicaid or CHIP likely for all 3 people, each on the consent it rests on, and the referral, with nothing sent.',
   },

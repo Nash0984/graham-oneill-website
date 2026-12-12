@@ -13,7 +13,7 @@ import {
 } from './tax-credits-and-benefits-screening-household';
 import {
   BLANK_CONSENTS, ConsentSources, ConsentsScreen, SAMPLE_PIN, USES, agencyFor, consentProblems, longDate, referralInEffect, restoredConsents,
-  sampleConsents, signConsents, todayIso, useInEffect, type Consents, type ReferralField,
+  referralCovers, sampleConsents, signConsents, todayIso, useInEffect, type Consents, type ReferralField,
 } from './tax-credits-and-benefits-screening-consents';
 import { LIMITS } from './tax-credits-and-benefits-screening-questions.js';
 
@@ -100,6 +100,8 @@ function readAmount(field: AmountKey, text: string) {
 
 /** Whether Part I names where the household lives, which a referral needs. */
 const canRefer = (answers: Answers) => jurisdictionName(answers.household.jurisdiction) !== null;
+/** What a consent to disclose signed now would cover: the agency and the kinds of information in the referral. */
+const coversOf = (answers: Answers) => referralCovers(jurisdictionName(answers.household.jurisdiction), referralFieldsFrom(answers));
 
 /** The problems on one question screen, each with the message the screen shows. */
 function problemsOn(question: Question, answers: Answers): Errors {
@@ -514,7 +516,9 @@ export default function TaxCreditsAndBenefitsScreening() {
       }
     }
     // A signed form takes today's date; a form left blank is the taxpayer's no.
-    if (from === 'consents') setAnswers((current) => ({ ...current, consents: signConsents(current.consents, today, canRefer(current)) }));
+    if (from === 'consents') {
+      setAnswers((current) => ({ ...current, consents: signConsents(current.consents, today, canRefer(current), coversOf(current)) }));
+    }
     if (from === 'review') {
       setResults(householdFrom(answers));
       go({ screen: 'results', change: false });
@@ -552,7 +556,7 @@ export default function TaxCreditsAndBenefitsScreening() {
           <StartScreen
             headingRef={headingRef}
             onStart={() => { go({ screen: 'household', change: false }); }}
-            onSample={(withConsents) => { showSample(sample.wagesCents, withConsents ? sampleConsents(today) : BLANK_CONSENTS); }}
+            onSample={(withConsents) => { showSample(sample.wagesCents, withConsents ? sampleConsents(today, coversOf(answersFor(sample, BLANK_CONSENTS))) : BLANK_CONSENTS); }}
           />
         )}
 
@@ -669,7 +673,11 @@ export default function TaxCreditsAndBenefitsScreening() {
               headingRef={headingRef}
               isSample={(['filingStatus', 'children', 'withheldCents', 'rentCents', 'childCareCents'] as const).every((key) => results[key] === sample[key])}
               consentToUse={useInEffect(answers.consents)}
-              referral={referralInEffect(answers.consents, where !== null)}
+              referral={referralInEffect(answers.consents, where !== null, coversOf(answers))}
+              staleConsents={{
+                use: answers.consents.use.signedOn !== '' && useInEffect(answers.consents) === null,
+                disclose: answers.consents.disclose.signedOn !== '' && referralInEffect(answers.consents, where !== null, coversOf(answers)) === null,
+              }}
               agency={where === null ? null : agencyFor(where)}
               referralFields={referralFields}
               onSample={(cents) => { showSample(cents); }}
@@ -767,7 +775,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
 function QualityReview({ headingRef, answers, onChange }: { headingRef: RefObject<HTMLHeadingElement | null>; answers: Answers; onChange: (screen: Question) => void }) {
   const use = useInEffect(answers.consents);
   const where = jurisdictionName(answers.household.jurisdiction);
-  const referral = referralInEffect(answers.consents, where !== null);
+  const referral = referralInEffect(answers.consents, where !== null, coversOf(answers));
   const usesSigned = use ? USES.filter((entry) => use.uses[entry.id]).map((entry) => entry.name).join(' and ') : '';
   const rows: { key: string; value: string; screen: Question }[] = [
     ...householdSummary(answers.household).map((row) => ({ ...row, screen: 'household' as Question })),
@@ -777,8 +785,8 @@ function QualityReview({ headingRef, answers, onChange }: { headingRef: RefObjec
       value: money(readAmount(field, answers.texts[field]) ?? 0),
       screen: (field === 'wagesCents' || field === 'withheldCents' ? 'income' : 'expenses') as Question,
     })),
-    { key: 'Consent to use', value: use ? `Signed ${longDate(use.signedOn)} for ${usesSigned}` : 'Not signed, so no benefits checks', screen: 'consents' },
-    { key: 'Consent to disclose', value: referral && where ? `Signed ${longDate(referral.signedOn)} for a referral to ${agencyFor(where)}` : 'Not signed, so no referral', screen: 'consents' },
+    { key: 'Consent to use', value: use ? `Signed ${longDate(use.signedOn)} for ${usesSigned}` : answers.consents.use.signedOn ? 'The checked uses changed after signing. The taxpayer signs again before any benefits check' : 'Not signed, so no benefits checks', screen: 'consents' },
+    { key: 'Consent to disclose', value: referral && where ? `Signed ${longDate(referral.signedOn)} for a referral to ${agencyFor(where)}` : answers.consents.disclose.signedOn ? 'The agency or the information in the referral changed after signing. The taxpayer signs again before any referral' : 'Not signed, so no referral', screen: 'consents' },
   ];
   return (
     <>
