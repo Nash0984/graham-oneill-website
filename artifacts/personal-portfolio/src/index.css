@@ -433,6 +433,7 @@ p, li { max-width: var(--measure); }
 /* A source link is its own tap target, at least 24 by 24 CSS pixels (WCAG 2.2, 2.5.8). */
 .screen-cite a, .tool-facts dd a { display: inline-block; min-height: 24px; line-height: 24px; }
 .screen-cite a { font-weight: 700; }
+.screen-rule { display: block; margin-top: .25rem; font-size: var(--text-sm); color: var(--muted); overflow-wrap: anywhere; }
 .screen-step > .tool-trace { max-width: 44rem; }
 .tool-table td[data-label="Amount"] { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (min-width: 40em) { .tool-table td[data-label="Line"] { width: 32%; } .tool-table td[data-label="Amount"] { width: 7rem; text-align: right; padding-right: 1rem; } }

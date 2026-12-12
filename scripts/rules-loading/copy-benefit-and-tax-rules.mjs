@@ -1,0 +1,119 @@
+// Copies the rules the tax credits and benefits screening reads from a local clone of
+// Nash0984/benefit-and-tax-rules into artifacts/personal-portfolio/src/tools/benefit-and-tax-rules, with every rule they refer to.
+//
+//   node scripts/rules-loading/copy-benefit-and-tax-rules.mjs <path to the rules clone>   (from the repository root)
+//
+// It writes rules.json (what the browser needs of each rule, in id order: its id, title, statement, and each
+// version's dates, status, value or logic, the citation and link of each source and the evidence tier; the
+// quotes stay in the rules repo, behind each link and the source file hashes below), worked-examples.json (each rule's
+// own worked examples, which only the tests read) and release.json (the repository, its commit, and the SHA-256
+// of each source file as it is in that commit). The site's no accents and no typographic marks
+// rule applies here too, so marks in titles, statements and citations become plain ASCII. Do not edit the
+// copied files by hand.
+import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOTS = [
+  'federal.income-tax.standard-deduction',
+  'federal.income-tax.taxable-income',
+  'federal.income-tax.regular-tax',
+  'federal.ctc.credit-before-tax-limit',
+  'federal.ctc.credit-used-against-tax',
+  'federal.ctc.additional-child-tax-credit',
+  'federal.eitc.credit-amount',
+  'federal.dependents.qualifying-child',
+  'federal.dependents.qualifying-relative',
+  'federal.filing-status.head-of-household',
+  'snap.household.same-household',
+  'medicaid.magi-household.uses-non-filer-rules',
+  'medicaid.magi-household.member',
+];
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const target = path.resolve(here, '..', '..', 'artifacts', 'personal-portfolio', 'src', 'tools', 'benefit-and-tax-rules');
+const clone = path.resolve(process.argv[2] ?? '');
+if (!fs.existsSync(path.join(clone, 'rules'))) throw new Error('Give the path to a clone of Nash0984/benefit-and-tax-rules.');
+
+const sha256 = (data) => crypto.createHash('sha256').update(data).digest('hex');
+const git = (...args) => execFileSync('git', ['-C', clone, ...args], { encoding: 'utf8' }).trim();
+
+const byId = new Map();
+const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)]));
+for (const file of walk(path.join(clone, 'rules')).filter((name) => name.endsWith('.json'))) {
+  const text = fs.readFileSync(file);
+  const rule = JSON.parse(text);
+  if (!byId.has(rule.id)) byId.set(rule.id, { rule, file: path.relative(clone, file).split(path.sep).join('/'), hash: sha256(text) });
+}
+
+function references(node, out) {
+  if (Array.isArray(node)) node.forEach((item) => references(item, out));
+  else if (node && typeof node === 'object') {
+    if (typeof node.ref === 'string') out.add(node.ref);
+    if ((node.op === 'lookup' || node.op === 'lookupAddl') && typeof node.table === 'string') out.add(node.table);
+    if (node.op === 'lookupAddl' && typeof node.addl === 'string') out.add(node.addl);
+    Object.values(node).forEach((value) => references(value, out));
+  }
+}
+
+const wanted = new Set();
+const queue = [...ROOTS];
+while (queue.length) {
+  const id = queue.shift();
+  if (wanted.has(id)) continue;
+  if (!byId.has(id)) throw new Error(`The rules clone has no rule ${id}.`);
+  wanted.add(id);
+  const found = new Set();
+  for (const version of byId.get(id).rule.versions) references(version.logic, found);
+  queue.push(...found);
+}
+
+const MARKS = new Map([
+  ['‘', "'"], ['’', "'"], ['“', '"'], ['”', '"'], ['–', '-'], ['—', '-'], ['−', '-'],
+  ['…', '...'], [' ', ' '], ['·', '-'], ['•', '-'], ['×', 'x'], ['′', "'"], ['″', '"'],
+]);
+function plain(text) {
+  let out = text.normalize('NFKD').replace(/[̀-ͯ]/gu, '');
+  for (const [mark, ascii] of MARKS) out = out.split(mark).join(ascii);
+  out = out.replace(/(CFR|U\.S\.C\.)\s*§+\s*/gu, '$1 ').replace(/§§\s*/gu, 'sections ').replace(/§\s*/gu, 'section ');
+  const left = out.match(/[^\x00-\x7f]/u);
+  if (left) throw new Error(`No plain ASCII form for U+${left[0].codePointAt(0).toString(16)} in: ${text}`);
+  return out;
+}
+function toAscii(node) {
+  if (Array.isArray(node)) return node.map(toAscii);
+  if (typeof node === 'string') return plain(node);
+  if (!node || typeof node !== 'object') return node;
+  return Object.fromEntries(Object.entries(node).map(([key, value]) => [key, toAscii(value)]));
+}
+
+const pick = (object, keys) => Object.fromEntries(keys.filter((key) => key in object).map((key) => [key, object[key]]));
+const forBrowser = (rule) => ({
+  ...pick(rule, ['id', 'title', 'statement', 'jurisdiction', 'program', 'kind', 'unit', 'period']),
+  versions: rule.versions.map((version) => ({
+    ...pick(version, ['effective', 'status', 'value', 'logic']),
+    legal_basis: (version.legal_basis ?? []).map((basis) => pick(basis, ['citation', 'url', 'locator'])),
+    evidence: { tier: version.evidence?.tier ?? null },
+  })),
+});
+const ids = [...wanted].sort();
+const plainRules = ids.map((id) => toAscii(byId.get(id).rule));
+const rulesText = `${JSON.stringify(plainRules.map(forBrowser))}\n`;
+const examplesText = `${JSON.stringify(Object.fromEntries(plainRules.filter((rule) => rule.tests?.length).map((rule) => [rule.id, rule.tests])), null, 1)}\n`;
+const release = {
+  repository: 'Nash0984/benefit-and-tax-rules',
+  commit: git('rev-parse', 'HEAD'),
+  commitDate: git('show', '-s', '--format=%cs', 'HEAD'),
+  roots: ROOTS,
+  rules: ids.length,
+  rulesJsonSha256: sha256(rulesText),
+  workedExamplesJsonSha256: sha256(examplesText),
+  sourceFiles: Object.fromEntries(ids.map((id) => [byId.get(id).file, byId.get(id).hash])),
+};
+fs.mkdirSync(target, { recursive: true });
+fs.writeFileSync(path.join(target, 'rules.json'), rulesText);
+fs.writeFileSync(path.join(target, 'worked-examples.json'), examplesText);
+fs.writeFileSync(path.join(target, 'release.json'), `${JSON.stringify(release, null, 2)}\n`);
+console.log(`Copied ${ids.length} rules from ${release.commit}.`);
