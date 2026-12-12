@@ -859,7 +859,7 @@ export default function TaxCreditsAndBenefitsScreening() {
           <h3>Why I built it and how it is checked</h3>
           <p>
             At Campaign for Working Families I trained staff to prepare returns and enroll people in benefits in the
-            same visit, and built the consent steps. This tool walks that visit from the volunteers' side, with the rule
+            same visit, and built the consent steps. This tool takes a family through that visit, with the rule
             behind each figure and the consent behind each benefits check.
           </p>
           <ul>
@@ -898,9 +898,9 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
         <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
         <p className="lede">
-          Walk one free tax site visit from the volunteers' side. One intake does two jobs: it estimates the refund,
-          its credits and the State earned income credit, and it checks the family for benefits from the same answers,
-          which is called cross-enrollment. The benefits checks cover Supplemental Nutrition Assistance Program
+          At a free tax site, one intake can do two jobs. It estimates the family's refund, its credits and the State
+          earned income credit, and it checks the family for benefits from the same answers, which is called
+          cross-enrollment. The benefits checks cover Supplemental Nutrition Assistance Program
           (SNAP) benefits, Medicaid, the Children's Health Insurance Program (CHIP), the Special Supplemental Nutrition
           Program for Women, Infants, and Children (WIC), the Low Income Home Energy Assistance Program (LIHEAP), free
           or reduced price school meals, Summer EBT and Temporary Assistance for Needy Families (TANF) cash assistance.
@@ -921,7 +921,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         <li>A benefits screener, often from a partner organization, offers each benefits check on a signed consent to use, and a referral on a separate consent to disclose. The return is prepared whatever the taxpayer decides.</li>
         <li>A quality reviewer goes over every answer and both consents with the taxpayer. The results show the refund and every program side by side: what the family may get, what to do next, and where one program opens another.</li>
       </ol>
-      <p>The tool walks those parts in 6 steps: the household, filing status, income, expenses, consents and quality review.</p>
+      <p>The tool covers those parts in 6 steps: the household, filing status, income, expenses, consents and quality review.</p>
       <p className="screener-start-actions">
         <button type="button" className="usa-button screener-primary" onClick={onStart}>Start the intake</button>
       </p>
