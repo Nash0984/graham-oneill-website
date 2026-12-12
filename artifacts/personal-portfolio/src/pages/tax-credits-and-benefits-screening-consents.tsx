@@ -30,6 +30,12 @@ export const BLANK_CONSENTS: Consents = {
 
 /** The uses a consent to use covers, as one line, so a later change of the boxes shows up as a different line. */
 const usesSigned = (use: Record<UseId, boolean>) => USE_IDS.filter((id) => use[id]).join(',');
+/** The names a form was signed with, kept in what the taxpayer signed for, so a name typed or changed later needs a new signature. */
+const namesSigned = (parties: Parties) => `${parties.taxpayer.trim()}|${parties.site.trim()}`;
+/** What a consent to use covers: its uses and the names on the form. */
+const useSignedFor = (consents: Pick<Consents, 'use' | 'parties'>) => `${usesSigned(consents.use)}#${namesSigned(consents.parties)}`;
+/** What a consent to disclose covers: the referral (from referralCovers) and the names on the form. */
+const discloseSignedFor = (covers: string, parties: Parties) => `${covers}#${namesSigned(parties)}`;
 const USE_IDS: UseId[] = ['snap', 'medicaidAndChip', 'wic', 'liheap', 'schoolMeals', 'summerEbt', 'tanf'];
 const anyUse = (use: Record<UseId, boolean>) => USE_IDS.some((id) => use[id]);
 
@@ -40,8 +46,8 @@ export const SAMPLE_PARTIES: Parties = { taxpayer: 'Jordan Rivera', site: 'River
 
 /** Both consents signed in the filled-in intake, when the visitor asks for them. */
 export const sampleConsents = (signedOn: string, referralCovers: string): Consents => ({
-  use: { snap: true, medicaidAndChip: true, wic: true, liheap: true, schoolMeals: true, summerEbt: true, tanf: true, pin: SAMPLE_PIN, signedOn, signedFor: USE_IDS.join(',') },
-  disclose: { referral: true, pin: SAMPLE_PIN, signedOn, signedFor: referralCovers },
+  use: { snap: true, medicaidAndChip: true, wic: true, liheap: true, schoolMeals: true, summerEbt: true, tanf: true, pin: SAMPLE_PIN, signedOn, signedFor: `${USE_IDS.join(',')}#${namesSigned(SAMPLE_PARTIES)}` },
+  disclose: { referral: true, pin: SAMPLE_PIN, signedOn, signedFor: discloseSignedFor(referralCovers, SAMPLE_PARTIES) },
   parties: SAMPLE_PARTIES,
 });
 
@@ -117,7 +123,7 @@ export const namesMissing = (consents: Consents) => consents.parties.taxpayer.tr
  */
 export function useInEffect(consents: Consents): { uses: Record<UseId, boolean>; signedOn: string } | null {
   const { use } = consents;
-  if (!anyUse(use) || !isSignature(use.pin) || !use.signedOn || use.signedFor !== usesSigned(use) || namesMissing(consents)) return null;
+  if (!anyUse(use) || !isSignature(use.pin) || !use.signedOn || use.signedFor !== useSignedFor(consents) || namesMissing(consents)) return null;
   return { uses: Object.fromEntries(USE_IDS.map((id) => [id, use[id]])) as Record<UseId, boolean>, signedOn: use.signedOn };
 }
 
@@ -125,7 +131,7 @@ export function useInEffect(consents: Consents): { uses: Record<UseId, boolean>;
  *  kinds of information the referral carries changed after signing (covers, from referralCovers), or the form lacks a name. */
 export function referralInEffect(consents: Consents, canRefer: boolean, covers: string): { signedOn: string } | null {
   const { disclose } = consents;
-  if (!canRefer || !disclose.referral || !isSignature(disclose.pin) || !disclose.signedOn || disclose.signedFor !== covers || namesMissing(consents)) return null;
+  if (!canRefer || !disclose.referral || !isSignature(disclose.pin) || !disclose.signedOn || disclose.signedFor !== discloseSignedFor(covers, consents.parties) || namesMissing(consents)) return null;
   return { signedOn: disclose.signedOn };
 }
 
@@ -134,8 +140,8 @@ export function signConsents(consents: Consents, today: string, canRefer: boolea
   const useSigned = anyUse(consents.use) && isSignature(consents.use.pin);
   const referralSigned = canRefer && consents.disclose.referral && isSignature(consents.disclose.pin);
   return {
-    use: { ...consents.use, signedOn: useSigned ? today : '', signedFor: useSigned ? usesSigned(consents.use) : '' },
-    disclose: { ...consents.disclose, signedOn: referralSigned ? today : '', signedFor: referralSigned ? referralCovers : '' },
+    use: { ...consents.use, signedOn: useSigned ? today : '', signedFor: useSigned ? useSignedFor(consents) : '' },
+    disclose: { ...consents.disclose, signedOn: referralSigned ? today : '', signedFor: referralSigned ? discloseSignedFor(referralCovers, consents.parties) : '' },
     parties: consents.parties,
   };
 }
