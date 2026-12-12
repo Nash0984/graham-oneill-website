@@ -760,16 +760,28 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
   });
 }
 
-test('the tax credits and SNAP screening walks the sample family at phone width', async () => {
+// The mandatory consent statements of Rev. Proc. 2013-14, word for word, as the consents screen must show them.
+const CONSENT_STATEMENTS = [
+  'Federal law requires this consent form be provided to you. Unless authorized by law, we cannot use your tax return information for purposes other than the preparation and filing of your tax return without your consent.',
+  'You are not required to complete this form to engage our tax return preparation services. If we obtain your signature on this form by conditioning our tax return preparation services on your consent, your consent will not be valid. Your consent is valid for the amount of time that you specify. If you do not specify the duration of your consent, your consent is valid for one year from the date of signature.',
+  'Federal law requires this consent form be provided to you. Unless authorized by law, we cannot disclose your tax return information to third parties for purposes other than the preparation and filing of your tax return without your consent. If you consent to the disclosure of your tax return information, Federal law may not protect your tax return information from further use or distribution.',
+  'You are not required to complete this form to engage our tax return preparation services. If we obtain your signature on this form by conditioning our tax return preparation services on your consent, your consent will not be valid. If you agree to the disclosure of your tax return information, your consent is valid for the amount of time that you specify. If you do not specify the duration of your consent, your consent is valid for one year from the date of signature.',
+  'If you believe your tax return information has been disclosed or used improperly in a manner unauthorized by law or without your permission, you may contact the Treasury Inspector General for Tax Administration (TIGTA) by telephone at 1-800-366-4484, or by email at complaints@tigta.treas.gov.',
+];
+
+test('the tax credits and SNAP screening walks a VITA site visit at phone width', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   const heading = () => page.evaluate(() => document.activeElement?.textContent?.trim());
   const changeAnswer = async (name) => {
-    await page.getByRole('link', { name: `Change ${name}` }).click();
+    await page.getByRole('link', { name: `Change ${name}`, exact: true }).click();
   };
   const seeResults = async () => {
     await page.getByRole('button', { name: 'See the results' }).click();
+  };
+  const next = async () => {
+    await page.getByRole('button', { name: 'Continue' }).click();
   };
   // Each explanation sits closed beside the thing it explains; this opens one.
   const openTip = async (testId) => {
@@ -779,14 +791,14 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
   // Adds a child under 17 with a Social Security number valid for work, who lives in the home all year.
   const addChild = async (age) => {
     await page.getByTestId('button-add-person').click();
-    const index = (await page.getByLabel('How they are related to the filer').count()) - 1;
-    await page.getByLabel('How they are related to the filer').nth(index).selectOption('child');
+    const index = (await page.getByLabel('Relationship to the taxpayer').count()) - 1;
+    await page.getByLabel('Relationship to the taxpayer').nth(index).selectOption('child');
     await page.getByLabel('Age', { exact: true }).nth(index).fill(age);
-    await page.getByLabel('Their number').nth(index).selectOption('ssn_work');
+    await page.getByLabel('Their identification number').nth(index).selectOption('ssn_work');
   };
   try {
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
-    // The example family jumps straight to the results.
+    // The sample family without its consents: the return shows, and no benefits check runs.
     await page.getByTestId('button-wages-2220000').click();
     await page.getByTestId('text-screen-refund').filter({ hasText: '$10,271' }).waitFor();
     assert.match(await heading(), /They could get back about\s*\$10,271/, 'focus moves to the result');
@@ -794,16 +806,28 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
     assert.match(await row('row-eitc'), /Earned Income Tax Credit\s*\$7,316/);
     // Nothing explanatory is open until the visitor asks for it.
     assert.equal(await page.locator('.screener-results details[open]').count(), 0, 'every tip starts closed');
-    await page.getByRole('button', { name: 'Yes, check for benefits' }).click();
+    for (const testId of ['text-snap-not-checked', 'text-coverage-not-checked']) {
+      assert.match(await row(testId), /Not checked: the taxpayer did not consent to this use\./);
+    }
+    assert.equal(await page.getByTestId('text-snap-estimate').count(), 0, 'no SNAP figure without a consent to use');
+    assert.equal(await row('text-no-referral'), 'No referral: the taxpayer did not consent to disclosure.');
+
+    // The sample family with both consents signed, which the visitor chooses on the start screen.
+    await page.getByRole('button', { name: 'Start again' }).click();
+    await page.getByTestId('check-sample-consents').check();
+    await page.getByTestId('button-wages-2220000').click();
     await page.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
+    assert.match(await row('basis-snap'), /^Rests on the consent to use, signed [A-Z][a-z]+ \d{1,2}, \d{4}, for SNAP screening\.$/);
+    await page.getByTestId('medicaid-and-chip').waitFor();
+    assert.match(await page.getByTestId('medicaid-and-chip').innerText(), /The taxpayer, age 34: Medicaid likely/, 'the rules\' "filer" reads as the taxpayer');
+    assert.match(await page.getByTestId('referral').innerText(), /Rests on the consent to disclose[\s\S]*the Pennsylvania agency that runs SNAP and Medicaid[\s\S]*Rent and utilities a month\s*\$1,000/);
+    assert.equal(await row('text-referral-not-sent'), 'Nothing was sent. This is a demonstration.');
     await openTip('tip-refund');
     await page.getByRole('button', { name: /\$30,000/ }).click();
     await page.getByTestId('row-eitc').filter({ hasText: '$6,024' }).waitFor();
     await page.getByTestId('text-snap-estimate').filter({ hasText: '$305' }).waitFor();
     await page.getByRole('button', { name: /\$45,000/ }).click();
     await page.getByText(/over the \$2,960 monthly limit for 3 people/).waitFor();
-    await page.getByRole('button', { name: 'No, thanks' }).click();
-    await page.getByText('Nothing was checked for SNAP, Medicaid or CHIP. Their tax help is the same.').waitFor();
     // A printed result opens every tip, so its figures and sources are on paper.
     await page.emulateMedia({ media: 'print' });
     await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
@@ -812,39 +836,71 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
     await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     await page.emulateMedia({ media: 'screen' });
 
-    // A household the visitor sets, one question a screen: married filing jointly, three children, $39,000,
-    // $1,400 rent (hand-worked in expected-results.json). Blank optional amounts count as $0.
+    // A household the volunteer sets, one part of the intake a screen: married filing jointly, three children,
+    // $39,000, $1,400 rent and utilities (hand-worked in expected-results.json). Blank optional amounts count as $0.
     await page.getByRole('button', { name: 'Start again' }).click();
-    await page.getByRole('button', { name: 'Run the screening', exact: true }).click();
-    assert.equal(await heading(), 'Who is in the household?');
-    assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'Who is in the household?', 'the question is the page heading');
-    await page.getByText('Step 1 of 5').waitFor();
-    await page.getByRole('button', { name: 'Continue' }).click();
-    await page.getByRole('alert').filter({ hasText: 'Select whether the filer was married on December 31, 2026.' }).waitFor();
+    assert.equal(await page.getByTestId('check-sample-consents').isChecked(), false, 'the sample consents start unchecked');
+    await page.getByRole('button', { name: 'Start the intake', exact: true }).click();
+    assert.equal(await heading(), 'Parts I and II: the taxpayer and the household');
+    assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'Parts I and II: the taxpayer and the household', 'the screen title is the page heading');
+    await page.getByText('Step 1 of 6').waitFor();
+    await next();
+    await page.getByRole('alert').filter({ hasText: 'Select whether the taxpayer was married on December 31, 2026.' }).waitFor();
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('role')), 'alert', 'the error summary takes focus');
+    await page.getByTestId('select-jurisdiction').selectOption('PA');
     await page.getByTestId('button-marital-married').check();
-    await page.getByLabel('The filer\'s age').fill('35');
-    await page.getByLabel('The filer\'s taxpayer ID number').selectOption('ssn_work');
-    await page.getByLabel('The spouse\'s age').fill('34');
-    await page.getByLabel('The spouse\'s taxpayer ID number').selectOption('ssn_work');
+    await page.getByLabel('Taxpayer\'s age').fill('35');
+    await page.getByLabel('Taxpayer\'s identification number').selectOption('ssn_work');
+    await page.getByLabel('Spouse\'s age').fill('34');
+    await page.getByLabel('Spouse\'s identification number').selectOption('ssn_work');
     for (const age of ['4', '7', '10']) await addChild(age);
-    await page.getByRole('button', { name: 'Continue' }).click();
-    assert.equal(await heading(), 'How will they file their 2026 taxes?');
+    assert.equal(await page.getByTestId('household-list').locator('tbody tr').count(), 3, 'the household list has a row for each person');
+    await next();
+    assert.equal(await heading(), 'Filing status for the 2026 return');
+    assert.match(await page.locator('.screener-volunteer').first().innerText(), /^Must be completed by certified volunteer/i);
     await page.getByTestId('button-filing-status-married_filing_jointly').check();
-    await page.getByRole('button', { name: 'Continue' }).click();
-    await page.getByText('Step 3 of 5').waitFor();
+    await next();
+    await page.getByText('Step 3 of 6').waitFor();
     await page.getByTestId('input-wages').fill('39000');
-    await page.getByRole('button', { name: 'Continue' }).click();
+    await next();
+    assert.match(await page.locator('.screener-field', { has: page.getByTestId('input-rent') }).innerText(), /Site question for benefits/);
     await page.getByTestId('input-rent').fill('1400');
-    await page.getByRole('button', { name: 'Continue' }).click();
-    assert.equal(await heading(), 'Check the answers');
-    // The browser's Back button returns to the last question with its answers kept.
+    await next();
+
+    // The consents: two forms, the mandatory statements word for word, nothing checked, and a typed PIN to sign.
+    assert.equal(await heading(), 'Consents for the benefits checks');
+    await page.getByText('Step 5 of 6').waitFor();
+    const consentText = await page.locator('.screener-consents').innerText();
+    for (const statement of CONSENT_STATEMENTS) assert.ok(consentText.includes(statement), `the consents show: ${statement.slice(0, 60)}`);
+    assert.equal(await page.locator('.screener-consents input[type="checkbox"]:checked').count(), 0, 'no box starts checked');
+    await openTip('tip-consent');
+    assert.ok(await page.getByTestId('tip-consent').locator('a[href="https://www.ecfr.gov/current/title-26/section-301.7216-3"]').count() > 0, 'the consent rule links its source');
+    await page.getByTestId('check-use-snap').check();
+    await page.getByTestId('input-use-pin').fill('1234');
+    await page.getByTestId('input-disclose-pin').fill('24680');
+    await next();
+    await page.getByRole('alert').filter({ hasText: 'Consent to use: the taxpayer types a PIN of at least 5 characters' }).waitFor();
+    await page.getByRole('alert').filter({ hasText: 'Consent to disclose: check the box if the taxpayer agrees to the referral' }).waitFor();
+    assert.equal(await page.getByTestId('input-use-pin').getAttribute('aria-invalid'), 'true');
+    // The summary's link moves focus to the field it names.
+    await page.getByRole('alert').getByRole('link', { name: /Consent to use/ }).click();
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'input-use-pin');
+    await page.getByTestId('input-use-pin').fill('13579');
+    await page.getByTestId('input-disclose-pin').fill('');
+    await next();
+
+    assert.equal(await heading(), 'Quality review');
+    assert.match(await page.locator('.screener-summary').innerText(), /Consent to use\s*Signed [A-Z][a-z]+ \d{1,2}, \d{4} for SNAP screening/);
+    assert.match(await page.locator('.screener-summary').innerText(), /Consent to disclose\s*Not signed, so no referral/);
+    // The browser's Back button returns to the consents with what was typed kept.
     await page.goBack();
-    assert.equal(await page.getByTestId('input-rent').inputValue(), '1400');
+    assert.equal(await page.getByTestId('input-use-pin').inputValue(), '13579');
     await page.goForward();
     await seeResults();
     await page.getByTestId('text-screen-refund').filter({ hasText: '$11,675' }).waitFor();
-    await page.getByRole('button', { name: 'Yes, check for benefits' }).click();
     await page.getByTestId('text-snap-estimate').filter({ hasText: '$587' }).waitFor();
+    assert.match(await row('text-coverage-not-checked'), /Not checked: the taxpayer did not consent to this use\./, 'only the chosen use runs');
+    assert.equal(await row('text-no-referral'), 'No referral: the taxpayer did not consent to disclosure.');
     await openTip('tip-snap');
     assert.ok(await page.getByTestId('tip-snap').locator('a[href^="https://www.usda.gov/"]').count() > 0, 'the SNAP lines link to the USDA memo');
     await openTip('tip-refund');
@@ -855,26 +911,32 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
     await page.getByTestId('tax-cross-check').filter({ hasText: 'both give the same amount' }).waitFor();
     await openTip('tip-refund-benefits');
     assert.ok(await page.getByTestId('tip-refund-benefits').locator('a').count() > 0, 'the refund rule links its source');
-    await openTip('tip-consent');
-    assert.ok(await page.getByTestId('tip-consent').locator('a').count() > 0, 'the consent rule links its source');
+    // A check not consented to leads back to the consent form, and a change there returns to the quality review.
+    await page.getByTestId('text-coverage-not-checked').getByRole('button', { name: 'Change the consents' }).click();
+    assert.equal(await heading(), 'Consents for the benefits checks');
+    await page.getByTestId('check-use-medicaidAndChip').check();
+    await next();
+    assert.equal(await heading(), 'Quality review');
+    await seeResults();
+    await page.getByTestId('medicaid-and-chip').waitFor();
 
     // Errors show in a summary and beside the field, and the field keeps what was typed.
     await page.getByRole('button', { name: 'Change answers' }).click();
     await changeAnswer('wages from jobs');
     await page.getByTestId('input-wages').fill('abc');
-    await page.getByRole('button', { name: 'Continue' }).click();
+    await next();
     await page.getByRole('alert').filter({ hasText: 'Enter whole dollars from $0 to $100,000.' }).waitFor();
     assert.equal(await page.getByTestId('input-wages').getAttribute('aria-invalid'), 'true');
     assert.equal(await page.getByTestId('input-wages').inputValue(), 'abc', 'the field keeps what was typed');
     assert.match(await page.title(), /^Error: /);
     await page.getByTestId('input-wages').fill('30000');
-    await page.getByRole('button', { name: 'Continue' }).click();
-    await changeAnswer('other people in the home');
+    await next();
+    await changeAnswer('household members');
     await addChild('12');
-    await page.getByRole('button', { name: 'Continue' }).click();
-    await changeAnswer('rent a month');
+    await next();
+    await changeAnswer('rent and utilities a month');
     await page.getByTestId('input-rent').fill('1200');
-    await page.getByRole('button', { name: 'Continue' }).click();
+    await next();
     await seeResults();
     await page.getByTestId('text-screen-refund').filter({ hasText: '$12,356' }).waitFor();
 
@@ -884,21 +946,55 @@ test('the tax credits and SNAP screening walks the sample family at phone width'
     assert.equal(await page.getByTestId('input-wages').getAttribute('aria-invalid'), null);
     await page.getByTestId('input-wages').fill('100');
     await page.getByTestId('input-withheld').fill('200');
-    await page.getByRole('button', { name: 'Continue' }).click();
-    await page.getByRole('alert').filter({ hasText: 'Tax taken out cannot be more than the wages.' }).waitFor();
+    await next();
+    await page.getByRole('alert').filter({ hasText: 'Tax withheld cannot be more than the wages.' }).waitFor();
     await page.getByTestId('input-withheld').fill('0');
-    await page.getByRole('button', { name: 'Continue' }).click();
+    await next();
     // With no one else in the home and no spouse, head of household has no qualifying child and stays closed.
-    await changeAnswer('other people in the home');
+    await changeAnswer('household members');
     for (let remaining = 4; remaining > 0; remaining -= 1) await page.getByRole('button', { name: `Remove person ${remaining}` }).click();
-    await page.getByRole('button', { name: 'Continue' }).click();
-    await changeAnswer('filer');
+    await next();
+    await changeAnswer('taxpayer');
     await page.getByTestId('button-marital-single').check();
-    await page.getByRole('button', { name: 'Continue' }).click();
-    assert.equal(await heading(), 'How will they file their 2026 taxes?', 'a household change that closes the chosen status asks again');
+    await next();
+    assert.equal(await heading(), 'Filing status for the 2026 return', 'a household change that closes the chosen status asks again');
     assert.equal(await page.getByTestId('button-filing-status-head_of_household').isDisabled(), true);
     assert.equal(await page.getByTestId('button-filing-status-married_filing_jointly').isDisabled(), true);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the screening overflows at 390px');
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
+test('the screening opens answers saved before the consents screen, with the consents blank', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
+    // A save from the earlier version: no consents, no rent-and-utilities wording, and an old yes to the benefits buttons.
+    await page.evaluate(() => {
+      const person = { relationship: 'child', age: '4', monthsInHome: '12', bornOrDied: false, monthsAlive: '', number: 'ssn_work', citizenOrResident: true, student: false, disabled: false, paysOwnSupport: false, filesJoint: false, marriedAtYearEnd: false };
+      sessionStorage.setItem('tax-credits-and-benefits-screening', JSON.stringify({
+        answers: {
+          household: { maritalStatus: 'single', filerAge: '34', filerNumber: 'ssn_work', spouseAge: '', spouseNumber: '', keepsUpHome: true, claimedByOther: false, people: [person] },
+          filingStatus: 'head_of_household',
+          texts: { wagesCents: '22200', withheldCents: '', rentCents: '1000', childCareCents: '' },
+        },
+        results: null,
+        consent: 'yes',
+      }));
+    });
+    // The old step name for the check screen opens the quality review.
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=check`);
+    await page.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor();
+    assert.match(page.url(), /\?step=review$/);
+    assert.match(await page.locator('.screener-summary').innerText(), /Consent to use\s*Not signed, so no benefits checks/);
+    await page.getByRole('button', { name: 'See the results' }).click();
+    await page.getByTestId('text-screen-refund').waitFor();
+    await page.getByTestId('text-snap-not-checked').waitFor();
+    assert.match(await page.getByTestId('text-no-referral').innerText(), /Part I does not say where the household lives/);
     assert.deepEqual(errors, []);
   } finally {
     await page.close();

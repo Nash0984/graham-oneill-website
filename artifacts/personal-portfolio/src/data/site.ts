@@ -36,9 +36,10 @@ export const META = {
       'Run the tax credits and SNAP screening, find benefits by immigration status, check exemption forms, look up tax and benefit rules with their sources, and more.',
   },
   taxCreditsAndBenefitsScreening: {
+    // The tool's one display name: its page, its Tools row and its walkthrough script all read it from here.
     title: 'Tax credits and SNAP screening',
     description:
-      'Set a household and see who counts for each 2026 tax credit, why the refund does not count against benefits, and a SNAP screen, each line linked to its source.',
+      'Walk a free tax site visit as a volunteer: intake, a 2026 refund estimate with its sources, and SNAP, Medicaid and CHIP checks run only on signed consent.',
   },
   benefitsByImmigrationStatus: {
     title: 'Benefits by immigration status',

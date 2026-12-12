@@ -1,7 +1,8 @@
-// The household screen of the tax credits and SNAP screening: the filer, a spouse and each other person in the home,
-// the way a free tax site's intake sheet lists them. The rules that read these answers are in
-// src/tools/tax-credits-and-benefits-screening/household.js, and the results screen shows what each person means
-// for the credits with the statute behind every test.
+// Parts I and II of the intake, the way Form 13614-C asks them at a free tax site: the taxpayer, a spouse and each
+// other person in the home. Questions only a certified volunteer answers sit in a gray panel, and the questions this
+// site adds for the benefits checks carry a tag, since a site may add questions but not change the form. The rules
+// that read these answers are in src/tools/tax-credits-and-benefits-screening/household.js, and the results screen
+// shows what each person means for the credits with the statute behind every test.
 import type { ChangeEvent, ReactNode } from 'react';
 import {
   LIMITS as HOUSEHOLD_LIMITS, NUMBER_TYPES, RELATIONSHIPS, evaluateHousehold,
@@ -60,7 +61,7 @@ export const BLANK_HOUSEHOLD: HouseholdAnswers = {
   jurisdiction: '', filerPregnant: false, spousePregnant: false, maritalStatus: null, filerAge: '', filerNumber: '', spouseAge: '', spouseNumber: '', keepsUpHome: false, claimedByOther: false, people: [],
 };
 
-/** The example family: a parent in Pennsylvania with two children, ages 4 and 7, who live with them all year. */
+/** The sample family: a parent in Pennsylvania with two children, ages 4 and 7, who live with them all year. */
 export const SAMPLE_HOUSEHOLD_ANSWERS: HouseholdAnswers = {
   jurisdiction: 'PA', filerPregnant: false, spousePregnant: false, maritalStatus: 'single', filerAge: '34', filerNumber: 'ssn_work', spouseAge: '', spouseNumber: '', keepsUpHome: true, claimedByOther: false,
   people: [
@@ -78,25 +79,25 @@ const readAge = (text: string, maximum: number, minimum = 0) => {
 /** The problems on the household screen, each with the message the screen shows, keyed by field. */
 export function householdProblems(answers: HouseholdAnswers): HouseholdErrors {
   const errors: HouseholdErrors = {};
-  if (answers.maritalStatus === null) errors.maritalStatus = 'Select whether the filer was married on December 31, 2026.';
-  if (readAge(answers.filerAge, MAXIMUM_AGE, MINIMUM_ADULT_AGE) === null) errors.filerAge = `Enter the filer's age on December 31, ${TAX_YEAR}, from ${MINIMUM_ADULT_AGE} to ${MAXIMUM_AGE}.`;
-  if (answers.filerNumber === '') errors.filerNumber = 'Choose which number the filer has.';
-  if (answers.claimedByOther) errors.claimedByOther = 'This screen cannot work a return for a filer that someone else can claim as a dependent. Send them to a free tax site.';
+  if (readAge(answers.filerAge, MAXIMUM_AGE, MINIMUM_ADULT_AGE) === null) errors.filerAge = `Enter the taxpayer's age on December 31, ${TAX_YEAR}, from ${MINIMUM_ADULT_AGE} to ${MAXIMUM_AGE}.`;
+  if (answers.filerNumber === '') errors.filerNumber = 'Choose which number the taxpayer has.';
+  if (answers.claimedByOther) errors.claimedByOther = 'This screen cannot work a return for a taxpayer someone else can claim as a dependent. Prepare that return in the site\'s tax software.';
+  if (answers.maritalStatus === null) errors.maritalStatus = `Select whether the taxpayer was married on December 31, ${TAX_YEAR}.`;
   if (answers.maritalStatus === 'married') {
     if (readAge(answers.spouseAge, MAXIMUM_AGE, MINIMUM_ADULT_AGE) === null) errors.spouseAge = `Enter the spouse's age on December 31, ${TAX_YEAR}, from ${MINIMUM_ADULT_AGE} to ${MAXIMUM_AGE}.`;
     if (answers.spouseNumber === '') errors.spouseNumber = 'Choose which number the spouse has.';
   }
   answers.people.forEach((person, index) => {
-    if (person.relationship === '') errors[`person-${index}-relationship`] = `Person ${index + 1}: choose how they are related to the filer.`;
+    if (person.relationship === '') errors[`person-${index}-relationship`] = `Person ${index + 1}: choose how they are related to the taxpayer.`;
     if (readAge(person.age, MAXIMUM_AGE) === null) errors[`person-${index}-age`] = `Person ${index + 1}: enter their age on December 31, ${TAX_YEAR}, from 0 to ${MAXIMUM_AGE}.`;
     if (!MONTHS_TEXT.test(person.monthsInHome) || Number(person.monthsInHome) > HOUSEHOLD_LIMITS.maximumMonths) {
-      errors[`person-${index}-monthsInHome`] = `Person ${index + 1}: enter the months they lived with the filer, from 0 to 12.`;
+      errors[`person-${index}-monthsInHome`] = `Person ${index + 1}: enter the months they lived in the home, from 0 to 12.`;
     }
     if (person.bornOrDied) {
       if (!MONTHS_TEXT.test(person.monthsAlive) || Number(person.monthsAlive) < 1 || Number(person.monthsAlive) > HOUSEHOLD_LIMITS.maximumMonths) {
         errors[`person-${index}-monthsAlive`] = `Person ${index + 1}: enter the months they were alive in ${TAX_YEAR}, from 1 to 12.`;
       } else if (Number(person.monthsInHome) > Number(person.monthsAlive)) {
-        errors[`person-${index}-monthsInHome`] = `Person ${index + 1}: months with the filer cannot be more than the ${person.monthsAlive} months they were alive.`;
+        errors[`person-${index}-monthsInHome`] = `Person ${index + 1}: months in the home cannot be more than the ${person.monthsAlive} months they were alive.`;
       }
     }
     if (person.number === '') errors[`person-${index}-number`] = `Person ${index + 1}: choose which number they have.`;
@@ -138,28 +139,50 @@ export function evaluationFrom(answers: HouseholdAnswers): HouseholdEvaluation |
   return input ? evaluateHousehold(input) : null;
 }
 
-const numberLabel = (id: NumberTypeId | '') => NUMBER_TYPES.find((entry) => entry.id === id)?.label ?? '';
-const relationshipLabel = (id: RelationshipId | '') => RELATIONSHIPS.find((entry) => entry.id === id)?.label ?? '';
+/**
+ * A household saved in this browser tab by an earlier version of the screening, with any field it lacks filled from
+ * the blank household, so an older save still opens.
+ */
+export function restoredHousehold(saved: unknown): HouseholdAnswers {
+  if (!saved || typeof saved !== 'object') return BLANK_HOUSEHOLD;
+  const household = saved as Partial<HouseholdAnswers>;
+  const people = Array.isArray(household.people) ? household.people : [];
+  return { ...BLANK_HOUSEHOLD, ...household, people: people.map((person) => ({ ...BLANK_PERSON, ...person })) };
+}
 
-/** The household as short rows for the check screen. */
+// "the filer" and "a filer" in the rules' own sentences, so they read as the intake does: "the taxpayer".
+// Try it: https://regex101.com/?regex=%5Cb%28the%7CThe%7Ca%7CA%29%20filer%5Cb&flags=g&testString=Lived%20with%20the%20filer%27s%20home%2C%20only%20for%20a%20filer
+const FILER_WORDS = /\b(the|The|a|A) filer\b/g;
+/** A sentence from the household rules in the intake's words: the filer is called the taxpayer, as on Form 13614-C. */
+export const inTaxpayerWords = (text: string) => text.replace(FILER_WORDS, '$1 taxpayer');
+
+const numberLabel = (id: NumberTypeId | '') => NUMBER_TYPES.find((entry) => entry.id === id)?.label ?? '';
+/** A relationship in a few words, such as "Son or daughter". */
+export const relationshipName = (id: RelationshipId | '') => (RELATIONSHIPS.find((entry) => entry.id === id)?.label ?? '').split(',')[0];
+/** The name of where the household lives, or null when Part I leaves it blank. */
+export const jurisdictionName = (code: string) => JURISDICTIONS.find((entry) => entry.code === code)?.name ?? null;
+
+/** The household as short rows for the quality review. */
 export function householdSummary(answers: HouseholdAnswers): { key: string; value: string }[] {
   const married = answers.maritalStatus === 'married';
-  const place = JURISDICTIONS.find((entry) => entry.code === answers.jurisdiction);
+  const pregnant = (yes: boolean) => (yes ? ', pregnant' : '');
   return [
-    { key: 'Lives in', value: place ? place.name : 'Not chosen; Medicaid and CHIP are skipped' },
-    { key: 'Filer', value: `${married ? 'Married' : 'Not married'}, age ${answers.filerAge}` },
-    ...(married ? [{ key: 'Spouse', value: `Age ${answers.spouseAge}` }] : []),
+    { key: 'Lives in', value: jurisdictionName(answers.jurisdiction) ?? 'Not given, so no Medicaid and CHIP check and no referral' },
+    { key: 'Taxpayer', value: `${married ? 'Married' : 'Not married'}, age ${answers.filerAge}, ${numberLabel(answers.filerNumber)}${pregnant(Boolean(answers.filerPregnant))}` },
+    ...(married ? [{ key: 'Spouse', value: `Age ${answers.spouseAge}, ${numberLabel(answers.spouseNumber)}${pregnant(Boolean(answers.spousePregnant))}` }] : []),
     {
-      key: 'Other people in the home',
-      value: answers.people.length === 0 ? 'None' : answers.people.map((person) => `${relationshipLabel(person.relationship).split(',')[0]}, age ${person.age}`).join('; '),
+      key: 'Household members',
+      value: answers.people.length === 0
+        ? 'None'
+        : answers.people.map((person, index) => `${index + 1}. ${relationshipName(person.relationship)}, age ${person.age}, ${person.monthsInHome} months in the home`).join('; '),
     },
   ];
 }
 
-function Check({ id, label, checked, onChange, hint, error }: { id: string; label: string; checked: boolean; onChange: (checked: boolean) => void; hint?: string; error?: string }) {
+export function Check({ id, label, checked, onChange, hint, error, testId }: { id: string; label: string; checked: boolean; onChange: (checked: boolean) => void; hint?: string; error?: string; testId?: string }) {
   return (
     <div className={`usa-checkbox screener-check${error ? ' screener-group-error' : ''}`}>
-      <input className="usa-checkbox__input" type="checkbox" id={id} checked={checked} aria-describedby={[hint ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined} onChange={(event) => { onChange(event.target.checked); }} />
+      <input className="usa-checkbox__input" type="checkbox" id={id} checked={checked} aria-describedby={[hint ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined} onChange={(event) => { onChange(event.target.checked); }} data-testid={testId} />
       <label className="usa-checkbox__label" htmlFor={id}>{label}</label>
       {hint && <p id={`${id}-hint`} className="usa-hint screener-hint">{hint}</p>}
       {error && <p id={`${id}-error`} className="usa-error-message screener-error-message"><span className="sr-only">Error: </span>{error}</p>}
@@ -167,7 +190,7 @@ function Check({ id, label, checked, onChange, hint, error }: { id: string; labe
   );
 }
 
-function Field({ id, label, hint, error, children }: { id: string; label: string; hint?: string; error?: string; children: ReactNode }) {
+function Field({ id, label, hint, error, children }: { id: string; label: ReactNode; hint?: string; error?: string; children: ReactNode }) {
   return (
     <div className={`usa-form-group screener-field${error ? ' screener-group-error' : ''}`}>
       <label className="usa-label screener-label" htmlFor={id}>{label}</label>
@@ -201,7 +224,25 @@ function NumberSelect({ id, value, error, onChange }: { id: string; value: Numbe
   );
 }
 
-/** The household screen: the filer, a spouse if married, and each other person in the home. */
+/** The words of the gray panel on Form 13614-C, over the questions only a certified volunteer answers. */
+export const VOLUNTEER_ONLY = 'Must be completed by certified volunteer';
+
+/** A gray panel for the questions only a certified volunteer answers, as on Form 13614-C. */
+export function VolunteerPanel({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <div className="screener-volunteer" role="group" aria-labelledby={id}>
+      <p id={id} className="screener-volunteer-title">{VOLUNTEER_ONLY}</p>
+      {children}
+    </div>
+  );
+}
+
+/** The tag on a question this site adds for the benefits checks. Form 13614-C does not ask it. */
+export function SiteQuestion() {
+  return <span className="screener-tag">Site question for benefits</span>;
+}
+
+/** Parts I and II: the taxpayer, a spouse if married, and each other person in the home. */
 export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }: {
   heading: ReactNode;
   answers: HouseholdAnswers;
@@ -217,20 +258,38 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
   return (
     <div className="screener-household">
       {heading}
-      <p className="usa-hint screener-hint">Use ages on December 31, {TAX_YEAR}. Nothing you type is sent.</p>
+      <p className="usa-hint screener-hint">Ask each question the way Form 13614-C does. Use ages on December 31, {TAX_YEAR}.</p>
 
-      <Field id={fieldId('jurisdiction')} label="Where the household lives" hint="Sets the Medicaid and CHIP income limits. Leave it blank to skip Medicaid and CHIP.">
-        <select
-          id={fieldId('jurisdiction')} className="usa-select screener-select" value={answers.jurisdiction ?? ''} aria-describedby={`${fieldId('jurisdiction')}-hint`}
-          onChange={(event) => { set({ jurisdiction: event.target.value }); }} data-testid="select-jurisdiction"
-        >
-          <option value="">Choose a State or DC</option>
-          {JURISDICTIONS.map((entry) => <option key={entry.code} value={entry.code}>{entry.name}</option>)}
-        </select>
-      </Field>
+      <fieldset className="usa-fieldset screener-household-section">
+        <legend className="usa-legend">Part I: the taxpayer</legend>
+        <Field id={fieldId('jurisdiction')} label="State where the household lives" hint="Part I asks for the address. The screen needs only the State, for the Medicaid and CHIP limits and a referral. Leave it blank to skip both.">
+          <select
+            id={fieldId('jurisdiction')} className="usa-select screener-select" value={answers.jurisdiction ?? ''} aria-describedby={`${fieldId('jurisdiction')}-hint`}
+            onChange={(event) => { set({ jurisdiction: event.target.value }); }} data-testid="select-jurisdiction"
+          >
+            <option value="">Choose a State or DC</option>
+            {JURISDICTIONS.map((entry) => <option key={entry.code} value={entry.code}>{entry.name}</option>)}
+          </select>
+        </Field>
+        <Field id={fieldId('filerAge')} label="Taxpayer's age" hint={`On December 31, ${TAX_YEAR}. The form asks for the date of birth.`} error={errors.filerAge}>
+          <NumberInput id={fieldId('filerAge')} hint value={answers.filerAge} error={errors.filerAge} onChange={(filerAge) => { set({ filerAge }); }} />
+        </Field>
+        <Field id={fieldId('filerNumber')} label="Taxpayer's identification number" hint="Check the Social Security card or ITIN letter. Only a Social Security number valid for work counts for the Earned Income Tax Credit." error={errors.filerNumber}>
+          <NumberSelect id={fieldId('filerNumber')} value={answers.filerNumber} error={errors.filerNumber} onChange={(filerNumber) => { set({ filerNumber }); }} />
+        </Field>
+        <Check
+          id={fieldId('claimedByOther')} label="Someone else can claim the taxpayer as a dependent"
+          hint="For example, a parent can claim a young adult who lives at home and is a full-time student." checked={answers.claimedByOther}
+          error={errors.claimedByOther} onChange={(claimedByOther) => { set({ claimedByOther }); }}
+        />
+        <div className="screener-site-question">
+          <SiteQuestion />
+          <Check id={fieldId('filerPregnant')} label="The taxpayer is pregnant now" hint="For Medicaid and CHIP, which count one expected baby." checked={Boolean(answers.filerPregnant)} onChange={(filerPregnant) => { set({ filerPregnant }); }} />
+        </div>
+      </fieldset>
 
       <fieldset className="usa-fieldset screener-household-section" aria-describedby={errors.maritalStatus ? `${fieldId('maritalStatus')}-error` : undefined}>
-        <legend className="usa-legend">About the filer</legend>
+        <legend className="usa-legend">Part II: marital status on December 31, {TAX_YEAR}</legend>
         {errors.maritalStatus && <p id={`${fieldId('maritalStatus')}-error`} className="usa-error-message screener-error-message"><span className="sr-only">Error: </span>{errors.maritalStatus}</p>}
         <div className="screener-radios">
           {(['single', 'married'] as const).map((value, index) => (
@@ -241,58 +300,68 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
                 checked={answers.maritalStatus === value} onChange={() => { set({ maritalStatus: value }); }} data-testid={`button-marital-${value}`}
               />
               <label className="usa-radio__label" htmlFor={index === 0 ? fieldId('maritalStatus') : `${fieldId('maritalStatus')}-${value}`}>
-                {value === 'single' ? 'Not married on December 31' : 'Married on December 31'}
-                <span className="usa-checkbox__label-description screener-radio-hint">{value === 'single' ? 'Single, divorced, widowed or legally separated' : 'Files one return with their spouse'}</span>
+                {value === 'single' ? 'Not married' : 'Married'}
+                <span className="usa-checkbox__label-description screener-radio-hint">{value === 'single' ? 'Never married, divorced, widowed or legally separated' : 'Files one return with the spouse'}</span>
               </label>
             </div>
           ))}
         </div>
-        <Field id={fieldId('filerAge')} label="The filer's age" error={errors.filerAge}>
-          <NumberInput id={fieldId('filerAge')} value={answers.filerAge} error={errors.filerAge} onChange={(filerAge) => { set({ filerAge }); }} />
-        </Field>
-        <Field id={fieldId('filerNumber')} label="The filer's taxpayer ID number" hint="Only a Social Security number that is valid for work counts for the Earned Income Tax Credit." error={errors.filerNumber}>
-          <NumberSelect id={fieldId('filerNumber')} value={answers.filerNumber} error={errors.filerNumber} onChange={(filerNumber) => { set({ filerNumber }); }} />
-        </Field>
-        {!married && (
-          <Check
-            id={fieldId('keepsUpHome')} label="The filer pays more than half the cost of keeping up the home"
-            hint="Rent or mortgage, utilities, repairs, food eaten at home. Head of household needs this." checked={answers.keepsUpHome}
-            onChange={(keepsUpHome) => { set({ keepsUpHome }); }}
-          />
-        )}
-        <Check
-          id={fieldId('claimedByOther')} label="Someone else can claim the filer as a dependent"
-          hint="For example, a parent can claim a young adult who lives at home and is a full-time student." checked={answers.claimedByOther}
-          error={errors.claimedByOther} onChange={(claimedByOther) => { set({ claimedByOther }); }}
-        />
-        <Check id={fieldId('filerPregnant')} label="The filer is pregnant now" hint="For Medicaid and CHIP, which count one expected baby." checked={Boolean(answers.filerPregnant)} onChange={(filerPregnant) => { set({ filerPregnant }); }} />
       </fieldset>
 
       {married && (
         <fieldset className="usa-fieldset screener-household-section">
-          <legend className="usa-legend">About the spouse</legend>
-          <Field id={fieldId('spouseAge')} label="The spouse's age" error={errors.spouseAge}>
+          <legend className="usa-legend">The spouse</legend>
+          <Field id={fieldId('spouseAge')} label="Spouse's age" error={errors.spouseAge}>
             <NumberInput id={fieldId('spouseAge')} value={answers.spouseAge} error={errors.spouseAge} onChange={(spouseAge) => { set({ spouseAge }); }} />
           </Field>
-          <Field id={fieldId('spouseNumber')} label="The spouse's taxpayer ID number" error={errors.spouseNumber}>
+          <Field id={fieldId('spouseNumber')} label="Spouse's identification number" error={errors.spouseNumber}>
             <NumberSelect id={fieldId('spouseNumber')} value={answers.spouseNumber} error={errors.spouseNumber} onChange={(spouseNumber) => { set({ spouseNumber }); }} />
           </Field>
-          <Check id={fieldId('spousePregnant')} label="The spouse is pregnant now" hint="For Medicaid and CHIP, which count one expected baby." checked={Boolean(answers.spousePregnant)} onChange={(spousePregnant) => { set({ spousePregnant }); }} />
+          <div className="screener-site-question">
+            <SiteQuestion />
+            <Check id={fieldId('spousePregnant')} label="The spouse is pregnant now" hint="For Medicaid and CHIP, which count one expected baby." checked={Boolean(answers.spousePregnant)} onChange={(spousePregnant) => { set({ spousePregnant }); }} />
+          </div>
         </fieldset>
       )}
 
+      {!married && (
+        <VolunteerPanel id={fieldId('home-panel')}>
+          <Check
+            id={fieldId('keepsUpHome')} label="The taxpayer paid more than half the cost of keeping up the home"
+            hint="Rent or mortgage, utilities, repairs and food eaten at home. Head of household needs this." checked={answers.keepsUpHome}
+            onChange={(keepsUpHome) => { set({ keepsUpHome }); }}
+          />
+        </VolunteerPanel>
+      )}
+
       <section className="screener-household-section" aria-labelledby={`${fieldId('people')}-title`}>
-        <h2 id={`${fieldId('people')}-title`} className="screener-section-title">Other people in the home</h2>
+        <h2 id={`${fieldId('people')}-title`} className="screener-section-title">Part II: everyone who lived in the home</h2>
         <p className="usa-hint screener-hint">
-          Add each child and anyone else the filer may claim or who lived with them. Leave this empty if there is no one.
-          Up to {HOUSEHOLD_LIMITS.maximumPeople} people.
+          List each child and anyone else the taxpayer may claim or who lived with them in {TAX_YEAR}, one row each. Leave the
+          list empty if there is no one. Up to {HOUSEHOLD_LIMITS.maximumPeople} people.
         </p>
+        {answers.people.length > 0 && (
+          <table className="tool-table screener-household-table" data-testid="household-list">
+            <caption className="sr-only">Household list</caption>
+            <thead><tr><th scope="col">Person</th><th scope="col">Relationship to the taxpayer</th><th scope="col">Age</th><th scope="col">Months in the home</th></tr></thead>
+            <tbody>
+              {answers.people.map((person, index) => (
+                <tr key={fieldId(`person-${index}-row`)}>
+                  <td data-label="Person">{index + 1}</td>
+                  <td data-label="Relationship">{relationshipName(person.relationship) || 'Not chosen yet'}</td>
+                  <td data-label="Age">{person.age || 'Not given yet'}</td>
+                  <td data-label="Months in the home">{person.monthsInHome}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
         {answers.people.map((person, index) => {
           const key = (name: string) => fieldId(`person-${index}-${name}`);
           return (
             <fieldset className="usa-fieldset screener-person" key={key('card')}>
               <legend className="usa-legend">Person {index + 1}</legend>
-              <Field id={key('relationship')} label="How they are related to the filer" error={errors[`person-${index}-relationship`]}>
+              <Field id={key('relationship')} label="Relationship to the taxpayer" error={errors[`person-${index}-relationship`]}>
                 <select
                   id={key('relationship')} className="usa-select screener-select" value={person.relationship}
                   aria-invalid={errors[`person-${index}-relationship`] ? true : undefined}
@@ -303,32 +372,37 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
                   {RELATIONSHIPS.map((entry) => <option key={entry.id} value={entry.id}>{entry.label}</option>)}
                 </select>
               </Field>
-              <Field id={key('age')} label="Age" error={errors[`person-${index}-age`]}>
-                <NumberInput id={key('age')} value={person.age} error={errors[`person-${index}-age`]} onChange={(age) => { setPerson(index, { age }); }} />
+              <Field id={key('age')} label="Age" hint={`On December 31, ${TAX_YEAR}.`} error={errors[`person-${index}-age`]}>
+                <NumberInput id={key('age')} hint value={person.age} error={errors[`person-${index}-age`]} onChange={(age) => { setPerson(index, { age }); }} />
               </Field>
-              <Field id={key('monthsInHome')} label="Months they lived with the filer in 2026" hint="From 0 to 12. More than half the year means 7 or more." error={errors[`person-${index}-monthsInHome`]}>
+              <Field id={key('monthsInHome')} label={`Months lived in the home in ${TAX_YEAR}`} hint="From 0 to 12. More than half the year means 7 or more." error={errors[`person-${index}-monthsInHome`]}>
                 <NumberInput id={key('monthsInHome')} hint value={person.monthsInHome} error={errors[`person-${index}-monthsInHome`]} onChange={(monthsInHome) => { setPerson(index, { monthsInHome }); }} />
               </Field>
               <div className="screener-checks">
                 <Check id={key('bornOrDied')} label={`Was born or died in ${TAX_YEAR}`} checked={person.bornOrDied} onChange={(bornOrDied) => { setPerson(index, { bornOrDied }); }} />
               </div>
               {person.bornOrDied ? (
-                <Field id={key('monthsAlive')} label={`Months they were alive in ${TAX_YEAR}`} hint="From 1 to 12. Their home counts as more than half the year if it was the filer's home for more than half of these months." error={errors[`person-${index}-monthsAlive`]}>
+                <Field id={key('monthsAlive')} label={`Months they were alive in ${TAX_YEAR}`} hint="From 1 to 12. Their home counts as more than half the year if it was the taxpayer's home for more than half of these months." error={errors[`person-${index}-monthsAlive`]}>
                   <NumberInput id={key('monthsAlive')} hint value={person.monthsAlive} error={errors[`person-${index}-monthsAlive`]} onChange={(monthsAlive) => { setPerson(index, { monthsAlive }); }} />
                 </Field>
               ) : null}
-              <Field id={key('number')} label="Their number" hint="A child needs a Social Security number valid for work to count for the Earned Income Tax Credit and the Child Tax Credit." error={errors[`person-${index}-number`]}>
+              <Field id={key('number')} label="Their identification number" hint="A child needs a Social Security number valid for work to count for the Earned Income Tax Credit and the Child Tax Credit." error={errors[`person-${index}-number`]}>
                 <NumberSelect id={key('number')} value={person.number} error={errors[`person-${index}-number`]} onChange={(number) => { setPerson(index, { number }); }} />
               </Field>
               <div className="screener-checks">
-                <Check id={key('citizenOrResident')} label="Is a U.S. citizen or national, or lives in the United States, Canada or Mexico" checked={person.citizenOrResident} onChange={(citizenOrResident) => { setPerson(index, { citizenOrResident }); }} />
-                <Check id={key('student')} label="Was a full-time student" checked={person.student} onChange={(student) => { setPerson(index, { student }); }} />
-                <Check id={key('disabled')} label="Is permanently and totally disabled" checked={person.disabled} onChange={(disabled) => { setPerson(index, { disabled }); }} />
-                <Check id={key('paysOwnSupport')} label="Paid for more than half of their own support" checked={person.paysOwnSupport} onChange={(paysOwnSupport) => { setPerson(index, { paysOwnSupport }); }} />
                 <Check id={key('marriedAtYearEnd')} label="Was married on December 31" checked={person.marriedAtYearEnd} onChange={(marriedAtYearEnd) => { setPerson(index, { marriedAtYearEnd }); }} />
+                <Check id={key('citizenOrResident')} label="Is a U.S. citizen or national, or lived in the United States, Canada or Mexico" checked={person.citizenOrResident} onChange={(citizenOrResident) => { setPerson(index, { citizenOrResident }); }} />
+                <Check id={key('student')} label="Was a full-time student" checked={person.student} onChange={(student) => { setPerson(index, { student }); }} />
+                <Check id={key('disabled')} label="Is totally and permanently disabled" checked={person.disabled} onChange={(disabled) => { setPerson(index, { disabled }); }} />
+              </div>
+              <VolunteerPanel id={key('volunteer')}>
+                <Check id={key('paysOwnSupport')} label="Paid more than half of their own support" checked={person.paysOwnSupport} onChange={(paysOwnSupport) => { setPerson(index, { paysOwnSupport }); }} />
                 <Check id={key('filesJoint')} label="Files a joint return, for more than only a refund" checked={person.filesJoint} onChange={(filesJoint) => { setPerson(index, { filesJoint }); }} />
-                <Check id={key('pregnant')} label="Is pregnant now" checked={Boolean(person.pregnant)} onChange={(pregnant) => { setPerson(index, { pregnant }); }} />
-                <Check id={key('buysFoodTogether')} label="Buys food and makes meals with the filer" hint="For SNAP. A spouse and the filer's children under 22 count with the filer either way." checked={person.buysFoodTogether !== false} onChange={(buysFoodTogether) => { setPerson(index, { buysFoodTogether }); }} />
+              </VolunteerPanel>
+              <div className="screener-site-question">
+                <SiteQuestion />
+                <Check id={key('pregnant')} label="Is pregnant now" hint="For Medicaid and CHIP." checked={Boolean(person.pregnant)} onChange={(pregnant) => { setPerson(index, { pregnant }); }} />
+                <Check id={key('buysFoodTogether')} label="Buys food and makes meals with the taxpayer" hint="For SNAP. A spouse and the taxpayer's children under 22 count with the taxpayer either way." checked={person.buysFoodTogether !== false} onChange={(buysFoodTogether) => { setPerson(index, { buysFoodTogether }); }} />
               </div>
               <button type="button" className="usa-button usa-button--unstyled screener-link-button" onClick={() => { set({ people: answers.people.filter((_, position) => position !== index) }); }}>
                 Remove<span className="sr-only"> person {index + 1}</span>
@@ -369,7 +443,7 @@ export function WhoCounts({ evaluation }: { evaluation: HouseholdEvaluation }) {
       <ul className="screener-who-list">
         {evaluation.people.map((person) => (
           <li key={person.index}>
-            <p><strong>{person.label}.</strong> {person.outcome}</p>
+            <p><strong>{person.label}.</strong> {inTaxpayerWords(person.outcome)}</p>
             <details className="screener-tip">
               <summary>How each test came out<span className="sr-only"> for {person.label}</span></summary>
               <div className="screener-tip-panel">
@@ -379,7 +453,7 @@ export function WhoCounts({ evaluation }: { evaluation: HouseholdEvaluation }) {
                     <ul>
                       {group.rows.map((row) => (
                         <li key={row.id}>
-                          <strong>{row.pass ? 'Met' : 'Not met'}:</strong> {row.label}. {row.detail}.{' '}
+                          <strong>{row.pass ? 'Met' : 'Not met'}:</strong> {inTaxpayerWords(row.label)}. {inTaxpayerWords(row.detail)}.{' '}
                           <a href={row.source.url} target="_blank" rel="noreferrer">{citationText(row.source)}<span className="sr-only"> (opens in a new tab)</span></a>
                         </li>
                       ))}
@@ -394,7 +468,7 @@ export function WhoCounts({ evaluation }: { evaluation: HouseholdEvaluation }) {
       {evaluation.notes.length > 0 && (
         <>
           <h3>What this screen does not work out</h3>
-          <ul>{evaluation.notes.map((note) => <li key={note}>{note}</li>)}</ul>
+          <ul>{evaluation.notes.map((note) => <li key={note}>{inTaxpayerWords(note)}</li>)}</ul>
         </>
       )}
     </section>

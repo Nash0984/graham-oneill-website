@@ -8,6 +8,7 @@ import { PageWithIndex } from '@/components/on-this-page';
 import { toolVideoBase, videoLength } from '@/components/tool-parts';
 import { TOOL_VIDEOS, type ToolVideo } from '@/data/tool-videos';
 import { APS_GUIDE, note, notePath, readingFor, type Reading } from '@/data/notes';
+import { META } from '@/data/site';
 import './tools.css';
 
 const POLICY_NAVIGATOR = 'https://tax-benefits-policy-system.onrender.com';
@@ -41,15 +42,15 @@ type Tool = {
 const TOOLS: Tool[] = [
   {
     id: 'tool-screening',
-    name: 'Tax credits and SNAP screening',
+    name: META.taxCreditsAndBenefitsScreening.title,
     href: '/tools/tax-credits-and-benefits-screening',
-    action: 'Run the screening',
+    action: 'Walk a tax site visit',
     testId: 'link-tool-tax-credits-run',
-    answers: 'What a family gets back at tax time, who counts for each credit, what Supplemental Nutrition Assistance Program (SNAP) benefits they may get, and who may qualify for Medicaid or the Children\'s Health Insurance Program (CHIP) where they live. The SNAP part leaves out utility allowances.',
-    purpose: 'Tax help and benefits help often mean two visits and the same questions twice. This answers both from one set of answers, with the rule behind each figure. The tax return reads the same shared rules as my other tools and is checked against the IRS tables, and Medicaid and CHIP use each State\'s income limits from those rules.',
-    forWhom: 'Families, tax site volunteers and benefits outreach workers',
+    answers: 'What a family could get back at tax time and who counts for each credit, then, only on the taxpayer\'s signed consent, whether they may get Supplemental Nutrition Assistance Program (SNAP) benefits, Medicaid or the Children\'s Health Insurance Program (CHIP) where they live. The SNAP part leaves out utility allowances.',
+    purpose: 'At a free tax site the intake already holds what a benefits check needs, but federal law lets the site use it only with the taxpayer\'s signed consent. This walks one visit from the volunteer\'s seat, from Form 13614-C to a separate consent to use and consent to disclose, with the rule behind each figure. The return reads the same shared rules as my other tools and is checked against the IRS tables.',
+    forWhom: 'Free tax site volunteers and coordinators, and the benefits outreach partners who work beside them',
     where: IN_BROWSER,
-    more: <ToolRowVideo video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} name="Tax credits and SNAP screening" />,
+    more: <ToolRowVideo video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} name={META.taxCreditsAndBenefitsScreening.title} />,
   },
   {
     id: 'tool-immigration-status',
