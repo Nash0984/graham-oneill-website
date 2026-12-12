@@ -1,10 +1,13 @@
-// The tax credits and SNAP screening. The federal tax return follows the IRS worksheets for W-2 wages:
-// the Tax Table, the EIC Table and Schedule 8812, for a single filer, a head of household or a married couple
-// filing jointly with 0 to 5 children under 17. The figures come from federal-tax-rules-2026.json. The SNAP
+// The tax credits and SNAP screening. The federal tax return for W-2 wages, for a single filer, a head of
+// household or a married couple filing jointly with 0 to 5 children under 17, comes from the rules copied from
+// Nash0984/benefit-and-tax-rules (../benefit-and-tax-rules). The same return is also worked a second way, from
+// the IRS Tax Table, EIC Table and Schedule 8812 figures in federal-tax-rules-2026.json, and the two must
+// agree line for line; any difference is listed in `crossCheck`. The SNAP
 // screen asks qc_platform's calc(), copied unchanged into ../rules-engine/qc-platform, with the federal
 // figures for the 48 States and DC, and shows its worksheet lines with the sources in snap-sources.json.
 import { calc } from '../rules-engine/qc-platform/server/domain/calc.ts';
 import { loadSnapWorksheetRuleSet } from '../rules-engine/qc-platform-snap-worksheet-rules.js';
+import { RULE_BOOK } from '../benefit-and-tax-rules/run-rule.js';
 import RULES from './federal-tax-rules-2026.json' with { type: 'json' };
 import SNAP_SOURCES from './snap-sources.json' with { type: 'json' };
 import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY } from './sample-family.js';
@@ -86,43 +89,80 @@ export function earnedIncomeCredit(earnedCents, children = SAMPLE_FAMILY.childre
   return credit > 0 ? toDollars(credit, BASIS_POINTS) : 0;
 }
 
-/** The federal return for W-2 wages, line by line, each line with the sources it relies on. */
-export function taxReturn(input) {
-  const household = checkHousehold(input);
-  const { status, children, wagesCents, withheldCents } = household;
+/** The return worked from the IRS tables in federal-tax-rules-2026.json: the second way, kept as a check. */
+function tableReturn(household, eicChildren, ctcChildren, otherDependents) {
+  const { status, wagesCents } = household;
   const joint = household.filingStatus === 'married_filing_jointly';
   const ctc = RULES.childTaxCredit;
-  // A household table gives the counts the credits use. A plain child count gives the same number to each.
-  const eicChildren = household.eicChildren ?? children;
-  const ctcChildren = household.ctcChildren ?? children;
-  const otherDependents = household.otherDependents ?? 0;
-  const eic = eicFor(eicChildren);
   const taxableCents = Math.max(0, wagesCents - status.standardDeductionCents);
   const taxCents = taxFromTable(taxableCents, household.filingStatus);
   const childCreditCents = ctc.perChildCents * ctcChildren + ctc.otherDependentCents * otherDependents;
   const childCreditUsedCents = Math.min(childCreditCents, taxCents);
-  const earnedOverFloorCents = Math.max(0, wagesCents - ctc.earnedIncomeFloorCents);
   const refundableChildCreditCents = Math.min(
     childCreditCents - childCreditUsedCents,
     ctc.refundablePerChildCents * ctcChildren,
-    toDollars(earnedOverFloorCents * ctc.refundableRatePercent, PERCENT),
+    toDollars(Math.max(0, wagesCents - ctc.earnedIncomeFloorCents) * ctc.refundableRatePercent, PERCENT),
   );
   const eitcCents = household.earnedCreditOpen === false ? 0 : earnedIncomeCredit(wagesCents, eicChildren, joint);
+  return { standardDeductionCents: status.standardDeductionCents, taxableCents, taxCents, childCreditCents, childCreditUsedCents, refundableChildCreditCents, eitcCents };
+}
+
+/** Tax year 2026: the day the rules are read for. */
+export const TAX_RULES_DAY = `${SAMPLE_FAMILY.taxYear}-12-31`;
+
+/** The ids of the shared rules each line of the return reads. */
+export const TAX_RULE_IDS = {
+  standardDeductionCents: 'federal.income-tax.standard-deduction',
+  taxableCents: 'federal.income-tax.taxable-income',
+  taxCents: 'federal.income-tax.regular-tax',
+  childCreditCents: 'federal.ctc.credit-before-tax-limit',
+  childCreditUsedCents: 'federal.ctc.credit-used-against-tax',
+  refundableChildCreditCents: 'federal.ctc.additional-child-tax-credit',
+  eitcCents: 'federal.eitc.credit-amount',
+};
+
+/** A line's rule: its id and the day its version starts, and its quoted sources as links. */
+function ruleLine(key) {
+  const explained = RULE_BOOK.explain(TAX_RULE_IDS[key], TAX_RULES_DAY);
+  const seen = new Set();
+  const sources = explained.sources
+    .filter((source) => !seen.has(`${source.label}|${source.url}`) && seen.add(`${source.label}|${source.url}`))
+    .map((source) => ({ label: source.label, url: source.url, detail: null }));
+  return { rule: { id: explained.id, title: explained.title, versionFrom: explained.versionFrom }, sources };
+}
+
+/** The federal return for W-2 wages, line by line, each line with the shared rule it reads and that rule's sources. */
+export function taxReturn(input) {
+  const household = checkHousehold(input);
+  const { status, children, wagesCents, withheldCents } = household;
+  // A household table gives the counts the credits use. A plain child count gives the same number to each.
+  const eicChildren = household.eicChildren ?? children;
+  const ctcChildren = household.ctcChildren ?? children;
+  const otherDependents = household.otherDependents ?? 0;
+  const facts = {
+    filing_status: household.filingStatus,
+    adjusted_gross_income: wagesCents,
+    modified_adjusted_gross_income: wagesCents,
+    earned_income: wagesCents,
+    eitc_qualifying_children: eicChildren,
+    ctc_qualifying_children: ctcChildren,
+    other_dependents: otherDependents,
+  };
+  const read = (key) => RULE_BOOK.value(TAX_RULE_IDS[key], facts, TAX_RULES_DAY);
+  const worked = Object.fromEntries(Object.keys(TAX_RULE_IDS).map((key) => [key, read(key)]));
+  if (household.earnedCreditOpen === false) worked.eitcCents = 0;
+  const second = tableReturn(household, eicChildren, ctcChildren, otherDependents);
+  const differences = Object.keys(second).filter((key) => second[key] !== worked[key]);
+  const { standardDeductionCents, taxableCents, taxCents, childCreditCents, childCreditUsedCents, refundableChildCreditCents, eitcCents } = worked;
   const taxOwedCents = taxCents - childCreditUsedCents;
   const refundCents = eitcCents + refundableChildCreditCents + withheldCents - taxOwedCents;
-  const revProc = (detail) => cite(SOURCE.revProc, detail);
-  const instructions = (detail) => cite(SOURCE.form1040Instructions, detail);
-  const childCreditSources = [
-    ...(ctcChildren ? [revProc(ctc.citation), cite(SOURCE.childCreditStatute, ctc.statuteCitation)] : []),
-    ...(otherDependents ? [cite(SOURCE.childCreditStatute, ctc.otherDependentCitation)] : []),
-  ];
   const creditName = otherDependents ? 'Child Tax Credit and credit for other dependents' : 'Child Tax Credit';
   return {
     filingStatus: household.filingStatus,
     children,
     wagesCents,
     withheldCents,
-    standardDeductionCents: status.standardDeductionCents,
+    standardDeductionCents,
     taxableCents,
     taxCents,
     childCreditCents,
@@ -134,15 +174,16 @@ export function taxReturn(input) {
     eitcCents,
     taxOwedCents,
     refundCents,
+    crossCheck: { agrees: differences.length === 0, differences },
     lines: [
       { label: 'W-2 wages', cents: wagesCents, sources: [], entered: true },
-      { label: `Standard deduction, ${status.label.toLowerCase()}`, cents: status.standardDeductionCents, sources: [revProc(status.standardDeductionCitation)] },
-      { label: 'Taxable income', cents: taxableCents, sources: [] },
-      { label: 'Income tax', cents: taxCents, sources: [revProc(status.bracketCitation), instructions(RULES.taxTable.citation)] },
-      { label: `${creditName} used against the tax`, cents: childCreditUsedCents, sources: childCreditSources },
+      { label: `Standard deduction, ${status.label.toLowerCase()}`, cents: standardDeductionCents, ...ruleLine('standardDeductionCents') },
+      { label: 'Taxable income', cents: taxableCents, ...ruleLine('taxableCents') },
+      { label: 'Income tax', cents: taxCents, ...ruleLine('taxCents') },
+      { label: `${creditName} used against the tax`, cents: childCreditUsedCents, ...ruleLine('childCreditUsedCents') },
       { label: 'Tax owed after credits', cents: taxOwedCents, sources: [] },
-      { label: 'Child Tax Credit paid as a refund', cents: refundableChildCreditCents, sources: ctcChildren ? childCreditSources : [] },
-      { label: 'Earned Income Tax Credit', cents: eitcCents, sources: [revProc(eic.citation), cite(SOURCE.eitcStatute, RULES.earnedIncomeCredit.statuteCitation), instructions(RULES.earnedIncomeCredit.tableCitation)] },
+      { label: 'Child Tax Credit paid as a refund', cents: refundableChildCreditCents, ...ruleLine('refundableChildCreditCents') },
+      { label: 'Earned Income Tax Credit', cents: eitcCents, ...ruleLine('eitcCents') },
       { label: 'Federal tax withheld', cents: withheldCents, sources: [], entered: true },
       { label: refundCents >= 0 ? 'Refund' : 'Amount owed', cents: Math.abs(refundCents), sources: [] },
     ],

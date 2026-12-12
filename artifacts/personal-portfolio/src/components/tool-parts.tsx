@@ -4,8 +4,13 @@ import { useEffect, useId, useState, type ReactNode } from 'react';
 import type { ToolVideo } from '@/data/tool-videos';
 
 export interface Source { label: string; url: string; detail?: string | null }
+/** A shared rule a line reads: its id in Nash0984/benefit-and-tax-rules and the day its version starts. */
+export interface LineRule { id: string; title: string; versionFrom: string }
 /** A worksheet line. `entered` marks an amount the visitor typed, which has no rule behind it. */
-export interface Line { label: string; cents: number; sources: Source[]; entered?: boolean }
+export interface Line { label: string; cents: number; sources: Source[]; entered?: boolean; rule?: LineRule }
+
+/** A day written out, such as January 1, 2026. */
+const writtenDay = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 const CENTS_PER_DOLLAR = 100;
 const CENT_DIGITS = 2;
@@ -61,7 +66,10 @@ export function LinesTable({ caption, lines }: { caption: string; lines: Line[] 
           <tr key={line.label}>
             <td data-label="Line">{line.label}</td>
             <td data-label="Amount">{money(line.cents)}</td>
-            <td data-label="Source">{line.entered ? 'Entered above' : <Sources sources={line.sources} />}</td>
+            <td data-label="Source">
+              {line.entered ? 'Entered above' : <Sources sources={line.sources} />}
+              {line.rule && <span className="screen-rule">Rule {line.rule.id}, in force from {writtenDay(line.rule.versionFrom)}</span>}
+            </td>
           </tr>
         ))}
       </tbody>

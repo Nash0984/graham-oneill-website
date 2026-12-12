@@ -1,0 +1,1692 @@
+{
+ "federal.ctc.additional-child-tax-credit": [
+  {
+   "name": "Hand-worked family 1: head_of_household, 2 children, wages $22,200",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 2220000,
+    "modified_adjusted_gross_income": 2220000,
+    "earned_income": 2220000,
+    "filing_status": "head_of_household",
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0
+   },
+   "expect": 295500
+  },
+  {
+   "name": "Hand-worked family 2: head_of_household, 2 children, wages $9,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 900000,
+    "modified_adjusted_gross_income": 900000,
+    "earned_income": 900000,
+    "filing_status": "head_of_household",
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0
+   },
+   "expect": 97500
+  },
+  {
+   "name": "Hand-worked family 3: head_of_household, 2 children, wages $30,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 3000000,
+    "modified_adjusted_gross_income": 3000000,
+    "earned_income": 3000000,
+    "filing_status": "head_of_household",
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0
+   },
+   "expect": 340000
+  },
+  {
+   "name": "Hand-worked family 4: head_of_household, 2 children, wages $45,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 4500000,
+    "modified_adjusted_gross_income": 4500000,
+    "earned_income": 4500000,
+    "filing_status": "head_of_household",
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0
+   },
+   "expect": 224900
+  },
+  {
+   "name": "Hand-worked family 5: single, 0 children, wages $12,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 1200000,
+    "modified_adjusted_gross_income": 1200000,
+    "earned_income": 1200000,
+    "filing_status": "single",
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 6: married_filing_jointly, 3 children, wages $39,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 3900000,
+    "modified_adjusted_gross_income": 3900000,
+    "earned_income": 3900000,
+    "filing_status": "married_filing_jointly",
+    "ctc_qualifying_children": 3,
+    "other_dependents": 0
+   },
+   "expect": 510000
+  },
+  {
+   "name": "Hand-worked family 7: head_of_household, 1 children, wages $18,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 1800000,
+    "modified_adjusted_gross_income": 1800000,
+    "earned_income": 1800000,
+    "filing_status": "head_of_household",
+    "ctc_qualifying_children": 1,
+    "other_dependents": 0
+   },
+   "expect": 170000
+  },
+  {
+   "name": "Hand-worked family 8: single, 0 children, wages $48,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 4800000,
+    "modified_adjusted_gross_income": 4800000,
+    "earned_income": 4800000,
+    "filing_status": "single",
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 9: married_filing_jointly, 2 children, wages $0",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 0,
+    "modified_adjusted_gross_income": 0,
+    "earned_income": 0,
+    "filing_status": "married_filing_jointly",
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 10: married_filing_jointly, 4 children, wages $30,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 3000000,
+    "modified_adjusted_gross_income": 3000000,
+    "earned_income": 3000000,
+    "filing_status": "married_filing_jointly",
+    "ctc_qualifying_children": 4,
+    "other_dependents": 0
+   },
+   "expect": 412500
+  },
+  {
+   "name": "Hand-worked family 11: single, 0 children, wages $60,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 6000000,
+    "modified_adjusted_gross_income": 6000000,
+    "earned_income": 6000000,
+    "filing_status": "single",
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0
+   },
+   "expect": 0
+  }
+ ],
+ "federal.ctc.credit-before-tax-limit": [
+  {
+   "name": "Hand-worked family 1: 2 children",
+   "on": "2026-12-31",
+   "facts": {
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0,
+    "modified_adjusted_gross_income": 2220000,
+    "filing_status": "head_of_household"
+   },
+   "expect": 440000
+  },
+  {
+   "name": "Hand-worked family 2: 2 children",
+   "on": "2026-12-31",
+   "facts": {
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0,
+    "modified_adjusted_gross_income": 900000,
+    "filing_status": "head_of_household"
+   },
+   "expect": 440000
+  },
+  {
+   "name": "Hand-worked family 3: 2 children",
+   "on": "2026-12-31",
+   "facts": {
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0,
+    "modified_adjusted_gross_income": 3000000,
+    "filing_status": "head_of_household"
+   },
+   "expect": 440000
+  },
+  {
+   "name": "Hand-worked family 4: 2 children",
+   "on": "2026-12-31",
+   "facts": {
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0,
+    "modified_adjusted_gross_income": 4500000,
+    "filing_status": "head_of_household"
+   },
+   "expect": 440000
+  },
+  {
+   "name": "Hand-worked family 6: 3 children",
+   "on": "2026-12-31",
+   "facts": {
+    "ctc_qualifying_children": 3,
+    "other_dependents": 0,
+    "modified_adjusted_gross_income": 3900000,
+    "filing_status": "married_filing_jointly"
+   },
+   "expect": 660000
+  },
+  {
+   "name": "Hand-worked family 7: 1 children",
+   "on": "2026-12-31",
+   "facts": {
+    "ctc_qualifying_children": 1,
+    "other_dependents": 0,
+    "modified_adjusted_gross_income": 1800000,
+    "filing_status": "head_of_household"
+   },
+   "expect": 220000
+  },
+  {
+   "name": "Hand-worked family 9: 2 children",
+   "on": "2026-12-31",
+   "facts": {
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0,
+    "modified_adjusted_gross_income": 0,
+    "filing_status": "married_filing_jointly"
+   },
+   "expect": 440000
+  },
+  {
+   "name": "Hand-worked family 10: 4 children",
+   "on": "2026-12-31",
+   "facts": {
+    "ctc_qualifying_children": 4,
+    "other_dependents": 0,
+    "modified_adjusted_gross_income": 3000000,
+    "filing_status": "married_filing_jointly"
+   },
+   "expect": 880000
+  },
+  {
+   "name": "One child and one other dependent",
+   "on": "2026-12-31",
+   "facts": {
+    "ctc_qualifying_children": 1,
+    "other_dependents": 1,
+    "modified_adjusted_gross_income": 6000000,
+    "filing_status": "single"
+   },
+   "expect": 270000
+  },
+  {
+   "name": "Joint return $1 over $400,000 loses $50",
+   "on": "2026-12-31",
+   "facts": {
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0,
+    "modified_adjusted_gross_income": 40000100,
+    "filing_status": "married_filing_jointly"
+   },
+   "expect": 435000
+  },
+  {
+   "name": "Single filer $10,500 over $200,000 loses $550",
+   "on": "2026-12-31",
+   "facts": {
+    "ctc_qualifying_children": 1,
+    "other_dependents": 0,
+    "modified_adjusted_gross_income": 21050000,
+    "filing_status": "single"
+   },
+   "expect": 165000
+  }
+ ],
+ "federal.ctc.credit-used-against-tax": [
+  {
+   "name": "Hand-worked family 1: head_of_household, 2 children, wages $22,200",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 2220000,
+    "modified_adjusted_gross_income": 2220000,
+    "filing_status": "head_of_household",
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 2: head_of_household, 2 children, wages $9,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 900000,
+    "modified_adjusted_gross_income": 900000,
+    "filing_status": "head_of_household",
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 3: head_of_household, 2 children, wages $30,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 3000000,
+    "modified_adjusted_gross_income": 3000000,
+    "filing_status": "head_of_household",
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0
+   },
+   "expect": 58800
+  },
+  {
+   "name": "Hand-worked family 4: head_of_household, 2 children, wages $45,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 4500000,
+    "modified_adjusted_gross_income": 4500000,
+    "filing_status": "head_of_household",
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0
+   },
+   "expect": 215100
+  },
+  {
+   "name": "Hand-worked family 5: single, 0 children, wages $12,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 1200000,
+    "modified_adjusted_gross_income": 1200000,
+    "filing_status": "single",
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 6: married_filing_jointly, 3 children, wages $39,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 3900000,
+    "modified_adjusted_gross_income": 3900000,
+    "filing_status": "married_filing_jointly",
+    "ctc_qualifying_children": 3,
+    "other_dependents": 0
+   },
+   "expect": 68300
+  },
+  {
+   "name": "Hand-worked family 7: head_of_household, 1 children, wages $18,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 1800000,
+    "modified_adjusted_gross_income": 1800000,
+    "filing_status": "head_of_household",
+    "ctc_qualifying_children": 1,
+    "other_dependents": 0
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 8: single, 0 children, wages $48,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 4800000,
+    "modified_adjusted_gross_income": 4800000,
+    "filing_status": "single",
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 9: married_filing_jointly, 2 children, wages $0",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 0,
+    "modified_adjusted_gross_income": 0,
+    "filing_status": "married_filing_jointly",
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 10: married_filing_jointly, 4 children, wages $30,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 3000000,
+    "modified_adjusted_gross_income": 3000000,
+    "filing_status": "married_filing_jointly",
+    "ctc_qualifying_children": 4,
+    "other_dependents": 0
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 11: single, 0 children, wages $60,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 6000000,
+    "modified_adjusted_gross_income": 6000000,
+    "filing_status": "single",
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0
+   },
+   "expect": 0
+  }
+ ],
+ "federal.dependents.qualifying-child": [
+  {
+   "name": "An 8-year-old daughter who lived with the filer all year",
+   "on": "2026-12-31",
+   "facts": {
+    "relationship": "child",
+    "months_lived_with_filer": 12,
+    "months_alive": 12,
+    "age": 8,
+    "filer_age": 34,
+    "full_time_student": false,
+    "permanently_and_totally_disabled": false,
+    "provided_over_half_own_support": false,
+    "filed_joint_return_beyond_refund": false,
+    "citizen_national_or_resident_of_us_canada_or_mexico": true
+   },
+   "expect": true
+  },
+  {
+   "name": "Lived with the filer only 6 months",
+   "on": "2026-12-31",
+   "facts": {
+    "relationship": "child",
+    "months_lived_with_filer": 6,
+    "months_alive": 12,
+    "age": 8,
+    "filer_age": 34,
+    "full_time_student": false,
+    "permanently_and_totally_disabled": false,
+    "provided_over_half_own_support": false,
+    "filed_joint_return_beyond_refund": false,
+    "citizen_national_or_resident_of_us_canada_or_mexico": true
+   },
+   "expect": false
+  },
+  {
+   "name": "Born in March and home every month since",
+   "on": "2026-12-31",
+   "facts": {
+    "relationship": "child",
+    "months_lived_with_filer": 10,
+    "months_alive": 10,
+    "age": 0,
+    "filer_age": 34,
+    "full_time_student": false,
+    "permanently_and_totally_disabled": false,
+    "provided_over_half_own_support": false,
+    "filed_joint_return_beyond_refund": false,
+    "citizen_national_or_resident_of_us_canada_or_mexico": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A 20-year-old who is not a student",
+   "on": "2026-12-31",
+   "facts": {
+    "relationship": "child",
+    "months_lived_with_filer": 12,
+    "months_alive": 12,
+    "age": 20,
+    "filer_age": 34,
+    "full_time_student": false,
+    "permanently_and_totally_disabled": false,
+    "provided_over_half_own_support": false,
+    "filed_joint_return_beyond_refund": false,
+    "citizen_national_or_resident_of_us_canada_or_mexico": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 22-year-old full-time student",
+   "on": "2026-12-31",
+   "facts": {
+    "relationship": "child",
+    "months_lived_with_filer": 12,
+    "months_alive": 12,
+    "age": 22,
+    "filer_age": 34,
+    "full_time_student": true,
+    "permanently_and_totally_disabled": false,
+    "provided_over_half_own_support": false,
+    "filed_joint_return_beyond_refund": false,
+    "citizen_national_or_resident_of_us_canada_or_mexico": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A disabled brother older than the filer",
+   "on": "2026-12-31",
+   "facts": {
+    "relationship": "sibling",
+    "months_lived_with_filer": 12,
+    "months_alive": 12,
+    "age": 40,
+    "filer_age": 34,
+    "full_time_student": false,
+    "permanently_and_totally_disabled": true,
+    "provided_over_half_own_support": false,
+    "filed_joint_return_beyond_refund": false,
+    "citizen_national_or_resident_of_us_canada_or_mexico": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A grandmother is not a qualifying child",
+   "on": "2026-12-31",
+   "facts": {
+    "relationship": "parent",
+    "months_lived_with_filer": 12,
+    "months_alive": 12,
+    "age": 70,
+    "filer_age": 34,
+    "full_time_student": false,
+    "permanently_and_totally_disabled": false,
+    "provided_over_half_own_support": false,
+    "filed_joint_return_beyond_refund": false,
+    "citizen_national_or_resident_of_us_canada_or_mexico": true
+   },
+   "expect": false
+  },
+  {
+   "name": "Paid over half of their own support",
+   "on": "2026-12-31",
+   "facts": {
+    "relationship": "child",
+    "months_lived_with_filer": 12,
+    "months_alive": 12,
+    "age": 17,
+    "filer_age": 34,
+    "full_time_student": false,
+    "permanently_and_totally_disabled": false,
+    "provided_over_half_own_support": true,
+    "filed_joint_return_beyond_refund": false,
+    "citizen_national_or_resident_of_us_canada_or_mexico": true
+   },
+   "expect": false
+  }
+ ],
+ "federal.dependents.qualifying-relative": [
+  {
+   "name": "A mother with $3,000 of income whom the filer supports",
+   "on": "2026-12-31",
+   "facts": {
+    "relationship": "parent",
+    "months_lived_with_filer": 0,
+    "was_spouse_during_year": false,
+    "qualifying_child_of_any_taxpayer": false,
+    "gross_income": 300000,
+    "filer_provided_over_half_support": true,
+    "citizen_national_or_resident_of_us_canada_or_mexico": true
+   },
+   "expect": true
+  },
+  {
+   "name": "Gross income of exactly $5,300 is not under the limit",
+   "on": "2026-12-31",
+   "facts": {
+    "relationship": "parent",
+    "months_lived_with_filer": 0,
+    "was_spouse_during_year": false,
+    "qualifying_child_of_any_taxpayer": false,
+    "gross_income": 530000,
+    "filer_provided_over_half_support": true,
+    "citizen_national_or_resident_of_us_canada_or_mexico": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A friend who lived with the filer all year",
+   "on": "2026-12-31",
+   "facts": {
+    "relationship": "not_related",
+    "months_lived_with_filer": 12,
+    "was_spouse_during_year": false,
+    "qualifying_child_of_any_taxpayer": false,
+    "gross_income": 300000,
+    "filer_provided_over_half_support": true,
+    "citizen_national_or_resident_of_us_canada_or_mexico": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A friend who lived with the filer 11 months",
+   "on": "2026-12-31",
+   "facts": {
+    "relationship": "not_related",
+    "months_lived_with_filer": 11,
+    "was_spouse_during_year": false,
+    "qualifying_child_of_any_taxpayer": false,
+    "gross_income": 300000,
+    "filer_provided_over_half_support": true,
+    "citizen_national_or_resident_of_us_canada_or_mexico": true
+   },
+   "expect": false
+  },
+  {
+   "name": "Someone else's qualifying child",
+   "on": "2026-12-31",
+   "facts": {
+    "relationship": "sibling",
+    "months_lived_with_filer": 0,
+    "was_spouse_during_year": false,
+    "qualifying_child_of_any_taxpayer": true,
+    "gross_income": 300000,
+    "filer_provided_over_half_support": true,
+    "citizen_national_or_resident_of_us_canada_or_mexico": true
+   },
+   "expect": false
+  },
+  {
+   "name": "The filer paid under half of the support",
+   "on": "2026-12-31",
+   "facts": {
+    "relationship": "parent",
+    "months_lived_with_filer": 0,
+    "was_spouse_during_year": false,
+    "qualifying_child_of_any_taxpayer": false,
+    "gross_income": 300000,
+    "filer_provided_over_half_support": false,
+    "citizen_national_or_resident_of_us_canada_or_mexico": true
+   },
+   "expect": false
+  }
+ ],
+ "federal.eitc.credit-amount": [
+  {
+   "name": "Hand-worked family 1: head_of_household, 2 children, wages $22,200",
+   "on": "2026-12-31",
+   "facts": {
+    "earned_income": 2220000,
+    "adjusted_gross_income": 2220000,
+    "filing_status": "head_of_household",
+    "eitc_qualifying_children": 2
+   },
+   "expect": 731600
+  },
+  {
+   "name": "Hand-worked family 2: head_of_household, 2 children, wages $9,000",
+   "on": "2026-12-31",
+   "facts": {
+    "earned_income": 900000,
+    "adjusted_gross_income": 900000,
+    "filing_status": "head_of_household",
+    "eitc_qualifying_children": 2
+   },
+   "expect": 361000
+  },
+  {
+   "name": "Hand-worked family 3: head_of_household, 2 children, wages $30,000",
+   "on": "2026-12-31",
+   "facts": {
+    "earned_income": 3000000,
+    "adjusted_gross_income": 3000000,
+    "filing_status": "head_of_household",
+    "eitc_qualifying_children": 2
+   },
+   "expect": 602400
+  },
+  {
+   "name": "Hand-worked family 4: head_of_household, 2 children, wages $45,000",
+   "on": "2026-12-31",
+   "facts": {
+    "earned_income": 4500000,
+    "adjusted_gross_income": 4500000,
+    "filing_status": "head_of_household",
+    "eitc_qualifying_children": 2
+   },
+   "expect": 286500
+  },
+  {
+   "name": "Hand-worked family 5: single, 0 children, wages $12,000",
+   "on": "2026-12-31",
+   "facts": {
+    "earned_income": 1200000,
+    "adjusted_gross_income": 1200000,
+    "filing_status": "single",
+    "eitc_qualifying_children": 0
+   },
+   "expect": 57500
+  },
+  {
+   "name": "Hand-worked family 6: married_filing_jointly, 3 children, wages $39,000",
+   "on": "2026-12-31",
+   "facts": {
+    "earned_income": 3900000,
+    "adjusted_gross_income": 3900000,
+    "filing_status": "married_filing_jointly",
+    "eitc_qualifying_children": 3
+   },
+   "expect": 657500
+  },
+  {
+   "name": "Hand-worked family 7: head_of_household, 1 children, wages $18,000",
+   "on": "2026-12-31",
+   "facts": {
+    "earned_income": 1800000,
+    "adjusted_gross_income": 1800000,
+    "filing_status": "head_of_household",
+    "eitc_qualifying_children": 1
+   },
+   "expect": 442700
+  },
+  {
+   "name": "Hand-worked family 8: single, 0 children, wages $48,000",
+   "on": "2026-12-31",
+   "facts": {
+    "earned_income": 4800000,
+    "adjusted_gross_income": 4800000,
+    "filing_status": "single",
+    "eitc_qualifying_children": 0
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 9: married_filing_jointly, 2 children, wages $0",
+   "on": "2026-12-31",
+   "facts": {
+    "earned_income": 0,
+    "adjusted_gross_income": 0,
+    "filing_status": "married_filing_jointly",
+    "eitc_qualifying_children": 2
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 10: married_filing_jointly, 4 children, wages $30,000",
+   "on": "2026-12-31",
+   "facts": {
+    "earned_income": 3000000,
+    "adjusted_gross_income": 3000000,
+    "filing_status": "married_filing_jointly",
+    "eitc_qualifying_children": 3
+   },
+   "expect": 823100
+  },
+  {
+   "name": "Hand-worked family 11: single, 0 children, wages $60,000",
+   "on": "2026-12-31",
+   "facts": {
+    "earned_income": 6000000,
+    "adjusted_gross_income": 6000000,
+    "filing_status": "single",
+    "eitc_qualifying_children": 0
+   },
+   "expect": 0
+  },
+  {
+   "name": "Interest income above the phaseout start lowers the credit: 1 child, $20,000 wages, $25,000 AGI",
+   "on": "2026-12-31",
+   "facts": {
+    "earned_income": 2000000,
+    "adjusted_gross_income": 2500000,
+    "filing_status": "single",
+    "eitc_qualifying_children": 1
+   },
+   "expect": 424600
+  }
+ ],
+ "federal.filing-status.head-of-household": [
+  {
+   "name": "Single parent who pays for the home where the child lives",
+   "on": "2026-12-31",
+   "facts": {
+    "married_at_year_end": false,
+    "surviving_spouse": false,
+    "paid_over_half_cost_of_home": true,
+    "qualifying_person_lived_in_home_over_half_year": true,
+    "parent_dependent_in_home_filer_pays_for": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Married at the end of the year",
+   "on": "2026-12-31",
+   "facts": {
+    "married_at_year_end": true,
+    "surviving_spouse": false,
+    "paid_over_half_cost_of_home": true,
+    "qualifying_person_lived_in_home_over_half_year": true,
+    "parent_dependent_in_home_filer_pays_for": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Pays for a separate home for a dependent mother",
+   "on": "2026-12-31",
+   "facts": {
+    "married_at_year_end": false,
+    "surviving_spouse": false,
+    "paid_over_half_cost_of_home": true,
+    "qualifying_person_lived_in_home_over_half_year": false,
+    "parent_dependent_in_home_filer_pays_for": true
+   },
+   "expect": true
+  },
+  {
+   "name": "Paid less than half the cost of the home",
+   "on": "2026-12-31",
+   "facts": {
+    "married_at_year_end": false,
+    "surviving_spouse": false,
+    "paid_over_half_cost_of_home": false,
+    "qualifying_person_lived_in_home_over_half_year": true,
+    "parent_dependent_in_home_filer_pays_for": false
+   },
+   "expect": false
+  }
+ ],
+ "federal.income-tax.regular-tax": [
+  {
+   "name": "Hand-worked family 1: head_of_household, wages $22,200",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 2220000,
+    "filing_status": "head_of_household"
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 2: head_of_household, wages $9,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 900000,
+    "filing_status": "head_of_household"
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 3: head_of_household, wages $30,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 3000000,
+    "filing_status": "head_of_household"
+   },
+   "expect": 58800
+  },
+  {
+   "name": "Hand-worked family 4: head_of_household, wages $45,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 4500000,
+    "filing_status": "head_of_household"
+   },
+   "expect": 215100
+  },
+  {
+   "name": "Hand-worked family 5: single, wages $12,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 1200000,
+    "filing_status": "single"
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 6: married_filing_jointly, wages $39,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 3900000,
+    "filing_status": "married_filing_jointly"
+   },
+   "expect": 68300
+  },
+  {
+   "name": "Hand-worked family 7: head_of_household, wages $18,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 1800000,
+    "filing_status": "head_of_household"
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 8: single, wages $48,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 4800000,
+    "filing_status": "single"
+   },
+   "expect": 358300
+  },
+  {
+   "name": "Hand-worked family 9: married_filing_jointly, wages $0",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 0,
+    "filing_status": "married_filing_jointly"
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 10: married_filing_jointly, wages $30,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 3000000,
+    "filing_status": "married_filing_jointly"
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 11: single, wages $60,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 6000000,
+    "filing_status": "single"
+   },
+   "expect": 502300
+  },
+  {
+   "name": "Joint return at $150,000 taxable: $11,600 plus 22% of $49,200",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 18220000,
+    "filing_status": "married_filing_jointly"
+   },
+   "expect": 2242400
+  },
+  {
+   "name": "Married filing separately at $400,000 taxable: $103,291.75 plus 37% of $15,650, rounded",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 41610000,
+    "filing_status": "married_filing_separately"
+   },
+   "expect": 10908200
+  }
+ ],
+ "federal.income-tax.standard-deduction": [
+  {
+   "name": "Head of household gets $24,150",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household"
+   },
+   "expect": 2415000
+  },
+  {
+   "name": "Married filing jointly gets $32,200",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "married_filing_jointly"
+   },
+   "expect": 3220000
+  },
+  {
+   "name": "Qualifying surviving spouse gets the joint amount",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "qualifying_surviving_spouse"
+   },
+   "expect": 3220000
+  },
+  {
+   "name": "Married filing separately gets $16,100",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "married_filing_separately"
+   },
+   "expect": 1610000
+  }
+ ],
+ "federal.income-tax.taxable-income": [
+  {
+   "name": "Hand-worked family 1: head_of_household, wages $22,200",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 2220000,
+    "filing_status": "head_of_household"
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 2: head_of_household, wages $9,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 900000,
+    "filing_status": "head_of_household"
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 3: head_of_household, wages $30,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 3000000,
+    "filing_status": "head_of_household"
+   },
+   "expect": 585000
+  },
+  {
+   "name": "Hand-worked family 4: head_of_household, wages $45,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 4500000,
+    "filing_status": "head_of_household"
+   },
+   "expect": 2085000
+  },
+  {
+   "name": "Hand-worked family 5: single, wages $12,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 1200000,
+    "filing_status": "single"
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 6: married_filing_jointly, wages $39,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 3900000,
+    "filing_status": "married_filing_jointly"
+   },
+   "expect": 680000
+  },
+  {
+   "name": "Hand-worked family 7: head_of_household, wages $18,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 1800000,
+    "filing_status": "head_of_household"
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 8: single, wages $48,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 4800000,
+    "filing_status": "single"
+   },
+   "expect": 3190000
+  },
+  {
+   "name": "Hand-worked family 9: married_filing_jointly, wages $0",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 0,
+    "filing_status": "married_filing_jointly"
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 10: married_filing_jointly, wages $30,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 3000000,
+    "filing_status": "married_filing_jointly"
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked family 11: single, wages $60,000",
+   "on": "2026-12-31",
+   "facts": {
+    "adjusted_gross_income": 6000000,
+    "filing_status": "single"
+   },
+   "expect": 4390000
+  }
+ ],
+ "medicaid.magi-household.member": [
+  {
+   "name": "The person themself",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": true,
+    "x_expects_to_be_claimed": false,
+    "x_is_spouse_or_child_of_claimer": false,
+    "x_claimed_by_one_parent_living_with_both_parents": false,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": false,
+    "x_age": 30,
+    "x_full_time_student": false,
+    "state_elects_age_21_for_full_time_students": false,
+    "y_is_x": true,
+    "y_is_spouse_living_with_x": false,
+    "x_expects_to_claim_y": false,
+    "y_is_x_claimer": false,
+    "x_claimer_expects_to_claim_y": false,
+    "y_is_spouse_living_with_x_claimer": false,
+    "y_lives_with_x": true,
+    "y_is_child_of_x": false,
+    "y_is_parent_of_x": false,
+    "y_is_sibling_of_x": false,
+    "y_age": 30,
+    "y_full_time_student": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A filer's 8-year-old dependent (the Navigator's own test household)",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": true,
+    "x_expects_to_be_claimed": false,
+    "x_is_spouse_or_child_of_claimer": false,
+    "x_claimed_by_one_parent_living_with_both_parents": false,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": false,
+    "x_age": 30,
+    "x_full_time_student": false,
+    "state_elects_age_21_for_full_time_students": false,
+    "y_is_x": false,
+    "y_is_spouse_living_with_x": false,
+    "x_expects_to_claim_y": true,
+    "y_is_x_claimer": false,
+    "x_claimer_expects_to_claim_y": false,
+    "y_is_spouse_living_with_x_claimer": false,
+    "y_lives_with_x": true,
+    "y_is_child_of_x": true,
+    "y_is_parent_of_x": false,
+    "y_is_sibling_of_x": false,
+    "y_age": 8,
+    "y_full_time_student": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A filer's adult roommate",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": true,
+    "x_expects_to_be_claimed": false,
+    "x_is_spouse_or_child_of_claimer": false,
+    "x_claimed_by_one_parent_living_with_both_parents": false,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": false,
+    "x_age": 30,
+    "x_full_time_student": false,
+    "state_elects_age_21_for_full_time_students": false,
+    "y_is_x": false,
+    "y_is_spouse_living_with_x": false,
+    "x_expects_to_claim_y": false,
+    "y_is_x_claimer": false,
+    "x_claimer_expects_to_claim_y": false,
+    "y_is_spouse_living_with_x_claimer": false,
+    "y_lives_with_x": true,
+    "y_is_child_of_x": false,
+    "y_is_parent_of_x": false,
+    "y_is_sibling_of_x": false,
+    "y_age": 30,
+    "y_full_time_student": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Spouses filing separately still count each other",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": true,
+    "x_expects_to_be_claimed": false,
+    "x_is_spouse_or_child_of_claimer": false,
+    "x_claimed_by_one_parent_living_with_both_parents": false,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": false,
+    "x_age": 30,
+    "x_full_time_student": false,
+    "state_elects_age_21_for_full_time_students": false,
+    "y_is_x": false,
+    "y_is_spouse_living_with_x": true,
+    "x_expects_to_claim_y": false,
+    "y_is_x_claimer": false,
+    "x_claimer_expects_to_claim_y": false,
+    "y_is_spouse_living_with_x_claimer": false,
+    "y_lives_with_x": true,
+    "y_is_child_of_x": false,
+    "y_is_parent_of_x": false,
+    "y_is_sibling_of_x": false,
+    "y_age": 30,
+    "y_full_time_student": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A claimed child counts the parent who claims them",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": false,
+    "x_expects_to_be_claimed": true,
+    "x_is_spouse_or_child_of_claimer": true,
+    "x_claimed_by_one_parent_living_with_both_parents": false,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": false,
+    "x_age": 10,
+    "x_full_time_student": false,
+    "state_elects_age_21_for_full_time_students": false,
+    "y_is_x": false,
+    "y_is_spouse_living_with_x": false,
+    "x_expects_to_claim_y": false,
+    "y_is_x_claimer": true,
+    "x_claimer_expects_to_claim_y": false,
+    "y_is_spouse_living_with_x_claimer": false,
+    "y_lives_with_x": true,
+    "y_is_child_of_x": false,
+    "y_is_parent_of_x": true,
+    "y_is_sibling_of_x": false,
+    "y_age": 30,
+    "y_full_time_student": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A claimed child counts a brother the same parent claims",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": false,
+    "x_expects_to_be_claimed": true,
+    "x_is_spouse_or_child_of_claimer": true,
+    "x_claimed_by_one_parent_living_with_both_parents": false,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": false,
+    "x_age": 10,
+    "x_full_time_student": false,
+    "state_elects_age_21_for_full_time_students": false,
+    "y_is_x": false,
+    "y_is_spouse_living_with_x": false,
+    "x_expects_to_claim_y": false,
+    "y_is_x_claimer": false,
+    "x_claimer_expects_to_claim_y": true,
+    "y_is_spouse_living_with_x_claimer": false,
+    "y_lives_with_x": true,
+    "y_is_child_of_x": false,
+    "y_is_parent_of_x": false,
+    "y_is_sibling_of_x": true,
+    "y_age": 7,
+    "y_full_time_student": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A claimed child does not count an adult sibling the parent does not claim",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": false,
+    "x_expects_to_be_claimed": true,
+    "x_is_spouse_or_child_of_claimer": true,
+    "x_claimed_by_one_parent_living_with_both_parents": false,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": false,
+    "x_age": 10,
+    "x_full_time_student": false,
+    "state_elects_age_21_for_full_time_students": false,
+    "y_is_x": false,
+    "y_is_spouse_living_with_x": false,
+    "x_expects_to_claim_y": false,
+    "y_is_x_claimer": false,
+    "x_claimer_expects_to_claim_y": false,
+    "y_is_spouse_living_with_x_claimer": false,
+    "y_lives_with_x": true,
+    "y_is_child_of_x": false,
+    "y_is_parent_of_x": false,
+    "y_is_sibling_of_x": true,
+    "y_age": 24,
+    "y_full_time_student": false
+   },
+   "expect": false
+  },
+  {
+   "name": "A non-filer counts their 5-year-old at home",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": false,
+    "x_expects_to_be_claimed": false,
+    "x_is_spouse_or_child_of_claimer": false,
+    "x_claimed_by_one_parent_living_with_both_parents": false,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": false,
+    "x_age": 30,
+    "x_full_time_student": false,
+    "state_elects_age_21_for_full_time_students": false,
+    "y_is_x": false,
+    "y_is_spouse_living_with_x": false,
+    "x_expects_to_claim_y": false,
+    "y_is_x_claimer": false,
+    "x_claimer_expects_to_claim_y": false,
+    "y_is_spouse_living_with_x_claimer": false,
+    "y_lives_with_x": true,
+    "y_is_child_of_x": true,
+    "y_is_parent_of_x": false,
+    "y_is_sibling_of_x": false,
+    "y_age": 5,
+    "y_full_time_student": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A non-filer does not count their 25-year-old at home",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": false,
+    "x_expects_to_be_claimed": false,
+    "x_is_spouse_or_child_of_claimer": false,
+    "x_claimed_by_one_parent_living_with_both_parents": false,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": false,
+    "x_age": 30,
+    "x_full_time_student": false,
+    "state_elects_age_21_for_full_time_students": false,
+    "y_is_x": false,
+    "y_is_spouse_living_with_x": false,
+    "x_expects_to_claim_y": false,
+    "y_is_x_claimer": false,
+    "x_claimer_expects_to_claim_y": false,
+    "y_is_spouse_living_with_x_claimer": false,
+    "y_lives_with_x": true,
+    "y_is_child_of_x": true,
+    "y_is_parent_of_x": false,
+    "y_is_sibling_of_x": false,
+    "y_age": 25,
+    "y_full_time_student": false
+   },
+   "expect": false
+  },
+  {
+   "name": "A child of unmarried parents counts the parent who does not claim them",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": false,
+    "x_expects_to_be_claimed": true,
+    "x_is_spouse_or_child_of_claimer": true,
+    "x_claimed_by_one_parent_living_with_both_parents": true,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": false,
+    "x_age": 10,
+    "x_full_time_student": false,
+    "state_elects_age_21_for_full_time_students": false,
+    "y_is_x": false,
+    "y_is_spouse_living_with_x": false,
+    "x_expects_to_claim_y": false,
+    "y_is_x_claimer": false,
+    "x_claimer_expects_to_claim_y": false,
+    "y_is_spouse_living_with_x_claimer": false,
+    "y_lives_with_x": true,
+    "y_is_child_of_x": false,
+    "y_is_parent_of_x": true,
+    "y_is_sibling_of_x": false,
+    "y_age": 30,
+    "y_full_time_student": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A 70-year-old claimed by an adult child does not count that child",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": false,
+    "x_expects_to_be_claimed": true,
+    "x_is_spouse_or_child_of_claimer": false,
+    "x_claimed_by_one_parent_living_with_both_parents": false,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": false,
+    "x_age": 70,
+    "x_full_time_student": false,
+    "state_elects_age_21_for_full_time_students": false,
+    "y_is_x": false,
+    "y_is_spouse_living_with_x": false,
+    "x_expects_to_claim_y": false,
+    "y_is_x_claimer": true,
+    "x_claimer_expects_to_claim_y": false,
+    "y_is_spouse_living_with_x_claimer": false,
+    "y_lives_with_x": true,
+    "y_is_child_of_x": true,
+    "y_is_parent_of_x": false,
+    "y_is_sibling_of_x": false,
+    "y_age": 45,
+    "y_full_time_student": false
+   },
+   "expect": false
+  },
+  {
+   "name": "A non-filer's 20-year-old student at home, State elects age 21",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": false,
+    "x_expects_to_be_claimed": false,
+    "x_is_spouse_or_child_of_claimer": false,
+    "x_claimed_by_one_parent_living_with_both_parents": false,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": false,
+    "x_age": 30,
+    "x_full_time_student": false,
+    "state_elects_age_21_for_full_time_students": true,
+    "y_is_x": false,
+    "y_is_spouse_living_with_x": false,
+    "x_expects_to_claim_y": false,
+    "y_is_x_claimer": false,
+    "x_claimer_expects_to_claim_y": false,
+    "y_is_spouse_living_with_x_claimer": false,
+    "y_lives_with_x": true,
+    "y_is_child_of_x": true,
+    "y_is_parent_of_x": false,
+    "y_is_sibling_of_x": false,
+    "y_age": 20,
+    "y_full_time_student": true
+   },
+   "expect": true
+  }
+ ],
+ "medicaid.magi-household.uses-non-filer-rules": [
+  {
+   "name": "An adult who neither files nor is claimed",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": false,
+    "x_expects_to_be_claimed": false,
+    "x_is_spouse_or_child_of_claimer": false,
+    "x_claimed_by_one_parent_living_with_both_parents": false,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": false,
+    "x_age": 30,
+    "x_full_time_student": false,
+    "state_elects_age_21_for_full_time_students": false
+   },
+   "expect": true
+  },
+  {
+   "name": "An adult who files and is not claimed",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": true,
+    "x_expects_to_be_claimed": false,
+    "x_is_spouse_or_child_of_claimer": false,
+    "x_claimed_by_one_parent_living_with_both_parents": false,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": false,
+    "x_age": 30,
+    "x_full_time_student": false,
+    "state_elects_age_21_for_full_time_students": false
+   },
+   "expect": false
+  },
+  {
+   "name": "A 10-year-old claimed by the parent they live with",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": false,
+    "x_expects_to_be_claimed": true,
+    "x_is_spouse_or_child_of_claimer": true,
+    "x_claimed_by_one_parent_living_with_both_parents": false,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": false,
+    "x_age": 10,
+    "x_full_time_student": false,
+    "state_elects_age_21_for_full_time_students": false
+   },
+   "expect": false
+  },
+  {
+   "name": "A 70-year-old claimed by an adult child (not the claimer's spouse or child)",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": false,
+    "x_expects_to_be_claimed": true,
+    "x_is_spouse_or_child_of_claimer": false,
+    "x_claimed_by_one_parent_living_with_both_parents": false,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": false,
+    "x_age": 70,
+    "x_full_time_student": false,
+    "state_elects_age_21_for_full_time_students": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A 10-year-old claimed by one of two unmarried parents at home",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": false,
+    "x_expects_to_be_claimed": true,
+    "x_is_spouse_or_child_of_claimer": true,
+    "x_claimed_by_one_parent_living_with_both_parents": true,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": false,
+    "x_age": 10,
+    "x_full_time_student": false,
+    "state_elects_age_21_for_full_time_students": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A 10-year-old claimed by one of two parents at home who file jointly",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": false,
+    "x_expects_to_be_claimed": true,
+    "x_is_spouse_or_child_of_claimer": true,
+    "x_claimed_by_one_parent_living_with_both_parents": true,
+    "x_parents_expect_to_file_jointly": true,
+    "x_claimer_is_non_custodial_parent": false,
+    "x_age": 10,
+    "x_full_time_student": false,
+    "state_elects_age_21_for_full_time_students": false
+   },
+   "expect": false
+  },
+  {
+   "name": "A 12-year-old claimed by a parent who lives elsewhere",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": false,
+    "x_expects_to_be_claimed": true,
+    "x_is_spouse_or_child_of_claimer": true,
+    "x_claimed_by_one_parent_living_with_both_parents": false,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": true,
+    "x_age": 12,
+    "x_full_time_student": false,
+    "state_elects_age_21_for_full_time_students": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A 20-year-old student claimed by a parent elsewhere, State elects age 21",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": false,
+    "x_expects_to_be_claimed": true,
+    "x_is_spouse_or_child_of_claimer": true,
+    "x_claimed_by_one_parent_living_with_both_parents": false,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": true,
+    "x_age": 20,
+    "x_full_time_student": true,
+    "state_elects_age_21_for_full_time_students": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A 20-year-old student claimed by a parent elsewhere, State uses age 19",
+   "on": "2026-12-31",
+   "facts": {
+    "x_expects_to_file": false,
+    "x_expects_to_be_claimed": true,
+    "x_is_spouse_or_child_of_claimer": true,
+    "x_claimed_by_one_parent_living_with_both_parents": false,
+    "x_parents_expect_to_file_jointly": false,
+    "x_claimer_is_non_custodial_parent": true,
+    "x_age": 20,
+    "x_full_time_student": true,
+    "state_elects_age_21_for_full_time_students": false
+   },
+   "expect": false
+  }
+ ],
+ "snap.household.same-household": [
+  {
+   "name": "Two adult roommates who buy and cook food separately",
+   "on": "2026-12-31",
+   "facts": {
+    "living_together": true,
+    "purchase_prepare_food_together": false,
+    "spouses": false,
+    "older_is_natural_adoptive_or_step_parent": false,
+    "younger_age": 30,
+    "younger_is_foster_child": false,
+    "younger_under_parental_control_of_older": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Two adult roommates who buy and cook food together",
+   "on": "2026-12-31",
+   "facts": {
+    "living_together": true,
+    "purchase_prepare_food_together": true,
+    "spouses": false,
+    "older_is_natural_adoptive_or_step_parent": false,
+    "younger_age": 30,
+    "younger_is_foster_child": false,
+    "younger_under_parental_control_of_older": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Spouses who buy food separately are still one household",
+   "on": "2026-12-31",
+   "facts": {
+    "living_together": true,
+    "purchase_prepare_food_together": false,
+    "spouses": true,
+    "older_is_natural_adoptive_or_step_parent": false,
+    "younger_age": 30,
+    "younger_is_foster_child": false,
+    "younger_under_parental_control_of_older": false
+   },
+   "expect": true
+  },
+  {
+   "name": "An 8-year-old living with a parent",
+   "on": "2026-12-31",
+   "facts": {
+    "living_together": true,
+    "purchase_prepare_food_together": false,
+    "spouses": false,
+    "older_is_natural_adoptive_or_step_parent": true,
+    "younger_age": 8,
+    "younger_is_foster_child": false,
+    "younger_under_parental_control_of_older": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A 21-year-old living with a parent who buys food separately",
+   "on": "2026-12-31",
+   "facts": {
+    "living_together": true,
+    "purchase_prepare_food_together": false,
+    "spouses": false,
+    "older_is_natural_adoptive_or_step_parent": true,
+    "younger_age": 21,
+    "younger_is_foster_child": false,
+    "younger_under_parental_control_of_older": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A 22-year-old living with a parent who buys food separately",
+   "on": "2026-12-31",
+   "facts": {
+    "living_together": true,
+    "purchase_prepare_food_together": false,
+    "spouses": false,
+    "older_is_natural_adoptive_or_step_parent": true,
+    "younger_age": 22,
+    "younger_is_foster_child": false,
+    "younger_under_parental_control_of_older": false
+   },
+   "expect": false
+  },
+  {
+   "name": "A 15-year-old grandchild under the grandparent's parental control",
+   "on": "2026-12-31",
+   "facts": {
+    "living_together": true,
+    "purchase_prepare_food_together": false,
+    "spouses": false,
+    "older_is_natural_adoptive_or_step_parent": false,
+    "younger_age": 15,
+    "younger_is_foster_child": false,
+    "younger_under_parental_control_of_older": true
+   },
+   "expect": true
+  },
+  {
+   "name": "An 18-year-old grandchild who buys food separately",
+   "on": "2026-12-31",
+   "facts": {
+    "living_together": true,
+    "purchase_prepare_food_together": false,
+    "spouses": false,
+    "older_is_natural_adoptive_or_step_parent": false,
+    "younger_age": 18,
+    "younger_is_foster_child": false,
+    "younger_under_parental_control_of_older": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 10-year-old foster child who buys food separately",
+   "on": "2026-12-31",
+   "facts": {
+    "living_together": true,
+    "purchase_prepare_food_together": false,
+    "spouses": false,
+    "older_is_natural_adoptive_or_step_parent": false,
+    "younger_age": 10,
+    "younger_is_foster_child": true,
+    "younger_under_parental_control_of_older": true
+   },
+   "expect": false
+  },
+  {
+   "name": "Spouses who do not live together",
+   "on": "2026-12-31",
+   "facts": {
+    "living_together": false,
+    "purchase_prepare_food_together": false,
+    "spouses": true,
+    "older_is_natural_adoptive_or_step_parent": false,
+    "younger_age": 30,
+    "younger_is_foster_child": false,
+    "younger_under_parental_control_of_older": false
+   },
+   "expect": false
+  }
+ ]
+}

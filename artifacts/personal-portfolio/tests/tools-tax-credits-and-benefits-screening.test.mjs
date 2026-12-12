@@ -94,3 +94,24 @@ test('the pay curve runs the same rules at every point and shows where SNAP ends
   const lastWithSnap = points.filter((point) => point.snapYearCents > 0).at(-1);
   assert.ok(lastWithSnap.wagesCents < 12 * 296000, 'SNAP ends below 12 times the $2,960 gross limit for 3');
 });
+
+test('the shared rules and the IRS tables give the same return at every pay level, status and number of children', () => {
+  const differences = [];
+  for (const filingStatus of ['single', 'head_of_household', 'married_filing_jointly']) {
+    for (let children = filingStatus === 'head_of_household' ? 1 : 0; children <= 5; children += 1) {
+      for (let wagesCents = 0; wagesCents <= 10_000_000; wagesCents += 50_000) {
+        const tax = taxReturn({ ...SAMPLE_HOUSEHOLD, filingStatus, children, wagesCents, withheldCents: 0 });
+        if (!tax.crossCheck.agrees) differences.push(`${filingStatus}, ${children} children, ${wagesCents} cents: ${tax.crossCheck.differences.join(', ')}`);
+      }
+    }
+  }
+  assert.deepEqual(differences, []);
+});
+
+test('each line of the return names the shared rule it reads and that rule version', () => {
+  const tax = taxReturn(SAMPLE_HOUSEHOLD);
+  for (const line of tax.lines.filter((entry) => entry.sources.length > 0)) {
+    assert.match(line.rule.id, /^federal\./u, line.label);
+    assert.equal(line.rule.versionFrom, '2026-01-01', line.label);
+  }
+});
