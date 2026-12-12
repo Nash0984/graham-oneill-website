@@ -194,6 +194,21 @@ test('curly quotes and long dashes swap for standard keys, and the swap can be c
 
 test('web addresses are found by host, and only government hosts and listed State portals count as official', () => {
   assert.deepEqual(websitesIn('Go to (www.dhs.pa.gov). Or https://BenefitsCal.com/renew?x=1, bit.ly/ebt, mail@agency.gov, e.g. 3.5 U.S.'), ['www.dhs.pa.gov', 'benefitscal.com', 'bit.ly']);
+  // A port, an @ or a look-alike letter cannot hide a link's real host from the official site check.
+  const hidden = (text) => checkTextMessage(text, 'en');
+  [
+    ['SNAP: Log in at https://fake-benefits.com:443/renew by Jan 15.', 'fake-benefits.com'],
+    ['SNAP: Renew at https://dhs.pa.gov@evil.example/login by Jan 15.', 'evil.example'],
+    ['SNAP: Renew at dhs.pa.gov@evil.example/login by Jan 15.', 'evil.example'],
+    ['SNAP: Renew at https://dhs.p\u0430.gov/renew by Jan 15.', 'dhs.xn--p-8sb.gov'],
+    ['SNAP: Renew at fake-benefits.com:8080/renew by Jan 15.', 'fake-benefits.com'],
+  ].forEach(([text, host]) => {
+    const report = hidden(text);
+    assert.deepEqual(report.unofficialWebsites, [host], text);
+    assert.equal(report.checks.find((check) => check.id === 'official-site').passed, false, text);
+  });
+  assert.deepEqual(hidden('SNAP: Questions? Write to help@dhs.pa.gov by Jan 15.').unofficialWebsites, [], 'an email address is not a link');
+  assert.equal(isOfficialHost('dhs.xn--p-8sb.gov'), false);
   // A long run of punctuation is trimmed in linear time and finds no address.
   const started = Date.now();
   assert.deepEqual(websitesIn(`${'.'.repeat(50_000)}a ${'('.repeat(50_000)}`), []);
