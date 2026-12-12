@@ -33,7 +33,8 @@ export function crossEnrollment(visit: {
   jurisdiction: string;
   county: string;
   uses: Record<string, boolean> | null;
-  snap: { likely: boolean; benefitCents: number; otherIncome: boolean; expeditedDays: number | null; memberKeys: string[] };
+  /** noncitizen: a member has an ITIN or a Social Security number not valid for work, so SNAP may leave them out (7 CFR 273.4, 273.11(c)). */
+  snap: { likely: boolean; benefitCents: number; otherIncome: boolean; expeditedDays: number | null; memberKeys: string[]; noncitizen?: boolean };
   referralAgency: string | null;
 }): CrossEnrollment;
 export function summaryLead(summary: { checked: number; consented: number; likely: number; cantTell: number }, total?: number): string;

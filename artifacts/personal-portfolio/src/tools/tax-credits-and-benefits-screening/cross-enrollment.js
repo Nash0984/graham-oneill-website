@@ -66,15 +66,16 @@ function unchecked(id, outcome, answer, nextStep) {
  *   jurisdiction: string,
  *   county: string,
  *   uses: Record<string, boolean> | null,
- *   snap: { likely: boolean, benefitCents: number, otherIncome: boolean, expeditedDays: number | null, memberKeys: string[] },
+ *   snap: { likely: boolean, benefitCents: number, otherIncome: boolean, expeditedDays: number | null, memberKeys: string[], noncitizen?: boolean },
  *   referralAgency: string | null,
  * }} visit
  */
 export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, referralAgency }) {
   const consented = (id) => uses?.[id] === true;
   const placed = input !== null && who !== null && jurisdiction !== '';
-  // The other checks count SNAP as known only when wages are all the income, as the results screen's checks do.
-  const snapCounts = snap.likely && !snap.otherIncome;
+  // The other checks count SNAP as known only when wages are all the income and no member may be an ineligible
+  // non-citizen (7 CFR 273.4, 273.11(c)), as the results screen's checks do.
+  const snapCounts = snap.likely && !snap.otherIncome && !snap.noncitizen;
   const snapKnown = consented('snap') ? { snapKeys: snapCounts ? snap.memberKeys : [] } : { snapKeys: null };
   const referred = (program) => (referralAgency ? `A referral to ${referralAgency} is ready on the signed consent to disclose.` : `The household applies with the ${program} agency where they live.`);
   const medicaidPeople = consented('medicaidAndChip') && placed ? medicaidAndChip(input, who, jurisdiction).people : null;
@@ -87,6 +88,7 @@ export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, 
 
   function rowFor(id) {
     if (id === 'snap') {
+      if (snap.noncitizen) return { id, outcome: 'cant_tell', answer: 'a member may not be an eligible non-citizen, which changes who and what SNAP counts', nextStep: referred('SNAP'), opensFrom: null };
       if (!snap.likely) return unchecked(id, 'not_likely', 'wages are over the SNAP limits', 'The household can still apply. The SNAP agency decides.');
       const amount = `${snap.otherIncome ? 'on wages alone, about' : 'about'} ${dollars(snap.benefitCents)} a month`;
       const fast = snap.expeditedDays ? `, possibly within ${snap.expeditedDays} days` : '';

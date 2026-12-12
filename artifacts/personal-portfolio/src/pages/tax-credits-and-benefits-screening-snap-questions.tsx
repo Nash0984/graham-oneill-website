@@ -4,7 +4,7 @@
 // decides whether medical costs are asked, the farmworker test's figures come from the rules, and the utility
 // allowance rule decides whether the screen can use the jurisdiction's allowance or asks what the household pays.
 import { useEffect, useMemo } from 'react';
-import { SourceLink, money } from '@/components/tool-parts';
+import { RuleDetails, SourceLink, Sources, money } from '@/components/tool-parts';
 import { SAMPLE_FAMILY } from '@/tools/tax-credits-and-benefits-screening/sample-family.js';
 import { membersOf, snapHousehold } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
 import {
@@ -12,7 +12,7 @@ import {
 } from '@/tools/tax-credits-and-benefits-screening/snap-rules.js';
 import type { NewYorkArea, UtilityKind } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
 import { FieldError, MoneyField, YesNoQuestion, type AmountKey, type Answers, type Errors } from './tax-credits-and-benefits-screening';
-import { SiteQuestion, evaluationFrom, householdInput, jurisdictionName } from './tax-credits-and-benefits-screening-household';
+import { SITE_QUESTION_WORDS, evaluationFrom, householdInput, jurisdictionName } from './tax-credits-and-benefits-screening-household';
 
 type Change = Partial<Pick<Answers, 'disabilityBenefits' | 'destituteFarmworker' | 'utilityKind' | 'newYorkArea'>>;
 
@@ -54,10 +54,9 @@ function RadioList<T extends string>({ id, legend, hint, options, value, error, 
   const described = [hint ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined;
   return (
     <div className={`screener-field${error ? ' screener-group-error' : ''}`}>
-      <SiteQuestion />
       <fieldset className="usa-fieldset" aria-describedby={described}>
         <legend className="usa-legend screener-label">{legend}</legend>
-        {hint && <p id={`${id}-hint`} className="usa-hint screener-hint">{hint}</p>}
+        {hint && <p id={`${id}-hint`} className="usa-hint screener-hint">{hint} {SITE_QUESTION_WORDS}</p>}
         <FieldError id={`${id}-error`} message={error} />
         {options.map((option, index) => {
           const optionId = index === 0 ? id : `${id}-${option.id}`;
@@ -103,7 +102,10 @@ export function SnapCostQuestions({ answers, errors, fieldId, onChange, onText }
     ? null
     : utilityAllowance({ jurisdiction, newYorkArea: answers.newYorkArea, kind, size: snap.size });
   const asksCosts = allowance !== null && !allowance.published;
-  const allowanceRule = allowance?.published && allowance.facts ? shownRule('snap.standard-utility-allowance', allowance.facts).rule : null;
+  const allowanceShown = allowance?.published && allowance.facts ? shownRule('snap.standard-utility-allowance', allowance.facts) : null;
+  const allowanceRule = allowanceShown?.rule ?? null;
+  // The State's or FNS's published table that gives the figure; the federal regulation behind every allowance is in the rule details.
+  const tableSources = allowanceShown ? allowanceShown.sources.filter((source) => !source.label.startsWith('7 CFR')) : [];
 
   // A question the screen no longer asks drops its answer, so no hidden amount reaches the results.
   useEffect(() => { if (!ed.elderlyOrDisabled && answers.texts.medicalCents !== '') onText('medicalCents', ''); }, [ed.elderlyOrDisabled, answers.texts.medicalCents, onText]);
@@ -143,9 +145,10 @@ export function SnapCostQuestions({ answers, errors, fieldId, onChange, onText }
           <div className="usa-alert__body">
             <p className="usa-alert__text">
               {place}'s standard utility allowance for this is <strong>{money(allowance.allowanceCents)}</strong> a month
-              in {SAMPLE_FAMILY.filedMonthName}. The SNAP check uses it, so the bills are not needed.{' '}
-              Rule {allowanceRule.id}, in force from {writtenDay(allowanceRule.versionFrom)}.
+              in {SAMPLE_FAMILY.filedMonthName}. The SNAP check uses it, so the bills are not needed.
+              {tableSources.length > 0 && <> Source: <Sources sources={tableSources} />.</>}
             </p>
+            <RuleDetails rules={[allowanceRule]} />
           </div>
         </div>
       )}
@@ -168,5 +171,3 @@ export function SnapCostQuestions({ answers, errors, fieldId, onChange, onText }
   );
 }
 
-/** A day written out, such as October 1, 2026. */
-const writtenDay = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });

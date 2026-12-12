@@ -17,7 +17,7 @@ function endDetail(snapText, expeditedText, coverageText, wicText, mealsText) {
   const snap = days ? `${amount}, maybe within ${days} days` : amount;
   const coverage = coverageText.match(/^(\d+) of (\d+) people/u);
   const health = coverage ? `Medicaid or CHIP for ${coverage[1] === coverage[2] ? `all ${coverage[2]}` : `${coverage[1]} of ${coverage[2]}`}` : coverageText.replace(/\.$/u, '');
-  const wic = wicText.match(/^(?:The one person|All (\d+) people|(\d+) of the \d+ people) in a WIC group may qualify/u);
+  const wic = wicText.match(/^(?:.+ is the only person in the home in a WIC group, and may qualify|All (\d+) people in a WIC group may qualify|(\d+) of the \d+ people in a WIC group may qualify)/u);
   const wicCount = wic ? Number(wic[1] ?? wic[2] ?? 1) : 0;
   const wicWords = wic ? `WIC for ${wicCount === 1 ? 'one' : wicCount}` : wicText.replace(/\.$/u, '');
   const meals = /: Free meals\./u.test(mealsText) ? 'free school meals' : mealsText.replace(/\.$/u, '');
@@ -111,6 +111,13 @@ export const video = {
     await r.type(cash, '40');
     await r.click(continueButton, false);
     await r.toTop();
+    const taxpayerName = page.getByRole('textbox', { name: 'Taxpayer\'s name' });
+    const siteName = page.getByRole('textbox', { name: 'Tax site name' });
+    await r.show(taxpayerName);
+    await r.say('Both consent forms carry the taxpayer\'s name and the tax site\'s', [taxpayerName, siteName]);
+    await r.type(taxpayerName, 'Ana Lopez');
+    await r.type(siteName, 'Eastside Free Tax Site');
+    await r.pause(200);
     const useForm = page.getByTestId('consent-to-use');
     const snapUse = page.getByRole('checkbox', { name: 'SNAP screening' });
     const healthUse = page.getByRole('checkbox', { name: 'Medicaid and CHIP screening' });
@@ -121,7 +128,6 @@ export const video = {
     await r.say('Two consent forms, as federal rules require. No box starts checked', [snapUse, wicUse]);
     for (const use of [snapUse, healthUse, wicUse]) await r.check(use);
     await r.show(mealsUse);
-    await r.say('School meals and Summer EBT too', [mealsUse, summerUse]);
     for (const use of [mealsUse, summerUse]) await r.check(use);
     await r.pause(400);
     const usePin = page.getByRole('textbox', { name: 'PIN to sign the consent to use' });
@@ -143,8 +149,7 @@ export const video = {
     await r.pause(300);
     await r.click(continueButton, false);
     await r.toTop();
-    await r.say('The quality review, with the parent', page.getByRole('heading', { name: 'Quality review' }));
-    await r.pause(300);
+    await r.pause(600);
     const seeResults = page.getByRole('button', { name: 'See the results' });
     const refund = page.getByRole('heading', { level: 1, name: /could get back/u });
     let refundText = '';
@@ -175,13 +180,8 @@ export const video = {
     await r.pause(400);
     const meals = page.getByTestId('school-meals-person-1');
     await r.show(meals);
-    await r.say('Free school meals for the 7-year-old', meals);
+    await r.say('Free school meals for the 7-year-old, through the SNAP result', meals);
     const mealsText = await r.textOf(meals);
-    await r.pause(400);
-    const summer = page.getByTestId('summer-ebt-person-1');
-    const takesPart = page.getByTestId('text-summer-ebt-takes-part');
-    await r.show(summer);
-    await r.say('Summer EBT for summer 2027 too. California\'s agency decides whether it takes part', [summer, takesPart]);
     await r.pause(400);
     await r.end({
       label: 'The outcome',

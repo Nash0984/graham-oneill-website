@@ -71,10 +71,13 @@ test('32(c)(3)(D) and (m): a child with an ITIN is a qualifying child but is not
   assert.equal(result.otherDependents, 1);
 });
 
-test('32(c)(1)(A)(ii): the no-child Earned Income Credit is only for a filer with no qualifying child, so a child with no work number leaves no credit open', () => {
+test('Pub. L. 117-2 sec. 9622 struck 32(c)(1)(F): a filer whose only qualifying child has no work number still gets the credit for a worker with no qualifying child', () => {
   const result = evaluateHousehold(household([child({ number: 'itin' })]));
-  assert.equal(result.earnedCreditOpen, false);
-  assert.match(result.notes.join(' '), /no-child credit/u);
+  assert.equal(result.earnedCreditOpen, true);
+  assert.equal(result.eicChildren, 0);
+  assert.match(result.earnedCreditReason, /no qualifying child/u);
+  assert.equal(returnFor([child({ number: 'itin' })], 1_000_000).eitcCents, earnedIncomeCredit(1_000_000, 0, false));
+  assert.equal(evaluateHousehold(household([child({ number: 'itin' })], { taxpayer: filer({ age: 23 }) })).earnedCreditOpen, false);
 });
 
 test('32(c)(1)(A)(ii)(II): with no child, the filer or a spouse must be 25 to 64', () => {
@@ -88,6 +91,12 @@ test('32(c)(1)(E): on a joint return both spouses need a work Social Security nu
   const result = evaluateHousehold(household([child()], { maritalStatus: 'married', spouse: filer({ number: 'itin' }) }));
   assert.equal(result.earnedCreditOpen, false);
   assert.equal(result.ctcChildren, 1);
+  // The child card and the reason say why, and the child is not counted for the credit.
+  assert.equal(result.people[0].eicChild, false);
+  assert.equal(result.eicChildren, 0);
+  assert.match(result.people[0].outcome, /Does not count for the Earned Income Tax Credit: the spouse has no Social Security number valid for work/u);
+  assert.equal(result.people[0].eicChildTests.find((entry) => entry.id === 'filerNumbers').pass, false);
+  assert.match(result.earnedCreditReason, /32\(c\)\(1\)\(E\) and 32\(m\)/u);
 });
 
 test('24(h)(7)(A)(i): with no work Social Security number for the filer or a spouse, no child counts for the Child Tax Credit', () => {

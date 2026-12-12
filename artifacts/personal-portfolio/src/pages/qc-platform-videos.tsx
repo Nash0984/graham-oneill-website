@@ -44,7 +44,7 @@ export function QcPlatformVideos() {
   return (
     <section aria-label="QC Platform video walkthroughs">
       <Recording id="01-overview" title="A QC director starts the week" overview />
-      <p>Recorded in QC Platform with sample cases. Each video follows one staff member, signed in as their own role.</p>
+      <p>Recorded in QC Platform, loaded with practice cases. Each video follows one staff member, signed in as their own role.</p>
       <details className="tools-tip">
         <summary>Watch a focused walkthrough</summary>
         <p>

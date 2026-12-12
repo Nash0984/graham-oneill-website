@@ -283,7 +283,7 @@ test('Tools links QC Platform and describes example records and authorized sign-
   assert.match(tools, /name: 'Benefits quality control system',/);
   assert.doesNotMatch(tools, /name: 'QC Platform'/);
   assert.match(tools, /id: 'tool-qc-review',/);
-  assert.match(tools, /actual QC Platform with demonstration records/);
+  assert.match(tools, /actual QC Platform, loaded with practice cases/);
   assert.match(tools, /Staff access requires an authorized\s+account/);
   assert.match(tools, /first load after a quiet spell may take a minute/);
   assert.doesNotMatch(tools, /Sign in as a QC reviewer|Example State/);

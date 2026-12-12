@@ -3,7 +3,7 @@
 // loads on its own, after the questions, because it carries the tax return, the copied SNAP rules engine and the
 // pay chart: the question screens open without them.
 import { Suspense, lazy, useEffect, useMemo, useState, type ReactNode, type RefObject } from 'react';
-import { LinesTable, SourceLink, money, peopleIn } from '@/components/tool-parts';
+import { LinesTable, RuleDetails, SourceLink, Sources, money, peopleIn } from '@/components/tool-parts';
 import { Tip } from './tax-credits-and-benefits-screening';
 import { ReferralTable, USES, longDate, type ReferralField, type UseId } from './tax-credits-and-benefits-screening-consents';
 import { WhoCounts, inTaxpayerWords } from './tax-credits-and-benefits-screening-household';
@@ -22,6 +22,9 @@ import {
   type PayPoint,
   type SnapScreen,
 } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
+
+/** Names as one phrase: "A", "A and B", "A, B and C". */
+const listNames = (names: string[]) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
 
 /** How much of the income tax the Child Tax Credit pays off first, said once when it is all of it. */
 function childCreditCovers(usedCents: number, taxCents: number): string {
@@ -115,13 +118,14 @@ function PayChart({ points, wagesCents, children }: { points: PayPoint[]; wagesC
 }
 
 /** The chart is worked out only when the visitor opens it: it runs the return and the SNAP screen 101 times. */
-function PayLevels({ household, householdSize, eitcAndChildCents, snapCents }: { household: Household; householdSize: number; eitcAndChildCents: number; snapCents: number }) {
+function PayLevels({ household, householdSize, eitcAndChildCents, snapCents, earnedCreditReason }: { household: Household; householdSize: number; eitcAndChildCents: number; snapCents: number; earnedCreditReason: string }) {
   const { filingStatus, children, rentCents, childCareCents, wagesCents, eicChildren, ctcChildren, otherDependents, earnedCreditOpen } = household;
   const points = useMemo(
     () => payCurve({ filingStatus, children, rentCents, childCareCents, eicChildren, ctcChildren, otherDependents, earnedCreditOpen, wagesCents: 0, withheldCents: 0 }),
     [filingStatus, children, rentCents, childCareCents, eicChildren, ctcChildren, otherDependents, earnedCreditOpen],
   );
   const lastWithSnap = points.filter((point) => point.snapYearCents > 0).at(-1);
+  const anyEitc = points.some((point) => point.eitcCents > 0);
   return (
     <figure className="screener-figure">
       <PayChart points={points} wagesCents={wagesCents}>
@@ -132,12 +136,32 @@ function PayLevels({ household, householdSize, eitcAndChildCents, snapCents }: {
           {BANDS.map((band) => <li key={band.key}><span className={`screener-swatch ${band.className}`} aria-hidden="true" />{band.label}</li>)}
         </ul>
         <p>
-          The line marks {money(wagesCents)}. The Earned Income Tax Credit rises with pay, levels off, then falls.
+          The line marks {money(wagesCents)}.{' '}
+          {anyEitc ? 'The Earned Income Tax Credit rises with pay, levels off, then falls.' : `No Earned Income Tax Credit at any level of pay. ${inTaxpayerWords(earnedCreditReason)}`}
           {lastWithSnap ? ` SNAP stops after about ${money(lastWithSnap.wagesCents)} a year for ${peopleIn(householdSize)}.` : ''}
         </p>
       </figcaption>
     </figure>
   );
+}
+
+/** The regulations on a member who is not an eligible non-citizen: who may get SNAP, and how such a member's income and household size count. */
+const NONCITIZEN_SOURCES = [
+  { label: '7 CFR 273.4', url: 'https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-A/section-273.4', detail: 'citizenship and non-citizen status' },
+  { label: '7 CFR 273.11(c)', url: 'https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-D/section-273.11#p-273.11(c)', detail: 'income and size when a member is ineligible' },
+];
+/** The number kinds that say a person is not a citizen and may not be an eligible non-citizen for SNAP: an ITIN, or a Social Security number not valid for work. */
+const MAYBE_INELIGIBLE_NUMBERS = new Set(['itin', 'ssn_no_work']);
+
+/** The SNAP household members whose identification number says they may be ineligible non-citizens, by name. */
+function maybeIneligibleNonCitizens(roster: HouseholdInput | null, memberKeys: string[] | null): string[] {
+  if (!roster || !memberKeys) return [];
+  const numbers: [string, string, string][] = [
+    ['filer', 'The taxpayer', roster.taxpayer.number],
+    ...(roster.spouse ? [['spouse', 'The spouse', roster.spouse.number] as [string, string, string]] : []),
+    ...roster.people.map((person, index) => [`person-${index}`, `Person ${index + 1}`, person.number] as [string, string, string]),
+  ];
+  return numbers.filter(([key, , number]) => memberKeys.includes(key) && MAYBE_INELIGIBLE_NUMBERS.has(number)).map(([, name]) => name);
 }
 
 function snapNextStep(eligible: boolean) {
@@ -179,11 +203,10 @@ function ExpeditedAnswer({ snap }: { snap: SnapScreen }) {
         ) : (
           <p className="usa-alert__text">
             No test for SNAP within {expedited.issueDays} days passed, so the agency decides on its usual schedule.
+            {' '}The three tests: <Sources sources={expedited.tests.flatMap((test) => (test.source ? [test.source] : []))} />.
           </p>
         )}
-        <p className="usa-alert__text screen-rule">
-          Rule {expedited.rule.id}, in force from {longDate(expedited.rule.versionFrom)}. Rule {expedited.issueRule.id}, in force from {longDate(expedited.issueRule.versionFrom)}.
-        </p>
+        <RuleDetails rules={[expedited.rule, expedited.issueRule]} />
       </div>
     </div>
   );
@@ -214,11 +237,14 @@ function ConsentBasis({ use, signedOn }: { use: UseId; signedOn: string }) {
 }
 
 /** The line for a check the taxpayer did not consent to, with the way back to the consent form. */
-function NotConsented({ testId, stale, onChangeConsents }: { testId: string; stale: boolean; onChangeConsents: () => void }) {
+function NotConsented({ testId, stale, namesMissing, onChangeConsents }: { testId: string; stale: boolean; namesMissing: boolean; onChangeConsents: () => void }) {
+  const staleWords = namesMissing
+    ? 'Not checked: the signed form lacks the taxpayer\'s or the tax site\'s name, so the volunteer types them and the taxpayer signs again.'
+    : 'Not checked: the checked uses changed after the taxpayer signed, so the taxpayer signs again.';
   return (
     <p data-testid={testId}>
       <span className="screener-strong">
-        {stale ? 'Not checked: the checked uses changed after the taxpayer signed, so the taxpayer signs again.' : 'Not checked: the taxpayer did not consent to this use.'}
+        {stale ? staleWords : 'Not checked: the taxpayer did not consent to this use.'}
       </span>{' '}
       <button type="button" className="usa-button usa-button--unstyled screener-inline-button" onClick={onChangeConsents}>Change the consents</button>
     </p>
@@ -242,7 +268,8 @@ export default function Results({ household: input, who, roster, jurisdiction, c
   /** The signed consent to disclose, or null when there is none. */
   referral: { signedOn: string } | null;
   /** A consent signed for answers that have since changed, so it is no longer in effect until the taxpayer signs again. */
-  staleConsents: { use: boolean; disclose: boolean };
+  /** namesMissing: a signed form lacks the taxpayer's or the tax site's name, so it is not in effect. */
+  staleConsents: { use: boolean; disclose: boolean; namesMissing: boolean };
   /** The agency a referral would go to, or null when Part I does not say where the household lives. */
   agency: string | null;
   referralFields: ReferralField[];
@@ -266,15 +293,19 @@ export default function Results({ household: input, who, roster, jurisdiction, c
   const snap = useMemo(() => snapScreen(household), [household]);
   // Part III: someone in the household had income other than wages, which the return and the SNAP screen do not add.
   const otherIncome = household.otherIncome === true;
+  // A member with an ITIN, or a Social Security number not valid for work, may be an ineligible non-citizen. SNAP leaves
+  // such a member out and counts part of their income (7 CFR 273.4, 273.11(c)); the shared rules hold no runnable form of that.
+  const ineligibleMaybe = useMemo(() => maybeIneligibleNonCitizens(roster, snapGroup?.memberKeys ?? null), [roster, snapGroup]);
+  const snapCantTell = ineligibleMaybe.length > 0;
   // WIC and LIHEAP read the SNAP result only when the taxpayer consented to the SNAP check. A SNAP answer worked on
   // wages alone, with other income left out, is not a likely SNAP household for them.
   const snapForOthers = useMemo(
-    () => (consentToUse?.uses.snap && snapGroup ? { likely: snap.eligible && !otherIncome, memberKeys: snapGroup.memberKeys } : null),
-    [consentToUse, snapGroup, snap.eligible, otherIncome],
+    () => (consentToUse?.uses.snap && snapGroup ? { likely: snap.eligible && !otherIncome && !snapCantTell, memberKeys: snapGroup.memberKeys } : null),
+    [consentToUse, snapGroup, snap.eligible, otherIncome, snapCantTell],
   );
   const snapSummary = useMemo(
-    () => ({ likely: snap.eligible, benefitCents: snap.benefitCents, otherIncome, expeditedDays: snap.expedited?.entitled ? snap.expedited.issueDays : null, memberKeys: snapGroup?.memberKeys ?? [] }),
-    [snap, otherIncome, snapGroup],
+    () => ({ likely: snap.eligible, benefitCents: snap.benefitCents, otherIncome, expeditedDays: snap.expedited?.entitled ? snap.expedited.issueDays : null, memberKeys: snapGroup?.memberKeys ?? [], noncitizen: snapCantTell }),
+    [snap, otherIncome, snapGroup, snapCantTell],
   );
   const [chartOpen, setChartOpen] = useState(false);
   const months = monthsFrom(SAMPLE_FAMILY.refundMonth, LINKS.refundNotCountedMonths);
@@ -305,7 +336,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
           <span className="screener-answer-figure" data-testid="text-screen-refund">{money(Math.abs(tax.refundCents))}</span>
         </h1>
         <p className="screener-answer-who" data-testid="text-screen-who">
-          {isSample ? 'Sample family: ' : ''}{status?.label}, {childrenText(household.children)}, {money(household.wagesCents)} in wages.
+          {status?.label}, {childrenText(household.children)}, {money(household.wagesCents)} in wages.
         </p>
         {otherIncome && (
           <p data-testid="text-other-income-return">
@@ -326,6 +357,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
           <div data-testid="row-withheld"><dt>Federal income tax withheld</dt><dd>{money(tax.withheldCents)}</dd></div>
           {tax.taxOwedCents > 0 && <div data-testid="row-tax-left"><dt>Income tax still due</dt><dd>-{money(tax.taxOwedCents)}</dd></div>}
         </dl>
+        {who?.earnedCreditReason && <p data-testid="text-eitc-reason">{inTaxpayerWords(who.earnedCreditReason)}</p>}
         <Tip summary="How is this worked out?" testId="tip-refund" onOpen={() => { setChartOpen(true); }}>
           <p>
             This follows the 2026 federal tax rules for W-2 wages. It is an estimate. The IRS decides the refund.
@@ -355,7 +387,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
               ))}
             </div>
           )}
-          {chartOpen && <PayLevels household={household} householdSize={snap.householdSize} eitcAndChildCents={tax.eitcCents + tax.refundableChildCreditCents} snapCents={snap.benefitCents} />}
+          {chartOpen && <PayLevels household={household} householdSize={snap.householdSize} eitcAndChildCents={tax.eitcCents + tax.refundableChildCreditCents} snapCents={snap.benefitCents} earnedCreditReason={who?.earnedCreditReason ?? ''} />}
         </Tip>
         {jurisdiction && (
           <Suspense fallback={null}>
@@ -403,7 +435,18 @@ export default function Results({ household: input, who, roster, jurisdiction, c
         {consentToUse?.uses.snap ? (
           <div className="screener-snap-answer">
             <ConsentBasis use="snap" signedOn={consentToUse.signedOn} />
-            {snap.eligible ? (
+            {snapCantTell ? (
+              <>
+                <p className="screener-snap-lead" data-testid="text-snap-estimate">Can't tell yet.</p>
+                <p data-testid="text-snap-noncitizen">
+                  {listNames(ineligibleMaybe)} {ineligibleMaybe.length === 1 ? 'has' : 'have'} an ITIN or a Social Security number not valid for work, so
+                  {ineligibleMaybe.length === 1 ? ' this person' : ' these people'} may not be eligible non-citizens for SNAP. The SNAP agency then leaves
+                  such a member out of the household and still counts part of their income (<Sources sources={NONCITIZEN_SOURCES} />). This screen
+                  does not ask about immigration status and cannot work that out, so it gives no SNAP amount. The household can still apply;
+                  the members who are citizens or eligible non-citizens may get SNAP.
+                </p>
+              </>
+            ) : snap.eligible ? (
               <p className="screener-snap-lead">
                 {otherIncome ? 'On wages alone, they could get about ' : 'They could get about '}
                 <span className="screener-snap-figure" data-testid="text-snap-estimate">{money(snap.benefitCents)}</span> a month in SNAP.
@@ -415,13 +458,13 @@ export default function Results({ household: input, who, roster, jurisdiction, c
                   : `After costs, their income is over the ${money(snap.netLimitCents)} monthly limit for ${peopleIn(snap.householdSize)}.`}
               </p>
             )}
-            {otherIncome && snap.eligible && (
+            {otherIncome && snap.eligible && !snapCantTell && (
               <p data-testid="text-snap-other-income">
                 {OTHER_INCOME_NOT_ADDED} SNAP counts most income, such as Social Security, unemployment and child support, so
                 the amount would be lower, or none.
               </p>
             )}
-            <ExpeditedAnswer snap={snap} />
+            {!snapCantTell && <ExpeditedAnswer snap={snap} />}
             {snap.utilities.kind !== 'none' && !snap.utilities.published && (
               <p data-testid="text-snap-utilities-unknown">
                 {jurisdiction
@@ -429,10 +472,10 @@ export default function Results({ household: input, who, roster, jurisdiction, c
                   : `Part I does not say where they live, so the screen cannot tell the standard utility allowance and uses the ${money(snap.utilities.utilCents)} a month they pay.`}
               </p>
             )}
-            <p>{snapNextStep(snap.eligible)}</p>
+            {!snapCantTell && <p>{snapNextStep(snap.eligible)}</p>}
             <Tip summary="How is this worked out?" testId="tip-snap">
               <p>
-                SNAP for {peopleIn(snap.householdSize)} on {money(snap.monthlyPayCents)} of pay a month, with the federal figures for
+                {snapCantTell ? 'Counting every member in full, which the SNAP agency would not do here: ' : ''}SNAP for {peopleIn(snap.householdSize)} on {money(snap.monthlyPayCents)} of pay a month, with the federal figures for
                 the 48 States and DC in {SAMPLE_FAMILY.filedMonthName}. The refund is not counted.
               </p>
               {snap.eligible && (
@@ -459,7 +502,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
             </Tip>
           </div>
         ) : (
-          <NotConsented testId="text-snap-not-checked" stale={staleConsents.use} onChangeConsents={onChangeConsents} />
+          <NotConsented testId="text-snap-not-checked" stale={staleConsents.use} namesMissing={staleConsents.namesMissing} onChangeConsents={onChangeConsents} />
         )}
 
         <h3 className="screener-check-title">Medicaid and CHIP screening</h3>
@@ -475,7 +518,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
             )}
           </div>
         ) : (
-          <NotConsented testId="text-coverage-not-checked" stale={staleConsents.use} onChangeConsents={onChangeConsents} />
+          <NotConsented testId="text-coverage-not-checked" stale={staleConsents.use} namesMissing={staleConsents.namesMissing} onChangeConsents={onChangeConsents} />
         )}
 
         {(['wic', 'liheap'] as const).map((check) => (
@@ -496,7 +539,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
                 )}
               </div>
             ) : (
-              <NotConsented testId={`text-${check}-not-checked`} stale={staleConsents.use} onChangeConsents={onChangeConsents} />
+              <NotConsented testId={`text-${check}-not-checked`} stale={staleConsents.use} namesMissing={staleConsents.namesMissing} onChangeConsents={onChangeConsents} />
             )}
           </div>
         ))}
@@ -519,7 +562,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
                 )}
               </div>
             ) : (
-              <NotConsented testId={`text-${check}-not-checked`} stale={staleConsents.use} onChangeConsents={onChangeConsents} />
+              <NotConsented testId={`text-${check}-not-checked`} stale={staleConsents.use} namesMissing={staleConsents.namesMissing} onChangeConsents={onChangeConsents} />
             )}
           </div>
         ))}
@@ -530,24 +573,25 @@ export default function Results({ household: input, who, roster, jurisdiction, c
         {referral && agency ? (
           <>
             <p className="screener-basis">Rests on the consent to disclose, signed {longDate(referral.signedOn)}.</p>
-            <p>A referral to {agency} would carry these fields, and nothing else from the return:</p>
-            <ReferralTable fields={referralFields} label="Fields the referral would carry" />
-            <p className="screener-strong" data-testid="text-referral-not-sent">Nothing was sent. This is a demonstration.</p>
+            <p>This referral is prepared for the taxpayer to take or send to {agency}. It carries these fields, and nothing else from the return:</p>
+            <ReferralTable fields={referralFields} label={`Referral to ${agency}`} />
+            <p className="screener-strong" data-testid="text-referral-not-sent">This website sends nothing. The taxpayer, or the tax site under the signed consent, gives the referral to {agency}.</p>
           </>
         ) : (
           <p className="screener-strong" data-testid="text-no-referral">
             {!agency ? 'No referral: Part I does not say where the household lives, so there is no agency to name.'
+              : staleConsents.disclose && staleConsents.namesMissing ? 'No referral: the signed form lacks the taxpayer\'s or the tax site\'s name, so the volunteer types them and the taxpayer signs again.'
               : staleConsents.disclose ? 'No referral: the agency or the information in the referral changed after the taxpayer signed, so the taxpayer signs again.'
                 : 'No referral: the taxpayer did not consent to disclosure.'}
           </p>
         )}
       </section>
 
-      <div className="screener-actions">
-        <button type="button" className="usa-button usa-button--unstyled screener-link-button" onClick={onChangeAnswers}>Change answers</button>
-        <button type="button" className="usa-button usa-button--unstyled screener-link-button" onClick={() => { window.print(); }}>Print</button>
-        <button type="button" className="usa-button usa-button--unstyled screener-link-button" onClick={onStartAgain}>Start again</button>
-      </div>
+      <ul className="usa-button-group screener-actions">
+        <li className="usa-button-group__item"><button type="button" className="usa-button usa-button--outline screener-secondary" onClick={onChangeAnswers}>Change answers</button></li>
+        <li className="usa-button-group__item"><button type="button" className="usa-button usa-button--outline screener-secondary" onClick={() => { window.print(); }}>Print</button></li>
+        <li className="usa-button-group__item"><button type="button" className="usa-button usa-button--outline screener-secondary" onClick={onStartAgain}>Start again</button></li>
+      </ul>
     </div>
   );
 }

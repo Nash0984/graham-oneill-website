@@ -1,9 +1,9 @@
 // Parts I and II of the intake, the way Form 13614-C asks them at a free tax site: the taxpayer, a spouse and each
 // other person in the home. Questions only a certified volunteer answers sit in a gray panel, and the questions this
-// site adds for the benefits checks carry a tag, since a site may add questions but not change the form. The rules
+// site adds for the benefits checks say so in a USWDS hint, since a site may add questions but not change the form. The rules
 // that read these answers are in src/tools/tax-credits-and-benefits-screening/household.js, and the results screen
 // shows what each person means for the credits with the statute behind every test.
-import type { ChangeEvent, ReactNode } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
 import {
   LIMITS as HOUSEHOLD_LIMITS, NUMBER_TYPES, RELATIONSHIPS, evaluateHousehold,
   type HouseholdEvaluation, type HouseholdInput, type NumberTypeId, type RelationshipId,
@@ -160,10 +160,11 @@ export function householdInput(answers: HouseholdAnswers): HouseholdInput | null
       paysOwnSupport: person.paysOwnSupport,
       filesJoint: person.filesJoint,
       marriedAtYearEnd: person.marriedAtYearEnd,
-      pregnant: Boolean(person.pregnant),
-      breastfeeding: Boolean(person.breastfeeding),
-      postpartum: Boolean(person.postpartum),
-      inPostpartumPeriod: Boolean(person.postpartum && person.inPostpartumPeriod),
+      // Answers given before the age was changed to under 10 no longer count.
+      pregnant: asksPregnancy(person) && Boolean(person.pregnant),
+      breastfeeding: asksPregnancy(person) && Boolean(person.breastfeeding),
+      postpartum: asksPregnancy(person) && Boolean(person.postpartum),
+      inPostpartumPeriod: asksPregnancy(person) && Boolean(person.postpartum && person.inPostpartumPeriod),
       buysFoodTogether: person.buysFoodTogether !== false,
       ...(asksSchool(person) ? {
         inSchoolWithMeals: Boolean(person.inSchoolWithMeals), fosterChild: Boolean(person.fosterChild), homelessChild: Boolean(person.homelessChild),
@@ -172,6 +173,15 @@ export function householdInput(answers: HouseholdAnswers): HouseholdInput | null
     })),
   };
 }
+
+/**
+ * Whether the intake asks a person about pregnancy and breastfeeding, which the WIC and Medicaid pregnancy rules read
+ * (wic.category, medicaid.coverage-group.pregnant-women.fits). Neither rule sets an age, so the intake asks from age 10,
+ * the youngest maternal age group in the National Center for Health Statistics' birth data (births to mothers 10 to 14).
+ * A younger child is an infant or a child for WIC by age alone.
+ */
+export const PREGNANCY_QUESTIONS_FROM_AGE = 10;
+export const asksPregnancy = (person: PersonAnswers) => (readAge(person.age, MAXIMUM_AGE) ?? 0) >= PREGNANCY_QUESTIONS_FROM_AGE;
 
 /** Whether the intake asks a person about school and the statuses for school meals and Summer EBT: under 21. */
 const asksSchool = (person: PersonAnswers) => (readAge(person.age, MAXIMUM_AGE) ?? SCHOOL_QUESTIONS_UNDER_AGE) < SCHOOL_QUESTIONS_UNDER_AGE;
@@ -227,7 +237,7 @@ export function householdSummary(answers: HouseholdAnswers): { key: string; valu
       key: 'Household members',
       value: answers.people.length === 0
         ? 'None'
-        : answers.people.map((person, index) => `${index + 1}. ${relationshipName(person.relationship)}, age ${person.age}, ${person.monthsInHome} months in the home${pregnant(Boolean(person.pregnant), Boolean(person.breastfeeding), Boolean(person.postpartum), Boolean(person.inPostpartumPeriod))}${schoolWords(person)}`).join('; '),
+        : answers.people.map((person, index) => `${index + 1}. ${relationshipName(person.relationship)}, age ${person.age}, ${person.monthsInHome} months in the home${asksPregnancy(person) ? pregnant(Boolean(person.pregnant), Boolean(person.breastfeeding), Boolean(person.postpartum), Boolean(person.inPostpartumPeriod)) : ''}${schoolWords(person)}`).join('; '),
     },
   ];
 }
@@ -310,9 +320,10 @@ const SCHOOL_STATUSES: { field: 'inSchoolWithMeals' | 'fosterChild' | 'homelessC
 const SCHOOL_HINT = 'For school meals and Summer EBT. Most public schools serve them.';
 const STATUS_HINT = 'Any of these gives free school meals and Summer EBT with no income test.';
 
-/** The tag on a question this site adds for the benefits checks. Form 13614-C does not ask it. */
+/** The USWDS hint over the questions this site adds for the benefits checks. Form 13614-C does not ask them. */
+export const SITE_QUESTION_WORDS = 'Asked for the benefits checks. Form 13614-C does not ask this.';
 export function SiteQuestion() {
-  return <span className="screener-tag">Site question for benefits</span>;
+  return <p className="usa-hint screener-hint screener-site-hint">{SITE_QUESTION_WORDS}</p>;
 }
 
 /** Parts I and II: the taxpayer, a spouse if married, and each other person in the home. */
@@ -328,6 +339,13 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
     set({ people: answers.people.map((person, position) => (position === index ? { ...person, ...patch } : person)) });
   };
   const married = answers.maritalStatus === 'married';
+  // After "Add a person", focus moves to the new row's first question, so a keyboard or screen reader user lands on it.
+  const addedRow = useRef<number | null>(null);
+  useEffect(() => {
+    if (addedRow.current === null || answers.people.length <= addedRow.current) return;
+    document.getElementById(fieldId(`person-${addedRow.current}-relationship`))?.focus();
+    addedRow.current = null;
+  }, [answers.people.length, fieldId]);
   return (
     <div className="screener-household">
       {heading}
@@ -494,10 +512,10 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
               </VolunteerPanel>
               <div className="screener-site-question">
                 <SiteQuestion />
-                <Check id={key('pregnant')} label="Is pregnant now" hint={PREGNANT_HINT} checked={Boolean(person.pregnant)} onChange={(pregnant) => { setPerson(index, { pregnant }); }} />
-                <Check id={key('breastfeeding')} label="Is breastfeeding a baby under 1" hint={BREASTFEEDING_HINT} checked={Boolean(person.breastfeeding)} onChange={(breastfeeding) => { setPerson(index, { breastfeeding }); }} />
-                <Check id={key('postpartum')} label="Gave birth or a pregnancy ended in the last 6 months" hint={POSTPARTUM_HINT} checked={Boolean(person.postpartum)} onChange={(postpartum) => { setPerson(index, { postpartum }); }} />
-                {person.postpartum && <Check id={key('inPostpartumPeriod')} label={POSTPARTUM_PERIOD_LABEL} hint={POSTPARTUM_PERIOD_HINT} checked={Boolean(person.inPostpartumPeriod)} onChange={(inPostpartumPeriod) => { setPerson(index, { inPostpartumPeriod }); }} />}
+                {asksPregnancy(person) && <Check id={key('pregnant')} label="Is pregnant now" hint={PREGNANT_HINT} checked={Boolean(person.pregnant)} onChange={(pregnant) => { setPerson(index, { pregnant }); }} />}
+                {asksPregnancy(person) && <Check id={key('breastfeeding')} label="Is breastfeeding a baby under 1" hint={BREASTFEEDING_HINT} checked={Boolean(person.breastfeeding)} onChange={(breastfeeding) => { setPerson(index, { breastfeeding }); }} />}
+                {asksPregnancy(person) && <Check id={key('postpartum')} label="Gave birth or a pregnancy ended in the last 6 months" hint={POSTPARTUM_HINT} checked={Boolean(person.postpartum)} onChange={(postpartum) => { setPerson(index, { postpartum }); }} />}
+                {asksPregnancy(person) && person.postpartum && <Check id={key('inPostpartumPeriod')} label={POSTPARTUM_PERIOD_LABEL} hint={POSTPARTUM_PERIOD_HINT} checked={Boolean(person.inPostpartumPeriod)} onChange={(inPostpartumPeriod) => { setPerson(index, { inPostpartumPeriod }); }} />}
                 <Check id={key('buysFoodTogether')} label="Buys food and makes meals with the taxpayer" hint="For SNAP. A spouse and the taxpayer's children under 22 count with the taxpayer either way." checked={person.buysFoodTogether !== false} onChange={(buysFoodTogether) => { setPerson(index, { buysFoodTogether }); }} />
               </div>
               {asksSchool(person) && (
@@ -524,7 +542,7 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
         <button
           type="button" className="usa-button usa-button--outline screener-secondary" data-testid="button-add-person"
           disabled={answers.people.length >= HOUSEHOLD_LIMITS.maximumPeople}
-          onClick={() => { set({ people: [...answers.people, { ...BLANK_PERSON }] }); }}
+          onClick={() => { addedRow.current = answers.people.length; set({ people: [...answers.people, { ...BLANK_PERSON }] }); }}
         >
           Add a person
         </button>
@@ -538,6 +556,17 @@ export function citationText(source: { label: string; detail?: string | null }):
   if (!source.detail) return source.label;
   const section = source.label.split(' ').at(-1) ?? '';
   return source.detail.startsWith(`${section}(`) ? `${source.label.slice(0, -section.length)}${source.detail}` : `${source.label}, ${source.detail}`;
+}
+
+/** A closed tip whose panel is hidden from screen readers until it is opened. */
+function ClosedPanel({ summary, children }: { summary: ReactNode; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <details className="screener-tip" onToggle={(event) => { setOpen(event.currentTarget.open); }}>
+      <summary>{summary}</summary>
+      <div className="screener-tip-panel" hidden={!open}>{children}</div>
+    </details>
+  );
 }
 
 /** The results section: what each person means for the credits, each test with its statute. */
@@ -555,9 +584,7 @@ export function WhoCounts({ evaluation }: { evaluation: HouseholdEvaluation }) {
         {evaluation.people.map((person) => (
           <li key={person.index}>
             <p><strong>{person.label}.</strong> {inTaxpayerWords(person.outcome)}</p>
-            <details className="screener-tip">
-              <summary>How each test came out<span className="sr-only"> for {person.label}</span></summary>
-              <div className="screener-tip-panel">
+            <ClosedPanel summary={<>How each test came out<span className="sr-only"> for {person.label}</span></>}>
                 {tests(person).map((group) => (
                   <div key={group.title}>
                     <h3>{group.title}</h3>
@@ -571,8 +598,7 @@ export function WhoCounts({ evaluation }: { evaluation: HouseholdEvaluation }) {
                     </ul>
                   </div>
                 ))}
-              </div>
-            </details>
+            </ClosedPanel>
           </li>
         ))}
       </ul>
