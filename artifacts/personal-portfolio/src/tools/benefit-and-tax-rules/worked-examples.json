@@ -1,4 +1,147 @@
 {
+ "chip.coverage-group.children.fits": [
+  {
+   "name": "A newborn in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 0,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 19,
+    "jurisdiction_covers_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "An 18-year-old in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 18,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 19,
+    "jurisdiction_covers_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A 19-year-old in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 19,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 19,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A newborn in Florida, where CHIP starts at age 1",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 0,
+    "chip_children_from_age": 1,
+    "chip_children_under_age": 19,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 1-year-old in Florida",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 1,
+    "chip_children_from_age": 1,
+    "chip_children_under_age": 19,
+    "jurisdiction_covers_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A 1-year-old in California, where the CHIP standard in the table covers children under 2",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 1,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 2,
+    "jurisdiction_covers_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A 2-year-old in California",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 2,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 2,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 5-year-old in Minnesota, which has no separate CHIP standard for children",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 5,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 19,
+    "jurisdiction_covers_group": false
+   },
+   "expect": false
+  },
+  {
+   "name": "A 19-year-old stays out even if a record gave an ending age past 19",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 19,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 20,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  }
+ ],
+ "chip.coverage-group.pregnant-women.fits": [
+  {
+   "name": "A pregnant woman in Virginia, whose record gives a CHIP standard of 200%",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": true,
+    "x_is_in_postpartum_period": false,
+    "jurisdiction_covers_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A woman in West Virginia 30 days after giving birth",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": true,
+    "jurisdiction_covers_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A woman in Virginia who is not pregnant and not postpartum",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A pregnant woman in Pennsylvania, whose record gives no CHIP standard for pregnant women",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": true,
+    "x_is_in_postpartum_period": false,
+    "jurisdiction_covers_group": false
+   },
+   "expect": false
+  }
+ ],
  "federal.ctc.additional-child-tax-credit": [
   {
    "name": "Hand-worked family 1: head_of_household, 2 children, wages $22,200",
@@ -1540,6 +1683,800 @@
    "expect": true
   }
  ],
+ "medicaid.caretaker-relative.fits": [
+  {
+   "name": "A mother living with her 4-year-old",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_listed_relative_of_child": true,
+    "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+    "child_lives_with_x": true,
+    "x_has_primary_responsibility_for_child_care": true,
+    "child_age": 4,
+    "child_is_full_time_secondary_student": false,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A grandmother raising her 15-year-old grandson",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_listed_relative_of_child": true,
+    "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+    "child_lives_with_x": true,
+    "x_has_primary_responsibility_for_child_care": true,
+    "child_age": 15,
+    "child_is_full_time_secondary_student": false,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A father whose 8-year-old lives with the other parent",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_listed_relative_of_child": true,
+    "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+    "child_lives_with_x": false,
+    "x_has_primary_responsibility_for_child_care": true,
+    "child_age": 8,
+    "child_is_full_time_secondary_student": false,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": false
+  },
+  {
+   "name": "An aunt who lives with the child but does not take primary responsibility for care",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_listed_relative_of_child": true,
+    "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+    "child_lives_with_x": true,
+    "x_has_primary_responsibility_for_child_care": false,
+    "child_age": 10,
+    "child_is_full_time_secondary_student": false,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A family friend raising the child where the jurisdiction counts other adults",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_listed_relative_of_child": false,
+    "x_qualifies_as_caretaker_under_jurisdiction_option": true,
+    "child_lives_with_x": true,
+    "x_has_primary_responsibility_for_child_care": true,
+    "child_age": 10,
+    "child_is_full_time_secondary_student": false,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A family friend raising the child where the jurisdiction does not",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_listed_relative_of_child": false,
+    "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+    "child_lives_with_x": true,
+    "x_has_primary_responsibility_for_child_care": true,
+    "child_age": 10,
+    "child_is_full_time_secondary_student": false,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A parent of an 18-year-old high school student finishing before 19",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_listed_relative_of_child": true,
+    "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+    "child_lives_with_x": true,
+    "x_has_primary_responsibility_for_child_care": true,
+    "child_age": 18,
+    "child_is_full_time_secondary_student": true,
+    "child_expected_to_finish_school_before_19": true,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent living only with a 19-year-old",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_listed_relative_of_child": true,
+    "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+    "child_lives_with_x": true,
+    "x_has_primary_responsibility_for_child_care": true,
+    "child_age": 19,
+    "child_is_full_time_secondary_student": false,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": false
+  }
+ ],
+ "medicaid.coverage-group.adult-group.fits": [
+  {
+   "name": "A 19-year-old in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 19,
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_enrolled_in_mandatory_medicaid_group": false,
+    "x_is_caretaker_of_child_without_coverage": false,
+    "jurisdiction_covers_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A 64-year-old in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 64,
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_enrolled_in_mandatory_medicaid_group": false,
+    "x_is_caretaker_of_child_without_coverage": false,
+    "jurisdiction_covers_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A 65-year-old in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 65,
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_enrolled_in_mandatory_medicaid_group": false,
+    "x_is_caretaker_of_child_without_coverage": false,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "An 18-year-old in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 18,
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_enrolled_in_mandatory_medicaid_group": false,
+    "x_is_caretaker_of_child_without_coverage": false,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 30-year-old in Texas, which does not cover the adult group",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 30,
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_enrolled_in_mandatory_medicaid_group": false,
+    "x_is_caretaker_of_child_without_coverage": false,
+    "jurisdiction_covers_group": false
+   },
+   "expect": false
+  },
+  {
+   "name": "A pregnant 30-year-old in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 30,
+    "x_is_pregnant": true,
+    "x_is_in_postpartum_period": false,
+    "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_enrolled_in_mandatory_medicaid_group": false,
+    "x_is_caretaker_of_child_without_coverage": false,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 30-year-old in Pennsylvania 30 days after giving birth",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 30,
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": true,
+    "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_enrolled_in_mandatory_medicaid_group": false,
+    "x_is_caretaker_of_child_without_coverage": false,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 50-year-old in Pennsylvania enrolled in Medicare Part A",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 50,
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "x_entitled_to_or_enrolled_in_medicare": true,
+    "x_enrolled_in_mandatory_medicaid_group": false,
+    "x_is_caretaker_of_child_without_coverage": false,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 40-year-old in Pennsylvania already enrolled in the parents group",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 40,
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_enrolled_in_mandatory_medicaid_group": true,
+    "x_is_caretaker_of_child_without_coverage": false,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 35-year-old parent in Pennsylvania whose 7-year-old has no coverage",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 35,
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "x_entitled_to_or_enrolled_in_medicare": false,
+    "x_enrolled_in_mandatory_medicaid_group": false,
+    "x_is_caretaker_of_child_without_coverage": true,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  }
+ ],
+ "medicaid.coverage-group.children-1-to-5.fits": [
+  {
+   "name": "A 1-year-old in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 1,
+    "medicaid_infants_under_age": 1,
+    "jurisdiction_covers_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A 5-year-old in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 5,
+    "medicaid_infants_under_age": 1,
+    "jurisdiction_covers_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A 6-year-old in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 6,
+    "medicaid_infants_under_age": 1,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A newborn in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 0,
+    "medicaid_infants_under_age": 1,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 1-year-old in Minnesota stays in the infants group",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 1,
+    "medicaid_infants_under_age": 2,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 2-year-old in Minnesota",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 2,
+    "medicaid_infants_under_age": 2,
+    "jurisdiction_covers_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A 3-year-old where the record gives no standard for the group",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 3,
+    "medicaid_infants_under_age": 1,
+    "jurisdiction_covers_group": false
+   },
+   "expect": false
+  }
+ ],
+ "medicaid.coverage-group.children-6-to-18.fits": [
+  {
+   "name": "A 6-year-old in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 6,
+    "jurisdiction_covers_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "An 18-year-old in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 18,
+    "jurisdiction_covers_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A 19-year-old in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 19,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 5-year-old in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 5,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 12-year-old where the record gives no standard for the group",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 12,
+    "jurisdiction_covers_group": false
+   },
+   "expect": false
+  }
+ ],
+ "medicaid.coverage-group.infants.fits": [
+  {
+   "name": "A newborn in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 0,
+    "medicaid_infants_under_age": 1,
+    "jurisdiction_covers_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A 1-year-old in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 1,
+    "medicaid_infants_under_age": 1,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 1-year-old in Minnesota, whose infant standard runs to age 2",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 1,
+    "medicaid_infants_under_age": 2,
+    "jurisdiction_covers_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A 2-year-old in Minnesota",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 2,
+    "medicaid_infants_under_age": 2,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A newborn where the jurisdiction's record gives no infant standard",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 0,
+    "medicaid_infants_under_age": 1,
+    "jurisdiction_covers_group": false
+   },
+   "expect": false
+  }
+ ],
+ "medicaid.coverage-group.parents-and-caretaker-relatives.fits": [
+  {
+   "name": "A father in Pennsylvania living with his 4-year-old",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_covers_group": true,
+    "x_lives_with_spouse_who_is_caretaker_relative": false,
+    "x_is_listed_relative_of_child": true,
+    "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+    "child_lives_with_x": true,
+    "x_has_primary_responsibility_for_child_care": true,
+    "child_age": 4,
+    "child_is_full_time_secondary_student": false,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A mother in Texas living with her 9-year-old, where the standard is 12%",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_covers_group": true,
+    "x_lives_with_spouse_who_is_caretaker_relative": false,
+    "x_is_listed_relative_of_child": true,
+    "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+    "child_lives_with_x": true,
+    "x_has_primary_responsibility_for_child_care": true,
+    "child_age": 9,
+    "child_is_full_time_secondary_student": false,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": true
+  },
+  {
+   "name": "The husband of a grandmother raising her grandchild, who does not take primary responsibility for the child's care",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_covers_group": true,
+    "x_lives_with_spouse_who_is_caretaker_relative": true,
+    "x_is_listed_relative_of_child": true,
+    "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+    "child_lives_with_x": true,
+    "x_has_primary_responsibility_for_child_care": false,
+    "child_age": 4,
+    "child_is_full_time_secondary_student": false,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": true
+  },
+  {
+   "name": "An adult in Pennsylvania with no child at home",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_covers_group": true,
+    "x_lives_with_spouse_who_is_caretaker_relative": false,
+    "x_is_listed_relative_of_child": false,
+    "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+    "child_lives_with_x": false,
+    "x_has_primary_responsibility_for_child_care": false,
+    "child_age": 30,
+    "child_is_full_time_secondary_student": false,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A parent in Pennsylvania living with an 18-year-old high school student finishing before 19",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_covers_group": true,
+    "x_lives_with_spouse_who_is_caretaker_relative": false,
+    "x_is_listed_relative_of_child": true,
+    "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+    "child_lives_with_x": true,
+    "x_has_primary_responsibility_for_child_care": true,
+    "child_age": 18,
+    "child_is_full_time_secondary_student": true,
+    "child_expected_to_finish_school_before_19": true,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent in Pennsylvania living only with a 19-year-old",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_covers_group": true,
+    "x_lives_with_spouse_who_is_caretaker_relative": false,
+    "x_is_listed_relative_of_child": true,
+    "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+    "child_lives_with_x": true,
+    "x_has_primary_responsibility_for_child_care": true,
+    "child_age": 19,
+    "child_is_full_time_secondary_student": false,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A parent where the record gives no standard for the group",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_covers_group": false,
+    "x_lives_with_spouse_who_is_caretaker_relative": false,
+    "x_is_listed_relative_of_child": true,
+    "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+    "child_lives_with_x": true,
+    "x_has_primary_responsibility_for_child_care": true,
+    "child_age": 4,
+    "child_is_full_time_secondary_student": false,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": false
+  }
+ ],
+ "medicaid.coverage-group.pregnant-women.fits": [
+  {
+   "name": "A pregnant woman in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": true,
+    "x_is_in_postpartum_period": false,
+    "jurisdiction_covers_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A woman in Pennsylvania 30 days after giving birth",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": true,
+    "jurisdiction_covers_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A woman in Pennsylvania who is not pregnant and not postpartum",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_in_postpartum_period": false,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A pregnant woman where the record gives no standard for the group",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": true,
+    "x_is_in_postpartum_period": false,
+    "jurisdiction_covers_group": false
+   },
+   "expect": false
+  }
+ ],
+ "medicaid.coverage-group.young-adults-19-and-20.fits": [
+  {
+   "name": "A 19-year-old in the District of Columbia",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 19,
+    "jurisdiction_covers_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A 20-year-old in the District of Columbia",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 20,
+    "jurisdiction_covers_group": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A 21-year-old in the District of Columbia",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 21,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "An 18-year-old in the District of Columbia",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 18,
+    "jurisdiction_covers_group": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 19-year-old in Pennsylvania, whose record gives no standard for the group",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 19,
+    "jurisdiction_covers_group": false
+   },
+   "expect": false
+  }
+ ],
+ "medicaid.dependent-child.fits": [
+  {
+   "name": "A 10-year-old, deprivation requirement dropped",
+   "on": "2026-12-31",
+   "facts": {
+    "child_age": 10,
+    "child_is_full_time_secondary_student": false,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A 17-year-old",
+   "on": "2026-12-31",
+   "facts": {
+    "child_age": 17,
+    "child_is_full_time_secondary_student": false,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": true
+  },
+  {
+   "name": "An 18-year-old high school student finishing before 19, where the jurisdiction counts such students",
+   "on": "2026-12-31",
+   "facts": {
+    "child_age": 18,
+    "child_is_full_time_secondary_student": true,
+    "child_expected_to_finish_school_before_19": true,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": true
+  },
+  {
+   "name": "The same student where the jurisdiction does not count 18-year-old students",
+   "on": "2026-12-31",
+   "facts": {
+    "child_age": 18,
+    "child_is_full_time_secondary_student": true,
+    "child_expected_to_finish_school_before_19": true,
+    "jurisdiction_counts_18_year_old_students": false,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": false
+  },
+  {
+   "name": "An 18-year-old student not expected to finish before 19",
+   "on": "2026-12-31",
+   "facts": {
+    "child_age": 18,
+    "child_is_full_time_secondary_student": true,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": false
+  },
+  {
+   "name": "An 18-year-old who is not a student",
+   "on": "2026-12-31",
+   "facts": {
+    "child_age": 18,
+    "child_is_full_time_secondary_student": false,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 19-year-old student",
+   "on": "2026-12-31",
+   "facts": {
+    "child_age": 19,
+    "child_is_full_time_secondary_student": true,
+    "child_expected_to_finish_school_before_19": true,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 10-year-old where the jurisdiction keeps the deprivation requirement and a parent is absent",
+   "on": "2026-12-31",
+   "facts": {
+    "child_age": 10,
+    "child_is_full_time_secondary_student": false,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": true,
+    "jurisdiction_dropped_deprivation_requirement": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A 10-year-old where the jurisdiction keeps the deprivation requirement and no parent is absent, dead, incapacitated or unemployed",
+   "on": "2026-12-31",
+   "facts": {
+    "child_age": 10,
+    "child_is_full_time_secondary_student": false,
+    "child_expected_to_finish_school_before_19": false,
+    "jurisdiction_counts_18_year_old_students": true,
+    "child_deprived_of_parental_support": false,
+    "jurisdiction_dropped_deprivation_requirement": false
+   },
+   "expect": false
+  }
+ ],
  "medicaid.magi-household.member": [
   {
    "name": "The person themself",
@@ -2176,6 +3113,91 @@
     "x_children_expected_to_deliver": 2
    },
    "expect": 4
+  }
+ ],
+ "medicaid.magi.group-gets-five-point-disregard": [
+  {
+   "name": "A 3-year-old in Pennsylvania: children 1 to 5 at 157% is the only Medicaid group",
+   "on": "2026-12-31",
+   "facts": {
+    "income_standard_percent_fpl": 157,
+    "highest_income_standard_percent_fpl": 157
+   },
+   "expect": true
+  },
+  {
+   "name": "The same child's CHIP group at 314% is the only CHIP group",
+   "on": "2026-12-31",
+   "facts": {
+    "income_standard_percent_fpl": 314,
+    "highest_income_standard_percent_fpl": 314
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent in Pennsylvania: the parents group at 33% is below the adult group at 133%",
+   "on": "2026-12-31",
+   "facts": {
+    "income_standard_percent_fpl": 33,
+    "highest_income_standard_percent_fpl": 133
+   },
+   "expect": false
+  },
+  {
+   "name": "The same parent's adult group at 133%",
+   "on": "2026-12-31",
+   "facts": {
+    "income_standard_percent_fpl": 133,
+    "highest_income_standard_percent_fpl": 133
+   },
+   "expect": true
+  },
+  {
+   "name": "A pregnant 19-year-old in the District of Columbia: young adults at 216% is below pregnant women at 319%",
+   "on": "2026-12-31",
+   "facts": {
+    "income_standard_percent_fpl": 216,
+    "highest_income_standard_percent_fpl": 319
+   },
+   "expect": false
+  }
+ ],
+ "medicaid.magi.methods-apply-by-age": [
+  {
+   "name": "A 64-year-old",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 64,
+    "age_is_condition_of_eligibility": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A 65-year-old tested for a group with an age condition",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 65,
+    "age_is_condition_of_eligibility": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 70-year-old tested for a group with an age condition",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 70,
+    "age_is_condition_of_eligibility": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A 66-year-old tested for a group with no age condition, such as parents and other caretaker relatives",
+   "on": "2026-12-31",
+   "facts": {
+    "age": 66,
+    "age_is_condition_of_eligibility": false
+   },
+   "expect": true
   }
  ],
  "medicaid.magi.poverty-guideline-for-family-size": [

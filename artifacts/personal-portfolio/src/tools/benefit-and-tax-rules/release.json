@@ -1,6 +1,6 @@
 {
   "repository": "Nash0984/benefit-and-tax-rules",
-  "commit": "14a75b79ca61612b09402e5589bce5a2b2e5d2a3",
+  "commit": "7f505b878c368836de10efe5a7d3226f0b9a47d8",
   "pullRequestHeads": [
     {
       "branch": "claude/wic-and-liheap-rules",
@@ -9,9 +9,13 @@
     {
       "branch": "claude/shared-rule-engine",
       "commit": "7441b3dc59df7eaff3ef57400f760f84db90743c"
+    },
+    {
+      "branch": "claude/medicaid-coverage-groups",
+      "commit": "d6dfd76f91e4abae32aeafa4ef2760b05ce608d5"
     }
   ],
-  "note": "The commit is a merge made in the local clone and is not on GitHub: it joins the heads of claude/wic-and-liheap-rules and claude/shared-rule-engine, open pull requests not yet on main. Copy again from main once they merge.",
+  "note": "The commit is a merge made in the local clone and is not on GitHub: it joins the heads of claude/wic-and-liheap-rules, claude/shared-rule-engine and claude/medicaid-coverage-groups, open pull requests not yet on main. Copy again from main once they merge.",
   "roots": [
     "federal.income-tax.standard-deduction",
     "federal.income-tax.taxable-income",
@@ -29,6 +33,19 @@
     "medicaid.magi.family-size",
     "medicaid.magi-income-at-or-under-standard",
     "fpl.annual.guideline-for-household",
+    "medicaid.magi.methods-apply-by-age",
+    "medicaid.dependent-child.fits",
+    "medicaid.caretaker-relative.fits",
+    "medicaid.coverage-group.infants.fits",
+    "medicaid.coverage-group.children-1-to-5.fits",
+    "medicaid.coverage-group.children-6-to-18.fits",
+    "medicaid.coverage-group.young-adults-19-and-20.fits",
+    "medicaid.coverage-group.pregnant-women.fits",
+    "medicaid.coverage-group.parents-and-caretaker-relatives.fits",
+    "medicaid.coverage-group.adult-group.fits",
+    "chip.coverage-group.children.fits",
+    "chip.coverage-group.pregnant-women.fits",
+    "medicaid.magi.group-gets-five-point-disregard",
     "wic.category",
     "wic.family-size",
     "wic.monthly-income-eligibility-guideline-for-family-size",
@@ -68,17 +85,19 @@
     "snap.allotment",
     "snap.ineligible-reason"
   ],
-  "rules": 241,
+  "rules": 254,
   "rulesJsonSha256": "7b9abe7d85afd96838dda5649c757e76eb50698e6263218b1f3d58de3be3aff1",
   "snapWorksheetRulesJsonSha256": "6a919f6c5624ecbbc46cb0b710d3bfb5fe657741c202d7c0a9ff3dc177c1aa43",
-  "medicaidAndChipRulesJsonSha256": "921636002e0cc704f44df855dafa9e6c854f8955fe698feb4ff049ef7e404c7a",
+  "medicaidAndChipRulesJsonSha256": "3d300f02a33dfdd5866438e5377abb4af532e4cc6a8224733b386b00b31a2abc",
   "wicAndLiheapRulesJsonSha256": "74fa1486127edce0f7fcaab35a6f8ec82ab88a607b043a068c8725031db950c6",
   "engineSha256": {
     "engine/run-rule.js": "ab7e97a431f47bd9c66df552f99634e9405038c31af965846a7169ce396e9435",
     "engine/run-rule.d.ts": "1174e35c976a8681a16d9499832062c0f5f23d1b18779d7afe5cd24dfcf988e4"
   },
-  "workedExamplesJsonSha256": "7060716563b7670c5ba5c3db0e7bbe800e2cab33c964f3bfaa4e9d674586bfd3",
+  "workedExamplesJsonSha256": "cd9ac7863cdd202944887e9d7c8c58065f37445b11ad80405a603454ddc8d215",
   "sourceFiles": {
+    "rules/US/chip/chip-coverage-group-children-fits.json": "7fb45ee34a72d6dc7bf9c9663dc3f2b18feaca1e42b104c648c934af320ad786",
+    "rules/US/chip/chip-coverage-group-pregnant-women-fits.json": "c92a06836aa164324e0e05af48134dda3132ef6cffed0ddb65fd025cc3276214",
     "rules/US/child-tax-credit-and-credit-for-other-dependents/drive-fact-register-credit-for-other-dependents-nonrefundable-us.json": "b00049a401508af41095794c01123200209dd995e1696486400f476deece516b",
     "rules/US/child-tax-credit/federal-ctc-additional-child-tax-credit.json": "f1d601d25883a70f7175d9ebcaaf80989f4a4fc5ab39b447d42d9304bdf857da",
     "rules/US/child-tax-credit-and-credit-for-other-dependents/federal-ctc-credit-before-tax-limit.json": "abf65b8d09ba738a12e6b726b767c446743e99bcd0e8e362a4d1c9a9ca22c2ff",
@@ -158,6 +177,15 @@
     "rules/WY/liheap/liheap-sixty-percent-of-state-median-income-wy.json": "3b593b4207feb7bf4317a13b7aa6f167685f439f6ae5881bd1b3df4d38acf41a",
     "rules/US/liheap/liheap-state-median-income-figures-published.json": "34304ee166175db15fa860fd7605fd4c7e7ca3093e8c2a094fe7c0e5e20cb05c",
     "rules/US/liheap/liheap-within-federal-eligibility-limits.json": "e549d916beeed95141eed90dd39ad6ad9cee142017e21fb1709f1d7f21280799",
+    "rules/US/medicaid/medicaid-caretaker-relative-fits.json": "bcbe51e21d2a331f957d77bbf13c7ea197a361a2ced7ae966248b7d10c271620",
+    "rules/US/medicaid/medicaid-coverage-group-adult-group-fits.json": "497a4e6c3625efd85f3adeec6f9c5a22739c8dafd8c06226db9deb6bfbdeb7bf",
+    "rules/US/medicaid/medicaid-coverage-group-children-1-to-5-fits.json": "5cecb3b0b06e5b0c42bb439330bf6aca9acd4d85808c197ae59c36fda88f0d34",
+    "rules/US/medicaid/medicaid-coverage-group-children-6-to-18-fits.json": "da1eabbf23fde2918c15a764862526e71cb6fd9744a179bbfb6986342e1fc7c9",
+    "rules/US/medicaid/medicaid-coverage-group-infants-fits.json": "1b023e172925012971e8ba93cccf8ea1b8728699d7105b6e3bf79428618e73bd",
+    "rules/US/medicaid/medicaid-coverage-group-parents-and-caretaker-relatives-fits.json": "cdfd68d57f6c62ea17e83e3a694d97d00efff72e3c5c2d1adaf777dfb3079be2",
+    "rules/US/medicaid/medicaid-coverage-group-pregnant-women-fits.json": "adb62584d028d4d807ed075fcf1cad7c02ef32a9dd466c343ee284a14dd688eb",
+    "rules/US/medicaid/medicaid-coverage-group-young-adults-19-and-20-fits.json": "9b6ab8af5ff8ba73dff220cd888554a81abb4c15c2c0da2833ad92b866d9da99",
+    "rules/US/medicaid/medicaid-dependent-child-fits.json": "dd44513bdff35087087588458905662b9cbd497db7da4c8ff8bfa8c075f40fea",
     "rules/US/medicaid/medicaid-magi-household-member.json": "708f0dc3b107a339bbb70481841ba1181db124c07e4dd8d8ba228ae749eded23",
     "rules/US/medicaid/medicaid-magi-household-uses-non-filer-rules.json": "901a9cac6ebf7fb1d35b860f41298b887cdb8838eb0e9da68af72b978e3cf2a3",
     "rules/US/medicaid/medicaid-magi-income-at-or-under-standard.json": "7bb901e2078839a0cd2130422c610ec0795be3bdb02cf82d0dc70aeac0377b9d",
@@ -213,6 +241,8 @@
     "rules/WV/medicaid/medicaid-magi-income-standards-wv.json": "b8efd53dfce7d8b38a6314d5ffa6ed366af33c1248ce56120a2a200b78ea17d6",
     "rules/WY/medicaid/medicaid-magi-income-standards-wy.json": "18a7ca1b236334e0f02f31e94b2e597e1ef785bdcc0b724318fd8a499fa0887c",
     "rules/US/medicaid/medicaid-magi-family-size.json": "5738d6b0be9ccf3a9cce0bd04d209d7271d21615ef3ea76f1fc8e32f86b09cba",
+    "rules/US/medicaid/medicaid-magi-group-gets-five-point-disregard.json": "d72ed719fa4498d56fd946b54bde1d323167766b6a2a734d8f2cc1d5793e970e",
+    "rules/US/medicaid/medicaid-magi-methods-apply-by-age.json": "fde6d71d44f65d6d522bef1a040c197ff53cbd43e840b98828ea7d27163bcc8c",
     "rules/US/medicaid/medicaid-magi-poverty-guideline-for-family-size.json": "758c75122c2a1ffe061a9253b225c445249839a4afd2eb11bdd479cc98df4bc3",
     "rules/US/child-tax-credit/register-actc-earned-income-floor-cents-default-us.json": "6ab6a40f77e7cd54b584df1e130769a3d7a9dfe653a0d3f5329af54bd30570d9",
     "rules/US/child-tax-credit/register-actc-phase-in-bps-default-us.json": "52a85b14daf9124924a1fc7773edab3b760351d3068c9f83c101953c2dbb8a75",

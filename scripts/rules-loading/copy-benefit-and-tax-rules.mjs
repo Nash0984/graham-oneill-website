@@ -41,6 +41,23 @@ const WIC_AND_LIHEAP_ROOTS = [
   'liheap.categorical-eligibility',
   'liheap.within-federal-eligibility-limits',
 ];
+// The Medicaid and CHIP coverage group rules the Medicaid and CHIP screen reads: the age 65 limit on MAGI methods, each
+// coverage group test (they read the dependent child and caretaker relative definitions) and the 5 point disregard.
+const MEDICAID_AND_CHIP_GROUP_ROOTS = [
+  'medicaid.magi.methods-apply-by-age',
+  'medicaid.dependent-child.fits',
+  'medicaid.caretaker-relative.fits',
+  'medicaid.coverage-group.infants.fits',
+  'medicaid.coverage-group.children-1-to-5.fits',
+  'medicaid.coverage-group.children-6-to-18.fits',
+  'medicaid.coverage-group.young-adults-19-and-20.fits',
+  'medicaid.coverage-group.pregnant-women.fits',
+  'medicaid.coverage-group.parents-and-caretaker-relatives.fits',
+  'medicaid.coverage-group.adult-group.fits',
+  'chip.coverage-group.children.fits',
+  'chip.coverage-group.pregnant-women.fits',
+  'medicaid.magi.group-gets-five-point-disregard',
+];
 const ROOTS = [
   'federal.income-tax.standard-deduction',
   'federal.income-tax.taxable-income',
@@ -58,6 +75,7 @@ const ROOTS = [
   'medicaid.magi.family-size',
   'medicaid.magi-income-at-or-under-standard',
   'fpl.annual.guideline-for-household',
+  ...MEDICAID_AND_CHIP_GROUP_ROOTS,
   ...WIC_AND_LIHEAP_ROOTS,
   ...SNAP_WORKSHEET_ROOTS,
 ];
@@ -124,10 +142,13 @@ function parentsOf(commit) {
  * before they land), the branch each parent is the tip of, so release.json says the copy comes from those branches.
  */
 function pullRequestHeads(commit) {
-  const parents = parentsOf(commit);
-  if (parents.length < 2) return null;
+  if (parentsOf(commit).length < 2) return null;
   const tips = branchTips();
-  return parents.map((parent) => ({ branch: (tips.get(parent) ?? []).filter((name) => name !== 'main').sort(byCodeUnit)[0] ?? null, commit: parent }));
+  const branchOf = (parent) => (tips.get(parent) ?? []).filter((name) => name !== 'main').sort(byCodeUnit)[0] ?? null;
+  // A parent that is itself a local merge with no branch of its own stands for the branches it joins.
+  const heads = (merge) => parentsOf(merge).flatMap((parent) => (!branchOf(parent) && parentsOf(parent).length > 1
+    ? heads(parent) : [{ branch: branchOf(parent), commit: parent }]));
+  return heads(commit);
 }
 
 
@@ -199,7 +220,7 @@ const ids = [...wanted].sort(byCodeUnit);
 const plainRules = ids.map((id) => toAscii(byId.get(id).rule));
 // The Medicaid and CHIP income rules and every jurisdiction's standards go in a file of their own, which the results
 // screen loads only when it shows Medicaid and CHIP, so the rest of the results stays small.
-const MEDICAID_AND_CHIP_PREFIXES = [...ROOT_PREFIXES, 'fpl.annual.', 'medicaid.magi.family-size', 'medicaid.magi.poverty-guideline-for-family-size', 'medicaid.magi-income-at-or-under-standard'];
+const MEDICAID_AND_CHIP_PREFIXES = [...ROOT_PREFIXES, ...MEDICAID_AND_CHIP_GROUP_ROOTS, 'fpl.annual.', 'medicaid.magi.family-size', 'medicaid.magi.poverty-guideline-for-family-size', 'medicaid.magi-income-at-or-under-standard'];
 const isMedicaidAndChip = (rule) => MEDICAID_AND_CHIP_PREFIXES.some((prefix) => rule.id.startsWith(prefix));
 // The WIC and LIHEAP rules go in a file of their own too, which loads only with the WIC and LIHEAP checks.
 const WIC_AND_LIHEAP_PREFIXES = ['wic.', 'liheap.'];
@@ -217,6 +238,8 @@ const wicAndLiheapText = `${JSON.stringify(plainRules.filter(isWicAndLiheap).map
 const ENGINE_FILES = ['run-rule.js', 'run-rule.d.ts'];
 const engine = Object.fromEntries(ENGINE_FILES.map((name) => [name, fs.readFileSync(path.join(clone, 'engine', name))]));
 const examplesText = `${JSON.stringify(Object.fromEntries(plainRules.filter((rule) => rule.tests?.length).map((rule) => [rule.id, rule.tests])), null, 1)}\n`;
+/** A list in words: a, b and c. */
+const inWords = (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
 const commit = headCommit();
 const heads = pullRequestHeads(commit);
 const release = {
@@ -224,7 +247,7 @@ const release = {
   commit,
   ...(heads ? {
     pullRequestHeads: heads,
-    note: `The commit is a merge made in the local clone and is not on GitHub: it joins the heads of ${heads.map((head) => head.branch ?? head.commit).join(' and ')}, open pull requests not yet on main. Copy again from main once they merge.`,
+    note: `The commit is a merge made in the local clone and is not on GitHub: it joins the heads of ${inWords(heads.map((head) => head.branch ?? head.commit))}, open pull requests not yet on main. Copy again from main once they merge.`,
   } : {}),
   roots: ROOTS,
   rules: ids.length,
