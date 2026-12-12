@@ -19,7 +19,27 @@ export interface Household {
    * wages only; the results say what that leaves unknown. Left out, no one did.
    */
   otherIncome?: boolean;
+  /** Where the household lives, as a jurisdiction code: the medical deduction and utility allowance read it. */
+  jurisdiction?: string;
+  /** Where in New York the household lives, read only for New York's utility allowance. */
+  newYorkArea?: NewYorkArea | null;
+  /** The ages of the people in the SNAP household, from Part II. Left out, no one is counted as elderly. */
+  snapMemberAges?: number[];
+  /** Part III: whether anyone in the household gets disability benefits. */
+  disabilityBenefits?: boolean;
+  /** Monthly out-of-pocket medical costs of the members 60 or older or with disability benefits. */
+  medicalCents?: number;
+  /** The utilities the household pays apart from its rent or mortgage. Left out, none. */
+  utilityKind?: UtilityKind;
+  /** What the household pays for utilities a month, used only where the shared rules hold no allowance. */
+  utilityCostsCents?: number;
+  /** Cash on hand and money in checking and savings accounts, for expedited service. */
+  liquidResourcesCents?: number;
+  /** Whether the household is a destitute migrant or seasonal farmworker household (7 CFR 273.10(e)(3)). */
+  destituteFarmworker?: boolean;
 }
+export type UtilityKind = 'heating-and-cooling' | 'limited' | 'electricity' | 'gas-and-fuel' | 'water' | 'sewage' | 'trash' | 'telephone' | 'none';
+export type NewYorkArea = 'new-york-city' | 'nassau-or-suffolk' | 'rest-of-state';
 export interface Source { label: string; url: string; detail: string | null }
 /** versionFrom: the latest start day among the line's rule and the rules it reads, so a line shows when its figures took effect. */
 export interface LineRule { id: string; title: string; versionFrom: string }
@@ -56,8 +76,27 @@ export interface SnapScreen {
   maximumBenefitCents: number;
   grossLimitCents: number;
   netLimitCents: number;
+  /** Whether a member is at or over the elderly age (rule snap.elig.elderly-age) or gets disability benefits. */
+  elderlyOrDisabled: { elderlyOrDisabled: boolean; elderly: number; disabilityBenefits: boolean; age: number };
+  /** The medical deduction (rule snap.medical-deduction), and whether the jurisdiction's standard took the place of the costs. */
+  medical: { deductionCents: number; standard: boolean; thresholdCents: number };
+  /** The utilities: whether the shared rules hold the jurisdiction's allowance, the allowance, and what the worksheet took. */
+  utilities: { kind: UtilityKind; published: boolean; allowanceCents: number; utilCents: number; jurisdiction: string; rule?: LineRule; sources?: Source[] };
+  /** Expedited service (rule snap.exp.entitled), or null when the intake did not give cash and bank accounts and the farmworker answer. */
+  expedited: Expedited | null;
   /** The same worksheet worked by qc_platform's calc(); `differences` names each shared rule whose value the two ways disagree on. */
   crossCheck: { agrees: boolean; differences: string[] };
+  lines: Line[];
+}
+export interface ExpeditedTest { id: 'i' | 'ii' | 'iii'; words: string; passed: boolean; source: Source | null }
+export interface Expedited {
+  entitled: boolean;
+  tests: ExpeditedTest[];
+  issueDays: number;
+  grossIncomeLimitCents: number;
+  liquidResourcesLimitCents: number;
+  rule: LineRule;
+  issueRule: LineRule;
   lines: Line[];
 }
 export interface PayPoint { wagesCents: number; eitcCents: number; refundableChildCreditCents: number; snapYearCents: number; totalCents: number }
