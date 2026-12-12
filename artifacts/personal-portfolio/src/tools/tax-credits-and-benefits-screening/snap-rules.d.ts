@@ -8,6 +8,6 @@ export { NEW_YORK, NEW_YORK_AREAS, UTILITY_KINDS, isUtilityKind } from './snap-a
 export function farmworkerNewSource(): { incomeCents: number; days: number };
 export function elderlyAge(): number;
 export function elderlyOrDisabled(input: { memberAges?: number[]; disabilityBenefits?: boolean }): { elderlyOrDisabled: boolean; elderly: number; disabilityBenefits: boolean; age: number };
-export function utilityAllowance(input: { jurisdiction?: string; newYorkArea?: NewYorkArea | null; kind?: UtilityKind; size: number }): { kind: UtilityKind; published: boolean; allowanceCents: number; facts: Record<string, string | number | boolean> | null };
+export function utilityAllowance(input: { jurisdiction?: string; newYorkArea?: NewYorkArea | '' | null; kind?: UtilityKind; size: number }): { kind: UtilityKind; published: boolean; allowanceCents: number; facts: Record<string, string | number | boolean> | null };
 export function medicalDeduction(input: { jurisdiction?: string; elderlyOrDisabled: boolean; medicalCents: number }): { deductionCents: number; standard: boolean; thresholdCents: number; worksheetMedicalCents: number };
 export function shownRule(id: string, facts?: Record<string, string | number | boolean>, keep?: (source: Source) => boolean): { rule: LineRule; sources: Source[] };

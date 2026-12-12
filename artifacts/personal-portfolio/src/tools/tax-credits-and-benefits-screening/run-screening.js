@@ -258,7 +258,7 @@ export function snapScreen(input) {
   const ed = elderlyOrDisabled({ memberAges: household.snapMemberAges, disabilityBenefits: household.disabilityBenefits === true });
   const medical = medicalDeduction({ jurisdiction, elderlyOrDisabled: ed.elderlyOrDisabled, medicalCents: household.medicalCents ?? 0 });
   const kind = household.utilityKind ?? 'none';
-  const allowance = utilityAllowance({ jurisdiction, newYorkArea: household.newYorkArea ?? null, kind, size });
+  const allowance = utilityAllowance({ jurisdiction, newYorkArea: household.newYorkArea ?? '', kind, size });
   // Where the shared rules hold the jurisdiction's allowance, the worksheet takes it in place of the costs; elsewhere
   // the household's own utility costs, which the intake asks for only then.
   const utilCents = kind === 'none' ? 0 : allowance.published ? allowance.allowanceCents : household.utilityCostsCents ?? 0;
