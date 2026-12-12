@@ -254,7 +254,7 @@ export function VolunteerPanel({ id, children }: { id: string; children: ReactNo
 /** The hints on the questions about pregnancy and a new baby, which the benefits checks read. */
 const PREGNANT_HINT = 'For Medicaid, CHIP and WIC, which count one expected baby.';
 const BREASTFEEDING_HINT = 'For WIC, up to the baby\'s first birthday.';
-const POSTPARTUM_HINT = 'For WIC. Infants and children under 5 count by their age.';
+const POSTPARTUM_HINT = 'For Medicaid, CHIP and WIC. Infants and children under 5 count by their age.';
 
 /** The tag on a question this site adds for the benefits checks. Form 13614-C does not ask it. */
 export function SiteQuestion() {

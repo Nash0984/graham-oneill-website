@@ -8,7 +8,7 @@ import { SAMPLE_FAMILY } from './sample-family.js';
 
 /** The day the SNAP and Medicaid rules are read on: the month the sample family files. */
 export const BENEFIT_RULES_DAY = SAMPLE_FAMILY.screeningRulesOn;
-/** A child under this age, or a student of this age, makes the adults raising them caretakers (42 CFR 435.4). */
+/** A child under this age is under the parental control of the adults raising them, for the SNAP household (7 CFR 273.1). */
 export const DEPENDENT_CHILD_UNDER_AGE = 18;
 export const CHILD_RELATIONSHIPS = new Set(['child', 'descendant', 'sibling', 'sibling_descendant']);
 
@@ -19,7 +19,7 @@ const value = (id, facts) => RULE_BOOK.value(id, facts, BENEFIT_RULES_DAY);
 /** Each person in the household, the filer and a spouse first, with what the program rules need to know. */
 export function membersOf(input, evaluation) {
   const married = input.maritalStatus === 'married';
-  // Breastfeeding and a pregnancy that ended in the last 6 months are asked for WIC only.
+  // Breastfeeding is asked for WIC; a pregnancy that ended in the last 6 months for WIC, Medicaid and CHIP.
   const afterBirth = (who) => ({ breastfeeding: Boolean(who.breastfeeding), postpartum: Boolean(who.postpartum) });
   const members = [{ key: 'filer', label: 'The filer', age: input.taxpayer.age, relation: 'self', livesHere: true, student: false,
     pregnant: Boolean(input.taxpayer.pregnant), ...afterBirth(input.taxpayer), claimedByFiler: false, buysFood: true, citizenOrResident: true }];
