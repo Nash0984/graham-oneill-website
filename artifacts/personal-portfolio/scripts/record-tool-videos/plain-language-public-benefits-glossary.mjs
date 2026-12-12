@@ -42,7 +42,7 @@ export const video = {
     await r.show(noticeLabel);
     await r.say('The draft notice goes in here', noticeLabel);
     await r.pause(1500);
-    await r.click(page.getByRole('button', { name: 'sample notice' }));
+    await r.click(page.getByRole('button', { name: 'notice written for practice' }));
     await r.pause(2500);
     const swaps = page.getByRole('button', { name: /^Make \d+ plain word swaps?$/u });
     if (!(await swaps.isEnabled())) throw new Error('The sample notice has no plain word swaps to show.');
