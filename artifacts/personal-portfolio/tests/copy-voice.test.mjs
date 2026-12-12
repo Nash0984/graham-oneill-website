@@ -194,7 +194,9 @@ test('Tools lists the Tax and Benefits Policy Navigator at its public address an
   // Dec 6, 2026: renamed again, to the Tax and Benefits Policy Navigator. Its hosted address keeps the older name.
   // Dec 12, 2026: Graham moved its hosting from Render to Vercel.
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
-  assert.match(tools, /const POLICY_NAVIGATOR = 'https:\/\/tax-benefits-policy-system\.vercel\.app';/);
+  const links = readFileSync(new URL('../src/data/tool-links.ts', import.meta.url), 'utf8');
+  assert.match(links, /policyNavigator: 'https:\/\/tax-benefits-policy-system\.vercel\.app',/);
+  assert.match(tools, /linkId: 'policyNavigator',/);
   assert.match(tools, /name: 'Tax and Benefits Policy Navigator',/);
   assert.match(tools, /action: 'Open the policy navigator',/);
   assert.match(tools, /testId: 'link-tool-policy-navigator-run'/);
@@ -222,7 +224,10 @@ test('Tools lists partner change reporting at its public address and names no JA
   // Dec 8, 2026: the link moved to the app's own address on appliedpolicysystems.com (commit 00904d5).
   // The repository is private, so Tools links the running app and never the repo.
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
-  assert.match(tools, /const PARTNER_REPORTING = 'https:\/\/cpvp\.appliedpolicysystems\.com';/);
+  // Dec 12, 2026: tool addresses are build settings (src/data/tool-links.ts), not constants in the page.
+  const links = readFileSync(new URL('../src/data/tool-links.ts', import.meta.url), 'utf8');
+  assert.match(links, /partnerReporting: 'https:\/\/cpvp\.appliedpolicysystems\.com',/);
+  assert.match(tools, /linkId: 'partnerReporting',/);
   assert.match(tools, /name: 'Partner change reporting',/);
   assert.match(tools, /testId: 'link-tool-partner-change-reporting-run'/);
   assert.match(tools, /The staff screens need an account/);
@@ -240,7 +245,8 @@ test('Tools lists partner change reporting at its public address and names no JA
   assert.equal(ownSiteRows.length, 2, 'Navigator and the quality control system keep the free host line');
   // The partner app's old Vercel copy is retired; the only vercel.app address left is the Navigator's.
   assert.doesNotMatch(tools, /github\.com\/Nash0984\/partner-change-reporting|partner-change-reporting[\w-]*\.vercel\.app/);
-  assert.deepEqual(tools.match(/https:\/\/[\w.-]+\.vercel\.app/g), ['https://tax-benefits-policy-system.vercel.app']);
+  assert.deepEqual(links.match(/https:\/\/[\w.-]+\.vercel\.app/g), ['https://tax-benefits-policy-system.vercel.app']);
+  assert.doesNotMatch(tools, /https:\/\/[\w.-]+\.(vercel\.app|onrender\.com|appliedpolicysystems\.com)/);
   assert.doesNotMatch(tools, /\bJAWN\b|\btenant\b/i);
   const blueprint = readFileSync(new URL('../src/pages/notes/where-ai-touches-a-benefits-case.tsx', import.meta.url), 'utf8');
   assert.match(blueprint, /<li>Report changes and renew: partner change reporting<\/li>/);
@@ -276,14 +282,17 @@ test('Tools states the limits of the screening and immigration rows from their r
 
 test('Tools links QC Platform and describes example records and authorized sign-in', () => {
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
-  assert.match(tools, /const QC_PLATFORM = 'https:\/\/qc\.appliedpolicysystems\.com';/);
+  // Dec 12, 2026: its Render service is suspended, so it has no default address until it is served again.
+  const links = readFileSync(new URL('../src/data/tool-links.ts', import.meta.url), 'utf8');
+  assert.match(links, /qcPlatform: '',/);
+  assert.match(tools, /linkId: 'qcPlatform',/);
   assert.match(tools, /testId: 'link-tool-qc-platform-run'/);
   // Dec 11, 2026: the row shows the apsllccode name. "QC" is an acronym the naming guidance avoids; ids,
   // addresses, test ids and video files keep their QC names.
   assert.match(tools, /name: 'Benefits quality control system',/);
   assert.doesNotMatch(tools, /name: 'QC Platform'/);
   assert.match(tools, /id: 'tool-qc-review',/);
-  assert.match(tools, /actual QC Platform with demonstration records/);
+  assert.match(tools, /actual QC Platform, loaded with practice cases/);
   assert.match(tools, /Staff access requires an authorized\s+account/);
   assert.match(tools, /first load after a quiet spell may take a minute/);
   assert.doesNotMatch(tools, /Sign in as a QC reviewer|Example State/);

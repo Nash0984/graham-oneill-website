@@ -497,6 +497,22 @@ export default function MedicalExemptionFormChecker() {
         <BackLink to={START} onBack={() => { goBack(START); }} />
         <h1 ref={headingRef} tabIndex={-1}>{NEED_FORM.title}</h1>
         <p className="checker-intro">{NEED_FORM.intro}</p>
+        {/* The answer comes first and updates as boxes are ticked, so it is never below a long list. */}
+        <div className="need-result" role="status" aria-live="polite" data-testid="need-result">
+          <p>{matches.length > 0 ? NEED_FORM.some : NEED_FORM.none}</p>
+          {matches.length > 0 ? (
+            <ul>
+              {matches.map((item) => (
+                <li key={item.id}>
+                  {item.note} (
+                  {item.cites.map((cite, index) => <span key={cite.detail + cite.source}>{index > 0 ? ', ' : ''}<SourceLink source={needCitation(cite)} /></span>)}
+                  )
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <p>{NEED_FORM.ask}</p>
+        </div>
         <fieldset className="usa-fieldset need-list">
           <legend className="sr-only">Ways to skip a medical form</legend>
           {NEED_FORM.items.map((item) => (
@@ -513,21 +529,6 @@ export default function MedicalExemptionFormChecker() {
             </div>
           ))}
         </fieldset>
-        <div className="need-result" role="status" aria-live="polite" data-testid="need-result">
-          <p>{matches.length > 0 ? NEED_FORM.some : NEED_FORM.none}</p>
-          {matches.length > 0 ? (
-            <ul>
-              {matches.map((item) => (
-                <li key={item.id}>
-                  {item.note} (
-                  {item.cites.map((cite, index) => <span key={cite.detail + cite.source}>{index > 0 ? ', ' : ''}<SourceLink source={needCitation(cite)} /></span>)}
-                  )
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          <p>{NEED_FORM.ask}</p>
-        </div>
         <p className="checker-actions no-print">
           <a className="usa-button checker-primary" href={stepHref(PROGRAM_STEP)}>Check a form</a>
           <a href={stepHref(LETTER_STEP)}>Make a short letter</a>
@@ -694,7 +695,7 @@ export default function MedicalExemptionFormChecker() {
         <header className="page-head">
           <p className="eyebrow"><Link href="/tools">Tools</Link></p>
           <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
-          <p className="lede">See the least the federal work rules for the Supplemental Nutrition Assistance Program (SNAP) and Medicaid ask for a medical exemption, and check a form against it one part at a time.</p>
+          <p className="lede">See the least the federal work rules for the Supplemental Nutrition Assistance Program (SNAP) and Medicaid ask for a medical exemption, and check a form against it one part at a time. Your State or county runs the program and may ask for more.</p>
         </header>
         <p className="checker-start-actions">
           <a className="usa-button checker-primary" href={stepHref(PROGRAM_STEP)} data-testid="button-start">Check a form</a>
@@ -775,7 +776,7 @@ export default function MedicalExemptionFormChecker() {
               aside on October 29, 2026 (<SourceLink source={{ label: `${SOURCES.frailRuling.label}, Doc. 147`, url: SOURCES.frailRuling.url }} />). The rule says a State keeps a list
               of conditions and a way to ask when one is missing.
             </li>
-            <li>The rules were read on their official pages on {longDate(CHECKED_ON)}. They cover the federal rules only. A State or agency can have its own rules on top of them.</li>
+            <li>The rules were read on their official pages on {longDate(CHECKED_ON)}. They are the federal rules, the least any form can ask for. States and some counties run SNAP and Medicaid. They can ask for more. Check with the agency that gave you the form.</li>
             <li>
               A 2025 federal law changed the exceptions to SNAP's 3-month time limit. People whose health keeps them from
               working are still on the list. Homeless people, veterans and former foster youth are not (<SourceLink source={SOURCES.timeLimit} />).

@@ -350,8 +350,9 @@ p, li { max-width: var(--measure); }
 @media (max-width: 40em) {
   .tool-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .tool-table tr { display: block; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
-  .tool-table td { display: block; border: 0; padding: .2rem 0; }
-  .tool-table td::before { content: attr(data-label) ": "; font-weight: 700; }
+  .tool-table td, .tool-table tbody th { display: block; border: 0; padding: .2rem 0; }
+  /* The label is for sighted readers only: screen readers already hear the column header, so the alternative text is empty. */
+  .tool-table td::before, .tool-table tbody th[data-label]::before { content: attr(data-label) ": "; content: attr(data-label) ": " / ""; font-weight: 700; }
 }
 /* Disclosures follow the GOV.UK details pattern: a link-colored summary, and the opened text set in from a grey rule. */
 .tool-trace, .tool-about details { margin: 1.25rem 0; }
@@ -433,10 +434,13 @@ p, li { max-width: var(--measure); }
 /* A source link is its own tap target, at least 24 by 24 CSS pixels (WCAG 2.2, 2.5.8). */
 .screen-cite a, .tool-facts dd a { display: inline-block; min-height: 24px; line-height: 24px; }
 .screen-cite a { font-weight: 700; }
-.screen-rule { display: block; margin-top: .25rem; font-size: var(--text-sm); color: var(--muted); overflow-wrap: anywhere; }
+.screen-rule-details { margin: .25rem 0 1rem; font-size: var(--text-sm); color: var(--muted); }
+.screen-rule-details > summary { cursor: pointer; color: var(--link); text-decoration: underline; text-underline-offset: .15em; min-height: 24px; }
+.screen-rule-details ul { margin: .5rem 0 0; padding-left: 1.25rem; }
+.screen-rule-details code { overflow-wrap: anywhere; }
 .screen-step > .tool-trace { max-width: 44rem; }
 .tool-table td[data-label="Amount"] { white-space: nowrap; font-variant-numeric: tabular-nums; }
-@media (min-width: 40em) { .tool-table td[data-label="Line"] { width: 32%; } .tool-table td[data-label="Amount"] { width: 7rem; text-align: right; padding-right: 1rem; } }
+@media (min-width: 40em) { .tool-table [data-label="Line"] { width: 32%; font-weight: 400; } .tool-table td[data-label="Amount"] { width: 7rem; text-align: right; padding-right: 1rem; } }
 .screen-field-error { color: var(--accent); font-weight: 700; }
 .screen-dollar input[aria-invalid="true"] { border: 2px solid var(--accent); }
 

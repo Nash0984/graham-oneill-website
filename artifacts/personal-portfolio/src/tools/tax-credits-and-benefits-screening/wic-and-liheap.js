@@ -9,9 +9,7 @@
 // with this file; the poverty guidelines sit in medicaid-and-chip-rules.json. Both programs count gross income from
 // every source. The intake asks only W-2 wages and, in Part III, whether anyone in the household had other income, so
 // an answer that wages alone would pass is "can't tell" when someone did. tests/tools-wic-and-liheap.test.mjs checks it.
-import RULES from '../benefit-and-tax-rules/rules.json' with { type: 'json' };
-import MEDICAID_AND_CHIP_RULES from '../benefit-and-tax-rules/medicaid-and-chip-rules.json' with { type: 'json' };
-import WIC_AND_LIHEAP_RULES from '../benefit-and-tax-rules/wic-and-liheap-rules.json' with { type: 'json' };
+import { RULES, MEDICAID_AND_CHIP_RULES, WIC_AND_LIHEAP_RULES } from '../benefit-and-tax-rules/rule-files.js';
 import { RuleBook } from '../benefit-and-tax-rules/rule-book.js';
 import { BENEFIT_RULES_DAY, homeOf } from './households-by-program.js';
 import { JURISDICTIONS } from './jurisdictions.js';

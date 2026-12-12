@@ -26,7 +26,7 @@ export default function CrossEnrollmentSummary({ roster, who, jurisdiction, coun
   otherIncome: boolean;
   /** The checks the signed consent to use allows, or null when none is in effect. */
   uses: Record<string, boolean> | null;
-  snap: { likely: boolean; benefitCents: number; otherIncome: boolean; expeditedDays: number | null; memberKeys: string[] };
+  snap: { likely: boolean; benefitCents: number; otherIncome: boolean; expeditedDays: number | null; memberKeys: string[]; noncitizen?: boolean };
   /** The agency a signed consent to disclose names, or null when there is no referral. */
   referralAgency: string | null;
   onChangeConsents: () => void;

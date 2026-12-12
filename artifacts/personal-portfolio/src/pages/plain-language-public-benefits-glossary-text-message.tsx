@@ -57,7 +57,7 @@ export default function TextMessageChecker() {
           <label className="usa-label" htmlFor={textId}>Text message</label>
           <span className="usa-hint glossary-hint" id={`${textId}-hint`}>
             Paste a draft text, or try a{' '}
-            <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(TEXT_SAMPLES.reminder); }} data-testid="button-sample-reminder">sample reminder</button>
+            <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(TEXT_SAMPLES.reminder); }} data-testid="button-sample-reminder">reminder written for practice</button>
             {' '}or a{' '}
             <span className="glossary-nowrap">
               <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(TEXT_SAMPLES.risky); }} data-testid="button-sample-risky">text that looks like a scam</button>.
@@ -89,7 +89,7 @@ export default function TextMessageChecker() {
 
       <section className="glossary-checker-result" aria-labelledby="glossary-text-result-title" data-testid="section-text-result">
         <h2 id="glossary-text-result-title">Result</h2>
-        {report.empty && <p className="usa-hint glossary-hint">Paste a text message or load a sample to check it.</p>}
+        {report.empty && <p className="usa-hint glossary-hint">Paste a text message, or load a practice text, to check it.</p>}
         {!report.empty && (
           <>
             <div className={`usa-alert usa-alert--slim usa-alert--${ALERT_KIND[result.tone] ?? 'info'} glossary-verdict is-${result.tone}`}>

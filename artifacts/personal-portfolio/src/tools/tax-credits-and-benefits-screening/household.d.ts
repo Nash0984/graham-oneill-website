@@ -69,6 +69,8 @@ export interface HouseholdEvaluation {
   otherDependents: number;
   householdChildren: number;
   earnedCreditOpen: boolean;
+  /** Why the Earned Income Tax Credit is closed or smaller, with its statute, or an empty string when nothing is unusual. */
+  earnedCreditReason: string;
   childCreditOpen: boolean;
   notes: string[];
 }

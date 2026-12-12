@@ -9,14 +9,15 @@ import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY, SAMPLE_HOUSEHOLD } from '@/t
 import type { FilingStatus, Household, NewYorkArea, UtilityKind } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
 import { NEW_YORK, isUtilityKind, newYorkAreaWords, utilityKindWords } from '@/tools/tax-credits-and-benefits-screening/snap-answers.js';
 import {
-  BLANK_HOUSEHOLD, HouseholdScreen, SAMPLE_HOUSEHOLD_ANSWERS, SiteQuestion, VolunteerPanel, evaluationFrom, householdInput, householdProblems,
+  BLANK_HOUSEHOLD, HouseholdScreen, asksPregnancy, SAMPLE_HOUSEHOLD_ANSWERS, SITE_QUESTION_WORDS, VolunteerPanel, evaluationFrom, householdInput, householdProblems,
   countyName, householdSummary, inTaxpayerWords, jurisdictionName, relationshipName, restoredHousehold, type HouseholdAnswers,
 } from './tax-credits-and-benefits-screening-household';
 import {
-  BLANK_CONSENTS, ConsentSources, ConsentsScreen, SAMPLE_PIN, USES, agencyFor, consentProblems, longDate, referralInEffect, restoredConsents,
+  BLANK_CONSENTS, ConsentSources, ConsentsScreen, SAMPLE_PARTIES, SAMPLE_PIN, USES, agencyFor, consentProblems, longDate, namesMissing, referralInEffect, restoredConsents,
   referralCovers, sampleConsents, signConsents, todayIso, useInEffect, type Consents, type ReferralField,
 } from './tax-credits-and-benefits-screening-consents';
 import { LIMITS } from './tax-credits-and-benefits-screening-questions.js';
+import { RULES_LOADED } from '@/tools/benefit-and-tax-rules/rule-files.js';
 
 // The results screen carries the tax return, the shared SNAP rules, the copied SNAP rules engine that checks them and the pay chart. It loads in the
 // background once the start screen is up, so the questions open fast and the answer is ready when they end.
@@ -121,17 +122,26 @@ const answersFor = (household: Household, consents: Consents): Answers => ({
 // Dollar signs, commas and spaces a visitor may type: "$1,200" becomes "1200"; letters such as "abc" stay.
 // Try it: https://regex101.com/?regex=%5B%24%2C%5Cs%5D&flags=g&testString=%241%2C200
 const AMOUNT_DECORATION = /[$,\s]/g;
-// One to seven digits and nothing else: "39000" matches; "39000.50", "-5" and "abc" do not.
-// Try it: https://regex101.com/?regex=%5E%5Cd%7B1%2C7%7D%24&flags=gm&testString=39000%0A39000.50%0A-5%0Aabc
-const WHOLE_DOLLARS = /^\d{1,7}$/;
+// The dollars of an amount: one to seven digits and nothing else. "38500" matches; "-5" and "abc" do not.
+// Try it: https://regex101.com/?regex=%5E%5Cd%7B1%2C7%7D%24&flags=gm&testString=38500%0A-5%0Aabc
+const DOLLAR_DIGITS = /^\d{1,7}$/;
+// The cents after the point: one or two digits. "75" and "5" match; "755" does not.
+// Try it: https://regex101.com/?regex=%5E%5Cd%7B1%2C2%7D%24&flags=gm&testString=75%0A5%0A755
+const CENT_DIGITS = /^\d{1,2}$/;
+/** The IRS rounds to whole dollars on the return: under 50 cents is dropped, 50 cents or more goes up a dollar (Form 1040 instructions). */
+const HALF_DOLLAR_CENTS = 50;
 
-/** Whole dollars from $0 to the maximum, as cents, or null. A blank optional field reads as $0. */
+/** An amount from $0 to the maximum, rounded to whole dollars as the return rounds it, as cents, or null. A blank optional field reads as $0. */
 export function readAmount(field: AmountKey, text: string) {
   const { maximumCents, optional } = AMOUNT_FIELDS[field];
   const digits = text.replace(AMOUNT_DECORATION, '');
   if (digits === '' && optional) return 0;
-  const cents = WHOLE_DOLLARS.test(digits) ? Number(digits) * CENTS_PER_DOLLAR : null;
-  return cents !== null && cents <= maximumCents ? cents : null;
+  // Dollars and cents, such as "38500.75": split at the point rather than one longer pattern, so each part is a plain digit check.
+  const [whole, fraction = '', ...rest] = digits.split('.');
+  if (rest.length > 0 || !DOLLAR_DIGITS.test(whole) || (digits.includes('.') && !CENT_DIGITS.test(fraction))) return null;
+  const extraCents = Number(fraction.padEnd(2, '0'));
+  const cents = (Number(whole) + (extraCents >= HALF_DOLLAR_CENTS ? 1 : 0)) * CENTS_PER_DOLLAR;
+  return cents <= maximumCents ? cents : null;
 }
 
 /** Whether Part I names where the household lives, which a referral needs. */
@@ -150,7 +160,7 @@ function problemsOn(question: Question, answers: Answers): Errors {
   if (question === 'consents') Object.assign(errors, consentProblems(answers.consents, canRefer(answers)));
   (FIELDS_ON[question] ?? [])
     .filter((field) => readAmount(field, answers.texts[field]) === null)
-    .forEach((field) => { errors[field] = `Enter whole dollars from $0 to ${money(AMOUNT_FIELDS[field].maximumCents)}.`; });
+    .forEach((field) => { errors[field] = `Enter an amount from $0 to ${money(AMOUNT_FIELDS[field].maximumCents)}, in dollars and cents, such as 38500.75.`; });
   if (question === 'income' && answers.otherIncome === null) errors.otherIncome = 'Select whether anyone in the household had income other than wages.';
   if (question === 'income' && answers.disabilityBenefits === null) errors.disabilityBenefits = 'Select whether anyone in the household gets disability benefits.';
   if (question === 'income' && answers.destituteFarmworker === null) errors.destituteFarmworker = 'Select whether the household is a destitute migrant or seasonal farmworker household.';
@@ -207,13 +217,14 @@ function referralFieldsFrom(answers: Answers): ReferralField[] {
   const pregnant = (yes: boolean | undefined) => (yes ? ', pregnant' : '');
   const amount = (field: AmountKey) => money(readAmount(field, answers.texts[field]) ?? 0);
   return [
+    { field: 'Taxpayer name', value: answers.consents.parties.taxpayer.trim() || 'Not filled in yet' },
     { field: 'State where the household lives', value: jurisdictionName(household.jurisdiction) ?? '' },
     ...(countyName(household) ? [{ field: 'County', value: countyName(household) ?? '' }] : []),
     { field: 'Taxpayer', value: `Age ${household.filerAge}${pregnant(household.filerPregnant)}` },
     ...(household.maritalStatus === 'married' ? [{ field: 'Spouse', value: `Age ${household.spouseAge}${pregnant(household.spousePregnant)}` }] : []),
     ...household.people.map((person, index) => ({
       field: `Person ${index + 1}`,
-      value: `${relationshipName(person.relationship)}, age ${person.age}, ${person.monthsInHome} months in the home${pregnant(person.pregnant)}${person.buysFoodTogether === false ? ', buys food apart' : ''}`,
+      value: `${relationshipName(person.relationship)}, age ${person.age}, ${person.monthsInHome} months in the home${pregnant(asksPregnancy(person) && person.pregnant)}${person.buysFoodTogether === false ? ', buys food apart' : ''}`,
     })),
     { field: 'Filing status', value: answers.filingStatus ? FILING_NAMES[answers.filingStatus] : '' },
     { field: `W-2 wages for ${TAX_YEAR}`, value: amount('wagesCents') },
@@ -289,12 +300,17 @@ function save(state: Saved) {
   }
 }
 
-/** A "Why?" tip: a short link-styled summary beside the thing it explains, closed until the visitor opens it. */
+/**
+ * A "Why?" tip: a short link-styled summary beside the thing it explains, closed until the visitor opens it. The panel
+ * carries the hidden attribute while closed, so a screen reader's reading order never reaches its tables before the
+ * visitor opens it.
+ */
 export function Tip({ summary, children, onOpen, testId }: { summary: string; children: ReactNode; onOpen?: () => void; testId?: string }) {
+  const [open, setOpen] = useState(false);
   return (
-    <details className="screener-tip" data-testid={testId} onToggle={(event) => { if (event.currentTarget.open) onOpen?.(); }}>
+    <details className="screener-tip" data-testid={testId} onToggle={(event) => { setOpen(event.currentTarget.open); if (event.currentTarget.open) onOpen?.(); }}>
       <summary>{summary}</summary>
-      <div className="screener-tip-panel">{children}</div>
+      <div className="screener-tip-panel" hidden={!open}>{children}</div>
     </details>
   );
 }
@@ -419,16 +435,15 @@ export function MoneyField({ id, field, text, error, onChange }: { id: string; f
   const { label, hint, testId, siteQuestion } = AMOUNT_FIELDS[field];
   return (
     <div className={`screener-field${error ? ' screener-group-error' : ''}`}>
-      {siteQuestion && <SiteQuestion />}
       <label className="usa-label screener-label" htmlFor={id}>{label}</label>
-      <p id={`${id}-hint`} className="usa-hint screener-hint">{hint}</p>
+      <p id={`${id}-hint`} className="usa-hint screener-hint">{hint}{siteQuestion ? ` ${SITE_QUESTION_WORDS}` : ''}</p>
       <FieldError id={`${id}-error`} message={error} />
       <div className="screener-money">
         <span aria-hidden="true">$</span>
         <input
           className="usa-input"
           id={id}
-          inputMode="numeric"
+          inputMode="decimal"
           autoComplete="off"
           spellCheck={false}
           aria-describedby={error ? `${id}-hint ${id}-error` : `${id}-hint`}
@@ -456,10 +471,9 @@ export function YesNoQuestion({ id, legend, hint, value, error, onChange, testId
   const described = [`${id}-hint`, error ? `${id}-error` : ''].filter(Boolean).join(' ');
   return (
     <div className={`screener-field screener-other-income${error ? ' screener-group-error' : ''}`}>
-      <SiteQuestion />
       <fieldset className="usa-fieldset" aria-describedby={described}>
         <legend className="usa-legend screener-label">{legend}</legend>
-        <p id={`${id}-hint`} className="usa-hint screener-hint">{hint}</p>
+        <p id={`${id}-hint`} className="usa-hint screener-hint">{hint} {SITE_QUESTION_WORDS}</p>
         <FieldError id={`${id}-error`} message={error} />
         <div className="screener-radios">
           {([true, false] as const).map((option) => {
@@ -665,20 +679,36 @@ export default function TaxCreditsAndBenefitsScreening() {
   const where = jurisdictionName(answers.household.jurisdiction);
   const referralFields = referralFieldsFrom(answers);
 
+  // Neither the rules API nor the bundled copy loaded: say so before the first question, and run nothing.
+  if (!RULES_LOADED) {
+    return (
+      <div className="tool-page screener uswds-tool">
+        <ToolBar name={TOOL_NAME} links={[]} />
+        <div className="usa-alert usa-alert--error" role="alert">
+          <div className="usa-alert__body">
+            <h1 className="usa-alert__heading">The rules could not load</h1>
+            <p className="usa-alert__text">The tax and benefit rules this screening runs did not load, so it cannot start. Nothing you typed was sent anywhere. Reload the page in a minute to try again.</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="tool-page screener uswds-tool">
       <ToolBar name={TOOL_NAME} links={[]} />
 
-      <div id="screener" key={screen} className={`screener-screen${moved ? ' screener-screen-moved' : ''}`}>
+      <div id="screener" key={screen} className={`screener-screen${question ? ' screener-screen-intake' : ''}${moved ? ' screener-screen-moved' : ''}`}>
         {screen === 'start' && (
           <StartScreen
             headingRef={headingRef}
             onStart={() => { go({ screen: 'household', change: false }); }}
-            onSample={(withConsents) => { showSample(sample.wagesCents, withConsents ? sampleConsents(today, coversOf(answersFor(sample, BLANK_CONSENTS))) : BLANK_CONSENTS); }}
+            onSample={(withConsents) => { showSample(sample.wagesCents, withConsents ? sampleConsents(today, coversOf(answersFor(sample, { ...BLANK_CONSENTS, parties: SAMPLE_PARTIES }))) : BLANK_CONSENTS); }}
           />
         )}
 
         {question && (
+          <div className="screener-intake">
           <div className="screener-step">
             {backTo && (
               <a
@@ -736,7 +766,7 @@ export default function TaxCreditsAndBenefitsScreening() {
                 <div className="screener-group">
                   <fieldset className="usa-fieldset">
                     <legend className="usa-legend"><QuestionHeading headingRef={headingRef}>{question.title}</QuestionHeading></legend>
-                    <p className="usa-hint screener-hint">{question.id === 'income' ? `Whole dollars for all of ${TAX_YEAR}.` : 'Whole dollars a month, and the cash and bank accounts the household has today.'}</p>
+                    <p className="usa-hint screener-hint">{question.id === 'income' ? `Amounts for all of ${TAX_YEAR}. Cents round to whole dollars, as on the return.` : 'Amounts a month, and the cash and bank accounts the household has today. Cents round to whole dollars.'}</p>
                     {(question.id === 'income' ? FIELDS_ON.income ?? [] : ['childCareCents', 'rentCents'] as AmountKey[]).map((field) => (
                       <MoneyField key={field} id={fieldId(field)} field={field} text={answers.texts[field]} error={errors[field]} onChange={(text) => { setText(field, text); }} />
                     ))}
@@ -807,6 +837,8 @@ export default function TaxCreditsAndBenefitsScreening() {
               >{question.id === 'review' ? 'See the results' : 'Continue'}</button>
             </form>
           </div>
+          <VisitSummary answers={answers} />
+          </div>
         )}
 
         {screen === 'results' && results && (
@@ -825,6 +857,7 @@ export default function TaxCreditsAndBenefitsScreening() {
               staleConsents={{
                 use: answers.consents.use.signedOn !== '' && useInEffect(answers.consents) === null,
                 disclose: answers.consents.disclose.signedOn !== '' && referralInEffect(answers.consents, where !== null, coversOf(answers)) === null,
+                namesMissing: namesMissing(answers.consents),
               }}
               agency={where === null ? null : agencyFor(where)}
               referralFields={referralFields}
@@ -846,7 +879,7 @@ export default function TaxCreditsAndBenefitsScreening() {
               { term: 'Rules', detail: `Federal tax year ${TAX_YEAR}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}, with each jurisdiction's standard utility allowance where the shared rules hold it, and the 7-day expedited service tests. Medicaid and CHIP income limits for the 50 States and DC, with the 2026 poverty guidelines. WIC and school meals income guidelines for July 2026 to June 2027, and Summer EBT for summer 2027 with the summer 2026 amount. Federal LIHEAP limits for fiscal year 2027. Pennsylvania's TANF limits by county. State earned income credits for tax year 2026 in the 26 jurisdictions the shared rules hold.` },
               { term: 'Covers', detail: 'W-2 wages up to $100,000, the taxpayer, a spouse and up to 5 other people' },
               { term: 'Consents', detail: 'A consent to use for each benefits check and a consent to disclose for a referral, each signed with a PIN the taxpayer types' },
-              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, the amount of income other than wages, State income taxes other than the earned income credit, SNAP utility allowances the shared rules do not hold yet, SNAP resource limits, Medicaid for people 65 or older, the WIC nutrition risk check, LIHEAP limits a jurisdiction sets below the federal maximum, whether a State takes part in Summer EBT, TANF outside Pennsylvania, and TANF resources and time limits' },
+              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, the amount of income other than wages, State income taxes other than the earned income credit, SNAP utility allowances the shared rules do not hold yet, SNAP resource limits, a SNAP member\'s immigration status, Medicaid for people 65 or older, the WIC nutrition risk check, LIHEAP limits a jurisdiction sets below the federal maximum, whether a State takes part in Summer EBT, TANF outside Pennsylvania, and TANF resources and time limits' },
               { term: 'Your entries', detail: 'Stay in this browser tab. Nothing is sent, and no referral leaves the page.' },
             ]}
           />
@@ -865,13 +898,15 @@ export default function TaxCreditsAndBenefitsScreening() {
           <ul>
             <li>The return follows Rev. Proc. 2025-32 and the Form 1040 tables for tax year {TAX_YEAR}. Each line links to its source under "How is this worked out?"</li>
             <li>The consent forms copy the mandatory statements in <a href="https://www.irs.gov/pub/irs-drop/rp-13-14.pdf">Rev. Proc. 2013-14</a> word for word.</li>
-            <li>Each SNAP line comes from the shared rules, with its rule and version: the medical deduction for a member 60 or older or with disability benefits, the jurisdiction's standard utility allowance, and the three tests for SNAP within 7 days. The same screen also runs the calculation code of my SNAP quality control review platform, copied without changes, as a second check, and the page says whether the two agree.</li>
+            <li>Each figure names its rule in plain words and links the law behind it. The shared rule ids and the day each version took effect sit under "Rule details" for a reviewer; a version stored with a stand-in start day shows none.</li>
+            <li>Each SNAP line comes from the shared rules: the medical deduction for a member 60 or older or with disability benefits, the jurisdiction's standard utility allowance, and the three tests for SNAP within 7 days. The same screen also runs the calculation code of my SNAP quality control review platform, copied without changes, as a second check, and the page says whether the two agree.</li>
             <li>Who is in each SNAP and Medicaid household, each Medicaid and CHIP income test, each WIC group and income test, the federal LIHEAP limits, each child's school meals and Summer EBT result, Pennsylvania's TANF tests and grant, and the State earned income credit come from the shared rules, run by the rules repository's own engine, with the law behind each one.</li>
             <li>Where the intake does not know a fact a rule reads, such as income other than wages or whether a child is of compulsory school age, the screen runs the rule both ways and says "can't tell" when the answers differ.</li>
+            <li>A household member with only an ITIN, or a Social Security number not valid for work, may be an ineligible non-citizen. SNAP then leaves that member out and counts part of their income (7 CFR 273.4 and 273.11(c)), which the shared rules do not hold in a form the screen can run, so the SNAP check says "can't tell". On a joint return the same number closes the Earned Income Tax Credit, and the results say why (26 U.S.C. 32(c)(1)(E) and 32(m)).</li>
             <li>The results put every program side by side and name where one result opens another, with the law. Each link holds once the family gets the first program: with SNAP, a child gets free school meals with no application (42 U.S.C. 1758(b)(4)); with SNAP or a school meals certification, a child is enrolled in Summer EBT (7 CFR 292.2); SNAP or Medicaid meets WIC's income test (7 CFR 246.7(d)(2)(vi)); and SNAP meets the federal LIHEAP limits (42 U.S.C. 8624(b)(2)(A)).</li>
             <li>A program counts another program's result only when the taxpayer consented to that check too.</li>
             <li>Tests check the page's figures against answers worked by hand for 11 households.</li>
-            <li>The family is fictional. Nothing you type is sent. It stays in this browser tab until the tab is closed.</li>
+            <li>The filled-in intake describes no real family. Nothing you type is sent. It stays in this browser tab until the tab is closed.</li>
           </ul>
         </ToolAbout>
       )}
@@ -926,14 +961,14 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         <button type="button" className="usa-button screener-primary" onClick={onStart}>Start the intake</button>
       </p>
       <div className="screener-sample">
-        <h2 className="screener-start-title">Or use the sample family</h2>
+        <h2 className="screener-start-title">Or open a filled-in intake</h2>
         <p>A single parent in Philadelphia County, Pennsylvania, with two children, ages 4 and 7, and $22,200 in wages. The 7-year-old goes to a school that serves school meals.</p>
         <div className="usa-checkbox screener-check">
           <input className="usa-checkbox__input" type="checkbox" id={consentsId} checked={withConsents} onChange={(event) => { setWithConsents(event.target.checked); }} data-testid="check-sample-consents" />
-          <label className="usa-checkbox__label" htmlFor={consentsId}>Sign both consents for the sample family too</label>
+          <label className="usa-checkbox__label" htmlFor={consentsId}>Sign both consents in the filled-in intake too</label>
           <p className="usa-hint screener-hint">Signed with the PIN {SAMPLE_PIN}. At a real visit the taxpayer types their own.</p>
         </div>
-        <button type="button" className="usa-button usa-button--outline screener-secondary" onClick={() => { onSample(withConsents); }} data-testid="button-wages-2220000">Use the sample family</button>
+        <button type="button" className="usa-button usa-button--outline screener-secondary" onClick={() => { onSample(withConsents); }} data-testid="button-wages-2220000">Open the filled-in intake</button>
       </div>
       <section className="screener-others" aria-labelledby="screener-others-title">
         <h2 id="screener-others-title" className="screener-start-title">How it differs from my other tools</h2>
@@ -952,6 +987,33 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         Built from the same-visit tax and benefits help I trained staff to give at Campaign for Working Families.
       </p>
     </div>
+  );
+}
+
+/**
+ * The visit so far, beside the questions on wide screens: where the household lives, who is on the intake, the filing
+ * status, wages and the consents, each as answered so far. It is a reading aid; the quality review is where answers change.
+ */
+function VisitSummary({ answers }: { answers: Answers }) {
+  const { household } = answers;
+  const people = household.maritalStatus === null ? null : 1 + (household.maritalStatus === 'married' ? 1 : 0) + household.people.length;
+  const wages = readAmount('wagesCents', answers.texts.wagesCents);
+  const use = useInEffect(answers.consents);
+  const rows = [
+    { key: 'Lives in', value: jurisdictionName(household.jurisdiction) ?? 'Not given yet' },
+    { key: 'People on the intake', value: people === null ? 'Not answered yet' : String(people) },
+    { key: 'Filing status', value: answers.filingStatus ? FILING_NAMES[answers.filingStatus] : 'Not chosen yet' },
+    { key: `W-2 wages for ${TAX_YEAR}`, value: answers.texts.wagesCents.trim() && wages !== null ? money(wages) : 'Not entered yet' },
+    { key: 'Benefits checks', value: use ? `${USES.filter((entry) => use.uses[entry.id]).length} signed for` : 'No consent signed yet' },
+  ];
+  return (
+    <aside className="screener-aside" aria-labelledby="screener-aside-title" data-testid="visit-summary">
+      <h2 id="screener-aside-title" className="screener-aside-title">This visit so far</h2>
+      <dl className="screener-aside-rows">
+        {rows.map((row) => <div key={row.key}><dt>{row.key}</dt><dd>{row.value}</dd></div>)}
+      </dl>
+      <p className="screener-aside-note">Answers stay in this browser tab. Nothing typed here is sent.</p>
+    </aside>
   );
 }
 
@@ -980,8 +1042,8 @@ function QualityReview({ headingRef, answers, onChange }: { headingRef: RefObjec
     ...(answers.household.jurisdiction === NEW_YORK && answers.newYorkArea ? [{ key: 'Where in New York', value: newYorkAreaWords(answers.newYorkArea), screen: 'expenses' as Question }] : []),
     ...(answers.texts.utilityCostsCents.trim() === '' ? [] : [{ key: AMOUNT_FIELDS.utilityCostsCents.summary, value: money(readAmount('utilityCostsCents', answers.texts.utilityCostsCents) ?? 0), screen: 'expenses' as Question }]),
     { key: AMOUNT_FIELDS.liquidResourcesCents.summary, value: money(readAmount('liquidResourcesCents', answers.texts.liquidResourcesCents) ?? 0), screen: 'expenses' },
-    { key: 'Consent to use', value: use ? `Signed ${longDate(use.signedOn)} for ${usesSigned}` : answers.consents.use.signedOn ? 'The checked uses changed after signing. The taxpayer signs again before any benefits check' : 'Not signed, so no benefits checks', screen: 'consents' },
-    { key: 'Consent to disclose', value: referral && where ? `Signed ${longDate(referral.signedOn)} for a referral to ${agencyFor(where)}` : answers.consents.disclose.signedOn ? 'The agency or the information in the referral changed after signing. The taxpayer signs again before any referral' : 'Not signed, so no referral', screen: 'consents' },
+    { key: 'Consent to use', value: use ? `Signed ${longDate(use.signedOn)} for ${usesSigned}` : answers.consents.use.signedOn ? (namesMissing(answers.consents) ? 'Signed without the taxpayer\'s or the tax site\'s name. Type them and the taxpayer signs again before any benefits check' : 'The checked uses changed after signing. The taxpayer signs again before any benefits check') : 'Not signed, so no benefits checks', screen: 'consents' },
+    { key: 'Consent to disclose', value: referral && where ? `Signed ${longDate(referral.signedOn)} for a referral to ${agencyFor(where)}` : answers.consents.disclose.signedOn ? (namesMissing(answers.consents) ? 'Signed without the taxpayer\'s or the tax site\'s name. Type them and the taxpayer signs again before any referral' : 'The agency or the information in the referral changed after signing. The taxpayer signs again before any referral') : 'Not signed, so no referral', screen: 'consents' },
   ];
   return (
     <>

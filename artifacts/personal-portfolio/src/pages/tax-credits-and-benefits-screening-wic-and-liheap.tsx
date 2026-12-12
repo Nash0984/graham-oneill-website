@@ -29,12 +29,20 @@ function snapKeysFor(snap: Props['snap']): string[] | null {
 }
 
 /** The line over the WIC answers. */
-function wicLead(inGroup: number, likely: number, cantTell: number) {
+function wicLead(people: { label: string }[], likely: number, cantTell: number) {
+  const inGroup = people.length;
   if (inGroup === 0) return 'No one in the home is pregnant, breastfeeding, up to 6 months after a pregnancy ended, an infant or a child under 5, so no one is in a WIC group.';
-  if (likely === 0 && cantTell === inGroup) return inGroup === 1 ? "The screen can't tell yet for the one person in a WIC group." : `The screen can't tell yet for any of the ${inGroup} people in a WIC group.`;
+  if (inGroup === 1) {
+    // A label with an age in it, such as "Person 1, age 4", takes a closing comma before the verb.
+    const label = inTaxpayerWords(people[0].label);
+    const who = label.includes(',') ? `${label},` : label;
+    if (likely === 1) return `${who} is the only person in the home in a WIC group, and may qualify for WIC.`;
+    return cantTell === 1 ? `${who} is the only person in the home in a WIC group. The screen can't tell yet whether they qualify.` : `${who} is the only person in the home in a WIC group, and is not likely to qualify on income.`;
+  }
+  if (likely === 0 && cantTell === inGroup) return `${inGroup} people in the home are in a WIC group. The screen can't tell yet whether any of them qualify.`;
   if (likely === 0 && cantTell > 0) return `No one in a WIC group is likely to qualify on income, and the screen can't tell yet for ${cantTell} of them.`;
   if (likely === 0) return 'No one in a WIC group is likely to qualify on income.';
-  if (likely === inGroup) return inGroup === 1 ? 'The one person in a WIC group may qualify for WIC.' : `All ${inGroup} people in a WIC group may qualify for WIC.`;
+  if (likely === inGroup) return `All ${inGroup} people in a WIC group may qualify for WIC.`;
   return `${likely} of the ${inGroup} people in a WIC group may qualify for WIC.`;
 }
 
@@ -72,7 +80,7 @@ function WicAnswer({ input, who, jurisdiction, known }: { input: ScreeningIncome
   return (
     <div className="screener-coverage" data-testid="wic">
       <p className="screener-snap-lead" data-testid="text-wic-count">
-        {wicLead(result.people.length, likely, cantTell)}
+        {wicLead(result.people, likely, cantTell)}
       </p>
       {result.people.length > 0 && (
         <ul className="usa-list screener-coverage-list">

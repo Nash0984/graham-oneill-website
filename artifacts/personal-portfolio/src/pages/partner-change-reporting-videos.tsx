@@ -39,7 +39,7 @@ export function PartnerChangeReportingVideos() {
     <section aria-label="Partner change reporting video walkthroughs">
       <Recording id={first[0]} title={first[1]} first />
       <p>
-        Recorded on a test copy of the service with sample records. The first two follow one report: a caseworker
+        Recorded on a test copy of the service, loaded with practice records. The first two follow one report: a caseworker
         approves it and gives the person a code, and the person then decides who may send their information.
       </p>
       <details className="tools-tip">

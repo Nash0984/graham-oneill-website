@@ -98,3 +98,11 @@ test('a consent signed only for checks that cannot run says so, and never says n
   const onlyTanf = crossEnrollment(visit({ jurisdiction: 'OH', county: '', uses: Object.fromEntries(PROGRAMS.map(({ id }) => [id, id === 'tanf'])) }));
   assert.equal(summaryLead(onlyTanf), 'The taxpayer signed a consent to use, but none of those checks can run yet. Each row says why.');
 });
+
+test('a member who may be an ineligible non-citizen: SNAP can\'t tell, and no other program counts SNAP (7 CFR 273.4, 273.11(c))', () => {
+  const summary = crossEnrollment(visit({ snap: { ...snapLikely, noncitizen: true } }));
+  assert.equal(row(summary, 'snap').outcome, 'cant_tell');
+  assert.match(row(summary, 'snap').answer, /may not be an eligible non-citizen/u);
+  assert.equal(summary.links.some((link) => /SNAP/u.test(link.opens ?? '') && link.id === 'schoolMeals'), false);
+  assert.doesNotMatch(row(summary, 'schoolMeals').nextStep, /SNAP records/u);
+});

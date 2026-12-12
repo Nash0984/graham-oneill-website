@@ -379,10 +379,10 @@ function Checker({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
           <label className="usa-label" htmlFor={textId}>Notice or screen text</label>
           <span className="usa-hint glossary-hint">
             Paste a draft, or try a{' '}
-            <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(SAMPLES.notice); }} data-testid="button-sample-notice">sample notice</button>
+            <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(SAMPLES.notice); }} data-testid="button-sample-notice">notice written for practice</button>
             {' '}or a{' '}
             <span className="glossary-nowrap">
-              <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(SAMPLES.screen); }} data-testid="button-sample-screen">sample screen</button>.
+              <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(SAMPLES.screen); }} data-testid="button-sample-screen">screen written for practice</button>.
             </span>
           </span>
           <textarea
@@ -415,7 +415,7 @@ function Checker({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
 
       <section className="glossary-checker-result" aria-labelledby="glossary-result-title" data-testid="section-check-result">
         <h2 id="glossary-result-title">Result</h2>
-        {empty && <p className="usa-hint glossary-hint">Paste text or load a sample to check it.</p>}
+        {empty && <p className="usa-hint glossary-hint">Paste text, or load a practice notice or screen, to check it.</p>}
         {!empty && (
             <>
               <div className={`usa-alert usa-alert--slim usa-alert--${ALERT_KIND[result.tone] ?? 'info'} glossary-verdict is-${result.tone}`}>

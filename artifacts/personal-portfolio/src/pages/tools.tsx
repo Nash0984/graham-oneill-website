@@ -9,11 +9,10 @@ import { toolVideoBase, videoLength } from '@/components/tool-parts';
 import { TOOL_VIDEOS, type ToolVideo } from '@/data/tool-videos';
 import { APS_GUIDE, note, notePath, readingFor, type Reading } from '@/data/notes';
 import { META } from '@/data/site';
+import { TOOL_LINKS, type ToolLinkId } from '@/data/tool-links';
 import './tools.css';
 
-const POLICY_NAVIGATOR = 'https://tax-benefits-policy-system.vercel.app';
-const QC_PLATFORM = 'https://qc.appliedpolicysystems.com';
-const PARTNER_REPORTING = 'https://cpvp.appliedpolicysystems.com';
+// The addresses of tools on their own sites are build settings (src/data/tool-links.ts), not code.
 
 const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
 const OWN_SITE = 'Opens on its own site, on a free host.';
@@ -22,7 +21,10 @@ const OWN_SITE_PARTNER = 'Opens on its own site.';
 type Tool = {
   id: string;
   name: string;
-  href: string;
+  /** A page on this site. A tool on its own address has a `linkId` and no `href`. */
+  href?: string;
+  /** The setting that holds the address of a tool that opens on its own site. */
+  linkId?: ToolLinkId;
   /** True when the tool opens on its own address instead of a page on this site. */
   external?: boolean;
   action: string;
@@ -47,7 +49,7 @@ const TOOLS: Tool[] = [
     action: 'Screen a family',
     testId: 'link-tool-tax-credits-run',
     answers: 'What a family could get back at tax time and who counts for each credit, then, only on the taxpayer\'s signed consent, whether they may get Supplemental Nutrition Assistance Program (SNAP) benefits, Medicaid, the Children\'s Health Insurance Program (CHIP), the Special Supplemental Nutrition Program for Women, Infants, and Children (WIC), help with energy bills from the Low Income Home Energy Assistance Program (LIHEAP), free or reduced price school meals, Summer EBT or cash assistance from Temporary Assistance for Needy Families (TANF, Pennsylvania only for now) where they live. The return adds the State earned income credit where the shared rules hold it. The SNAP part counts the jurisdiction\'s utility allowance where the shared rules hold it, the medical costs of a member 60 or older or with disability benefits, and whether SNAP may come within 7 days.',
-    purpose: 'At a free tax site the intake already holds what a benefits check needs, but federal law lets the site use it only with the taxpayer\'s signed consent. It covers each part of the visit in order: the screener\'s Form 13614-C, the return, a separate consent to use and consent to disclose, and the quality review. It ends with the refund and every program side by side, including where one result opens another, such as free school meals with no application once the family gets SNAP. Each figure shows the rule behind it. The return reads the same shared rules as my other tools and is checked against the IRS tables.',
+    purpose: 'At a free tax site the intake already holds what a benefits check needs, but federal law lets the site use it only with the taxpayer\'s signed consent. It covers each part of the visit in order: the screener\'s Form 13614-C, the return, a separate consent to use and consent to disclose, and the quality review. It ends with the refund and every program side by side, including where one result opens another, such as free school meals with no application once the family gets SNAP. Each figure names its rule in plain words with the law as a link. The return reads the same shared rules as my other tools and is checked against the IRS tables, and the consent forms carry the taxpayer\'s and the tax site\'s names.',
     forWhom: 'Free tax site volunteers and coordinators, and the benefits outreach partners who work beside them',
     where: IN_BROWSER,
     more: <ToolRowVideo video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} name={META.taxCreditsAndBenefitsScreening.title} />,
@@ -92,7 +94,7 @@ const TOOLS: Tool[] = [
     id: 'tool-policy-navigator',
     formerIds: ['tool-policy-system', 'tool-policy-manual'],
     name: 'Tax and Benefits Policy Navigator',
-    href: POLICY_NAVIGATOR,
+    linkId: 'policyNavigator',
     external: true,
     action: 'Open the policy navigator',
     testId: 'link-tool-policy-navigator-run',
@@ -121,7 +123,7 @@ const TOOLS: Tool[] = [
   {
     id: 'tool-partner-change-reporting',
     name: 'Partner change reporting',
-    href: PARTNER_REPORTING,
+    linkId: 'partnerReporting',
     external: true,
     action: 'Open partner change reporting',
     testId: 'link-tool-partner-change-reporting-run',
@@ -148,7 +150,7 @@ const TOOLS: Tool[] = [
   {
     id: 'tool-qc-review',
     name: 'Benefits quality control system',
-    href: QC_PLATFORM,
+    linkId: 'qcPlatform',
     external: true,
     action: 'Open QC Platform',
     testId: 'link-tool-qc-platform-run',
@@ -161,7 +163,7 @@ const TOOLS: Tool[] = [
         <details className="tools-tip">
           <summary>Before you open it</summary>
           <p id="tool-qc-platform-note">
-            This is the actual QC Platform with demonstration records. Staff access requires an authorized
+            This is the actual QC Platform, loaded with practice cases. Staff access requires an authorized
             account. The first load after a quiet spell may take a minute.
           </p>
         </details>
@@ -226,8 +228,13 @@ function ToolRowVideo({ video, name }: { video: ToolVideo; name: string }) {
 const INDEX = TOOLS.map((tool) => ({ id: tool.id, label: tool.name, testId: `link-index-${tool.id}` }));
 
 function ToolLink({ tool, className, testId, children }: { tool: Tool; className?: string; testId?: string; children: ReactNode }) {
-  if (tool.external) return <a className={className} href={tool.href} data-testid={testId}>{children}</a>;
-  return <Link className={className} href={tool.href} data-testid={testId}>{children}</Link>;
+  if (tool.linkId) {
+    const address = TOOL_LINKS[tool.linkId];
+    // No address in the settings: say so in plain words instead of linking to a page that does not load.
+    if (address === '') return <span className="tools-unavailable" data-testid={testId}>Not available right now</span>;
+    return <a className={className} href={address} data-testid={testId}>{children}</a>;
+  }
+  return <Link className={className} href={tool.href ?? '/tools'} data-testid={testId}>{children}</Link>;
 }
 
 export default function Tools() {
