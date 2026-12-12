@@ -979,6 +979,17 @@ test('a signed consent stops counting when the answers it covers change, until t
     await page.getByTestId('check-sample-consents').check();
     await page.getByTestId('button-wages-2220000').click();
     await page.getByTestId('referral').waitFor();
+    // A pregnancy added after signing is a new fact in the referral, so the consent to disclose stops counting.
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=household&change=1`);
+    await page.getByText('The taxpayer is pregnant now', { exact: true }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor();
+    assert.match(await page.locator('.screener-summary').innerText(), /Consent to disclose\s*The agency or the information in the referral changed after signing/);
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=household&change=1`);
+    await page.getByText('The taxpayer is pregnant now', { exact: true }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor();
+    assert.match(await page.locator('.screener-summary').innerText(), /Consent to disclose\s*Signed/);
     // Another jurisdiction names another agency, so the consent to disclose no longer covers the referral.
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=household&change=1`);
     await page.getByLabel('State where the household lives').selectOption('OH');

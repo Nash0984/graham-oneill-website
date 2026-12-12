@@ -63,9 +63,17 @@ export const CONSENT_SOURCES = [
 /** The agency a referral would go to, named by where the household lives. No agency's own name is guessed. */
 export const agencyFor = (place: string) => `the ${place} agency that runs SNAP and Medicaid`;
 
-/** What a consent to disclose covers: the agency it names and the kinds of information the referral carries. A changed
- *  amount keeps the same kinds; a new person or another jurisdiction does not, so the taxpayer signs again. */
-export const referralCovers = (place: string | null, fields: ReferralField[]) => JSON.stringify({ agency: place ? agencyFor(place) : '', fields: fields.map((entry) => entry.field) });
+// A number in a referral value, with any dollar sign, commas and decimals: "$28,000", "34" and "3" match; the comma
+// after "daughter" does not. Try it: https://regex101.com/?regex=%5C%24%3F%5Cd%5B%5Cd%2C.%5D*&flags=g&testString=Son%20or%20daughter%2C%20age%204%2C%2012%20months%20in%20the%20home%0A%2428%2C000
+const NUMBER_IN_VALUE = /\$?\d[\d,.]*/g;
+
+/** What a consent to disclose covers: the agency it names and, for each row, the kinds of information it carries, such
+ *  as a person's relationship or that they are pregnant. A changed amount or age keeps the same kinds; another
+ *  jurisdiction, a different person or a newly shared fact does not, so the taxpayer signs again. */
+export const referralCovers = (place: string | null, fields: ReferralField[]) => JSON.stringify({
+  agency: place ? agencyFor(place) : '',
+  fields: fields.map((entry) => [entry.field, entry.value.replace(NUMBER_IN_VALUE, '#')]),
+});
 
 /** The problems on the consents screen. A blank form is a valid answer: it means the taxpayer said no. */
 export function consentProblems(consents: Consents, canRefer: boolean): ConsentErrors {

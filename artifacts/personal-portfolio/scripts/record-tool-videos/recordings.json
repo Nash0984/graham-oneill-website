@@ -2,7 +2,7 @@
   "note": "Written by pnpm run videos:record. recordedFrom is the commit the video was recorded from.",
   "videos": {
     "tax-credits-and-benefits-screening": {
-      "recordedFrom": "3957ca1d5c6af0163ea688ac05492f7e67e2e46c",
+      "recordedFrom": "d47c439c0db1a8a1dd03c42af155d25ebcb4a2a6",
       "recordedOn": "2026-12-12",
       "files": {
         "artifacts/personal-portfolio/scripts/record-tool-videos/recording.mjs": "9cfa106f3088cf7bee9dabd366ad8402a5a3b1c07463b3416e26f8241ce0c606",
@@ -13,7 +13,7 @@
         "artifacts/personal-portfolio/src/components/tool-parts.tsx": "8f5aa0768fac20405d21786040c0fa738d293b290214b7586eea7713ec98ad60",
         "artifacts/personal-portfolio/src/index.css": "c3861adb21ff1904a81d879c6be58d0baf003c6c4fff66713f82e4b5fec7e461",
         "artifacts/personal-portfolio/src/main.tsx": "e7e03b61f962dc1787ea029d4941424475455366b5a4f079c8fcb4f5df4d076c",
-        "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening-consents.tsx": "a608863d019908146fc6ca42042b4083b8d90055db93bacfba336f82259f4fcd",
+        "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening-consents.tsx": "ba5533fcfc24e264df9f247c81e2a81f281bbc5fb60faaf57bb87ddd41d8689e",
         "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening-coverage.tsx": "bd220c3ef464da9a0adb4e4a54d1db6e14b43ecfdf514739ab6f17e6276c9c8b",
         "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening-household.tsx": "0cd3518a62152bcfbbf7708d46026d5c62f2d1241b9ce5363c35a0cce4f20a45",
         "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening-questions.d.ts": "7d3f79fc6afedf9659aa9dfbe605e187814f3c2fd8e4c8b82cfe3f4ee6ff594c",
