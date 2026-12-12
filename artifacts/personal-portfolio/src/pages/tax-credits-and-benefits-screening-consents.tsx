@@ -6,6 +6,7 @@
 import type { ReactNode } from 'react';
 import { SourceLink } from '@/components/tool-parts';
 import { Check } from './tax-credits-and-benefits-screening-household';
+import { POSTPARTUM_PERIOD_FROM_WORDS } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
 
 /** The two benefits checks a taxpayer can consent to, each on its own. */
 export type UseId = 'snap' | 'medicaidAndChip' | 'wic' | 'liheap';
@@ -51,10 +52,10 @@ export const STATEMENTS = {
 
 /** Each use the consent to use offers: its name and the intake answers it reads. */
 export const USES: { id: UseId; name: string; reads: string }[] = [
-  { id: 'snap', name: 'SNAP screening', reads: 'Reads the household members and their ages, who buys food together, W-2 wages, rent and utilities, and child care.' },
-  { id: 'medicaidAndChip', name: 'Medicaid and CHIP screening', reads: 'Reads the State, the household members, their ages, who is pregnant or had a pregnancy end in the last 6 months, who the return claims, and W-2 wages.' },
-  { id: 'wic', name: 'WIC screening', reads: 'Reads the State, the household members, their ages, who is pregnant, breastfeeding or had a pregnancy end in the last 6 months, and W-2 wages. Uses the SNAP and Medicaid results only when those checks are chosen too.' },
-  { id: 'liheap', name: 'LIHEAP screening', reads: 'Reads the State, how many people live in the home, who the return claims, and W-2 wages. Uses the SNAP result only when that check is chosen too.' },
+  { id: 'snap', name: 'SNAP screening', reads: 'Reads the household members and their ages, who buys food together, W-2 wages, whether anyone had income other than wages, rent and utilities, and child care.' },
+  { id: 'medicaidAndChip', name: 'Medicaid and CHIP screening', reads: `Reads the State, the household members, their ages, who is pregnant or had a pregnancy end in the last 6 months and whether it ended on or after ${POSTPARTUM_PERIOD_FROM_WORDS}, who the return claims, W-2 wages, and whether anyone had income other than wages.` },
+  { id: 'wic', name: 'WIC screening', reads: 'Reads the State, the household members, their ages, who is pregnant, breastfeeding or had a pregnancy end in the last 6 months, W-2 wages, and whether anyone had income other than wages. Uses the SNAP and Medicaid results only when those checks are chosen too.' },
+  { id: 'liheap', name: 'LIHEAP screening', reads: 'Reads the State, how many people live in the home, who the return claims, W-2 wages, and whether anyone had income other than wages. Uses the SNAP result only when that check is chosen too.' },
 ];
 
 export const CONSENT_SOURCES = [
