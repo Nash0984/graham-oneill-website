@@ -71,7 +71,7 @@ const TOOLS: Tool[] = [
     action: 'Check a form',
     testId: 'link-tool-form-checker-run',
     answers: 'Whether a person needs a SNAP or Medicaid medical exemption form at all, and whether a form asks for more than the federal rules. It can read the form from a PDF or a photo, in the browser.',
-    purpose: 'H.R. 1 puts more people under SNAP and Medicaid work rules, so more people are asked for a medical exemption form. This shows the least paperwork the federal rules require, with a model form and a short letter, so no one fills in more than that.',
+    purpose: 'The 2025 federal law known as H.R. 1 puts more people under SNAP and Medicaid work rules, so more people are asked for a medical exemption form. This shows the least paperwork the federal rules require, with a model form and a short letter, so no one fills in more than that.',
     forWhom: 'People asked for the form, the providers who sign it, caseworkers and the agencies that write it',
     where: 'Runs in your browser. Nothing you type or upload is sent.',
     more: <ToolRowVideo video={TOOL_VIDEOS['medical-exemption-form-checker']} name="Medical exemption form checker" />,
@@ -83,7 +83,7 @@ const TOOLS: Tool[] = [
     action: 'Look up a term',
     testId: 'link-tool-plain-language-glossary-run',
     answers: 'What a benefits word means in plain words and the rule behind it, whether a notice reads plainly, and whether a text message fits in two messages and stays clear of what scam texts do.',
-    purpose: 'Hard words in notices lead people to stop reading, miss a deadline and lose help. This gives each term plain words with its rule, so a writer can change the words without changing the rule.',
+    purpose: 'Hard words in notices are easy to misread. This gives each term plain words with its rule, so a writer can change the words without changing the rule.',
     forWhom: 'Residents, benefits navigators and agency staff who write notices and screens',
     where: IN_BROWSER,
     more: <ToolRowVideo video={TOOL_VIDEOS['plain-language-public-benefits-glossary']} name="Plain language benefits glossary" />,
@@ -126,7 +126,7 @@ const TOOLS: Tool[] = [
     action: 'Open partner change reporting',
     testId: 'link-tool-partner-change-reporting-run',
     answers: 'Whether an organization\'s report of a person\'s work hours or exemption can count for SNAP or Medicaid, with each check it passed or failed, in order. It also covers the staff tax help (VITA) workflow, from preparing a return to previews of the federal and state e-file returns, which are previews only and are never filed.',
-    purpose: 'H.R. 1 puts more people under SNAP and Medicaid work rules, and many earn their hours at job programs and community groups. This lets those groups send the hours to the agency directly, only with the person\'s yes, so the person doesn\'t carry proof back and forth and staff get a signed record they can check later.',
+    purpose: 'The 2025 federal law known as H.R. 1 puts more people under SNAP and Medicaid work rules, and many earn their hours at job programs and community groups. This lets those groups send the hours to the agency directly, only with the person\'s yes, so the person doesn\'t carry proof back and forth and staff get a signed record they can check later.',
     forWhom: 'Employers, training programs and community organizations that report hours, the agency staff who review them, and the people whose hours they report',
     where: OWN_SITE_PARTNER,
     more: (
@@ -216,7 +216,7 @@ function ToolRowVideo({ video, name }: { video: ToolVideo; name: string }) {
         <track kind="descriptions" src={`${base}.vtt`} srcLang="en" label="Scene descriptions" />
         <a href={`${base}.mp4`}>Download the walkthrough of {name}</a>
       </video>
-      <figcaption id={caption} className="tool-video-note">{videoLength(video.seconds)}, no sound. {video.shows}</figcaption>
+      <figcaption id={caption} className="tool-video-note">{videoLength(video.seconds)}, no sound.</figcaption>
       <p><a href={`${base}.txt`} aria-label={`Read the scene descriptions: ${name}`}>Read the scene descriptions</a></p>
     </figure>
   );
