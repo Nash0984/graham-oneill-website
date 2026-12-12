@@ -53,7 +53,10 @@ test('the copied rules are the ones release.json records', () => {
   assert.equal(crypto.createHash('sha256').update(wicAndLiheapText).digest('hex'), release.wicAndLiheapRulesJsonSha256);
   for (const own of OWN_FILES) assert.equal(crypto.createHash('sha256').update(own.text).digest('hex'), release[own.key], `${own.file} differs from release.json`);
   assert.equal(allRules.length, release.rules);
-  assert.equal(Object.keys(release.sourceFiles).length, release.rules);
+  // A copy from a local clone records each rule file's SHA-256; a copy from a published release records each rule's
+  // running-view SHA-256, which the page checks fetched rules against.
+  assert.equal(Object.keys(release.sourceFiles ?? release.runningSha256).length, release.rules);
+  if (release.api) assert.match(release.manifestSha256, /^[0-9a-f]{64}$/u);
   assert.match(release.commit, /^[0-9a-f]{40}$/u);
 });
 
@@ -92,8 +95,23 @@ test(hasRulesClone
 
 test('the site keeps no evaluator of its own', () => {
   const siteFiles = fs.readdirSync(folder, { recursive: true }).filter((name) => name.endsWith('.js')).map((name) => name.split(path.sep).join('/'));
-  assert.deepEqual(siteFiles.sort(), ['rule-book.js', 'rule-engine/rule-book.js']);
+  assert.deepEqual(siteFiles.sort(), ['rule-book.js', 'rule-engine/rule-book.js', 'rule-files.js', 'rules-for-the-browser.js']);
+  for (const name of ['rule-files.js', 'rules-for-the-browser.js']) assert.doesNotMatch(fs.readFileSync(path.join(folder, name), 'utf8'), /\bclass\b|evaluate\(|\.value\(/u, `${name} loads and splits rules; the engine evaluates`);
   assert.doesNotMatch(fs.readFileSync(path.join(folder, 'rule-book.js'), 'utf8'), /\bclass\b|function /u, 'rule-book.js only builds the book; the engine evaluates');
+});
+
+test('the rule lists the screens read are the bundled files, split the same way as at build time', async () => {
+  const loaded = await import('../src/tools/benefit-and-tax-rules/rule-files.js');
+  assert.equal(loaded.RULES_SOURCE, 'bundled copy');
+  assert.equal(loaded.RULES_LOADED, true);
+  assert.deepEqual(loaded.RULES, rules);
+  assert.deepEqual(loaded.SNAP_WORKSHEET_RULES, snapWorksheetRules);
+  assert.deepEqual(loaded.MEDICAID_AND_CHIP_RULES, medicaidAndChipRules);
+  assert.deepEqual(loaded.WIC_AND_LIHEAP_RULES, wicAndLiheapRules);
+  const { splitRuleFiles } = await import('../src/tools/benefit-and-tax-rules/rules-for-the-browser.js');
+  const again = splitRuleFiles(allRules).files;
+  assert.equal(`${JSON.stringify(again.rules)}\n`, rulesText, 'splitting the bundled rules again gives rules.json byte for byte');
+  for (const own of OWN_FILES) assert.equal(`${JSON.stringify(again[{ 'school-meals-and-summer-ebt-rules.json': 'schoolMealsAndSummerEbt', 'tanf-rules.json': 'tanf', 'state-eitc-rules.json': 'stateEitc' }[own.file]])}\n`, own.text, own.file);
 });
 
 test('release.json names a branch tip on GitHub', () => {

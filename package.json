@@ -4,7 +4,8 @@
   "license": "MIT",
   "scripts": {
     "ci": "node scripts/check-node-runtime.mjs --preflight && pnpm run typecheck && pnpm run lint && pnpm run check:licenses && pnpm run check:agent-memory && pnpm test && pnpm run build",
-    "ci:cloudflare": "node scripts/check-node-runtime.mjs --preflight && pnpm --filter @workspace/personal-portfolio exec playwright install chromium && pnpm run ci && pnpm run check:dependencies && bash scripts/ci/scan.sh",
+    "ci:cloudflare": "node scripts/check-node-runtime.mjs --preflight && pnpm run rules:fetch && pnpm --filter @workspace/personal-portfolio exec playwright install chromium && pnpm run ci && pnpm run check:dependencies && bash scripts/ci/scan.sh",
+    "rules:fetch": "node scripts/rules-loading/copy-benefit-and-tax-rules.mjs --from-api",
     "check:dependencies": "pnpm audit --audit-level=high",
     "check:licenses": "node scripts/check-licenses.mjs",
     "check:node-runtime": "node scripts/check-node-runtime.mjs",

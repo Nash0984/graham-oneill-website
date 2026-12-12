@@ -4,7 +4,7 @@
 // figure for the jurisdiction) and state-eitc.credit-amount, which reads the jurisdiction's own rule,
 // state-eitc.credit.<code>. The rules sit in state-eitc-rules.json, which loads only with this file.
 // tests/tools-school-meals-summer-ebt-tanf-and-state-eitc.test.mjs checks it.
-import STATE_EITC_RULES from '../benefit-and-tax-rules/state-eitc-rules.json' with { type: 'json' };
+import { STATE_EITC_RULES } from '../benefit-and-tax-rules/rule-files.js';
 import { RuleBook } from '../benefit-and-tax-rules/rule-book.js';
 import { withPlainCitations } from './citations.js';
 import { membersOf } from './households-by-program.js';

@@ -5,8 +5,8 @@
 // ../benefit-and-tax-rules/snap-worksheet-rules.json and run by the rules repository's own engine. This file only turns
 // the intake's answers into each rule's facts and reads the answers. The questions screen loads it to know which
 // questions to ask; run-screening.js loads it to work the SNAP screen.
+import { SNAP_WORKSHEET_RULES } from '../benefit-and-tax-rules/rule-files.js';
 import { RuleBook } from '../benefit-and-tax-rules/rule-book.js';
-import SNAP_WORKSHEET_RULES from '../benefit-and-tax-rules/snap-worksheet-rules.json' with { type: 'json' };
 import { SAMPLE_FAMILY } from './sample-family.js';
 import { NEW_YORK } from './snap-answers.js';
 
