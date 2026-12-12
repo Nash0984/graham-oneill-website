@@ -114,6 +114,49 @@ test('the rule lists the screens read are the bundled files, split the same way 
   for (const own of OWN_FILES) assert.equal(`${JSON.stringify(again[{ 'school-meals-and-summer-ebt-rules.json': 'schoolMealsAndSummerEbt', 'tanf-rules.json': 'tanf', 'state-eitc-rules.json': 'stateEitc' }[own.file]])}\n`, own.text, own.file);
 });
 
+test('the browser takes rules from the API only when every rule matches the pinned release, and otherwise the bundled copy', async () => {
+  const { loadRuleFiles } = await import('../src/tools/benefit-and-tax-rules/rule-files.js');
+  const hash = (text) => crypto.createHash('sha256').update(text).digest('hex');
+  const bundledFiles = { rules, snapWorksheet: snapWorksheetRules, medicaidAndChip: medicaidAndChipRules, wicAndLiheap: wicAndLiheapRules, schoolMealsAndSummerEbt: OWN_FILES[0].rules, tanf: OWN_FILES[1].rules, stateEitc: OWN_FILES[2].rules };
+  const pinned = { api: 'https://rules.test', commit: 'a'.repeat(40), manifestSha256: 'b'.repeat(64), roots: release.roots, prefixes: ['medicaid.magi-income-standards.'], runningSha256: Object.fromEntries(allRules.map((rule) => [rule.id, hash(JSON.stringify(rule))])) };
+  const packOf = (list, extra = {}) => ({ release: { commit: pinned.commit, manifestSha256: pinned.manifestSha256 }, rules: list.map((rule) => ({ id: rule.id, sha256: hash(JSON.stringify(rule)), record: rule })), ...extra });
+  const answering = (body, status = 200) => { const asked = []; const fetchRules = async (url) => { asked.push(url); return new Response(JSON.stringify(body), { status }); }; return { asked, fetchRules }; };
+  const quiet = { warn: console.warn, error: console.error };
+  console.warn = () => {}; console.error = () => {};
+  try {
+    const good = answering(packOf(allRules));
+    const fromApi = await loadRuleFiles({ release: pinned, inBrowser: true, fetchRules: good.fetchRules, bundled: async () => { throw new Error('not needed'); } });
+    assert.equal(fromApi.source, 'rules API');
+    assert.deepEqual(fromApi.files, bundledFiles, 'the API pack splits into the bundled files');
+    assert.equal(good.asked.length, 1);
+    assert.match(good.asked[0], /^https:\/\/rules\.test\/v1\/releases\/a{40}\/pack\?roots=[^&]+&prefixes=medicaid\.magi-income-standards\.&view=running$/u, 'the request names only the release and rule ids');
+
+    const changed = structuredClone(allRules);
+    changed[0].title = 'Changed';
+    const missing = allRules.slice(1);
+    for (const [name, answer] of [
+      ['a changed rule', answering(packOf(changed))],
+      ['a missing rule', answering(packOf(missing))],
+      ['another release', answering(packOf(allRules, { release: { commit: 'c'.repeat(40), manifestSha256: pinned.manifestSha256 } }))],
+      ['an error answer', answering({ error: { code: 'internal' } }, 500)],
+      ['no answer', { fetchRules: async () => { throw new TypeError('Failed to fetch'); } }],
+    ]) {
+      const loaded = await loadRuleFiles({ release: pinned, inBrowser: true, fetchRules: answer.fetchRules, bundled: async () => bundledFiles });
+      assert.equal(loaded.source, 'bundled copy', name);
+    }
+    const neither = await loadRuleFiles({ release: pinned, inBrowser: true, fetchRules: async () => { throw new TypeError('offline'); }, bundled: async () => { throw new Error('offline'); } });
+    assert.equal(neither.source, null);
+    assert.deepEqual(Object.values(neither.files).map((list) => list.length), [0, 0, 0, 0, 0, 0, 0]);
+    const notBrowser = answering(packOf(allRules));
+    assert.equal((await loadRuleFiles({ release: pinned, inBrowser: false, fetchRules: notBrowser.fetchRules, bundled: async () => bundledFiles })).source, 'bundled copy');
+    assert.equal(notBrowser.asked.length, 0, 'outside a browser nothing is fetched');
+    assert.equal((await loadRuleFiles({ release: { ...pinned, api: undefined }, inBrowser: true, fetchRules: notBrowser.fetchRules, bundled: async () => bundledFiles })).source, 'bundled copy');
+    assert.equal(notBrowser.asked.length, 0, 'a release copied from a clone pins nothing to fetch');
+  } finally {
+    console.warn = quiet.warn; console.error = quiet.error;
+  }
+});
+
 test('release.json names a branch tip on GitHub', () => {
   assert.match(release.commit, /^[0-9a-f]{40}$/u);
   assert.match(release.branch, /^(main|claude\/[a-z0-9.-]+)$/u);

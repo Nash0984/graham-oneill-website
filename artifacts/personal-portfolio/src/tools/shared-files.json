@@ -7,15 +7,15 @@
     }
   },
   "files": {
-    "README.md": "75c04943ca5cde1ad1f4e56646c724f0b3104229e6235d10b25232dff545bccb",
+    "README.md": "d19cc49fdb6fc75de74747e6f4797b32bcd56e543ecd9ea04f0ece085403f0d4",
     "benefit-and-tax-rules/medicaid-and-chip-rules.json": "616536d432716fef39a1ab85521b98cb0dbb708870cbfffe5092e11d09badb07",
     "benefit-and-tax-rules/release.json": "7d7aecb9e4c1f91a18999d9077a57e3c418728ddd579c6a8d0c3b035a0508e6a",
     "benefit-and-tax-rules/rule-book.d.ts": "53f9bef2eeede8bacac9b76f2b5fabc6cdcdd33f28ee90edf85548e835887aca",
     "benefit-and-tax-rules/rule-book.js": "2e84434a088eb0a65799ef456b10090ebd109b982b4ae5d9f8642267136a5786",
     "benefit-and-tax-rules/rule-engine/rule-book.d.ts": "e62b7b8eba54dbbe5f7b91c7ad58b2b964b44d0e805edb33a10f845638d60e86",
     "benefit-and-tax-rules/rule-engine/rule-book.js": "b5df3cc17e732098feda91974771640fb62da2942db734fe5996f31fc79abaed",
-    "benefit-and-tax-rules/rule-files.d.ts": "5a9d1fb86b1a911d645f9526e520879b9dc085bf02fd836454887ab456b23682",
-    "benefit-and-tax-rules/rule-files.js": "188a16d036077f6426bca6ac1d1b41cd22cd5476d48fe094304988718df0a864",
+    "benefit-and-tax-rules/rule-files.d.ts": "354a3e0ba43971c6806b18344b55aff4d77fd9dcfaac1ac2f2a34ca859f2f056",
+    "benefit-and-tax-rules/rule-files.js": "95fdd1fa717d0f222286b539a8f92669a4a9f6a22451bd585b59ef671e0f9ada",
     "benefit-and-tax-rules/rules-for-the-browser.js": "489b59a7edbaf7ffdbb795b940d91ad9ad6ca579e757c48bf1385a27ed2ffb5d",
     "benefit-and-tax-rules/rules.json": "7b9abe7d85afd96838dda5649c757e76eb50698e6263218b1f3d58de3be3aff1",
     "benefit-and-tax-rules/school-meals-and-summer-ebt-rules.json": "6a7358249a782ae770890d441e55afba68732fb591a566ed31268de2a99a801f",

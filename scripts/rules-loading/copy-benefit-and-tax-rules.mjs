@@ -6,9 +6,10 @@
 //
 // --from-api reads the newest release the rules repository published into Neon, through its HTTP API worker at the
 // address below. It checks the manifest's SHA-256, every
-// rule against the manifest and the engine against its SHA-256, and fails the build on any difference. If the API
-// cannot be reached or has published nothing yet, it keeps the files already here and says so; set
-// RULES_API_REQUIRED=1 to fail instead. The files it writes are the bundled copy: the page fetches the same release
+// rule against the manifest and that the release runs the reviewed engine already in rule-engine/, and fails the
+// build on any difference. It keeps the files already here, and says so, only when the API is not set up yet (no
+// Worker, nothing published) or the release needs a newer engine; RULES_API_REQUIRED=1 fails then too. A timeout or
+// any other failure fails the build, so the last good deployment stays live. The files it writes are the bundled copy: the page fetches the same release
 // from the API at run time (src/tools/benefit-and-tax-rules/rule-files.js) and falls back to them.
 //
 // Without --from-api, the rules clone must sit beside this repository's clone, in a folder named benefit-and-tax-rules,
@@ -106,28 +107,40 @@ function fromClone() {
   };
 }
 
-class ApiUnavailable extends Error {}
-/** The rules, engine and provenance of one published release, read from the rules API and checked against its manifest. */
+// The API is not set up yet: no Worker answers at the address (Cloudflare's own 404 page) or nothing is published.
+// Only then does the build keep the committed copy. Any other failure (a timeout, a 5xx, a broken answer) fails the
+// build, so Cloudflare keeps the last good deployment live rather than rolling it back to the committed copy.
+class ApiNotSetUp extends Error {}
+// The published release runs an engine other than the reviewed copy in rule-engine/. The build keeps the committed
+// copy until a reviewed pull request copies the new engine (and its types) with the clone mode of this script.
+class EngineChanged extends Error {}
+const FETCH_SECONDS = 60;
+
+/** The rules and provenance of the newest published release, read from the rules API and checked against its manifest. */
 async function fromPublishedRelease() {
   // The API is the fixed address above. Nothing in the environment changes it, so nothing can send the build elsewhere.
   const api = DEFAULT_RULES_API;
   const get = async (route, as = 'json') => {
-    let response;
-    try { response = await fetch(`${api}${route}`, { headers: { accept: as === 'json' ? 'application/json' : '*/*' } }); } catch (error) { throw new ApiUnavailable(`${api} could not be reached (${error.cause?.code ?? error.message}).`); }
+    // The deadline covers the body too, so a stalled answer cannot hold the build.
+    const signal = AbortSignal.timeout(FETCH_SECONDS * 1000);
+    const response = await fetch(`${api}${route}`, { signal, headers: { accept: as === 'json' ? 'application/json' : '*/*' } });
+    const body = await response.text();
     if (!response.ok) {
-      const body = await response.text();
       let code;
       try { code = JSON.parse(body).error?.code; } catch { code = undefined; }
-      // An answer that is not the rules API's own error (no Worker deployed yet, a Cloudflare error page) or a 5xx
-      // means the API is not there; the API's own 4xx means the request or the release is wrong.
-      if (!code || response.status >= 500) throw new ApiUnavailable(`${api}${route} answered ${response.status}${code ? ` (${code})` : ''}.`);
+      if ((response.status === 404 && !code) || code === 'no_release_published') throw new ApiNotSetUp(`${api}${route} answered ${response.status}${code ? ` (${code})` : ''}.`);
       throw new Error(`${api}${route} answered ${response.status}: ${body.slice(0, 300)}`);
     }
-    return as === 'json' ? response.json() : response.text();
+    return as === 'json' ? JSON.parse(body) : body;
   };
-  const release = await get('/v1/releases/latest');
-  if (!SHA.test(release.commit ?? '')) throw new Error(`The API named no release commit: ${JSON.stringify(release)}`);
-  const base = `/v1/releases/${release.commit}`;
+  let release;
+  try { release = await get('/v1/releases/latest'); } catch (error) {
+    // A host with no Worker may not resolve at all yet, which is the same as not set up.
+    if (error.cause?.code === 'ENOTFOUND') throw new ApiNotSetUp(`${api} does not resolve yet.`);
+    throw error;
+  }
+  if (!SHA.test(release.commit ?? '')) throw new Error('The API named no release commit.');
+  const base = `/v1/releases/${encodeURIComponent(release.commit)}`;
   const manifest = await get(`${base}/manifest`, 'text');
   if (sha256(manifest) !== release.manifestSha256) throw new Error(`The manifest of ${release.commit} does not have the SHA-256 the release records.`);
   const listed = new Map(manifest.trim().split('\n').map((line) => { const [full, running, id] = line.split(' '); return [id, { full, running }]; }));
@@ -139,8 +152,10 @@ async function fromPublishedRelease() {
       if (sha256(JSON.stringify(rule.record)) !== rule.sha256 || listed.get(rule.id)?.[which] !== rule.sha256) throw new Error(`${rule.id} in the ${which} pack does not match the manifest of ${release.commit}.`);
     }
   }
-  const engineText = await get(`${base}/engine.js`, 'text');
-  if (sha256(engineText) !== release.engineSha256) throw new Error(`The engine of ${release.commit} does not have the SHA-256 the release records.`);
+  // The engine is code the page runs, so the build never takes it from the API: the release must use the engine
+  // already reviewed into rule-engine/rule-book.js.
+  const reviewedEngine = fs.readFileSync(path.join(target, 'rule-engine', 'rule-book.js'));
+  if (sha256(reviewedEngine) !== release.engineSha256) throw new EngineChanged(`Release ${release.commit} runs another engine than rule-engine/rule-book.js. Copy the new engine from a rules clone in a reviewed pull request (node scripts/rules-loading/copy-benefit-and-tax-rules.mjs).`);
   // The running pack is what the page fetches at run time. It must split into the same files as the full records.
   const fromRunning = splitRuleFiles(running.rules.map((rule) => rule.record));
   const fromFull = splitRuleFiles(full.rules.map((rule) => rule.record));
@@ -148,7 +163,7 @@ async function fromPublishedRelease() {
   const runningById = new Map(running.rules.map((rule) => [rule.id, rule.sha256]));
   return {
     records: full.rules.map((rule) => rule.record),
-    engine: { 'rule-engine/rule-book.js': Buffer.from(engineText, 'utf8'), 'rule-engine/rule-book.d.ts': fs.readFileSync(path.join(target, 'rule-engine', 'rule-book.d.ts')) },
+    engine: Object.fromEntries(ENGINE_FILES.map((name) => [name, fs.readFileSync(path.join(target, name))])),
     release: { repository: 'Nash0984/benefit-and-tax-rules', commit: release.commit, branch: 'main', version: release.version, api, manifestSha256: release.manifestSha256, prefixes: ROOT_PREFIXES },
     // The SHA-256 of each rule's running view, which the page checks each fetched rule against.
     provenance: (ids) => ({ runningSha256: Object.fromEntries(ids.map((id) => [id, runningById.get(id)])) }),
@@ -159,7 +174,7 @@ let source;
 try {
   source = fromApi ? await fromPublishedRelease() : fromClone();
 } catch (error) {
-  if (!(error instanceof ApiUnavailable) || process.env.RULES_API_REQUIRED === '1') throw error;
+  if (!(error instanceof ApiNotSetUp || error instanceof EngineChanged) || process.env.RULES_API_REQUIRED === '1') throw error;
   console.log(`Kept the bundled rules: ${error.message}`);
   process.exit(0);
 }
