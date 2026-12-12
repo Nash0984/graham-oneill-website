@@ -199,7 +199,7 @@
     "rules-engine/qc-platform/settings/rules/state-income-policy.json": "3b006d9d62ddb5c377e006c37a95bb284f23142e66eba353e823c7585910cb1b",
     "rules-engine/z3-solver-stand-in.js": "84adc35ee457dd10617d35fd903fe6bb4182876083b68475d7c93c187345c254",
     "tax-credits-and-benefits-screening/citations.d.ts": "388c8dc4c4fb9c4e13b1358e16901bc50a9e3d394467b169f1af8e63ab3d3bf1",
-    "tax-credits-and-benefits-screening/citations.js": "73aaf9495c360702a4f1e07ed8a1f6169327cdd033a28278410ed0398ebbad0d",
+    "tax-credits-and-benefits-screening/citations.js": "1c2004c6c005377b18aaea9a453507fed149df91e481966597438c83a81ac1e4",
     "tax-credits-and-benefits-screening/expected-results.json": "7dd0d15ea83ff99fdb9dad55ada4b3f00cf733c329b39faac02e768c767e9ce7",
     "tax-credits-and-benefits-screening/federal-tax-rules-2026.json": "5b4f508538c02c2c7b3380b4c1a24ecf262800d62e54e9a64797802be469c29d",
     "tax-credits-and-benefits-screening/household.d.ts": "093f748d8de991cd4215e35795f5a1be0ca03a92bc0aefae5b3c0eb85a99f3ca",
