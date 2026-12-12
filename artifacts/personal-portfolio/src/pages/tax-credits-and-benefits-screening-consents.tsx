@@ -15,12 +15,17 @@ export interface Consents {
    *  referral carries. A consent stays in effect only while those still match (26 CFR 301.7216-3(a)(3)(i)(B), (C)). */
   use: Record<UseId, boolean> & { pin: string; signedOn: string; signedFor: string };
   disclose: { referral: boolean; pin: string; signedOn: string; signedFor: string };
+  /** The names both forms carry (26 CFR 301.7216-3(a)(3)(i)(A)): the taxpayer, the tax site that prepares the return and,
+   *  if the site uses one, the volunteer preparer. Each is blank until the volunteer types it. */
+  parties: Parties;
 }
+export interface Parties { taxpayer: string; site: string; preparer: string }
 export type ConsentErrors = Partial<Record<string, string>>;
 
 export const BLANK_CONSENTS: Consents = {
   use: { snap: false, medicaidAndChip: false, wic: false, liheap: false, schoolMeals: false, summerEbt: false, tanf: false, pin: '', signedOn: '', signedFor: '' },
   disclose: { referral: false, pin: '', signedOn: '', signedFor: '' },
+  parties: { taxpayer: '', site: '', preparer: '' },
 };
 
 /** The uses a consent to use covers, as one line, so a later change of the boxes shows up as a different line. */
@@ -28,13 +33,16 @@ const usesSigned = (use: Record<UseId, boolean>) => USE_IDS.filter((id) => use[i
 const USE_IDS: UseId[] = ['snap', 'medicaidAndChip', 'wic', 'liheap', 'schoolMeals', 'summerEbt', 'tanf'];
 const anyUse = (use: Record<UseId, boolean>) => USE_IDS.some((id) => use[id]);
 
-/** The PIN the sample family signs with, shown on the start screen. A real taxpayer types their own. */
+/** The PIN the filled-in intake signs with, shown on the start screen. A real taxpayer types their own. */
 export const SAMPLE_PIN = '13579';
+/** The names on the filled-in intake's consent forms. No real person or site. */
+export const SAMPLE_PARTIES: Parties = { taxpayer: 'Jordan Rivera', site: 'Riverside Free Tax Site', preparer: 'Sam Lee' };
 
-/** Both consents signed for the sample family, when the visitor asks for them. */
+/** Both consents signed in the filled-in intake, when the visitor asks for them. */
 export const sampleConsents = (signedOn: string, referralCovers: string): Consents => ({
   use: { snap: true, medicaidAndChip: true, wic: true, liheap: true, schoolMeals: true, summerEbt: true, tanf: true, pin: SAMPLE_PIN, signedOn, signedFor: USE_IDS.join(',') },
   disclose: { referral: true, pin: SAMPLE_PIN, signedOn, signedFor: referralCovers },
+  parties: SAMPLE_PARTIES,
 });
 
 /** Rev. Proc. 2013-14, section 6: the taxpayer signs electronically by typing a PIN of at least 5 characters. */
@@ -87,6 +95,10 @@ export function consentProblems(consents: Consents, canRefer: boolean): ConsentE
   const errors: ConsentErrors = {};
   const { use, disclose } = consents;
   const chosen = anyUse(use);
+  // A signed consent names the taxpayer and the preparer (26 CFR 301.7216-3(a)(3)(i)(A); Rev. Proc. 2013-14).
+  const signing = (chosen && isSignature(use.pin)) || (canRefer && disclose.referral && isSignature(disclose.pin));
+  if (signing && consents.parties.taxpayer.trim() === '') errors.partyTaxpayer = "Type the taxpayer's name, which both consent forms carry.";
+  if (signing && consents.parties.site.trim() === '') errors.partySite = 'Type the name of the tax site, the preparer both consent forms name.';
   if (chosen && !isSignature(use.pin)) errors.usePin = 'Consent to use: the taxpayer types a PIN of at least 5 characters to sign, or clear the checked uses to say no.';
   if (!chosen && use.pin.trim() !== '') errors.useChoice = 'Consent to use: check each use the taxpayer agrees to, or clear the PIN to say no.';
   if (canRefer) {
@@ -118,13 +130,14 @@ export function signConsents(consents: Consents, today: string, canRefer: boolea
   return {
     use: { ...consents.use, signedOn: useSigned ? today : '', signedFor: useSigned ? usesSigned(consents.use) : '' },
     disclose: { ...consents.disclose, signedOn: referralSigned ? today : '', signedFor: referralSigned ? referralCovers : '' },
+    parties: consents.parties,
   };
 }
 
 /** Consents saved in this browser tab, or blank ones when the save is from before the consents screen or unreadable. */
 export function restoredConsents(saved: unknown): Consents {
   if (!saved || typeof saved !== 'object') return BLANK_CONSENTS;
-  const { use, disclose } = saved as Partial<Consents>;
+  const { use, disclose, parties } = saved as Partial<Consents>;
   const text = (value: unknown) => (typeof value === 'string' ? value : '');
   return {
     use: {
@@ -132,6 +145,7 @@ export function restoredConsents(saved: unknown): Consents {
       pin: text(use?.pin), signedOn: text(use?.signedOn), signedFor: text(use?.signedFor),
     },
     disclose: { referral: disclose?.referral === true, pin: text(disclose?.pin), signedOn: text(disclose?.signedOn), signedFor: text(disclose?.signedFor) },
+    parties: { taxpayer: text(parties?.taxpayer), site: text(parties?.site), preparer: text(parties?.preparer) },
   };
 }
 
@@ -181,12 +195,29 @@ function Signature({ id, label, pin, date, error, onChange, testId }: { id: stri
   );
 }
 
-/** The names every consent form must carry: who prepares the return and whose information it is. */
-function Parties() {
+/** A name typed once for both forms. */
+function NameField({ id, label, hint, value, error, onChange, testId }: { id: string; label: string; hint: string; value: string; error?: string; onChange: (value: string) => void; testId: string }) {
+  return (
+    <div className={`usa-form-group screener-field${error ? ' screener-group-error' : ''}`}>
+      <label className="usa-label screener-label" htmlFor={id}>{label}</label>
+      <p id={`${id}-hint`} className="usa-hint screener-hint">{hint}</p>
+      {error && <p id={`${id}-error`} className="usa-error-message screener-error-message"><span className="sr-only">Error: </span>{error}</p>}
+      <input
+        className="usa-input" id={id} autoComplete="off" spellCheck={false} value={value}
+        aria-describedby={error ? `${id}-hint ${id}-error` : `${id}-hint`} aria-invalid={error ? true : undefined}
+        onChange={(event) => { onChange(event.target.value); }} data-testid={testId}
+      />
+    </div>
+  );
+}
+
+/** The names a consent form carries (26 CFR 301.7216-3(a)(3)(i)(A)), as typed above both forms. */
+function PartiesOnForm({ parties }: { parties: Parties }) {
+  const shown = (value: string) => value.trim() || 'Not filled in yet';
   return (
     <dl className="screener-parties">
-      <div><dt>Preparer</dt><dd>this VITA site</dd></div>
-      <div><dt>Taxpayer</dt><dd>the taxpayer</dd></div>
+      <div><dt>Tax return preparer</dt><dd>{shown(parties.site)}{parties.preparer.trim() ? `, volunteer ${parties.preparer.trim()}` : ''}</dd></div>
+      <div><dt>Taxpayer</dt><dd>{shown(parties.taxpayer)}</dd></div>
     </dl>
   );
 }
@@ -206,6 +237,7 @@ export function ConsentsScreen({ heading, consents, errors, fieldId, onChange, p
 }) {
   const setUse = (patch: Partial<Consents['use']>) => { onChange({ ...consents, use: { ...consents.use, ...patch } }); };
   const setDisclose = (patch: Partial<Consents['disclose']>) => { onChange({ ...consents, disclose: { ...consents.disclose, ...patch } }); };
+  const setParties = (patch: Partial<Parties>) => { onChange({ ...consents, parties: { ...consents.parties, ...patch } }); };
   const useChoiceError = errors.useChoice;
   const discloseChoiceError = errors.discloseChoice;
   return (
@@ -217,12 +249,28 @@ export function ConsentsScreen({ heading, consents, errors, fieldId, onChange, p
       </p>
       {tip}
 
+      <fieldset className="usa-fieldset screener-household-section" data-testid="consent-names">
+        <legend className="usa-legend">Names on both forms</legend>
+        <NameField
+          id={fieldId('partyTaxpayer')} label="Taxpayer's name" hint="As on the Social Security card or ITIN letter." value={consents.parties.taxpayer}
+          error={errors.partyTaxpayer} onChange={(taxpayer) => { setParties({ taxpayer }); }} testId="input-taxpayer-name"
+        />
+        <NameField
+          id={fieldId('partySite')} label="Tax site name" hint="The VITA or TCE site preparing the return. Both forms name it as the preparer." value={consents.parties.site}
+          error={errors.partySite} onChange={(site) => { setParties({ site }); }} testId="input-site-name"
+        />
+        <NameField
+          id={fieldId('partyPreparer')} label="Volunteer preparer's name (optional)" hint="Leave blank if the site names only itself on its forms." value={consents.parties.preparer}
+          onChange={(preparer) => { setParties({ preparer }); }} testId="input-preparer-name"
+        />
+      </fieldset>
+
       <section className="screener-form" aria-labelledby={`${fieldId('use')}-title`} data-testid="consent-to-use">
         <h2 id={`${fieldId('use')}-title`} className="screener-form-title">Consent to use tax return information</h2>
-        <Parties />
+        <PartiesOnForm parties={consents.parties} />
         <p className="screener-mandatory">{STATEMENTS.useFirst}</p>
         <fieldset className={`usa-fieldset screener-form-choices${useChoiceError ? ' screener-group-error' : ''}`} aria-describedby={useChoiceError ? `${fieldId('useChoice')}-group-error` : undefined}>
-          <legend className="usa-legend screener-form-legend">The taxpayer lets this VITA site use the information on this return for:</legend>
+          <legend className="usa-legend screener-form-legend">The taxpayer lets {consents.parties.site.trim() || 'the tax site'} use the information on this return for:</legend>
           {useChoiceError && <p id={`${fieldId('useChoice')}-group-error`} className="usa-error-message screener-error-message"><span className="sr-only">Error: </span>{useChoiceError}</p>}
           {USES.map((entry, index) => (
             <Check
@@ -252,7 +300,7 @@ export function ConsentsScreen({ heading, consents, errors, fieldId, onChange, p
           </div>
         ) : (
           <>
-            <Parties />
+            <PartiesOnForm parties={consents.parties} />
             <p className="screener-mandatory">{STATEMENTS.discloseFirst}</p>
             <p>
               <strong>Who would receive it:</strong> {agencyFor(place)}, as a referral for SNAP, Medicaid and CHIP, and TANF.

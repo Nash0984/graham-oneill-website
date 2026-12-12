@@ -1,22 +1,37 @@
-// The list of shared rules under a benefits answer in the screening's results: each rule's title, id, the day its
-// version took effect and its sources. The Medicaid and CHIP part and the WIC and LIHEAP parts show the same list.
-import { SourceLink } from '@/components/tool-parts';
+// The list of shared rules under a benefits answer in the screening's results: each rule's plain title and its legal
+// sources as links, then a closed "Rule details" list with each rule's id and the day its version took effect, for a
+// reviewer. The Medicaid and CHIP part and the WIC and LIHEAP parts show the same list.
+import { RuleDetails, SourceLink } from '@/components/tool-parts';
 import { inTaxpayerWords } from './tax-credits-and-benefits-screening-household';
 import type { RuleExplanation } from '@/tools/benefit-and-tax-rules/rule-book.js';
 
-/** A day such as 2026-07-01 in words: July 1, 2026, as the lines tables write it. */
-const writtenDay = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-/** The shared rules behind an answer, each with the day its version took effect and its sources. */
+/**
+ * The shared rules behind an answer, each with its sources. A source repeated across rules, or within one rule, is
+ * shown once, under the first rule that cites it.
+ */
 export function RuleList({ rules }: { rules: RuleExplanation[] }) {
+  const shown = new Set<string>();
+  const entries = rules.map((rule) => {
+    const sources = rule.sources.filter((source) => {
+      const key = `${source.label}|${source.url}|${source.detail ?? ''}`;
+      if (shown.has(key)) return false;
+      shown.add(key);
+      return true;
+    });
+    return { rule, sources };
+  });
   return (
-    <ul className="usa-list">
-      {rules.map((rule) => (
-        <li key={rule.id}>
-          {inTaxpayerWords(rule.title)}. Rule {rule.id}, in force from {writtenDay(rule.inForceFrom)}.{' '}
-          {rule.sources.map((source, index) => <span key={source.url + String(index)}>{index > 0 ? '; ' : ''}<SourceLink source={source} /></span>)}
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className="usa-list">
+        {entries.map(({ rule, sources }) => (
+          <li key={rule.id}>
+            {inTaxpayerWords(rule.title)}{sources.length > 0 ? ': ' : '.'}
+            {sources.map((source, index) => <span key={source.url + String(index)}>{index > 0 ? '; ' : ''}<SourceLink source={source} /></span>)}
+            {sources.length > 0 ? '.' : ''}
+          </li>
+        ))}
+      </ul>
+      <RuleDetails rules={rules.map((rule) => ({ id: rule.id, title: inTaxpayerWords(rule.title), versionFrom: rule.inForceFrom }))} />
+    </>
   );
 }

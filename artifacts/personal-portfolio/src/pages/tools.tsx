@@ -47,7 +47,7 @@ const TOOLS: Tool[] = [
     action: 'Walk a tax site visit',
     testId: 'link-tool-tax-credits-run',
     answers: 'What a family could get back at tax time and who counts for each credit, then, only on the taxpayer\'s signed consent, whether they may get Supplemental Nutrition Assistance Program (SNAP) benefits, Medicaid, the Children\'s Health Insurance Program (CHIP), the Special Supplemental Nutrition Program for Women, Infants, and Children (WIC), help with energy bills from the Low Income Home Energy Assistance Program (LIHEAP), free or reduced price school meals, Summer EBT or cash assistance from Temporary Assistance for Needy Families (TANF, Pennsylvania only for now) where they live. The return adds the State earned income credit where the shared rules hold it. The SNAP part counts the jurisdiction\'s utility allowance where the shared rules hold it, the medical costs of a member 60 or older or with disability benefits, and whether SNAP may come within 7 days.',
-    purpose: 'At a free tax site the intake already holds what a benefits check needs, but federal law lets the site use it only with the taxpayer\'s signed consent. This walks one visit from the volunteer\'s seat, from Form 13614-C to a separate consent to use and consent to disclose, with the rule behind each figure. The return reads the same shared rules as my other tools and is checked against the IRS tables.',
+    purpose: 'At a free tax site the intake already holds what a benefits check needs, but federal law lets the site use it only with the taxpayer\'s signed consent. This walks one visit from the volunteer\'s seat, from Form 13614-C to a separate consent to use and consent to disclose, with the rule behind each figure. The return reads the same shared rules as my other tools and is checked against the IRS tables. Each figure names its rule in plain words with the law as a link, and the consent forms carry the taxpayer\'s and the tax site\'s names.',
     forWhom: 'Free tax site volunteers and coordinators, and the benefits outreach partners who work beside them',
     where: IN_BROWSER,
     more: <ToolRowVideo video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} name={META.taxCreditsAndBenefitsScreening.title} />,
@@ -161,7 +161,7 @@ const TOOLS: Tool[] = [
         <details className="tools-tip">
           <summary>Before you open it</summary>
           <p id="tool-qc-platform-note">
-            This is the actual QC Platform with demonstration records. Staff access requires an authorized
+            This is the actual QC Platform, loaded with practice cases. Staff access requires an authorized
             account. The first load after a quiet spell may take a minute.
           </p>
         </details>

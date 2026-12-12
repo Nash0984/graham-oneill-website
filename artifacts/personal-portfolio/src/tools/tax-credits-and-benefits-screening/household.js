@@ -102,6 +102,9 @@ export function evaluateHousehold(input) {
 
   const filerNumbersWork = tinWorks(taxpayer.number) && (!married || tinWorks(spouse.number));
   const filerNumberForChildCredit = tinWorks(taxpayer.number) || (married && tinWorks(spouse.number));
+  // Who lacks the number the Earned Income Credit needs (32(c)(1)(E) and (m)), in words, or '' when both have one.
+  const missing = [!tinWorks(taxpayer.number) && 'the filer', married && !tinWorks(spouse.number) && 'the spouse'].filter(Boolean);
+  const filerNumberWords = missing.length === 0 ? '' : `${missing.join(' and ')} ${missing.length === 1 ? 'has' : 'have'} no Social Security number valid for work`;
 
   const evaluated = people.map((person, index) => {
     const tests = childTests(person, married ? [taxpayer.age, spouse.age] : [taxpayer.age]);
@@ -116,9 +119,11 @@ export function evaluateHousehold(input) {
         marriedChild ? 'Married at the end of the year; this screen does not count them' : 'Not married', cite(sources.eitc, '32(c)(3)(B)')),
       test('childNumber', 'Has a Social Security number that is valid for work', tinWorks(person.number),
         NUMBER_TYPES.find((entry) => entry.id === person.number).label, cite(sources.eitc, '32(c)(3)(D) and (m)')),
+      test('filerNumbers', married ? 'The taxpayer and the spouse each have a Social Security number valid for work' : 'The filer has a Social Security number valid for work',
+        filerNumbersWork, filerNumbersWork ? 'Met' : filerNumberWords, cite(sources.eitc, '32(c)(1)(E) and (m)')),
     ];
     const eicStatutoryChild = kinAndHome && !marriedChild;
-    const eicChild = eicStatutoryChild && tinWorks(person.number);
+    const eicChild = eicStatutoryChild && tinWorks(person.number) && filerNumbersWork;
 
     const ctcTests = [
       test('qualifyingChild', 'Passes every qualifying child test', qualifyingChild, qualifyingChild ? 'All five tests met' : 'At least one qualifying child test is not met', cite(sources.ctc, '24(c)(1); 152(c)')),
@@ -135,8 +140,11 @@ export function evaluateHousehold(input) {
     const otherDependent = dependentChild && !ctcChild;
 
     let outcome;
-    if (ctcChild) outcome = `Child Tax Credit: $2,200. ${eicChild ? 'Counts for the Earned Income Tax Credit.' : 'Does not count for the Earned Income Tax Credit; see the tests.'}`;
-    else if (otherDependent) outcome = `Credit for other dependents: $500. ${eicChild ? 'Counts for the Earned Income Tax Credit.' : 'Does not count for the Earned Income Tax Credit; see the tests.'}`;
+    const eicWords = eicChild ? 'Counts for the Earned Income Tax Credit.'
+      : eicStatutoryChild && tinWorks(person.number) && !filerNumbersWork ? `Does not count for the Earned Income Tax Credit: ${filerNumberWords}.`
+        : 'Does not count for the Earned Income Tax Credit; see the tests.';
+    if (ctcChild) outcome = `Child Tax Credit: $2,200. ${eicWords}`;
+    else if (otherDependent) outcome = `Credit for other dependents: $500. ${eicWords}`;
     else if (!qualifyingChild) outcome = 'Not a qualifying child. May be a qualifying relative, which this screen does not work out.';
     else outcome = 'No credit from this person.';
     if (!qualifyingChild && relationship(person.relationship).child === false) notes.push(`Person ${index + 1}: a qualifying relative needs their income and the support the filer gave, which this screen does not ask.`);
@@ -153,9 +161,19 @@ export function evaluateHousehold(input) {
 
   const filerAgeInRange = (adult) => adult.age >= NO_CHILD_EITC_MINIMUM_AGE && adult.age < NO_CHILD_EITC_AGE_LIMIT;
   const childlessAgeOk = filerAgeInRange(taxpayer) || (married && filerAgeInRange(spouse));
-  const earnedCreditOpen = filerNumbersWork && (hasEicStatutoryChild ? eicChildren > 0 : childlessAgeOk);
-  if (hasEicStatutoryChild && eicChildren === 0) {
-    notes.push('A child who passes the qualifying child tests but has no Social Security number valid for work cannot be counted for the Earned Income Tax Credit. The no-child credit is only for a filer with no qualifying child (26 U.S.C. 32(c)(1)(A)(ii)), so no Earned Income Tax Credit is shown.');
+  // Since Pub. L. 117-2 sec. 9622 struck 32(c)(1)(F) for tax years after 2020, a filer whose qualifying children have no
+  // Social Security number valid for work may still take the credit for a worker with no qualifying child (Publication
+  // 596, Rule 2: the "self-only EIC"), if the filer or spouse is 25 to 64.
+  const earnedCreditOpen = filerNumbersWork && (eicChildren > 0 || childlessAgeOk);
+  let earnedCreditReason = '';
+  if (!filerNumbersWork) {
+    earnedCreditReason = `No Earned Income Tax Credit: ${filerNumberWords}. The credit needs one for the filer${married ? ' and for the spouse on a joint return' : ''}; an ITIN or a number marked "not valid for employment" does not count (26 U.S.C. 32(c)(1)(E) and 32(m)).`;
+  } else if (hasEicStatutoryChild && eicChildren === 0) {
+    earnedCreditReason = childlessAgeOk
+      ? 'No child has a Social Security number valid for work, so the credit is the smaller one for a worker with no qualifying child (26 U.S.C. 32(c)(3)(D) and (m); Publication 596, Rule 2).'
+      : 'No child has a Social Security number valid for work, and the credit for a worker with no qualifying child needs the filer or the spouse to be 25 to 64 (26 U.S.C. 32(c)(1)(A)(ii)).';
+  } else if (!earnedCreditOpen) {
+    earnedCreditReason = 'No Earned Income Tax Credit: with no qualifying child, the filer or the spouse must be 25 to 64 (26 U.S.C. 32(c)(1)(A)(ii)).';
   }
 
   const filingStatuses = [
@@ -179,6 +197,7 @@ export function evaluateHousehold(input) {
     otherDependents,
     householdChildren: evaluated.filter((entry) => entry.tests.home.pass).length,
     earnedCreditOpen,
+    earnedCreditReason,
     childCreditOpen: ctcChildren > 0 || otherDependents > 0,
     notes,
   };

@@ -800,13 +800,17 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
   };
   // Each explanation sits closed beside the thing it explains; this opens one.
   const openTip = async (testId) => {
-    await page.getByTestId(testId).locator('summary').click();
+    await page.getByTestId(testId).locator(':scope > summary').click();
   };
   const row = (testId) => page.getByTestId(testId).innerText();
+  // A rule's entry in a closed "Rule details" list: its id and the day its version took effect, for a reviewer.
+  const ruleDetail = (testId, id) => page.getByTestId(testId).locator('li', { has: page.locator('code', { hasText: new RegExp(`^${id.replaceAll('.', '\\.')}$`) }) }).first().textContent();
   // Adds a child under 17 with a Social Security number valid for work, who lives in the home all year.
   const addChild = async (age) => {
     await page.getByTestId('button-add-person').click();
     const index = (await page.getByLabel('Relationship to the taxpayer').count()) - 1;
+    // Focus moves to the new row's first question.
+    assert.equal(await page.evaluate(() => document.activeElement?.id), await page.getByLabel('Relationship to the taxpayer').nth(index).getAttribute('id'));
     await page.getByLabel('Relationship to the taxpayer').nth(index).selectOption('child');
     await page.getByLabel('Age', { exact: true }).nth(index).fill(age);
     await page.getByLabel('Their identification number').nth(index).selectOption('ssn_work');
@@ -843,19 +847,20 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     assert.match(await row('wic-person-0'), /^Person 1, age 4, a child under 5: WIC likely\./);
     assert.match(await row('basis-wic'), /for WIC screening\.$/);
     await openTip('tip-wic');
-    await page.getByTestId('tip-wic').getByText('Rule wic.monthly-income-eligibility-guideline-for-family-size, in force from July 1, 2026').first().waitFor();
+    assert.match(await ruleDetail('tip-wic', 'wic.monthly-income-eligibility-guideline-for-family-size'), /version in force from July 1, 2026\.$/);
+    assert.equal(await page.getByTestId('tip-wic').getByText(/^Rule wic\./).count(), 0, 'no rule id shows outside the rule details');
     assert.ok(await page.getByTestId('tip-wic').locator('a[href^="https://www.govinfo.gov/"]').count() > 0, 'the WIC limit links to the Federal Register');
     // LIHEAP: $22,200 is under 110 percent of the $27,320 poverty guideline for 3.
     await page.getByTestId('liheap').waitFor();
     assert.equal(await row('text-liheap-answer'), 'Within the federal LIHEAP income limit.');
     await openTip('tip-liheap');
-    await page.getByTestId('tip-liheap').getByText('Rule liheap.sixty-percent-of-state-median-income-for-household, in force from October 1, 2026').first().waitFor();
+    assert.match(await ruleDetail('tip-liheap', 'liheap.sixty-percent-of-state-median-income-for-household'), /version in force from October 1, 2026\.$/);
     await page.getByTestId('tip-liheap').getByText('$65,359').waitFor();
     // School meals: the 7-year-old's school serves meals, and the SNAP check found the family likely, so free meals by direct certification.
     await page.getByTestId('school-meals').waitFor();
     assert.match(await row('school-meals-person-1'), /^Person 2, age 7: Free meals\. The family may get SNAP[\s\S]*certifies the child for free meals from SNAP records/);
     await openTip('tip-school-meals');
-    await page.getByTestId('tip-school-meals').getByText('Rule free-and-reduced-price-meals.eligibility, in force from July 1, 2026').waitFor();
+    assert.match(await ruleDetail('tip-school-meals', 'free-and-reduced-price-meals.eligibility'), /version in force from July 1, 2026\.$/);
     // Summer EBT: the 7-year-old may be eligible for summer 2027; Pennsylvania's agency decides whether it takes part.
     await page.getByTestId('summer-ebt').waitFor();
     assert.match(await row('summer-ebt-person-1'), /^Person 2, age 7: May be eligible\./);
@@ -865,9 +870,10 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     await page.getByTestId('tanf').waitFor();
     assert.equal(await row('text-tanf-answer'), 'Not likely.');
     await openTip('tip-tanf');
-    await page.getByTestId('tip-tanf').getByText('Rule tanf.screen.maximum-grant, in force from January 1, 2026').first().waitFor();
+    assert.match(await ruleDetail('tip-tanf', 'tanf.screen.maximum-grant'), /version in force from January 1, 2026\.$/);
     assert.match(await page.getByTestId('referral').innerText(), /Rests on the consent to disclose[\s\S]*the Pennsylvania agency that runs SNAP, Medicaid and TANF[\s\S]*County\s*Philadelphia[\s\S]*Rent or mortgage a month\s*\$1,000/);
-    assert.equal(await row('text-referral-not-sent'), 'Nothing was sent. This is a demonstration.');
+    assert.equal(await row('text-referral-not-sent'), 'This website sends nothing. The taxpayer, or the tax site under the signed consent, gives the referral to the Pennsylvania agency that runs SNAP, Medicaid and TANF.');
+    assert.match(await page.getByTestId('referral').innerText(), /Taxpayer name\s*Jordan Rivera/);
     await openTip('tip-refund');
     await page.getByRole('button', { name: /\$30,000/ }).click();
     await page.getByTestId('row-eitc').filter({ hasText: '$6,024' }).waitFor();
@@ -890,6 +896,8 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     assert.equal(await heading(), 'Parts I and II: the taxpayer and the household');
     assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'Parts I and II: the taxpayer and the household', 'the screen title is the page heading');
     await page.getByText('Step 1 of 6').waitFor();
+    // The step names stay on screen at phone width.
+    assert.equal(await page.locator('.usa-step-indicator__segment-label').first().isVisible(), true, 'step names show at 390px');
     await next();
     await page.getByRole('alert').filter({ hasText: 'Select whether the taxpayer was married on December 31, 2026.' }).waitFor();
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('role')), 'alert', 'the error summary takes focus');
@@ -912,7 +920,7 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     await next();
     // Part III asks whether anyone in the household had other income: yes or no, with nothing chosen ahead of time.
     await page.getByRole('alert').filter({ hasText: 'Select whether anyone in the household had income other than wages.' }).waitFor();
-    assert.match(await page.locator('.screener-other-income').first().innerText(), /Site question for benefits/);
+    assert.match(await page.locator('.screener-other-income').first().innerText(), /Asked for the benefits checks\. Form 13614-C does not ask this\./);
     await page.getByTestId('button-other-income-no').check();
     // The SNAP questions in Part III: disability benefits, and the farmworker test explained with the rule's figures.
     await page.getByRole('alert').filter({ hasText: 'Select whether anyone in the household gets disability benefits.' }).waitFor();
@@ -920,18 +928,19 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     await page.getByTestId('button-disability-benefits-no').check();
     await page.getByTestId('button-destitute-farmworker-no').check();
     await next();
-    assert.match(await page.locator('.screener-field', { has: page.getByTestId('input-rent') }).innerText(), /Site question for benefits/);
+    assert.match(await page.locator('.screener-field', { has: page.getByTestId('input-rent') }).innerText(), /Asked for the benefits checks\./);
     await page.getByTestId('input-rent').fill('1400');
     // No one is 60 or older or gets disability benefits, so the screen asks no medical costs.
     await page.getByTestId('button-utility-kind-none').waitFor();
     assert.equal(await page.getByTestId('input-medical').count(), 0);
     await next();
     await page.getByRole('alert').filter({ hasText: 'Select the utilities the household pays apart from rent or mortgage.' }).waitFor();
-    await page.getByRole('alert').filter({ hasText: 'Cash and bank accounts: Enter whole dollars' }).waitFor();
-    // Pennsylvania's fiscal year 2027 allowance is not in the shared rules, so the screen says so and asks what they pay.
+    await page.getByRole('alert').filter({ hasText: 'Cash and bank accounts: Enter an amount from $0' }).waitFor();
+    // Pennsylvania's fiscal year 2027 allowance comes from its SNAP Handbook, so the screen needs no bills.
     await page.getByTestId('button-utility-kind-heating-and-cooling').check();
-    assert.match(await row('text-utility-allowance-unknown'), /cannot tell Pennsylvania's standard utility allowance for February 2027/);
-    await page.getByTestId('input-utility-costs').waitFor();
+    assert.match(await row('text-utility-allowance'), /Pennsylvania's standard utility allowance for this is \$887 a month in February 2027/);
+    assert.ok(await page.getByTestId('text-utility-allowance').locator('a[href*="services.dpw.state.pa.us"]').count() > 0, 'the allowance links to the Handbook');
+    assert.equal(await page.getByTestId('input-utility-costs').count(), 0);
     await page.getByTestId('button-utility-kind-none').check();
     assert.equal(await page.getByTestId('input-utility-costs').count(), 0);
     await page.getByTestId('input-cash-and-bank').fill('500');
@@ -957,6 +966,13 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'input-use-pin');
     await page.getByTestId('input-use-pin').fill('13579');
     await page.getByTestId('input-disclose-pin').fill('');
+    // A signed form names the taxpayer and the preparer, so the names are asked before it counts.
+    await next();
+    await page.getByRole('alert').filter({ hasText: "Type the taxpayer's name, which both consent forms carry." }).waitFor();
+    assert.match(await page.getByTestId('consent-to-use').innerText(), /Tax return preparer\s*Not filled in yet/);
+    await page.getByTestId('input-taxpayer-name').fill('Alex Morgan');
+    await page.getByTestId('input-site-name').fill('Northside Free Tax Site');
+    assert.match(await page.getByTestId('consent-to-use').innerText(), /Tax return preparer\s*Northside Free Tax Site[\s\S]*Taxpayer\s*Alex Morgan/);
     await next();
 
     assert.equal(await heading(), 'Quality review');
@@ -974,13 +990,15 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     await openTip('tip-snap');
     assert.ok(await page.getByTestId('tip-snap').locator('a[href^="https://www.usda.gov/"]').count() > 0, 'the SNAP lines link to the USDA memo');
     // The SNAP lines read the shared rules, and qc_platform's calc() works the same worksheet as the check.
-    await page.getByTestId('tip-snap').getByText('Rule snap.l32, in force from October 1, 2026').waitFor();
+    assert.match(await ruleDetail('tip-snap', 'snap.l32'), /version in force from October 1, 2026\.$/);
+    // A rule whose stored start is a stand-in day shows no start day.
+    assert.doesNotMatch(await ruleDetail('tip-snap', 'snap.l9'), /in force from/);
     await page.getByTestId('snap-cross-check').filter({ hasText: 'both give the same amount' }).waitFor();
     await openTip('tip-refund');
     await page.getByTestId('tip-refund').getByRole('img', { name: /Tax credits and a year of SNAP from \$0 to \$100,000 of pay/ }).waitFor();
     // The return's lines read the shared rules, which cite Rev. Proc. 2025-32 as printed in Internal Revenue Bulletin 2025-45.
     assert.ok(await page.getByTestId('tip-refund').locator('a[href^="https://www.irs.gov/irb/2025-45_IRB"]').count() > 0, 'the return lines link to Rev. Proc. 2025-32');
-    await page.getByTestId('tip-refund').getByText('Rule federal.income-tax.regular-tax, in force from January 1, 2026').waitFor();
+    assert.match(await ruleDetail('tip-refund', 'federal.income-tax.regular-tax'), /version in force from January 1, 2026\.$/);
     await page.getByTestId('tax-cross-check').filter({ hasText: 'both give the same amount' }).waitFor();
     await openTip('tip-refund-benefits');
     assert.ok(await page.getByTestId('tip-refund-benefits').locator('a').count() > 0, 'the refund rule links its source');
@@ -1017,11 +1035,12 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     await changeAnswer('wages from jobs');
     await page.getByTestId('input-wages').fill('abc');
     await next();
-    await page.getByRole('alert').filter({ hasText: 'Enter whole dollars from $0 to $100,000.' }).waitFor();
+    await page.getByRole('alert').filter({ hasText: 'Enter an amount from $0 to $100,000, in dollars and cents, such as 38500.75.' }).waitFor();
     assert.equal(await page.getByTestId('input-wages').getAttribute('aria-invalid'), 'true');
     assert.equal(await page.getByTestId('input-wages').inputValue(), 'abc', 'the field keeps what was typed');
     assert.match(await page.title(), /^Error: /);
-    await page.getByTestId('input-wages').fill('30000');
+    // Cents are rounded to whole dollars as on the return: $29,999.50 counts as $30,000.
+    await page.getByTestId('input-wages').fill('29999.50');
     await next();
     await changeAnswer('household members');
     await addChild('12');
@@ -1034,7 +1053,7 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
 
     await page.getByRole('button', { name: 'Change answers' }).click();
     await changeAnswer('wages from jobs');
-    assert.equal(await page.getByTestId('input-wages').inputValue(), '30000');
+    assert.equal(await page.getByTestId('input-wages').inputValue(), '29999.50');
     assert.equal(await page.getByTestId('input-wages').getAttribute('aria-invalid'), null);
     await page.getByTestId('input-wages').fill('100');
     await page.getByTestId('input-withheld').fill('200');
@@ -1130,7 +1149,8 @@ test('the SNAP check uses the jurisdiction\'s utility allowance, the medical ded
     assert.match(await page.getByTestId('text-medical-why').innerText(), /disability benefits, so SNAP counts their medical costs over \$35 a month/);
     await page.getByTestId('input-medical').fill('120');
     await page.getByTestId('button-utility-kind-heating-and-cooling').check();
-    assert.match(await page.getByTestId('text-utility-allowance').innerText(), /California's standard utility allowance for this is \$686 a month in February 2027[\s\S]*Rule snap.standard-utility-allowance, in force from October 1, 2026/);
+    assert.match(await page.getByTestId('text-utility-allowance').innerText(), /California's standard utility allowance for this is \$686 a month in February 2027/);
+    assert.match(await page.getByTestId('text-utility-allowance').locator('code').textContent(), /^snap\.standard-utility-allowance$/);
     assert.equal(await page.getByTestId('input-utility-costs').count(), 0, 'the allowance takes the place of the bills');
     await page.getByTestId('input-cash-and-bank').fill('50');
     await next();
@@ -1141,14 +1161,55 @@ test('the SNAP check uses the jurisdiction\'s utility allowance, the medical ded
     await page.getByTestId('text-snap-estimate').filter({ hasText: '$808' }).waitFor();
     const expedited = await page.getByTestId('text-snap-expedited').innerText();
     assert.match(expedited, /They may get SNAP within 7 days of applying\. Test passed: Monthly gross income plus cash and bank accounts less than rent or mortgage plus utilities \(7 CFR 273\.2\(i\)\(1\)\(iii\)\)/);
-    assert.match(expedited, /Rule snap\.exp\.entitled, in force from December 22, 2016\. Rule snap\.exp\.issue-days, in force from December 22, 2016\./);
-    await page.getByTestId('tip-snap').locator('summary').click();
+    assert.doesNotMatch(expedited, /Rule snap\.|December 22, 2016/, 'no rule id or stand-in start day in the answer');
+    assert.equal(await page.getByTestId('text-snap-expedited').locator('code').count(), 2, 'both rules sit in the rule details');
+    await page.getByTestId('tip-snap').locator(':scope > summary').click();
     const tip = page.getByTestId('tip-snap');
     await tip.getByText('Standard utility allowance, heating and cooling').waitFor();
     await tip.getByText('Medical deduction: the State\'s standard, for costs over $35').waitFor();
-    await tip.getByText('Rule snap.medical-deduction, in force from October 1, 2025').waitFor();
+    assert.equal(await tip.locator('code', { hasText: /^snap\.medical-deduction$/ }).count(), 1);
     assert.ok(await tip.locator('a[href^="https://cdss.ca.gov/"]').count() > 0, 'the allowance links to the State notice');
     await page.getByTestId('snap-cross-check').filter({ hasText: 'both give the same amount' }).waitFor();
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
+test('a spouse with only an ITIN: no Earned Income Tax Credit with its reason, and SNAP says it cannot tell', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
+    await page.getByTestId('check-sample-consents').check();
+    await page.getByTestId('button-wages-2220000').click();
+    await page.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=household&change=1`);
+    // At 1280px the visit summary fills the column beside the questions.
+    assert.match(await page.getByTestId('visit-summary').innerText(), /Lives in\s*Pennsylvania[\s\S]*Filing status\s*Head of household/);
+    // A 4-year-old is not asked about pregnancy or breastfeeding.
+    assert.equal(await page.getByText('Is pregnant now', { exact: true }).count(), 0);
+    await page.getByTestId('button-marital-married').check();
+    await page.getByLabel('Spouse\'s age').fill('33');
+    await page.getByLabel('Spouse\'s identification number').selectOption('itin');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('heading', { level: 1, name: 'Filing status for the 2026 return' }).waitFor();
+    await page.getByTestId('button-filing-status-married_filing_jointly').check();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor();
+    await page.getByRole('button', { name: 'See the results' }).click();
+    await page.getByTestId('row-eitc').filter({ hasText: '$0' }).waitFor();
+    assert.match(await page.getByTestId('text-eitc-reason').innerText(), /No Earned Income Tax Credit: the spouse has no Social Security number valid for work[\s\S]*26 U\.S\.C\. 32\(c\)\(1\)\(E\) and 32\(m\)/);
+    assert.match(await page.getByTestId('who-counts').innerText(), /Does not count for the Earned Income Tax Credit: the spouse has no Social Security number valid for work/);
+    assert.doesNotMatch(await page.getByTestId('who-counts').innerText(), /Counts for the Earned Income Tax Credit\./);
+    assert.equal(await page.getByTestId('text-snap-estimate').innerText(), "Can't tell yet.");
+    assert.match(await page.getByTestId('text-snap-noncitizen').innerText(), /The spouse has an ITIN or a Social Security number not valid for work[\s\S]*7 CFR 273\.4[\s\S]*7 CFR 273\.11\(c\)/);
+    // The pay chart says plainly that no credit applies at any pay.
+    await page.getByTestId('tip-refund').locator(':scope > summary').click();
+    await page.getByTestId('tip-refund').getByText(/No Earned Income Tax Credit at any level of pay/).waitFor();
+    // The result's actions are USWDS buttons.
+    assert.equal(await page.locator('.screener-actions .usa-button').count(), 3);
     assert.deepEqual(errors, []);
   } finally {
     await page.close();
