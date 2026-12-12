@@ -28,17 +28,36 @@ async function fromApi() {
   return files;
 }
 
-/** The bundled copy of the same release, written by scripts/rules-loading/copy-benefit-and-tax-rules.mjs. */
-async function fromBundle() {
-  const loaded = await Promise.all([
-    import('./rules.json', { with: { type: 'json' } }),
-    import('./snap-worksheet-rules.json', { with: { type: 'json' } }),
-    import('./medicaid-and-chip-rules.json', { with: { type: 'json' } }),
-    import('./wic-and-liheap-rules.json', { with: { type: 'json' } }),
-    import('./school-meals-and-summer-ebt-rules.json', { with: { type: 'json' } }),
-    import('./tanf-rules.json', { with: { type: 'json' } }),
-    import('./state-eitc-rules.json', { with: { type: 'json' } }),
+/**
+ * The bundled copy of the same release, written by scripts/rules-loading/copy-benefit-and-tax-rules.mjs. Vite turns a
+ * plain import of a JSON file into a module in the build and in development; Node, which runs the tests, needs the
+ * JSON import attribute, which browsers check against the module Vite sends. So each reads it its own way.
+ */
+function bundledModules() {
+  if (typeof window === 'undefined') {
+    return Promise.all([
+      import('./rules.json', { with: { type: 'json' } }),
+      import('./snap-worksheet-rules.json', { with: { type: 'json' } }),
+      import('./medicaid-and-chip-rules.json', { with: { type: 'json' } }),
+      import('./wic-and-liheap-rules.json', { with: { type: 'json' } }),
+      import('./school-meals-and-summer-ebt-rules.json', { with: { type: 'json' } }),
+      import('./tanf-rules.json', { with: { type: 'json' } }),
+      import('./state-eitc-rules.json', { with: { type: 'json' } }),
+    ]);
+  }
+  return Promise.all([
+    import('./rules.json'),
+    import('./snap-worksheet-rules.json'),
+    import('./medicaid-and-chip-rules.json'),
+    import('./wic-and-liheap-rules.json'),
+    import('./school-meals-and-summer-ebt-rules.json'),
+    import('./tanf-rules.json'),
+    import('./state-eitc-rules.json'),
   ]);
+}
+
+async function fromBundle() {
+  const loaded = await bundledModules();
   return Object.fromEntries(RULE_FILES.map((entry, i) => [entry.name, loaded[i].default]));
 }
 

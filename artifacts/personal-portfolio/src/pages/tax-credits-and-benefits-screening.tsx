@@ -673,7 +673,7 @@ export default function TaxCreditsAndBenefitsScreening() {
         <ToolBar name={TOOL_NAME} links={[]} />
         <div className="usa-alert usa-alert--error" role="alert">
           <div className="usa-alert__body">
-            <h2 className="usa-alert__heading">The rules could not load</h2>
+            <h1 className="usa-alert__heading">The rules could not load</h1>
             <p className="usa-alert__text">The tax and benefit rules this screening runs did not load, so it cannot start. Nothing you typed was sent anywhere. Reload the page in a minute to try again.</p>
           </div>
         </div>

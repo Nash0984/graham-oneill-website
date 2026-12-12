@@ -5,7 +5,7 @@
 //   node scripts/rules-loading/copy-benefit-and-tax-rules.mjs              (from a local clone, as before)
 //
 // --from-api reads the newest release the rules repository published into Neon, through its HTTP API worker at the
-// address below (RULES_API_URL may point it at http://127.0.0.1:<port> for a test, and nowhere else). It checks the manifest's SHA-256, every
+// address below. It checks the manifest's SHA-256, every
 // rule against the manifest and the engine against its SHA-256, and fails the build on any difference. If the API
 // cannot be reached or has published nothing yet, it keeps the files already here and says so; set
 // RULES_API_REQUIRED=1 to fail instead. The files it writes are the bundled copy: the page fetches the same release
@@ -109,11 +109,8 @@ function fromClone() {
 class ApiUnavailable extends Error {}
 /** The rules, engine and provenance of one published release, read from the rules API and checked against its manifest. */
 async function fromPublishedRelease() {
-  // The API is the fixed address above, or a local test server on a port RULES_API_URL names. No other address is
-  // fetched, so a value in the environment cannot send the build anywhere else.
-  const localPort = /^http:\/\/127\.0\.0\.1:(\d{2,5})$/u.exec(process.env.RULES_API_URL ?? '')?.[1];
-  if (process.env.RULES_API_URL && process.env.RULES_API_URL !== DEFAULT_RULES_API && !localPort) throw new Error('RULES_API_URL may only name http://127.0.0.1:<port> for a test.');
-  const api = localPort ? `http://127.0.0.1:${Number(localPort)}` : DEFAULT_RULES_API;
+  // The API is the fixed address above. Nothing in the environment changes it, so nothing can send the build elsewhere.
+  const api = DEFAULT_RULES_API;
   const get = async (route, as = 'json') => {
     let response;
     try { response = await fetch(`${api}${route}`, { headers: { accept: as === 'json' ? 'application/json' : '*/*' } }); } catch (error) { throw new ApiUnavailable(`${api} could not be reached (${error.cause?.code ?? error.message}).`); }
