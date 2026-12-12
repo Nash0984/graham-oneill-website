@@ -3,7 +3,7 @@
 // snap.household.same-household and medicaid.magi-household.member. This file only turns the roster into each
 // rule's facts and reads the answers. medicaid-and-chip.js tests each person's income against the Medicaid and CHIP
 // standards. tests/tools-households-by-program.test.mjs checks both.
-import { RULE_BOOK } from '../benefit-and-tax-rules/run-rule.js';
+import { RULE_BOOK } from '../benefit-and-tax-rules/rule-book.js';
 import { SAMPLE_FAMILY } from './sample-family.js';
 
 /** The day the SNAP and Medicaid rules are read on: the month the sample family files. */

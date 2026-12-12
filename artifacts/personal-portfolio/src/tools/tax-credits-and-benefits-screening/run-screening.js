@@ -9,7 +9,7 @@
 // any line where the two differ is listed in the screen's `crossCheck`.
 import { calc } from '../rules-engine/qc-platform/server/domain/calc.ts';
 import { loadSnapWorksheetRuleSet } from '../rules-engine/qc-platform-snap-worksheet-rules.js';
-import { RULE_BOOK, RuleBook } from '../benefit-and-tax-rules/run-rule.js';
+import { RULE_BOOK, RuleBook } from '../benefit-and-tax-rules/rule-book.js';
 import SNAP_WORKSHEET_RULES from '../benefit-and-tax-rules/snap-worksheet-rules.json' with { type: 'json' };
 import RULES from './federal-tax-rules-2026.json' with { type: 'json' };
 import SNAP_SOURCES from './snap-sources.json' with { type: 'json' };

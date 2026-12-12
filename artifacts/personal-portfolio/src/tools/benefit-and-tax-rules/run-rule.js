@@ -1,11 +1,11 @@
-// Runs rules copied from Nash0984/benefit-and-tax-rules (see release.json) in the browser.
-// It evaluates each rule's formal form the way that repo's scripts/check-worked-examples.py does,
-// itself a copy of qc_platform's server/rules/expr.ts: whole numbers of cents, `div` rounds toward
-// minus infinity, and `pct` takes a rate with up to 4 decimals and rounds with its stated mode to its step.
-// A `ref` reads the referenced rule's version in force on the same day. tests/tools-benefit-and-tax-rules.test.mjs
-// runs every copied rule's own worked examples through it.
-import RULES from './rules.json' with { type: 'json' };
-import RELEASE from './release.json' with { type: 'json' };
+// The rule engine every app uses to run the rules in this repository. Copy this folder with the rules from a
+// tagged release; never edit the copy. It evaluates each rule's formal form the way qc_platform's
+// server/rules/expr.ts does: whole numbers of cents, `div` rounds toward minus infinity, and `pct` takes a rate
+// with up to 4 decimals and rounds with its stated mode ("floor", "ceil", anything else half up) to its `step`.
+// A `ref` reads the referenced rule's version in force on the same day. Only active versions decide outcomes
+// (docs/rule-format.md): a draft is read only when `includeDrafts` is set, as the worked-example checks do.
+// scripts/check-worked-examples.mjs runs every rule's worked examples through this file, and
+// scripts/check-worked-examples.py runs them through a separate Python copy; both must pass.
 
 export class RuleError extends Error {}
 
@@ -38,8 +38,11 @@ function divRound(n, d, mode) {
 const same = (a, b) => (typeof a === 'boolean' || typeof b === 'boolean' ? typeof a === 'boolean' && typeof b === 'boolean' && a === b : a === b);
 
 export class RuleBook {
-  constructor(records = RULES) {
+  /** records: the rule records to run. includeDrafts: read a draft version when no active one covers the day. */
+  constructor(records, { includeDrafts = false } = {}) {
+    if (!Array.isArray(records)) throw new RuleError('RuleBook needs an array of rule records');
     this.rules = new Map(records.map((rule) => [rule.id, rule]));
+    this.includeDrafts = includeDrafts;
   }
 
   rule(id) {
@@ -48,10 +51,10 @@ export class RuleBook {
     return rule;
   }
 
-  /** The version of a rule in force on a day (YYYY-MM-DD): an active version first, a draft only when no active one covers the day. */
+  /** The version of a rule in force on a day (YYYY-MM-DD): the active one, or a draft only when includeDrafts is set and no active one covers the day. */
   versionOn(id, day) {
-    const covering = this.rule(id).versions.filter((v) => v.effective.from <= day && day <= (v.effective.to ?? '9999-12-31') && (v.status === 'active' || v.status === 'draft'));
-    const found = covering.find((v) => v.status === 'active') ?? covering.find((v) => v.status === 'draft');
+    const covering = this.rule(id).versions.filter((v) => v.effective.from <= day && day <= (v.effective.to ?? '9999-12-31'));
+    const found = covering.find((v) => v.status === 'active') ?? (this.includeDrafts ? covering.find((v) => v.status === 'draft') : undefined);
     if (!found) throw new RuleError(`${id} has no version in force on ${day}`);
     return found;
   }
@@ -164,6 +167,3 @@ export class RuleBook {
     };
   }
 }
-
-export const RULE_BOOK = new RuleBook();
-export const RULES_RELEASE = { repository: RELEASE.repository, commit: RELEASE.commit };

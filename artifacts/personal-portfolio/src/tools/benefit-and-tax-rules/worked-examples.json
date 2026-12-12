@@ -1063,6 +1063,483 @@
    "expect": 4390000
   }
  ],
+ "fpl.annual.guideline-for-household": [
+  {
+   "name": "One person in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 1,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 1596000
+  },
+  {
+   "name": "Three people in Pennsylvania",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 3,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 2732000
+  },
+  {
+   "name": "Eight people, the last row of the table",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 8,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 5572000
+  },
+  {
+   "name": "Nine people adds $5,680 to the row for 8",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 9,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 6140000
+  },
+  {
+   "name": "Two people in Alaska",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 2,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 2705000
+  },
+  {
+   "name": "Four people in Hawaii",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 4,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 3795000
+  }
+ ],
+ "liheap.categorical-eligibility": [
+  {
+   "name": "No one gets TANF, SSI, SNAP or a needs-based veterans payment",
+   "on": "2026-12-31",
+   "facts": {
+    "household_member_receives_tanf_assistance": false,
+    "household_member_receives_ssi": false,
+    "household_member_receives_snap": false,
+    "household_member_receives_needs_based_veterans_payment": false,
+    "household_ssi_link_excluded_by_8624_i": false
+   },
+   "expect": false
+  },
+  {
+   "name": "A member gets SNAP",
+   "on": "2026-12-31",
+   "facts": {
+    "household_member_receives_tanf_assistance": false,
+    "household_member_receives_ssi": false,
+    "household_member_receives_snap": true,
+    "household_member_receives_needs_based_veterans_payment": false,
+    "household_ssi_link_excluded_by_8624_i": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A member gets TANF cash assistance",
+   "on": "2026-12-31",
+   "facts": {
+    "household_member_receives_tanf_assistance": true,
+    "household_member_receives_ssi": false,
+    "household_member_receives_snap": false,
+    "household_member_receives_needs_based_veterans_payment": false,
+    "household_ssi_link_excluded_by_8624_i": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A member gets SSI",
+   "on": "2026-12-31",
+   "facts": {
+    "household_member_receives_tanf_assistance": false,
+    "household_member_receives_ssi": true,
+    "household_member_receives_snap": false,
+    "household_member_receives_needs_based_veterans_payment": false,
+    "household_ssi_link_excluded_by_8624_i": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A member gets a VA pension (38 U.S.C. 1521)",
+   "on": "2026-12-31",
+   "facts": {
+    "household_member_receives_tanf_assistance": false,
+    "household_member_receives_ssi": false,
+    "household_member_receives_snap": false,
+    "household_member_receives_needs_based_veterans_payment": true,
+    "household_ssi_link_excluded_by_8624_i": false
+   },
+   "expect": true
+  },
+  {
+   "name": "SSI only, through a member in a Medicaid institution at the reduced SSI rate",
+   "on": "2026-12-31",
+   "facts": {
+    "household_member_receives_tanf_assistance": false,
+    "household_member_receives_ssi": true,
+    "household_member_receives_snap": false,
+    "household_member_receives_needs_based_veterans_payment": false,
+    "household_ssi_link_excluded_by_8624_i": true
+   },
+   "expect": false
+  },
+  {
+   "name": "That excluded SSI link does not matter when a member also gets SNAP",
+   "on": "2026-12-31",
+   "facts": {
+    "household_member_receives_tanf_assistance": false,
+    "household_member_receives_ssi": true,
+    "household_member_receives_snap": true,
+    "household_member_receives_needs_based_veterans_payment": false,
+    "household_ssi_link_excluded_by_8624_i": true
+   },
+   "expect": true
+  }
+ ],
+ "liheap.income-at-or-under-federal-maximum": [
+  {
+   "name": "Pennsylvania, 4 people, $77,809: at 60 percent of SMI",
+   "on": "2026-12-31",
+   "facts": {
+    "household_yearly_income_cents": 7780900,
+    "household_size": 4,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false,
+    "jurisdiction_code": "PA"
+   },
+   "expect": true
+  },
+  {
+   "name": "Pennsylvania, 4 people, $77,809.01 fails",
+   "on": "2026-12-31",
+   "facts": {
+    "household_yearly_income_cents": 7780901,
+    "household_size": 4,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false,
+    "jurisdiction_code": "PA"
+   },
+   "expect": false
+  },
+  {
+   "name": "Mississippi, 7 people, $75,060: 150 percent of the guideline ($50,040) is above 60 percent of SMI ($72,920)",
+   "on": "2026-12-31",
+   "facts": {
+    "household_yearly_income_cents": 7506000,
+    "household_size": 7,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false,
+    "jurisdiction_code": "MS"
+   },
+   "expect": true
+  },
+  {
+   "name": "Mississippi, 7 people, $75,060.01 fails",
+   "on": "2026-12-31",
+   "facts": {
+    "household_yearly_income_cents": 7506001,
+    "household_size": 7,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false,
+    "jurisdiction_code": "MS"
+   },
+   "expect": false
+  },
+  {
+   "name": "Alaska, 1 person, $43,444 passes at 60 percent of SMI",
+   "on": "2026-12-31",
+   "facts": {
+    "household_yearly_income_cents": 4344400,
+    "household_size": 1,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false,
+    "jurisdiction_code": "AK"
+   },
+   "expect": true
+  },
+  {
+   "name": "Hawaii, 2 people, $56,493 fails ($56,492)",
+   "on": "2026-12-31",
+   "facts": {
+    "household_yearly_income_cents": 5649300,
+    "household_size": 2,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true,
+    "jurisdiction_code": "HI"
+   },
+   "expect": false
+  },
+  {
+   "name": "Ohio, 13 people, $126,180: 150 percent of the guideline ($84,120) is above 60 percent of SMI for 13 ($108,149)",
+   "on": "2026-12-31",
+   "facts": {
+    "household_yearly_income_cents": 12618000,
+    "household_size": 13,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false,
+    "jurisdiction_code": "OH"
+   },
+   "expect": true
+  },
+  {
+   "name": "Ohio, 13 people, $126,180.01 fails",
+   "on": "2026-12-31",
+   "facts": {
+    "household_yearly_income_cents": 12618001,
+    "household_size": 13,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false,
+    "jurisdiction_code": "OH"
+   },
+   "expect": false
+  }
+ ],
+ "liheap.income-below-110-percent-of-poverty": [
+  {
+   "name": "Pennsylvania, 3 people, $30,051.99 is under 110 percent of $27,320 ($30,052)",
+   "on": "2026-12-31",
+   "facts": {
+    "household_yearly_income_cents": 3005199,
+    "household_size": 3,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Pennsylvania, 3 people, $30,052 is not less than 110 percent",
+   "on": "2026-12-31",
+   "facts": {
+    "household_yearly_income_cents": 3005200,
+    "household_size": 3,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Alaska, 1 person, $21,944 is under 110 percent of $19,950 ($21,945)",
+   "on": "2026-12-31",
+   "facts": {
+    "household_yearly_income_cents": 2194400,
+    "household_size": 1,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": true
+  }
+ ],
+ "liheap.sixty-percent-of-state-median-income-for-household": [
+  {
+   "name": "Pennsylvania, 4 people: $77,809",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_code": "PA",
+    "household_size": 4
+   },
+   "expect": 7780900
+  },
+  {
+   "name": "Pennsylvania, 1 person: $40,460",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_code": "PA",
+    "household_size": 1
+   },
+   "expect": 4046000
+  },
+  {
+   "name": "Pennsylvania, 12 people: $116,713",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_code": "PA",
+    "household_size": 12
+   },
+   "expect": 11671300
+  },
+  {
+   "name": "Pennsylvania, 13 people: 153 percent of $77,809 rounded down, $119,047",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_code": "PA",
+    "household_size": 13
+   },
+   "expect": 11904700
+  },
+  {
+   "name": "Pennsylvania, 15 people: 159 percent of $77,809 rounded down, $123,716",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_code": "PA",
+    "household_size": 15
+   },
+   "expect": 12371600
+  },
+  {
+   "name": "Alaska, 2 people: $56,811",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_code": "AK",
+    "household_size": 2
+   },
+   "expect": 5681100
+  },
+  {
+   "name": "District of Columbia, 7 people: $163,620",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_code": "DC",
+    "household_size": 7
+   },
+   "expect": 16362000
+  },
+  {
+   "name": "Mississippi, 7 people: $72,920",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_code": "MS",
+    "household_size": 7
+   },
+   "expect": 7292000
+  },
+  {
+   "name": "Wyoming, 6 people: $91,025",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_code": "WY",
+    "household_size": 6
+   },
+   "expect": 9102500
+  },
+  {
+   "name": "Puerto Rico, 3 people: $22,529",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_code": "PR",
+    "household_size": 3
+   },
+   "expect": 2252900
+  },
+  {
+   "name": "Guam has no ACF figure: 0",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_code": "GU",
+    "household_size": 4
+   },
+   "expect": 0
+  }
+ ],
+ "liheap.state-median-income-figures-published": [
+  {
+   "name": "Pennsylvania has figures",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_code": "PA"
+   },
+   "expect": true
+  },
+  {
+   "name": "Puerto Rico has figures",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_code": "PR"
+   },
+   "expect": true
+  },
+  {
+   "name": "District of Columbia has figures",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_code": "DC"
+   },
+   "expect": true
+  },
+  {
+   "name": "Guam has no figures",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_code": "GU"
+   },
+   "expect": false
+  },
+  {
+   "name": "A mistyped code has no figures",
+   "on": "2026-12-31",
+   "facts": {
+    "jurisdiction_code": "PX"
+   },
+   "expect": false
+  }
+ ],
+ "liheap.within-federal-eligibility-limits": [
+  {
+   "name": "Pennsylvania, 4 people, $77,809, no benefits: within",
+   "on": "2026-12-31",
+   "facts": {
+    "household_yearly_income_cents": 7780900,
+    "household_size": 4,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false,
+    "jurisdiction_code": "PA",
+    "household_member_receives_tanf_assistance": false,
+    "household_member_receives_ssi": false,
+    "household_member_receives_snap": false,
+    "household_member_receives_needs_based_veterans_payment": false,
+    "household_ssi_link_excluded_by_8624_i": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Pennsylvania, 4 people, $90,000, no benefits: outside",
+   "on": "2026-12-31",
+   "facts": {
+    "household_yearly_income_cents": 9000000,
+    "household_size": 4,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false,
+    "jurisdiction_code": "PA",
+    "household_member_receives_tanf_assistance": false,
+    "household_member_receives_ssi": false,
+    "household_member_receives_snap": false,
+    "household_member_receives_needs_based_veterans_payment": false,
+    "household_ssi_link_excluded_by_8624_i": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Pennsylvania, 4 people, $90,000 with a member on SSI: within",
+   "on": "2026-12-31",
+   "facts": {
+    "household_yearly_income_cents": 9000000,
+    "household_size": 4,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false,
+    "jurisdiction_code": "PA",
+    "household_member_receives_tanf_assistance": false,
+    "household_member_receives_ssi": true,
+    "household_member_receives_snap": false,
+    "household_member_receives_needs_based_veterans_payment": false,
+    "household_ssi_link_excluded_by_8624_i": false
+   },
+   "expect": true
+  }
+ ],
  "medicaid.magi-household.member": [
   {
    "name": "The person themself",
@@ -1879,6 +2356,1792 @@
     "younger_under_parental_control_of_older": false
    },
    "expect": false
+  }
+ ],
+ "wic.adjunct-income-eligibility": [
+  {
+   "name": "No program: not adjunctively income eligible",
+   "on": "2026-12-31",
+   "facts": {
+    "x_certified_eligible_for_snap": false,
+    "x_certified_or_presumptively_eligible_for_tanf": false,
+    "x_certified_or_presumptively_eligible_for_medicaid": false,
+    "x_family_certified_eligible_for_tanf": false,
+    "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Certified for SNAP",
+   "on": "2026-12-31",
+   "facts": {
+    "x_certified_eligible_for_snap": true,
+    "x_certified_or_presumptively_eligible_for_tanf": false,
+    "x_certified_or_presumptively_eligible_for_medicaid": false,
+    "x_family_certified_eligible_for_tanf": false,
+    "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Presumptively eligible for Medicaid",
+   "on": "2026-12-31",
+   "facts": {
+    "x_certified_eligible_for_snap": false,
+    "x_certified_or_presumptively_eligible_for_tanf": false,
+    "x_certified_or_presumptively_eligible_for_medicaid": true,
+    "x_family_certified_eligible_for_tanf": false,
+    "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Certified or presumptively eligible for TANF",
+   "on": "2026-12-31",
+   "facts": {
+    "x_certified_eligible_for_snap": false,
+    "x_certified_or_presumptively_eligible_for_tanf": true,
+    "x_certified_or_presumptively_eligible_for_medicaid": false,
+    "x_family_certified_eligible_for_tanf": false,
+    "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A child whose family is certified for TANF",
+   "on": "2026-12-31",
+   "facts": {
+    "x_certified_eligible_for_snap": false,
+    "x_certified_or_presumptively_eligible_for_tanf": false,
+    "x_certified_or_presumptively_eligible_for_medicaid": false,
+    "x_family_certified_eligible_for_tanf": true,
+    "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A child whose pregnant mother is certified for Medicaid",
+   "on": "2026-12-31",
+   "facts": {
+    "x_certified_eligible_for_snap": false,
+    "x_certified_or_presumptively_eligible_for_tanf": false,
+    "x_certified_or_presumptively_eligible_for_medicaid": false,
+    "x_family_certified_eligible_for_tanf": false,
+    "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": true
+   },
+   "expect": true
+  }
+ ],
+ "wic.annual-income-eligibility-guideline-for-family-size": [
+  {
+   "name": "Family of 1, the 48 States, DC, Guam and the territories: $29,526 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 1,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 2952600
+  },
+  {
+   "name": "Family of 2, the 48 States, DC, Guam and the territories: $40,034 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 2,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 4003400
+  },
+  {
+   "name": "Family of 3, the 48 States, DC, Guam and the territories: $50,542 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 3,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 5054200
+  },
+  {
+   "name": "Family of 4, the 48 States, DC, Guam and the territories: $61,050 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 4,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 6105000
+  },
+  {
+   "name": "Family of 5, the 48 States, DC, Guam and the territories: $71,558 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 5,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 7155800
+  },
+  {
+   "name": "Family of 6, the 48 States, DC, Guam and the territories: $82,066 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 6,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 8206600
+  },
+  {
+   "name": "Family of 7, the 48 States, DC, Guam and the territories: $92,574 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 7,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 9257400
+  },
+  {
+   "name": "Family of 8, the 48 States, DC, Guam and the territories: $103,082 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 8,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 10308200
+  },
+  {
+   "name": "Family of 9, the 48 States, DC, Guam and the territories: $113,590 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 9,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 11359000
+  },
+  {
+   "name": "Family of 10, the 48 States, DC, Guam and the territories: $124,098 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 10,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 12409800
+  },
+  {
+   "name": "Family of 11, the 48 States, DC, Guam and the territories: $134,606 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 11,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 13460600
+  },
+  {
+   "name": "Family of 12, the 48 States, DC, Guam and the territories: $145,114 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 12,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 14511400
+  },
+  {
+   "name": "Family of 13, the 48 States, DC, Guam and the territories: $155,622 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 13,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 15562200
+  },
+  {
+   "name": "Family of 14, the 48 States, DC, Guam and the territories: $166,130 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 14,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 16613000
+  },
+  {
+   "name": "Family of 15, the 48 States, DC, Guam and the territories: $176,638 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 15,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 17663800
+  },
+  {
+   "name": "Family of 16, the 48 States, DC, Guam and the territories: $187,146 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 16,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 18714600
+  },
+  {
+   "name": "Family of 1, Alaska: $36,908 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 1,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 3690800
+  },
+  {
+   "name": "Family of 2, Alaska: $50,043 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 2,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 5004300
+  },
+  {
+   "name": "Family of 3, Alaska: $63,178 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 3,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 6317800
+  },
+  {
+   "name": "Family of 4, Alaska: $76,313 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 4,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 7631300
+  },
+  {
+   "name": "Family of 5, Alaska: $89,448 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 5,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 8944800
+  },
+  {
+   "name": "Family of 6, Alaska: $102,583 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 6,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 10258300
+  },
+  {
+   "name": "Family of 7, Alaska: $115,718 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 7,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 11571800
+  },
+  {
+   "name": "Family of 8, Alaska: $128,853 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 8,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 12885300
+  },
+  {
+   "name": "Family of 9, Alaska: $141,988 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 9,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 14198800
+  },
+  {
+   "name": "Family of 10, Alaska: $155,123 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 10,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 15512300
+  },
+  {
+   "name": "Family of 11, Alaska: $168,258 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 11,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 16825800
+  },
+  {
+   "name": "Family of 12, Alaska: $181,393 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 12,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 18139300
+  },
+  {
+   "name": "Family of 13, Alaska: $194,528 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 13,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 19452800
+  },
+  {
+   "name": "Family of 14, Alaska: $207,663 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 14,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 20766300
+  },
+  {
+   "name": "Family of 15, Alaska: $220,798 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 15,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 22079800
+  },
+  {
+   "name": "Family of 16, Alaska: $233,933 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 16,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 23393300
+  },
+  {
+   "name": "Family of 1, Hawaii: $33,966 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 1,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 3396600
+  },
+  {
+   "name": "Family of 2, Hawaii: $46,047 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 2,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 4604700
+  },
+  {
+   "name": "Family of 3, Hawaii: $58,127 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 3,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 5812700
+  },
+  {
+   "name": "Family of 4, Hawaii: $70,208 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 4,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 7020800
+  },
+  {
+   "name": "Family of 5, Hawaii: $82,288 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 5,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 8228800
+  },
+  {
+   "name": "Family of 6, Hawaii: $94,369 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 6,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 9436900
+  },
+  {
+   "name": "Family of 7, Hawaii: $106,449 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 7,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 10644900
+  },
+  {
+   "name": "Family of 8, Hawaii: $118,530 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 8,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 11853000
+  },
+  {
+   "name": "Family of 9, Hawaii: $130,610 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 9,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 13061000
+  },
+  {
+   "name": "Family of 10, Hawaii: $142,691 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 10,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 14269100
+  },
+  {
+   "name": "Family of 11, Hawaii: $154,771 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 11,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 15477100
+  },
+  {
+   "name": "Family of 12, Hawaii: $166,852 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 12,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 16685200
+  },
+  {
+   "name": "Family of 13, Hawaii: $178,932 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 13,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 17893200
+  },
+  {
+   "name": "Family of 14, Hawaii: $191,013 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 14,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 19101300
+  },
+  {
+   "name": "Family of 15, Hawaii: $203,093 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 15,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 20309300
+  },
+  {
+   "name": "Family of 16, Hawaii: $215,174 a year",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 16,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 21517400
+  },
+  {
+   "name": "A pregnant woman alone, twins expected, uses the row for 3: $50,542",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 1,
+    "embryos_or_fetuses_in_utero_in_family": 2,
+    "x_is_pregnant": true,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 5054200
+  }
+ ],
+ "wic.category": [
+  {
+   "name": "A pregnant woman",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": true,
+    "x_is_breastfeeding": false,
+    "x_pregnancy_ended": false,
+    "x_months_since_pregnancy_ended": 0,
+    "x_age_in_months": 360
+   },
+   "expect": "pregnant"
+  },
+  {
+   "name": "A woman breastfeeding 8 months after giving birth",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_breastfeeding": true,
+    "x_pregnancy_ended": true,
+    "x_months_since_pregnancy_ended": 8,
+    "x_age_in_months": 360
+   },
+   "expect": "breastfeeding"
+  },
+  {
+   "name": "A woman breastfeeding 2 months after giving birth counts as breastfeeding",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_breastfeeding": true,
+    "x_pregnancy_ended": true,
+    "x_months_since_pregnancy_ended": 2,
+    "x_age_in_months": 360
+   },
+   "expect": "breastfeeding"
+  },
+  {
+   "name": "A woman still breastfeeding 12 months after giving birth is past one year",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_breastfeeding": true,
+    "x_pregnancy_ended": true,
+    "x_months_since_pregnancy_ended": 12,
+    "x_age_in_months": 360
+   },
+   "expect": "none"
+  },
+  {
+   "name": "A woman not breastfeeding 5 months after the pregnancy ended",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_breastfeeding": false,
+    "x_pregnancy_ended": true,
+    "x_months_since_pregnancy_ended": 5,
+    "x_age_in_months": 360
+   },
+   "expect": "postpartum"
+  },
+  {
+   "name": "A woman not breastfeeding 6 months after the pregnancy ended",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_breastfeeding": false,
+    "x_pregnancy_ended": true,
+    "x_months_since_pregnancy_ended": 6,
+    "x_age_in_months": 360
+   },
+   "expect": "none"
+  },
+  {
+   "name": "A baby 11 months old",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_breastfeeding": false,
+    "x_pregnancy_ended": false,
+    "x_months_since_pregnancy_ended": 0,
+    "x_age_in_months": 11
+   },
+   "expect": "infant"
+  },
+  {
+   "name": "A child who just turned 1",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_breastfeeding": false,
+    "x_pregnancy_ended": false,
+    "x_months_since_pregnancy_ended": 0,
+    "x_age_in_months": 12
+   },
+   "expect": "child"
+  },
+  {
+   "name": "A child 4 years and 11 months old",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_breastfeeding": false,
+    "x_pregnancy_ended": false,
+    "x_months_since_pregnancy_ended": 0,
+    "x_age_in_months": 59
+   },
+   "expect": "child"
+  },
+  {
+   "name": "A child who just turned 5",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_breastfeeding": false,
+    "x_pregnancy_ended": false,
+    "x_months_since_pregnancy_ended": 0,
+    "x_age_in_months": 60
+   },
+   "expect": "none"
+  },
+  {
+   "name": "An adult who is not pregnant and was not pregnant recently",
+   "on": "2026-12-31",
+   "facts": {
+    "x_is_pregnant": false,
+    "x_is_breastfeeding": false,
+    "x_pregnancy_ended": false,
+    "x_months_since_pregnancy_ended": 0,
+    "x_age_in_months": 360
+   },
+   "expect": "none"
+  }
+ ],
+ "wic.family-size": [
+  {
+   "name": "A parent and two children",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 3,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false
+   },
+   "expect": 3
+  },
+  {
+   "name": "A pregnant woman in a family of 3, twins expected: 5",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 3,
+    "embryos_or_fetuses_in_utero_in_family": 2,
+    "x_is_pregnant": true,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false
+   },
+   "expect": 5
+  },
+  {
+   "name": "The same woman waives the increase: 3",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 3,
+    "embryos_or_fetuses_in_utero_in_family": 2,
+    "x_is_pregnant": true,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": true
+   },
+   "expect": 3
+  },
+  {
+   "name": "Her 3-year-old with the increase used: 4 for one baby expected",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 3,
+    "embryos_or_fetuses_in_utero_in_family": 1,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": true,
+    "x_waives_family_size_increase": false
+   },
+   "expect": 4
+  },
+  {
+   "name": "Her 3-year-old without the increase: 3",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 3,
+    "embryos_or_fetuses_in_utero_in_family": 1,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false
+   },
+   "expect": 3
+  },
+  {
+   "name": "A pregnant woman living alone, one baby expected: 2",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 1,
+    "embryos_or_fetuses_in_utero_in_family": 1,
+    "x_is_pregnant": true,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false
+   },
+   "expect": 2
+  }
+ ],
+ "wic.income-eligibility": [
+  {
+   "name": "Family of 3 in Pennsylvania on $4,212 a month, the guideline",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 3,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false,
+    "x_certified_eligible_for_snap": false,
+    "x_certified_or_presumptively_eligible_for_tanf": false,
+    "x_certified_or_presumptively_eligible_for_medicaid": false,
+    "x_family_certified_eligible_for_tanf": false,
+    "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
+    "family_monthly_gross_income_cents": 421200
+   },
+   "expect": true
+  },
+  {
+   "name": "Family of 3 on $4,212.01 a month fails",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 3,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false,
+    "x_certified_eligible_for_snap": false,
+    "x_certified_or_presumptively_eligible_for_tanf": false,
+    "x_certified_or_presumptively_eligible_for_medicaid": false,
+    "x_family_certified_eligible_for_tanf": false,
+    "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
+    "family_monthly_gross_income_cents": 421201
+   },
+   "expect": false
+  },
+  {
+   "name": "Family of 3 on $6,000 a month with a child certified for Medicaid passes",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 3,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false,
+    "x_certified_eligible_for_snap": false,
+    "x_certified_or_presumptively_eligible_for_tanf": false,
+    "x_certified_or_presumptively_eligible_for_medicaid": true,
+    "x_family_certified_eligible_for_tanf": false,
+    "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
+    "family_monthly_gross_income_cents": 600000
+   },
+   "expect": true
+  },
+  {
+   "name": "Pregnant woman in a family of 2, one baby expected, $4,000 a month passes at the row for 3",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 2,
+    "embryos_or_fetuses_in_utero_in_family": 1,
+    "x_is_pregnant": true,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false,
+    "x_certified_eligible_for_snap": false,
+    "x_certified_or_presumptively_eligible_for_tanf": false,
+    "x_certified_or_presumptively_eligible_for_medicaid": false,
+    "x_family_certified_eligible_for_tanf": false,
+    "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
+    "family_monthly_gross_income_cents": 400000
+   },
+   "expect": true
+  },
+  {
+   "name": "The same woman waiving the increase fails at the row for 2 ($3,337)",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 2,
+    "embryos_or_fetuses_in_utero_in_family": 1,
+    "x_is_pregnant": true,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": true,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false,
+    "x_certified_eligible_for_snap": false,
+    "x_certified_or_presumptively_eligible_for_tanf": false,
+    "x_certified_or_presumptively_eligible_for_medicaid": false,
+    "x_family_certified_eligible_for_tanf": false,
+    "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
+    "family_monthly_gross_income_cents": 400000
+   },
+   "expect": false
+  },
+  {
+   "name": "Family of 4 in Alaska on $6,360 a month passes",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 4,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false,
+    "x_certified_eligible_for_snap": false,
+    "x_certified_or_presumptively_eligible_for_tanf": false,
+    "x_certified_or_presumptively_eligible_for_medicaid": false,
+    "x_family_certified_eligible_for_tanf": false,
+    "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
+    "family_monthly_gross_income_cents": 636000
+   },
+   "expect": true
+  },
+  {
+   "name": "Family of 2 in Hawaii on $3,839 a month fails ($3,838)",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 2,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true,
+    "x_certified_eligible_for_snap": false,
+    "x_certified_or_presumptively_eligible_for_tanf": false,
+    "x_certified_or_presumptively_eligible_for_medicaid": false,
+    "x_family_certified_eligible_for_tanf": false,
+    "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
+    "family_monthly_gross_income_cents": 383900
+   },
+   "expect": false
+  }
+ ],
+ "wic.monthly-income-eligibility-guideline-for-family-size": [
+  {
+   "name": "Family of 1, the 48 States, DC, Guam and the territories: $2,461 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 1,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 246100
+  },
+  {
+   "name": "Family of 2, the 48 States, DC, Guam and the territories: $3,337 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 2,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 333700
+  },
+  {
+   "name": "Family of 3, the 48 States, DC, Guam and the territories: $4,212 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 3,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 421200
+  },
+  {
+   "name": "Family of 4, the 48 States, DC, Guam and the territories: $5,088 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 4,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 508800
+  },
+  {
+   "name": "Family of 5, the 48 States, DC, Guam and the territories: $5,964 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 5,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 596400
+  },
+  {
+   "name": "Family of 6, the 48 States, DC, Guam and the territories: $6,839 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 6,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 683900
+  },
+  {
+   "name": "Family of 7, the 48 States, DC, Guam and the territories: $7,715 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 7,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 771500
+  },
+  {
+   "name": "Family of 8, the 48 States, DC, Guam and the territories: $8,591 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 8,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 859100
+  },
+  {
+   "name": "Family of 9, the 48 States, DC, Guam and the territories: $9,466 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 9,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 946600
+  },
+  {
+   "name": "Family of 10, the 48 States, DC, Guam and the territories: $10,342 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 10,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 1034200
+  },
+  {
+   "name": "Family of 11, the 48 States, DC, Guam and the territories: $11,218 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 11,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 1121800
+  },
+  {
+   "name": "Family of 12, the 48 States, DC, Guam and the territories: $12,093 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 12,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 1209300
+  },
+  {
+   "name": "Family of 13, the 48 States, DC, Guam and the territories: $12,969 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 13,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 1296900
+  },
+  {
+   "name": "Family of 14, the 48 States, DC, Guam and the territories: $13,845 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 14,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 1384500
+  },
+  {
+   "name": "Family of 15, the 48 States, DC, Guam and the territories: $14,720 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 15,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 1472000
+  },
+  {
+   "name": "Family of 16, the 48 States, DC, Guam and the territories: $15,596 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 16,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": false
+   },
+   "expect": 1559600
+  },
+  {
+   "name": "Family of 1, Alaska: $3,076 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 1,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 307600
+  },
+  {
+   "name": "Family of 2, Alaska: $4,171 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 2,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 417100
+  },
+  {
+   "name": "Family of 3, Alaska: $5,265 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 3,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 526500
+  },
+  {
+   "name": "Family of 4, Alaska: $6,360 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 4,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 636000
+  },
+  {
+   "name": "Family of 5, Alaska: $7,454 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 5,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 745400
+  },
+  {
+   "name": "Family of 6, Alaska: $8,549 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 6,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 854900
+  },
+  {
+   "name": "Family of 7, Alaska: $9,644 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 7,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 964400
+  },
+  {
+   "name": "Family of 8, Alaska: $10,738 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 8,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 1073800
+  },
+  {
+   "name": "Family of 9, Alaska: $11,833 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 9,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 1183300
+  },
+  {
+   "name": "Family of 10, Alaska: $12,927 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 10,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 1292700
+  },
+  {
+   "name": "Family of 11, Alaska: $14,022 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 11,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 1402200
+  },
+  {
+   "name": "Family of 12, Alaska: $15,117 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 12,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 1511700
+  },
+  {
+   "name": "Family of 13, Alaska: $16,211 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 13,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 1621100
+  },
+  {
+   "name": "Family of 14, Alaska: $17,306 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 14,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 1730600
+  },
+  {
+   "name": "Family of 15, Alaska: $18,400 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 15,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 1840000
+  },
+  {
+   "name": "Family of 16, Alaska: $19,495 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 16,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": true,
+    "lives_in_hawaii": false
+   },
+   "expect": 1949500
+  },
+  {
+   "name": "Family of 1, Hawaii: $2,831 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 1,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 283100
+  },
+  {
+   "name": "Family of 2, Hawaii: $3,838 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 2,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 383800
+  },
+  {
+   "name": "Family of 3, Hawaii: $4,844 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 3,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 484400
+  },
+  {
+   "name": "Family of 4, Hawaii: $5,851 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 4,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 585100
+  },
+  {
+   "name": "Family of 5, Hawaii: $6,858 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 5,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 685800
+  },
+  {
+   "name": "Family of 6, Hawaii: $7,865 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 6,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 786500
+  },
+  {
+   "name": "Family of 7, Hawaii: $8,871 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 7,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 887100
+  },
+  {
+   "name": "Family of 8, Hawaii: $9,878 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 8,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 987800
+  },
+  {
+   "name": "Family of 9, Hawaii: $10,885 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 9,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 1088500
+  },
+  {
+   "name": "Family of 10, Hawaii: $11,891 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 10,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 1189100
+  },
+  {
+   "name": "Family of 11, Hawaii: $12,898 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 11,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 1289800
+  },
+  {
+   "name": "Family of 12, Hawaii: $13,905 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 12,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 1390500
+  },
+  {
+   "name": "Family of 13, Hawaii: $14,911 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 13,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 1491100
+  },
+  {
+   "name": "Family of 14, Hawaii: $15,918 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 14,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 1591800
+  },
+  {
+   "name": "Family of 15, Hawaii: $16,925 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 15,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 1692500
+  },
+  {
+   "name": "Family of 16, Hawaii: $17,932 a month",
+   "on": "2026-12-31",
+   "facts": {
+    "household_size": 16,
+    "embryos_or_fetuses_in_utero_in_family": 0,
+    "x_is_pregnant": false,
+    "x_is_family_member_of_pregnant_woman_and_increase_used": false,
+    "x_waives_family_size_increase": false,
+    "lives_in_alaska": false,
+    "lives_in_hawaii": true
+   },
+   "expect": 1793200
   }
  ]
 }
