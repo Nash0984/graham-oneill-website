@@ -91,9 +91,19 @@ const HOST_CHARACTERS = /^[a-z0-9.-]+$/i;
 // Try it: https://regex101.com/?regex=%5B%5E.%5D%5C.%5Ba-z%5D%7B2%2C%7D%24&testString=bit.ly%0Ae.g%0A3.5&flavor=javascript&flags=i
 const HOST_ENDING = /[^.]\.[a-z]{2,}$/i;
 const PROTOCOLS = ['http://', 'https://'];
-// Punctuation around a word: "(www.dhs.pa.gov)." becomes "www.dhs.pa.gov"; "dhs.pa.gov" is left as it is.
-// Try it: https://regex101.com/?regex=%5E%5B%28%5C%22%27%5B%3C%5D%2B%7C%5B.%2C%3B%3A%21%3F%29%5C%22%27%5C%5D%3E%5D%2B%24&testString=%28www.dhs.pa.gov%29.&flavor=javascript&flags=g
-const EDGE_PUNCTUATION = /^[("'[<]+|[.,;:!?)"'\]>]+$/g;
+// Punctuation that can open or close a word around a web address. Trimmed with string steps, not a pattern, so a
+// long run of punctuation costs no backtracking.
+const OPENING_MARKS = new Set(Array.from('("\'[<'));
+const CLOSING_MARKS = new Set(Array.from('.,;:!?)"\']>'));
+
+/** The word without opening or closing punctuation: "(www.dhs.pa.gov)." becomes "www.dhs.pa.gov". */
+function withoutEdgePunctuation(word: string): string {
+  const chars = Array.from(word);
+  const start = chars.findIndex((ch) => !OPENING_MARKS.has(ch));
+  const fromEnd = [...chars].reverse().findIndex((ch) => !CLOSING_MARKS.has(ch));
+  if (start < 0 || fromEnd < 0) return '';
+  return chars.slice(start, chars.length - fromEnd).join('');
+}
 // A State's own host: "compass.state.pa.us" matches; "state.example.com" does not.
 // Try it: https://regex101.com/?regex=%5C.state%5C.%5Ba-z%5D%7B2%7D%5C.us%24&testString=compass.state.pa.us%0Astate.example.com&flavor=javascript
 const STATE_HOST = /\.state\.[a-z]{2}\.us$/;
@@ -147,7 +157,7 @@ export function toStandardCharacters(text: string): { text: string; count: numbe
 
 /** The host of one word, when the word is a web address. A word with an @ is an email address and is left out. */
 function hostOf(word: string): string | null {
-  const token = word.replace(EDGE_PUNCTUATION, '');
+  const token = withoutEdgePunctuation(word);
   const protocol = PROTOCOLS.find((start) => token.toLowerCase().startsWith(start)) ?? '';
   const host = token.slice(protocol.length).split(PATH_START)[0];
   if (!host || !HOST_CHARACTERS.test(host) || !HOST_ENDING.test(host)) return null;

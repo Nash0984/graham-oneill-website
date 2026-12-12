@@ -194,6 +194,11 @@ test('curly quotes and long dashes swap for standard keys, and the swap can be c
 
 test('web addresses are found by host, and only government hosts and listed State portals count as official', () => {
   assert.deepEqual(websitesIn('Go to (www.dhs.pa.gov). Or https://BenefitsCal.com/renew?x=1, bit.ly/ebt, mail@agency.gov, e.g. 3.5 U.S.'), ['www.dhs.pa.gov', 'benefitscal.com', 'bit.ly']);
+  // A long run of punctuation is trimmed in linear time and finds no address.
+  const started = Date.now();
+  assert.deepEqual(websitesIn(`${'.'.repeat(50_000)}a ${'('.repeat(50_000)}`), []);
+  assert.ok(Date.now() - started < 1000, 'trimming punctuation does not backtrack');
+  assert.deepEqual(websitesIn('"(dhs.pa.gov)."'), ['dhs.pa.gov']);
   assert.deepEqual(['dhs.pa.gov', 'compass.state.pa.us', 'www.benefitscal.com', 'peak.my.site.com', 'pa-ebt-unlock.net', 'gov.example.com'].map(isOfficialHost), [true, true, true, true, false, false]);
 });
 
