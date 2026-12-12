@@ -9,7 +9,8 @@ import {
   type HouseholdEvaluation, type HouseholdInput, type NumberTypeId, type RelationshipId,
 } from '@/tools/tax-credits-and-benefits-screening/household.js';
 import { JURISDICTIONS } from '@/tools/tax-credits-and-benefits-screening/jurisdictions.js';
-import { POSTPARTUM_PERIOD_FROM_WORDS } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
+import { POSTPARTUM_PERIOD_FROM_WORDS, SCHOOL_QUESTIONS_UNDER_AGE } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
+import { PENNSYLVANIA_COUNTIES } from '@/tools/tax-credits-and-benefits-screening/pennsylvania-counties.js';
 
 const TAX_YEAR = 2026;
 const MAXIMUM_AGE = 120;
@@ -41,10 +42,19 @@ export interface PersonAnswers {
   /** The pregnancy ended on or after the first day of the 60-day postpartum period that reaches the screening month. */
   inPostpartumPeriod: boolean;
   buysFoodTogether: boolean;
+  /** Asked of a person under SCHOOL_QUESTIONS_UNDER_AGE, for school meals and Summer EBT. */
+  inSchoolWithMeals: boolean;
+  fosterChild: boolean;
+  homelessChild: boolean;
+  migrantChild: boolean;
+  runawayChild: boolean;
+  headStart: boolean;
 }
 export interface HouseholdAnswers {
   /** Where the household lives, as a jurisdiction code, or '' when not chosen. */
   jurisdiction: string;
+  /** In Pennsylvania, the county, as the code in PENNSYLVANIA_COUNTIES, or '' when not chosen. TANF reads it. */
+  pennsylvaniaCounty: string;
   filerPregnant: boolean;
   spousePregnant: boolean;
   filerBreastfeeding: boolean;
@@ -67,17 +77,21 @@ export type HouseholdErrors = Partial<Record<string, string>>;
 export const BLANK_PERSON: PersonAnswers = {
   relationship: '', age: '', monthsInHome: '12', bornOrDied: false, monthsAlive: '', number: '', citizenOrResident: true,
   student: false, disabled: false, paysOwnSupport: false, filesJoint: false, marriedAtYearEnd: false, pregnant: false, breastfeeding: false, postpartum: false, inPostpartumPeriod: false, buysFoodTogether: true,
+  inSchoolWithMeals: false, fosterChild: false, homelessChild: false, migrantChild: false, runawayChild: false, headStart: false,
 };
 export const BLANK_HOUSEHOLD: HouseholdAnswers = {
-  jurisdiction: '', filerPregnant: false, spousePregnant: false, filerBreastfeeding: false, filerPostpartum: false, filerInPostpartumPeriod: false, spouseBreastfeeding: false, spousePostpartum: false, spouseInPostpartumPeriod: false, maritalStatus: null, filerAge: '', filerNumber: '', spouseAge: '', spouseNumber: '', keepsUpHome: false, claimedByOther: false, people: [],
+  jurisdiction: '', pennsylvaniaCounty: '', filerPregnant: false, spousePregnant: false, filerBreastfeeding: false, filerPostpartum: false, filerInPostpartumPeriod: false, spouseBreastfeeding: false, spousePostpartum: false, spouseInPostpartumPeriod: false, maritalStatus: null, filerAge: '', filerNumber: '', spouseAge: '', spouseNumber: '', keepsUpHome: false, claimedByOther: false, people: [],
 };
 
-/** The sample family: a parent in Pennsylvania with two children, ages 4 and 7, who live with them all year. */
+/**
+ * The sample family: a parent in Philadelphia County, Pennsylvania, with two children who live with them all year. The
+ * 7-year-old goes to a school that serves school meals; the 4-year-old is not in school.
+ */
 export const SAMPLE_HOUSEHOLD_ANSWERS: HouseholdAnswers = {
-  jurisdiction: 'PA', filerPregnant: false, spousePregnant: false, filerBreastfeeding: false, filerPostpartum: false, filerInPostpartumPeriod: false, spouseBreastfeeding: false, spousePostpartum: false, spouseInPostpartumPeriod: false, maritalStatus: 'single', filerAge: '34', filerNumber: 'ssn_work', spouseAge: '', spouseNumber: '', keepsUpHome: true, claimedByOther: false,
+  jurisdiction: 'PA', pennsylvaniaCounty: 'philadelphia', filerPregnant: false, spousePregnant: false, filerBreastfeeding: false, filerPostpartum: false, filerInPostpartumPeriod: false, spouseBreastfeeding: false, spousePostpartum: false, spouseInPostpartumPeriod: false, maritalStatus: 'single', filerAge: '34', filerNumber: 'ssn_work', spouseAge: '', spouseNumber: '', keepsUpHome: true, claimedByOther: false,
   people: [
     { ...BLANK_PERSON, relationship: 'child', age: '4', number: 'ssn_work' },
-    { ...BLANK_PERSON, relationship: 'child', age: '7', number: 'ssn_work' },
+    { ...BLANK_PERSON, relationship: 'child', age: '7', number: 'ssn_work', inSchoolWithMeals: true },
   ],
 };
 
@@ -151,9 +165,19 @@ export function householdInput(answers: HouseholdAnswers): HouseholdInput | null
       postpartum: Boolean(person.postpartum),
       inPostpartumPeriod: Boolean(person.postpartum && person.inPostpartumPeriod),
       buysFoodTogether: person.buysFoodTogether !== false,
+      ...(asksSchool(person) ? {
+        inSchoolWithMeals: Boolean(person.inSchoolWithMeals), fosterChild: Boolean(person.fosterChild), homelessChild: Boolean(person.homelessChild),
+        migrantChild: Boolean(person.migrantChild), runawayChild: Boolean(person.runawayChild), headStart: Boolean(person.headStart),
+      } : {}),
     })),
   };
 }
+
+/** Whether the intake asks a person about school and the statuses for school meals and Summer EBT: under 21. */
+const asksSchool = (person: PersonAnswers) => (readAge(person.age, MAXIMUM_AGE) ?? SCHOOL_QUESTIONS_UNDER_AGE) < SCHOOL_QUESTIONS_UNDER_AGE;
+
+/** The Pennsylvania county's name, or null when the household is not in Pennsylvania or the county is not given. */
+export const countyName = (answers: HouseholdAnswers) => (answers.jurisdiction === 'PA' ? PENNSYLVANIA_COUNTIES.find((entry) => entry.code === answers.pennsylvaniaCounty)?.name ?? null : null);
 
 /** What each person means for the credits, or null while the household is incomplete. */
 export function evaluationFrom(answers: HouseholdAnswers): HouseholdEvaluation | null {
@@ -184,19 +208,26 @@ export const relationshipName = (id: RelationshipId | '') => (RELATIONSHIPS.find
 /** The name of where the household lives, or null when Part I leaves it blank. */
 export const jurisdictionName = (code: string) => JURISDICTIONS.find((entry) => entry.code === code)?.name ?? null;
 
+/** The school answers of a person, as the quality review lists them: ", in a school that serves meals, in Head Start". */
+function schoolWords(person: PersonAnswers) {
+  if (!asksSchool(person)) return '';
+  return SCHOOL_STATUSES.filter((status) => person[status.field]).map((status) => `, ${status.summary}`).join('');
+}
+
 /** The household as short rows for the quality review. */
 export function householdSummary(answers: HouseholdAnswers): { key: string; value: string }[] {
   const married = answers.maritalStatus === 'married';
   const pregnant = (yes: boolean, breastfeeding = false, postpartum = false, inPeriod = false) => [yes ? ', pregnant' : '', breastfeeding ? ', breastfeeding' : '', postpartum ? `, pregnancy ended in the last 6 months${inPeriod ? `, on or after ${POSTPARTUM_PERIOD_FROM_WORDS}` : ''}` : ''].join('');
   return [
-    { key: 'Lives in', value: jurisdictionName(answers.jurisdiction) ?? 'Not given, so no Medicaid, CHIP, WIC or LIHEAP check and no referral' },
+    { key: 'Lives in', value: jurisdictionName(answers.jurisdiction) ?? 'Not given, so no Medicaid, CHIP, WIC, LIHEAP, school meals, Summer EBT or TANF check, no State credit and no referral' },
+    ...(answers.jurisdiction === 'PA' ? [{ key: 'County', value: countyName(answers) ?? 'Not given, so no TANF check' }] : []),
     { key: 'Taxpayer', value: `${married ? 'Married' : 'Not married'}, age ${answers.filerAge}, ${numberLabel(answers.filerNumber)}${pregnant(Boolean(answers.filerPregnant), Boolean(answers.filerBreastfeeding), Boolean(answers.filerPostpartum), Boolean(answers.filerInPostpartumPeriod))}` },
     ...(married ? [{ key: 'Spouse', value: `Age ${answers.spouseAge}, ${numberLabel(answers.spouseNumber)}${pregnant(Boolean(answers.spousePregnant), Boolean(answers.spouseBreastfeeding), Boolean(answers.spousePostpartum), Boolean(answers.spouseInPostpartumPeriod))}` }] : []),
     {
       key: 'Household members',
       value: answers.people.length === 0
         ? 'None'
-        : answers.people.map((person, index) => `${index + 1}. ${relationshipName(person.relationship)}, age ${person.age}, ${person.monthsInHome} months in the home${pregnant(Boolean(person.pregnant), Boolean(person.breastfeeding), Boolean(person.postpartum), Boolean(person.inPostpartumPeriod))}`).join('; '),
+        : answers.people.map((person, index) => `${index + 1}. ${relationshipName(person.relationship)}, age ${person.age}, ${person.monthsInHome} months in the home${pregnant(Boolean(person.pregnant), Boolean(person.breastfeeding), Boolean(person.postpartum), Boolean(person.inPostpartumPeriod))}${schoolWords(person)}`).join('; '),
     },
   ];
 }
@@ -267,6 +298,18 @@ const POSTPARTUM_HINT = 'For Medicaid, CHIP and WIC. Infants and children under 
 const POSTPARTUM_PERIOD_LABEL = `The pregnancy ended on or after ${POSTPARTUM_PERIOD_FROM_WORDS}`;
 const POSTPARTUM_PERIOD_HINT = 'For Medicaid and CHIP. Pregnant women\'s coverage lasts 60 days after a pregnancy ends, to the end of that month.';
 
+/** The school questions for school meals and Summer EBT, with the words the quality review uses. */
+const SCHOOL_STATUSES: { field: 'inSchoolWithMeals' | 'fosterChild' | 'homelessChild' | 'migrantChild' | 'runawayChild' | 'headStart'; label: string; summary: string }[] = [
+  { field: 'inSchoolWithMeals', label: 'Goes to a school that serves school lunch or breakfast', summary: 'in a school that serves meals' },
+  { field: 'fosterChild', label: 'Is a foster child placed by a court or a child welfare agency', summary: 'foster child' },
+  { field: 'homelessChild', label: 'Is homeless: has no fixed, regular place to sleep at night', summary: 'homeless' },
+  { field: 'migrantChild', label: 'Is in a migrant education program', summary: 'migrant child' },
+  { field: 'runawayChild', label: 'Is in a runaway and homeless youth program', summary: 'runaway youth program' },
+  { field: 'headStart', label: 'Is in Head Start or Early Head Start', summary: 'in Head Start' },
+];
+const SCHOOL_HINT = 'For school meals and Summer EBT. Most public schools serve them.';
+const STATUS_HINT = 'Any of these gives free school meals and Summer EBT with no income test.';
+
 /** The tag on a question this site adds for the benefits checks. Form 13614-C does not ask it. */
 export function SiteQuestion() {
   return <span className="screener-tag">Site question for benefits</span>;
@@ -301,6 +344,20 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
             {JURISDICTIONS.map((entry) => <option key={entry.code} value={entry.code}>{entry.name}</option>)}
           </select>
         </Field>
+        {answers.jurisdiction === 'PA' && (
+          <div className="screener-site-question">
+            <SiteQuestion />
+            <Field id={fieldId('pennsylvaniaCounty')} label="County in Pennsylvania" hint="From the address. Pennsylvania's TANF cash assistance amounts differ by county. Leave it blank to skip the TANF check.">
+              <select
+                id={fieldId('pennsylvaniaCounty')} className="usa-select screener-select" value={answers.pennsylvaniaCounty ?? ''} aria-describedby={`${fieldId('pennsylvaniaCounty')}-hint`}
+                onChange={(event) => { set({ pennsylvaniaCounty: event.target.value }); }} data-testid="select-pennsylvania-county"
+              >
+                <option value="">Choose a county</option>
+                {PENNSYLVANIA_COUNTIES.map((entry) => <option key={entry.code} value={entry.code}>{entry.name}</option>)}
+              </select>
+            </Field>
+          </div>
+        )}
         <Field id={fieldId('filerAge')} label="Taxpayer's age" hint={`On December 31, ${TAX_YEAR}. The form asks for the date of birth.`} error={errors.filerAge}>
           <NumberInput id={fieldId('filerAge')} hint value={answers.filerAge} error={errors.filerAge} onChange={(filerAge) => { set({ filerAge }); }} />
         </Field>
@@ -443,6 +500,21 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
                 {person.postpartum && <Check id={key('inPostpartumPeriod')} label={POSTPARTUM_PERIOD_LABEL} hint={POSTPARTUM_PERIOD_HINT} checked={Boolean(person.inPostpartumPeriod)} onChange={(inPostpartumPeriod) => { setPerson(index, { inPostpartumPeriod }); }} />}
                 <Check id={key('buysFoodTogether')} label="Buys food and makes meals with the taxpayer" hint="For SNAP. A spouse and the taxpayer's children under 22 count with the taxpayer either way." checked={person.buysFoodTogether !== false} onChange={(buysFoodTogether) => { setPerson(index, { buysFoodTogether }); }} />
               </div>
+              {asksSchool(person) && (
+                <div className="screener-site-question" data-testid={`school-questions-${index}`}>
+                  <SiteQuestion />
+                  {SCHOOL_STATUSES.map((status, order) => (
+                    <div key={status.field}>
+                      {order === 1 && <p className="usa-hint screener-hint">{STATUS_HINT}</p>}
+                      <Check
+                        id={key(status.field)} label={status.label} hint={order === 0 ? SCHOOL_HINT : undefined}
+                        checked={Boolean(person[status.field])} onChange={(checked) => { setPerson(index, { [status.field]: checked }); }}
+                        testId={`check-person-${index}-${status.field}`}
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
               <button type="button" className="usa-button usa-button--unstyled screener-link-button" onClick={() => { set({ people: answers.people.filter((_, position) => position !== index) }); }}>
                 Remove<span className="sr-only"> person {index + 1}</span>
               </button>

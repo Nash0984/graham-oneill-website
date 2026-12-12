@@ -819,9 +819,12 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     assert.match(await heading(), /They could get back about\s*\$10,271/, 'focus moves to the result');
     assert.match(page.url(), /\?step=results$/);
     assert.match(await row('row-eitc'), /Earned Income Tax Credit\s*\$7,316/);
+    // The State credit is part of the return, so it shows with no consent: Pennsylvania's is 10 percent of the federal credit.
+    await page.getByTestId('row-state-eitc').filter({ hasText: '$731.60' }).waitFor();
+    assert.match(await row('row-state-eitc'), /^Pennsylvania earned income credit, on the State return\s*\$731\.60$/);
     // Nothing explanatory is open until the visitor asks for it.
     assert.equal(await page.locator('.screener-results details[open]').count(), 0, 'every tip starts closed');
-    for (const testId of ['text-snap-not-checked', 'text-coverage-not-checked', 'text-wic-not-checked', 'text-liheap-not-checked']) {
+    for (const testId of ['text-snap-not-checked', 'text-coverage-not-checked', 'text-wic-not-checked', 'text-liheap-not-checked', 'text-schoolMeals-not-checked', 'text-summerEbt-not-checked', 'text-tanf-not-checked']) {
       assert.match(await row(testId), /Not checked: the taxpayer did not consent to this use\./);
     }
     assert.equal(await page.getByTestId('text-snap-estimate').count(), 0, 'no SNAP figure without a consent to use');
@@ -848,7 +851,22 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     await openTip('tip-liheap');
     await page.getByTestId('tip-liheap').getByText('Rule liheap.sixty-percent-of-state-median-income-for-household, in force from October 1, 2026').first().waitFor();
     await page.getByTestId('tip-liheap').getByText('$65,359').waitFor();
-    assert.match(await page.getByTestId('referral').innerText(), /Rests on the consent to disclose[\s\S]*the Pennsylvania agency that runs SNAP and Medicaid[\s\S]*Rent or mortgage a month\s*\$1,000/);
+    // School meals: the 7-year-old's school serves meals, and the SNAP check found the family likely, so free meals by direct certification.
+    await page.getByTestId('school-meals').waitFor();
+    assert.match(await row('school-meals-person-1'), /^Person 2, age 7: Free meals\. The family may get SNAP[\s\S]*certifies the child for free meals from SNAP records/);
+    await openTip('tip-school-meals');
+    await page.getByTestId('tip-school-meals').getByText('Rule free-and-reduced-price-meals.eligibility, in force from July 1, 2026').waitFor();
+    // Summer EBT: the 7-year-old may be eligible for summer 2027; Pennsylvania's agency decides whether it takes part.
+    await page.getByTestId('summer-ebt').waitFor();
+    assert.match(await row('summer-ebt-person-1'), /^Person 2, age 7: May be eligible\./);
+    assert.match(await row('text-summer-ebt-takes-part'), /^Pennsylvania's agency decides whether it takes part in Summer EBT for summer 2027/);
+    assert.match(await row('text-summer-ebt-amount'), /In summer 2026[\s\S]*\$120 for the summer/);
+    // TANF: $1,850 a month is over Philadelphia County's limits for a family of 3.
+    await page.getByTestId('tanf').waitFor();
+    assert.equal(await row('text-tanf-answer'), 'Not likely.');
+    await openTip('tip-tanf');
+    await page.getByTestId('tip-tanf').getByText('Rule tanf.screen.maximum-grant, in force from January 1, 2026').first().waitFor();
+    assert.match(await page.getByTestId('referral').innerText(), /Rests on the consent to disclose[\s\S]*the Pennsylvania agency that runs SNAP, Medicaid and TANF[\s\S]*County\s*Philadelphia[\s\S]*Rent or mortgage a month\s*\$1,000/);
     assert.equal(await row('text-referral-not-sent'), 'Nothing was sent. This is a demonstration.');
     await openTip('tip-refund');
     await page.getByRole('button', { name: /\$30,000/ }).click();
