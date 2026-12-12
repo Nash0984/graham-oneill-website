@@ -1189,14 +1189,20 @@ test('the SNAP check uses the jurisdiction\'s utility allowance, the medical ded
   }
 });
 
-test('a spouse with only an ITIN: no Earned Income Tax Credit with its reason, and SNAP says it cannot tell', async () => {
+/** A desktop page on the filled-in intake's results with both consents signed, and the page errors it collects. */
+async function filledInResults() {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
+  await page.getByTestId('check-sample-consents').check();
+  await page.getByTestId('button-wages-2220000').click();
+  return { page, errors };
+}
+
+test('a spouse with only an ITIN: no Earned Income Tax Credit with its reason, and SNAP says it cannot tell', async () => {
+  const { page, errors } = await filledInResults();
   try {
-    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
-    await page.getByTestId('check-sample-consents').check();
-    await page.getByTestId('button-wages-2220000').click();
     await page.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=household&change=1`);
     // At 1280px the visit summary fills the column beside the questions.
@@ -1231,13 +1237,8 @@ test('a spouse with only an ITIN: no Earned Income Tax Credit with its reason, a
 });
 
 test('consents saved before the forms asked for names are not in effect until the taxpayer signs again with them', async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  const errors = [];
-  page.on('pageerror', (error) => errors.push(error.message));
+  const { page, errors } = await filledInResults();
   try {
-    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
-    await page.getByTestId('check-sample-consents').check();
-    await page.getByTestId('button-wages-2220000').click();
     await page.getByTestId('basis-snap').waitFor();
     // An earlier save: the same signed consents with no names on the forms.
     await page.evaluate(() => {

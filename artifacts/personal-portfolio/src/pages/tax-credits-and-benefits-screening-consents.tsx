@@ -185,36 +185,41 @@ export function ReferralTable({ fields, label }: { fields: ReferralField[]; labe
   );
 }
 
-function Signature({ id, label, pin, date, error, onChange, testId }: { id: string; label: string; pin: string; date: string; error?: string; onChange: (pin: string) => void; testId: string }) {
+/** A line the volunteer or the taxpayer types on a form: its label, hint, any error and the text box. */
+function TypedLine({ id, label, hint, value, error, onChange, testId, wrapClass, inputClass, children }: {
+  id: string; label: string; hint: string; value: string; error?: string; onChange: (value: string) => void; testId: string;
+  wrapClass: string; inputClass: string; children?: ReactNode;
+}) {
   return (
-    <div className={`screener-signature${error ? ' screener-group-error' : ''}`}>
-      <label className="usa-label screener-label" htmlFor={id}>{label}</label>
-      <p id={`${id}-hint`} className="usa-hint screener-hint">The taxpayer types at least 5 letters or numbers. Leave it blank to say no.</p>
-      {error && <p id={`${id}-error`} className="usa-error-message screener-error-message"><span className="sr-only">Error: </span>{error}</p>}
-      <input
-        className="usa-input screener-pin" id={id} autoComplete="off" spellCheck={false} value={pin}
-        aria-describedby={error ? `${id}-hint ${id}-error` : `${id}-hint`} aria-invalid={error ? true : undefined}
-        onChange={(event) => { onChange(event.target.value); }} data-testid={testId}
-      />
-      <p className="screener-signature-date">Date: {longDate(date)}</p>
-    </div>
-  );
-}
-
-/** A name typed once for both forms. */
-function NameField({ id, label, hint, value, error, onChange, testId }: { id: string; label: string; hint: string; value: string; error?: string; onChange: (value: string) => void; testId: string }) {
-  return (
-    <div className={`usa-form-group screener-field${error ? ' screener-group-error' : ''}`}>
+    <div className={`${wrapClass}${error ? ' screener-group-error' : ''}`}>
       <label className="usa-label screener-label" htmlFor={id}>{label}</label>
       <p id={`${id}-hint`} className="usa-hint screener-hint">{hint}</p>
       {error && <p id={`${id}-error`} className="usa-error-message screener-error-message"><span className="sr-only">Error: </span>{error}</p>}
       <input
-        className="usa-input" id={id} autoComplete="off" spellCheck={false} value={value}
+        className={inputClass} id={id} autoComplete="off" spellCheck={false} value={value}
         aria-describedby={error ? `${id}-hint ${id}-error` : `${id}-hint`} aria-invalid={error ? true : undefined}
         onChange={(event) => { onChange(event.target.value); }} data-testid={testId}
       />
+      {children}
     </div>
   );
+}
+
+/** The taxpayer's signature: a PIN they type, dated the day they sign (Rev. Proc. 2013-14). */
+function Signature({ id, label, pin, date, error, onChange, testId }: { id: string; label: string; pin: string; date: string; error?: string; onChange: (pin: string) => void; testId: string }) {
+  return (
+    <TypedLine
+      id={id} label={label} hint="The taxpayer types at least 5 letters or numbers. Leave it blank to say no." value={pin} error={error}
+      onChange={onChange} testId={testId} wrapClass="screener-signature" inputClass="usa-input screener-pin"
+    >
+      <p className="screener-signature-date">Date: {longDate(date)}</p>
+    </TypedLine>
+  );
+}
+
+/** A name typed once for both forms. */
+function NameField(props: { id: string; label: string; hint: string; value: string; error?: string; onChange: (value: string) => void; testId: string }) {
+  return <TypedLine {...props} wrapClass="usa-form-group screener-field" inputClass="usa-input" />;
 }
 
 /** The names a consent form carries (26 CFR 301.7216-3(a)(3)(i)(A)), as typed above both forms. */
