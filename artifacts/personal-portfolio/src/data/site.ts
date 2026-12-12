@@ -54,7 +54,7 @@ export const META = {
   plainLanguagePublicBenefitsGlossary: {
     title: 'Plain language benefits glossary',
     description:
-      'Find the plain words for a public benefits term and the rule behind it, or check a notice or screen for plain language, each term linked to its source.',
+      'Find the plain words for a public benefits term and the rule behind it, or check a notice, screen or text message before it goes out, each linked to its source.',
   },
   publications: {
     title: 'Publications, talks and notes',

@@ -1,0 +1,108 @@
+{
+  "about": "The text message check, ported from the audit_sms_message check in Graham's plain language glossary v6.0.0 (December 10, 2026). The scam patterns are v6's lint_spec rules sms_shortlink_phishing_risk, sms_credential_or_pin_request and sms_credential_or_pin_request_es, copied unchanged. Three changes from v6: the action words add reply, visit, go to and apply; the standard text alphabet adds the four letters v6 left out (the letters AE, ae, sharp s and E with acute accent, in 3GPP TS 23.038 section 6.2.1); and the official websites list is carried here, since v6's browser engine names it without defining it.",
+  "messageLimits": {
+    "GSM-7": {
+      "single": 160,
+      "part": 153,
+      "words": "standard"
+    },
+    "UCS-2": {
+      "single": 70,
+      "part": 67,
+      "words": "other"
+    }
+  },
+  "gsm7Basic": "@\u00a3$\u00a5\u00e8\u00e9\u00f9\u00ec\u00f2\u00c7\n\u00d8\u00f8\r\u00c5\u00e5\u0394_\u03a6\u0393\u039b\u03a9\u03a0\u03a8\u03a3\u0398\u039e\u00c6\u00e6\u00df\u00c9 !\"#\u00a4%&'()*+,-./0123456789:;<=>?\u00a1ABCDEFGHIJKLMNOPQRSTUVWXYZ\u00c4\u00d6\u00d1\u00dc\u00a7\u00bfabcdefghijklmnopqrstuvwxyz\u00e4\u00f6\u00f1\u00fc\u00e0",
+  "gsm7Extension": "\f^{}\\[~]|\u20ac",
+  "standardSwaps": [
+    {
+      "from": "\u2018",
+      "to": "'"
+    },
+    {
+      "from": "\u2019",
+      "to": "'"
+    },
+    {
+      "from": "\u201c",
+      "to": "\""
+    },
+    {
+      "from": "\u201d",
+      "to": "\""
+    },
+    {
+      "from": "\u2013",
+      "to": "-"
+    },
+    {
+      "from": "\u2014",
+      "to": "-"
+    },
+    {
+      "from": "\u2026",
+      "to": "..."
+    },
+    {
+      "from": "\u00a0",
+      "to": " "
+    },
+    {
+      "from": "\u2022",
+      "to": "-"
+    }
+  ],
+  "officialNonGovHosts": [
+    "www.myflfamilies.com",
+    "myaccess.myflfamilies.com",
+    "www.vimmis.com",
+    "benefitscal.com",
+    "www.okdhslive.org",
+    "www.yourtexasbenefits.com",
+    "peak.my.site.com",
+    "www.washingtonconnection.org"
+  ],
+  "shortLinkHosts": [
+    "bit.ly",
+    "tinyurl.com",
+    "t.co",
+    "goo.gl",
+    "ow.ly",
+    "is.gd",
+    "tiny.cc",
+    "rb.gy",
+    "cutt.ly",
+    "shorturl.at"
+  ],
+  "agencyCue": "(?<![A-Za-z])(?:DHS|HHSC|DSS|DTA|HRA|DCFS|DFCS|DHHS|DES|ODJFS|FSSA|MDHS|LDH|IRS|SSA|CMS|USDA|Department of|Human Services|Social Services|Health and Human Services|county assistance office|benefits office|Departamento de)(?![A-Za-z])",
+  "actionCue": "(?<![A-Za-z\\u00c0-\\u00ff])(?:renew|reply|visit|go\\s+to|apply|renewed|submit|upload|send|call|sign\\s+in|log\\s+in|check|due|approved|ends?|ending|appointment|interview|proof|form|letter|portal|account|renueve|renovamos|env[i\\u00ed]e|sub[ae]|llame|entre|inicie|vence|cita|entrevista|carta|prueba|formulario)(?![A-Za-z\\u00c0-\\u00ff])",
+  "scamRules": {
+    "shortLink": {
+      "all_of": [
+        "(?<![A-Za-z0-9.-])(?:https?://)?(?:bit\\.ly|tinyurl\\.com|t\\.co|goo\\.gl|ow\\.ly|is\\.gd|tiny\\.cc|rb\\.gy|cutt\\.ly|shorturl\\.at)/[A-Za-z0-9_-]+"
+      ],
+      "none_of_in_sentence": [
+        "(?<![A-Za-z\\u00c0-\\u00ff])(?:do\\s+not\\s+click|don't\\s+click|never\\s+click|never\\s+send|never\\s+use|scam|fake|no\\s+haga\\s+clic|nunca\\s+enviamos|nunca\\s+use|estafa)(?![A-Za-z\\u00c0-\\u00ff])"
+      ]
+    },
+    "pin": {
+      "all_of": [
+        "(?<![A-Za-z])(?:reply\\s+with|text\\s+(?:us\\s+|back\\s+)?(?:your|the)|send\\s+(?:us\\s+)?your|share\\s+your|give\\s+(?:us\\s+)?your|confirm\\s+your|verify\\s+your|enter\\s+your)(?![A-Za-z])",
+        "(?<![A-Za-z])(?:EBT\\s+(?:card\\s+)?PIN|card\\s+PIN|4-digit\\s+PIN|PIN\\s+number|PIN|password|passcode|full\\s+Social\\s+Security\\s+number|9-digit\\s+SSN)(?![A-Za-z])"
+      ],
+      "none_of_in_sentence": [
+        "(?<![A-Za-z])(?:never|do\\s+not|don't|will\\s+not|won't|cannot|scam|fraud)(?![A-Za-z])",
+        "(?<![A-Za-z])(?:IP\\s+PIN|Identity\\s+Protection\\s+PIN|Self-Select\\s+PIN|CP01A|Form\\s+1040|tax\\s+(?:return|form)|e-?fil(?:e|ing))(?![A-Za-z])"
+      ]
+    },
+    "pinSpanish": {
+      "all_of": [
+        "(?<![A-Za-z\\u00c0-\\u00ff])(?:responda\\s+con|env[i\\u00ed]e(?:nos)?\\s+su|comparta\\s+su|confirme\\s+su|verifique\\s+su|ingrese\\s+su)(?![A-Za-z\\u00c0-\\u00ff])",
+        "(?<![A-Za-z\\u00c0-\\u00ff])(?:PIN(?:\\s+de\\s+(?:su\\s+)?(?:tarjeta|EBT))?|contrase[n\\u00f1]a|clave\\s+secreta|n[u\\u00fa]mero\\s+de\\s+Seguro\\s+Social\\s+completo)(?![A-Za-z\\u00c0-\\u00ff])"
+      ],
+      "none_of_in_sentence": [
+        "(?<![A-Za-z\\u00c0-\\u00ff])(?:nunca|jam[a\\u00e1]s|no\\s+(?:env[i\\u00ed]e|comparta|responda|ingrese|pediremos|solicitamos)|estafa|fraude|IP\\s+PIN|CP01A|1040)(?![A-Za-z\\u00c0-\\u00ff])"
+      ]
+    }
+  }
+}

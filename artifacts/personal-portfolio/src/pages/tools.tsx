@@ -82,7 +82,7 @@ const TOOLS: Tool[] = [
     href: '/tools/plain-language-public-benefits-glossary',
     action: 'Look up a term',
     testId: 'link-tool-plain-language-glossary-run',
-    answers: 'What a benefits word means in plain words and the rule behind it, and whether a notice reads plainly.',
+    answers: 'What a benefits word means in plain words and the rule behind it, whether a notice reads plainly, and whether a text message fits in two messages and stays clear of what scam texts do.',
     purpose: 'Hard words in notices lead people to stop reading, miss a deadline and lose help. This gives each term plain words with its rule, so a writer can change the words without changing the rule.',
     forWhom: 'Residents, benefits navigators and agency staff who write notices and screens',
     where: IN_BROWSER,

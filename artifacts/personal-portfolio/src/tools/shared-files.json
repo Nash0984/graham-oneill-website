@@ -7,7 +7,7 @@
     }
   },
   "files": {
-    "README.md": "6304e5360cee969733335f160e7f98566c474c50259f9e3592fa5a922054d76f",
+    "README.md": "8b7787c178b4f9b74394116af0443d73e06c28a72e803b6451a7af47d0f46aa3",
     "benefit-and-tax-rules/medicaid-and-chip-rules.json": "6ce20a9fc378c2722876a2ae90cb57da2dd5c80351995c9e140ab3c3c3cda58f",
     "benefit-and-tax-rules/release.json": "a49bc1e83ef2c1a5ccd60c835111501d4a0cd1c696d5490abf1906397d28c7bc",
     "benefit-and-tax-rules/rule-book.d.ts": "4b5eb068f18a583b0f2352683d576f32f9827accd3c0af218b72200a047780d8",
@@ -43,6 +43,10 @@
     "plain-language-public-benefits-glossary/schema/lint_spec.json": "b99716e2583d7921ea5d18685fd5873da4f3d5e28db265d82c3aa01f547dadf0",
     "plain-language-public-benefits-glossary/schema/manifest.json": "100ffe8bb49cbd5afbd3f288be87e007f4fef4b8f2d07b86742c5f5b9fc41b44",
     "plain-language-public-benefits-glossary/schema/parameters.json": "e7dc3a528a249d731ac9932fe82aaf4b181a8d8cc76a24ee4976c72dfb2c63ce",
+    "plain-language-public-benefits-glossary/text-message-check.ts": "54f6b1290e24473634bdf3116d451e9e438006c422078522116589eb9c3053cd",
+    "plain-language-public-benefits-glossary/text-message-rules.json": "c407e60ff5902ee2ac35fe5097d76b7b4c0b683889fa0ba69d9a1fb7252467e1",
+    "plain-language-public-benefits-glossary/text-message-sources.json": "166a8cf942d82b2f705927fece69e50ef762944288e0387f9c273bdba48c7439",
+    "plain-language-public-benefits-glossary/text-message-sources.ts": "d7c85b4a3827185dbae05e240be01e169ce550b696286575adc3b5cb50ed3cbe",
     "rules-engine/browser-crypto.js": "01029e325d056fb2a0795b87731a63ad06bcb70c6311db1ea188eb6d8301585c",
     "rules-engine/browser-file-system.js": "208093986c78b3dfaa29a6ffa973932437d3fbbac31baffa16ca6df3ce8bcbc5",
     "rules-engine/loaded-rules.d.ts": "4bf8600d265f41b6a0e02a75396a065e6f3139eb401d64689b818a1c8b97d8ec",

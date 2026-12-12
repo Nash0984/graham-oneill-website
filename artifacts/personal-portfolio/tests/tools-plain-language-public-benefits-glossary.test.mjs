@@ -144,3 +144,83 @@ test('a federal term and a state system term are found by everyday words', () =>
   assert.ok(names('sole source', 'ALL').includes('org-noncompetitive-procurement'));
   assert.ok(names('MD THINK', 'US-MD').includes('org-system-md'));
 });
+
+// The text message check, ported from glossary v6's audit_sms_message. The first three cases are v6's own test
+// cases (test_glossary_v4.py), with the same results.
+const textMessage = await import('../src/tools/plain-language-public-benefits-glossary/text-message-check.ts');
+const { checkTextMessage, countMessages, toStandardCharacters, websitesIn, isOfficialHost, TEXT_SAMPLES } = textMessage;
+const textRules = JSON.parse(readFileSync(new URL('text-message-rules.json', TOOL_DIR), 'utf8'));
+const failedChecks = (report) => report.checks.filter((check) => !check.passed).map((check) => check.id);
+
+test('the text message check gives the results in v6\'s own test cases', () => {
+  const clean = checkTextMessage('PA DHS SNAP reminder: Upload your pay stub at compass.dhs.pa.gov before Dec 15, 2026 or call 1-800-692-7462.', 'en');
+  assert.equal(clean.passed, true, failedChecks(clean).join());
+  assert.equal(clean.encoding, 'GSM-7');
+  assert.equal(clean.messages, 1);
+  const texas = checkTextMessage('TX HHSC Medicaid reminder: Check your renewal at YourTexasBenefits.com before Dec 20, 2026.', 'en');
+  assert.equal(texas.passed, true, failedChecks(texas).join());
+  assert.deepEqual(texas.unofficialWebsites, []);
+  const curly = checkTextMessage('PA DHS SNAP reminder: Check “COMPASS” at pa-ebt-unlock.net right away.', 'en');
+  assert.equal(curly.passed, false);
+  assert.equal(curly.encoding, 'UCS-2');
+  assert.equal(curly.singleLimit, 70);
+  assert.ok(curly.unofficialWebsites.includes('pa-ebt-unlock.net'));
+});
+
+test('message counts follow the 160, 153, 70 and 67 character limits, never splitting a character', () => {
+  const count = (text) => countMessages(text).messages;
+  assert.deepEqual([count(''), count('a'.repeat(160)), count('a'.repeat(161)), count('a'.repeat(306)), count('a'.repeat(307))], [0, 1, 2, 2, 3]);
+  // An extension character such as { takes two units, and is never split across two parts.
+  assert.equal(countMessages('{').units, 2);
+  assert.equal(count(`${'a'.repeat(152)}{`), 1);
+  assert.equal(count(`${'a'.repeat(152)}{${'a'.repeat(9)}`), 2);
+  assert.equal(count(`${'a'.repeat(152)}{${'a'.repeat(153)}`), 3);
+  // Characters outside the standard alphabet: 70 in one message, 67 in each part. An emoji takes two units.
+  assert.deepEqual([count('á'.repeat(70)), count('á'.repeat(71)), count('á'.repeat(134)), count('á'.repeat(135))], [1, 2, 2, 3]);
+  assert.deepEqual([count('\u{1F600}'.repeat(35)), count('\u{1F600}'.repeat(36))], [1, 2]);
+});
+
+test('the standard alphabet is the 127 letters of 3GPP TS 23.038 section 6.2.1, with the four v6 left out', () => {
+  assert.equal(Array.from(textRules.gsm7Basic).length, 127);
+  assert.equal(new Set(Array.from(textRules.gsm7Basic)).size, 127);
+  ['Æ', 'æ', 'ß', 'É'].forEach((ch) => assert.equal(countMessages(ch).encoding, 'GSM-7', ch));
+  assert.equal(Array.from(textRules.gsm7Extension).length, 10);
+});
+
+test('curly quotes and long dashes swap for standard keys, and the swap can be counted', () => {
+  assert.deepEqual(toStandardCharacters('Don\u2019t \u2014 wait\u2026'), { text: "Don't - wait...", count: 3 });
+  assert.equal(countMessages(toStandardCharacters(TEXT_SAMPLES.risky).text).encoding, 'GSM-7');
+});
+
+test('web addresses are found by host, and only government hosts and listed State portals count as official', () => {
+  assert.deepEqual(websitesIn('Go to (www.dhs.pa.gov). Or https://BenefitsCal.com/renew?x=1, bit.ly/ebt, mail@agency.gov, e.g. 3.5 U.S.'), ['www.dhs.pa.gov', 'benefitscal.com', 'bit.ly']);
+  // A long run of punctuation is trimmed in linear time and finds no address.
+  const started = Date.now();
+  assert.deepEqual(websitesIn(`${'.'.repeat(50_000)}a ${'('.repeat(50_000)}`), []);
+  assert.ok(Date.now() - started < 1000, 'trimming punctuation does not backtrack');
+  assert.deepEqual(websitesIn('"(dhs.pa.gov)."'), ['dhs.pa.gov']);
+  assert.deepEqual(['dhs.pa.gov', 'compass.state.pa.us', 'www.benefitscal.com', 'peak.my.site.com', 'pa-ebt-unlock.net', 'gov.example.com'].map(isOfficialHost), [true, true, true, true, false, false]);
+});
+
+test('the sample scam-style text fails the scam checks, and the sample reminder passes all eight', () => {
+  const reminder = checkTextMessage(TEXT_SAMPLES.reminder, 'en');
+  assert.equal(reminder.checks.length, 8);
+  assert.equal(reminder.passed, true, failedChecks(reminder).join());
+  assert.deepEqual(failedChecks(checkTextMessage(TEXT_SAMPLES.risky, 'en')).sort(), ['alphabet', 'fits', 'no-pin', 'no-short-link', 'not-a-notice', 'official-site'].sort());
+});
+
+test('a warning about scams is not read as a scam, and Spanish PIN requests are caught', () => {
+  const warning = checkTextMessage('SNAP: We will never ask for your PIN by text. Never click bit.ly links. Renew at www.dhs.pa.gov by Jan 15.', 'en');
+  assert.deepEqual(failedChecks(warning), []);
+  assert.deepEqual(failedChecks(checkTextMessage('SNAP: Renew by Jan 15. Never click links. Go to bit.ly/renew-now', 'en')).sort(), ['no-short-link', 'official-site']);
+  const spanish = checkTextMessage('PAN: Su renovación vence el 15 de enero. Responda con su PIN de tarjeta.', 'es');
+  assert.ok(failedChecks(spanish).includes('no-pin'));
+  assert.ok(!failedChecks(spanish).includes('alphabet'), 'Spanish letters outside the alphabet are a note, not a failure');
+});
+
+test('the text message check has an https source on each check and sends nothing', () => {
+  const report = checkTextMessage(TEXT_SAMPLES.risky, 'en');
+  report.checks.flatMap((check) => check.sources).forEach((source) => assert.match(source.url, /^https:\/\//));
+  const code = readFileSync(new URL('text-message-check.ts', TOOL_DIR), 'utf8');
+  ['fetch(', 'XMLHttpRequest', 'sendBeacon', 'WebSocket', 'EventSource', 'import('].forEach((call) => assert.ok(!code.includes(call), call));
+});
