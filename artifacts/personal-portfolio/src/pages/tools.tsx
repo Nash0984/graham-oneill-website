@@ -9,11 +9,10 @@ import { toolVideoBase, videoLength } from '@/components/tool-parts';
 import { TOOL_VIDEOS, type ToolVideo } from '@/data/tool-videos';
 import { APS_GUIDE, note, notePath, readingFor, type Reading } from '@/data/notes';
 import { META } from '@/data/site';
+import { TOOL_LINKS, type ToolLinkId } from '@/data/tool-links';
 import './tools.css';
 
-const POLICY_NAVIGATOR = 'https://tax-benefits-policy-system.vercel.app';
-const QC_PLATFORM = 'https://qc.appliedpolicysystems.com';
-const PARTNER_REPORTING = 'https://cpvp.appliedpolicysystems.com';
+// The addresses of tools on their own sites are build settings (src/data/tool-links.ts), not code.
 
 const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
 const OWN_SITE = 'Opens on its own site, on a free host.';
@@ -22,7 +21,10 @@ const OWN_SITE_PARTNER = 'Opens on its own site.';
 type Tool = {
   id: string;
   name: string;
-  href: string;
+  /** A page on this site. A tool on its own address has a `linkId` and no `href`. */
+  href?: string;
+  /** The setting that holds the address of a tool that opens on its own site. */
+  linkId?: ToolLinkId;
   /** True when the tool opens on its own address instead of a page on this site. */
   external?: boolean;
   action: string;
@@ -92,7 +94,7 @@ const TOOLS: Tool[] = [
     id: 'tool-policy-navigator',
     formerIds: ['tool-policy-system', 'tool-policy-manual'],
     name: 'Tax and Benefits Policy Navigator',
-    href: POLICY_NAVIGATOR,
+    linkId: 'policyNavigator',
     external: true,
     action: 'Open the policy navigator',
     testId: 'link-tool-policy-navigator-run',
@@ -121,7 +123,7 @@ const TOOLS: Tool[] = [
   {
     id: 'tool-partner-change-reporting',
     name: 'Partner change reporting',
-    href: PARTNER_REPORTING,
+    linkId: 'partnerReporting',
     external: true,
     action: 'Open partner change reporting',
     testId: 'link-tool-partner-change-reporting-run',
@@ -148,7 +150,7 @@ const TOOLS: Tool[] = [
   {
     id: 'tool-qc-review',
     name: 'Benefits quality control system',
-    href: QC_PLATFORM,
+    linkId: 'qcPlatform',
     external: true,
     action: 'Open QC Platform',
     testId: 'link-tool-qc-platform-run',
@@ -226,8 +228,13 @@ function ToolRowVideo({ video, name }: { video: ToolVideo; name: string }) {
 const INDEX = TOOLS.map((tool) => ({ id: tool.id, label: tool.name, testId: `link-index-${tool.id}` }));
 
 function ToolLink({ tool, className, testId, children }: { tool: Tool; className?: string; testId?: string; children: ReactNode }) {
-  if (tool.external) return <a className={className} href={tool.href} data-testid={testId}>{children}</a>;
-  return <Link className={className} href={tool.href} data-testid={testId}>{children}</Link>;
+  if (tool.linkId) {
+    const address = TOOL_LINKS[tool.linkId];
+    // No address in the settings: say so in plain words instead of linking to a page that does not load.
+    if (address === '') return <span className="tools-unavailable" data-testid={testId}>Not available right now</span>;
+    return <a className={className} href={address} data-testid={testId}>{children}</a>;
+  }
+  return <Link className={className} href={tool.href ?? '/tools'} data-testid={testId}>{children}</Link>;
 }
 
 export default function Tools() {
