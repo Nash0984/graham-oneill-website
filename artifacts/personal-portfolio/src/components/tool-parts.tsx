@@ -10,7 +10,7 @@ export interface LineRule { id: string; title: string; versionFrom: string }
 export interface Line { label: string; cents: number; sources: Source[]; entered?: boolean; rule?: LineRule }
 
 /** A day written out, such as January 1, 2026. */
-export const writtenDay = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const writtenDay = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 const CENTS_PER_DOLLAR = 100;
 const CENT_DIGITS = 2;

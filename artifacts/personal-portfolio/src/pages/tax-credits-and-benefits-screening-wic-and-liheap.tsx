@@ -2,7 +2,7 @@
 // copied WIC and LIHEAP rules, so the rest of the results stays small. WIC reads the SNAP and Medicaid results only
 // when the taxpayer consented to those checks; otherwise it treats them as not known.
 import { useMemo } from 'react';
-import { LinesTable, SourceLink, money, writtenDay } from '@/components/tool-parts';
+import { LinesTable, SourceLink, money } from '@/components/tool-parts';
 import { Tip } from './tax-credits-and-benefits-screening';
 import { inTaxpayerWords } from './tax-credits-and-benefits-screening-household';
 import type { HouseholdEvaluation, HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
@@ -11,6 +11,8 @@ import { medicaidAndChip } from '@/tools/tax-credits-and-benefits-screening/medi
 import { liheap, wic, type LiheapResult, type WicResult } from '@/tools/tax-credits-and-benefits-screening/wic-and-liheap.js';
 
 const TAX_YEAR_WORDS = '2026';
+/** A day such as 2026-07-01 in words: July 1, 2026, as the lines tables write it. */
+const writtenDay = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const WIC_WORDS: Record<WicResult, string> = { wic: 'WIC likely', not_likely: 'Not likely', cant_tell: "Can't tell yet" };
 const LIHEAP_WORDS: Record<LiheapResult, string> = {
   within: 'Within the federal LIHEAP income limit',
