@@ -705,7 +705,7 @@
         "programs": [
           "medicaid"
         ],
-        "label": "The person is an Indian, as 42 CFR 447.51 defines the word",
+        "label": "The person is Indian under federal law. That includes members of recognized tribes (42 CFR 447.51)",
         "note": "Medicaid leaves this person out of its work rule.",
         "cites": [
           {
