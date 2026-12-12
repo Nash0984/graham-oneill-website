@@ -5,14 +5,12 @@ import { useMemo } from 'react';
 import { LinesTable, SourceLink, money } from '@/components/tool-parts';
 import { Tip } from './tax-credits-and-benefits-screening';
 import { inTaxpayerWords } from './tax-credits-and-benefits-screening-household';
+import { RuleList } from './tax-credits-and-benefits-screening-rule-list';
 import type { HouseholdEvaluation, HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
-import type { RuleExplanation } from '@/tools/benefit-and-tax-rules/rule-book.js';
 import { medicaidAndChip } from '@/tools/tax-credits-and-benefits-screening/medicaid-and-chip.js';
 import { liheap, wic, type LiheapResult, type WicResult } from '@/tools/tax-credits-and-benefits-screening/wic-and-liheap.js';
 
 const TAX_YEAR_WORDS = '2026';
-/** A day such as 2026-07-01 in words: July 1, 2026, as the lines tables write it. */
-const writtenDay = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const WIC_WORDS: Record<WicResult, string> = { wic: 'WIC likely', not_likely: 'Not likely', cant_tell: "Can't tell yet" };
 const LIHEAP_WORDS: Record<LiheapResult, string> = {
   within: 'Within the federal LIHEAP income limit',
@@ -34,20 +32,6 @@ function wicLead(inGroup: number, likely: number) {
   if (inGroup === 0) return 'No one in the home is pregnant, breastfeeding, up to 6 months after a pregnancy ended, an infant or a child under 5, so no one is in a WIC group.';
   if (likely === 0) return 'No one in a WIC group is likely to qualify on income.';
   return `${likely} of the ${inGroup} people in a WIC group may qualify for WIC.`;
-}
-
-/** The shared rules behind an answer, each with the day its version took effect and its sources. */
-function RuleList({ rules }: { rules: RuleExplanation[] }) {
-  return (
-    <ul className="usa-list">
-      {rules.map((rule) => (
-        <li key={rule.id}>
-          {inTaxpayerWords(rule.title)}. Rule {rule.id}, in force from {writtenDay(rule.inForceFrom)}.{' '}
-          {rule.sources.map((source, index) => <span key={source.url + String(index)}>{index > 0 ? '; ' : ''}<SourceLink source={source} /></span>)}
-        </li>
-      ))}
-    </ul>
-  );
 }
 
 interface Props {

@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { SourceLink, money } from '@/components/tool-parts';
 import { Tip } from './tax-credits-and-benefits-screening';
 import { inTaxpayerWords } from './tax-credits-and-benefits-screening-household';
+import { RuleList } from './tax-credits-and-benefits-screening-rule-list';
 import type { HouseholdEvaluation, HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
 import { medicaidAndChip, type CoverageResult } from '@/tools/tax-credits-and-benefits-screening/medicaid-and-chip.js';
 
@@ -38,7 +39,9 @@ export default function HealthCoverage({ roster, who, jurisdiction, wagesCents }
           Each person's Medicaid household follows the tax return: the taxpayer, a spouse and the children they claim. Their 2026 wages
           divided by 12 stand in for current monthly income. The limits are {coverage.jurisdiction.name}'s from CMS's table as of
           December 1, 2023, the newest CMS publishes, with the 2026 poverty guidelines. The highest limit a person could use adds
-          5 percent of the poverty guideline. Immigration status and other rules also apply.
+          5 percent of the poverty guideline. A pregnancy that ended in the last 6 months counts as the period after birth, when
+          pregnant women's limits still apply. The screen does not ask about Medicare, the children's other coverage or
+          immigration status; the agency checks those.
         </p>
         {coverage.people.map((person) => (
           <table className="usa-table usa-table--compact screener-coverage-table" key={person.key}>
@@ -58,14 +61,7 @@ export default function HealthCoverage({ roster, who, jurisdiction, wagesCents }
           </table>
         ))}
         <p>The shared rules behind these answers:</p>
-        <ul className="usa-list">
-          {coverage.rules.map((rule) => (
-            <li key={rule.id}>
-              {inTaxpayerWords(rule.title)}, in force from {rule.versionFrom}.{' '}
-              {rule.sources.map((source, index) => <span key={source.url + String(index)}>{index > 0 ? '; ' : ''}<SourceLink source={source} /></span>)}
-            </li>
-          ))}
-        </ul>
+        <RuleList rules={coverage.rules} />
       </Tip>
     </div>
   );

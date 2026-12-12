@@ -52,7 +52,7 @@ export const STATEMENTS = {
 /** Each use the consent to use offers: its name and the intake answers it reads. */
 export const USES: { id: UseId; name: string; reads: string }[] = [
   { id: 'snap', name: 'SNAP screening', reads: 'Reads the household members and their ages, who buys food together, W-2 wages, rent and utilities, and child care.' },
-  { id: 'medicaidAndChip', name: 'Medicaid and CHIP screening', reads: 'Reads the State, the household members, their ages and who is pregnant, who the return claims, and W-2 wages.' },
+  { id: 'medicaidAndChip', name: 'Medicaid and CHIP screening', reads: 'Reads the State, the household members, their ages, who is pregnant or had a pregnancy end in the last 6 months, who the return claims, and W-2 wages.' },
   { id: 'wic', name: 'WIC screening', reads: 'Reads the State, the household members, their ages, who is pregnant, breastfeeding or had a pregnancy end in the last 6 months, and W-2 wages. Uses the SNAP and Medicaid results only when those checks are chosen too.' },
   { id: 'liheap', name: 'LIHEAP screening', reads: 'Reads the State, how many people live in the home, who the return claims, and W-2 wages. Uses the SNAP result only when that check is chosen too.' },
 ];

@@ -101,6 +101,72 @@ test('a married couple and their child are one SNAP household and each other\'s 
   assert.deepEqual(byKey(medicaidAndChip(input, evaluation, 'OH'), 'spouse').household, ['The filer', 'The spouse', 'Person 1']);
 });
 
+const groupIds = (result, key) => byKey(result, key).groups.map((group) => group.id);
+
+test('a pregnancy that ended in the last 6 months uses the pregnant women standard, not the adult group (42 CFR 435.4)', () => {
+  // Pennsylvania, one person, $30,000: $2,500 a month is over the adult group's 138% ($1,835.40) and under 220% ($2,926.00).
+  const result = screen(roster([], { taxpayer: { age: 28, number: 'ssn_work', postpartum: true }, wagesCents: 3000000 }), 'PA');
+  const filer = byKey(result, 'filer');
+  assert.equal(filer.familySize, 1);
+  assert.deepEqual(filer.groups.map((group) => [group.id, group.disregard, group.limitMonthlyCents, group.pass]), [['pregnant', 5, 292600, true]]);
+  assert.equal(filer.result, 'medicaid');
+  assert.match(filer.reason, /pregnant women/);
+});
+
+test('a parent of an 18-year-old full-time student is a caretaker relative; of an 18-year-old who is not a student or of a 19-year-old, not', () => {
+  // Texas has a parents group (12%) and no adult group, so the parents group is the only one the filer can be in.
+  const parentOf = (child) => groupIds(screen(roster([person(child)], { taxpayer: { age: 45, number: 'ssn_work' }, wagesCents: 100000 }), 'TX'), 'filer');
+  assert.deepEqual(parentOf({ age: 18, student: true }), ['parents']);
+  assert.deepEqual(parentOf({ age: 17 }), ['parents']);
+  assert.deepEqual(parentOf({ age: 18 }), []);
+  assert.deepEqual(parentOf({ age: 19, student: true }), []);
+  const notRaisingAChild = screen(roster([person({ age: 18 })], { taxpayer: { age: 45, number: 'ssn_work' }, wagesCents: 100000 }), 'TX');
+  assert.match(byKey(notRaisingAChild, 'filer').reason, /Texas has no Medicaid group/);
+});
+
+test('MAGI methods stop at 65: a 64-year-old is tested for the adult group, a 65-year-old is not tested', () => {
+  const at = (age) => byKey(screen(roster([], { taxpayer: { age, number: 'ssn_work' }, wagesCents: 1200000 }), 'PA'), 'filer');
+  assert.deepEqual(at(64).groups.map((group) => group.id), ['adults']);
+  assert.equal(at(64).result, 'medicaid');
+  assert.deepEqual(at(65).groups, []);
+  assert.equal(at(65).result, 'cant_tell');
+  assert.match(at(65).reason, /65 or older/);
+});
+
+test('Florida\'s CHIP for children starts at age 1: a newborn is tested for infants only', () => {
+  const result = screen(roster([person({ age: 0 }), person({ age: 1 })]), 'FL');
+  assert.deepEqual(groupIds(result, 'person-0'), ['infants']);
+  assert.deepEqual(groupIds(result, 'person-1'), ['children-1-to-5', 'chip-children']);
+});
+
+test('a pregnant 19-year-old in the District of Columbia: the 5 point disregard goes to the higher pregnant women standard', () => {
+  const result = screen(roster([], { taxpayer: { age: 19, number: 'ssn_work', pregnant: true }, wagesCents: 1200000 }), 'DC');
+  assert.deepEqual(byKey(result, 'filer').groups.map((group) => [group.id, group.standard, group.disregard]), [['young-adults', 216, 0], ['pregnant', 319, 5]]);
+});
+
+test('a grandparent living with the filer\'s child is not a caretaker relative: the filer takes primary responsibility', () => {
+  const result = screen(roster([person({ age: 4 }), person({ relationship: 'parent', age: 60 })]), 'PA');
+  assert.deepEqual(groupIds(result, 'person-1'), ['adults']);
+  assert.deepEqual(groupIds(result, 'filer'), ['parents', 'adults']);
+});
+
+test('both spouses raising a child fit the parents group', () => {
+  const result = screen(roster([person({ age: 2 })], { maritalStatus: 'married', spouse: { age: 33, number: 'ssn_work' } }), 'OH');
+  assert.ok(groupIds(result, 'filer').includes('parents'));
+  assert.ok(groupIds(result, 'spouse').includes('parents'));
+});
+
+test('the Medicaid and CHIP answer lists each coverage group rule it ran, with the day it took effect', () => {
+  const result = screen(roster([person({ age: 4 })]), 'PA');
+  const ids = result.rules.map((rule) => rule.id);
+  for (const id of ['medicaid.magi.methods-apply-by-age', 'medicaid.dependent-child.fits', 'medicaid.caretaker-relative.fits',
+    'medicaid.coverage-group.adult-group.fits', 'chip.coverage-group.children.fits', 'medicaid.magi.group-gets-five-point-disregard']) {
+    assert.ok(ids.includes(id), id);
+  }
+  assert.equal(result.rules.find((rule) => rule.id === 'medicaid.coverage-group.adult-group.fits').inForceFrom, '2026-01-01');
+  for (const group of byKey(result, 'filer').groups) assert.ok(ids.includes(group.rule), group.rule);
+});
+
 test('the SNAP screen uses the SNAP household size from the household table', () => {
   const base = { filingStatus: 'head_of_household', children: 1, wagesCents: 1200000, withheldCents: 0, rentCents: 80000, childCareCents: 0 };
   assert.equal(snapScreen(base).householdSize, 2);

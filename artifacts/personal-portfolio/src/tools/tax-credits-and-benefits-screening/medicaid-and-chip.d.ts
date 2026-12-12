@@ -7,6 +7,8 @@ export const STANDARDS_IDS: string[];
 export interface GroupTest {
   program: 'medicaid' | 'chip';
   id: string;
+  /** The id of the coverage group rule that says the person fits the group. */
+  rule: string;
   label: string;
   standard: number;
   disregard: number;
