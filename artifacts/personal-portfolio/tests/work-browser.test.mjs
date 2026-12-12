@@ -1105,7 +1105,7 @@ test('a signed consent stops counting when the answers it covers change, until t
     await page.getByText('The taxpayer is pregnant now', { exact: true }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor();
-    assert.match(await page.locator('.screener-summary').innerText(), /Consent to disclose\s*The agency or the information in the referral changed after signing/);
+    assert.match(await page.locator('.screener-summary').innerText(), /Consent to disclose\s*The agency, the information in the referral or the names on the form changed after signing/);
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=household&change=1`);
     await page.getByText('The taxpayer is pregnant now', { exact: true }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
@@ -1116,7 +1116,7 @@ test('a signed consent stops counting when the answers it covers change, until t
     await page.getByLabel('State where the household lives').selectOption('OH');
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor();
-    assert.match(await page.locator('.screener-summary').innerText(), /Consent to disclose\s*The agency or the information in the referral changed after signing/);
+    assert.match(await page.locator('.screener-summary').innerText(), /Consent to disclose\s*The agency, the information in the referral or the names on the form changed after signing/);
     // The consent to use still covers the same two checks, so both still run.
     assert.match(await page.locator('.screener-summary').innerText(), /Consent to use\s*Signed/);
     await page.getByRole('button', { name: 'See the results' }).click();
@@ -1126,7 +1126,7 @@ test('a signed consent stops counting when the answers it covers change, until t
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=consents&change=1`);
     await page.getByTestId('consent-to-use').getByText('SNAP screening', { exact: true }).click();
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=review`);
-    assert.match(await page.locator('.screener-summary').innerText(), /Consent to use\s*The checked uses changed after signing/);
+    assert.match(await page.locator('.screener-summary').innerText(), /Consent to use\s*The consent to use changed after signing/);
     await page.getByRole('button', { name: 'See the results' }).click();
     assert.match(await page.getByTestId('text-snap-not-checked').innerText(), /changed after the taxpayer signed/);
     assert.deepEqual(errors, []);
@@ -1194,9 +1194,14 @@ async function filledInResults() {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
-  await page.getByTestId('check-sample-consents').check();
-  await page.getByTestId('button-wages-2220000').click();
+  try {
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
+    await page.getByTestId('check-sample-consents').check();
+    await page.getByTestId('button-wages-2220000').click();
+  } catch (error) {
+    await page.close();
+    throw error;
+  }
   return { page, errors };
 }
 
@@ -1244,6 +1249,8 @@ test('consents saved before the forms asked for names are not in effect until th
     await page.evaluate(() => {
       const saved = JSON.parse(sessionStorage.getItem('tax-credits-and-benefits-screening'));
       delete saved.answers.consents.parties;
+      // An earlier save recorded what was signed for without the names.
+      for (const form of ['use', 'disclose']) saved.answers.consents[form].signedFor = saved.answers.consents[form].signedFor.split('#')[0];
       sessionStorage.setItem('tax-credits-and-benefits-screening', JSON.stringify(saved));
     });
     await page.reload();
@@ -1251,6 +1258,19 @@ test('consents saved before the forms asked for names are not in effect until th
     assert.match(await page.getByTestId('text-snap-not-checked').innerText(), /lacks the taxpayer's or the tax site's name/);
     assert.match(await page.getByTestId('text-no-referral').innerText(), /lacks the taxpayer's or the tax site's name/);
     assert.equal(await page.getByTestId('basis-snap').count(), 0, 'no check rests on an unnamed consent');
+    // Typing the names in does not revive the old signature: the taxpayer signs again.
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=consents&change=1`);
+    await page.getByTestId('input-taxpayer-name').fill('Jordan Rivera');
+    await page.getByTestId('input-site-name').fill('Riverside Free Tax Site');
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=results`);
+    await page.getByTestId('text-snap-not-checked').waitFor();
+    assert.match(await page.getByTestId('text-snap-not-checked').innerText(), /changed after the taxpayer signed/);
+    // Signing on the consents screen puts the names into what the taxpayer signed for.
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=consents&change=1`);
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor();
+    await page.getByRole('button', { name: 'See the results' }).click();
+    await page.getByTestId('basis-snap').waitFor();
     assert.deepEqual(errors, []);
   } finally {
     await page.close();

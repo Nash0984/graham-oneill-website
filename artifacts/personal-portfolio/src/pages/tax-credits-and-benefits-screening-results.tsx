@@ -240,7 +240,7 @@ function ConsentBasis({ use, signedOn }: { use: UseId; signedOn: string }) {
 function NotConsented({ testId, stale, namesMissing, onChangeConsents }: { testId: string; stale: boolean; namesMissing: boolean; onChangeConsents: () => void }) {
   const staleWords = namesMissing
     ? 'Not checked: the signed form lacks the taxpayer\'s or the tax site\'s name, so the volunteer types them and the taxpayer signs again.'
-    : 'Not checked: the checked uses changed after the taxpayer signed, so the taxpayer signs again.';
+    : 'Not checked: the consent to use changed after the taxpayer signed, so the taxpayer signs again.';
   return (
     <p data-testid={testId}>
       <span className="screener-strong">
@@ -581,7 +581,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
           <p className="screener-strong" data-testid="text-no-referral">
             {!agency ? 'No referral: Part I does not say where the household lives, so there is no agency to name.'
               : staleConsents.disclose && staleConsents.namesMissing ? 'No referral: the signed form lacks the taxpayer\'s or the tax site\'s name, so the volunteer types them and the taxpayer signs again.'
-              : staleConsents.disclose ? 'No referral: the agency or the information in the referral changed after the taxpayer signed, so the taxpayer signs again.'
+              : staleConsents.disclose ? 'No referral: the agency, the information in the referral or the names on the form changed after the taxpayer signed, so the taxpayer signs again.'
                 : 'No referral: the taxpayer did not consent to disclosure.'}
           </p>
         )}
