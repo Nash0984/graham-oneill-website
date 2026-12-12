@@ -1,6 +1,11 @@
 // Medical exemption form checker: one clinic's story, from the Tools page through the ways to skip a form, a check of its
-// form against the SNAP and Medicaid rules, the model form and a short letter, opened by a title card and closed by a
-// card with the result.
+// form against the SNAP and Medicaid rules read from a photo of the form, the model form and a short letter, opened by
+// a title card and closed by a card with the result.
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// A photo of a sample form made for the tests, with no real person's details.
+const SAMPLE_FORM_PHOTO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../tests/fixtures/medical-exemption-form-checker/sample-form-photo.jpg');
 // Each caption names what it describes, so the recorder keeps the caption off the screen whenever that is out of frame.
 export const video = {
   name: 'medical-exemption-form-checker',
@@ -33,23 +38,35 @@ export const video = {
     await r.click(page.getByRole('link', { name: 'Check a form' }).first(), 'Next, the clinic checks the form itself against both rules',
       heading(/^Which federal rule do you want/));
     await r.check(page.getByRole('radio', { name: 'Both' }));
-    await next('Who the form says can sign it', /^Who does the form say can sign it/);
-    await r.check(page.getByRole('checkbox', { name: 'Physician', exact: true }));
-    await r.check(page.getByRole('checkbox', { name: 'Nurse practitioner' }));
-    await next('Whether it asks for a diagnosis', /^Does the form ask for a diagnosis/);
-    await r.check(page.getByRole('radio', { name: 'Yes, and it must be filled in' }));
-    await next('What it asks the doctor or nurse to decide', /^What does the form ask the doctor or nurse to decide/);
-    await r.check(page.getByRole('radio', { name: /^Whether the person can work a set number of hours/ }));
-    await next('Whether it says clear cases need no form', /^Does the form say no form is needed/);
+    await next('The clinic has a photo of the form, so the checker can read it', /^Do you have the form as a file or a photo/);
+    const privateNote = page.getByTestId('text-read-private');
+    await r.say('The form is read here, in the browser. Nothing is uploaded or sent', privateNote);
+    await r.pause(3000);
+    await page.getByTestId('input-form-file').setInputFiles(SAMPLE_FORM_PHOTO);
+    await r.pause(800);
+    const status = page.getByTestId('text-read-status');
+    await r.click(page.getByRole('button', { name: 'Read the form' }), 'The checker reads the photo, line by line', status);
+    await page.getByTestId('button-check-answers').waitFor({ timeout: 120_000 });
+    await r.say(await r.textOf(status), status);
+    await r.pause(3000);
+    const pick = page.getByTestId('text-proposal');
+    // Each question opens with the checker's pick and the line of the form it read; the clinic confirms each one.
+    await r.click(page.getByRole('button', { name: 'Check the answers' }), 'Each answer shows the line of the form it came from', pick);
+    await r.pause(3000);
+    await next('The form wants a diagnosis, and the clinic confirms it', /^Does the form ask for a diagnosis/);
+    await r.pause(2500);
+    await next('It asks how much the patient can lift', /^What does the form ask the doctor or nurse to decide/);
+    await r.pause(2500);
+    await next('The checker found nothing here, so the clinic looks and picks', /^Does the form say no form is needed/);
     await r.check(page.getByRole('radio', { name: /^No, it doesn/ }));
-    await next('Whether it asks for proof before the agency checks its records', /^Does the form say to send proof/);
-    await r.check(page.getByRole('radio', { name: 'No', exact: true }));
-    await next('Whether it asks for a medical records release', /^Does the form ask the person to sign a release/);
-    await r.check(page.getByRole('radio', { name: 'No', exact: true }));
-    await next('How it asks about medical frailty, for Medicaid', /^How does the form ask about medical frailty/);
-    await r.check(page.getByRole('radio', { name: /^It asks only whether the person is in one of the five groups/ }));
-    await next('Whether it says how to ask when a condition is not on the list', /^If the form uses a list of conditions/);
-    await r.check(page.getByRole('radio', { name: 'Yes, it says how to ask' }));
+    await next('It says to send proof first', /^Does the form say to send proof/);
+    await r.pause(2000);
+    await next('It requires a medical records release', /^Does the form ask the person to sign a release/);
+    await r.pause(2000);
+    await next('For Medicaid, it asks about job tasks', /^How does the form ask about medical frailty/);
+    await r.pause(2000);
+    await next('It uses no list of conditions', /^If the form uses a list of conditions/);
+    await r.pause(1500);
     const verdict = page.getByRole('heading', { level: 1, name: /parts of this form/u });
     let verdictText = '';
     await r.click(page.getByRole('button', { name: 'Continue' }), async () => (verdictText = await r.textOf(verdict)), verdict);

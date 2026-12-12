@@ -1,0 +1,204 @@
+{
+  "about": "Words the form reader looks for in a form's text, for each check. A match proposes an answer and quotes the line it came from; the person confirms or changes every answer. A word not found proposes nothing, so a missing word is never read as no. The signer words are keyed by the signers the shared rule snap-abawd-medical-statement-signers lists, so a new signer in that rule fails the tests until it has words here. A rule marked scope text looks for each of its words anywhere in the form's text; any other rule needs all its words on one line.",
+  "signers": {
+    "physician": {
+      "answer": "physician",
+      "words": [
+        "(?<![A-Za-z])(?:physician(?!'?s?\\s+(?:assistant|office))|doctor(?!'?s\\s+office))(?![A-Za-z])"
+      ],
+      "abbreviations": [
+        "(?<![A-Za-z])(?:M\\.D\\.|MD|D\\.O\\.|DO)(?![A-Za-z])"
+      ]
+    },
+    "physician's assistant": {
+      "answer": "physician-assistant",
+      "words": [
+        "(?<![A-Za-z])(?:physician'?s?\\s+assistant)(?![A-Za-z])"
+      ],
+      "abbreviations": [
+        "(?<![A-Za-z])PA-C(?![A-Za-z])"
+      ]
+    },
+    "nurse": {
+      "answer": "nurse",
+      "words": [
+        "(?<![A-Za-z])(?:(?:registered\\s+|licensed\\s+practical\\s+)?nurse(?!\\s+practitioner))(?![A-Za-z])"
+      ],
+      "abbreviations": [
+        "(?<![A-Za-z])(?:RN|LPN)(?![A-Za-z])"
+      ]
+    },
+    "nurse practitioner": {
+      "answer": "nurse-practitioner",
+      "words": [
+        "(?<![A-Za-z])(?:nurse\\s+practitioner)(?![A-Za-z])"
+      ],
+      "abbreviations": [
+        "(?<![A-Za-z])(?:NP|APRN|CRNP)(?![A-Za-z])"
+      ]
+    },
+    "designated representative of the physician's office": {
+      "answer": "doctors-office",
+      "words": [
+        "(?<![A-Za-z])(?:(?:physician|doctor)'?s\\s+office|office\\s+(?:staff|representative)|designated\\s+representative)(?![A-Za-z])"
+      ],
+      "abbreviations": []
+    },
+    "licensed or certified psychologist": {
+      "answer": "psychologist",
+      "words": [
+        "(?<![A-Za-z])(?:psychologist)(?![A-Za-z])"
+      ],
+      "abbreviations": []
+    },
+    "social worker": {
+      "answer": "social-worker",
+      "words": [
+        "(?<![A-Za-z])(?:social\\s+worker)(?![A-Za-z])"
+      ],
+      "abbreviations": [
+        "(?<![A-Za-z])(?:LCSW|LMSW|LSW|MSW)(?![A-Za-z])"
+      ]
+    },
+    "other medical personnel the State agency determines appropriate": {
+      "answer": "others",
+      "words": [
+        "(?<![A-Za-z])(?:counselor|therapist|chiropractor|psychiatrist|other\\s+medical\\s+personnel|other\\s+(?:licensed\\s+)?(?:health|medical)\\s+(?:care\\s+)?(?:professional|provider)s?)(?![A-Za-z])"
+      ],
+      "abbreviations": [
+        "(?<![A-Za-z])(?:LPC|LMFT)(?![A-Za-z])"
+      ]
+    }
+  },
+  "checks": {
+    "diagnosis": [
+      {
+        "answer": "no",
+        "all": [
+          "(?<![A-Za-z])(?:no|not|never|without|don't|do\\s+not)(?![A-Za-z])[^.]{0,40}(?<![A-Za-z])(?:diagnos\\w*)(?![A-Za-z])|(?<![A-Za-z])(?:diagnos\\w*)(?![A-Za-z])[^.]{0,30}(?<![A-Za-z])(?:(?:is|are)\\s+not\\s+(?:needed|asked\\s+for)|isn't\\s+needed)(?![A-Za-z])"
+        ],
+        "none": [
+          "(?<![A-Za-z])(?:required|optional|not\\s+required)(?![A-Za-z])"
+        ]
+      },
+      {
+        "answer": "optional",
+        "all": [
+          "(?<![A-Za-z])(?:diagnos\\w*|ICD(?:-10)?|condition|prognosis)(?![A-Za-z])",
+          "(?<![A-Za-z])(?:optional|if\\s+known|not\\s+required|you\\s+(?:may|can)\\s+(?:describe|list|leave))(?![A-Za-z])"
+        ]
+      },
+      {
+        "answer": "required",
+        "all": [
+          "(?<![A-Za-z])(?:diagnos\\w*|ICD(?:-10)?|prognosis|medical\\s+code)(?![A-Za-z])"
+        ]
+      }
+    ],
+    "question": [
+      {
+        "answer": "other",
+        "all": [
+          "(?<![A-Za-z])(?:(?:is|are)\\s+(?:the\\s+(?:person|patient|applicant|individual)|this\\s+person|you|they)\\s+(?:totally\\s+and\\s+permanently\\s+|permanently\\s+)?disabled|disability\\s+determination)(?![A-Za-z])"
+        ]
+      },
+      {
+        "answer": "plus-more",
+        "all": [
+          "(?<![A-Za-z])(?:lift(?:ing)?|sit(?:ting)?|stand(?:ing)?|walk(?:ing)?|carry(?:ing)?|pounds|lbs|bend(?:ing)?|kneel(?:ing)?|climb(?:ing)?)(?![A-Za-z])"
+        ]
+      },
+      {
+        "answer": "hours",
+        "all": [
+          "(?<![0-9])\\d{1,3}\\s*hours?|(?<![A-Za-z])(?:hours\\s+(?:a|per|each)\\s+(?:week|month))(?![A-Za-z])"
+        ]
+      },
+      {
+        "answer": "unfit",
+        "all": [
+          "(?<![A-Za-z])(?:unfit\\s+for\\s+(?:work|employment)|unable\\s+to\\s+work|(?:cannot|can't|can\\s+not)\\s+work|not\\s+able\\s+to\\s+work)(?![A-Za-z])"
+        ]
+      }
+    ],
+    "obvious": [
+      {
+        "answer": "yes",
+        "all": [
+          "(?<![A-Za-z])(?:obvious(?:ly)?|clear(?:ly)?\\s+(?:that\\s+)?(?:you|the\\s+person|they)\\s+(?:can't|cannot|can\\s+not|are\\s+not\\s+able\\s+to)\\s+work|if\\s+it'?s\\s+clear)(?![A-Za-z])"
+        ]
+      }
+    ],
+    "records-first": [
+      {
+        "answer": "no",
+        "all": [
+          "(?<![A-Za-z])(?:(?:our|its|agency|the\\s+agency's)\\s+(?:own\\s+)?records\\s+(?:already\\s+)?show|check\\s+(?:our|its|their)\\s+(?:own\\s+)?records|records\\s+already\\s+show)(?![A-Za-z])"
+        ]
+      },
+      {
+        "answer": "yes",
+        "all": [
+          "(?<![A-Za-z])(?:must|required\\s+to|have\\s+to|need\\s+to)(?![A-Za-z])[^.]{0,60}(?<![A-Za-z])(?:send|submit|return|attach|provide|bring)(?![A-Za-z])[^.]{0,60}(?<![A-Za-z])(?:proof|form|statement|records|documentation|documents)(?![A-Za-z])"
+        ]
+      }
+    ],
+    "release": [
+      {
+        "answer": "no",
+        "all": [
+          "(?<![A-Za-z])(?:no|not|never|don't|do\\s+not)(?![A-Za-z])[^.]{0,30}(?<![A-Za-z])(?:release|authorization)(?![A-Za-z])"
+        ]
+      },
+      {
+        "answer": "required",
+        "all": [
+          "(?<![A-Za-z])(?:release|authoriz(?:e|ation)|HIPAA|consent\\s+to\\s+(?:release|share|disclose))(?![A-Za-z])",
+          "(?<![A-Za-z])(?:must|required|have\\s+to|in\\s+order\\s+to|before\\s+we\\s+can)(?![A-Za-z])"
+        ]
+      },
+      {
+        "answer": "same-page",
+        "all": [
+          "(?<![A-Za-z])(?:release\\s+(?:of\\s+)?(?:my\\s+|your\\s+|medical\\s+)*(?:information|records)|authoriz(?:e|ation)|HIPAA|consent\\s+to\\s+(?:release|share|disclose))(?![A-Za-z])"
+        ]
+      }
+    ],
+    "frailty": [
+      {
+        "answer": "tasks",
+        "all": [
+          "(?<![A-Za-z])(?:lift(?:ing)?|sit(?:ting)?|stand(?:ing)?|carry(?:ing)?|pounds|lbs|bend(?:ing)?|kneel(?:ing)?)(?![A-Za-z])"
+        ]
+      },
+      {
+        "answer": "groups-and-limits",
+        "all": [
+          "(?<![A-Za-z])(?:substance\\s+use|mental\\s+disorder|activities\\s+of\\s+daily\\s+living|serious\\s+or\\s+complex|medically\\s+frail)(?![A-Za-z])",
+          "(?<![A-Za-z])(?:limit(?:s|ed)?|prevent(?:s)?|impair(?:s)?)(?![A-Za-z])[^.]{0,80}(?<![A-Za-z])(?:community\\s+engagement|work\\s+requirement|meet(?:ing)?\\s+the\\s+work|comply)(?![A-Za-z])"
+        ],
+        "scope": "text"
+      },
+      {
+        "answer": "list",
+        "all": [
+          "(?<![A-Za-z])(?:(?:check|select|mark|circle)\\s+(?:the|your|one|any|each)\\s+(?:condition|diagnos\\w*)|ICD(?:-10)?\\s+code)(?![A-Za-z])"
+        ]
+      },
+      {
+        "answer": "groups",
+        "all": [
+          "(?<![A-Za-z])(?:substance\\s+use|mental\\s+disorder|activities\\s+of\\s+daily\\s+living|serious\\s+or\\s+complex|medically\\s+frail)(?![A-Za-z])"
+        ]
+      }
+    ],
+    "request-route": [
+      {
+        "answer": "way",
+        "all": [
+          "(?<![A-Za-z])(?:not\\s+(?:on\\s+)?(?:the|this)\\s+list|not\\s+listed|isn't\\s+listed|another\\s+condition|request\\s+(?:consideration|a\\s+review))(?![A-Za-z])"
+        ]
+      }
+    ]
+  }
+}
