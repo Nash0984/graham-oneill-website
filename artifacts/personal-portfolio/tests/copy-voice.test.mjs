@@ -240,6 +240,12 @@ test('Tools lists partner change reporting at its public address and names no JA
   assert.match(partnerRow, /staff tax help \(VITA\) workflow/);
   assert.match(partnerRow, /previews of the federal and state e-file returns, which are previews only and are never filed/);
   assert.match(partnerRow, /enter no personal information on the public copy/);
+  // Dec 12, 2026: the app has a public Apply for benefits page (one screening into one application, 41 programs in
+  // its catalog, no sign-in) and staff ex parte Medicaid renewals, so the row names both (Graham's Dec 6 rule that
+  // copy about a tool stays current with the tool).
+  assert.match(partnerRow, /up to 41 benefits and tax credits/);
+  assert.match(partnerRow, /Apply for benefits and the API directory open without an account/);
+  assert.match(partnerRow, /renew Medicaid from records the agency already holds/);
   assert.doesNotMatch(partnerRow, /Maryland|\bfiled with\b/);
   const ownSiteRows = tools.match(/where: OWN_SITE,/g) ?? [];
   assert.equal(ownSiteRows.length, 2, 'Navigator and the quality control system keep the free host line');

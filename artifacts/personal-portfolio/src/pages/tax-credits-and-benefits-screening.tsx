@@ -920,7 +920,7 @@ const OTHER_TOOLS = [
   { id: 'tool-form-checker', name: META.medicalExemptionFormChecker.title, does: 'shows whether a person needs a SNAP or Medicaid medical exemption form, and whether a form asks for more than the federal rules.' },
   { id: 'tool-plain-language-glossary', name: META.plainLanguagePublicBenefitsGlossary.title, does: 'gives the plain words for a benefits term with the rule behind it, and checks whether a notice or text message reads plainly.' },
   { id: 'tool-policy-navigator', name: 'Tax and Benefits Policy Navigator', does: 'quotes tax and benefit rules across 44 programs and 61 jurisdictions in their sources\' exact words.' },
-  { id: 'tool-partner-change-reporting', name: 'Partner change reporting', does: 'lets an organization report a person\'s work hours or exemption for SNAP or Medicaid, and checks whether the report can count.' },
+  { id: 'tool-partner-change-reporting', name: 'Partner change reporting', does: 'takes one application for up to 41 benefits and tax credits, and checks whether an organization\'s report of a person\'s SNAP or Medicaid work hours can count.' },
   { id: 'tool-qc-review', name: 'Benefits quality control system', does: 'keeps a SNAP quality control review in one place, from the case record to supervisor clearance.' },
 ];
 
