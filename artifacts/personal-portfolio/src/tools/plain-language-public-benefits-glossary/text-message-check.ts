@@ -91,6 +91,11 @@ const HOST_CHARACTERS = /^[a-z0-9.-]+$/i;
 // Try it: https://regex101.com/?regex=%5B%5E.%5D%5C.%5Ba-z%5D%7B2%2C%7D%24&testString=bit.ly%0Ae.g%0A3.5&flavor=javascript&flags=i
 const HOST_ENDING = /[^.]\.[a-z]{2,}$/i;
 const PROTOCOLS = ['http://', 'https://'];
+// A port at the end of a host: "fake-benefits.com:443" becomes "fake-benefits.com"; "dhs.pa.gov" has none.
+// Try it: https://regex101.com/?regex=%3A%5Cd%2B%24&testString=fake-benefits.com%3A443&flavor=javascript
+const PORT = /:\d+$/;
+/** A host in punycode, the form a browser gives a look-alike letter such as a Cyrillic a. */
+const PUNYCODE_LABEL = 'xn--';
 // Punctuation that can open or close a word around a web address. Trimmed with string steps, not a pattern, so a
 // long run of punctuation costs no backtracking.
 const OPENING_MARKS = new Set(Array.from('("\'[<'));
@@ -155,17 +160,32 @@ export function toStandardCharacters(text: string): { text: string; count: numbe
   );
 }
 
-/** The host of one word, when the word is a web address. A word with an @ is an email address and is left out. */
-function hostOf(word: string): string | null {
-  const token = withoutEdgePunctuation(word);
-  const protocol = PROTOCOLS.find((start) => token.toLowerCase().startsWith(start)) ?? '';
-  const host = token.slice(protocol.length).split(PATH_START)[0];
-  if (!host || !HOST_CHARACTERS.test(host) || !HOST_ENDING.test(host)) return null;
+/** The host a browser would open for a link, or null when the link cannot be read. */
+function browserHost(link: string): string | null {
   try {
-    return new URL(`https://${token.slice(protocol.length)}`).hostname.toLowerCase();
+    return new URL(link).hostname.toLowerCase() || null;
   } catch {
     return null;
   }
+}
+
+/**
+ * The host of one word, when the word is a web address. A link that starts with http:// or https:// always counts,
+ * and its host is the one a browser would open, so a port, an @ or a look-alike letter cannot hide it; a link that
+ * cannot be read counts as it is, so it fails the official site check. A bare word counts when it reads as a host.
+ * A bare name@domain with no path is an email address and is left out.
+ */
+function hostOf(word: string): string | null {
+  const token = withoutEdgePunctuation(word);
+  if (PROTOCOLS.some((start) => token.toLowerCase().startsWith(start))) return browserHost(token) ?? token.toLowerCase();
+  const beforePath = token.split(PATH_START)[0];
+  if (beforePath.includes('@') && !PATH_START.test(token)) return null;
+  const host = beforePath.slice(beforePath.lastIndexOf('@') + 1).replace(PORT, '');
+  if (!host.includes('.')) return null;
+  const opened = browserHost(`https://${token}`);
+  if (!opened || !HOST_ENDING.test(opened)) return null;
+  // Letters outside a-z count only when the browser turns them into a punycode host, as with a look-alike letter.
+  return HOST_CHARACTERS.test(host) || opened.includes(PUNYCODE_LABEL) ? opened : null;
 }
 
 // Space between words: "go to bit.ly/x" splits into "go", "to" and "bit.ly/x"; "bit.ly/x" alone does not split.
@@ -178,6 +198,7 @@ export const websitesIn = (text: string): string[] => [...new Set(text.split(WOR
 /** A host only a government can hold (.gov, or a State's .state.xx.us), or a State portal on the official list. */
 export const isOfficialHost = (host: string) => {
   const bare = withoutWww(host);
+  if (bare.includes(PUNYCODE_LABEL)) return false;
   return bare.endsWith('.gov') || STATE_HOST.test(bare) || OFFICIAL_HOSTS.has(bare);
 };
 

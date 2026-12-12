@@ -37,7 +37,7 @@
     "plain-language-public-benefits-glossary/schema/lint_spec.json": "b99716e2583d7921ea5d18685fd5873da4f3d5e28db265d82c3aa01f547dadf0",
     "plain-language-public-benefits-glossary/schema/manifest.json": "100ffe8bb49cbd5afbd3f288be87e007f4fef4b8f2d07b86742c5f5b9fc41b44",
     "plain-language-public-benefits-glossary/schema/parameters.json": "e7dc3a528a249d731ac9932fe82aaf4b181a8d8cc76a24ee4976c72dfb2c63ce",
-    "plain-language-public-benefits-glossary/text-message-check.ts": "54f6b1290e24473634bdf3116d451e9e438006c422078522116589eb9c3053cd",
+    "plain-language-public-benefits-glossary/text-message-check.ts": "a1bfe8bacc9ac47f58b55102d212fe0b76f91864a5fb03cd92e857d33cef3557",
     "plain-language-public-benefits-glossary/text-message-rules.json": "c407e60ff5902ee2ac35fe5097d76b7b4c0b683889fa0ba69d9a1fb7252467e1",
     "plain-language-public-benefits-glossary/text-message-sources.json": "166a8cf942d82b2f705927fece69e50ef762944288e0387f9c273bdba48c7439",
     "plain-language-public-benefits-glossary/text-message-sources.ts": "d7c85b4a3827185dbae05e240be01e169ce550b696286575adc3b5cb50ed3cbe",
