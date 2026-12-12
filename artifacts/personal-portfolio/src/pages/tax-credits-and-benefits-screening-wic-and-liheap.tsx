@@ -31,6 +31,7 @@ function snapKeysFor(snap: Props['snap']): string[] | null {
 function wicLead(inGroup: number, likely: number) {
   if (inGroup === 0) return 'No one in the home is pregnant, breastfeeding, up to 6 months after a pregnancy ended, an infant or a child under 5, so no one is in a WIC group.';
   if (likely === 0) return 'No one in a WIC group is likely to qualify on income.';
+  if (likely === inGroup) return inGroup === 1 ? 'The one person in a WIC group may qualify for WIC.' : `All ${inGroup} people in a WIC group may qualify for WIC.`;
   return `${likely} of the ${inGroup} people in a WIC group may qualify for WIC.`;
 }
 
