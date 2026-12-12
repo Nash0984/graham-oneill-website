@@ -10,7 +10,6 @@
 // of each source file as it is in that commit). The site's no accents and no typographic marks
 // rule applies here too, so marks in titles, statements and citations become plain ASCII. Do not edit the
 // copied files by hand.
-import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -38,7 +37,19 @@ const clone = path.resolve(process.argv[2] ?? '');
 if (!fs.existsSync(path.join(clone, 'rules'))) throw new Error('Give the path to a clone of Nash0984/benefit-and-tax-rules.');
 
 const sha256 = (data) => crypto.createHash('sha256').update(data).digest('hex');
-const git = (...args) => execFileSync('git', ['-C', clone, ...args], { encoding: 'utf8' }).trim();
+/** The commit the clone has checked out, read from its .git folder so no program needs to run. */
+function headCommit() {
+  const gitDir = path.join(clone, '.git');
+  const head = fs.readFileSync(path.join(gitDir, 'HEAD'), 'utf8').trim();
+  if (/^[0-9a-f]{40}$/u.test(head)) return head;
+  const ref = head.replace(/^ref: /u, '');
+  const loose = path.join(gitDir, ...ref.split('/'));
+  if (fs.existsSync(loose)) return fs.readFileSync(loose, 'utf8').trim();
+  const packed = fs.readFileSync(path.join(gitDir, 'packed-refs'), 'utf8').split('\n').find((line) => line.endsWith(` ${ref}`));
+  if (!packed) throw new Error(`Cannot find the commit for ${ref} in the clone.`);
+  return packed.split(' ')[0];
+}
+const byCodeUnit = (a, b) => (a < b ? -1 : Number(a > b));
 
 const byId = new Map();
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)]));
@@ -98,14 +109,13 @@ const forBrowser = (rule) => ({
     evidence: { tier: version.evidence?.tier ?? null },
   })),
 });
-const ids = [...wanted].sort();
+const ids = [...wanted].sort(byCodeUnit);
 const plainRules = ids.map((id) => toAscii(byId.get(id).rule));
 const rulesText = `${JSON.stringify(plainRules.map(forBrowser))}\n`;
 const examplesText = `${JSON.stringify(Object.fromEntries(plainRules.filter((rule) => rule.tests?.length).map((rule) => [rule.id, rule.tests])), null, 1)}\n`;
 const release = {
   repository: 'Nash0984/benefit-and-tax-rules',
-  commit: git('rev-parse', 'HEAD'),
-  commitDate: git('show', '-s', '--format=%cs', 'HEAD'),
+  commit: headCommit(),
   roots: ROOTS,
   rules: ids.length,
   rulesJsonSha256: sha256(rulesText),

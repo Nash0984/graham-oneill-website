@@ -10,4 +10,4 @@ export class RuleBook {
   explain(id: string, day: string): RuleExplanation;
 }
 export const RULE_BOOK: RuleBook;
-export const RULES_RELEASE: { repository: string; commit: string; commitDate: string };
+export const RULES_RELEASE: { repository: string; commit: string };

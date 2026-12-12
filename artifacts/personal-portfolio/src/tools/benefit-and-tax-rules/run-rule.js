@@ -145,4 +145,4 @@ export class RuleBook {
 }
 
 export const RULE_BOOK = new RuleBook();
-export const RULES_RELEASE = { repository: RELEASE.repository, commit: RELEASE.commit, commitDate: RELEASE.commitDate };
+export const RULES_RELEASE = { repository: RELEASE.repository, commit: RELEASE.commit };
