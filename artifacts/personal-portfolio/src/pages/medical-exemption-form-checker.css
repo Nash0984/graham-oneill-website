@@ -24,11 +24,10 @@
 .form-checker a:focus-visible, .form-checker button:focus-visible, .form-checker summary:focus-visible,
 .form-checker input:focus-visible, .form-checker textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-/* Buttons: one 48px primary action per screen; secondary actions are underlined text links. */
-.form-checker .checker-primary { min-height: 48px; padding: 0 1.5rem; border-radius: 6px; font-size: 1.125rem; font-weight: 700; }
-.form-checker .checker-primary:hover { transform: none; }
-.checker-text-button { min-height: 48px; padding: 0 .5rem; border: 0; background: none; color: var(--link); font: inherit; font-size: 1.125rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
-.checker-text-button:hover { text-decoration-thickness: 2px; }
+/* Buttons: the USWDS button, one primary action per screen; secondary actions are underlined text buttons. */
+.form-checker.uswds-tool .checker-primary { padding: 0 1.5rem; font-weight: 700; }
+.form-checker.uswds-tool a.usa-button.checker-primary, .form-checker.uswds-tool a.usa-button.checker-primary:visited { color: var(--on-accent); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.form-checker.uswds-tool .checker-text-button { padding: 0 .5rem; font-size: 1.125rem; }
 
 /* Text links read as links: underlined, and thicker on hover. */
 .checker-screen a:not(.button), .checker-start a:not(.button), .checker-tip-panel a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
@@ -38,35 +37,36 @@
 .checker-back { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin: 0 0 1rem; color: var(--text); font-size: 1rem; }
 .checker-back::before { content: ""; width: .5rem; height: .5rem; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
 
-/* Step indicator: "Step 2 of 6" over one 4px bar in equal segments. */
-.checker-steps { margin: 0 0 2rem; }
-.checker-steps-count { margin: 0 0 .5rem; color: var(--muted); font-size: .95rem; }
-.checker-steps-bar { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.checker-steps-bar li { flex: 1; max-width: none; height: 4px; background: var(--control-border); }
-.checker-steps-bar li.is-done { background: var(--ink); }
-.checker-steps-bar li.is-current { background: var(--accent); }
+/* Step indicator: the USWDS component, in the site's colors, with names on wide screens only. */
+.form-checker.uswds-tool .checker-steps { margin: 0 0 2rem; background: transparent; }
+.form-checker.uswds-tool .usa-step-indicator__segment--current::after, .form-checker.uswds-tool .usa-step-indicator__segment--complete::after { background-color: var(--accent); }
+.form-checker.uswds-tool .usa-step-indicator__segment--complete::after { background-color: var(--ink); }
+.form-checker.uswds-tool .usa-step-indicator__header { margin-top: .5rem; }
+.form-checker.uswds-tool .usa-step-indicator__heading { max-width: none; }
+.form-checker.uswds-tool .usa-step-indicator__heading-counter { font-size: .95rem; font-weight: 400; color: var(--muted); }
+.form-checker.uswds-tool .usa-step-indicator__segment-label { color: var(--muted); font-size: .95rem; }
+.form-checker.uswds-tool .usa-step-indicator__segment--current .usa-step-indicator__segment-label { color: var(--text); font-weight: 700; }
+@media (max-width: 63.99em) { .form-checker.uswds-tool .checker-steps-name { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; } }
 
-/* Question: the h1 is the legend, then the hint, the tip, the answer rows, and Continue 2.5rem below. */
-.checker-fieldset { min-width: 0; margin: 0 0 2.5rem; padding: 0; border: 0; }
-.checker-legend { display: block; max-width: 100%; margin: 0; padding: 0; }
-.checker-hint { margin: 0 0 .5rem; color: var(--muted); font-size: 1rem; }
-.checker-options { display: grid; gap: .5rem; margin-top: 1.5rem; }
-.checker-option { display: flex; align-items: center; gap: 1rem; min-height: 56px; padding: .5rem 1rem; border: 2px solid var(--control-border); border-radius: 8px; background: var(--surface); font-size: 1.125rem; line-height: 1.35; cursor: pointer; }
-.checker-option:hover { background: var(--surface-2); }
-.checker-option:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
-.checker-option:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
-.checker-option input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--ink); cursor: pointer; }
-.form-checker .checker-option input:focus-visible { outline: none; }
-.checker-or { margin: .5rem 0; font-size: 1rem; }
+/* Question: the h1 is the legend, then the hint, the tip, the answer tiles, and Continue 2.5rem below. */
+.form-checker.uswds-tool .checker-fieldset { min-width: 0; margin: 0 0 2.5rem; padding: 0; border: 0; }
+.form-checker.uswds-tool .checker-legend { display: block; max-width: 100%; margin: 0; padding: 0; }
+.form-checker.uswds-tool .checker-hint { margin: 0 0 .5rem; }
+.checker-options { display: grid; gap: 0; margin-top: 1.5rem; }
+.form-checker.uswds-tool .usa-radio, .form-checker.uswds-tool .usa-checkbox { background: transparent; }
+.form-checker.uswds-tool .usa-radio__input--tile + .usa-radio__label, .form-checker.uswds-tool .usa-checkbox__input--tile + .usa-checkbox__label { margin-top: .5rem; min-height: 56px; display: flex; align-items: center; padding: .5rem 1rem .5rem 3rem; background: var(--surface); border-color: var(--control-border); border-width: 2px; font-size: 1.125rem; line-height: 1.35; }
+.form-checker.uswds-tool .usa-radio__input--tile:checked + .usa-radio__label, .form-checker.uswds-tool .usa-checkbox__input--tile:checked + .usa-checkbox__label { background: var(--surface-2); border-color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+/* USWDS hides the input off screen. Here the input covers its tile, invisible, so a click, a tap and a test's check() land on it. */
+.form-checker.uswds-tool .checker-options .usa-radio, .form-checker.uswds-tool .checker-options .usa-checkbox, .form-checker.uswds-tool .need-list .usa-checkbox { position: relative; }
+.form-checker.uswds-tool .checker-options .usa-radio__input, .form-checker.uswds-tool .checker-options .usa-checkbox__input, .form-checker.uswds-tool .need-list .usa-checkbox__input { position: absolute; inset: .5rem 0 0 0; left: 0; z-index: 1; width: 100%; height: calc(100% - .5rem); margin: 0; opacity: 0; cursor: pointer; }
+.checker-or { margin: .5rem 0 0; font-size: 1rem; }
 
-/* Errors: the GOV.UK error summary at the top, and the message above the answers. */
-.checker-fieldset.has-error { padding-left: 1rem; border-left: 4px solid var(--accent); }
-.checker-error-message { margin: 1rem 0 0; color: var(--accent); font-weight: 700; }
-.checker-error-summary { margin: 0 0 2rem; padding: 1rem 0 .5rem; border-top: 4px solid var(--accent); border-bottom: 1px solid var(--rule); }
-.checker-error-summary:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
-.checker-error-summary h2 { margin: 0 0 .5rem; font-size: 1.3rem; font-weight: 700; }
-.checker-error-summary ul { margin: 0 0 .5rem; padding: 0; list-style: none; }
-.checker-error-summary a { color: var(--accent); font-weight: 700; }
+/* Errors: the USWDS error alert at the top, and the message above the answers. */
+.form-checker.uswds-tool .checker-fieldset.has-error { padding-left: 1rem; border-left: 4px solid var(--accent); }
+.form-checker.uswds-tool .checker-error-message { margin: 1rem 0 0; font-weight: 700; }
+.form-checker.uswds-tool .checker-error-summary { margin: 0 0 2rem; }
+.form-checker.uswds-tool .checker-error-summary:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+.form-checker.uswds-tool .usa-alert__heading { font-family: var(--sans); font-size: var(--text-lg); font-weight: 700; margin-block: 0 .25rem; }
 
 /* Tips: a closed summary in link color with a 16px circled "i"; the opened panel set in from a 4px rule. */
 .checker-tip { margin: .5rem 0 0; font-size: 1rem; }
@@ -148,9 +148,9 @@
 .model-form-step .checker-tip .tool-table { font-size: 1rem; }
 
 /* Do I need a form? and the letter. */
-.need-list { display: grid; gap: .5rem; border: 0; padding: 0; margin: 1rem 0; }
-.need-item { display: flex; gap: .6rem; align-items: flex-start; min-height: 44px; padding: .35rem 0; }
-.need-item input { width: 1.4rem; height: 1.4rem; margin-top: .15rem; flex: none; }
+.form-checker.uswds-tool .need-list .usa-checkbox__input--tile + .usa-checkbox__label { display: block; }
+.form-checker.uswds-tool .need-list { display: grid; gap: .5rem; border: 0; padding: 0; margin: 1rem 0; }
+.need-item { margin: 0; }
 .need-programs { color: var(--muted, #5d5d52); }
 .need-result { max-width: 40rem; margin: 1.25rem 0; padding: 1rem 1.25rem; border-left: 4px solid currentColor; }
 .need-result ul { padding-left: 1.25rem; }
@@ -177,5 +177,9 @@
   .model-form-field { margin: 4pt 0; gap: 2pt; }
   .model-form input:not([type]), .model-form textarea { min-height: 0; padding: 2pt 0; border: 0; border-bottom: 1px solid #000; border-radius: 0; font-size: 9pt; }
   .model-form textarea { height: 2.4em; }
+  /* The USWDS field rules are more specific than the sheet's, so the print sizes repeat under .form-checker.uswds-tool. */
+  .form-checker.uswds-tool .model-form .usa-label, .form-checker.uswds-tool .model-form .usa-hint { margin: 0; font-size: inherit; line-height: inherit; }
+  .form-checker.uswds-tool .model-form .usa-input, .form-checker.uswds-tool .model-form .usa-textarea { min-height: 0; margin: 0; padding: 2pt 0; border: 0; border-bottom: 1px solid #000; border-radius: 0; font-size: 9pt; line-height: 1.25; }
+  .form-checker.uswds-tool .model-form .usa-textarea { height: 2.4em; }
   @page { size: letter; margin: .5in; }
 }

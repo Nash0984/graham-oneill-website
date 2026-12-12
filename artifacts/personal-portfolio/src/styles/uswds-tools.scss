@@ -34,6 +34,8 @@
   @include meta.load-css("usa-fieldset/src/styles");
   @include meta.load-css("usa-legend/src/styles");
   @include meta.load-css("usa-radio/src/styles");
+  @include meta.load-css("usa-checkbox/src/styles");
+  @include meta.load-css("usa-list/src/styles");
   @include meta.load-css("usa-error-message/src/styles");
   @include meta.load-css("usa-alert/src/styles");
   @include meta.load-css("usa-step-indicator/src/styles");
@@ -46,7 +48,8 @@
   .usa-button--unstyled:hover, .usa-button--unstyled:active { color: var(--accent-strong); background: none; }
   .usa-link, .usa-link:visited { color: var(--link); }
   // Enabled buttons only: a disabled button keeps the USWDS disabled text color, which meets contrast on its gray fill.
-  .usa-button:not(.usa-button--unstyled):not(:disabled):not([aria-disabled="true"]) { color: var(--on-accent); }
+  .usa-button:not(.usa-button--unstyled):not(.usa-button--outline):not(:disabled):not([aria-disabled="true"]) { color: var(--on-accent); }
+  .usa-button--outline:not(:disabled), .usa-button--outline:not(:disabled):visited { color: var(--link); }
   .usa-input, .usa-select, .usa-textarea { border-color: var(--control-border); border-width: 2px; }
   .usa-textarea { height: auto; min-height: 10rem; }
   .usa-label { font-size: 1.125rem; margin-top: 0; font-weight: 700; max-width: none; }
