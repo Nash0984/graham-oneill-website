@@ -14,11 +14,11 @@ Shown on each tool's own page through `ToolWalkthrough` (`src/components/tool-pa
 
 | Video | Person and task | Seconds | Size |
 | --- | --- | --- | --- |
-| `tax-credits-and-benefits-screening` | A tax site volunteer screens a single parent of two for tax credits and SNAP | 149 | 2196 KB |
-| `benefits-by-immigration-status` | A benefits navigator checks a green card holder in Pennsylvania | 63 | 1004 KB |
-| `medical-exemption-form-checker` | A clinic checks a medical exemption form against the SNAP and Medicaid rules | 139 | 2456 KB |
-| `plain-language-public-benefits-glossary` | An agency writer in Pennsylvania makes a SNAP notice plainer | 73 | 1524 KB |
-| `tax-and-benefits-policy-navigator` | A benefits navigator in Philadelphia checks every program for a parent of two | 121 | 3432 KB |
+| `tax-credits-and-benefits-screening` | A tax site volunteer screens a single parent of two for tax credits and SNAP | 149 | 2176 KB |
+| `benefits-by-immigration-status` | A benefits navigator checks a green card holder in Pennsylvania | 62 | 1024 KB |
+| `medical-exemption-form-checker` | A clinic checks a medical exemption form against the SNAP and Medicaid rules | 140 | 2484 KB |
+| `plain-language-public-benefits-glossary` | An agency writer in Pennsylvania makes a SNAP notice plainer | 73 | 1520 KB |
+| `tax-and-benefits-policy-navigator` | A benefits navigator in Philadelphia checks every program for a parent of two | 121 | 3488 KB |
 
 The navigator runs on its own host, which the recorder cannot reach. Its video is recorded from a local copy of `Nash0984/tax-benefits-policy-system` (`uv run policy-system serve --seed-sql-dev`), named with `NAVIGATOR_URL`; the recorder serves that copy's pages at the public address, so the video shows the real journey from the Tools page.
 
@@ -42,19 +42,17 @@ Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-vi
 
 Each has `.jpg` (poster), `.vtt` and `.txt` files. The page loads the `.vtt` as a scene-description track and links the `.txt`. `videos.json` lists the clips for the browser test.
 
-## Partner change reporting walkthroughs (5)
+## Partner change reporting walkthroughs (3)
 
-Shown together on `/tools` in the Partner change reporting row through `PartnerChangeReportingVideos` (`src/pages/partner-change-reporting-videos.tsx`). Added on 2026-12-06 and re-recorded the same day with a title card, an end card, captions in a strip under the page, and a spotlight on key moments. Recorded on the live sample site, https://cpvp.appliedpolicysystems.com, by `docs/videos/record.mjs` in the `Nash0984/partner-change-reporting` repo (pull requests 16, 17 and 18; `docs/videos/README.md` there is the runbook), then re-encoded here with ffmpeg at 25 frames per second, constant rate factor 28, no sound. 1280 by 720. Each clip starts where that person starts: the partner on the Send a report page, the person on the consent page's sign-in with a one-time code, the caseworker on the staff sign in. The three follow one report on sample case C-1001. Each has a `.jpg` poster (the title card), a `.vtt` and a `.txt` file, loaded as a scene-description track and linked, like the QC videos. The `.vtt` times include the 3.6 second title card.
+Shown together on `/tools` in the Partner change reporting row through `PartnerChangeReportingVideos` (`src/pages/partner-change-reporting-videos.tsx`). Recorded on 2026-12-12 on the redesigned USWDS pages (that repo's pull request 26), from a local test copy of the service with sample records, by `docs/videos/record.mjs` in the `Nash0984/partner-change-reporting` repo (`docs/videos/README.md` there is the runbook). Each run passes that repo's `docs/videos/qc.py` check. Re-encoded here with ffmpeg at 25 frames per second, constant rate factor 28, no sound. 1280 by 720. Each clip starts where that person starts: the caseworker and the administrator on the staff sign in, the person on the consent page's sign-in with a one-time code. The caseworker approves a partner's report on the sample SNAP case and issues the code the person then uses. Each has a `.jpg` poster (the title card), a `.vtt` and a `.txt` file, loaded as a scene-description track and linked, like the QC videos. The `.vtt` times include the 3.6 second title card.
 
 | File | Title on the page | Seconds | Size |
 | --- | --- | --- | --- |
-| `01-send-a-report` | Partner organization: send a report | 59 | 1553 KB |
-| `02-your-consent` | Person: choose who can send your information | 62 | 1499 KB |
-| `03-review-a-report` | Caseworker: review a report and give a code | 75 | 2425 KB |
-| `04-run-the-service` | Administrator: partners, keys, accounts and the audit log | 94 | 2860 KB |
-| `05-report-medicaid-hours` | Medicaid: report hours and get them approved | 72 | 2264 KB |
+| `01-review-a-report` | Caseworker: review a report and give a code | 65 | 1400 KB |
+| `02-your-consent` | Person: choose who can send your information | 66 | 1528 KB |
+| `03-run-the-service` | Administrator: partners, keys, accounts and the audit log | 83 | 3132 KB |
 
-Clips 04 and 05 were added later and are linked from the same row. They were not re-recorded in this pass, because they were recorded on the live service after its redesign. They show the redesigned pages (pull request 15 in that repo). When a screen changes, record again there and copy the files here. The Applied Policy Systems site does not show them yet.
+The "Send a report" and "Report Medicaid hours" clips were taken off on 2026-12-12. They showed a web form that the app has retired: partners now send reports through the signed API. The Applied Policy Systems site does not show partner videos.
 
 ## Still to check
 

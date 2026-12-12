@@ -1,0 +1,17 @@
+Review a report and give a code
+
+You are a caseworker. Staff pages ask everyone to sign in with their own account. Your name goes on everything you approve.
+
+This is the review queue. Nothing reaches a case until staff approve it.
+
+If the report is complete, select Approve report. If not, select Return report.
+
+Select Approve report. The page confirms it, and the audit log records your name.
+
+Open Case ledger. The approved report is now a row, with its source and the benefit change it caused.
+
+A person may ask to change who can send their information. Open Consents and codes, check who they are, and issue a code.
+
+Give the person this code privately. It works once, for 24 hours.
+
+When you finish, select Sign out. The staff pages ask for a sign in again.

@@ -1,11 +1,9 @@
 const ROOT = `${import.meta.env.BASE_URL}videos/partner-change-reporting/`;
 
 const WALKTHROUGHS = [
-  ['01-send-a-report', 'Partner organization: send a report'],
+  ['01-review-a-report', 'Caseworker: review a report and give a code'],
   ['02-your-consent', 'Person: choose who can send your information'],
-  ['03-review-a-report', 'Caseworker: review a report and give a code'],
-  ['04-run-the-service', 'Administrator: partners, keys, accounts and the audit log'],
-  ['05-report-medicaid-hours', 'Medicaid: report hours and get them approved'],
+  ['03-run-the-service', 'Administrator: partners, keys, accounts and the audit log'],
 ] as const;
 
 function Recording({ id, title, first = false }: { id: string; title: string; first?: boolean }) {
@@ -41,11 +39,11 @@ export function PartnerChangeReportingVideos() {
     <section aria-label="Partner change reporting video walkthroughs">
       <Recording id={first[0]} title={first[1]} first />
       <p>
-        Recorded on the live sample site with sample records. The three videos follow one report: an organization
-        sends it, the person decides who may send, and a caseworker reviews it.
+        Recorded on a test copy of the service with sample records. The first two follow one report: a caseworker
+        approves it and gives the person a code, and the person then decides who may send their information.
       </p>
       <details className="tools-tip">
-        <summary>Watch the person and the caseworker</summary>
+        <summary>Watch the person and the administrator</summary>
         {rest.map(([id, title]) => (
           <details className="tools-video" key={id}>
             <summary>{title}</summary>
