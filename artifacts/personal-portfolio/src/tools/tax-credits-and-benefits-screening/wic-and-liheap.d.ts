@@ -1,6 +1,7 @@
 // Types for wic-and-liheap.js, so the site's pages type-check against the WIC and LIHEAP rules.
 import type { RuleExplanation } from '../benefit-and-tax-rules/rule-book.js';
-import type { HouseholdEvaluation, HouseholdInput } from './household.js';
+import type { HouseholdEvaluation } from './household.js';
+import type { ScreeningIncome } from './households-by-program.js';
 import type { Line } from './run-screening.js';
 
 export type WicCategory = 'pregnant' | 'breastfeeding' | 'postpartum' | 'infant' | 'child';
@@ -24,6 +25,8 @@ export interface Wic {
   /** Null when someone in the home has income the intake does not ask. */
   monthlyIncomeCents: number | null;
   knownMonthlyIncomeCents: number;
+  /** Why the family's income is not known, or null when wages are all of it. */
+  incomeNotKnown: string | null;
   people: PersonWic[];
   rules: RuleExplanation[];
 }
@@ -33,10 +36,12 @@ export interface Liheap {
   householdSize: number;
   household: string[];
   yearlyIncomeCents: number | null;
+  /** Why the household's income is not known, or null when wages are all of it. */
+  incomeNotKnown: string | null;
   result: LiheapResult;
   reason: string;
   lines: Line[];
   rules: RuleExplanation[];
 }
-export function wic(input: HouseholdInput & { wagesCents: number }, evaluation: HouseholdEvaluation, jurisdictionCode: string, known?: { snapKeys: string[] | null; medicaidKeys: string[] | null }): Wic;
-export function liheap(input: HouseholdInput & { wagesCents: number }, evaluation: HouseholdEvaluation, jurisdictionCode: string, snapLikely?: boolean | null): Liheap;
+export function wic(input: ScreeningIncome, evaluation: HouseholdEvaluation, jurisdictionCode: string, known: { snapKeys: string[] | null; medicaidKeys: string[] | null }): Wic;
+export function liheap(input: ScreeningIncome, evaluation: HouseholdEvaluation, jurisdictionCode: string, snapLikely: boolean | null): Liheap;

@@ -207,6 +207,12 @@ test('Tools lists the Tax and Benefits Policy Navigator at its public address an
   assert.match(tools, /for federal rules and the jurisdictions it covers/);
   assert.match(tools, /the first visit after a quiet spell can take a moment to load/);
   assert.doesNotMatch(tools, /\bdemos?\b|synthetic|Maryland/i);
+  // Dec 12, 2026: version 5.0 combined 2.0.0 and 4.4.0. Its code loads 44 programs, 61 jurisdictions and a
+  // 45-tool MCP server, and its chat page sends a question to an outside AI company only with that question's consent.
+  assert.match(tools, /across 44 programs and 61 jurisdictions/);
+  assert.doesNotMatch(tools, /14 programs/);
+  assert.match(tools, /through its REST API, and AI assistants through its MCP server/);
+  assert.match(tools, /only when you pick one and agree for that\s+question/);
   assert.match(META.tools.description, /look up tax and benefit rules with their sources/);
 });
 

@@ -5,14 +5,13 @@ import { useMemo } from 'react';
 import { LinesTable, SourceLink, money } from '@/components/tool-parts';
 import { Tip } from './tax-credits-and-benefits-screening';
 import { inTaxpayerWords } from './tax-credits-and-benefits-screening-household';
+import { RuleList } from './tax-credits-and-benefits-screening-rule-list';
 import type { HouseholdEvaluation, HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
-import type { RuleExplanation } from '@/tools/benefit-and-tax-rules/rule-book.js';
+import type { ScreeningIncome } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
 import { medicaidAndChip } from '@/tools/tax-credits-and-benefits-screening/medicaid-and-chip.js';
 import { liheap, wic, type LiheapResult, type WicResult } from '@/tools/tax-credits-and-benefits-screening/wic-and-liheap.js';
 
 const TAX_YEAR_WORDS = '2026';
-/** A day such as 2026-07-01 in words: July 1, 2026, as the lines tables write it. */
-const writtenDay = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const WIC_WORDS: Record<WicResult, string> = { wic: 'WIC likely', not_likely: 'Not likely', cant_tell: "Can't tell yet" };
 const LIHEAP_WORDS: Record<LiheapResult, string> = {
   within: 'Within the federal LIHEAP income limit',
@@ -30,24 +29,13 @@ function snapKeysFor(snap: Props['snap']): string[] | null {
 }
 
 /** The line over the WIC answers. */
-function wicLead(inGroup: number, likely: number) {
+function wicLead(inGroup: number, likely: number, cantTell: number) {
   if (inGroup === 0) return 'No one in the home is pregnant, breastfeeding, up to 6 months after a pregnancy ended, an infant or a child under 5, so no one is in a WIC group.';
+  if (likely === 0 && cantTell === inGroup) return inGroup === 1 ? "The screen can't tell yet for the one person in a WIC group." : `The screen can't tell yet for any of the ${inGroup} people in a WIC group.`;
+  if (likely === 0 && cantTell > 0) return `No one in a WIC group is likely to qualify on income, and the screen can't tell yet for ${cantTell} of them.`;
   if (likely === 0) return 'No one in a WIC group is likely to qualify on income.';
+  if (likely === inGroup) return inGroup === 1 ? 'The one person in a WIC group may qualify for WIC.' : `All ${inGroup} people in a WIC group may qualify for WIC.`;
   return `${likely} of the ${inGroup} people in a WIC group may qualify for WIC.`;
-}
-
-/** The shared rules behind an answer, each with the day its version took effect and its sources. */
-function RuleList({ rules }: { rules: RuleExplanation[] }) {
-  return (
-    <ul className="usa-list">
-      {rules.map((rule) => (
-        <li key={rule.id}>
-          {inTaxpayerWords(rule.title)}. Rule {rule.id}, in force from {writtenDay(rule.inForceFrom)}.{' '}
-          {rule.sources.map((source, index) => <span key={source.url + String(index)}>{index > 0 ? '; ' : ''}<SourceLink source={source} /></span>)}
-        </li>
-      ))}
-    </ul>
-  );
 }
 
 interface Props {
@@ -56,6 +44,8 @@ interface Props {
   who: HouseholdEvaluation;
   jurisdiction: string;
   wagesCents: number;
+  /** Part III: whether anyone in the household had income other than wages. */
+  otherIncome: boolean;
   /** The SNAP check, when the taxpayer consented to it: whether it found the household likely to qualify and who is in it. Null when not consented. */
   snap: { likely: boolean; memberKeys: string[] } | null;
   /** Whether the taxpayer consented to the Medicaid and CHIP check. */
@@ -63,8 +53,8 @@ interface Props {
 }
 
 /** WIC for each person in a WIC category, or the household against the federal LIHEAP limits. */
-export default function WicAndLiheap({ check, roster, who, jurisdiction, wagesCents, snap, medicaidConsented }: Props) {
-  const input = useMemo(() => ({ ...roster, wagesCents }), [roster, wagesCents]);
+export default function WicAndLiheap({ check, roster, who, jurisdiction, wagesCents, otherIncome, snap, medicaidConsented }: Props) {
+  const input = useMemo(() => ({ ...roster, wagesCents, otherIncome }), [roster, wagesCents, otherIncome]);
   const medicaidKeys = useMemo(
     () => (medicaidConsented ? medicaidAndChip(input, who, jurisdiction).people.filter((person) => person.result === 'medicaid').map((person) => person.key) : null),
     [medicaidConsented, input, who, jurisdiction],
@@ -75,13 +65,14 @@ export default function WicAndLiheap({ check, roster, who, jurisdiction, wagesCe
   return <WicAnswer input={input} who={who} jurisdiction={jurisdiction} known={known} />;
 }
 
-function WicAnswer({ input, who, jurisdiction, known }: { input: HouseholdInput & { wagesCents: number }; who: HouseholdEvaluation; jurisdiction: string; known: { snapKeys: string[] | null; medicaidKeys: string[] | null } }) {
+function WicAnswer({ input, who, jurisdiction, known }: { input: ScreeningIncome; who: HouseholdEvaluation; jurisdiction: string; known: { snapKeys: string[] | null; medicaidKeys: string[] | null } }) {
   const result = useMemo(() => wic(input, who, jurisdiction, known), [input, who, jurisdiction, known]);
   const likely = result.people.filter((person) => person.result === 'wic').length;
+  const cantTell = result.people.filter((person) => person.result === 'cant_tell').length;
   return (
     <div className="screener-coverage" data-testid="wic">
       <p className="screener-snap-lead" data-testid="text-wic-count">
-        {wicLead(result.people.length, likely)}
+        {wicLead(result.people.length, likely, cantTell)}
       </p>
       {result.people.length > 0 && (
         <ul className="usa-list screener-coverage-list">
@@ -96,7 +87,8 @@ function WicAnswer({ input, who, jurisdiction, known }: { input: HouseholdInput 
       <Tip summary="How is this worked out?" testId="tip-wic">
         <p>
           The WIC family is everyone who lives in the home: {inTaxpayerWords(result.family.join(', '))}. A pregnant woman adds one expected
-          baby. The {TAX_YEAR_WORDS} wages divided by 12 stand in for the family's gross income a month. Ages are on December 31, so a
+          baby. WIC counts the family's gross income from every source, and the {TAX_YEAR_WORDS} wages divided by 12 stand in for it
+          a month.{result.incomeNotKnown ? ` They are not all of it here: ${inTaxpayerWords(result.incomeNotKnown)}` : ''} Ages are on December 31, so a
           child counts as under 5 at age 4 or younger. The limits are the federal WIC income guidelines for July 2026 to June 2027.
         </p>
         {result.people.map((person) => (
@@ -109,7 +101,7 @@ function WicAnswer({ input, who, jurisdiction, known }: { input: HouseholdInput 
   );
 }
 
-function LiheapAnswer({ input, who, jurisdiction, snapLikely }: { input: HouseholdInput & { wagesCents: number }; who: HouseholdEvaluation; jurisdiction: string; snapLikely: boolean | null }) {
+function LiheapAnswer({ input, who, jurisdiction, snapLikely }: { input: ScreeningIncome; who: HouseholdEvaluation; jurisdiction: string; snapLikely: boolean | null }) {
   const result = useMemo(() => liheap(input, who, jurisdiction, snapLikely), [input, who, jurisdiction, snapLikely]);
   return (
     <div className="screener-coverage" data-testid="liheap">
@@ -122,7 +114,7 @@ function LiheapAnswer({ input, who, jurisdiction, snapLikely }: { input: Househo
       <Tip summary="How is this worked out?" testId="tip-liheap">
         <p>
           The LIHEAP household is everyone who lives in the home: {inTaxpayerWords(result.household.join(', '))}, {result.householdSize} in
-          all. {result.yearlyIncomeCents === null ? 'Its income is not known: the screen does not ask the income of everyone in it.' : `Its income is the ${money(result.yearlyIncomeCents)} in wages.`}{' '}
+          all. {result.yearlyIncomeCents === null ? `Its income is not known. ${inTaxpayerWords(result.incomeNotKnown ?? '')}` : `Its income is the ${money(result.yearlyIncomeCents)} in wages.`}{' '}
           The federal maximum is the greater of 150 percent of the poverty guideline and 60 percent of the State median income for the
           household's size, for federal fiscal year 2027.
         </p>

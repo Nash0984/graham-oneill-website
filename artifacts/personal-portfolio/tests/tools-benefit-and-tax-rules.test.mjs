@@ -21,14 +21,18 @@ const wicAndLiheapRules = JSON.parse(wicAndLiheapText);
 // The examples of the Medicaid, CHIP, WIC and LIHEAP rules need the files their screens load together.
 const BOTH = new RuleBook([...rules, ...snapWorksheetRules, ...medicaidAndChipRules, ...wicAndLiheapRules]);
 const rulesClone = path.resolve(here, '..', '..', '..', '..', 'benefit-and-tax-rules');
-/** The commit the rules clone beside this repository has checked out, when it has a loose ref, or null. */
+const hasRulesClone = fs.existsSync(path.join(rulesClone, '.git', 'HEAD'));
+/** The commit the rules clone beside this repository has checked out (a loose or packed ref, or a detached HEAD). */
 function cloneCommit() {
-  const head = path.join(rulesClone, '.git', 'HEAD');
-  if (!fs.existsSync(head)) return null;
-  const text = fs.readFileSync(head, 'utf8').trim();
-  if (!text.startsWith('ref: ')) return text;
-  const ref = path.join(rulesClone, '.git', ...text.slice('ref: '.length).split('/'));
-  return fs.existsSync(ref) ? fs.readFileSync(ref, 'utf8').trim() : null;
+  const gitDir = path.join(rulesClone, '.git');
+  const head = fs.readFileSync(path.join(gitDir, 'HEAD'), 'utf8').trim();
+  if (!head.startsWith('ref: ')) return head;
+  const ref = head.slice('ref: '.length);
+  const loose = path.join(gitDir, ...ref.split('/'));
+  if (fs.existsSync(loose)) return fs.readFileSync(loose, 'utf8').trim();
+  const packed = path.join(gitDir, 'packed-refs');
+  const line = fs.existsSync(packed) ? fs.readFileSync(packed, 'utf8').split('\n').find((entry) => entry.endsWith(` ${ref}`)) : undefined;
+  return line ? line.split(' ')[0] : null;
 }
 const examplesText = fs.readFileSync(path.join(folder, 'worked-examples.json'), 'utf8');
 const examples = JSON.parse(examplesText);
@@ -59,27 +63,35 @@ function unanswered(fileRules, available) {
   return missing;
 }
 
-test('the engine is the rules repository\'s own, copied byte for byte, and the site keeps no evaluator of its own', () => {
-  for (const name of ['run-rule.js', 'run-rule.d.ts']) {
+const ENGINE_FILES = ['run-rule.js', 'run-rule.d.ts'];
+// With the rules clone beside this one (a working session), the copied engine must match it byte for byte, and the
+// clone must be at the commit release.json names. Without it (CI), only the SHA-256 release.json records is checked.
+const copiedFrom = release.commit;
+test(hasRulesClone
+  ? 'the engine matches the rules clone byte for byte, and the clone is at the commit release.json names'
+  : 'the engine matches the SHA-256 release.json records (no rules clone beside this repository, so no byte comparison)', () => {
+  for (const name of ENGINE_FILES) {
     const copied = fs.readFileSync(path.join(folder, name));
     assert.equal(crypto.createHash('sha256').update(copied).digest('hex'), release.engineSha256[`engine/${name}`], `${name} differs from the engine release.json records`);
-    // When the rules clone sits beside this one at the commit release.json names, the copy matches its engine.
-    const source = path.join(rulesClone, 'engine', name);
-    if (cloneCommit() === release.commit) assert.deepEqual(copied, fs.readFileSync(source), `${name} differs from the rules clone's engine`);
   }
+  if (!hasRulesClone) return;
+  assert.equal(cloneCommit(), copiedFrom, `the rules clone at ${rulesClone} is not at the commit release.json names: check out ${copiedFrom} there, or copy the rules again`);
+  for (const name of ENGINE_FILES) {
+    assert.deepEqual(fs.readFileSync(path.join(folder, name)), fs.readFileSync(path.join(rulesClone, 'engine', name)), `${name} differs from the rules clone's engine`);
+  }
+});
+
+test('the site keeps no evaluator of its own', () => {
   const siteFiles = fs.readdirSync(folder).filter((name) => name.endsWith('.js'));
   assert.deepEqual(siteFiles.sort(), ['rule-book.js', 'run-rule.js']);
   assert.doesNotMatch(fs.readFileSync(path.join(folder, 'rule-book.js'), 'utf8'), /\bclass\b|function /u, 'rule-book.js only builds the book; the engine evaluates');
 });
 
-test('a copy made from a local merge names the branch heads it joins', () => {
-  if (!release.pullRequestHeads) return;
-  assert.ok(release.pullRequestHeads.length >= 2);
-  for (const head of release.pullRequestHeads) {
-    assert.match(head.commit, /^[0-9a-f]{40}$/u);
-    assert.match(head.branch, /^claude\//u);
-  }
-  assert.match(release.note, /not on GitHub/u);
+test('release.json names a branch tip on GitHub', () => {
+  assert.match(release.commit, /^[0-9a-f]{40}$/u);
+  assert.match(release.branch, /^(main|claude\/[a-z0-9.-]+)$/u);
+  if (release.branch === 'main') assert.equal(release.note, undefined);
+  else assert.match(release.note, /open pull request branch not yet on main/u);
 });
 
 test('the engine reads only active versions: a rule that is only a draft decides nothing', () => {

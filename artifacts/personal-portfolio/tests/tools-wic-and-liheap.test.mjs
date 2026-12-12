@@ -14,9 +14,11 @@ const person = (overrides = {}) => ({
   relationship: 'child', age: 6, monthsInHome: 12, number: 'ssn_work', citizenOrResident: true,
   student: false, disabled: false, paysOwnSupport: false, filesJoint: false, marriedAtYearEnd: false, ...overrides,
 });
-const roster = (people, overrides = {}) => ({ maritalStatus: 'single', taxpayer: { age: 34, number: 'ssn_work' }, keepsUpHome: true, people, wagesCents: 2220000, ...overrides });
-const wicFor = (input, code, known) => wic(input, evaluateHousehold(input), code, known);
-const liheapFor = (input, code, snapLikely) => liheap(input, evaluateHousehold(input), code, snapLikely);
+const roster = (people, overrides = {}) => ({ maritalStatus: 'single', taxpayer: { age: 34, number: 'ssn_work' }, keepsUpHome: true, people, wagesCents: 2220000, otherIncome: false, ...overrides });
+/** No consent to the SNAP or Medicaid check, so neither result is known. */
+const NOT_KNOWN = { snapKeys: null, medicaidKeys: null };
+const wicFor = (input, code, known = NOT_KNOWN) => wic(input, evaluateHousehold(input), code, known);
+const liheapFor = (input, code, snapLikely = null) => liheap(input, evaluateHousehold(input), code, snapLikely);
 const byKey = (result, key) => result.people.find((entry) => entry.key === key);
 
 test('the sample family in Pennsylvania: only the 4-year-old is in a WIC group, and $1,850 a month is under $4,212', () => {
@@ -112,4 +114,34 @@ test('LIHEAP says it cannot tell where ACF publishes no State median income figu
 
 test('LIHEAP cannot tell when the household includes someone whose income is not asked and pay alone is within the limit', () => {
   assert.equal(liheapFor(roster([person({ relationship: 'not_related', age: 40 })]), 'PA').result, 'cant_tell');
+});
+
+test('WIC with income other than wages in Part III: under the limit on wages alone is "can\'t tell", over it is not likely', () => {
+  const sample = wicFor(roster([person({ age: 4 }), person({ age: 7 })], { otherIncome: true }), 'PA');
+  const child = byKey(sample, 'person-0');
+  assert.equal(child.result, 'cant_tell');
+  assert.equal(child.reason.split('. ')[0], 'Wages alone are under the WIC guideline for their family size');
+  assert.match(child.reason, /income other than wages, which this screen does not add up/u);
+  assert.equal(sample.monthlyIncomeCents, null);
+  assert.match(sample.incomeNotKnown, /income other than wages/u);
+  assert.equal(child.lines.some((entry) => entry.entered), false, 'no wages line stands in for income that is not known');
+  // $60,000: $5,000 a month is over $4,212 on wages alone.
+  const over = byKey(wicFor(roster([person({ age: 2 }), person({ age: 8 })], { wagesCents: 6000000, otherIncome: true }), 'PA', { snapKeys: [], medicaidKeys: [] }), 'person-0');
+  assert.equal(over.result, 'not_likely');
+  assert.equal(over.reason, 'Wages alone are over the WIC guideline for their family size.');
+  // Medicaid found likely still meets the WIC income test, whatever the other income.
+  const throughMedicaid = byKey(wicFor(roster([person({ age: 2 })], { otherIncome: true }), 'PA', { snapKeys: [], medicaidKeys: ['person-0'] }), 'person-0');
+  assert.equal(throughMedicaid.result, 'wic');
+});
+
+test('LIHEAP with income other than wages in Part III: within on wages alone is "can\'t tell", over is not likely', () => {
+  const sample = liheapFor(roster([person({ age: 4 }), person({ age: 7 })], { otherIncome: true }), 'PA');
+  assert.equal(sample.result, 'cant_tell');
+  assert.match(sample.reason, /^Wages alone are within the federal maximum\. Someone in the household had income other than wages/u);
+  assert.equal(sample.yearlyIncomeCents, null);
+  assert.equal(sample.lines.some((entry) => entry.entered), false);
+  const couple = { maritalStatus: 'married', spouse: { age: 33, number: 'ssn_work' }, wagesCents: 9000000, otherIncome: true };
+  const over = liheapFor(roster([person({ age: 4 }), person({ age: 7 })], couple), 'PA', false);
+  assert.equal(over.result, 'not_likely');
+  assert.match(over.reason, /^Wages alone are over the federal maximum/u);
 });

@@ -15,7 +15,7 @@ const person = (overrides = {}) => ({
   relationship: 'child', age: 6, monthsInHome: 12, number: 'ssn_work', citizenOrResident: true,
   student: false, disabled: false, paysOwnSupport: false, filesJoint: false, marriedAtYearEnd: false, ...overrides,
 });
-const roster = (people, overrides = {}) => ({ maritalStatus: 'single', taxpayer: { age: 34, number: 'ssn_work' }, keepsUpHome: true, people, wagesCents: 2220000, ...overrides });
+const roster = (people, overrides = {}) => ({ maritalStatus: 'single', taxpayer: { age: 34, number: 'ssn_work' }, keepsUpHome: true, people, wagesCents: 2220000, otherIncome: false, ...overrides });
 const screen = (input, code) => medicaidAndChip(input, evaluateHousehold(input), code);
 const byKey = (result, key) => result.people.find((entry) => entry.key === key);
 
@@ -33,10 +33,25 @@ test('the sample family in Pennsylvania: the parent in the adult group, both chi
   // Parents 33% has no disregard because the adult group's 133% is higher: 33 x $27,320 / 1,200 = $751.30.
   assert.deepEqual(filer.groups.map((group) => [group.id, group.disregard, group.limitMonthlyCents, group.pass]), [['parents', 0, 75130, false], ['adults', 5, 314180, true]]);
   assert.equal(filer.result, 'medicaid');
-  // Age 4: 162 x $27,320 / 1,200 = $3,688.20. CHIP 319%: $7,262.56.
-  assert.deepEqual(byKey(result, 'person-0').groups.map((group) => [group.id, group.limitMonthlyCents]), [['children-1-to-5', 368820], ['chip-children', 726256]]);
+  // Age 4: 162 x $27,320 / 1,200 = $3,688.20. Income passes it, so the child is found eligible for Medicaid and the
+  // CHIP group for children leaves them out (42 CFR 457.310(b)(2)(i)).
+  assert.deepEqual(byKey(result, 'person-0').groups.map((group) => [group.id, group.limitMonthlyCents]), [['children-1-to-5', 368820]]);
   assert.equal(byKey(result, 'person-1').result, 'medicaid');
   assert.deepEqual(byKey(result, 'person-1').household, ['The filer', 'Person 1', 'Person 2']);
+});
+
+test('with income other than wages in Part III, a pass on wages alone is "can\'t tell" and a fail on wages alone stays not likely', () => {
+  const sample = screen(roster([person({ age: 4 }), person({ age: 7 })], { otherIncome: true }), 'PA');
+  for (const entry of sample.people) {
+    assert.equal(entry.result, 'cant_tell');
+    assert.match(entry.reason, /income other than wages, which this screen does not add up\. Medicaid counts some kinds, such as Social Security and unemployment, and not others, such as child support and SSI\./u);
+    assert.equal(entry.monthlyIncomeCents, null);
+    assert.ok(entry.groups.every((group) => !group.pass), 'no group passes on income that is not known');
+  }
+  // A single adult in Pennsylvania on $45,000: $3,750 a month is over the adult group's $1,835.40 (133 + 5 = 138% of $15,960 / 12).
+  const single = byKey(screen(roster([], { wagesCents: 4500000, otherIncome: true }), 'PA'), 'filer');
+  assert.equal(single.result, 'not_likely');
+  assert.match(single.reason, /^Wages alone are over the limit/u);
 });
 
 test('a single adult in a State without the adult group has no Medicaid group to test', () => {
@@ -99,6 +114,127 @@ test('a married couple and their child are one SNAP household and each other\'s 
   const evaluation = evaluateHousehold(input);
   assert.equal(snapHousehold(input, evaluation).size, 3);
   assert.deepEqual(byKey(medicaidAndChip(input, evaluation, 'OH'), 'spouse').household, ['The filer', 'The spouse', 'Person 1']);
+});
+
+const groupIds = (result, key) => byKey(result, key).groups.map((group) => group.id);
+
+test('in the 60-day postpartum period, the pregnant women standard applies and the adult group does not (42 CFR 435.4)', () => {
+  // Pennsylvania, one person, $30,000: $2,500 a month is over the adult group's 138% ($1,835.40) and under 220% ($2,926.00).
+  const result = screen(roster([], { taxpayer: { age: 28, number: 'ssn_work', postpartum: true, inPostpartumPeriod: true }, wagesCents: 3000000 }), 'PA');
+  const filer = byKey(result, 'filer');
+  assert.equal(filer.familySize, 1);
+  assert.deepEqual(filer.groups.map((group) => [group.id, group.fitsKnown, group.disregard, group.limitMonthlyCents, group.pass]), [['pregnant', true, 5, 292600, true]]);
+  assert.equal(filer.result, 'medicaid');
+  assert.match(filer.reason, /pregnant women/);
+});
+
+test('past the 60-day period, the pregnant women group turns on the 12-month period, which the screen cannot settle', () => {
+  // The same woman, whose pregnancy ended before the 60-day period reaches the screening month: the adult group fits,
+  // and the pregnant women group fits only if she had Medicaid while pregnant and the jurisdiction elected 12 months.
+  const after = (wagesCents) => byKey(screen(roster([], { taxpayer: { age: 28, number: 'ssn_work', postpartum: true }, wagesCents }), 'PA'), 'filer');
+  const between = after(3000000);
+  // Each limit is worked as if its group applies: pregnant women 220 + 5, the adult group 133 + 5.
+  assert.deepEqual(between.groups.map((group) => [group.id, group.fitsKnown, group.disregard, group.limitMonthlyCents, group.pass]), [['pregnant', false, 5, 292600, true], ['adults', true, 5, 183540, false]]);
+  assert.equal(between.result, 'cant_tell');
+  assert.match(between.reason, /12 months after a pregnancy only for someone who had Medicaid while pregnant, where the jurisdiction chose 12 months\. This screen does not ask the first, and its record for Pennsylvania does not say the second\./u);
+  // $18,000 is $1,500 a month, under the adult group's $1,835.40: Medicaid either way.
+  assert.equal(after(1800000).result, 'medicaid');
+  // Texas has no adult group: under its pregnant women limit, the answer turns on the 12-month period alone.
+  assert.equal(byKey(screen(roster([], { taxpayer: { age: 28, number: 'ssn_work', postpartum: true }, wagesCents: 1800000 }), 'TX'), 'filer').result, 'cant_tell');
+});
+
+test('the 60-day postpartum period reaches February 2027 for a pregnancy that ended on or after December 4, 2026', async () => {
+  const { POSTPARTUM_PERIOD_FROM, POSTPARTUM_PERIOD_FROM_WORDS } = await import('../src/tools/tax-credits-and-benefits-screening/households-by-program.js');
+  // The period begins the day the pregnancy ends and extends 60 days, so its 60th day is 59 days later: December 4 + 59
+  // days is February 1, and the period runs to February 28. A pregnancy that ended December 3 ends its period January 31.
+  assert.equal(POSTPARTUM_PERIOD_FROM, '2026-12-04');
+  assert.equal(POSTPARTUM_PERIOD_FROM_WORDS, 'December 4, 2026');
+});
+
+test('CHIP leaves out a child found eligible for Medicaid, and screens one whose income is over the Medicaid limit', () => {
+  // Pennsylvania, 3 people, $50,000: the 4-year-old is over 162% + 5 ($3,802.33) and under 319% + 5 ($7,376.40).
+  const result = screen(roster([person({ age: 4 }), person({ age: 10 })], { wagesCents: 5000000 }), 'PA');
+  assert.deepEqual(groupIds(result, 'person-0'), ['children-1-to-5', 'chip-children']);
+  assert.equal(byKey(result, 'person-0').result, 'chip');
+});
+
+test('the adult group leaves out only someone both eligible for and enrolled in a mandatory group; the screen enrolls no one', () => {
+  // Texas has no adult group; Pennsylvania's parent on $1,000 a year passes the parents group (33%) and still fits the adult group.
+  const result = screen(roster([person({ age: 4 })], { wagesCents: 100000 }), 'PA');
+  assert.deepEqual(groupIds(result, 'filer'), ['parents', 'adults']);
+  assert.ok(byKey(result, 'filer').groups.find((group) => group.id === 'parents').pass);
+});
+
+test('Minnesota\'s young adults 19 and 20 read Minnesota\'s own 133% standard, which its CMS record lacks', () => {
+  const result = screen(roster([], { taxpayer: { age: 20, number: 'ssn_work' }, wagesCents: 1200000 }), 'MN');
+  assert.deepEqual(byKey(result, 'filer').groups.map((group) => [group.id, group.standard]), [['young-adults', 133], ['adults', 133]]);
+  assert.ok(result.rules.some((rule) => rule.id === 'medicaid.mn.income-limit-percent.young-adults-19-to-20'));
+  assert.deepEqual(groupIds(screen(roster([], { taxpayer: { age: 20, number: 'ssn_work' }, wagesCents: 1200000 }), 'PA'), 'filer'), ['adults']);
+});
+
+test('California\'s CHIP covers children under 2 statewide; the result says three counties cover them to 19', () => {
+  // California, 2 people, $60,000: the 10-year-old is over Medicaid's 261% + 5 and statewide CHIP stops at age 2.
+  const result = screen(roster([person({ age: 10 })], { wagesCents: 6000000 }), 'CA');
+  const child = byKey(result, 'person-0');
+  assert.deepEqual(groupIds(result, 'person-0'), ['children-6-to-18']);
+  assert.equal(child.result, 'not_likely');
+  assert.match(child.reason, /In three California counties, CHIP covers children under 19 up to 317% of the poverty guideline; this screen asks no county, so it uses the statewide age, under 2\./u);
+  assert.doesNotMatch(byKey(result, 'filer').reason, /three California counties/u);
+});
+
+test('a parent of an 18-year-old full-time student is a caretaker relative; of an 18-year-old who is not a student or of a 19-year-old, not', () => {
+  // Texas has a parents group (12%) and no adult group, so the parents group is the only one the filer can be in.
+  const parentOf = (child) => groupIds(screen(roster([person(child)], { taxpayer: { age: 45, number: 'ssn_work' }, wagesCents: 100000 }), 'TX'), 'filer');
+  assert.deepEqual(parentOf({ age: 18, student: true }), ['parents']);
+  assert.deepEqual(parentOf({ age: 17 }), ['parents']);
+  assert.deepEqual(parentOf({ age: 18 }), []);
+  assert.deepEqual(parentOf({ age: 19, student: true }), []);
+  const notRaisingAChild = screen(roster([person({ age: 18 })], { taxpayer: { age: 45, number: 'ssn_work' }, wagesCents: 100000 }), 'TX');
+  assert.match(byKey(notRaisingAChild, 'filer').reason, /Texas has no Medicaid group/);
+});
+
+test('MAGI methods stop at 65: a 64-year-old is tested for the adult group, a 65-year-old is not tested', () => {
+  const at = (age) => byKey(screen(roster([], { taxpayer: { age, number: 'ssn_work' }, wagesCents: 1200000 }), 'PA'), 'filer');
+  assert.deepEqual(at(64).groups.map((group) => group.id), ['adults']);
+  assert.equal(at(64).result, 'medicaid');
+  assert.deepEqual(at(65).groups, []);
+  assert.equal(at(65).result, 'cant_tell');
+  assert.match(at(65).reason, /65 or older/);
+});
+
+test('Florida\'s CHIP for children starts at age 1: a newborn is tested for infants only', () => {
+  // $70,000 for 3 is over Medicaid's limits for both children, so CHIP's age range decides.
+  const result = screen(roster([person({ age: 0 }), person({ age: 1 })], { wagesCents: 7000000 }), 'FL');
+  assert.deepEqual(groupIds(result, 'person-0'), ['infants']);
+  assert.deepEqual(groupIds(result, 'person-1'), ['children-1-to-5', 'chip-children']);
+});
+
+test('a pregnant 19-year-old in the District of Columbia: the 5 point disregard goes to the higher pregnant women standard', () => {
+  const result = screen(roster([], { taxpayer: { age: 19, number: 'ssn_work', pregnant: true }, wagesCents: 1200000 }), 'DC');
+  assert.deepEqual(byKey(result, 'filer').groups.map((group) => [group.id, group.standard, group.disregard]), [['young-adults', 216, 0], ['pregnant', 319, 5]]);
+});
+
+test('a grandparent living with the filer\'s child is not a caretaker relative: the filer takes primary responsibility', () => {
+  const result = screen(roster([person({ age: 4 }), person({ relationship: 'parent', age: 60 })]), 'PA');
+  assert.deepEqual(groupIds(result, 'person-1'), ['adults']);
+  assert.deepEqual(groupIds(result, 'filer'), ['parents', 'adults']);
+});
+
+test('both spouses raising a child fit the parents group', () => {
+  const result = screen(roster([person({ age: 2 })], { maritalStatus: 'married', spouse: { age: 33, number: 'ssn_work' } }), 'OH');
+  assert.ok(groupIds(result, 'filer').includes('parents'));
+  assert.ok(groupIds(result, 'spouse').includes('parents'));
+});
+
+test('the Medicaid and CHIP answer lists each coverage group rule it ran, with the day it took effect', () => {
+  const result = screen(roster([person({ age: 4 })]), 'PA');
+  const ids = result.rules.map((rule) => rule.id);
+  for (const id of ['medicaid.magi.methods-apply-by-age', 'medicaid.dependent-child.fits', 'medicaid.caretaker-relative.fits',
+    'medicaid.coverage-group.adult-group.fits', 'chip.coverage-group.children.fits', 'medicaid.magi.group-gets-five-point-disregard']) {
+    assert.ok(ids.includes(id), id);
+  }
+  assert.equal(result.rules.find((rule) => rule.id === 'medicaid.coverage-group.adult-group.fits').inForceFrom, '2026-01-01');
+  for (const group of byKey(result, 'filer').groups) assert.ok(ids.includes(group.rule), group.rule);
 });
 
 test('the SNAP screen uses the SNAP household size from the household table', () => {

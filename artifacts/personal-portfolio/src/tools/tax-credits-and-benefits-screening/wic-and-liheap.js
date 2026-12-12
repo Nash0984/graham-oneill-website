@@ -6,13 +6,14 @@
 // liheap.income-at-or-under-federal-maximum, liheap.income-below-110-percent-of-poverty, liheap.categorical-eligibility
 // and liheap.within-federal-eligibility-limits (42 U.S.C. 8624(b)(2)). This file only turns the roster into each
 // rule's facts and reads the answers. The WIC and LIHEAP rules sit in wic-and-liheap-rules.json, which loads only
-// with this file; the poverty guidelines sit in medicaid-and-chip-rules.json. tests/tools-wic-and-liheap.test.mjs
-// checks it.
+// with this file; the poverty guidelines sit in medicaid-and-chip-rules.json. Both programs count gross income from
+// every source. The intake asks only W-2 wages and, in Part III, whether anyone in the household had other income, so
+// an answer that wages alone would pass is "can't tell" when someone did. tests/tools-wic-and-liheap.test.mjs checks it.
 import RULES from '../benefit-and-tax-rules/rules.json' with { type: 'json' };
 import MEDICAID_AND_CHIP_RULES from '../benefit-and-tax-rules/medicaid-and-chip-rules.json' with { type: 'json' };
 import WIC_AND_LIHEAP_RULES from '../benefit-and-tax-rules/wic-and-liheap-rules.json' with { type: 'json' };
 import { RuleBook } from '../benefit-and-tax-rules/rule-book.js';
-import { BENEFIT_RULES_DAY, isTaxUnitAdult, membersOf } from './households-by-program.js';
+import { BENEFIT_RULES_DAY, OTHER_INCOME_NOT_ADDED, isTaxUnitAdult, membersOf } from './households-by-program.js';
 import { JURISDICTIONS } from './jurisdictions.js';
 
 const BOOK = new RuleBook([...RULES, ...MEDICAID_AND_CHIP_RULES, ...WIC_AND_LIHEAP_RULES]);
@@ -32,10 +33,18 @@ const line = (label, cents, id) => { const explained = explain(id); return { lab
 /** What the place adds to every rule's facts: the Alaska and Hawaii poverty guidelines differ. */
 const placeFacts = (code) => ({ lives_in_alaska: code === 'AK', lives_in_hawaii: code === 'HI' });
 
-/** Everyone in the home, and the people whose own income the intake does not ask: not the taxpayer, a spouse or a dependent the return claims. */
-function homeOf(input, evaluation) {
+/**
+ * Everyone in the home, the people whose own income the intake does not ask (not the taxpayer, a spouse or a dependent
+ * the return claims), and why the home's income is not known, or null when wages are all of it.
+ */
+function homeOf(input, evaluation, group) {
   const home = membersOf(input, evaluation).filter((member) => member.livesHere);
-  return { home, unasked: home.filter((member) => !isTaxUnitAdult(member) && !member.claimedByFiler) };
+  const unasked = home.filter((member) => !isTaxUnitAdult(member) && !member.claimedByFiler);
+  const why = [
+    unasked.length > 0 ? `The ${group} includes ${unasked.map((other) => other.label).join(' and ')}, whose income this screen does not ask.` : '',
+    input.otherIncome === true ? OTHER_INCOME_NOT_ADDED : '',
+  ].filter(Boolean).join(' ');
+  return { home, incomeNotKnown: why || null };
 }
 
 /** The facts wic.category reads for one person. Ages are on December 31, in whole years. */
@@ -58,11 +67,13 @@ const CATEGORY_WORDS = {
 /**
  * WIC for each person in a WIC category. `known` carries the SNAP and Medicaid results only for checks the taxpayer
  * consented to: snapKeys, the people in a SNAP household the SNAP check finds likely to qualify, and medicaidKeys, the
- * people the Medicaid check finds likely for Medicaid. Left null, they are not known.
+ * people the Medicaid check finds likely for Medicaid. Each is null when not known.
+ * @param {{ snapKeys: string[] | null, medicaidKeys: string[] | null }} known
  */
-export function wic(input, evaluation, jurisdictionCode, known = { snapKeys: null, medicaidKeys: null }) {
+export function wic(input, evaluation, jurisdictionCode, known) {
   const code = jurisdictionCode.toUpperCase();
-  const { home, unasked } = homeOf(input, evaluation);
+  const { home, incomeNotKnown } = homeOf(input, evaluation, 'family');
+  const wagesOnly = input.otherIncome === true ? 'Wages alone are' : 'Family income is';
   const monthlyIncomeCents = Math.round(input.wagesCents / MONTHS_PER_YEAR);
   const categories = new Map(home.map((member) => [member.key, value('wic.category', categoryFacts(member))]));
   const pregnantWomen = home.filter((member) => member.pregnant).length;
@@ -96,17 +107,17 @@ export function wic(input, evaluation, jurisdictionCode, known = { snapKeys: nul
     const notKnown = [known.snapKeys === null ? 'SNAP' : '', known.medicaidKeys === null ? 'Medicaid' : ''].filter(Boolean).join(' or ');
 
     let result; let reason;
-    if (onIncome && unasked.length === 0) { result = 'wic'; reason = 'Family income is at or under the WIC guideline for their family size.'; }
+    if (onIncome && !incomeNotKnown) { result = 'wic'; reason = 'Family income is at or under the WIC guideline for their family size.'; }
     else if (throughProgram) { result = 'wic'; reason = `Meets the WIC income test through ${programs} once certified, which the ${programs} check found likely.`; }
-    else if (onIncome) { result = 'cant_tell'; reason = `The family includes ${unasked.map((other) => other.label).join(' and ')}, whose income this screen does not ask.`; }
-    else { result = 'not_likely'; reason = 'Family income is over the WIC guideline for their family size.'; }
+    else if (onIncome) { result = 'cant_tell'; reason = `Wages alone are under the WIC guideline for their family size. ${incomeNotKnown}`; }
+    else { result = 'not_likely'; reason = `${wagesOnly} over the WIC guideline for their family size.`; }
     if (result !== 'wic' && notKnown) reason += ` Someone certified for ${notKnown} meets the income test whatever their income; the taxpayer did not consent to the ${notKnown} check, so that is not known.`;
 
     return {
       key: member.key, label: member.label, age: member.age, category: categories.get(member.key), categoryWords: CATEGORY_WORDS[categories.get(member.key)],
       familySize, guidelineCents, result, reason,
       lines: [
-        ...(unasked.length > 0 ? [] : [{ label: 'Family income a month: wages divided by 12', cents: monthlyIncomeCents, sources: [], entered: true }]),
+        ...(incomeNotKnown ? [] : [{ label: 'Family income a month: wages divided by 12', cents: monthlyIncomeCents, sources: [], entered: true }]),
         line(`WIC income limit a month for a family of ${familySize}`, guidelineCents, 'wic.monthly-income-eligibility-guideline-for-family-size'),
       ],
     };
@@ -115,7 +126,7 @@ export function wic(input, evaluation, jurisdictionCode, known = { snapKeys: nul
   return {
     jurisdiction: JURISDICTIONS.find((entry) => entry.code === code) ?? { code, name: code },
     familySize: home.length, family: home.map((member) => member.label),
-    monthlyIncomeCents: unasked.length > 0 ? null : monthlyIncomeCents, knownMonthlyIncomeCents: monthlyIncomeCents,
+    monthlyIncomeCents: incomeNotKnown ? null : monthlyIncomeCents, knownMonthlyIncomeCents: monthlyIncomeCents, incomeNotKnown,
     people,
     rules: ['wic.category', 'wic.family-size', 'wic.monthly-income-eligibility-guideline-for-family-size', 'wic.adjunct-income-eligibility', 'wic.income-eligibility'].map(explain),
   };
@@ -123,16 +134,17 @@ export function wic(input, evaluation, jurisdictionCode, known = { snapKeys: nul
 
 /**
  * The household against the federal LIHEAP limits. `snapLikely` is true only when the taxpayer consented to the SNAP
- * check and it found the household likely to qualify; null when the SNAP check did not run.
+ * check and it found the household likely to qualify, false when it did not, and null when the SNAP check did not run.
+ * @param {boolean | null} snapLikely
  */
-export function liheap(input, evaluation, jurisdictionCode, snapLikely = null) {
+export function liheap(input, evaluation, jurisdictionCode, snapLikely) {
   const code = jurisdictionCode.toUpperCase();
   const jurisdiction = JURISDICTIONS.find((entry) => entry.code === code) ?? { code, name: code };
-  const { home, unasked } = homeOf(input, evaluation);
+  const { home, incomeNotKnown } = homeOf(input, evaluation, 'household');
   const size = { household_size: home.length, ...placeFacts(code) };
   const published = value('liheap.state-median-income-figures-published', { jurisdiction_code: code }) === true;
   const rules = ['liheap.state-median-income-figures-published', 'fpl.annual.guideline-for-household'];
-  const base = { jurisdiction, householdSize: home.length, household: home.map((member) => member.label), yearlyIncomeCents: unasked.length > 0 ? null : input.wagesCents };
+  const base = { jurisdiction, householdSize: home.length, household: home.map((member) => member.label), yearlyIncomeCents: incomeNotKnown ? null : input.wagesCents, incomeNotKnown };
   const guidelineCents = value('fpl.annual.guideline-for-household', size);
   if (!published) {
     return {
@@ -151,10 +163,10 @@ export function liheap(input, evaluation, jurisdictionCode, snapLikely = null) {
   const throughSnap = snapLikely === true && value('liheap.categorical-eligibility', { ...categorical, household_member_receives_snap: true }) === true;
 
   let result; let reason;
-  if (withinOnIncome && unasked.length > 0) { result = 'cant_tell'; reason = `The household includes ${unasked.map((other) => other.label).join(' and ')}, whose income this screen does not ask.`; }
+  if (withinOnIncome && incomeNotKnown) { result = 'cant_tell'; reason = `Wages alone are within the federal maximum. ${incomeNotKnown}`; }
   else if (withinOnIncome && underFloor) { result = 'within'; reason = 'Income is under 110 percent of the poverty guideline, which every State\'s LIHEAP income limit reaches.'; }
   else if (withinOnIncome) { result = 'within'; reason = `Income is within the federal maximum. ${jurisdiction.name} sets its own limit, from 110 percent of the poverty guideline up to that maximum, so its agency's limit decides.`; }
-  else { result = 'not_likely'; reason = 'Income is over the federal maximum for the household\'s size.'; }
+  else { result = 'not_likely'; reason = `${input.otherIncome === true ? 'Wages alone are' : 'Income is'} over the federal maximum for the household's size.`; }
   if (result !== 'within') {
     reason += throughSnap
       ? ' Once a member gets SNAP, which the SNAP check found likely, the household is within the federal limits whatever its income.'
@@ -163,7 +175,7 @@ export function liheap(input, evaluation, jurisdictionCode, snapLikely = null) {
   return {
     ...base, result: throughSnap && result !== 'within' ? 'through_snap' : result, reason,
     lines: [
-      ...(unasked.length > 0 ? [] : [{ label: 'Household income a year: wages', cents: input.wagesCents, sources: [], entered: true }]),
+      ...(incomeNotKnown ? [] : [{ label: 'Household income a year: wages', cents: input.wagesCents, sources: [], entered: true }]),
       line('Poverty guideline for the household, a year', guidelineCents, 'fpl.annual.guideline-for-household'),
       line(`60 percent of ${jurisdiction.name}'s median income for the household, a year`, sixtyPercentCents, 'liheap.sixty-percent-of-state-median-income-for-household'),
     ],
