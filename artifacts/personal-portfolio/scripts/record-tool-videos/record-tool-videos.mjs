@@ -49,9 +49,11 @@ async function record(video) {
   const goto = recorder.page.goto.bind(recorder.page);
   recorder.page.goto = (url, options) => goto(url.startsWith('/') ? `${siteUrl}${url}` : url, options);
   await video.run(recorder);
-  const saved = saveVideo(await recorder.finish(), outDir, video.name);
+  const recording = await recorder.finish();
+  // Check the length first, so a video that is too long never replaces the committed files.
+  if (recording.endSeconds > MAX_SECONDS) throw new Error(`${video.name} runs ${recording.endSeconds.toFixed(0)} seconds, over the ${MAX_SECONDS} second limit. Cut steps or split it into two videos.`);
+  const saved = saveVideo(recording, outDir, video.name);
   console.log(`${video.name}: ${saved.seconds.toFixed(0)} seconds, ${path.relative(process.cwd(), saved.mp4)}`);
-  if (saved.seconds > MAX_SECONDS) throw new Error(`${video.name} runs ${saved.seconds.toFixed(0)} seconds, over the ${MAX_SECONDS} second limit. Cut steps or split it into two videos.`);
   if (saved.seconds > TARGET_SECONDS) console.warn(`  WARNING: ${video.name} runs ${saved.seconds.toFixed(0)} seconds, over the ${TARGET_SECONDS} second target. Cut steps or split it.`);
   noteRecording(video.name);
 }

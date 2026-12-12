@@ -19,7 +19,7 @@ export const video = {
     const pick = page.getByTestId('text-proposal');
     const picked = async (expected) => {
       const text = await r.textOf(pick);
-      if (!expected.test(text)) throw new Error(`A caption no longer matches the checker's pick (${expected}): ${text}`);
+      if (!new RegExp(expected.source, 'iu').test(text)) throw new Error(`A caption no longer matches the checker's pick (${expected}): ${text}`);
     };
     await r.begin('/tools', tool, {
       label: 'Medical exemption form checker',
