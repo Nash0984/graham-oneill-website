@@ -4,8 +4,8 @@
 //   node scripts/rules-loading/copy-benefit-and-tax-rules.mjs --from-api   (the build does this: pnpm run rules:fetch)
 //   node scripts/rules-loading/copy-benefit-and-tax-rules.mjs              (from a local clone, as before)
 //
-// --from-api reads the newest release the rules repository published into Neon, through its HTTP API worker
-// (RULES_API_URL, default below; RULES_RELEASE_COMMIT picks another release). It checks the manifest's SHA-256, every
+// --from-api reads the newest release the rules repository published into Neon, through its HTTP API worker at the
+// address below (RULES_API_URL may point it at http://127.0.0.1:<port> for a test, and nowhere else). It checks the manifest's SHA-256, every
 // rule against the manifest and the engine against its SHA-256, and fails the build on any difference. If the API
 // cannot be reached or has published nothing yet, it keeps the files already here and says so; set
 // RULES_API_REQUIRED=1 to fail instead. The files it writes are the bundled copy: the page fetches the same release
@@ -109,8 +109,11 @@ function fromClone() {
 class ApiUnavailable extends Error {}
 /** The rules, engine and provenance of one published release, read from the rules API and checked against its manifest. */
 async function fromPublishedRelease() {
-  const api = (process.env.RULES_API_URL || DEFAULT_RULES_API).replace(/\/+$/u, '');
-  if (!/^(https:\/\/[a-z0-9.-]+|http:\/\/127\.0\.0\.1:\d+)$/u.test(api)) throw new Error(`RULES_API_URL must be an https origin (or http://127.0.0.1:port for a test), not ${api}.`);
+  // The API is the fixed address above, or a local test server on a port RULES_API_URL names. No other address is
+  // fetched, so a value in the environment cannot send the build anywhere else.
+  const localPort = /^http:\/\/127\.0\.0\.1:(\d{2,5})$/u.exec(process.env.RULES_API_URL ?? '')?.[1];
+  if (process.env.RULES_API_URL && process.env.RULES_API_URL !== DEFAULT_RULES_API && !localPort) throw new Error('RULES_API_URL may only name http://127.0.0.1:<port> for a test.');
+  const api = localPort ? `http://127.0.0.1:${Number(localPort)}` : DEFAULT_RULES_API;
   const get = async (route, as = 'json') => {
     let response;
     try { response = await fetch(`${api}${route}`, { headers: { accept: as === 'json' ? 'application/json' : '*/*' } }); } catch (error) { throw new ApiUnavailable(`${api} could not be reached (${error.cause?.code ?? error.message}).`); }
@@ -125,9 +128,7 @@ async function fromPublishedRelease() {
     }
     return as === 'json' ? response.json() : response.text();
   };
-  const wanted = process.env.RULES_RELEASE_COMMIT;
-  if (wanted && !SHA.test(wanted)) throw new Error('RULES_RELEASE_COMMIT must be a 40-character commit.');
-  const release = await get(wanted ? `/v1/releases/${wanted}` : '/v1/releases/latest');
+  const release = await get('/v1/releases/latest');
   if (!SHA.test(release.commit ?? '')) throw new Error(`The API named no release commit: ${JSON.stringify(release)}`);
   const base = `/v1/releases/${release.commit}`;
   const manifest = await get(`${base}/manifest`, 'text');
@@ -162,7 +163,7 @@ try {
   source = fromApi ? await fromPublishedRelease() : fromClone();
 } catch (error) {
   if (!(error instanceof ApiUnavailable) || process.env.RULES_API_REQUIRED === '1') throw error;
-  console.log(`Kept the bundled rules (release ${JSON.parse(fs.readFileSync(path.join(target, 'release.json'), 'utf8')).commit}): ${error.message}`);
+  console.log(`Kept the bundled rules: ${error.message}`);
   process.exit(0);
 }
 
@@ -191,4 +192,6 @@ const written = [...RULE_FILES.map((entry) => entry.file), ...ENGINE_FILES, 'wor
 for (const name of written) manifest.files[`benefit-and-tax-rules/${name}`] = sha256(fs.readFileSync(path.join(target, name)));
 manifest.files = Object.fromEntries(Object.entries(manifest.files).sort(([a], [b]) => byCodeUnit(a, b)));
 fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
-console.log(`Loaded ${ids.length} rules and the engine from ${fromApi ? `the published release ${release.commit}` : `${release.branch} at ${release.commit}`}.`);
+// Only checked values are printed: the commit matched /^[0-9a-f]{40}$/ and the branch is a ref name from the clone.
+const printable = (text) => String(text).replace(/[^0-9A-Za-z._/-]/gu, '');
+console.log(`Loaded ${ids.length} rules and the engine from ${fromApi ? `the published release ${printable(release.commit)}` : `${printable(release.branch)} at ${printable(release.commit)}`}.`);
