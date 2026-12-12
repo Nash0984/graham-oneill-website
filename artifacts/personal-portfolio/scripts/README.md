@@ -65,3 +65,8 @@ Leave off the tool name to record all four. Each run writes `public/videos/<tool
 tool's `seconds` in `src/data/tool-videos.ts`, and its `shows` text if the steps changed. Recording needs `ffmpeg`
 on the path for the MP4 and poster. The SNAP quality control review video on the Tools page is recorded from the
 review platform, not by these scripts.
+
+Length: aim for 150 seconds or less for any tool video. Guides for product walkthroughs put the useful range at 1 to 3
+minutes, with 60 to 90 seconds for one task, and the recording prints a warning above 150 seconds and fails above 180.
+A video that runs long should cut steps or split into two. A caption that states what the tool picked or found must
+check the page first, so the words cannot disagree with the screen (see `picked` in `medical-exemption-form-checker.mjs`).

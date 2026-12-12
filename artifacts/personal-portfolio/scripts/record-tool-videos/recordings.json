@@ -231,10 +231,10 @@
       }
     },
     "medical-exemption-form-checker": {
-      "recordedFrom": "0b54e0f317526e693fe7c8887389d074d92581da",
+      "recordedFrom": "9ce08a375960396469bbff55110c9221d206bd4c",
       "recordedOn": "2026-12-12",
       "files": {
-        "artifacts/personal-portfolio/scripts/record-tool-videos/medical-exemption-form-checker.mjs": "35576a52ab63d7d2fd909a11845a0b04c098954872ae4ab450f89322688d5295",
+        "artifacts/personal-portfolio/scripts/record-tool-videos/medical-exemption-form-checker.mjs": "ddd301c96f2651d3a0082a1f6e505535f0b589766c716f098e98e2beb5b86ab4",
         "artifacts/personal-portfolio/scripts/record-tool-videos/recording.mjs": "9cfa106f3088cf7bee9dabd366ad8402a5a3b1c07463b3416e26f8241ce0c606",
         "artifacts/personal-portfolio/src/App.tsx": "dcba28d2c8c51c875c106d809679802863a2b30abf5778e7e1dac14f028d75ba",
         "artifacts/personal-portfolio/src/components/layout.tsx": "f86fbf22dc866ae5c2d98029f96920ca1a4dc7fe3ae5c425369d582bcedcd728",
