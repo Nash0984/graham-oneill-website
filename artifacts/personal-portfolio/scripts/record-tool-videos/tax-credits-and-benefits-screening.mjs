@@ -79,9 +79,11 @@ export const video = {
     await r.pause(400);
     const wages = page.getByRole('textbox', { name: 'Wages' });
     const withheld = page.getByRole('textbox', { name: 'Federal income tax withheld' });
-    await r.click(continueButton, 'Wages and federal tax withheld, from the parent\'s W-2', [wages, withheld]);
+    const noOtherIncome = page.getByTestId('button-other-income-no');
+    await r.click(continueButton, 'Part III: wages and tax withheld from the parent\'s W-2, and no other income in the home', [wages, withheld, noOtherIncome]);
     await r.type(wages, '28000');
     await r.type(withheld, '600');
+    await r.check(noOtherIncome);
     const childCare = page.getByRole('textbox', { name: 'Child care' });
     const rent = page.getByRole('textbox', { name: 'Rent and utilities' });
     await r.click(continueButton, 'Child care each month', childCare);
@@ -111,7 +113,7 @@ export const video = {
     const fields = discloseForm.getByTestId('referral-fields');
     await r.show(fields);
     await r.say('The consent to disclose lists every field a referral to the Pennsylvania agency would carry', fields);
-    await r.pause(1600);
+    await r.pause(1300);
     const referral = page.getByRole('checkbox', { name: /agrees to this referral/ });
     const disclosePin = page.getByRole('textbox', { name: 'PIN to sign the consent to disclose' });
     await r.show(referral);
@@ -141,7 +143,7 @@ export const video = {
     await r.show(snapBasis);
     await r.say('The SNAP check runs on the parent\'s signed consent to use', [snapBasis, snapAmount]);
     const snapText = await r.textOf(snapAmount);
-    await r.pause(1600);
+    await r.pause(1400);
     const coverage = page.getByTestId('medicaid-and-chip');
     const coverageCount = page.getByTestId('text-coverage-count');
     await r.show(coverage);
