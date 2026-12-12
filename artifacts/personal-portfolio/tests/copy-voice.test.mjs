@@ -258,12 +258,17 @@ test('Tools gives every tool a plain purpose line, and the form checker centers 
 test('Tools states the limits of the screening and immigration rows from their rule files', () => {
   // Dec 11, 2026: audit. jurisdiction-rules.json says its 9 jurisdictions change answers "for Medicaid and CHIP,
   // SNAP and TANF only", and the screening page lists SNAP standard utility allowances under "Leaves out".
+  // Dec 12, 2026: the screening reads each jurisdiction's utility allowance where the shared rules hold it, so the
+  // row says so, and the page's "Leaves out" names only the allowances the rules do not hold yet.
+  const screening = readFileSync(new URL('../src/pages/tax-credits-and-benefits-screening.tsx', import.meta.url), 'utf8');
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
   const rules = JSON.parse(readFileSync(new URL('../src/tools/benefits-by-immigration-status/jurisdiction-rules.json', import.meta.url), 'utf8'));
   assert.equal(rules.jurisdictions.length, 9);
   assert.match(rules.about, /for Medicaid and CHIP, SNAP and TANF only/);
   assert.match(tools, /how 9 jurisdictions change the answer for Medicaid and CHIP, SNAP and TANF only\./);
-  assert.match(tools, /The SNAP part leaves out utility allowances\./);
+  assert.match(tools, /The SNAP part counts the jurisdiction\\'s utility allowance where the shared rules hold it/);
+  assert.match(screening, /SNAP utility allowances the shared rules do not hold yet/);
+  assert.doesNotMatch(tools, /leaves out utility allowances/);
 });
 
 test('Tools links QC Platform and describes example records and authorized sign-in', () => {
