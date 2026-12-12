@@ -7,11 +7,12 @@
 // and medicaid.magi-income-at-or-under-standard, with the figures in medicaid.magi-income-standards.<jurisdiction>. Those
 // rules sit in medicaid-and-chip-rules.json, which loads only with this file. This file builds each rule's facts from
 // the roster and the jurisdiction's record and reads the answers. What the screen does not ask (immigration status,
-// other people's income) stays here as the screen's own limits. tests/tools-households-by-program.test.mjs checks it.
+// other people's income, and the kind and amount of income other than wages when Part III says someone had it) stays
+// here as the screen's own limits. tests/tools-households-by-program.test.mjs checks it.
 import RULES from '../benefit-and-tax-rules/rules.json' with { type: 'json' };
 import MEDICAID_AND_CHIP_RULES from '../benefit-and-tax-rules/medicaid-and-chip-rules.json' with { type: 'json' };
 import { RuleBook } from '../benefit-and-tax-rules/rule-book.js';
-import { BENEFIT_RULES_DAY, CHILD_RELATIONSHIPS, inMagiHousehold, isTaxUnitAdult, membersOf } from './households-by-program.js';
+import { BENEFIT_RULES_DAY, CHILD_RELATIONSHIPS, OTHER_INCOME_NOT_ADDED, inMagiHousehold, isTaxUnitAdult, membersOf } from './households-by-program.js';
 import { JURISDICTIONS } from './jurisdictions.js';
 
 const BOOK = new RuleBook([...RULES, ...MEDICAID_AND_CHIP_RULES]);
@@ -135,6 +136,12 @@ function groupsFor(member, members, standards) {
   }).map((group) => ({ program: group.program, id: group.id, rule: group.rule, label: group.label(standards), standard: standards[group.standard] }));
 }
 
+/**
+ * Why Medicaid cannot tell when someone had income other than wages: MAGI counts some kinds and leaves out others
+ * (42 CFR 435.603(e)), and the intake asks neither the kind nor the amount.
+ */
+const OTHER_INCOME_FOR_MAGI = `${OTHER_INCOME_NOT_ADDED} Medicaid counts some kinds, such as Social Security and unemployment, and not others, such as child support and SSI.`;
+
 /** Medicaid and CHIP for each person, with the household, income, standard and rule behind each answer. */
 export function medicaidAndChip(input, evaluation, jurisdictionCode) {
   const code = jurisdictionCode.toLowerCase();
@@ -144,6 +151,7 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
   const married = input.maritalStatus === 'married';
   const members = membersOf(input, evaluation);
   const place = { lives_in_alaska: code === 'ak', lives_in_hawaii: code === 'hi' };
+  const otherIncome = input.otherIncome === true;
 
   const people = members.map((member) => {
     const household = members.filter((other) => inMagiHousehold(member, other, married));
@@ -158,37 +166,41 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
     const groups = magiMethods ? groupsFor(member, members, standards) : [];
     // The highest standard among the groups the person fits in one program, which the disregard rule compares against.
     const highest = (program) => Math.max(0, ...groups.filter((group) => group.program === program).map((group) => group.standard));
+    // Whether wages alone are at or under a group's limit. With other income, a pass on wages alone cannot be told.
     const tested = groups.map((group) => {
       const withDisregard = value('medicaid.magi.group-gets-five-point-disregard', {
         income_standard_percent_fpl: group.standard, highest_income_standard_percent_fpl: highest(group.program),
       }) === true;
       const points = group.standard + (withDisregard ? DISREGARD_POINTS : 0);
+      const wagesPass = unknownIncome.length === 0 && value('medicaid.magi-income-at-or-under-standard', {
+        household_monthly_magi_cents: monthlyIncomeCents, income_standard_percent_fpl: group.standard,
+        group_has_highest_income_standard: withDisregard, ...family, ...place,
+      }) === true;
       return {
         ...group, disregard: withDisregard ? DISREGARD_POINTS : 0,
-        limitMonthlyCents: Math.floor((points * guidelineCents) / PERCENT_TIMES_MONTHS),
-        pass: unknownIncome.length === 0 && value('medicaid.magi-income-at-or-under-standard', {
-          household_monthly_magi_cents: monthlyIncomeCents, income_standard_percent_fpl: group.standard,
-          group_has_highest_income_standard: withDisregard, ...family, ...place,
-        }) === true,
+        limitMonthlyCents: Math.floor((points * guidelineCents) / PERCENT_TIMES_MONTHS), wagesPass, pass: wagesPass && !otherIncome,
       };
     });
+    const incomeNotKnown = unknownIncome.length > 0 || otherIncome;
 
     let result; let reason;
     if (!magiMethods) { result = 'cant_tell'; reason = 'Medicaid for people 65 or older uses other income and savings rules, which this screen does not cover.'; }
     else if (!member.citizenOrResident) { result = 'cant_tell'; reason = 'Medicaid and CHIP depend on immigration status, which this screen does not ask.'; }
     else if (unknownIncome.includes(member)) { result = 'cant_tell'; reason = 'This screen asks only the filer\'s wages, not this person\'s own income.'; }
     else if (unknownIncome.length > 0) { result = 'cant_tell'; reason = `Their Medicaid household includes ${unknownIncome.map((other) => other.label).join(' and ')}, whose income this screen does not ask.`; }
+    else if (otherIncome && tested.some((group) => group.wagesPass)) { result = 'cant_tell'; reason = `Wages alone are at or under a limit they could use. ${OTHER_INCOME_FOR_MAGI}`; }
     else if (tested.some((group) => group.program === 'medicaid' && group.pass)) { result = 'medicaid'; reason = `Income is at or under the limit for ${tested.find((group) => group.program === 'medicaid' && group.pass).label.toLowerCase()}.`; }
     else if (tested.some((group) => group.program === 'chip' && group.pass)) { result = 'chip'; reason = 'Income is over the Medicaid limits but at or under the CHIP limit.'; }
     else if (tested.length === 0) { result = 'not_likely'; reason = `${jurisdiction.name} has no Medicaid group for adults like them who are not pregnant and not raising a child.`; }
-    else { result = 'not_likely'; reason = 'Income is over the limit for every group they could be in.'; }
+    else { result = 'not_likely'; reason = `${otherIncome ? 'Wages alone are' : 'Income is'} over the limit for every group they could be in.`; }
     if (result === 'not_likely' && standards.basic_health_program_adults_up_to && member.age >= ADULT_AGES.from && member.age < ADULT_AGES.under) {
       reason += ` ${jurisdiction.name} covers adults up to ${standards.basic_health_program_adults_up_to}% of the poverty guideline through its Basic Health Program.`;
     }
 
     return {
       key: member.key, label: member.label, age: member.age, familySize, household: household.map((other) => other.label),
-      monthlyIncomeCents: unknownIncome.length > 0 ? null : monthlyIncomeCents, guidelineCents, groups: tested, result, reason,
+      monthlyIncomeCents: incomeNotKnown ? null : monthlyIncomeCents, guidelineCents,
+      groups: tested.map(({ wagesPass, ...group }) => group), result, reason,
     };
   });
 

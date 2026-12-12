@@ -3,5 +3,8 @@ import type { RuleExplanation } from '../benefit-and-tax-rules/rule-book.js';
 import type { HouseholdEvaluation, HouseholdInput } from './household.js';
 
 export const BENEFIT_RULES_DAY: string;
+export const OTHER_INCOME_NOT_ADDED: string;
+/** The roster with W-2 wages for the year and Part III's answer to whether anyone in the household had income other than wages. */
+export type ScreeningIncome = HouseholdInput & { wagesCents: number; otherIncome: boolean };
 export interface SnapHousehold { size: number; members: string[]; memberKeys: string[]; outside: string[]; rule: RuleExplanation }
 export function snapHousehold(input: HouseholdInput, evaluation: HouseholdEvaluation): SnapHousehold;

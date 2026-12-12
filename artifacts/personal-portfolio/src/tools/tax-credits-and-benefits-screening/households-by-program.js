@@ -11,6 +11,11 @@ export const BENEFIT_RULES_DAY = SAMPLE_FAMILY.screeningRulesOn;
 /** A child under this age is under the parental control of the adults raising them, for the SNAP household (7 CFR 273.1). */
 export const DEPENDENT_CHILD_UNDER_AGE = 18;
 export const CHILD_RELATIONSHIPS = new Set(['child', 'descendant', 'sibling', 'sibling_descendant']);
+/**
+ * What a result says when Part III of the intake says someone in the household had income other than wages. The intake
+ * asks only whether there was any, not how much, so an answer that wages alone would pass cannot be told.
+ */
+export const OTHER_INCOME_NOT_ADDED = 'Someone in the household had income other than wages, which this screen does not add up.';
 
 
 const explain = (id) => RULE_BOOK.explain(id, BENEFIT_RULES_DAY);

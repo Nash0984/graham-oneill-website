@@ -889,7 +889,13 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     await page.getByTestId('button-filing-status-married_filing_jointly').check();
     await next();
     await page.getByText('Step 3 of 6').waitFor();
+    assert.equal(await heading(), 'Part III: income in 2026');
     await page.getByTestId('input-wages').fill('39000');
+    await next();
+    // Part III asks whether anyone in the household had other income: yes or no, with nothing chosen ahead of time.
+    await page.getByRole('alert').filter({ hasText: 'Select whether anyone in the household had income other than wages.' }).waitFor();
+    assert.match(await page.locator('.screener-other-income').innerText(), /Site question for benefits/);
+    await page.getByTestId('button-other-income-no').check();
     await next();
     assert.match(await page.locator('.screener-field', { has: page.getByTestId('input-rent') }).innerText(), /Site question for benefits/);
     await page.getByTestId('input-rent').fill('1400');
@@ -950,6 +956,25 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     assert.equal(await heading(), 'Quality review');
     await seeResults();
     await page.getByTestId('medicaid-and-chip').waitFor();
+
+    // With other income in Part III, the return and SNAP say they count wages only, and Medicaid can't tell.
+    await page.getByRole('button', { name: 'Change answers' }).click();
+    await changeAnswer('income other than wages');
+    await page.getByTestId('button-other-income-yes').check();
+    await next();
+    assert.match(await page.locator('.screener-summary').innerText(), /Income other than wages\s*Yes, someone in the household/);
+    await seeResults();
+    await page.getByTestId('text-other-income-return').waitFor();
+    assert.match(await page.getByTestId('benefits-checks').innerText(), /On wages alone, they could get about\s*\$587\s*a month in SNAP\./);
+    assert.match(await row('text-snap-other-income'), /SNAP counts most income/);
+    assert.equal(await row('text-coverage-count'), "The screen can't tell yet for any of the 5 people.");
+    await page.getByRole('button', { name: 'Change answers' }).click();
+    await changeAnswer('income other than wages');
+    await page.getByTestId('button-other-income-no').check();
+    await next();
+    await seeResults();
+    await page.getByTestId('medicaid-and-chip').waitFor();
+    assert.equal(await page.getByTestId('text-other-income-return').count(), 0);
 
     // Errors show in a summary and beside the field, and the field keeps what was typed.
     await page.getByRole('button', { name: 'Change answers' }).click();

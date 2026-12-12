@@ -14,6 +14,11 @@ export interface Household {
   earnedCreditOpen?: boolean;
   /** People in the SNAP household from the household table (rule snap.household.same-household). Left out, the filer, a spouse and the children. */
   snapHouseholdSize?: number;
+  /**
+   * Part III: whether anyone in the household had income other than wages. The return and the SNAP screen still use
+   * wages only; the results say what that leaves unknown. Left out, no one did.
+   */
+  otherIncome?: boolean;
 }
 export interface Source { label: string; url: string; detail: string | null }
 /** versionFrom: the latest start day among the line's rule and the rules it reads, so a line shows when its figures took effect. */

@@ -1,6 +1,7 @@
 // Types for medicaid-and-chip.js, so the site's pages type-check against the Medicaid and CHIP rules.
 import type { RuleExplanation } from '../benefit-and-tax-rules/rule-book.js';
-import type { HouseholdEvaluation, HouseholdInput } from './household.js';
+import type { HouseholdEvaluation } from './household.js';
+import type { ScreeningIncome } from './households-by-program.js';
 
 export { JURISDICTIONS } from './jurisdictions.js';
 export const STANDARDS_IDS: string[];
@@ -34,4 +35,4 @@ export interface MedicaidAndChip {
   people: PersonCoverage[];
   rules: RuleExplanation[];
 }
-export function medicaidAndChip(input: HouseholdInput & { wagesCents: number }, evaluation: HouseholdEvaluation, jurisdictionCode: string): MedicaidAndChip;
+export function medicaidAndChip(input: ScreeningIncome, evaluation: HouseholdEvaluation, jurisdictionCode: string): MedicaidAndChip;

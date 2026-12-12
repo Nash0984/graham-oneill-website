@@ -15,7 +15,7 @@ const person = (overrides = {}) => ({
   relationship: 'child', age: 6, monthsInHome: 12, number: 'ssn_work', citizenOrResident: true,
   student: false, disabled: false, paysOwnSupport: false, filesJoint: false, marriedAtYearEnd: false, ...overrides,
 });
-const roster = (people, overrides = {}) => ({ maritalStatus: 'single', taxpayer: { age: 34, number: 'ssn_work' }, keepsUpHome: true, people, wagesCents: 2220000, ...overrides });
+const roster = (people, overrides = {}) => ({ maritalStatus: 'single', taxpayer: { age: 34, number: 'ssn_work' }, keepsUpHome: true, people, wagesCents: 2220000, otherIncome: false, ...overrides });
 const screen = (input, code) => medicaidAndChip(input, evaluateHousehold(input), code);
 const byKey = (result, key) => result.people.find((entry) => entry.key === key);
 
@@ -37,6 +37,20 @@ test('the sample family in Pennsylvania: the parent in the adult group, both chi
   assert.deepEqual(byKey(result, 'person-0').groups.map((group) => [group.id, group.limitMonthlyCents]), [['children-1-to-5', 368820], ['chip-children', 726256]]);
   assert.equal(byKey(result, 'person-1').result, 'medicaid');
   assert.deepEqual(byKey(result, 'person-1').household, ['The filer', 'Person 1', 'Person 2']);
+});
+
+test('with income other than wages in Part III, a pass on wages alone is "can\'t tell" and a fail on wages alone stays not likely', () => {
+  const sample = screen(roster([person({ age: 4 }), person({ age: 7 })], { otherIncome: true }), 'PA');
+  for (const entry of sample.people) {
+    assert.equal(entry.result, 'cant_tell');
+    assert.match(entry.reason, /income other than wages, which this screen does not add up\. Medicaid counts some kinds, such as Social Security and unemployment, and not others, such as child support and SSI\./u);
+    assert.equal(entry.monthlyIncomeCents, null);
+    assert.ok(entry.groups.every((group) => !group.pass), 'no group passes on income that is not known');
+  }
+  // A single adult in Pennsylvania on $45,000: $3,750 a month is over the adult group's $1,835.40 (133 + 5 = 138% of $15,960 / 12).
+  const single = byKey(screen(roster([], { wagesCents: 4500000, otherIncome: true }), 'PA'), 'filer');
+  assert.equal(single.result, 'not_likely');
+  assert.match(single.reason, /^Wages alone are over the limit/u);
 });
 
 test('a single adult in a State without the adult group has no Medicaid group to test', () => {
