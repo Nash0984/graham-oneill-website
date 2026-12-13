@@ -215,6 +215,14 @@ test("root CI stops at a failed prerequisite and run in order on success", (t) =
   `);
   fs.writeFileSync(path.join(fixture, "pnpm-workspace.yaml"),
     "packages:\n  - artifacts/*\n");
+  const stages = [
+    "typecheck",
+    "lint",
+    "check:licenses",
+    "check:agent-memory",
+    "test",
+    "build",
+  ];
   fs.writeFileSync(path.join(fixture, "package.json"), JSON.stringify({
     name: manifest.name,
     engines: manifest.engines,
@@ -222,19 +230,15 @@ test("root CI stops at a failed prerequisite and run in order on success", (t) =
     private: true,
     scripts: {
       ci: manifest.scripts.ci,
-      build: "node scripts/record-stage.mjs build",
-      typecheck: "node scripts/record-stage.mjs typecheck",
-      lint: "node scripts/record-stage.mjs lint",
-      test: "node scripts/record-stage.mjs test",
+      ...Object.fromEntries(
+        stages.map((stage) => [stage, `node scripts/record-stage.mjs ${stage}`]),
+      ),
     },
   }));
 
   const cases = [
-    ["ci", "typecheck", ["typecheck"]],
-    ["ci", "lint", ["typecheck", "lint"]],
-    ["ci", "test", ["typecheck", "lint", "test"]],
-    ["ci", "build", ["typecheck", "lint", "test", "build"]],
-    ["ci", "", ["typecheck", "lint", "test", "build"]],
+    ...stages.map((stage, index) => ["ci", stage, stages.slice(0, index + 1)]),
+    ["ci", "", stages],
   ];
   for (const [index, [command, failStage, expectedStages]] of cases.entries()) {
     const marker = path.join(fixture, `stages-${index}.log`);
