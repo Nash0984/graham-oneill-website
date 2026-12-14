@@ -414,6 +414,62 @@ test("the root pnpm runtime command rejects an invalid .nvmrc", (t) => {
   );
 });
 
+test("the root pnpm runtime command rejects an unsupported active Node", (t) => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
+  const major = readDeclaredMajor(rootDir);
+  const fixture = makeFixture(t, {
+    engine: manifest.engines.node,
+    versions: Object.fromEntries(
+      NODE_VERSION_FILES.map((relativePath) => [relativePath, String(major)]),
+    ),
+  });
+  const fixtureManifest = JSON.parse(
+    fs.readFileSync(path.join(fixture, "package.json"), "utf8"),
+  );
+  fixtureManifest.packageManager = manifest.packageManager;
+  fixtureManifest.scripts = {
+    "check:node-runtime": manifest.scripts["check:node-runtime"],
+  };
+  fs.writeFileSync(
+    path.join(fixture, "package.json"),
+    JSON.stringify(fixtureManifest),
+  );
+  fs.mkdirSync(path.join(fixture, "scripts"));
+  fs.copyFileSync(
+    path.join(rootDir, "scripts/check-node-runtime.mjs"),
+    path.join(fixture, "scripts/check-node-runtime.mjs"),
+  );
+  assert.deepEqual(validateNodeRuntime(fixture), []);
+
+  const preloader = path.join(fixture, "version.mjs");
+  for (const unsupportedVersion of [`${major - 1}.0.0`, `${major + 1}.0.0`]) {
+    fs.writeFileSync(
+      preloader,
+      `Object.defineProperty(process.versions, "node", { value: ${JSON.stringify(unsupportedVersion)} });`,
+    );
+    const result = spawnSync("pnpm", ["run", "check:node-runtime"], {
+      cwd: fixture,
+      encoding: "utf8",
+      timeout: 15_000,
+      env: { ...process.env, NODE_OPTIONS: `--import=${preloader}` },
+    });
+
+    assert.ifError(result.error);
+    assert.equal(result.signal, null);
+    assert.equal(result.status, 1, `${result.stdout}\n${result.stderr}`);
+    assert.match(result.stdout, /> node scripts\/check-node-runtime\.mjs/u);
+    assert.doesNotMatch(
+      result.stdout,
+      /Node runtime configuration is aligned with package\.json engines\.node\./u,
+    );
+    assert.ok(
+      result.stderr.includes(`Unsupported Node.js runtime "${unsupportedVersion}"`),
+      result.stderr,
+    );
+    assert.match(result.stderr, new RegExp(`requires Node ${major}\\b`, "u"));
+  }
+});
+
 test("every CI, development, test, build, lint, typecheck, codegen, and root standalone command starts with the preflight", () => {
   for (const manifest of manifests) {
     const { scripts } = JSON.parse(fs.readFileSync(path.join(rootDir, manifest), "utf8"));
