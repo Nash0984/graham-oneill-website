@@ -209,6 +209,50 @@ test("the full runtime CLI reports version-file drift and confirms aligned files
   );
 });
 
+test("the full runtime CLI validates its fixture when invoked from another directory", (t) => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
+  const major = readDeclaredMajor(rootDir);
+  const fixture = makeFixture(t, {
+    engine: manifest.engines.node,
+    versions: { ".nvmrc": String(major) },
+  });
+  const scriptsDirectory = path.join(fixture, "scripts");
+  fs.mkdirSync(scriptsDirectory);
+  const checkerPath = path.join(scriptsDirectory, "check-node-runtime.mjs");
+  fs.copyFileSync(path.join(rootDir, "scripts/check-node-runtime.mjs"), checkerPath);
+
+  const callerDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "node-runtime-caller-"));
+  t.after(() => fs.rmSync(callerDirectory, { recursive: true, force: true }));
+  fs.writeFileSync(
+    path.join(callerDirectory, "package.json"),
+    JSON.stringify({ engines: { node: ">=24 <25" } }),
+  );
+  fs.writeFileSync(path.join(callerDirectory, ".nvmrc"), "24\n");
+
+  const runFromCallerDirectory = () => spawnSync(
+    process.execPath,
+    [...versionArgs(`${major}.0.0`), checkerPath],
+    { cwd: callerDirectory, encoding: "utf8" },
+  );
+
+  const aligned = runFromCallerDirectory();
+  assert.equal(aligned.status, 0, aligned.stderr);
+  assert.equal(aligned.stderr, "");
+  assert.match(
+    aligned.stdout,
+    /Node runtime configuration is aligned with package\.json engines\.node\./u,
+  );
+
+  fs.writeFileSync(path.join(fixture, ".nvmrc"), `${major + 1}\n`);
+  const mismatch = runFromCallerDirectory();
+  assert.equal(mismatch.status, 1, mismatch.stderr);
+  assert.match(
+    mismatch.stderr,
+    new RegExp(`\\.nvmrc must specify Node ${major};`, "u"),
+  );
+  assert.equal(mismatch.stdout, "");
+});
+
 test("the full runtime CLI explains an invalid engines.node range", (t) => {
   const major = readDeclaredMajor(rootDir);
   const fixture = makeFixture(t, {
