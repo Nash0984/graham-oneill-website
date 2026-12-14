@@ -651,7 +651,8 @@ test('Partner Change Reporting videos play and posters, captions and transcripts
         const media = document.querySelector(`[data-testid="video-pcr-${id}"]`);
         return media?.readyState >= 1;
       }, id, { timeout: 10_000 });
-      assert.ok(await video.evaluate((element) => Number.isFinite(element.duration) && element.duration > 0), `${id} has readable MP4 metadata`);
+      const duration = await video.evaluate((element) => element.duration);
+      assert.ok(Number.isFinite(duration) && duration > 0, `${id} has readable MP4 metadata`);
 
       try {
         await video.evaluate(async (element) => {
@@ -712,6 +713,7 @@ test('Partner Change Reporting videos play and posters, captions and transcripts
         const cue = cues[index];
         assert.ok(Number.isFinite(cue.startTime) && cue.startTime >= 0, `${id} cue ${index + 1} starts at a valid time`);
         assert.ok(Number.isFinite(cue.endTime) && cue.endTime > cue.startTime, `${id} cue ${index + 1} ends after it starts`);
+        assert.ok(cue.endTime <= duration, `${id} cue ${index + 1} ends within the ${duration.toFixed(3)}-second video`);
         if (index > 0) assert.ok(cue.startTime >= cues[index - 1].startTime, `${id} cues stay in time order`);
       }
 
@@ -722,6 +724,56 @@ test('Partner Change Reporting videos play and posters, captions and transcripts
         transcriptParagraphs.map((paragraph) => paragraph.trim()),
         `${id} caption cues match the linked transcript`,
       );
+
+      for (const [index, cue] of cues.entries()) {
+        const playbackTime = (cue.startTime + cue.endTime) / 2;
+        try {
+          await video.evaluate((element, time) => new Promise((resolveSeek, rejectSeek) => {
+            const timeout = setTimeout(() => {
+              cleanup();
+              rejectSeek(new Error(`Seeking to ${time.toFixed(3)} seconds timed out`));
+            }, 5_000);
+            const cleanup = () => {
+              clearTimeout(timeout);
+              element.removeEventListener('seeked', onSeeked);
+              element.removeEventListener('error', onError);
+            };
+            const onSeeked = () => {
+              cleanup();
+              resolveSeek();
+            };
+            const onError = () => {
+              cleanup();
+              rejectSeek(new Error('The video reported a media error while seeking'));
+            };
+
+            element.addEventListener('seeked', onSeeked, { once: true });
+            element.addEventListener('error', onError, { once: true });
+            element.currentTime = time;
+          }), playbackTime);
+          await video.evaluate((element) => element.play());
+          await page.waitForFunction(({ id, cue, playbackTime }) => {
+            const element = document.querySelector(`[data-testid="video-pcr-${id}"]`);
+            const active = Array.from(element?.textTracks[0]?.activeCues ?? []).some((activeCue) => (
+              activeCue.startTime === cue.startTime
+              && activeCue.endTime === cue.endTime
+              && activeCue.text === cue.text
+            ));
+            return element
+              && !element.paused
+              && element.currentTime > playbackTime
+              && element.currentTime < cue.endTime
+              && active;
+          }, { id, cue, playbackTime }, { timeout: 5_000 });
+        } catch (error) {
+          throw new Error(
+            `${id} cue ${index + 1} did not become active during playback at ${playbackTime.toFixed(3)} seconds`,
+            { cause: error },
+          );
+        } finally {
+          await video.evaluate((element) => element.pause());
+        }
+      }
     }
     assert.deepEqual(errors, []);
   } finally {
