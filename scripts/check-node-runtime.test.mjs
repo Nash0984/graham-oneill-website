@@ -209,6 +209,42 @@ test("the full runtime CLI reports version-file drift and confirms aligned files
   );
 });
 
+test("the full runtime CLI reports missing and malformed .nvmrc files", (t) => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
+  const major = readDeclaredMajor(rootDir);
+  const fixture = makeFixture(t, {
+    engine: manifest.engines.node,
+    versions: { ".nvmrc": String(major) },
+  });
+  const scriptsDirectory = path.join(fixture, "scripts");
+  fs.mkdirSync(scriptsDirectory);
+  fs.copyFileSync(
+    path.join(rootDir, "scripts/check-node-runtime.mjs"),
+    path.join(scriptsDirectory, "check-node-runtime.mjs"),
+  );
+
+  const runFullCheck = () => spawnSync(process.execPath, [
+    ...versionArgs(`${major}.0.0`),
+    "scripts/check-node-runtime.mjs",
+  ], { cwd: fixture, encoding: "utf8" });
+  const versionFile = path.join(fixture, ".nvmrc");
+
+  fs.rmSync(versionFile);
+  const missing = runFullCheck();
+  assert.equal(missing.status, 1, missing.stderr);
+  assert.match(missing.stderr, /Could not read \.nvmrc/u);
+  assert.equal(missing.stdout, "");
+
+  fs.writeFileSync(versionFile, "not-a-version\n");
+  const malformed = runFullCheck();
+  assert.equal(malformed.status, 1, malformed.stderr);
+  assert.match(
+    malformed.stderr,
+    new RegExp(`\\.nvmrc must specify Node ${major}; found "not-a-version"`, "u"),
+  );
+  assert.equal(malformed.stdout, "");
+});
+
 test("every CI, development, test, build, lint, typecheck, codegen, and root standalone command starts with the preflight", () => {
   for (const manifest of manifests) {
     const { scripts } = JSON.parse(fs.readFileSync(path.join(rootDir, manifest), "utf8"));
