@@ -33,7 +33,7 @@ export const META = {
   tools: {
     title: 'Tools',
     description:
-      'Screen for tax credits and benefits, find benefits by immigration status, check exemption forms, look up tax and benefit rules with their sources, and more.',
+      'Tools I built to help people navigate public programs and help staff apply rules, check forms and review cases.',
   },
   taxCreditsAndBenefitsScreening: {
     // The tool's one display name: its page, its Tools row, the notes that name it and its walkthrough script all

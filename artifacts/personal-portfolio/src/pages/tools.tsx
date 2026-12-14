@@ -48,9 +48,9 @@ const TOOLS: Tool[] = [
     href: '/tools/tax-credits-and-benefits-screening',
     action: 'Screen a family',
     testId: 'link-tool-tax-credits-run',
-    answers: 'What a family could get back at tax time and who counts for each credit, then, only on the taxpayer\'s signed consent, whether they may get Supplemental Nutrition Assistance Program (SNAP) benefits, Medicaid, the Children\'s Health Insurance Program (CHIP), the Special Supplemental Nutrition Program for Women, Infants, and Children (WIC), help with energy bills from the Low Income Home Energy Assistance Program (LIHEAP), free or reduced price school meals, Summer EBT or cash assistance from Temporary Assistance for Needy Families (TANF, Pennsylvania only for now) where they live. The return adds the State earned income credit where the shared rules hold it. The SNAP part counts the jurisdiction\'s utility allowance where the shared rules hold it, the medical costs of a member 60 or older or with disability benefits, and whether SNAP may come within 7 days.',
-    purpose: 'At a free tax site the intake already holds what a benefits check needs, but federal law lets the site use it only with the taxpayer\'s signed consent. It covers each part of the visit in order: the screener\'s Form 13614-C, the return, a separate consent to use and consent to disclose, and the quality review. It ends with the refund and every program side by side, including where one result opens another, such as free school meals with no application once the family gets SNAP. Each figure names its rule in plain words with the law as a link. The return reads the same shared rules as my other tools and is checked against the IRS tables, and the consent forms carry the taxpayer\'s and the tax site\'s names.',
-    forWhom: 'Free tax site volunteers and coordinators, and the benefits outreach partners who work beside them',
+    answers: 'Estimates a family\'s federal refund and state earned income credit where supported. With signed consent, it checks possible eligibility for SNAP, Medicaid/CHIP, WIC, energy assistance, school meals, Summer EBT and Pennsylvania TANF where covered. SNAP estimates include utility allowances where shared rules support them, certain medical costs and possible expedited service.',
+    purpose: 'Tax-site intake can reduce repeat questions. Separate signed consents govern using information and disclosing it; the workflow keeps tax preparation, benefit checks and quality review distinct, with sources beside results.',
+    forWhom: 'Free tax-site teams and benefits outreach partners',
     where: IN_BROWSER,
     more: <ToolRowVideo video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} name={META.taxCreditsAndBenefitsScreening.title} />,
   },
@@ -60,8 +60,8 @@ const TOOLS: Tool[] = [
     href: '/tools/benefits-by-immigration-status',
     action: 'Look up a card',
     testId: 'link-tool-immigration-status-run',
-    answers: 'Which of 18 federal programs a person can get since H.R. 1, the federal law signed July 4, 2025, from the code on their card, and how 9 jurisdictions change the answer for Medicaid and CHIP, SNAP and TANF only.',
-    purpose: 'One card can mean a different answer for each program, and staff often read each rule by hand. This gives one answer for each program with its source, so a person is not turned away from help they can get.',
+    answers: 'Checks an immigration-document code against 18 federal program rules after H.R. 1 (signed July 4, 2025). Nine jurisdictions add rules for Medicaid/CHIP, SNAP and TANF only.',
+    purpose: 'Rules vary by program and jurisdiction. Showing each result with its source avoids treating one status as a blanket answer.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
     where: IN_BROWSER,
     more: <ToolRowVideo video={TOOL_VIDEOS['benefits-by-immigration-status']} name="Benefits by immigration status" />,
@@ -72,9 +72,9 @@ const TOOLS: Tool[] = [
     href: '/tools/medical-exemption-form-checker',
     action: 'Check a form',
     testId: 'link-tool-form-checker-run',
-    answers: 'Whether a person needs a SNAP or Medicaid medical exemption form at all, and whether a form asks for more than the federal rules. It can read the form from a PDF or a photo, in the browser.',
-    purpose: 'The 2025 federal law known as H.R. 1 puts more people under SNAP and Medicaid work rules, so more people are asked for a medical exemption form. This shows the least paperwork the federal rules require, with a model form and a short letter, so no one fills in more than that.',
-    forWhom: 'People asked for the form, the providers who sign it, caseworkers and the agencies that write it',
+    answers: 'Checks whether a SNAP or Medicaid medical exemption form is needed, then compares a PDF or photo with federal rules.',
+    purpose: 'Shows the federal minimum and offers a model form and short letter, helping people avoid paperwork the rules do not require.',
+    forWhom: 'People asked for a form, providers, caseworkers and agencies that write them',
     where: 'Runs in your browser. Nothing you type or upload is sent.',
     more: <ToolRowVideo video={TOOL_VIDEOS['medical-exemption-form-checker']} name="Medical exemption form checker" />,
   },
@@ -84,9 +84,9 @@ const TOOLS: Tool[] = [
     href: '/tools/plain-language-public-benefits-glossary',
     action: 'Look up a term',
     testId: 'link-tool-plain-language-glossary-run',
-    answers: 'What a benefits word means in plain words and the rule behind it, whether a notice reads plainly, and whether a text message fits in two messages and stays clear of what scam texts do.',
-    purpose: 'Hard words in notices are easy to misread. This gives each term plain words with its rule, so a writer can change the words without changing the rule.',
-    forWhom: 'Residents, benefits navigators and agency staff who write notices and screens',
+    answers: 'Explains public-benefit terms and their source rules, checks notices for plain language, and checks whether texts fit two messages and avoid common scam patterns.',
+    purpose: 'Helps residents and staff explain rules clearly without changing their meaning.',
+    forWhom: 'Residents, navigators and agency writers',
     where: IN_BROWSER,
     more: <ToolRowVideo video={TOOL_VIDEOS['plain-language-public-benefits-glossary']} name="Plain language benefits glossary" />,
   },
@@ -98,8 +98,8 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the policy navigator',
     testId: 'link-tool-policy-navigator-run',
-    answers: 'Tax and benefit rules across 44 programs and 61 jurisdictions, each with its source\'s exact words.',
-    purpose: 'Tax and benefit rules sit in different manuals and change on different dates. This keeps them in one place, dated and quoted, so staff check one source instead of several.',
+    answers: 'Checks household eligibility, answers policy questions, finds rules and compares years across 44 programs and 61 jurisdictions.',
+    purpose: 'A dated, source-linked view makes rules easier to compare than separate, changing manuals.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
     where: OWN_SITE,
     more: (
@@ -107,13 +107,10 @@ const TOOLS: Tool[] = [
         <details className="tools-tip">
           <summary>Before you open it</summary>
           <p id="tool-policy-navigator-note">
-            It checks what a household may qualify for, answers a policy question in its sources' words, looks up a
-            rule, or compares two years, for federal rules and the jurisdictions it covers. Other software can ask it the
-            same questions through its REST API, and AI assistants through its MCP server. Its policy chat answers from
-            the stored rule text and sends a question to an outside AI company only when you pick one and agree for that
-            question. It runs on a free host, so
-            the first visit after a quiet spell can take a moment to load. Results are estimates; the agency that runs
-            each program decides.
+            Use it for federal rules and the jurisdictions it covers. Its REST API and MCP server let other software and
+            AI assistants ask the same questions. Chat sends a question to an outside AI provider only when you choose
+            that option and agree. Results are estimates; each agency decides eligibility. The free host may take a
+            moment to load.
           </p>
         </details>
         <ToolRowVideo video={TOOL_VIDEOS['tax-and-benefits-policy-navigator']} name="Tax and Benefits Policy Navigator" />
@@ -127,22 +124,18 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open partner change reporting',
     testId: 'link-tool-partner-change-reporting-run',
-    answers: 'Whether an organization\'s report of a person\'s work hours or exemption can count for SNAP or Medicaid, with each check it passed or failed, in order. A person can also apply without signing in. One short screening carries into a single application for federal benefits and tax credits, plus state and city ones where the tool covers them, such as Philadelphia\'s. Staff can try to renew Medicaid from records the agency already holds, before asking the person for anything. It also covers the staff tax help (VITA) workflow, from preparing a return to previews of the federal and state e-file returns, which are previews only and are never filed.',
-    purpose: 'The 2025 federal law known as H.R. 1 puts more people under SNAP and Medicaid work rules, and many earn their hours at job programs and community groups. This lets those groups send the hours to the agency directly, only with the person\'s yes, so the person doesn\'t carry proof back and forth and staff get a signed record they can check later. The application and renewals follow the same idea: the person answers once, and staff check what the agency already holds before asking for more.',
-    forWhom: 'People applying for benefits, the employers, training programs and community organizations that report hours, the agency staff who review them, and the people whose hours they report',
+    answers: 'People can apply without signing in; one screening carries into a single application for covered federal, state and city benefits and tax credits. Partner reports show each SNAP or Medicaid check for work hours or exemptions. Staff can review Medicaid records before asking for more. VITA e-file screens are previews, never filed.',
+    purpose: 'With a person\'s consent, partners can report work hours directly instead of asking someone to carry proof between organizations. Signed reports give staff a record to review.',
+    forWhom: 'Applicants, reporting organizations and agency staff',
     where: OWN_SITE_PARTNER,
     more: (
       <>
         <details className="tools-tip">
           <summary>Before you open it</summary>
           <p id="tool-partner-change-reporting-note">
-            The Apply for benefits page and the API directory open without an account. Organizations send reports through a
-            signed API, which the API directory describes, so there is no form for sending one.
-            The staff screens need an account, and the person's consent page needs a one-time code from staff, so the
-            videos below show both.
-            The application and the tax return screens use real fields, such as household income, case number and
-            filing status, so enter no personal information on the public copy; the app itself says to enter no Social
-            Security number or other taxpayer identifier.
+            Apply and the API directory are public. Organizations send reports through the signed API, not a form. Staff
+            screens require an account, and the consent page uses a one-time code. Application and tax screens contain
+            personal and tax fields; do not enter real personal or taxpayer information on the public version.
           </p>
         </details>
         <PartnerChangeReportingVideos />
@@ -157,16 +150,15 @@ const TOOLS: Tool[] = [
     action: 'Open QC Platform',
     testId: 'link-tool-qc-platform-run',
     answers: 'A SNAP quality control review from the case record to supervisor clearance, with policy guidance, quality checks, reporting and audit history.',
-    purpose: 'As early as fiscal year 2028, a State\'s SNAP payment error rate sets its share of benefit costs. This keeps each review, its rules and its sign-offs in one place, so reviewers spend their time on the case instead of tracking papers.',
+    purpose: 'Keeps case reviews, rules and sign-offs together so reviewers can focus on the case, not paperwork.',
     forWhom: 'State quality control reviewers, supervisors and payment accuracy teams',
-    where: OWN_SITE,
+    where: 'Separate service.',
     more: (
       <>
         <details className="tools-tip">
           <summary>Before you open it</summary>
           <p id="tool-qc-platform-note">
-            This is the actual QC Platform, loaded with practice cases. Staff access requires an authorized
-            account. The first load after a quiet spell may take a minute.
+            The walkthroughs show QC Platform with practice cases. Staff access requires an authorized account.
           </p>
         </details>
         <QcPlatformVideos />
@@ -246,7 +238,7 @@ export default function Tools() {
         <p className="eyebrow">Tools</p>
         <h1>Tools</h1>
         <p className="lede">
-          Working tools I built to make public programs easier to reach, for the people who use them and the staff who help them. Each answer links to its source.
+          I build tools that help people use public programs and help staff apply their rules.
         </p>
       </header>
 
@@ -271,7 +263,7 @@ export default function Tools() {
           ))}
         </ul>
         <p className="tools-blueprint">
-          To see where each tool fits in one SNAP or Medicaid case, from application to quality control, read{' '}
+          Follow a SNAP or Medicaid case from application to quality control in{' '}
           <Link href={notePath('where-ai-touches-a-benefits-case')} data-testid="link-tools-blueprint">{BLUEPRINT.title}</Link>.
         </p>
       </PageWithIndex>

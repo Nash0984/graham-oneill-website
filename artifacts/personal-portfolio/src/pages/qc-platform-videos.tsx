@@ -44,12 +44,12 @@ export function QcPlatformVideos() {
   return (
     <section aria-label="QC Platform video walkthroughs">
       <Recording id="01-overview" title="A QC director starts the week" overview />
-      <p>Recorded in QC Platform, loaded with practice cases. Each video follows one staff member, signed in as their own role.</p>
+      <p>Recorded in QC Platform with practice cases. Each video follows a staff member using their own role.</p>
       <details className="tools-tip">
         <summary>Watch a focused walkthrough</summary>
         <p>
-          Each person sees only the workspaces their role allows. The reviewer and supervisor save real work: a
-          case sent on, then cleared.
+          Roles limit which workspaces each person can see. One video follows a reviewer sending a case to a supervisor;
+          another shows the supervisor clearing it.
         </p>
         {WALKTHROUGHS.map(([id, title]) => (
           <details className="tools-video" key={id}>
@@ -61,11 +61,9 @@ export function QcPlatformVideos() {
       <details className="tools-tip">
         <summary>Read the overview in words</summary>
         <p>
-          QC Platform connects case records and review stages with policy guidance, quality assurance,
-          performance reporting, agency configuration and audit history. A reviewer documents and submits
-          work; a different supervisor inspects and clears it. Policy guidance remains advisory, and a
-          person makes eligibility decisions. Workspace availability depends on the staff member's assigned
-          role. Other systems connect to it with their own accounts, not a staff sign-in.
+          QC Platform connects case records, policy guidance, quality checks, reporting, configuration and audit history.
+          Reviewers submit cases; supervisors inspect and clear them. Policy is advisory—staff make eligibility
+          decisions. Workspace access follows assigned roles, and connected systems use their own accounts.
         </p>
       </details>
     </section>
