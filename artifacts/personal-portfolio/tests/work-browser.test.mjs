@@ -6,6 +6,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { chromium } from 'playwright';
+import { PARTNER_CHANGE_REPORTING_VIDEOS } from '../src/data/partner-change-reporting-videos.ts';
 import { chromiumExecutablePath } from './chromium-path.mjs';
 
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
@@ -588,6 +589,84 @@ for (const width of [390, 1280]) {
     }
   });
 }
+
+test('Partner Change Reporting videos, posters, captions and transcripts load on Tools', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    await page.goto(`${baseURL}/tools`);
+    const section = page.getByRole('region', { name: 'Partner change reporting video walkthroughs' });
+    const videos = section.locator('video.tool-video');
+    assert.equal(await videos.count(), PARTNER_CHANGE_REPORTING_VIDEOS.length, 'every listed walkthrough is rendered');
+    await section.locator('details').evaluateAll((details) => details.forEach((detail) => { detail.open = true; }));
+
+    for (const { id, title } of PARTNER_CHANGE_REPORTING_VIDEOS) {
+      const video = section.getByTestId(`video-pcr-${id}`);
+      const expectedBase = `/videos/partner-change-reporting/${id}`;
+      assert.equal(await video.getAttribute('aria-label'), title, `${id} keeps its accessible title`);
+      assert.equal(new URL(await video.getAttribute('poster'), baseURL).pathname, `${expectedBase}.jpg`, `${id} uses its poster`);
+
+      const source = video.locator('source');
+      const track = video.locator('track');
+      assert.equal(new URL(await source.getAttribute('src'), baseURL).pathname, `${expectedBase}.mp4`, `${id} uses its MP4`);
+      assert.equal(await source.getAttribute('type'), 'video/mp4');
+      assert.equal(new URL(await track.getAttribute('src'), baseURL).pathname, `${expectedBase}.vtt`, `${id} uses its caption track`);
+      assert.equal(await track.getAttribute('kind'), 'descriptions');
+      assert.equal(await track.getAttribute('srclang'), 'en');
+      assert.equal(await track.getAttribute('label'), 'Scene descriptions');
+
+      const transcriptLink = section.getByRole('link', { name: `Read the scene descriptions: ${title}` });
+      assert.equal(new URL(await transcriptLink.getAttribute('href'), baseURL).pathname, `${expectedBase}.txt`, `${id} links its transcript`);
+
+      for (const extension of ['mp4', 'jpg', 'vtt', 'txt']) {
+        const response = await page.request.get(`${baseURL}${expectedBase}.${extension}`);
+        assert.equal(response.status(), 200, `${id}.${extension} loads from Tools`);
+        assert.doesNotMatch(response.headers()['content-type'] ?? '', /text\/html/u, `${id}.${extension} is not an HTML fallback`);
+      }
+
+      await video.evaluate((element) => {
+        element.preload = 'metadata';
+        element.load();
+      });
+      await page.waitForFunction((id) => {
+        const media = document.querySelector(`[data-testid="video-pcr-${id}"]`);
+        return media?.readyState >= 1;
+      }, id, { timeout: 10_000 });
+      assert.ok(await video.evaluate((element) => Number.isFinite(element.duration) && element.duration > 0), `${id} has readable MP4 metadata`);
+
+      await track.evaluate((element) => { element.track.mode = 'hidden'; });
+      await page.waitForFunction((id) => {
+        const captionTrack = document.querySelector(`[data-testid="video-pcr-${id}"] track`);
+        return captionTrack?.readyState >= 2;
+      }, id, { timeout: 10_000 });
+      assert.equal(await track.evaluate((element) => element.readyState), 2, `${id}.vtt loads without a WebVTT error`);
+      const cues = await track.evaluate((element) => Array.from(element.track.cues ?? [], (cue) => ({
+        startTime: cue.startTime,
+        endTime: cue.endTime,
+        text: cue.text,
+      })));
+      assert.ok(cues.length > 0, `${id}.vtt parses into WebVTT cues`);
+      for (let index = 0; index < cues.length; index += 1) {
+        const cue = cues[index];
+        assert.ok(Number.isFinite(cue.startTime) && cue.startTime >= 0, `${id} cue ${index + 1} starts at a valid time`);
+        assert.ok(Number.isFinite(cue.endTime) && cue.endTime > cue.startTime, `${id} cue ${index + 1} ends after it starts`);
+        if (index > 0) assert.ok(cue.startTime >= cues[index - 1].startTime, `${id} cues stay in time order`);
+      }
+
+      const transcriptResponse = await page.request.get(`${baseURL}${expectedBase}.txt`);
+      const transcriptParagraphs = (await transcriptResponse.text()).trim().split(/\r?\n\s*\r?\n/u).slice(1);
+      assert.deepEqual(
+        cues.map(({ text }) => text),
+        transcriptParagraphs.map((paragraph) => paragraph.trim()),
+        `${id} caption cues match the linked transcript`,
+      );
+    }
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
 
 for (const width of [390, 1280]) {
   test(`each tool that runs in the browser shows its walkthrough on its Tools row at ${width}px`, async () => {

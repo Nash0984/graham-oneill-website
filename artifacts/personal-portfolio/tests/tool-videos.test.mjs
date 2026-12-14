@@ -5,11 +5,32 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { PARTNER_CHANGE_REPORTING_VIDEOS } from '../src/data/partner-change-reporting-videos.ts';
 import { TOOL_VIDEOS } from '../src/data/tool-videos.ts';
 import { buildVtt, vttTime } from '../scripts/record-tool-videos/recording.mjs';
 import { TARGET_SECONDS, VIDEOS } from '../scripts/record-tool-videos/record-tool-videos.mjs';
 
 const videoDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public/videos');
+const partnerChangeReportingVideoDir = path.join(videoDir, 'partner-change-reporting');
+
+test('every Partner Change Reporting walkthrough has its MP4, poster, captions and transcript', () => {
+  const ids = PARTNER_CHANGE_REPORTING_VIDEOS.map(({ id }) => id);
+  assert.deepEqual(ids, ['01-review-a-report', '02-your-consent', '03-run-the-service']);
+  assert.equal(new Set(ids).size, ids.length, 'walkthrough ids are unique');
+
+  for (const { id } of PARTNER_CHANGE_REPORTING_VIDEOS) {
+    const mp4 = readFileSync(path.join(partnerChangeReportingVideoDir, `${id}.mp4`));
+    const poster = readFileSync(path.join(partnerChangeReportingVideoDir, `${id}.jpg`));
+    const captions = readFileSync(path.join(partnerChangeReportingVideoDir, `${id}.vtt`), 'utf8');
+    const transcript = readFileSync(path.join(partnerChangeReportingVideoDir, `${id}.txt`), 'utf8');
+
+    assert.equal(mp4.toString('ascii', 4, 8), 'ftyp', `${id}.mp4 has an ISO BMFF file-type header`);
+    assert.deepEqual([...poster.subarray(0, 3)], [0xff, 0xd8, 0xff], `${id}.jpg has a JPEG start marker`);
+    assert.deepEqual([...poster.subarray(-2)], [0xff, 0xd9], `${id}.jpg has a JPEG end marker`);
+    assert.match(captions, /^WEBVTT(?:\r?\n\r?\n)/u, `${id}.vtt starts with a WebVTT header`);
+    assert.ok(transcript.trim().length > 0, `${id}.txt has transcript content`);
+  }
+});
 
 /** The MP4's length in seconds, read from its movie header box (mvhd), so no ffprobe is needed. */
 function mp4Seconds(file) {

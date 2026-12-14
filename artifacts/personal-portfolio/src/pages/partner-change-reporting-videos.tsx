@@ -1,10 +1,6 @@
-const ROOT = `${import.meta.env.BASE_URL}videos/partner-change-reporting/`;
+import { PARTNER_CHANGE_REPORTING_VIDEOS } from '@/data/partner-change-reporting-videos';
 
-const WALKTHROUGHS = [
-  ['01-review-a-report', 'Caseworker: review a report and give a code'],
-  ['02-your-consent', 'Person: choose who can send your information'],
-  ['03-run-the-service', 'Administrator: partners, keys, accounts and the audit log'],
-] as const;
+const ROOT = `${import.meta.env.BASE_URL}videos/partner-change-reporting/`;
 
 function Recording({ id, title, first = false }: { id: string; title: string; first?: boolean }) {
   const caption = `pcr-video-${id}`;
@@ -34,20 +30,20 @@ function Recording({ id, title, first = false }: { id: string; title: string; fi
 }
 
 export function PartnerChangeReportingVideos() {
-  const [first, ...rest] = WALKTHROUGHS;
+  const [first, ...rest] = PARTNER_CHANGE_REPORTING_VIDEOS;
   return (
     <section aria-label="Partner change reporting video walkthroughs">
-      <Recording id={first[0]} title={first[1]} first />
+      <Recording {...first} first />
       <p>
         Recorded on a test copy of the service, loaded with practice records. The first two follow one report: a caseworker
         approves it and gives the person a code, and the person then decides who may send their information.
       </p>
       <details className="tools-tip">
         <summary>Watch the person and the administrator</summary>
-        {rest.map(([id, title]) => (
-          <details className="tools-video" key={id}>
-            <summary>{title}</summary>
-            <Recording id={id} title={title} />
+        {rest.map((video) => (
+          <details className="tools-video" key={video.id}>
+            <summary>{video.title}</summary>
+            <Recording {...video} />
           </details>
         ))}
       </details>
