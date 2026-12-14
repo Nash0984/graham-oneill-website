@@ -192,6 +192,14 @@ test("the full runtime CLI reports version-file drift and confirms aligned files
   assert.equal(mismatch.stdout, "");
 
   fs.writeFileSync(path.join(fixture, ".nvmrc"), `${major}\n`);
+  const unsupportedActiveRuntime = runFullCheck(`${major + 1}.0.0`);
+  assert.equal(unsupportedActiveRuntime.status, 1, unsupportedActiveRuntime.stderr);
+  assert.match(
+    unsupportedActiveRuntime.stderr,
+    new RegExp(`Unsupported Node\\.js runtime "${major + 1}\\.0\\.0"`, "u"),
+  );
+  assert.equal(unsupportedActiveRuntime.stdout, "");
+
   const aligned = runFullCheck(`${major}.0.0`);
   assert.equal(aligned.status, 0, aligned.stderr);
   assert.equal(aligned.stderr, "");
