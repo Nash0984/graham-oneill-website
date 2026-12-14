@@ -24,3 +24,4 @@
 - [Strict Mode modal focus](react-strictmode-modal-focus.md) — avoid closing a focus-trapped modal from deactivation; React Strict Mode cleanup can trigger it during development.
 - [SPA metadata ownership](spa-metadata-ownership.md) — test static fallback metadata separately from rendered route metadata; both can appear in the same live head.
 - [Fragment navigation timing](fragment-navigation-timing.md) — reduced motion does not prevent font-swap layout shifts; test delayed fonts and never override subsequent visitor scrolling.
+- [Screener rules-engine intent](screener-rules-engine-intent.md) — trace intended rule sources separately from the rules currently loaded by the screener.
