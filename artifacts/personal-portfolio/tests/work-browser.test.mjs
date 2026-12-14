@@ -606,6 +606,24 @@ test('Partner Change Reporting videos play and posters, captions and transcripts
       const expectedBase = `/videos/partner-change-reporting/${id}`;
       assert.equal(await video.getAttribute('aria-label'), title, `${id} keeps its accessible title`);
       assert.equal(new URL(await video.getAttribute('poster'), baseURL).pathname, `${expectedBase}.jpg`, `${id} uses its poster`);
+      assert.equal(await video.isVisible(), true, `${id} video is visible with its poster`);
+      const decodedPoster = await video.evaluate(async (element) => {
+        const image = new Image();
+        image.src = element.poster;
+        await image.decode();
+        return { src: image.src, width: image.naturalWidth, height: image.naturalHeight };
+      });
+      assert.equal(decodedPoster.src, new URL(`${expectedBase}.jpg`, baseURL).href, `${id} decodes the poster attached to its video`);
+      assert.deepEqual(
+        { width: decodedPoster.width, height: decodedPoster.height },
+        { width: 2560, height: 1440 },
+        `${id} poster decodes at the expected 2560×1440 landscape dimensions`,
+      );
+      assert.deepEqual(
+        await video.evaluate((element) => ({ paused: element.paused, currentTime: element.currentTime })),
+        { paused: true, currentTime: 0 },
+        `${id} poster is verified before playback`,
+      );
 
       const source = video.locator('source');
       const track = video.locator('track');
