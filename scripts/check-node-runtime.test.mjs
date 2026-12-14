@@ -167,6 +167,40 @@ test("the preflight CLI is silent on success and exits before the next command o
   }
 });
 
+test("the full runtime CLI reports version-file drift and confirms aligned files", (t) => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
+  const major = readDeclaredMajor(rootDir);
+  const fixture = makeFixture(t, {
+    engine: manifest.engines.node,
+    versions: { ".nvmrc": String(major + 1) },
+  });
+  const scriptsDirectory = path.join(fixture, "scripts");
+  fs.mkdirSync(scriptsDirectory);
+  fs.copyFileSync(
+    path.join(rootDir, "scripts/check-node-runtime.mjs"),
+    path.join(scriptsDirectory, "check-node-runtime.mjs"),
+  );
+
+  const runFullCheck = (activeVersion) => spawnSync(process.execPath, [
+    ...versionArgs(activeVersion),
+    "scripts/check-node-runtime.mjs",
+  ], { cwd: fixture, encoding: "utf8" });
+
+  const mismatch = runFullCheck(`${major}.0.0`);
+  assert.equal(mismatch.status, 1, mismatch.stderr);
+  assert.match(mismatch.stderr, new RegExp(`\\.nvmrc must specify Node ${major};`, "u"));
+  assert.equal(mismatch.stdout, "");
+
+  fs.writeFileSync(path.join(fixture, ".nvmrc"), `${major}\n`);
+  const aligned = runFullCheck(`${major}.0.0`);
+  assert.equal(aligned.status, 0, aligned.stderr);
+  assert.equal(aligned.stderr, "");
+  assert.match(
+    aligned.stdout,
+    /Node runtime configuration is aligned with package\.json engines\.node\./u,
+  );
+});
+
 test("every CI, development, test, build, lint, typecheck, codegen, and root standalone command starts with the preflight", () => {
   for (const manifest of manifests) {
     const { scripts } = JSON.parse(fs.readFileSync(path.join(rootDir, manifest), "utf8"));
