@@ -154,7 +154,7 @@ test("the preflight CLI is silent on success and exits before the next command o
   }
 });
 
-test("every development, test, build, lint, typecheck, and codegen command starts with the preflight", () => {
+test("every CI, development, test, build, lint, typecheck, codegen, and root standalone command starts with the preflight", () => {
   for (const manifest of manifests) {
     const { scripts } = JSON.parse(fs.readFileSync(path.join(rootDir, manifest), "utf8"));
     const relativeGuard = path.posix.relative(
@@ -162,7 +162,15 @@ test("every development, test, build, lint, typecheck, and codegen command start
     );
     const guard = relativeGuard.includes("/") ? relativeGuard : `./${relativeGuard}`;
     for (const [name, command] of Object.entries(scripts)) {
-      if (!/^(?:dev|test|build|lint|typecheck)(?::|$)|^(?:ci|coverage|codegen)$/u.test(name)) continue;
+      if (manifest === "package.json") {
+        if (name === "preinstall") continue;
+        if (name === "check:node-runtime") {
+          assert.equal(command, `node ${guard}`);
+          continue;
+        }
+      } else if (!/^(?:dev|test|build|lint|typecheck|ci)(?::|$)|^(?:coverage|codegen)$/u.test(name)) {
+        continue;
+      }
       assert.ok(
         command.startsWith(`node ${guard} --preflight && `),
         `${manifest} script "${name}" must stop before running tools on an unsupported Node version`,
@@ -180,6 +188,13 @@ test("pnpm root and filtered commands reject an unsupported active Node before s
     ["run", "dev"],
     ["test"],
     ["run", "build"],
+    ["run", "ci:cloudflare"],
+    ["run", "check:licenses"],
+    ["run", "check:agent-memory"],
+    ["run", "check:dependencies"],
+    ["run", "licenses:report"],
+    ["run", "rules:fetch"],
+    ["run", "claims:check-links"],
     ["--filter", "@workspace/personal-portfolio", "test"],
     ...checkCommands.map(({ args }) => args),
   ];
