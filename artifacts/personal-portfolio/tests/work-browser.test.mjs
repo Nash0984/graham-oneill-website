@@ -590,7 +590,7 @@ for (const width of [390, 1280]) {
   });
 }
 
-test('Partner Change Reporting videos, posters, captions and transcripts load on Tools', async () => {
+test('Partner Change Reporting videos play and posters, captions and transcripts load on Tools', async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -634,6 +634,49 @@ test('Partner Change Reporting videos, posters, captions and transcripts load on
         return media?.readyState >= 1;
       }, id, { timeout: 10_000 });
       assert.ok(await video.evaluate((element) => Number.isFinite(element.duration) && element.duration > 0), `${id} has readable MP4 metadata`);
+
+      try {
+        await video.evaluate(async (element) => {
+          element.muted = true;
+          await new Promise((resolvePlayback, rejectPlayback) => {
+            let settled = false;
+            const timeout = setTimeout(() => {
+              finish(new Error(`Playback did not advance beyond the opening frame (currentTime: ${element.currentTime})`));
+            }, 10_000);
+            const cleanup = () => {
+              clearTimeout(timeout);
+              element.removeEventListener('error', onError);
+            };
+            const finish = (error) => {
+              if (settled) return;
+              settled = true;
+              cleanup();
+              if (error) rejectPlayback(error);
+              else resolvePlayback();
+            };
+            const onError = () => {
+              const mediaError = element.error;
+              finish(new Error(
+                mediaError
+                  ? `Media error ${mediaError.code}: ${mediaError.message || 'no additional details'}`
+                  : 'The browser reported a media error',
+              ));
+            };
+            const waitForAdvancedFrame = (_now, frame) => {
+              if (frame.mediaTime > 0) finish();
+              else element.requestVideoFrameCallback(waitForAdvancedFrame);
+            };
+
+            element.addEventListener('error', onError, { once: true });
+            element.requestVideoFrameCallback(waitForAdvancedFrame);
+            element.play().catch(finish);
+          });
+        });
+      } catch (error) {
+        throw new Error(`${id} failed to decode and advance during playback: ${error.message}`, { cause: error });
+      } finally {
+        await video.evaluate((element) => element.pause());
+      }
 
       await track.evaluate((element) => { element.track.mode = 'hidden'; });
       await page.waitForFunction((id) => {
