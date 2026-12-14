@@ -324,6 +324,52 @@ test("the full runtime CLI reports missing and invalid package manifests", (t) =
   }
 });
 
+test("the root pnpm runtime command rejects an invalid .nvmrc", (t) => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
+  const major = readDeclaredMajor(rootDir);
+  const fixture = makeFixture(t, {
+    engine: manifest.engines.node,
+    versions: { ".nvmrc": "not-a-version" },
+  });
+  const fixtureManifest = JSON.parse(
+    fs.readFileSync(path.join(fixture, "package.json"), "utf8"),
+  );
+  fixtureManifest.packageManager = manifest.packageManager;
+  fixtureManifest.scripts = {
+    "check:node-runtime": manifest.scripts["check:node-runtime"],
+  };
+  fs.writeFileSync(
+    path.join(fixture, "package.json"),
+    JSON.stringify(fixtureManifest),
+  );
+  fs.mkdirSync(path.join(fixture, "scripts"));
+  fs.copyFileSync(
+    path.join(rootDir, "scripts/check-node-runtime.mjs"),
+    path.join(fixture, "scripts/check-node-runtime.mjs"),
+  );
+
+  const preloader = path.join(fixture, "version.mjs");
+  fs.writeFileSync(
+    preloader,
+    `Object.defineProperty(process.versions, "node", { value: ${JSON.stringify(`${major}.0.0`)} });`,
+  );
+  const result = spawnSync("pnpm", ["run", "check:node-runtime"], {
+    cwd: fixture,
+    encoding: "utf8",
+    timeout: 15_000,
+    env: { ...process.env, NODE_OPTIONS: `--import=${preloader}` },
+  });
+
+  assert.ifError(result.error);
+  assert.equal(result.signal, null);
+  assert.equal(result.status, 1, `${result.stdout}\n${result.stderr}`);
+  assert.match(result.stdout, /> node scripts\/check-node-runtime\.mjs/u);
+  assert.match(
+    result.stderr,
+    new RegExp(`\\.nvmrc must specify Node ${major}; found "not-a-version"`, "u"),
+  );
+});
+
 test("every CI, development, test, build, lint, typecheck, codegen, and root standalone command starts with the preflight", () => {
   for (const manifest of manifests) {
     const { scripts } = JSON.parse(fs.readFileSync(path.join(rootDir, manifest), "utf8"));
