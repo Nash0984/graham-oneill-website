@@ -287,6 +287,12 @@ test("the full runtime CLI reports missing and invalid package manifests", (t) =
       removeManifest: false,
       diagnostic: /package\.json engines\.node must allow one full Node major/u,
     },
+    {
+      name: "malformed package.json JSON",
+      engine: manifest.engines.node,
+      malformedManifest: true,
+      diagnostic: /Could not read package\.json/u,
+    },
   ];
 
   for (const scenario of cases) {
@@ -303,6 +309,9 @@ test("the full runtime CLI reports missing and invalid package manifests", (t) =
 
     if (scenario.removeManifest) {
       fs.rmSync(path.join(fixture, "package.json"));
+    }
+    if (scenario.malformedManifest) {
+      fs.writeFileSync(path.join(fixture, "package.json"), "{");
     }
 
     const result = spawnSync(process.execPath, [
