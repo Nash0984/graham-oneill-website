@@ -38,6 +38,19 @@ function versionArgs(version) {
   return ["--import", `data:text/javascript,${encodeURIComponent(source)}`];
 }
 
+function readDeclaredMajor(workspaceRoot) {
+  const { engines } = JSON.parse(
+    fs.readFileSync(path.join(workspaceRoot, "package.json"), "utf8"),
+  );
+  const range = typeof engines?.node === "string" ? engines.node.trim() : "";
+  const match = /^>=(\d+)(?:\.0\.0)?\s+<(\d+)(?:\.0\.0)?$/u.exec(range);
+  assert.ok(
+    match && Number(match[2]) === Number(match[1]) + 1,
+    `Expected package.json engines.node to declare a single major range, found ${JSON.stringify(engines?.node)}`,
+  );
+  return Number(match[1]);
+}
+
 function makeFixture(t, { engine = ">=24 <25", versions = {} } = {}) {
   const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), "node-runtime-check-"));
   t.after(() => fs.rmSync(rootDir, { recursive: true, force: true }));
@@ -180,10 +193,12 @@ test("every CI, development, test, build, lint, typecheck, codegen, and root sta
 });
 
 test("pnpm root and filtered commands reject an unsupported active Node before starting work", (t) => {
+  const expectedMajor = readDeclaredMajor(rootDir);
+  const unsupportedVersion = `${expectedMajor - 1}.0.0`;
   const fixture = makeFixture(t);
   const preloader = path.join(fixture, "version.mjs");
   fs.writeFileSync(preloader,
-    'Object.defineProperty(process.versions, "node", { value: "22.22.0" });');
+    `Object.defineProperty(process.versions, "node", { value: ${JSON.stringify(unsupportedVersion)} });`);
   const commands = [
     ["run", "dev"],
     ["test"],
@@ -207,8 +222,11 @@ test("pnpm root and filtered commands reject an unsupported active Node before s
     });
     assert.ifError(result.error);
     assert.notEqual(result.status, 0, `pnpm ${args.join(" ")} must fail`);
-    assert.match(result.stderr, /Unsupported Node.js runtime "22.22.0"/u);
-    assert.match(result.stderr, /requires Node 26/u);
+    assert.ok(
+      result.stderr.includes(`Unsupported Node.js runtime "${unsupportedVersion}"`),
+      result.stderr,
+    );
+    assert.match(result.stderr, new RegExp(`requires Node ${expectedMajor}\\b`, "u"));
   }
 });
 
@@ -280,7 +298,7 @@ test("lint, typecheck, and codegen invoke tools only on supported Node versions"
   // Use the actual manifest commands in an isolated workspace. Tool stand-ins
   // prove reachability without regenerating API files or compiling the repo.
   const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
-  const major = Number(fs.readFileSync(path.join(rootDir, ".nvmrc"), "utf8").trim());
+  const major = readDeclaredMajor(rootDir);
   const fixture = makeFixture(t, { engine: manifest.engines.node });
   for (const relativePath of manifests) {
     const destination = path.join(fixture, relativePath);
