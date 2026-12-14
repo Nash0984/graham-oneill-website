@@ -2,8 +2,8 @@
   "note": "Written by pnpm run videos:record. recordedFrom is the commit the video was recorded from.",
   "videos": {
     "tax-credits-and-benefits-screening": {
-      "recordedFrom": "b68c7ceadc399dc547d27c9904cd8c649fccdd4e",
-      "recordedOn": "2026-12-12",
+      "recordedFrom": "65219fc8ac29736d26166c85f9c4333b08801d63",
+      "recordedOn": "2026-12-13",
       "files": {
         "artifacts/personal-portfolio/scripts/record-tool-videos/recording.mjs": "9cfa106f3088cf7bee9dabd366ad8402a5a3b1c07463b3416e26f8241ce0c606",
         "artifacts/personal-portfolio/scripts/record-tool-videos/tax-credits-and-benefits-screening.mjs": "951f524b1c486f0218cc46c643e422254f721aca782e20d34af68f5bfdb7a364",
@@ -26,9 +26,9 @@
         "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening-state-eitc.tsx": "bef6d99db59f6be8cf3371698b8a0be3efd8ed0edc07122919e22ce609cb6ce0",
         "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening-wic-and-liheap.tsx": "19458f8953491ca0693d88fec096403c74fb5b7ce4b4e7548b7b151297568618",
         "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening.css": "b60b6abfd59ff38c61f75bcf8a790a55a5318337d21f70713786e3a08dd1bddc",
-        "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening.tsx": "372897437d27d351dbe45b6aba4bed5d61e724f1ef3a167a0e17a280aa118e2e",
+        "artifacts/personal-portfolio/src/pages/tax-credits-and-benefits-screening.tsx": "fe35bac3a75dc05cfb1a4dfece4a528fcb8a13046be2ca9ece4ea65a7671c6be",
         "artifacts/personal-portfolio/src/pages/tools.css": "28673eb8e3f2e0b64e2eb547166f89be9bb2acb5587a9c62f86520b48bbcb520",
-        "artifacts/personal-portfolio/src/pages/tools.tsx": "939e9deac546af24ce29531a9ce95111649ab8af4d9fa3660f73e5545ef0e624",
+        "artifacts/personal-portfolio/src/pages/tools.tsx": "27485611c4b97052e35fdb0ecf7cfe284f83e4a757e6f81fda16baed4d209f7f",
         "artifacts/personal-portfolio/src/tools/benefit-and-tax-rules/medicaid-and-chip-rules.json": "616536d432716fef39a1ab85521b98cb0dbb708870cbfffe5092e11d09badb07",
         "artifacts/personal-portfolio/src/tools/benefit-and-tax-rules/release.json": "ac5332020619f90785581b6b53f1fac6853297c11e90d41ac24354cb452362b0",
         "artifacts/personal-portfolio/src/tools/benefit-and-tax-rules/rule-book.d.ts": "53f9bef2eeede8bacac9b76f2b5fabc6cdcdd33f28ee90edf85548e835887aca",
@@ -196,7 +196,7 @@
         "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/citations.d.ts": "388c8dc4c4fb9c4e13b1358e16901bc50a9e3d394467b169f1af8e63ab3d3bf1",
         "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/citations.js": "1c2004c6c005377b18aaea9a453507fed149df91e481966597438c83a81ac1e4",
         "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/cross-enrollment.d.ts": "232029b2b1240d6bcbae5cd90c0bab7daae22d3f0bdf0496a2fa73a953102f32",
-        "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/cross-enrollment.js": "57e1dd5a83fecc57a9566ae1820bec2289f10ab9225c013a810989fcccc17301",
+        "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/cross-enrollment.js": "699b874ae9189d7e3ade553accb3e66b1faf219b79ccee2baae84af52020a2eb",
         "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/expected-results.json": "7dd0d15ea83ff99fdb9dad55ada4b3f00cf733c329b39faac02e768c767e9ce7",
         "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/federal-tax-rules-2026.json": "5b4f508538c02c2c7b3380b4c1a24ecf262800d62e54e9a64797802be469c29d",
         "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/household.d.ts": "d04bbcca8b75a60eef829b46f4d79b04cccd6f020a417b6f0a3c3aabaf16ffac",
@@ -228,8 +228,8 @@
       }
     },
     "benefits-by-immigration-status": {
-      "recordedFrom": "1f52cede4ee2a92bc7d9974f81805e9af1c4e562",
-      "recordedOn": "2026-12-12",
+      "recordedFrom": "65219fc8ac29736d26166c85f9c4333b08801d63",
+      "recordedOn": "2026-12-13",
       "files": {
         "artifacts/personal-portfolio/scripts/record-tool-videos/benefits-by-immigration-status.mjs": "883a427059241f78f52bbe1f074dc3f5e8c7b2b7b4ba5f7ccc8e555ae789ad83",
         "artifacts/personal-portfolio/scripts/record-tool-videos/recording.mjs": "9cfa106f3088cf7bee9dabd366ad8402a5a3b1c07463b3416e26f8241ce0c606",
@@ -242,7 +242,7 @@
         "artifacts/personal-portfolio/src/pages/benefits-by-immigration-status.css": "ad4502101f964de12b80acb6aca2b974d0c4505e2636e038d2f256558a5ba3fc",
         "artifacts/personal-portfolio/src/pages/benefits-by-immigration-status.tsx": "e10fff273a965b7565f06ddad971bea3b673fa5328169848b225394dbafc7fd8",
         "artifacts/personal-portfolio/src/pages/tools.css": "28673eb8e3f2e0b64e2eb547166f89be9bb2acb5587a9c62f86520b48bbcb520",
-        "artifacts/personal-portfolio/src/pages/tools.tsx": "3e5d8c7f907f4fde9d806ccce730fb2d33d1e309aec2a4608e347972eacd11d5",
+        "artifacts/personal-portfolio/src/pages/tools.tsx": "27485611c4b97052e35fdb0ecf7cfe284f83e4a757e6f81fda16baed4d209f7f",
         "artifacts/personal-portfolio/src/tools/benefits-by-immigration-status/crosswalk.json": "c85c1b2e5e87af729466f8adf983a8b7bb02eb3533abe3a764a8e79aad927d37",
         "artifacts/personal-portfolio/src/tools/benefits-by-immigration-status/jurisdiction-rules.json": "c83de085f1229b651acdde25f87c726e980549d863bffd425b76235c7287684b",
         "artifacts/personal-portfolio/src/tools/benefits-by-immigration-status/sample-documents.jpg": "800addf9593aba90e470215d16f03c4847b273d83e7bd46e45ecb655edaa4aa6",
@@ -252,8 +252,8 @@
       }
     },
     "medical-exemption-form-checker": {
-      "recordedFrom": "1f52cede4ee2a92bc7d9974f81805e9af1c4e562",
-      "recordedOn": "2026-12-12",
+      "recordedFrom": "65219fc8ac29736d26166c85f9c4333b08801d63",
+      "recordedOn": "2026-12-13",
       "files": {
         "artifacts/personal-portfolio/scripts/record-tool-videos/medical-exemption-form-checker.mjs": "44db91022f08cab36990093afbecb8965f8ec689ecde81449ab4823420b6b74b",
         "artifacts/personal-portfolio/scripts/record-tool-videos/recording.mjs": "9cfa106f3088cf7bee9dabd366ad8402a5a3b1c07463b3416e26f8241ce0c606",
@@ -265,11 +265,11 @@
         "artifacts/personal-portfolio/src/main.tsx": "e7e03b61f962dc1787ea029d4941424475455366b5a4f079c8fcb4f5df4d076c",
         "artifacts/personal-portfolio/src/pages/medical-exemption-form-checker-read-form.tsx": "a9ab7811476782586357cf6dd655580505e1ff43101b86611bf98682410f393c",
         "artifacts/personal-portfolio/src/pages/medical-exemption-form-checker.css": "38f69fde2f36cb3888176cb325545f034d52c209ba3b5609e590c4270d239e48",
-        "artifacts/personal-portfolio/src/pages/medical-exemption-form-checker.tsx": "d150a2bfe7897e5c3f9ef633995466f11c5fe80105dd02ea55ce4fde61cbeb85",
+        "artifacts/personal-portfolio/src/pages/medical-exemption-form-checker.tsx": "636d61fb7a9bbcbf59b9189be379b71a8c1a4275df7809ff9d8f5177109cf6a1",
         "artifacts/personal-portfolio/src/pages/tools.css": "28673eb8e3f2e0b64e2eb547166f89be9bb2acb5587a9c62f86520b48bbcb520",
-        "artifacts/personal-portfolio/src/pages/tools.tsx": "3e5d8c7f907f4fde9d806ccce730fb2d33d1e309aec2a4608e347972eacd11d5",
+        "artifacts/personal-portfolio/src/pages/tools.tsx": "27485611c4b97052e35fdb0ecf7cfe284f83e4a757e6f81fda16baed4d209f7f",
         "artifacts/personal-portfolio/src/tools/medical-exemption-form-checker/form-checker.ts": "b8475a7d37b059ed4c8c2965987ec1f5665d40a78da44aea2726c33502c2c5b4",
-        "artifacts/personal-portfolio/src/tools/medical-exemption-form-checker/form-checks.json": "6a6aa55adb16372e175f078c6a00bf4aee8f0962d8047f18a9e1944dd6dd1f8c",
+        "artifacts/personal-portfolio/src/tools/medical-exemption-form-checker/form-checks.json": "6b5c0ddea88e106093aee6b48eab115d619228abd61f05a3aa924c715c974161",
         "artifacts/personal-portfolio/src/tools/medical-exemption-form-checker/form-reader-files.ts": "2c317a1fd79e69b9c4663fce0d0abc6b0f97f30287e86b36bee6aa5732fad298",
         "artifacts/personal-portfolio/src/tools/medical-exemption-form-checker/form-reading-terms.json": "d73a4222ec127ed644b53bdc7361f12b493f65c2144f790bd362aa257e0ebaf5",
         "artifacts/personal-portfolio/src/tools/medical-exemption-form-checker/form-reading.ts": "6cab8bf052e401ba78c2dd7bf2c94a396e85a78478b9675fc93dfb8dba1a3902",
@@ -279,8 +279,8 @@
       }
     },
     "plain-language-public-benefits-glossary": {
-      "recordedFrom": "1f52cede4ee2a92bc7d9974f81805e9af1c4e562",
-      "recordedOn": "2026-12-12",
+      "recordedFrom": "65219fc8ac29736d26166c85f9c4333b08801d63",
+      "recordedOn": "2026-12-13",
       "files": {
         "artifacts/personal-portfolio/scripts/record-tool-videos/plain-language-public-benefits-glossary.mjs": "745a70ada29220600455fe60afc74af535861142e7483807177c5704bf9bee8f",
         "artifacts/personal-portfolio/scripts/record-tool-videos/recording.mjs": "9cfa106f3088cf7bee9dabd366ad8402a5a3b1c07463b3416e26f8241ce0c606",
@@ -295,7 +295,7 @@
         "artifacts/personal-portfolio/src/pages/plain-language-public-benefits-glossary.css": "20bab3485f4257bc294c4f451aa790fc9e9058f1b35cd785ca6349c750ee142d",
         "artifacts/personal-portfolio/src/pages/plain-language-public-benefits-glossary.tsx": "4aa31323c855c504b7b3554747eb1e39144aa1e4ad423efe171505f5663ba8ef",
         "artifacts/personal-portfolio/src/pages/tools.css": "28673eb8e3f2e0b64e2eb547166f89be9bb2acb5587a9c62f86520b48bbcb520",
-        "artifacts/personal-portfolio/src/pages/tools.tsx": "3e5d8c7f907f4fde9d806ccce730fb2d33d1e309aec2a4608e347972eacd11d5",
+        "artifacts/personal-portfolio/src/pages/tools.tsx": "27485611c4b97052e35fdb0ecf7cfe284f83e4a757e6f81fda16baed4d209f7f",
         "artifacts/personal-portfolio/src/tools/plain-language-public-benefits-glossary/glossary.ts": "5ee9e63d9338d02bb4fc7fa7f643aeaf92735597e2196a2be0f6da6a18c52481",
         "artifacts/personal-portfolio/src/tools/plain-language-public-benefits-glossary/lint_engine.js": "ab8d5f258dc23c4bcde577f1445ab2b1177da2a075df02fff9f556724be14965",
         "artifacts/personal-portfolio/src/tools/plain-language-public-benefits-glossary/schema-extensions/organization-functions.json": "0961092dc741fdc76ca9f2a2e8c02e5f11357101d9d5de23baa5bdb976ff7655",
@@ -313,19 +313,19 @@
       }
     },
     "tax-and-benefits-policy-navigator": {
-      "recordedFrom": "49e04ff0f630b5160b68494858f57cb2563f29c9",
-      "recordedOn": "2026-12-12",
+      "recordedFrom": "65219fc8ac29736d26166c85f9c4333b08801d63",
+      "recordedOn": "2026-12-13",
       "files": {
         "artifacts/personal-portfolio/scripts/record-tool-videos/recording.mjs": "9cfa106f3088cf7bee9dabd366ad8402a5a3b1c07463b3416e26f8241ce0c606",
-        "artifacts/personal-portfolio/scripts/record-tool-videos/tax-and-benefits-policy-navigator.mjs": "838342c1a8fa40acff3bb43a8056d96ed28bdf4fa22265452d269cbb850612c4",
+        "artifacts/personal-portfolio/scripts/record-tool-videos/tax-and-benefits-policy-navigator.mjs": "634aca90a90d6734382afd5b722517a8bdb0dea3709f3a47d0e482e2184255ec",
         "artifacts/personal-portfolio/src/App.tsx": "dcba28d2c8c51c875c106d809679802863a2b30abf5778e7e1dac14f028d75ba",
         "artifacts/personal-portfolio/src/components/layout.tsx": "f86fbf22dc866ae5c2d98029f96920ca1a4dc7fe3ae5c425369d582bcedcd728",
         "artifacts/personal-portfolio/src/components/motion.tsx": "b877bbcbb6c0a141a76789333132c954bc7f4023136472c16b1f6714585749b6",
-        "artifacts/personal-portfolio/src/components/tool-parts.tsx": "8f5aa0768fac20405d21786040c0fa738d293b290214b7586eea7713ec98ad60",
-        "artifacts/personal-portfolio/src/index.css": "c3861adb21ff1904a81d879c6be58d0baf003c6c4fff66713f82e4b5fec7e461",
+        "artifacts/personal-portfolio/src/components/tool-parts.tsx": "84ec8cb5b06b9540514f39c51c1b1a60568c9c0c6ae376a2aa50351bc9470bb4",
+        "artifacts/personal-portfolio/src/index.css": "c3ace4daa70c571debea38a0c456073595ed483fdd94a1bf626b6ae230831f33",
         "artifacts/personal-portfolio/src/main.tsx": "e7e03b61f962dc1787ea029d4941424475455366b5a4f079c8fcb4f5df4d076c",
         "artifacts/personal-portfolio/src/pages/tools.css": "28673eb8e3f2e0b64e2eb547166f89be9bb2acb5587a9c62f86520b48bbcb520",
-        "artifacts/personal-portfolio/src/pages/tools.tsx": "17d0815ab976bcbb5bb5cde985911723e98ef76658e3bb9590f1489f20fbe558"
+        "artifacts/personal-portfolio/src/pages/tools.tsx": "27485611c4b97052e35fdb0ecf7cfe284f83e4a757e6f81fda16baed4d209f7f"
       }
     }
   }
