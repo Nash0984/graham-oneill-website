@@ -1,8 +1,5 @@
 A reviewer reads the policy behind a rule
 
-A quality control reviewer signs in
-A password first, then a passkey.
-
 A reviewer needs the wording of a rule
 Ask about policy, or open the policy reader.
 

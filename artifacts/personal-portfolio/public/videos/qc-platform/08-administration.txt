@@ -1,8 +1,5 @@
 A new system administrator's first day
 
-A new system administrator signs in for the first time
-Sign in with a password, then register a passkey for next time.
-
 Set the choices before go-live
 Each agency decides how its own review works.
 

@@ -1,8 +1,5 @@
 A director checks that reviews are accurate
 
-A quality control director signs in
-A password first, then a passkey.
-
 Which cases are likely to have an error?
 They are listed before quality control reviews them.
 

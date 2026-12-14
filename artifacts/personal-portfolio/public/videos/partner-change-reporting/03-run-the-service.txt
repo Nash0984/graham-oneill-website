@@ -1,14 +1,14 @@
 Run the service
 
-You are an administrator. Sign in with your own account. You see pages that caseworkers do not.
+Open Partners and keys. Reports count only from approved partners with a data sharing agreement.
 
-Open Partners and keys. Reports count only from partners with a data sharing agreement.
+Enter the name, partner type, and public key. The type limits which reports it may send. Never take a private key.
 
-Enter the organization's name and the public key it sends. Never take a private key.
+Select Add partner. The page confirms it. The new partner is pending, and its reports are refused until you approve it.
 
-Select Add partner. The page confirms it. Reports from this organization are refused until an agreement is on file.
+Select Approve partner, give a reason, and confirm. The page keeps your name, the date and the reason.
 
-To retire a key, select Revoke key, then confirm. A revoked key is refused at once and cannot be added back.
+To retire a key, select Revoke key, give a reason, then confirm. A revoked key is refused at once and cannot be added back.
 
 Open Staff accounts. Give accounts only to people held to the agency's confidentiality rules. Choose a role and the programs they review.
 

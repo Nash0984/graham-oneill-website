@@ -1,8 +1,5 @@
 A director checks connections and AI governance
 
-A quality control director signs in
-A password first, then a passkey.
-
 Which cases get a second look?
 Rules flag sampled cases, beside a random comparison group.
 

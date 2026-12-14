@@ -1,8 +1,5 @@
 A director prepares the monthly report
 
-A quality control director signs in
-A password first, then a passkey.
-
 Start with progress
 See reviews done, cases near deadline and where errors occur.
 

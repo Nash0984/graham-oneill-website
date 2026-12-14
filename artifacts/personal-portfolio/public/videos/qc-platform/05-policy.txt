@@ -1,8 +1,5 @@
 A reviewer checks policy before deciding
 
-A quality control reviewer signs in
-A password first, then a passkey.
-
 Unsure of a rule? Look it up first
 Ask about policy or open the policy reader.
 

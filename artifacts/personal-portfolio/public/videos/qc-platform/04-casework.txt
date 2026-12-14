@@ -1,8 +1,5 @@
 A supervisor runs the casework day
 
-A quality control supervisor signs in
-A password first, then a passkey.
-
 Which reviews need a supervisor today?
 Find a review, check its due date and open the case.
 

@@ -1,8 +1,5 @@
 A supervisor clears a reviewer's case
 
-A quality control supervisor signs in
-A password first, then a passkey. A supervisor clears the cases reviewers send.
-
 Open the supervisory review queue
 A reviewer's case waits here.
 
