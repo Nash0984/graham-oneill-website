@@ -209,6 +209,32 @@ test("the full runtime CLI reports version-file drift and confirms aligned files
   );
 });
 
+test("the full runtime CLI explains an invalid engines.node range", (t) => {
+  const major = readDeclaredMajor(rootDir);
+  const fixture = makeFixture(t, {
+    engine: `>=${major} <${major + 2}`,
+    versions: { ".nvmrc": String(major) },
+  });
+  const scriptsDirectory = path.join(fixture, "scripts");
+  fs.mkdirSync(scriptsDirectory);
+  fs.copyFileSync(
+    path.join(rootDir, "scripts/check-node-runtime.mjs"),
+    path.join(scriptsDirectory, "check-node-runtime.mjs"),
+  );
+
+  const result = spawnSync(process.execPath, [
+    ...versionArgs(`${major}.0.0`),
+    "scripts/check-node-runtime.mjs",
+  ], { cwd: fixture, encoding: "utf8" });
+
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(
+    result.stderr,
+    /package\.json engines\.node must allow one full Node major/u,
+  );
+  assert.equal(result.stdout, "");
+});
+
 test("the full runtime CLI reports missing and malformed .nvmrc files", (t) => {
   const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
   const major = readDeclaredMajor(rootDir);
