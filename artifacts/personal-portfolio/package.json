@@ -29,7 +29,7 @@
     "clsx": "catalog:",
     "lucide-react": "catalog:",
     "pdfjs-dist": "^6.5.438",
-    "playwright": "^1.65.2",
+    "playwright": "^1.66.0",
     "react": "catalog:",
     "react-dom": "catalog:",
     "sass": "^1.109.0",
