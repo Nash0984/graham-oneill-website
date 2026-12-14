@@ -271,6 +271,50 @@ test("the full runtime CLI reports missing and malformed .nvmrc files", (t) => {
   assert.equal(malformed.stdout, "");
 });
 
+test("the full runtime CLI reports missing and invalid package manifests", (t) => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
+  const major = readDeclaredMajor(rootDir);
+  const cases = [
+    {
+      name: "a missing package.json",
+      engine: manifest.engines.node,
+      removeManifest: true,
+      diagnostic: /Could not read package\.json/u,
+    },
+    {
+      name: "an invalid engines.node range",
+      engine: `>=${major} <${major + 2}`,
+      removeManifest: false,
+      diagnostic: /package\.json engines\.node must allow one full Node major/u,
+    },
+  ];
+
+  for (const scenario of cases) {
+    const fixture = makeFixture(t, {
+      engine: scenario.engine,
+      versions: { ".nvmrc": String(major) },
+    });
+    const scriptsDirectory = path.join(fixture, "scripts");
+    fs.mkdirSync(scriptsDirectory);
+    fs.copyFileSync(
+      path.join(rootDir, "scripts/check-node-runtime.mjs"),
+      path.join(scriptsDirectory, "check-node-runtime.mjs"),
+    );
+
+    if (scenario.removeManifest) {
+      fs.rmSync(path.join(fixture, "package.json"));
+    }
+
+    const result = spawnSync(process.execPath, [
+      ...versionArgs(`${major}.0.0`),
+      "scripts/check-node-runtime.mjs",
+    ], { cwd: fixture, encoding: "utf8" });
+    assert.equal(result.status, 1, `${scenario.name}: ${result.stderr}`);
+    assert.match(result.stderr, scenario.diagnostic, scenario.name);
+    assert.equal(result.stdout, "", scenario.name);
+  }
+});
+
 test("every CI, development, test, build, lint, typecheck, codegen, and root standalone command starts with the preflight", () => {
   for (const manifest of manifests) {
     const { scripts } = JSON.parse(fs.readFileSync(path.join(rootDir, manifest), "utf8"));
