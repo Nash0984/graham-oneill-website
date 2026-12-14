@@ -1,53 +1,47 @@
-A clinic gets a medical exemption form for SNAP and Medicaid. Does the patient need it, and does it ask too much?
+A clinic checks a SNAP and Medicaid exemption form. Does the patient need it, and does it ask too much?
 
-The clinic starts on the Tools page.
+Federal SNAP and Medicaid rules.
 
-The checker holds the federal rules for SNAP and Medicaid.
+First: is a form needed?
 
-First: does this patient need a form at all?
+Each exemption links to its rule.
 
-Each way to skip the form links to the rule behind it.
+Next: check the form against both rules.
 
-Next, the clinic checks the form itself against both rules.
+Read a form photo locally; nothing is uploaded.
 
-The clinic has a photo of the form, so the checker can read it.
+Reading the photo in the browser.
 
-The form is read here, in the browser. Nothing is uploaded or sent.
+The checker picked answers for 7 of 8 questions.
 
-The checker reads the photo, line by line.
+Each answer cites its line.
 
-Read 1 page. The checker picked answers for 7 of 8 questions. Check each one against the form.
+Requires a diagnosis.
 
-Each answer shows the line of the form it came from.
+Asks beyond ability to work.
 
-The form wants a diagnosis, and the clinic confirms it.
+Nothing found; clinic picks.
 
-It asks for more than whether the patient can work, such as how much they can lift.
+Requires proof up front.
 
-The checker found nothing here, so the clinic looks and picks.
+Optional records release.
 
-It says to send proof first.
+Medicaid: asks about job tasks.
 
-It has a records release, but doesn't say the person must sign it.
-
-For Medicaid, it asks about job tasks.
-
-It uses no list of conditions.
+No condition list.
 
 7 of 8 parts of this form don't fully match the federal rule.
 
-One line for each program, with the federal minimum for every part of the form.
+Federal minimum for each program.
 
-What the rule says about a diagnosis, with its source.
+Diagnosis rule and source.
 
-The clinic can offer a model form that follows the rules.
+Model form following federal rules.
 
-Or a short letter its provider can sign.
+Or a one-page provider letter.
 
-The provider adds the patient's name.
+Add program, condition, and duration.
 
-Then the program, the condition and how long it will last.
-
-The letter gives the statement each rule asks for, and prints on one page.
+Meets each rule; prints on one page.
 
 7 of 8 parts of this form don't fully match the federal rule. The clinic has a model form and a one-page letter that ask for no more.

@@ -2,11 +2,11 @@
   "note": "Written by pnpm run videos:record. recordedFrom is the commit the video was recorded from.",
   "videos": {
     "tax-credits-and-benefits-screening": {
-      "recordedFrom": "65219fc8ac29736d26166c85f9c4333b08801d63",
-      "recordedOn": "2026-12-13",
+      "recordedFrom": "3dc025cccae62aacdef583e4139c104429b1b33a",
+      "recordedOn": "2026-12-14",
       "files": {
         "artifacts/personal-portfolio/scripts/record-tool-videos/recording.mjs": "9cfa106f3088cf7bee9dabd366ad8402a5a3b1c07463b3416e26f8241ce0c606",
-        "artifacts/personal-portfolio/scripts/record-tool-videos/tax-credits-and-benefits-screening.mjs": "951f524b1c486f0218cc46c643e422254f721aca782e20d34af68f5bfdb7a364",
+        "artifacts/personal-portfolio/scripts/record-tool-videos/tax-credits-and-benefits-screening.mjs": "50ce3e0c79ac2c7dfd3d44045f5f29c44e21f937651c1b26c571335b2e878d22",
         "artifacts/personal-portfolio/src/App.tsx": "dcba28d2c8c51c875c106d809679802863a2b30abf5778e7e1dac14f028d75ba",
         "artifacts/personal-portfolio/src/components/layout.tsx": "f86fbf22dc866ae5c2d98029f96920ca1a4dc7fe3ae5c425369d582bcedcd728",
         "artifacts/personal-portfolio/src/components/motion.tsx": "b877bbcbb6c0a141a76789333132c954bc7f4023136472c16b1f6714585749b6",
@@ -252,10 +252,10 @@
       }
     },
     "medical-exemption-form-checker": {
-      "recordedFrom": "65219fc8ac29736d26166c85f9c4333b08801d63",
-      "recordedOn": "2026-12-13",
+      "recordedFrom": "3dc025cccae62aacdef583e4139c104429b1b33a",
+      "recordedOn": "2026-12-14",
       "files": {
-        "artifacts/personal-portfolio/scripts/record-tool-videos/medical-exemption-form-checker.mjs": "44db91022f08cab36990093afbecb8965f8ec689ecde81449ab4823420b6b74b",
+        "artifacts/personal-portfolio/scripts/record-tool-videos/medical-exemption-form-checker.mjs": "86f730e8fc649d1520eecb1ae67aad470aa3dd9c90911379689be3e82c8e73f9",
         "artifacts/personal-portfolio/scripts/record-tool-videos/recording.mjs": "9cfa106f3088cf7bee9dabd366ad8402a5a3b1c07463b3416e26f8241ce0c606",
         "artifacts/personal-portfolio/src/App.tsx": "dcba28d2c8c51c875c106d809679802863a2b30abf5778e7e1dac14f028d75ba",
         "artifacts/personal-portfolio/src/components/layout.tsx": "f86fbf22dc866ae5c2d98029f96920ca1a4dc7fe3ae5c425369d582bcedcd728",

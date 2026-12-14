@@ -7,7 +7,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { TOOL_VIDEOS } from '../src/data/tool-videos.ts';
 import { buildVtt, vttTime } from '../scripts/record-tool-videos/recording.mjs';
-import { VIDEOS } from '../scripts/record-tool-videos/record-tool-videos.mjs';
+import { TARGET_SECONDS, VIDEOS } from '../scripts/record-tool-videos/record-tool-videos.mjs';
 
 const videoDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public/videos');
 
@@ -40,9 +40,10 @@ test('every tool video on the site has a recording script and its files', () => 
     for (const file of [`${name}.mp4`, `${name}-poster.jpg`, `${name}.vtt`]) {
       assert.ok(existsSync(path.join(videoDir, file)), `${file} is missing from public/videos`);
     }
-    assert.ok(video.seconds > 0 && video.seconds < 180, `${name} runs ${video.seconds} seconds`);
+    assert.ok(video.seconds > 0 && video.seconds <= TARGET_SECONDS, `${name} runs ${video.seconds} seconds`);
     // The page tells people how long the video runs, so the stated seconds must match the recording.
     const actual = mp4Seconds(path.join(videoDir, `${name}.mp4`));
+    assert.ok(actual <= TARGET_SECONDS, `${name} runs ${actual.toFixed(1)} seconds; target is ${TARGET_SECONDS}`);
     assert.ok(Math.abs(video.seconds - actual) <= 1, `${name} says ${video.seconds} seconds; the MP4 runs ${actual.toFixed(1)}`);
     assert.doesNotMatch(video.shows, /Maryland/u);
   }

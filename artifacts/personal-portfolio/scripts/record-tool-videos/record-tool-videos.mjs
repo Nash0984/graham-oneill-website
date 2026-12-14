@@ -52,9 +52,9 @@ async function record(video) {
   const recording = await recorder.finish();
   // Check the length first, so a video that is too long never replaces the committed files.
   if (recording.endSeconds > MAX_SECONDS) throw new Error(`${video.name} runs ${recording.endSeconds.toFixed(0)} seconds, over the ${MAX_SECONDS} second limit. Cut steps or split it into two videos.`);
+  if (recording.endSeconds > TARGET_SECONDS) throw new Error(`${video.name} runs ${recording.endSeconds.toFixed(0)} seconds, over the ${TARGET_SECONDS} second target. Cut steps or split it.`);
   const saved = saveVideo(recording, outDir, video.name);
   console.log(`${video.name}: ${saved.seconds.toFixed(0)} seconds, ${path.relative(process.cwd(), saved.mp4)}`);
-  if (saved.seconds > TARGET_SECONDS) console.warn(`  WARNING: ${video.name} runs ${saved.seconds.toFixed(0)} seconds, over the ${TARGET_SECONDS} second target. Cut steps or split it.`);
   noteRecording(video.name);
 }
 

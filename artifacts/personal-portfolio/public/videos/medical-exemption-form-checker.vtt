@@ -1,109 +1,97 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:07.835
-A clinic gets a medical exemption form for SNAP and Medicaid. Does the patient need it, and does it ask too much?
+00:00:00.000 --> 00:00:07.167
+A clinic checks a SNAP and Medicaid exemption form. Does the patient need it, and does it ask too much?
 
 2
-00:00:08.625 --> 00:00:11.495
-The clinic starts on the Tools page
+00:00:11.323 --> 00:00:14.232
+Federal SNAP and Medicaid rules
 
 3
-00:00:14.960 --> 00:00:19.555
-The checker holds the federal rules for SNAP and Medicaid
+00:00:14.265 --> 00:00:16.502
+First: is a form needed?
 
 4
-00:00:19.587 --> 00:00:23.088
-First: does this patient need a form at all?
+00:00:20.418 --> 00:00:24.944
+Each exemption links to its rule
 
 5
-00:00:28.036 --> 00:00:34.602
-Each way to skip the form links to the rule behind it
+00:00:25.029 --> 00:00:30.581
+Next: check the form against both rules
 
 6
-00:00:34.642 --> 00:00:40.506
-Next, the clinic checks the form itself against both rules
+00:00:30.641 --> 00:00:34.568
+Read a form photo locally; nothing is uploaded
 
 7
-00:00:40.652 --> 00:00:45.838
-The clinic has a photo of the form, so the checker can read it
+00:00:34.591 --> 00:00:37.103
+Reading the photo in the browser
 
 8
-00:00:45.838 --> 00:00:51.438
-The form is read here, in the browser. Nothing is uploaded or sent
+00:00:37.103 --> 00:00:41.366
+The checker picked answers for 7 of 8 questions
 
 9
-00:00:51.463 --> 00:00:54.644
-The checker reads the photo, line by line
+00:00:41.408 --> 00:00:43.595
+Each answer cites its line
 
 10
-00:00:54.644 --> 00:01:01.908
-Read 1 page. The checker picked answers for 7 of 8 questions. Check each one against the form
+00:00:46.046 --> 00:00:48.072
+Requires a diagnosis
 
 11
-00:01:01.958 --> 00:01:06.149
-Each answer shows the line of the form it came from
+00:00:50.475 --> 00:00:52.667
+Asks beyond ability to work
 
 12
-00:01:08.597 --> 00:01:12.451
-The form wants a diagnosis, and the clinic confirms it
+00:00:54.982 --> 00:00:58.497
+Nothing found; clinic picks
 
 13
-00:01:14.690 --> 00:01:20.876
-It asks for more than whether the patient can work, such as how much they can lift
+00:01:00.600 --> 00:01:02.623
+Requires proof up front
 
 14
-00:01:23.155 --> 00:01:27.342
-The checker found nothing here, so the clinic looks and picks
+00:01:04.668 --> 00:01:06.698
+Optional records release
 
 15
-00:01:29.421 --> 00:01:32.362
-It says to send proof first
+00:01:08.922 --> 00:01:11.115
+Medicaid: asks about job tasks
 
 16
-00:01:34.484 --> 00:01:39.342
-It has a records release, but doesn't say the person must sign it
+00:01:13.424 --> 00:01:15.446
+No condition list
 
 17
-00:01:41.561 --> 00:01:44.492
-For Medicaid, it asks about job tasks
-
-18
-00:01:46.780 --> 00:01:49.301
-It uses no list of conditions
-
-19
-00:01:51.548 --> 00:01:56.382
+00:01:17.715 --> 00:01:22.548
 7 of 8 parts of this form don't fully match the federal rule
 
+18
+00:01:23.873 --> 00:01:26.040
+Federal minimum for each program
+
+19
+00:01:28.381 --> 00:01:30.415
+Diagnosis rule and source
+
 20
-00:01:57.753 --> 00:02:03.254
-One line for each program, with the federal minimum for every part of the form
+00:01:32.672 --> 00:01:36.912
+Model form following federal rules
 
 21
-00:02:05.571 --> 00:02:09.442
-What the rule says about a diagnosis, with its source
+00:01:36.955 --> 00:01:40.322
+Or a one-page provider letter
 
 22
-00:02:11.706 --> 00:02:17.914
-The clinic can offer a model form that follows the rules
+00:01:41.789 --> 00:01:45.712
+Add program, condition, and duration
 
 23
-00:02:17.948 --> 00:02:21.127
-Or a short letter its provider can sign
+00:01:47.455 --> 00:01:50.288
+Meets each rule; prints on one page
 
 24
-00:02:21.127 --> 00:02:23.628
-The provider adds the patient's name
-
-25
-00:02:25.090 --> 00:02:29.257
-Then the program, the condition and how long it will last
-
-26
-00:02:30.989 --> 00:02:36.156
-The letter gives the statement each rule asks for, and prints on one page
-
-27
-00:02:36.660 --> 00:02:46.494
+00:01:50.792 --> 00:02:00.627
 7 of 8 parts of this form don't fully match the federal rule. The clinic has a model form and a one-page letter that ask for no more
