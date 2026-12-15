@@ -62,7 +62,7 @@ export function QcPlatformVideos() {
         <summary>Read the overview in words</summary>
         <p>
           QC Platform connects case records, policy guidance, quality checks, reporting, configuration and audit history.
-          Reviewers submit cases; supervisors inspect and clear them. Policy is advisory—staff make eligibility
+          Reviewers submit cases; supervisors inspect and clear them. Policy is advisory; staff make eligibility
           decisions. Workspace access follows assigned roles, and connected systems use their own accounts.
         </p>
       </details>

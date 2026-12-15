@@ -57,7 +57,7 @@ export async function startSite() {
   const baseURL = `http://127.0.0.1:${port}`;
   const server = spawn(
     process.execPath,
-    [resolve(packageRoot, 'node_modules/vite/bin/vite.js'), '--host', '127.0.0.1', '--port', String(port), '--strictPort'],
+    [resolve(packageRoot, 'node_modules/vite/bin/vite.js'), '--host', '127.0.0.1', '--port', String(port), '--strictPort', '--bypass-lock'],
     { cwd: packageRoot, env: { ...process.env, PORT: String(port), BASE_PATH: '/' }, stdio: 'ignore' },
   );
   const deadline = Date.now() + SERVER_WAIT_MS;

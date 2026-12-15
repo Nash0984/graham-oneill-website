@@ -50,7 +50,7 @@ test.before(async () => {
   baseURL = `http://127.0.0.1:${port}`;
   serverProcess = spawn(
     process.execPath,
-    [resolve(packageRoot, 'node_modules/vite/bin/vite.js'), '--host', '127.0.0.1', '--port', String(port), '--strictPort'],
+    [resolve(packageRoot, 'node_modules/vite/bin/vite.js'), '--host', '127.0.0.1', '--port', String(port), '--strictPort', '--bypass-lock'],
     {
       cwd: packageRoot,
       env: { ...process.env, PORT: String(port), BASE_PATH: '/' },
