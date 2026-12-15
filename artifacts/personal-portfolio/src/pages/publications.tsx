@@ -8,14 +8,12 @@ import { PageWithIndex } from '@/components/on-this-page';
 /** The notes I wrote for this site. Each opens here and is dated by the work it grew out of. */
 function NoteList() {
   return (
-    <ul className="plain-list entries notes-list">
+    <ul className="pub-notes-grid entries notes-list">
       {NOTES.map((item, i) => (
-        <Reveal as="li" key={item.slug} delay={i * REVEAL_STEP_MS} data-testid={`entry-note-${item.slug}`}>
+        <Reveal as="li" key={item.slug} delay={i * REVEAL_STEP_MS} className="pub-note-card" data-testid={`entry-note-${item.slug}`}>
+          <p className="pub-note-kicker">{item.kind} · {item.basedOn.date}</p>
           <Link className="entry-title" href={notePath(item.slug)}>{item.title}</Link>
-          <p className="meta">
-            {item.kind}. Based on {item.basedOn.material}, {item.basedOn.date}
-          </p>
-          <p>{item.summary}</p>
+          <p className="pub-note-summary">{item.summary}</p>
         </Reveal>
       ))}
     </ul>
@@ -31,21 +29,21 @@ const SECTIONS = [
     id: 'published',
     title: 'Published by others',
     count: PUBLICATIONS.length,
-    intro: 'Reports, papers and briefs that others published, with my role in each.',
-    list: <EntryList items={PUBLICATIONS} id="published" />,
+    intro: 'Reports, papers and briefs published externally.',
+    list: <div className="pub-card-list"><EntryList items={PUBLICATIONS} id="published" /></div>,
   },
   {
     id: 'talks',
     title: 'Talks and media',
     count: TALKS.length,
-    intro: 'Talks I gave or hosted, and interviews and news stories that quote me.',
-    list: <EntryList items={TALKS} id="talks" />,
+    intro: 'Webinars, panels and press interviews.',
+    list: <div className="pub-card-list"><EntryList items={TALKS} id="talks" /></div>,
   },
   {
     id: 'notes',
     title: 'Notes on this site',
     count: NOTES.length,
-    intro: 'Notes I wrote here on using AI in SNAP and Medicaid casework without costing eligible people their benefits. Each is dated by the work it grew out of.',
+    intro: 'Short notes on AI and accuracy in SNAP and Medicaid casework.',
     list: <NoteList />,
   },
 ];
@@ -55,10 +53,9 @@ export default function Publications() {
     <>
       <header className="page-head">
         <p className="eyebrow">Publications</p>
-        <h1>Publications, talks and notes</h1>
+        <h1>Publications</h1>
         <p className="lede">
-          Writing, talks and site notes on benefits access, free tax filing, tax policy and AI in casework.
-          Each entry identifies my role.
+          Reports, talks, press interviews and notes on benefits and tax policy. Each entry identifies my role.
         </p>
       </header>
       <PageWithIndex
@@ -67,7 +64,9 @@ export default function Publications() {
       >
         {SECTIONS.map((s) => (
           <section key={s.id} aria-labelledby={s.id} className="entry-section" data-page-section>
-            <h2 id={s.id} tabIndex={-1}>{s.title}</h2>
+            <h2 id={s.id} tabIndex={-1}>
+              {s.title} <span className="entry-section-count" aria-hidden="true">{s.count}</span>
+            </h2>
             <p className="entry-section-intro">{s.intro}</p>
             {s.list}
           </section>

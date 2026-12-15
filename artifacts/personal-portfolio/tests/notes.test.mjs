@@ -49,7 +49,7 @@ test('Publications keeps published work apart from notes, the boards are on Resu
   assert.deepEqual(NAV.find(({ key }) => key === 'publications').also, ['/notes']);
   assert.doesNotMatch(JSON.stringify(NAV), /Articles|Writing/);
   const page = read('../src/pages/publications.tsx');
-  assert.match(page, /<h1>Publications, talks and notes<\/h1>/);
+  assert.match(page, /<h1>Publications<\/h1>/);
   const order = ["id: 'published'", "id: 'talks'", "id: 'notes'"].map((id) => page.indexOf(id));
   assert.ok(order.every((at, index) => at > 0 && (index === 0 || at > order[index - 1])), 'published, talks, then notes');
   assert.match(page, /title: 'Published by others'/);

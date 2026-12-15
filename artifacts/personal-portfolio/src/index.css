@@ -233,9 +233,20 @@ p, li { max-width: var(--measure); }
 .lead-points h3 { margin: 0 0 .35rem; font-size: var(--text-lg); }
 .lead-points p { margin: 0; }
 
-.entry-section { margin: 3rem 0; }
-.entry-section h2 { padding-bottom: .7rem; border-bottom: 2px solid var(--accent); }
-.entry-section-intro { max-width: var(--measure-narrow); color: var(--muted); }
+.entry-section { margin: 2.2rem 0 2.8rem; }
+.entry-section:first-child { margin-top: 0; }
+.entry-section h2 { display: flex; align-items: baseline; gap: .6rem; margin: 0 0 .35rem; font-size: clamp(1.55rem, 3.2vw, 2rem); }
+.entry-section-count { color: var(--muted); font: 600 var(--text-md) var(--sans); }
+.entry-section-intro { max-width: var(--measure-narrow); margin: 0 0 1.1rem; color: var(--muted); font-size: var(--text-md); }
+.pub-card-list { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.pub-card-list .plain-list > li { padding: 1rem 1.25rem; }
+.pub-card-list .plain-list > li:first-child { border-top: 0; }
+.pub-card-list .plain-list > li:last-child { border-bottom: 0; }
+.pub-notes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.pub-note-card { display: flex; flex-direction: column; gap: .4rem; max-width: none; padding: var(--card-pad); border: 1px solid var(--rule); border-top: 4px solid var(--accent); border-radius: var(--radius); background: var(--surface); }
+.pub-note-kicker { margin: 0; color: var(--accent); font-size: var(--text-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.pub-note-summary { margin: 0; color: var(--muted); font-size: var(--text-md); line-height: 1.45; }
+@media (max-width: 760px) { .pub-notes-grid { grid-template-columns: 1fr; } }
 /* The heading's rule already opens the list, so the first item drops its own top rule. */
 .entry-section .plain-list > li:first-child, .resume-section .resume-roles > li:first-child, .notes-list > li:first-child { border-top: 0; }
 .notes-list .meta { max-width: none; }
