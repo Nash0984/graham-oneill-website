@@ -21,14 +21,14 @@ export default function Home() {
             I make <em>complex public programs</em> easier to use, and easier to run.
           </h1>
           <p className="lede stagger" style={{ ['--d' as string]: 2 }}>
-            For {claimText('career.experience-years')} I've led public programs and the teams and partners behind them—in
-            Philadelphia, nationally and in Maryland's Office of Benefits Access. That work began on the benefits phones,
-            and it still starts with what a program asks of the person applying.
+            For {claimText('career.experience-years')} I've led public programs and the teams and partners behind them—from
+            the benefits phones to directing Maryland's Office of Benefits Access.
           </p>
           <div className="actions">
             <Link className="button" href="/work" data-testid="link-hero-work">
               See selected work
             </Link>
+            <Link className="button secondary" href="/tools" data-testid="link-hero-tools">Try the tools</Link>
             <Link className="button secondary" href="/resume" data-testid="link-hero-resume">View resume</Link>
           </div>
         </div>
@@ -73,10 +73,34 @@ export default function Home() {
             </Reveal>
           ))}
         </ul>
-        <p className="builds-more">
-          I also build software on the rules public programs use.{' '}
-          <Link href="/tools" data-testid="link-home-tools">Try the tools</Link>
-        </p>
+      </section>
+
+      <section className="home-tools" aria-labelledby="home-tools-title">
+        <div className="home-tools-head">
+          <Reveal as="h2" id="home-tools-title">Tools</Reveal>
+          <p>I also build software on the rules public programs use—free to try in your browser, with sources beside every result.</p>
+        </div>
+        <ul className="home-tools-grid">
+          <li className="home-tools-card">
+            <h3><Link href="/tools/tax-credits-and-benefits-screening">Tax and Benefits Screener</Link></h3>
+            <p>Estimates federal refunds and checks SNAP, Medicaid/CHIP, WIC, LIHEAP, school meals, Summer EBT and TANF.</p>
+          </li>
+          <li className="home-tools-card">
+            <h3><Link href="/tools/benefits-by-immigration-status">Benefits by immigration status</Link></h3>
+            <p>Checks an immigration-document code against 18 federal program rules after H.R. 1.</p>
+          </li>
+          <li className="home-tools-card">
+            <h3><Link href="/tools/medical-exemption-form-checker">Medical exemption form checker</Link></h3>
+            <p>Checks if a SNAP or Medicaid medical form is needed and compares it to federal rules.</p>
+          </li>
+          <li className="home-tools-card">
+            <h3><Link href="/tools#tool-policy-navigator">Tax and Benefits Policy Navigator</Link></h3>
+            <p>Checks eligibility, answers policy questions and compares rules across 44 programs and 61 jurisdictions.</p>
+          </li>
+        </ul>
+        <div className="actions">
+          <Link className="button" href="/tools" data-testid="link-home-tools">Try all tools</Link>
+        </div>
       </section>
 
       <Reveal as="section" className="cta" aria-labelledby="cta-title">

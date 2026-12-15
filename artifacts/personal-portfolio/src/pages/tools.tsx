@@ -48,8 +48,8 @@ const TOOLS: Tool[] = [
     href: '/tools/tax-credits-and-benefits-screening',
     action: 'Screen a family',
     testId: 'link-tool-tax-credits-run',
-    answers: 'Estimates a federal refund and state earned income credit, then—with signed consent—checks SNAP, Medicaid/CHIP, WIC, LIHEAP, school meals, Summer EBT and covered TANF programs. SNAP estimates include utility allowances where shared rules support them, eligible medical costs and expedited service.',
-    purpose: 'Reuses tax-site intake to cut repeat questions while keeping separate use/disclosure consents, distinct review steps and linked sources.',
+    answers: 'Estimates federal refunds and state EITC, then checks SNAP, Medicaid/CHIP, WIC, LIHEAP, school meals, Summer EBT and TANF. SNAP estimates include utility allowances where shared rules support them.',
+    purpose: 'Reuses tax-site intake with signed consent to cut repeat questions, with sources beside each result.',
     forWhom: 'Free tax-site teams and benefits outreach partners',
     where: IN_BROWSER,
     more: <ToolRowVideo video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} name={META.taxCreditsAndBenefitsScreening.title} />,
@@ -60,8 +60,8 @@ const TOOLS: Tool[] = [
     href: '/tools/benefits-by-immigration-status',
     action: 'Look up a card',
     testId: 'link-tool-immigration-status-run',
-    answers: 'Checks an immigration-document code against 18 federal program rules after H.R. 1 (July 4, 2025). Nine jurisdictions add rules for Medicaid/CHIP, SNAP and TANF only.',
-    purpose: 'Shows each program result with its source so one status is never treated as a blanket answer.',
+    answers: 'Checks an immigration-document code against 18 federal rules after H.R. 1 (July 4, 2025). Nine jurisdictions add rules for Medicaid/CHIP, SNAP and TANF only.',
+    purpose: 'Links each program result to its source instead of treating one status as a blanket answer.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
     where: IN_BROWSER,
     more: <ToolRowVideo video={TOOL_VIDEOS['benefits-by-immigration-status']} name="Benefits by immigration status" />,
@@ -72,9 +72,9 @@ const TOOLS: Tool[] = [
     href: '/tools/medical-exemption-form-checker',
     action: 'Check a form',
     testId: 'link-tool-form-checker-run',
-    answers: 'Checks whether a SNAP or Medicaid medical exemption form is needed, then compares a PDF or photo with federal rules.',
-    purpose: 'Shows the federal minimum and offers a model form and short letter, helping people avoid paperwork the rules do not require.',
-    forWhom: 'People asked for a form, providers, caseworkers and agencies that write them',
+    answers: 'Checks if a SNAP or Medicaid medical exemption form is needed and compares a PDF or photo with federal rules.',
+    purpose: 'Shows the federal minimum and offers a model form and short letter to cut unnecessary paperwork.',
+    forWhom: 'Applicants, providers, caseworkers and agency staff',
     where: 'Runs in your browser. Nothing you type or upload is sent.',
     more: <ToolRowVideo video={TOOL_VIDEOS['medical-exemption-form-checker']} name="Medical exemption form checker" />,
   },
@@ -84,8 +84,8 @@ const TOOLS: Tool[] = [
     href: '/tools/plain-language-public-benefits-glossary',
     action: 'Look up a term',
     testId: 'link-tool-plain-language-glossary-run',
-    answers: 'Explains public-benefit terms with source rules, checks notices for plain language, and checks texts for length and scam patterns.',
-    purpose: 'Helps residents and staff explain program rules clearly without changing their meaning.',
+    answers: 'Explains benefit terms with source rules, checks notices for plain language, and checks texts for length and scam patterns.',
+    purpose: 'Helps residents and staff write clearer benefit notices without changing the rules.',
     forWhom: 'Residents, navigators and agency writers',
     where: IN_BROWSER,
     more: <ToolRowVideo video={TOOL_VIDEOS['plain-language-public-benefits-glossary']} name="Plain language benefits glossary" />,
@@ -124,8 +124,8 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open partner change reporting',
     testId: 'link-tool-partner-change-reporting-run',
-    answers: 'Runs one screening into a single application for covered federal, state and city benefits and tax credits, with no sign-in. Partner reports show SNAP and Medicaid work-hour checks, staff can review Medicaid records before asking for more, and VITA e-file screens are previews, never filed.',
-    purpose: 'With consent, partners send signed work-hour reports directly so people do not have to carry proof between offices.',
+    answers: 'Turns one screening into a single application for covered federal, state and city benefits and tax credits, plus partner work-hour checks.',
+    purpose: 'With consent, partners send signed work-hour reports directly so people do not carry proof between offices.',
     forWhom: 'Applicants, reporting organizations and agency staff',
     where: OWN_SITE_PARTNER,
     more: (
@@ -133,9 +133,9 @@ const TOOLS: Tool[] = [
         <details className="tools-tip">
           <summary>Before you open it</summary>
           <p id="tool-partner-change-reporting-note">
-            Apply and the API directory are public. Organizations send reports through the signed API, not a form. Staff
-            screens require an account, and the consent page uses a one-time code. Application and tax screens contain
-            personal and tax fields; do not enter real personal or taxpayer information on the public version.
+            Apply and the API directory are public. Staff screens require an account and can
+            review Medicaid records before asking for more; VITA e-file screens are previews, never filed. Organizations
+            send reports through the signed API, and consent uses a one-time code; do not enter real personal or taxpayer information on the public version.
           </p>
         </details>
         <PartnerChangeReportingVideos />

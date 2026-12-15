@@ -34,11 +34,11 @@ export const CASES: CaseStudy[] = [
     },
     context: 'Free tax sites and benefits offices served the same families, but separately and often months apart.',
     did: [
-      'Trained Campaign for Working Families staff to prepare returns and enroll people in benefits in the same visit, and built the consent steps.',
-      'Wrote an Excel screen that matched tax return data to benefit questions.',
-      'Designed a handoff in which clients carry their own tax information into a benefits application, within the tax preparer confidentiality rule in section 7216 of the Internal Revenue Code.',
-      `Designed Maryland's navigator model, where the same navigators handle benefits and tax returns, and we grew the department's Volunteer Income Tax Assistance (VITA) sites ${claimText('career.vita-sites-growth')}.`,
-      'Wrote the funding application and the navigators\' training.',
+      'Trained Campaign for Working Families staff to file returns and enroll people in benefits in one visit, with consent steps.',
+      'Built an Excel screener matching tax return data to benefit questions.',
+      'Designed a client-carried tax-to-benefits handoff within IRS section 7216 rules.',
+      `Designed Maryland's dual tax-and-benefits navigator model and grew VITA sites ${claimText('career.vita-sites-growth')}.`,
+      'Wrote the funding application and navigator training.',
     ],
     outcome: `The navigators served Baltimore City, Baltimore County, Prince George's County and Washington County, funded with a ${claimText('results.navigator-cash-award')} Maryland cash award.`,
     source: { label: navigatorSource.label, href: navigatorSource.url! },
@@ -55,9 +55,9 @@ export const CASES: CaseStudy[] = [
     context:
       'Families getting SUN Bucks, the Summer EBT grocery benefit for children, were often eligible for SNAP but not enrolled.',
     did: [
-      'Monitored the contract with mRelief, the text campaign vendor.',
-      'Moved the launch from May to the date SUN Bucks benefits were issued, when families were more likely to notice the message.',
-      `Used the summer to clean the list from ${claimText('results.sunbucks-list-before')} contacts to ${claimText('results.sunbucks-list-after')} unique phone numbers, removing duplicates and households already on the Supplemental Nutrition Assistance Program (SNAP). Waiting meant no texts that summer; every text then went to a household not yet on SNAP.`,
+      'Monitored the text-campaign contract with mRelief.',
+      'Shifted launch from May to SUN Bucks issuance so families saw the message when benefits arrived.',
+      `Cleaned the list from ${claimText('results.sunbucks-list-before')} contacts to ${claimText('results.sunbucks-list-after')} unique phone numbers, removing duplicates and households already on SNAP.`,
     ],
     outcome: `Maryland DHS and mRelief report that the ${claimText('results.sunbucks-campaign-period')} campaign delivered texts to ${claimText('results.sunbucks-households')} phone numbers and that the ${claimText('results.sunbucks-enrolled')} SNAP enrollments brought in ${claimText('results.sunbucks-benefits')} in estimated federal food assistance.`,
     source: {
@@ -72,8 +72,8 @@ export const CASES: CaseStudy[] = [
     title: 'Renewals that line up across SNAP, TANF and Medicaid',
     context: 'Families lose benefits at renewal for paperwork reasons, and H.R. 1, the federal law signed July 4, 2025, changes the renewal rules.',
     did: [
-      'Served as the department\'s named contact on all three parts of Code for America\'s churn and renewals project: paper forms, the renewal service blueprint and the communications plan.',
-      'Wrote the approach for lining up SNAP, Temporary Assistance for Needy Families (TANF) and Medicaid renewals and built support for it with policy colleagues before it went to the Maryland Department of Health.',
+      'Served as DHS contact across Code for America\'s renewals work: paper forms, service blueprint and communications.',
+      'Wrote the aligned SNAP, TANF and Medicaid renewal approach and secured policy buy-in before sending it to Maryland Health.',
     ],
     outcome: 'The Maryland Department of Health\'s deputy director agreed to the approach in writing in December 2025.',
     source: {
@@ -146,9 +146,9 @@ export const CASES: CaseStudy[] = [
     title: 'Tax help and benefits for people in jail and leaving prison',
     context: 'People in jail or leaving prison often miss the refunds and benefits they qualify for.',
     did: [
-      'Conceived Prison Prep and wrote its process plan with the Philadelphia Department of Prisons, so people in the City\'s jails could file returns and claim stimulus payments.',
-      'Ran it unfunded on GetYourRefund as drop-off free tax preparation, with local low-income taxpayer clinics.',
-      'Originated and drafted a Maryland reentry bill so people leaving prison could get Medicaid, SNAP and cash assistance before release, through an agreement among the departments of Human Services, Health, and Public Safety and Correctional Services.',
+      'Conceived Prison Prep with the Philadelphia Department of Prisons so people in jail could file returns and claim stimulus payments.',
+      'Ran it unfunded on GetYourRefund as drop-off tax prep with local low-income taxpayer clinics.',
+      'Drafted a Maryland reentry bill connecting people leaving prison to Medicaid, SNAP and cash assistance before release.',
     ],
     outcome: 'The result is an interagency partnership among the departments of Human Services, Health, and Public Safety and Correctional Services, which the Governor\'s office confirmed.',
     source: {
