@@ -136,7 +136,7 @@ test('Work lists the case studies most recent first as one plain list', () => {
   ]);
   assert.doesNotMatch(work, /filterCases|case-search|radio-filter|result-count|CASE_GROUPS|className="jump"/);
   const caseCard = readFileSync(new URL('../src/components/case-card.tsx', import.meta.url), 'utf8');
-  assert.doesNotMatch(caseCard, /aria-expanded|case-toggle|\shidden=/, 'every example shows its details');
+  assert.match(caseCard, /<details className="case-more"/, 'each example uses native disclosure so cards stay scannable');
   // How I lead has one home, on Home; Work links there.
   assert.match(home, /id="lead-title">How I lead</);
   assert.match(HOW_I_LEAD[0].body, /one named owner/);

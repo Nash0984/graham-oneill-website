@@ -196,24 +196,29 @@ p, li { max-width: var(--measure); }
 .back-to-top[hidden] { display: none; }
 .back-to-top a { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .4rem; padding: .45rem 1rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); font-size: var(--text-sm); font-weight: 600; text-decoration: none; pointer-events: auto; }
 .back-to-top a:hover { background: var(--surface-2); }
-.case { max-width: none; overflow: hidden; border: 1px solid var(--rule); border-left: 6px solid var(--case-accent, var(--accent)); border-radius: var(--radius); background: var(--surface); }
-.case article { padding: clamp(1.1rem, 3vw, 1.8rem); }
-.case-top { display: flex; gap: 1rem; }
-.case-index { flex: 0 0 auto; padding-top: .2rem; color: var(--case-accent, var(--accent)); font: 600 var(--text-base) var(--serif); }
+.case { max-width: none; overflow: hidden; border: 1px solid var(--rule); border-left: 5px solid var(--case-accent, var(--accent)); border-radius: var(--radius); background: var(--surface); }
+.case article { padding: clamp(1.1rem, 2.5vw, 1.55rem); }
+.case-top { display: flex; gap: .9rem; }
+.case-index { flex: 0 0 auto; padding-top: .15rem; color: var(--case-accent, var(--accent)); font: 600 var(--text-md) var(--serif); }
 .case-main { min-width: 0; flex: 1; }
-.case-kicker { margin: 0 0 .45rem; color: var(--muted); font-size: var(--text-sm); font-weight: 700; }
-.case h2 { margin: 0 0 .85rem; font-size: clamp(1.55rem, 3.5vw, 2rem); }
-.case-figure { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .75rem; max-width: none; margin: 0 0 .8rem; padding: .85rem 1rem; border-radius: 6px; background: var(--surface-2); }
-.case-figure .num { font-size: clamp(1.8rem, 4.5vw, 2.45rem); }
-.figure-label { font-weight: 600; line-height: 1.4; }
-.case-details { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
-.case-cols { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem 2rem; }
-.case-cols section { min-width: 0; }
-.case-cols section:first-child { grid-column: 1 / -1; }
-.case-cols h3 { margin: .35rem 0 .25rem; font: 700 var(--text-md) var(--sans); letter-spacing: 0; }
-.case-cols p, .case-cols ul { margin: 0; }
-.case-cols ul { padding-left: 1.3rem; }
-.case-cols li + li { margin-top: .3rem; }
+.case-kicker { margin: 0 0 .35rem; color: var(--muted); font-size: var(--text-sm); font-weight: 600; }
+.case h2 { margin: 0 0 .55rem; font-size: clamp(1.4rem, 3vw, 1.75rem); }
+.case-figure { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .6rem; max-width: none; margin: 0 0 .65rem; padding: .55rem .85rem; border-radius: 6px; background: var(--surface-2); }
+.case-figure .num { font-size: clamp(1.5rem, 3.5vw, 1.95rem); }
+.figure-label { font-size: var(--text-md); font-weight: 600; line-height: 1.35; }
+.case-context { margin: 0; color: var(--text); }
+.case-more { margin-top: .5rem; }
+.case-more > summary { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; color: var(--link); font-size: var(--text-md); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; list-style: none; }
+.case-more > summary::-webkit-details-marker { display: none; }
+.case-more > summary::before { content: ""; flex: none; width: 0; height: 0; border-style: solid; border-width: .38rem 0 .38rem .6rem; border-color: transparent transparent transparent currentColor; }
+.case-more[open] > summary::before { border-width: .6rem .38rem 0 .38rem; border-color: currentColor transparent transparent transparent; }
+.case-more > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.case-details { display: grid; gap: 1rem; margin-top: .75rem; padding-top: .9rem; border-top: 1px solid var(--rule); }
+.case-details section { min-width: 0; }
+.case-details h3 { margin: 0 0 .35rem; font: 700 var(--text-md) var(--sans); letter-spacing: 0; }
+.case-details p, .case-details ul { margin: 0; }
+.case-details ul { padding-left: 1.3rem; }
+.case-details li + li { margin-top: .35rem; }
 .resume-source { display: block; margin-top: .15rem; color: var(--muted); font-size: var(--text-sm); }
 .nowrap { white-space: nowrap; }
 .case-source { max-width: none; margin: 1rem 0 0; padding-top: .85rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: var(--text-sm); }

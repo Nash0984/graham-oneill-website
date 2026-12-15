@@ -261,13 +261,12 @@ for (const viewport of [
       assert.equal(await page.getByRole('heading', { level: 2, name: 'Tax and benefits at one table' }).isVisible(), true);
       assert.equal(await page.getByTestId('card-case-yei').isVisible(), true);
 
-      // Nov 29, 2026: hiring readers need what Graham did in every example, so no detail sits behind a toggle.
-      assert.equal(await page.locator('.cases [aria-expanded]').count(), 0);
-      assert.equal(await page.getByRole('heading', { level: 3, name: 'What I did' }).count(), 10);
-      for (const heading of await page.getByRole('heading', { level: 3, name: 'What I did' }).all()) {
-        assert.equal(await heading.isVisible(), true);
-      }
+      // Each example shows its summary upfront and opens What I did + Outcome on demand via native <details>.
+      assert.equal(await page.locator('.cases details.case-more').count(), 10);
       assert.equal(await page.getByText('Free tax sites and benefits offices served the same families, but separately and often months apart.').isVisible(), true);
+      const firstDetails = page.getByTestId('details-case-tax-and-benefits');
+      await firstDetails.locator('summary').click();
+      assert.equal(await firstDetails.getByRole('heading', { level: 3, name: 'What I did' }).isVisible(), true);
 
       // The list of titles links to all 10 examples, in page order.
       const index = page.getByTestId('nav-work-index');

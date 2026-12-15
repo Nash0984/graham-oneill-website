@@ -9,7 +9,7 @@ export function caseNumber(index: number) {
   return String(index + 1).padStart(CASE_NUMBER_DIGITS, '0');
 }
 
-/** One Work example, shown whole. Every reader needs what I did, so nothing is behind a toggle. */
+/** One Work example: a calm scannable summary upfront, with full actions, outcome and sources in a native disclosure. */
 export function CaseCard({ c, index }: { c: CaseStudy; index: number }) {
   return (
     <li className={`case accent-${c.accent}`} data-case-id={c.id} data-page-section data-testid={`card-case-${c.id}`}>
@@ -25,32 +25,30 @@ export function CaseCard({ c, index }: { c: CaseStudy; index: number }) {
                 <span className="figure-label">{c.figure.label}</span>
               </p>
             )}
+            <p className="case-context">{c.context}</p>
+            <details className="case-more" data-testid={`details-case-${c.id}`}>
+              <summary>Read what I did and outcome</summary>
+              <div className="case-details">
+                <section>
+                  <h3>What I did</h3>
+                  <ul>
+                    {c.did.map((d) => <li key={d}>{d}</li>)}
+                  </ul>
+                </section>
+                <section className="case-outcome">
+                  <h3>Outcome</h3>
+                  <p>{c.outcome}</p>
+                </section>
+                {c.source && (
+                  <p className="case-source">
+                    Source: <a href={c.source.href} data-testid={`link-source-${c.id}`}><LinkLabelWithArrow label={c.source.label} /></a>
+                  </p>
+                )}
+                {c.reading && <RelatedReading items={c.reading} className="case-reading" testId={`reading-${c.id}`} />}
+              </div>
+            </details>
           </div>
         </div>
-        <div className="case-details">
-          <div className="case-cols">
-            <section>
-              <h3>Context</h3>
-              <p>{c.context}</p>
-            </section>
-            <section>
-              <h3>What I did</h3>
-              <ul>
-                {c.did.map((d) => <li key={d}>{d}</li>)}
-              </ul>
-            </section>
-            <section className="case-outcome">
-              <h3>Outcome</h3>
-              <p>{c.outcome}</p>
-            </section>
-          </div>
-        </div>
-        {c.source && (
-          <p className="case-source">
-            Source: <a href={c.source.href} data-testid={`link-source-${c.id}`}><LinkLabelWithArrow label={c.source.label} /></a>
-          </p>
-        )}
-        {c.reading && <RelatedReading items={c.reading} className="case-reading" testId={`reading-${c.id}`} />}
       </article>
     </li>
   );
