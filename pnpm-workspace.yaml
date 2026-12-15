@@ -1,36 +1,21 @@
-# ============================================================================
-# SECURITY: Minimum release age for npm packages (supply-chain attack defense)
-# ============================================================================
-#
-# This setting requires that any npm package version must have been published
-# for at least 1 day (1440 minutes) before pnpm will allow installing it.
-# This is a critical defense against supply-chain attacks. In most cases,
-# malicious npm releases are discovered and pulled within hours, so a 1-day
-# delay provides a strong safety buffer.
-#
-# DO NOT DISABLE THIS SETTING. Removing or setting it to 0 is considered
-# extremely dangerous and leaves the entire workspace vulnerable to supply-
-# chain attacks, which have been the #1 vector for npm ecosystem compromises.
-#
-# If you absolutely need to install a package before the 1-day window has
-# passed (e.g. an urgent security bugfix), you can add it to the
-# `minimumReleaseAgeExclude` allowlist below. Only consider doing this for
-# packages released by trusted organizations with an impeccable security
-# posture (e.g. react from Meta, typescript from Microsoft). Even then,
-# remove the exclusion once the 1-day window has passed.
-#
-# Example:
-#   minimumReleaseAgeExclude:
-#     - react
-#     - typescript
-#
-# ============================================================================
-minimumReleaseAge: 1440
-
 packages:
   - artifacts/*
   - lib/*
   - scripts
+
+allowBuilds:
+  '@google/genai': false
+  '@parcel/watcher': false
+  '@pnpm/exe': true
+  '@swc/core': true
+  core-js: false
+  esbuild: true
+  msw: true
+  protobufjs: false
+  unrs-resolver: true
+  workerd: false
+
+autoInstallPeers: false
 
 catalog:
   '@tailwindcss/vite': ^4.3.5
@@ -49,35 +34,17 @@ catalog:
   wouter: ^3.3.5
   zod: ^4.6.7
 
-autoInstallPeers: false
-
-# Which packages may run install scripts (pnpm 10.26 allowBuilds; replaces
-# onlyBuiltDependencies). The false entries stay off, as before: builds and
-# tests pass without them on Cloudflare Pages. Listing them
-# records that decision and removes pnpm's "Ignored build scripts" warning.
-allowBuilds:
-  '@swc/core': true
-  esbuild: true
-  msw: true
-  unrs-resolver: true
-  '@google/genai': false
-  '@parcel/watcher': false
-  core-js: false
-  protobufjs: false
-  workerd: false
+minimumReleaseAge: 1440
 
 overrides:
-  "proxy-addr@^2": "^2.0.8"
-  "source-map-js@^1": "^1.2.2"
-  "dompurify@^3": "3.5.1"
-  "fast-uri@^3": "3.1.9"
-  "postcss-selector-parser@^6": "6.1.5"
-  "qs": "6.16.1"
-  "undici@^7": "7.30.1"
-  "brace-expansion@^5": "^5.0.12"
-  # drizzle-kit uses esbuild internally on an older version that's vulnerable, this overrides it
-  "@esbuild-kit/esm-loader": "npm:tsx@^4.21.0"
-  esbuild: "0.28.2"
-  # orval pins js-yaml to an exact version older than the CVE fix (>=4.3.2)
-  js-yaml: '4.3.2'
-
+  '@esbuild-kit/esm-loader': npm:tsx@^4.21.0
+  brace-expansion@^5: ^5.0.12
+  dompurify@^3: 3.5.1
+  esbuild: 0.28.2
+  fast-uri@^3: 3.1.9
+  js-yaml: 4.3.2
+  postcss-selector-parser@^6: 6.1.5
+  proxy-addr@^2: ^2.0.8
+  qs: 6.16.1
+  source-map-js@^1: ^1.2.2
+  undici@^7: 7.30.1
