@@ -57,9 +57,8 @@ export default function Publications() {
         <p className="eyebrow">Publications</p>
         <h1>Publications, talks and notes</h1>
         <p className="lede">
-          I write and speak about how public programs reach the people they serve, from free tax preparation to
-          benefits, tax policy and AI in casework. Here is work others published, my talks and interviews, and the
-          notes I wrote for this site. Each entry identifies my role.
+          Writing, talks and site notes on benefits access, free tax filing, tax policy and AI in casework.
+          Each entry identifies my role.
         </p>
       </header>
       <PageWithIndex

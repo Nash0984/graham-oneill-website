@@ -9,11 +9,11 @@ export const HOW_I_LEAD = [
   },
   {
     title: 'Building a team',
-    body: 'In Maryland I grew an office from no staff to five, meeting each person every week and writing their goals and evaluations. At Campaign for Working Families, part-time workers and assistant managers on the team moved up into site manager jobs.',
+    body: 'In Maryland I grew an office from zero to five staff, meeting weekly to set goals and write evaluations. At Campaign for Working Families, part-time staff and assistant managers moved up into site manager roles.',
   },
   {
     title: 'Working across partners',
-    body: 'I\'ve spent mornings with agency officials working out a slipping deadline and afternoons with product teams explaining what the rules allow. I\'ve worked with Code for America six years running, on GetYourRefund, the IRS Direct File briefing, and Maryland\'s churn and renewals and payment accuracy projects.',
+    body: 'I work with agency leaders on slipping deadlines and product teams on what the rules allow—including Code for America six years running, on GetYourRefund, the IRS Direct File briefing, and Maryland\'s renewals and payment accuracy work.',
   },
   {
     title: 'Getting partners started',
