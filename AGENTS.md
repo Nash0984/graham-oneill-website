@@ -30,6 +30,7 @@ GitHub (`Nash0984/graham-oneill-website`, branch `main`) is the single source of
 ## Before You Push
 
 - Run `pnpm run lint` and `pnpm test` before every push, and read the exit code.
+- Do not skip Playwright browser tests after UI changes. `pnpm test` provisions Chromium and runs the full suite (including `artifacts/personal-portfolio/tests/*-browser.test.mjs`). While iterating, run a single browser test file directly with `pnpm --filter @workspace/personal-portfolio exec node --experimental-strip-types --test tests/work-browser.test.mjs` (add `--test-name-pattern="..."` to target one test). Each browser test starts its own ephemeral Vite server on `127.0.0.1` and launches headless Chromium (honoring `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` or `CHROMIUM_PATH` when set).
 - In a browser test, wait for the page's own content, such as its heading, before scrolling or pressing a key. `goto` returns before a page is drawn.
 - Say a build passed only after reading its real result: the check run on GitHub, or the deployment and its log through the Cloudflare API. A comment from a bot is not the result.
 
