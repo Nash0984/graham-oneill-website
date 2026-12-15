@@ -114,7 +114,7 @@ test('mobile navigation opens, closes with Escape, and remains keyboard accessib
 
     await menu.press('Enter');
     await page.getByTestId('link-nav-publications').click();
-    await page.getByRole('heading', { level: 1, name: 'Publications, talks and notes' }).waitFor();
+    await page.getByRole('heading', { level: 1, name: 'Publications' }).waitFor();
     await waitForMenuState(page, false, 'main');
     assert.equal(await menu.getAttribute('aria-expanded'), 'false');
     assert.equal(await page.locator('main').evaluate((element) => element === document.activeElement), true);
@@ -148,7 +148,9 @@ test('skip link and the list of example titles work with the keyboard on desktop
       const header = document.querySelector('.site-header').getBoundingClientRect();
       return target.top >= header.bottom && target.top < innerHeight;
     });
-    assert.equal(await page.getByText('Wrote the approach for lining up SNAP, Temporary Assistance for Needy Families (TANF) and Medicaid renewals').isVisible(), true);
+    const renewalsDetails = page.getByTestId('details-case-renewals');
+    await renewalsDetails.locator('summary').click();
+    assert.equal(await renewalsDetails.getByText(/Wrote the aligned SNAP, TANF and Medicaid renewal approach/).isVisible(), true);
   } finally {
     await page.close();
   }
@@ -280,10 +282,11 @@ for (const viewport of [
         assert.ok(indexBox.y + indexBox.height <= firstCardBox.y, 'on a phone the list sits above the first example');
       } else {
         assert.ok(indexBox.x > firstCardBox.x + firstCardBox.width, 'on desktop the list sits to the right of the examples');
-        await page.getByTestId('card-case-yei').scrollIntoViewIfNeeded();
-        await page.waitForFunction(() => document.querySelector('[data-testid="link-index-yei"]').getAttribute('aria-current') === 'location');
+        await page.getByTestId('card-case-reentry').scrollIntoViewIfNeeded();
         const stuck = await index.boundingBox();
         assert.ok(stuck.y >= 0 && stuck.y < 200, 'on desktop the list stays in view while the reader scrolls');
+        await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+        await page.waitForFunction(() => document.querySelector('[data-testid="link-index-yei"]').getAttribute('aria-current') === 'location');
       }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
         `Work must not scroll sideways at ${viewport.width}px`);
@@ -1781,6 +1784,7 @@ test('an AI and benefits piece reads on a phone and Work and Tools link to it', 
     assert.ok(await page.getByRole('heading', { level: 2, name: 'Sources' }).isVisible());
 
     await page.goto(`${baseURL}/work`);
+    await page.getByTestId('details-case-ai-rules').locator('summary').click();
     await page.getByTestId('reading-ai-rules').getByRole('link', { name: 'Missing is not no' }).click();
     await page.getByRole('heading', { level: 1, name: 'Missing is not no' }).waitFor();
     assert.equal(new URL(page.url()).pathname, '/notes/missing-is-not-no');
@@ -1807,7 +1811,7 @@ test('old Writing and Articles addresses lead to Publications and each note, and
     assert.equal(await page.locator('#site-nav a[aria-current="page"]').textContent(), 'Publications');
     assert.equal(await page.locator('#notes ~ ul > li').count(), 4);
     await page.goto(`${baseURL}/writing`);
-    await page.getByRole('heading', { level: 1, name: 'Publications, talks and notes' }).waitFor();
+    await page.getByRole('heading', { level: 1, name: 'Publications' }).waitFor();
     assert.equal(here(), '/publications');
     for (const old of ['articles', 'writing']) {
       await page.goto(`${baseURL}/${old}/missing-is-not-no`);

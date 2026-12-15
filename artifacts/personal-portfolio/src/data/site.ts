@@ -59,7 +59,7 @@ export const META = {
       'Find the plain words for a public benefits term and the rule behind it, or check a notice, screen or text message before it goes out, each linked to its source.',
   },
   publications: {
-    title: 'Publications, talks and notes',
+    title: 'Publications',
     description:
       'Reports and papers I wrote, edited or contributed to, my talks and interviews, and notes I wrote here on AI in benefits casework.',
   },

@@ -39,6 +39,10 @@ function useCurrentSection(ids: readonly string[]) {
         return heading ? { id, element: heading.closest<HTMLElement>('[data-page-section]') ?? heading } : null;
       })
       .filter((entry): entry is { id: string; element: HTMLElement } => entry !== null);
+    const isAtFoot = () => {
+      const scroller = document.documentElement;
+      return sections.length > 0 && scroller.scrollHeight - (window.scrollY + window.innerHeight) < FOOT_SLACK_PX;
+    };
     const inBand = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {
@@ -48,6 +52,10 @@ function useCurrentSection(ids: readonly string[]) {
           if (entry.isIntersecting) inBand.add(id);
           else inBand.delete(id);
         });
+        if (isAtFoot()) {
+          setCurrent(sections[sections.length - 1].id);
+          return;
+        }
         // Two sections side by side (Resume's focus and education) enter the band together; the one the reader
         // jumped to wins, and otherwise the first in page order.
         const inView = sections.filter((section) => inBand.has(section.id));
@@ -59,10 +67,7 @@ function useCurrentSection(ids: readonly string[]) {
     );
     sections.forEach((section) => observer.observe(section.element));
     const atFoot = () => {
-      const scroller = document.documentElement;
-      if (sections.length > 0 && scroller.scrollHeight - (window.scrollY + window.innerHeight) < FOOT_SLACK_PX) {
-        setCurrent(sections[sections.length - 1].id);
-      }
+      if (isAtFoot()) setCurrent(sections[sections.length - 1].id);
     };
     window.addEventListener('scroll', atFoot, { passive: true });
     return () => {
