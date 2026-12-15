@@ -62,7 +62,7 @@ pnpm run ci
 pnpm run check:dependencies
 ```
 
-`ci` covers type checks, lint, the license and agent-memory checks, tests and the public build. A passing local run does not establish remote CI enforcement
+`ci` covers type checks, lint, tests and the public build. A passing local run does not establish remote CI enforcement
 or deployed service bindings.
 
 ## Build

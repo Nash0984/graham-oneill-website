@@ -9,13 +9,10 @@
 // Tax and Benefits Policy Navigator for its video, which the Tools page links on its own host.
 // Video needs Playwright's ffmpeg: `pnpm exec playwright install chromium ffmpeg`.
 import { chromium } from 'playwright';
-import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { saveVideo, startRecording } from './recording.mjs';
-import { sourceHashes } from './freshness.mjs';
 import { video as screening } from './tax-credits-and-benefits-screening.mjs';
 import { video as immigration } from './benefits-by-immigration-status.mjs';
 import { video as formChecker } from './medical-exemption-form-checker.mjs';
@@ -32,18 +29,6 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.resolve(here, '../../public/videos');
 const siteUrl = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/u, '');
 
-/** Notes the commit, day and hash of every file a video shows, for scripts/check-video-freshness.mjs. */
-function noteRecording(name) {
-  const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
-  const file = path.join(here, 'recordings.json');
-  const record = JSON.parse(readFileSync(file, 'utf8'));
-  const sources = JSON.parse(readFileSync(path.join(here, 'video-sources.json'), 'utf8'));
-  const root = git('rev-parse', '--show-toplevel');
-  const files = sourceHashes({ root, tracked: git('-C', root, 'ls-files').split('\n').filter(Boolean), sources, video: name });
-  record.videos[name] = { recordedFrom: git('rev-parse', 'HEAD'), recordedOn: new Date().toISOString().slice(0, 10), files };
-  writeFileSync(file, `${JSON.stringify(record, null, 2)}\n`);
-}
-
 async function record(video) {
   const recorder = await startRecording(chromium, path.join(os.tmpdir(), `tool-video-${video.name}`));
   const goto = recorder.page.goto.bind(recorder.page);
@@ -55,7 +40,6 @@ async function record(video) {
   if (recording.endSeconds > TARGET_SECONDS) throw new Error(`${video.name} runs ${recording.endSeconds.toFixed(0)} seconds, over the ${TARGET_SECONDS} second target. Cut steps or split it.`);
   const saved = saveVideo(recording, outDir, video.name);
   console.log(`${video.name}: ${saved.seconds.toFixed(0)} seconds, ${path.relative(process.cwd(), saved.mp4)}`);
-  noteRecording(video.name);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -1,11 +1,11 @@
 # Deployment
 
-**Bottom line:** GitHub `Nash0984/graham-oneill-website` holds the code. Cloudflare Pages builds `main` and serves grahamoneill.com. Merging a pull request into `main` publishes the site.
+**Bottom line:** GitHub `Nash0984/graham-oneill-website` holds the code. Cloudflare Pages builds `main` and serves grahamoneill.com. Pushing to `main` publishes the site.
 
 ## How a change reaches the site
 
-1. Make the change on a branch and open a pull request into `main`. The Cloudflare preview build runs every check and shows a pass or fail on the pull request.
-2. The owner merges. Cloudflare Pages builds the new `main` commit.
+1. Make the change on `main` and run `pnpm run ci` locally.
+2. With the owner's decision, push `main` to GitHub. Cloudflare Pages builds the new `main` commit and runs every check.
 3. Check the deployment in the Cloudflare dashboard (Workers & Pages, the project, Deployments), then run the release check below.
 
 ## Pages project settings
