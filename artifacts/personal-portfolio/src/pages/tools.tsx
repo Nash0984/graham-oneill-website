@@ -48,7 +48,7 @@ const TOOLS: Tool[] = [
     href: '/tools/tax-credits-and-benefits-screening',
     action: 'Screen a family',
     testId: 'link-tool-tax-credits-run',
-    answers: 'Estimates a family\'s federal refund and state earned income credit where supported. With signed consent, it checks possible eligibility for SNAP, Medicaid/CHIP, WIC, energy assistance, school meals, Summer EBT and Pennsylvania TANF where covered. SNAP estimates include utility allowances where shared rules support them, certain medical costs and possible expedited service.',
+    answers: 'Estimates a family\'s federal refund and state earned income credit where supported. With signed consent, it checks possible eligibility for SNAP, Medicaid/CHIP, WIC, energy assistance, school meals, Summer EBT and TANF where covered. SNAP estimates include utility allowances where shared rules support them, certain medical costs and possible expedited service.',
     purpose: 'Tax-site intake can reduce repeat questions. Separate signed consents govern using information and disclosing it; the workflow keeps tax preparation, benefit checks and quality review distinct, with sources beside results.',
     forWhom: 'Free tax-site teams and benefits outreach partners',
     where: IN_BROWSER,

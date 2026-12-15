@@ -80,8 +80,8 @@ test('a signed consent to disclose makes the referral the next step for SNAP and
   assert.equal(row(summary, 'medicaidAndChip').nextStep, `Referral ready for ${agency}, on the signed consent to disclose.`);
 });
 
-test('outside Pennsylvania, TANF is not checked, and the lead does not count it as can\'t tell', () => {
-  const summary = crossEnrollment(visit({ jurisdiction: 'OH', county: '' }));
+test('where the rules hold no TANF income limit yet, TANF is not checked, and the lead does not count it as can\'t tell', () => {
+  const summary = crossEnrollment(visit({ jurisdiction: 'ID', county: '' }));
   assert.equal(row(summary, 'tanf').outcome, 'not_held');
   assert.equal(summary.checked, 6);
   assert.equal(summary.cantTell, 0);
@@ -95,7 +95,7 @@ test('a consent signed only for checks that cannot run says so, and never says n
   assert.equal(summary.checked, 0);
   assert.equal(summary.consented, 1);
   assert.equal(summaryLead(summary), 'The taxpayer signed a consent to use, but none of those checks can run yet. Each row says why.');
-  const onlyTanf = crossEnrollment(visit({ jurisdiction: 'OH', county: '', uses: Object.fromEntries(PROGRAMS.map(({ id }) => [id, id === 'tanf'])) }));
+  const onlyTanf = crossEnrollment(visit({ jurisdiction: 'ID', county: '', uses: Object.fromEntries(PROGRAMS.map(({ id }) => [id, id === 'tanf'])) }));
   assert.equal(summaryLead(onlyTanf), 'The taxpayer signed a consent to use, but none of those checks can run yet. Each row says why.');
 });
 

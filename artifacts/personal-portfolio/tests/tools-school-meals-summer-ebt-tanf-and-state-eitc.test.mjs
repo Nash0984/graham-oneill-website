@@ -121,11 +121,41 @@ test('TANF: who is in the family, and the places and families the screen cannot 
   assert.equal(tanf(bucks.input, bucks.who, 'PA', 'bucks').familySize, 4);
   assert.equal(tanf(bucks.input, bucks.who, 'PA', 'bucks').maximumGrantCents, 51400);
   assert.equal(tanf(bucks.input, bucks.who, 'PA', '').result, 'needs_county');
-  assert.equal(tanf(bucks.input, bucks.who, 'TX', '').result, 'not_held');
+  assert.equal(tanf(bucks.input, bucks.who, 'ID', '').result, 'not_held');
   const alone = family([], 0);
   assert.equal(tanf(alone.input, alone.who, 'PA', 'philadelphia').result, 'no_minor_child');
   const other = family([child(4)], 30000, { otherIncome: true });
   assert.equal(tanf(other.input, other.who, 'PA', 'philadelphia').result, 'cant_tell');
+});
+
+test('TANF: multi-state screening reads state income limits and grants from benefit-and-tax-rules', () => {
+  // Texas: 17% FPL income limit (~$387/month for 3) and $273/month max grant in the shared rules repository.
+  const txLow = family([child(4), child(7)], 25000);
+  const txLowResult = tanf(txLow.input, txLow.who, 'TX', '');
+  assert.equal(txLowResult.result, 'may_be_eligible');
+  assert.equal(txLowResult.maximumGrantCents, 27300);
+  assert.equal(txLowResult.county, null);
+
+  const txHigh = family([child(4), child(7)], 100000);
+  assert.equal(tanf(txHigh.input, txHigh.who, 'TX', '').result, 'not_likely');
+
+  // Unreported other income keeps a passing wages-only result as cant_tell instead of may_be_eligible.
+  const txOther = family([child(4), child(7)], 25000, { otherIncome: true });
+  assert.equal(tanf(txOther.input, txOther.who, 'TX', '').result, 'cant_tell');
+
+  // Connecticut: uses the fr-ct-tanf-income-30fpl test rule (~$683/month for 3) from benefit-and-tax-rules.
+  const ctLow = family([child(4), child(7)], 50000);
+  const ctLowResult = tanf(ctLow.input, ctLow.who, 'CT', '');
+  assert.equal(ctLowResult.result, 'may_be_eligible');
+  assert.equal(ctLowResult.maximumGrantCents, null);
+  const ctHigh = family([child(4), child(7)], 200000);
+  assert.equal(tanf(ctHigh.input, ctHigh.who, 'CT', '').result, 'not_likely');
+
+  // California: 130% FPL income limit and need standard from benefit-and-tax-rules.
+  const caMid = family([child(4), child(7)], 200000);
+  const caResult = tanf(caMid.input, caMid.who, 'CA', '');
+  assert.equal(caResult.result, 'may_be_eligible');
+  assert.ok(caResult.lines.some((line) => line.rule?.id === 'workbook.tanf-need-standard.3.monthly.ca'));
 });
 
 test('State EITC: the rule\'s own examples, and no figure where the rules hold none', () => {

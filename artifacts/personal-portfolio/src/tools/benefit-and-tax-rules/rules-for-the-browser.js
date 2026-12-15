@@ -63,9 +63,34 @@ export const SCHOOL_MEALS_AND_SUMMER_EBT_ROOTS = [
   'summer-ebt.jurisdiction-takes-part',
   'summer-ebt.summer-benefit-per-child',
 ];
-// The TANF screening rules: whether the rules hold the jurisdiction's figures, the income test and the maximum grant.
-// Only Pennsylvania is held, by county.
-export const TANF_ROOTS = ['tanf.screen.published', 'tanf.screen.income-under-limit', 'tanf.screen.maximum-grant'];
+// The TANF screening rules: Pennsylvania's county-level screening tests and maximum grant, the federal minor-child and
+// lifetime-limit baseline rules, and the state FPL income-test rules for jurisdictions that publish a test without a
+// separate FPL percentage parameter.
+export const TANF_ROOTS = [
+  'tanf.screen.published',
+  'tanf.screen.income-under-limit',
+  'tanf.screen.maximum-grant',
+  'fr-fed-tanf-lifetime-limit',
+  'ontology.tanf-minor-child-requirement',
+  'fr-ct-tanf-income-30fpl',
+  'fr-ia-tanf-income-21fpl',
+  'fr-ks-tanf-income-38fpl',
+  'fr-ms-tanf-income-22fpl',
+  'fr-ne-tanf-income-51fpl',
+  'fr-nv-tanf-income-37fpl',
+  'fr-ok-tanf-income-17fpl',
+];
+// State TANF parameter families pulled from the shared rules repository so the screener stays lightweight and reads
+// state optionality directly from benefit-and-tax-rules instead of hardcoding state rules.
+export const TANF_PARAMETER_PREFIXES = [
+  'workbook.yaml.tanf-tanf-gross-income-fpl-pct.',
+  'workbook.snap-tanf-config.tanf-income-limit-fpl-pct.',
+  'workbook.tanf-adapter.income-limit-fpl-pct.',
+  'workbook.snap-tanf-config.tanf-max-benefit.',
+  'workbook.tanf-need-standard.',
+  'workbook.yaml.tanf-tanf-eid-flat-cents.',
+  'workbook.yaml.tanf-tanf-eid-gross-earned-pct.',
+];
 // The State earned income credit on the tax year 2026 State return, from the federal credit.
 export const STATE_EITC_ROOTS = ['state-eitc.published', 'state-eitc.credit-amount'];
 export const ROOTS = [
@@ -92,8 +117,9 @@ export const ROOTS = [
   ...STATE_EITC_ROOTS,
   ...SNAP_WORKSHEET_ROOTS,
 ];
-// Every jurisdiction's Medicaid and CHIP income standards: the screening picks the record for the place the household lives.
-export const ROOT_PREFIXES = ['medicaid.magi-income-standards.'];
+// Every jurisdiction's Medicaid and CHIP income standards and state TANF parameter rules: the screening picks the
+// records for the place the household lives.
+export const ROOT_PREFIXES = ['medicaid.magi-income-standards.', ...TANF_PARAMETER_PREFIXES];
 
 // The typographic marks the rules use, each with its plain ASCII form, written as escapes so this file stays ASCII.
 const MARKS = new Map([
@@ -155,13 +181,13 @@ function references(node, out) {
 
 // The Medicaid and CHIP income rules and every jurisdiction's standards go in a file of their own, which the results
 // screen loads only when it shows Medicaid and CHIP, so the rest of the results stays small.
-const MEDICAID_AND_CHIP_PREFIXES = [...ROOT_PREFIXES, ...MEDICAID_AND_CHIP_GROUP_ROOTS, 'fpl.annual.', 'medicaid.magi.family-size', 'medicaid.magi.poverty-guideline-for-family-size', 'medicaid.magi-income-at-or-under-standard'];
+const MEDICAID_AND_CHIP_PREFIXES = ['medicaid.magi-income-standards.', ...MEDICAID_AND_CHIP_GROUP_ROOTS, 'fpl.annual.', 'medicaid.magi.family-size', 'medicaid.magi.poverty-guideline-for-family-size', 'medicaid.magi-income-at-or-under-standard'];
 // The WIC and LIHEAP rules go in a file of their own too.
 const WIC_AND_LIHEAP_PREFIXES = ['wic.', 'liheap.'];
 // The school meals and Summer EBT, TANF and State earned income credit rules each go in a file of their own too.
 export const OWN_FILES = [
   { name: 'schoolMealsAndSummerEbt', file: 'school-meals-and-summer-ebt-rules.json', key: 'schoolMealsAndSummerEbtRulesJsonSha256', prefixes: ['free-and-reduced-price-meals.', 'summer-ebt.'] },
-  { name: 'tanf', file: 'tanf-rules.json', key: 'tanfRulesJsonSha256', prefixes: ['tanf.'] },
+  { name: 'tanf', file: 'tanf-rules.json', key: 'tanfRulesJsonSha256', prefixes: ['tanf.', ...TANF_PARAMETER_PREFIXES, ...TANF_ROOTS] },
   { name: 'stateEitc', file: 'state-eitc-rules.json', key: 'stateEitcRulesJsonSha256', prefixes: ['state-eitc.'] },
 ];
 /** The seven rule files: each one's name in the result, its file name and its key in release.json. */
