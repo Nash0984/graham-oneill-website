@@ -44,6 +44,18 @@ function useCurrentSection(ids: readonly string[]) {
       return sections.length > 0 && scroller.scrollHeight - (window.scrollY + window.innerHeight) < FOOT_SLACK_PX;
     };
     const inBand = new Set<string>();
+    const syncCurrent = () => {
+      if (isAtFoot()) {
+        setCurrent(sections[sections.length - 1].id);
+        return;
+      }
+      // Two sections side by side (Resume's focus and education) enter the band together; the one the reader
+      // jumped to wins, and otherwise the first in page order.
+      const inView = sections.filter((section) => inBand.has(section.id));
+      const jumpedTo = hashTarget();
+      const first = inView.find((section) => section.id === jumpedTo) ?? inView[0];
+      if (first) setCurrent(first.id);
+    };
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -52,27 +64,17 @@ function useCurrentSection(ids: readonly string[]) {
           if (entry.isIntersecting) inBand.add(id);
           else inBand.delete(id);
         });
-        if (isAtFoot()) {
-          setCurrent(sections[sections.length - 1].id);
-          return;
-        }
-        // Two sections side by side (Resume's focus and education) enter the band together; the one the reader
-        // jumped to wins, and otherwise the first in page order.
-        const inView = sections.filter((section) => inBand.has(section.id));
-        const jumpedTo = hashTarget();
-        const first = inView.find((section) => section.id === jumpedTo) ?? inView[0];
-        if (first) setCurrent(first.id);
+        syncCurrent();
       },
       { rootMargin: '-30% 0px -60% 0px' },
     );
     sections.forEach((section) => observer.observe(section.element));
-    const atFoot = () => {
-      if (isAtFoot()) setCurrent(sections[sections.length - 1].id);
-    };
-    window.addEventListener('scroll', atFoot, { passive: true });
+    window.addEventListener('scroll', syncCurrent, { passive: true });
+    window.addEventListener('resize', syncCurrent);
     return () => {
       observer.disconnect();
-      window.removeEventListener('scroll', atFoot);
+      window.removeEventListener('scroll', syncCurrent);
+      window.removeEventListener('resize', syncCurrent);
     };
   }, [key]); // The ids arrive as a new array on every render; their joined text says when they really change.
   return current;

@@ -191,10 +191,10 @@ p, li { max-width: var(--measure); }
   .page-index-count { margin-left: auto; padding-left: .5rem; }
   .page-index-main { grid-column: 1; grid-row: 1; }
 }
-/* Back to top: shown once the reader has scrolled a screen; it rides the bottom of the screen to the end of the page. */
-.back-to-top { position: sticky; bottom: 1rem; z-index: 5; display: flex; justify-content: flex-end; margin-top: 2rem; pointer-events: none; }
+/* Back to top: shown once the reader has scrolled a screen; it rides the bottom of the screen to the end of the page without changing page height. */
+.back-to-top { position: sticky; bottom: 4.75rem; z-index: 5; display: flex; align-items: flex-start; justify-content: flex-end; height: 0; overflow: visible; margin-top: 0; pointer-events: none; }
 .back-to-top[hidden] { display: none; }
-.back-to-top a { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .4rem; padding: .45rem 1rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); font-size: var(--text-sm); font-weight: 600; text-decoration: none; pointer-events: auto; }
+.back-to-top a { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .4rem; margin-top: 1rem; padding: .45rem 1rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); font-size: var(--text-sm); font-weight: 600; text-decoration: none; white-space: nowrap; pointer-events: auto; }
 .back-to-top a:hover { background: var(--surface-2); }
 .case { max-width: none; overflow: hidden; border: 1px solid var(--rule); border-left: 5px solid var(--case-accent, var(--accent)); border-radius: var(--radius); background: var(--surface); }
 .case article { padding: clamp(1.1rem, 2.5vw, 1.55rem); }

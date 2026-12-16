@@ -449,8 +449,14 @@ test('Back to top shows after a screen of scrolling and returns to the page head
     await page.getByRole('heading', { level: 1, name: 'Tools' }).waitFor();
     await back.waitFor({ state: 'attached' });
     assert.equal(await back.isVisible(), false, 'hidden at the top of the page');
+    const heightBefore = await page.evaluate(() => document.documentElement.scrollHeight);
     await page.evaluate(() => window.scrollTo({ top: innerHeight * 3 }));
     await back.waitFor({ state: 'visible' });
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollHeight),
+      heightBefore,
+      'showing Back to top does not change page height',
+    );
     const box = await back.boundingBox();
     assert.ok(box.y + box.height <= 844 && box.y > 844 / 2, 'it sits at the bottom of the screen');
     await back.focus();
