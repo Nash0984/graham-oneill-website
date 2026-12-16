@@ -789,7 +789,9 @@ test('Partner Change Reporting videos play and posters, captions and transcripts
 test('every Partner Change Reporting video and poster fits phone and tablet screens', async () => {
   const viewports = [
     { label: 'small phone', width: 320, height: 568 },
-    { label: 'phone', width: 390, height: 844 },
+    { label: 'phone portrait', width: 390, height: 844 },
+    { label: 'small phone landscape', width: 667, height: 375 },
+    { label: 'phone landscape', width: 844, height: 390 },
     { label: 'tablet portrait', width: 768, height: 1024 },
     { label: 'tablet landscape', width: 1024, height: 768 },
   ];
@@ -830,7 +832,8 @@ test('every Partner Change Reporting video and poster fits phone and tablet scre
         assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= bounds.viewportWidth + 1,
           `${id} and its controls stay within the horizontal viewport at ${viewport.label} size`);
         assert.ok(bounds.y >= 0 && bounds.y + bounds.height <= bounds.viewportHeight + 1,
-          `${id} and its controls fit vertically after scrolling at ${viewport.label} size`);
+          `${id} and its controls fit vertically after scrolling at ${viewport.label} size: `
+          + `${JSON.stringify({ y: bounds.y, height: bounds.height, viewportHeight: bounds.viewportHeight })}`);
         assert.ok(bounds.pageWidth <= bounds.viewportWidth + 1, `the page does not scroll sideways at ${viewport.label} size`);
         assert.deepEqual(
           { paused: bounds.paused, currentTime: bounds.currentTime },
