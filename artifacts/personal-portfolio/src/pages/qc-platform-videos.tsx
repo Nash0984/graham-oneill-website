@@ -1,3 +1,5 @@
+import { WalkthroughVideo } from '@/components/walkthrough-video';
+
 const ROOT = `${import.meta.env.BASE_URL}videos/qc-platform/`;
 
 const WALKTHROUGHS = [
@@ -14,29 +16,27 @@ const WALKTHROUGHS = [
 ] as const;
 
 function Recording({ id, title, overview = false }: { id: string; title: string; overview?: boolean }) {
-  const caption = `qc-video-${id}`;
   return (
-    <figure className="tools-recording" style={{ maxWidth: '100%', marginInline: 0 }}>
-      <video
-        className="tool-video"
-        style={{ display: 'block', width: '100%', maxWidth: 960, height: 'auto' }}
-        controls
-        preload={overview ? 'metadata' : 'none'}
-        playsInline
-        poster={`${ROOT}${id}.jpg`}
-        width={1440}
-        height={1024}
-        aria-label={title}
-        aria-describedby={caption}
-        data-testid={overview ? 'video-qc-review' : `video-${id}`}
-      >
-        <source src={`${ROOT}${id}.mp4`} type="video/mp4" />
-        <track kind="descriptions" src={`${ROOT}${id}.vtt`} srcLang="en" label="Scene descriptions" />
-        <a href={`${ROOT}${id}.mp4`}>Download {title}</a>
-      </video>
-      <figcaption id={caption} className="tool-video-note">{title}. No sound. The captions in the video say what each step does.</figcaption>
-      <p><a href={`${ROOT}${id}.txt`} aria-label={`Read the scene descriptions: ${title}`}>Read the scene descriptions</a></p>
-    </figure>
+    <WalkthroughVideo
+      id={`video-qc-${id}`}
+      title={title}
+      src={`${ROOT}${id}.mp4`}
+      poster={`${ROOT}${id}.jpg`}
+      descriptionsSrc={`${ROOT}${id}.vtt`}
+      transcriptSrc={`${ROOT}${id}.txt`}
+      transcriptLabel={`Read the scene descriptions: ${title}`}
+      downloadLabel={`Download ${title}`}
+      width={1440}
+      height={1024}
+      preload={overview ? 'metadata' : 'none'}
+      testId={overview ? 'video-qc-review' : `video-${id}`}
+      captionId={`qc-video-${id}`}
+      caption={(
+        <>
+          <strong>{title}.</strong> The video has no sound. Scene descriptions are enabled in the player; a plain-text transcript is linked below.
+        </>
+      )}
+    />
   );
 }
 

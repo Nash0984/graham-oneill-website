@@ -564,8 +564,15 @@ for (const width of [390, 1280]) {
     try {
       await page.goto(`${baseURL}/tools`);
       const video = page.getByTestId('video-qc-review');
+      const figure = video.locator('xpath=ancestor::figure');
+      const player = figure.locator('.able-player');
       await video.scrollIntoViewIfNeeded();
-      assert.equal(await video.getAttribute('controls'), '');
+      await player.waitFor();
+      assert.ok((await figure.ariaSnapshot()).includes('figure "A QC director starts the week"'),
+        'QC overview is identified by its descriptive figure title');
+      assert.equal(await player.getByRole('button', { name: 'Play', exact: true }).count(), 1);
+      assert.equal(await player.getByRole('slider', { name: 'video timeline' }).count(), 1);
+      assert.equal(await player.getByRole('button', { name: 'Turn off descriptions', exact: true }).count(), 1);
       assert.match(await video.getAttribute('poster'), /videos\/qc-platform\/01-overview\.jpg$/);
       assert.equal(await page.locator('#site-nav a', { hasText: 'Software' }).count(), 0);
       const duration = await video.evaluate((element) => new Promise((resolve) => {
@@ -578,12 +585,10 @@ for (const width of [390, 1280]) {
       const overview = manifest.find((clip) => clip.id === '01-overview');
       assert.ok(overview && duration > 0 && Math.abs(duration - overview.duration) < 1, 'overview duration matches the exported recording');
       assert.equal(await page.getByRole('region', { name: 'QC Platform video walkthroughs' }).locator('video').count(), manifest.length);
-      await video.evaluate(async (element) => {
-        element.muted = true;
-        await element.play();
-      });
+      await player.getByRole('button', { name: 'Play', exact: true }).click();
       await page.waitForFunction(() => document.querySelector('[data-testid="video-qc-review"]').currentTime > 0);
-      await video.evaluate((element) => element.pause());
+      await player.getByRole('button', { name: 'Pause', exact: true }).click();
+      await page.waitForFunction(() => document.querySelector('[data-testid="video-qc-review"]').paused);
       const box = await video.boundingBox();
       assert.ok(box && box.x >= 0 && box.x + box.width <= width + 1, 'the video stays inside the page');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `no overflow at ${width}px`);
@@ -608,7 +613,20 @@ test('Partner Change Reporting videos play and posters, captions and transcripts
 
     for (const { id, title } of PARTNER_CHANGE_REPORTING_VIDEOS) {
       const video = section.getByTestId(`video-pcr-${id}`);
+      const figure = video.locator('xpath=ancestor::figure');
+      const player = figure.locator('.able-player');
       const expectedBase = `/videos/partner-change-reporting/${id}`;
+      await player.waitFor();
+      const figureSnapshot = await figure.ariaSnapshot();
+      assert.ok(figureSnapshot.includes(`figure "${title}"`), `${id} is identified by its descriptive figure title`);
+      assert.equal(await player.getByRole('button', { name: 'Play', exact: true }).count(), 1,
+        `${id} exposes a named play control`);
+      assert.equal(await player.getByRole('slider', { name: 'video timeline' }).count(), 1,
+        `${id} exposes a named seek control`);
+      assert.equal(await player.getByRole('button', { name: 'Turn off descriptions', exact: true }).count(), 1,
+        `${id} starts with its scene-description control enabled`);
+      assert.equal(await player.getByRole('button', { name: 'Turn off descriptions', exact: true }).getAttribute('aria-pressed'), null,
+        `${id} uses the action label without an inconsistent pressed state`);
       assert.equal(await video.getAttribute('aria-label'), title, `${id} keeps its accessible title`);
       assert.equal(new URL(await video.getAttribute('poster'), baseURL).pathname, `${expectedBase}.jpg`, `${id} uses its poster`);
       assert.equal(await video.isVisible(), true, `${id} video is visible with its poster`);
@@ -642,6 +660,14 @@ test('Partner Change Reporting videos play and posters, captions and transcripts
       const transcriptLink = section.getByRole('link', { name: `Read the scene descriptions: ${title}` });
       assert.equal(new URL(await transcriptLink.getAttribute('href'), baseURL).pathname, `${expectedBase}.txt`, `${id} links its transcript`);
 
+      const descriptionsButton = player.getByRole('button', { name: 'Turn off descriptions', exact: true });
+      await descriptionsButton.click();
+      assert.equal(await player.getByRole('button', { name: 'Turn on descriptions', exact: true }).count(), 1,
+        `${id} can turn scene descriptions off`);
+      await player.getByRole('button', { name: 'Turn on descriptions', exact: true }).click();
+      assert.equal(await player.getByRole('button', { name: 'Turn off descriptions', exact: true }).count(), 1,
+        `${id} can turn scene descriptions back on`);
+
       for (const extension of ['mp4', 'jpg', 'vtt', 'txt']) {
         const response = await page.request.get(`${baseURL}${expectedBase}.${extension}`);
         assert.equal(response.status(), 200, `${id}.${extension} loads from Tools`);
@@ -658,6 +684,20 @@ test('Partner Change Reporting videos play and posters, captions and transcripts
       }, id, { timeout: 10_000 });
       const duration = await video.evaluate((element) => element.duration);
       assert.ok(Number.isFinite(duration) && duration > 0, `${id} has readable MP4 metadata`);
+
+      await player.getByRole('button', { name: 'Play', exact: true }).click();
+      await page.waitForFunction((id) => {
+        const media = document.querySelector(`[data-testid="video-pcr-${id}"]`);
+        return media && !media.paused && media.currentTime > 0;
+      }, id, { timeout: 5_000 });
+      await player.getByRole('button', { name: 'Pause', exact: true }).click();
+      await page.waitForFunction((id) => document.querySelector(`[data-testid="video-pcr-${id}"]`)?.paused, id);
+      const seekbar = player.getByRole('slider', { name: 'video timeline' });
+      await seekbar.focus();
+      await page.keyboard.press('ArrowRight');
+      await page.waitForFunction((id) => document.querySelector(`[data-testid="video-pcr-${id}"]`)?.currentTime > 0, id);
+      assert.ok(Number(await seekbar.getAttribute('aria-valuenow')) > 0, `${id} can seek with its keyboard-accessible timeline`);
+      await video.evaluate((element) => { element.pause(); element.currentTime = 0; });
 
       try {
         await video.evaluate(async (element) => {
@@ -810,9 +850,13 @@ test('every Partner Change Reporting video and poster fits phone and tablet scre
         await video.scrollIntoViewIfNeeded();
 
         assert.equal(await video.isVisible(), true, `${id} is visible at ${viewport.label} size`);
-        assert.equal(await video.getAttribute('controls'), '', `${id} keeps native playback controls at ${viewport.label} size`);
         assert.equal(await video.getAttribute('playsinline'), '', `${id} can play inline at ${viewport.label} size`);
         assert.equal(await video.getAttribute('aria-label'), title, `${id} keeps its accessible title`);
+        const player = video.locator('xpath=ancestor::figure').locator('.able-player');
+        assert.equal(await player.getByRole('button', { name: 'Play', exact: true }).count(), 1,
+          `${id} keeps a named play control at ${viewport.label} size`);
+        assert.equal(await player.getByRole('slider', { name: 'video timeline' }).count(), 1,
+          `${id} keeps a named seek control at ${viewport.label} size`);
 
         const bounds = await video.evaluate((element) => {
           const rect = element.getBoundingClientRect();
@@ -925,7 +969,6 @@ test('every Partner Change Reporting video keeps playing and usable through phon
             pageWidth: document.documentElement.scrollWidth,
             paused: element.paused,
             currentTime: element.currentTime,
-            controls: element.controls,
           };
         });
         assert.ok(bounds.width >= 280, `${id} remains large enough to use at ${orientation.label}`);
@@ -934,7 +977,9 @@ test('every Partner Change Reporting video keeps playing and usable through phon
         assert.ok(bounds.y >= 0 && bounds.y + bounds.height <= bounds.viewportHeight + 1,
           `${id} and its controls fit onscreen at ${orientation.label}: ${JSON.stringify(bounds)}`);
         assert.ok(bounds.pageWidth <= bounds.viewportWidth + 1, `the page does not scroll sideways at ${orientation.label}`);
-        assert.equal(bounds.controls, true, `${id} keeps native controls at ${orientation.label}`);
+        const player = video.locator('xpath=ancestor::figure').locator('.able-player');
+        assert.equal(await player.getByRole('button', { name: bounds.paused ? 'Play' : 'Pause', exact: true }).count(), 1,
+          `${id} keeps an accessible playback control after rotating to ${orientation.label}`);
         assert.equal(bounds.paused, false, `${id} keeps playing after rotating to ${orientation.label}`);
         await page.waitForFunction(({ id, currentTime }) => {
           const element = document.querySelector(`[data-testid="video-pcr-${id}"]`);
@@ -942,9 +987,10 @@ test('every Partner Change Reporting video keeps playing and usable through phon
         }, { id, currentTime: bounds.currentTime }, { timeout: 5_000 });
 
         if (orientation.label === 'phone landscape') {
-          await video.focus();
+          await player.getByRole('button', { name: 'Pause', exact: true }).focus();
           await page.keyboard.press('Space');
           await page.waitForFunction((id) => document.querySelector(`[data-testid="video-pcr-${id}"]`)?.paused, id);
+          await player.getByRole('button', { name: 'Play', exact: true }).focus();
           await page.keyboard.press('Space');
           await page.waitForFunction((id) => {
             const element = document.querySelector(`[data-testid="video-pcr-${id}"]`);
@@ -967,17 +1013,25 @@ for (const width of [390, 1280]) {
     page.on('pageerror', (error) => errors.push(error.message));
     try {
       await page.goto(`${baseURL}/tools`);
-      for (const [rowId, file] of [
-        ['tool-screening', 'tax-credits-and-benefits-screening'],
-        ['tool-immigration-status', 'benefits-by-immigration-status'],
-        ['tool-form-checker', 'medical-exemption-form-checker'],
-        ['tool-plain-language-glossary', 'plain-language-public-benefits-glossary'],
+      for (const [rowId, file, name] of [
+        ['tool-screening', 'tax-credits-and-benefits-screening', 'Tax and Benefits Screener'],
+        ['tool-immigration-status', 'benefits-by-immigration-status', 'Benefits by immigration status'],
+        ['tool-form-checker', 'medical-exemption-form-checker', 'Medical exemption form checker'],
+        ['tool-plain-language-glossary', 'plain-language-public-benefits-glossary', 'Plain language benefits glossary'],
+        ['tool-policy-navigator', 'tax-and-benefits-policy-navigator', 'Tax and Benefits Policy Navigator'],
       ]) {
         const row = page.locator('.tools-item', { has: page.locator(`#${rowId}`) });
         const video = row.getByTestId(`video-row-${file}`);
+        const figure = video.locator('xpath=ancestor::figure');
+        const player = figure.locator('.able-player');
         await video.scrollIntoViewIfNeeded();
+        await player.waitFor();
         assert.equal(await video.isVisible(), true, `${file} shows on its row without opening anything`);
-        assert.equal(await video.getAttribute('controls'), '');
+        assert.equal(await video.getAttribute('aria-label'), `Walkthrough of ${name}`, `${file} keeps its descriptive title`);
+        assert.ok((await figure.ariaSnapshot()).includes(`figure "Walkthrough of ${name}"`), `${file} figure is labeled by its title`);
+        assert.equal(await player.getByRole('button', { name: 'Play', exact: true }).count(), 1, `${file} exposes a named play control`);
+        assert.equal(await player.getByRole('slider', { name: 'video timeline' }).count(), 1, `${file} exposes a named seek control`);
+        assert.equal(await player.getByRole('button', { name: 'Turn off descriptions', exact: true }).count(), 1, `${file} enables scene descriptions`);
         assert.equal(await video.getAttribute('preload'), 'none', `${file} loads only when played`);
         for (const asset of [await video.getAttribute('poster'), await video.locator('source').getAttribute('src'), await video.locator('track').getAttribute('src')]) {
           const response = await page.request.get(`${baseURL}${asset}`);
@@ -995,6 +1049,37 @@ for (const width of [390, 1280]) {
     }
   });
 }
+
+test('every individual tool page uses the shared accessible video player with descriptive labels and controls', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    for (const [route, file, name] of [
+      ['/tools/tax-credits-and-benefits-screening', 'tax-credits-and-benefits-screening', 'Tax and Benefits Screener'],
+      ['/tools/benefits-by-immigration-status', 'benefits-by-immigration-status', 'Benefits by immigration status'],
+      ['/tools/medical-exemption-form-checker', 'medical-exemption-form-checker', 'Medical exemption form checker'],
+      ['/tools/plain-language-public-benefits-glossary', 'plain-language-public-benefits-glossary', 'Plain language benefits glossary'],
+    ]) {
+      await page.goto(`${baseURL}${route}`);
+      await page.locator('#tool-about-title').click();
+      const video = page.getByTestId(`video-${file}`);
+      const figure = video.locator('xpath=ancestor::figure');
+      const player = figure.locator('.able-player');
+      await video.scrollIntoViewIfNeeded();
+      await player.waitFor();
+      assert.equal(await video.getAttribute('aria-label'), `Walkthrough of ${name}`, `${route} keeps its descriptive title`);
+      assert.ok((await figure.ariaSnapshot()).includes(`figure "Walkthrough of ${name}"`), `${route} figure is labeled by its title`);
+      assert.equal(await player.getByRole('button', { name: 'Play', exact: true }).count(), 1, `${route} exposes a named play control`);
+      assert.equal(await player.getByRole('slider', { name: 'video timeline' }).count(), 1, `${route} exposes a named seek control`);
+      assert.equal(await player.getByRole('button', { name: 'Turn off descriptions', exact: true }).count(), 1, `${route} enables scene descriptions`);
+      assert.equal(await figure.getByRole('link', { name: `Read the scene descriptions: ${name}` }).count(), 1, `${route} names its transcript link`);
+    }
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
 
 for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900]]) {
   test(`benefits by immigration status answers by status and by program at ${label} width`, async () => {

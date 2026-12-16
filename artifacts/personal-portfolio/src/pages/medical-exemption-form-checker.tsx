@@ -737,7 +737,7 @@ export default function MedicalExemptionFormChecker() {
       {screen}
       {!onQuestion && (
         <ToolAbout>
-          <ToolWalkthrough video={TOOL_VIDEOS['medical-exemption-form-checker']} />
+          <ToolWalkthrough video={TOOL_VIDEOS['medical-exemption-form-checker']} name={TOOL_NAME} />
           <ToolFacts
             facts={[
               { term: 'Checked against', detail: <><SourceLink source={{ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url }} />, <SourceLink source={{ label: `${SOURCES.frailRule.label}`, url: SOURCES.frailRule.url }} /> and <SourceLink source={{ label: `${SOURCES.medicaidVerify.label}`, url: SOURCES.medicaidVerify.url }} />, on {longDate(CHECKED_ON)}, as changed by <SourceLink source={SOURCES.frailRuling} /></> },

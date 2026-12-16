@@ -379,6 +379,8 @@ p, li { max-width: var(--measure); }
 .tools-item .tool-video-note { margin-top: .5rem; }
 .tool-video { display: block; width: 100%; height: auto; margin: 0 0 .5rem; background: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius); }
 .tools-recording .tool-video { max-width: 960px; max-height: 75vh; max-height: 75svh; object-fit: contain; }
+.tools-recording .able-wrapper, .tool-walkthrough .able-wrapper { max-width: 960px; width: 100%; }
+.tools-recording .able, .tool-walkthrough .able { min-width: 0; }
 .tool-video-note { margin: 0; color: var(--muted); font-size: var(--text-sm); }
 @media (orientation: landscape) and (max-height: 30em) {
   .tools-recording .tool-video {

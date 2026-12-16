@@ -873,7 +873,7 @@ export default function TaxCreditsAndBenefitsScreening() {
 
       {(screen === 'start' || screen === 'results') && (
         <ToolAbout>
-          <ToolWalkthrough video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} />
+          <ToolWalkthrough video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} name={TOOL_NAME} />
           <ToolFacts
             facts={[
               { term: 'Rules', detail: `Federal tax year ${TAX_YEAR}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}, with each jurisdiction's standard utility allowance where the shared rules hold it, and the 7-day expedited service tests. Medicaid and CHIP income limits for the 50 States and DC, with the 2026 poverty guidelines. WIC and school meals income guidelines for July 2026 to June 2027, and Summer EBT for summer 2027 with the summer 2026 amount. Federal LIHEAP limits for fiscal year 2027. Multi-state TANF income limits and maximum grants where held in the shared rules repository, with county schedules in Pennsylvania. State earned income credits for tax year 2026 in the 26 jurisdictions the shared rules hold.` },

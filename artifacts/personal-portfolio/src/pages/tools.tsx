@@ -6,6 +6,7 @@ import { QcPlatformVideos } from './qc-platform-videos';
 import { RelatedReading } from '@/components/related-reading';
 import { PageWithIndex } from '@/components/on-this-page';
 import { toolVideoBase, videoLength } from '@/components/tool-parts';
+import { WalkthroughVideo } from '@/components/walkthrough-video';
 import { TOOL_VIDEOS, type ToolVideo } from '@/data/tool-videos';
 import { APS_GUIDE, note, notePath, readingFor, type Reading } from '@/data/notes';
 import { META } from '@/data/site';
@@ -192,29 +193,28 @@ const BLUEPRINT = note('where-ai-touches-a-benefits-case');
  */
 function ToolRowVideo({ video, name }: { video: ToolVideo; name: string }) {
   const base = toolVideoBase(video);
-  const caption = `tools-video-${video.file}`;
+  const title = `Walkthrough of ${name}`;
   return (
-    <figure className="tools-recording" style={{ maxWidth: '100%', marginInline: 0 }}>
-      <video
-        className="tool-video"
-        style={{ display: 'block', width: '100%', maxWidth: 960, height: 'auto' }}
-        controls
-        preload="none"
-        playsInline
-        poster={`${base}-poster.jpg`}
-        width={1280}
-        height={800}
-        aria-label={`Walkthrough of ${name}`}
-        aria-describedby={caption}
-        data-testid={`video-row-${video.file}`}
-      >
-        <source src={`${base}.mp4`} type="video/mp4" />
-        <track kind="descriptions" src={`${base}.vtt`} srcLang="en" label="Scene descriptions" />
-        <a href={`${base}.mp4`}>Download the walkthrough of {name}</a>
-      </video>
-      <figcaption id={caption} className="tool-video-note">{videoLength(video.seconds)}, no sound.</figcaption>
-      <p><a href={`${base}.txt`} aria-label={`Read the scene descriptions: ${name}`}>Read the scene descriptions</a></p>
-    </figure>
+    <WalkthroughVideo
+      id={`video-row-${video.file}`}
+      title={title}
+      src={`${base}.mp4`}
+      poster={`${base}-poster.jpg`}
+      descriptionsSrc={`${base}.vtt`}
+      transcriptSrc={`${base}.txt`}
+      transcriptLabel={`Read the scene descriptions: ${name}`}
+      downloadLabel={`Download the walkthrough of ${name}`}
+      width={1280}
+      height={800}
+      preload="none"
+      testId={`video-row-${video.file}`}
+      captionId={`tools-video-${video.file}`}
+      caption={(
+        <>
+          <strong>{title}.</strong> {videoLength(video.seconds)}, no sound. Scene descriptions are enabled in the player; a plain-text transcript is linked below.
+        </>
+      )}
+    />
   );
 }
 

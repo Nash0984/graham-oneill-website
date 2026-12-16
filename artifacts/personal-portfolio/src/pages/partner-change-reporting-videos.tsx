@@ -1,30 +1,30 @@
+import { WalkthroughVideo } from '@/components/walkthrough-video';
 import { PARTNER_CHANGE_REPORTING_VIDEOS } from '@/data/partner-change-reporting-videos';
 
 const ROOT = `${import.meta.env.BASE_URL}videos/partner-change-reporting/`;
 
 function Recording({ id, title, first = false }: { id: string; title: string; first?: boolean }) {
-  const caption = `pcr-video-${id}`;
   return (
-    <figure className="tools-recording">
-      <video
-        className="tool-video"
-        controls
-        preload={first ? 'metadata' : 'none'}
-        playsInline
-        poster={`${ROOT}${id}.jpg`}
-        width={1280}
-        height={720}
-        aria-label={title}
-        aria-describedby={caption}
-        data-testid={`video-pcr-${id}`}
-      >
-        <source src={`${ROOT}${id}.mp4`} type="video/mp4" />
-        <track kind="descriptions" src={`${ROOT}${id}.vtt`} srcLang="en" label="Scene descriptions" />
-        <a href={`${ROOT}${id}.mp4`}>Download {title}</a>
-      </video>
-      <figcaption id={caption} className="tool-video-note">{title}. No sound. The captions in the video say what each step does.</figcaption>
-      <p><a href={`${ROOT}${id}.txt`} aria-label={`Read the scene descriptions: ${title}`}>Read the scene descriptions</a></p>
-    </figure>
+    <WalkthroughVideo
+      id={`video-pcr-${id}`}
+      title={title}
+      src={`${ROOT}${id}.mp4`}
+      poster={`${ROOT}${id}.jpg`}
+      descriptionsSrc={`${ROOT}${id}.vtt`}
+      transcriptSrc={`${ROOT}${id}.txt`}
+      transcriptLabel={`Read the scene descriptions: ${title}`}
+      downloadLabel={`Download ${title}`}
+      width={1280}
+      height={720}
+      preload={first ? 'metadata' : 'none'}
+      testId={`video-pcr-${id}`}
+      captionId={`pcr-video-${id}`}
+      caption={(
+        <>
+          <strong>{title}.</strong> The video has no sound. Scene descriptions are enabled in the player; a plain-text transcript is linked below.
+        </>
+      )}
+    />
   );
 }
 

@@ -2,6 +2,7 @@
 // typed amount fields. Each tool keeps its own rules and copy; these only draw them the same way.
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import type { ToolVideo } from '@/data/tool-videos';
+import { WalkthroughVideo } from './walkthrough-video';
 
 export interface Source { label: string; url: string; detail?: string | null }
 /** A shared rule a line reads: its id in Nash0984/benefit-and-tax-rules and the day its version starts. */
@@ -219,7 +220,7 @@ export function ToolAbout({ children }: { children: ReactNode }) {
   return (
     <details className="tool-about" open={open} onToggle={(event) => { setOpen(event.currentTarget.open); }}>
       <summary id="tool-about-title"><h2>How this tool works</h2></summary>
-      {children}
+      {open ? children : null}
     </details>
   );
 }
@@ -256,32 +257,34 @@ export function videoLength(totalSeconds: number) {
  * A silent recording of the tool used from the Tools page to its finished answer, with a written account of what
  * happens on screen (WCAG 2.2 success criterion 1.2.1). It loads only when played.
  */
-export function ToolWalkthrough({ video }: { video: ToolVideo }) {
-  const id = useId();
+export function ToolWalkthrough({ video, name }: { video: ToolVideo; name: string }) {
   const base = toolVideoBase(video);
   const length = videoLength(video.seconds);
+  const title = `Walkthrough of ${name}`;
   return (
     <>
       <h3>Watch it used</h3>
-      <figure className="tool-walkthrough">
-        <video
-          className="tool-video"
-          controls
-          preload="none"
-          playsInline
-          poster={`${base}-poster.jpg`}
-          width={1280}
-          height={800}
-          aria-label="Walkthrough of this tool"
-          aria-describedby={id}
-          data-testid={`video-${video.file}`}
-        >
-          <source src={`${base}.mp4`} type="video/mp4" />
-          <track kind="descriptions" src={`${base}.vtt`} srcLang="en" label="Scene descriptions" />
-        </video>
-        <figcaption id={id} className="tool-video-note">{length}, no sound. {video.shows}</figcaption>
-        <p><a href={`${base}.txt`}>Read the scene descriptions</a></p>
-      </figure>
+      <WalkthroughVideo
+        id={`video-tool-${video.file}`}
+        title={title}
+        src={`${base}.mp4`}
+        poster={`${base}-poster.jpg`}
+        descriptionsSrc={`${base}.vtt`}
+        transcriptSrc={`${base}.txt`}
+        transcriptLabel={`Read the scene descriptions: ${name}`}
+        downloadLabel={`Download the walkthrough of ${name}`}
+        width={1280}
+        height={800}
+        preload="none"
+        testId={`video-${video.file}`}
+        figureClassName="tool-walkthrough"
+        captionId={`tool-walkthrough-${video.file}`}
+        caption={(
+          <>
+            <strong>{title}.</strong> {length}, no sound. Scene descriptions are enabled in the player; a plain-text transcript is linked below. {video.shows}
+          </>
+        )}
+      />
     </>
   );
 }

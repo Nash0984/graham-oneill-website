@@ -41,6 +41,7 @@
     "zod": "catalog:"
   },
   "dependencies": {
+    "ableplayer": "5.1.0",
     "docx": "9.16.2",
     "jspdf": "4.2.1"
   }
