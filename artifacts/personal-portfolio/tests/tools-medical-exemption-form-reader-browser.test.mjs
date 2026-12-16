@@ -55,6 +55,7 @@ test('a photo of a form is read in the browser, and each pick waits for the pers
     assert.ok(requests.some((request) => request.url.endsWith('/form-reader/eng.traineddata.gz')), 'the OCR data comes from this site');
     assert.deepEqual(errors, []);
   } finally {
+    await context.unrouteAll({ behavior: 'ignoreErrors' });
     await context.close();
   }
 });
@@ -85,6 +86,7 @@ test('a PDF with text is read without OCR, and a file it cannot read gets a plai
     assert.equal(requests.some((request) => request.url.includes('eng.traineddata')), false, 'a PDF with text needs no OCR');
     assert.deepEqual(sentOut(requests, site.baseURL), []);
   } finally {
+    await context.unrouteAll({ behavior: 'ignoreErrors' });
     await context.close();
     rmSync(dir, { recursive: true, force: true });
   }

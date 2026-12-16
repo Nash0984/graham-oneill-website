@@ -85,12 +85,19 @@ export async function startSite() {
     if (headers) {
       const rules = readHeaderRules();
       await context.route(`${baseURL}/**`, async (route) => {
-        const response = await route.fetch();
-        // Vite's dev server serves its own client scripts inline; the live CSP is for the built files, so the
-        // page document keeps the dev server's own headers and every other file gets the live headers.
-        const pathname = new URL(route.request().url()).pathname;
-        const extra = route.request().resourceType() === 'document' ? {} : headersFor(pathname, rules);
-        await route.fulfill({ response, headers: { ...response.headers(), ...extra } });
+        try {
+          const response = await route.fetch();
+          // Vite's dev server serves its own client scripts inline; the live CSP is for the built files, so the
+          // page document keeps the dev server's own headers and every other file gets the live headers.
+          const pathname = new URL(route.request().url()).pathname;
+          const extra = route.request().resourceType() === 'document' ? {} : headersFor(pathname, rules);
+          await route.fulfill({ response, headers: { ...response.headers(), ...extra } });
+        } catch (error) {
+          if (/Target page, context or browser has been closed|Browser has been closed|Context closed|disposed/i.test(String(error))) {
+            return;
+          }
+          throw error;
+        }
       });
     }
     const page = await context.newPage();

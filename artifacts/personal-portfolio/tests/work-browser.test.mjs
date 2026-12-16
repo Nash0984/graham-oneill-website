@@ -285,7 +285,10 @@ for (const viewport of [
         await page.getByTestId('card-case-reentry').scrollIntoViewIfNeeded();
         const stuck = await index.boundingBox();
         assert.ok(stuck.y >= 0 && stuck.y < 200, 'on desktop the list stays in view while the reader scrolls');
-        await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+        });
         await page.waitForFunction(() => document.querySelector('[data-testid="link-index-yei"]').getAttribute('aria-current') === 'location');
       }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
