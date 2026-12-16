@@ -786,6 +786,94 @@ test('Partner Change Reporting videos play and posters, captions and transcripts
   }
 });
 
+test('every Partner Change Reporting video and poster fits phone and tablet screens', async () => {
+  const viewports = [
+    { label: 'small phone', width: 320, height: 568 },
+    { label: 'phone', width: 390, height: 844 },
+    { label: 'tablet portrait', width: 768, height: 1024 },
+    { label: 'tablet landscape', width: 1024, height: 768 },
+  ];
+  const page = await browser.newPage({ viewport: viewports[0], reducedMotion: 'reduce' });
+  try {
+    await page.goto(`${baseURL}/tools`);
+    const section = page.getByRole('region', { name: 'Partner change reporting video walkthroughs' });
+    const videos = section.locator('video.tool-video');
+    assert.equal(await videos.count(), PARTNER_CHANGE_REPORTING_VIDEOS.length, 'every listed walkthrough is rendered');
+    await section.locator('details').evaluateAll((details) => details.forEach((detail) => { detail.open = true; }));
+
+    for (const viewport of viewports) {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      for (const { id, title } of PARTNER_CHANGE_REPORTING_VIDEOS) {
+        const video = section.getByTestId(`video-pcr-${id}`);
+        await video.scrollIntoViewIfNeeded();
+
+        assert.equal(await video.isVisible(), true, `${id} is visible at ${viewport.label} size`);
+        assert.equal(await video.getAttribute('controls'), '', `${id} keeps native playback controls at ${viewport.label} size`);
+        assert.equal(await video.getAttribute('playsinline'), '', `${id} can play inline at ${viewport.label} size`);
+        assert.equal(await video.getAttribute('aria-label'), title, `${id} keeps its accessible title`);
+
+        const bounds = await video.evaluate((element) => {
+          const rect = element.getBoundingClientRect();
+          return {
+            x: rect.x,
+            y: rect.y,
+            width: rect.width,
+            height: rect.height,
+            viewportWidth: window.innerWidth,
+            viewportHeight: window.innerHeight,
+            pageWidth: document.documentElement.scrollWidth,
+            paused: element.paused,
+            currentTime: element.currentTime,
+          };
+        });
+        assert.ok(bounds.width >= 280, `${id} remains large enough to use at ${viewport.label} size`);
+        assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= bounds.viewportWidth + 1,
+          `${id} and its controls stay within the horizontal viewport at ${viewport.label} size`);
+        assert.ok(bounds.y >= 0 && bounds.y + bounds.height <= bounds.viewportHeight + 1,
+          `${id} and its controls fit vertically after scrolling at ${viewport.label} size`);
+        assert.ok(bounds.pageWidth <= bounds.viewportWidth + 1, `the page does not scroll sideways at ${viewport.label} size`);
+        assert.deepEqual(
+          { paused: bounds.paused, currentTime: bounds.currentTime },
+          { paused: true, currentTime: 0 },
+          `${id} remains at its poster before playback at ${viewport.label} size`,
+        );
+
+        const screenshot = await video.screenshot();
+        const visiblePosterColors = await page.evaluate(async (dataUrl) => {
+          const image = new Image();
+          image.src = dataUrl;
+          await image.decode();
+          const canvas = document.createElement('canvas');
+          canvas.width = image.naturalWidth;
+          canvas.height = image.naturalHeight;
+          const context = canvas.getContext('2d', { willReadFrequently: true });
+          context.drawImage(image, 0, 0);
+          const { data, width, height } = context.getImageData(
+            0,
+            0,
+            canvas.width,
+            Math.floor(canvas.height * 0.65),
+          );
+          const colors = new Set();
+          const stepX = Math.max(1, Math.floor(width / 24));
+          const stepY = Math.max(1, Math.floor(height / 18));
+          for (let y = stepY; y < height; y += stepY) {
+            for (let x = stepX; x < width; x += stepX) {
+              const offset = (y * width + x) * 4;
+              colors.add(`${data[offset]},${data[offset + 1]},${data[offset + 2]}`);
+            }
+          }
+          return colors.size;
+        }, `data:image/png;base64,${screenshot.toString('base64')}`);
+        assert.ok(visiblePosterColors > 20,
+          `${id} poster is visibly painted above the controls at ${viewport.label} size`);
+      }
+    }
+  } finally {
+    await page.close();
+  }
+});
+
 for (const width of [390, 1280]) {
   test(`each tool that runs in the browser shows its walkthrough on its Tools row at ${width}px`, async () => {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
