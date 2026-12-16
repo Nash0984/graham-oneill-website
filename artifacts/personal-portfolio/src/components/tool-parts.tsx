@@ -86,28 +86,28 @@ export function Sources({ sources, empty = 'Worked out from the lines above' }: 
 }
 
 /**
- * A worksheet as a table: each line's name is its row header, then the amount and the legal sources. The explicit roles
- * keep the table's meaning for screen readers when narrow screens stack the cells. The shared rules behind the lines
- * sit in a closed "Rule details" list under the table.
+ * A worksheet as a table: each line's name is its row header, then the amount and the legal sources. Native table
+ * semantics remain in place when narrow screens stack the cells. The shared rules behind the lines sit in a closed
+ * "Rule details" list under the table.
  */
 export function LinesTable({ caption, lines }: { caption: string; lines: Line[] }) {
   return (
     <>
-      <table className="tool-table" role="table">
+      <table className="tool-table">
         <caption className="sr-only">{caption}</caption>
-        <thead role="rowgroup">
-          <tr role="row">
-            <th scope="col" role="columnheader">Line</th>
-            <th scope="col" role="columnheader">Amount</th>
-            <th scope="col" role="columnheader">Source</th>
+        <thead>
+          <tr>
+            <th scope="col">Line</th>
+            <th scope="col">Amount</th>
+            <th scope="col">Source</th>
           </tr>
         </thead>
-        <tbody role="rowgroup">
+        <tbody>
           {lines.map((line) => (
-            <tr key={line.label} role="row">
-              <th scope="row" role="rowheader" data-label="Line">{line.label}</th>
-              <td role="cell" data-label="Amount">{money(line.cents)}</td>
-              <td role="cell" data-label="Source">{line.entered ? 'Entered above' : <Sources sources={line.sources} />}</td>
+            <tr key={line.label}>
+              <th scope="row" data-label="Line">{line.label}</th>
+              <td data-label="Amount">{money(line.cents)}</td>
+              <td data-label="Source">{line.entered ? 'Entered above' : <Sources sources={line.sources} />}</td>
             </tr>
           ))}
         </tbody>

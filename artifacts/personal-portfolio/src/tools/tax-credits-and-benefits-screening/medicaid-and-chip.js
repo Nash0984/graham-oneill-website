@@ -251,7 +251,7 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
     const familySize = value('medicaid.magi.family-size', family);
     const guidelineCents = value('medicaid.magi.poverty-guideline-for-family-size', { ...family, ...place });
     const unknownIncome = household.filter((other) => !isTaxUnitAdult(other) && !other.claimedByFiler);
-    const monthlyIncomeCents = household.some(isTaxUnitAdult) ? Math.round(input.wagesCents / MONTHS_PER_YEAR) : 0;
+    const monthlyIncomeCents = household.some((other) => isTaxUnitAdult(other)) ? Math.round(input.wagesCents / MONTHS_PER_YEAR) : 0;
     const magiMethods = value('medicaid.magi.methods-apply-by-age', { ...NOT_ASKED, age: member.age }) === true;
     const { facts, notKnown } = personFacts(member, members, standards, code);
 
