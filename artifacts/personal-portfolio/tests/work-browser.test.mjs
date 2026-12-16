@@ -874,6 +874,89 @@ test('every Partner Change Reporting video and poster fits phone and tablet scre
   }
 });
 
+test('every Partner Change Reporting video keeps playing and usable through phone and tablet rotation', async () => {
+  const orientations = [
+    { label: 'phone portrait', width: 390, height: 844 },
+    { label: 'phone landscape', width: 844, height: 390 },
+    { label: 'tablet portrait', width: 768, height: 1024 },
+    { label: 'tablet landscape', width: 1024, height: 768 },
+  ];
+  const page = await browser.newPage({ viewport: orientations[0], reducedMotion: 'reduce' });
+  try {
+    await page.goto(`${baseURL}/tools`);
+    const section = page.getByRole('region', { name: 'Partner change reporting video walkthroughs' });
+    await section.locator('details').evaluateAll((details) => details.forEach((detail) => { detail.open = true; }));
+
+    for (const { id, title } of PARTNER_CHANGE_REPORTING_VIDEOS) {
+      const video = section.getByTestId(`video-pcr-${id}`);
+      await video.evaluate((element) => {
+        element.preload = 'metadata';
+        element.load();
+      });
+      await page.waitForFunction((id) => {
+        return document.querySelector(`[data-testid="video-pcr-${id}"]`)?.readyState >= 1;
+      }, id, { timeout: 10_000 });
+      await video.scrollIntoViewIfNeeded();
+      await video.evaluate(async (element) => {
+        element.muted = true;
+        await element.play();
+      });
+      await page.waitForFunction((id) => {
+        const element = document.querySelector(`[data-testid="video-pcr-${id}"]`);
+        return element && !element.paused && element.currentTime > 0;
+      }, id, { timeout: 10_000 });
+
+      for (const orientation of orientations) {
+        await page.setViewportSize({ width: orientation.width, height: orientation.height });
+        await video.scrollIntoViewIfNeeded();
+
+        const bounds = await video.evaluate((element) => {
+          const rect = element.getBoundingClientRect();
+          return {
+            x: rect.x,
+            y: rect.y,
+            width: rect.width,
+            height: rect.height,
+            viewportWidth: window.innerWidth,
+            viewportHeight: window.innerHeight,
+            pageWidth: document.documentElement.scrollWidth,
+            paused: element.paused,
+            currentTime: element.currentTime,
+            controls: element.controls,
+          };
+        });
+        assert.ok(bounds.width >= 280, `${id} remains large enough to use at ${orientation.label}`);
+        assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= bounds.viewportWidth + 1,
+          `${id} stays within the horizontal screen at ${orientation.label}`);
+        assert.ok(bounds.y >= 0 && bounds.y + bounds.height <= bounds.viewportHeight + 1,
+          `${id} and its controls fit onscreen at ${orientation.label}: ${JSON.stringify(bounds)}`);
+        assert.ok(bounds.pageWidth <= bounds.viewportWidth + 1, `the page does not scroll sideways at ${orientation.label}`);
+        assert.equal(bounds.controls, true, `${id} keeps native controls at ${orientation.label}`);
+        assert.equal(bounds.paused, false, `${id} keeps playing after rotating to ${orientation.label}`);
+        await page.waitForFunction(({ id, currentTime }) => {
+          const element = document.querySelector(`[data-testid="video-pcr-${id}"]`);
+          return element && !element.paused && element.currentTime > currentTime;
+        }, { id, currentTime: bounds.currentTime }, { timeout: 5_000 });
+
+        if (orientation.label === 'phone landscape') {
+          await video.focus();
+          await page.keyboard.press('Space');
+          await page.waitForFunction((id) => document.querySelector(`[data-testid="video-pcr-${id}"]`)?.paused, id);
+          await page.keyboard.press('Space');
+          await page.waitForFunction((id) => {
+            const element = document.querySelector(`[data-testid="video-pcr-${id}"]`);
+            return element && !element.paused;
+          }, id);
+          assert.equal(await video.getAttribute('aria-label'), title, `${id} retains its accessible name after rotation`);
+        }
+      }
+      await video.evaluate((element) => element.pause());
+    }
+  } finally {
+    await page.close();
+  }
+});
+
 for (const width of [390, 1280]) {
   test(`each tool that runs in the browser shows its walkthrough on its Tools row at ${width}px`, async () => {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });

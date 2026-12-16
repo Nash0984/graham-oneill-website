@@ -5,10 +5,9 @@ const ROOT = `${import.meta.env.BASE_URL}videos/partner-change-reporting/`;
 function Recording({ id, title, first = false }: { id: string; title: string; first?: boolean }) {
   const caption = `pcr-video-${id}`;
   return (
-    <figure className="tools-recording" style={{ maxWidth: '100%', marginInline: 0 }}>
+    <figure className="tools-recording">
       <video
         className="tool-video"
-        style={{ display: 'block', width: '100%', maxWidth: 960, height: 'auto' }}
         controls
         preload={first ? 'metadata' : 'none'}
         playsInline

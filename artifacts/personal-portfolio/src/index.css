@@ -375,10 +375,19 @@ p, li { max-width: var(--measure); }
 .tools-item .tools-action { margin-top: .35rem; }
 .tools-blueprint { margin: 1.6rem 0 0; }
 .tools-more { max-width: 100%; margin-top: .25rem; }
-.tools-recording { margin: 1rem 0 0; }
+.tools-recording { max-width: 100%; margin: 1rem 0 0; }
 .tools-item .tool-video-note { margin-top: .5rem; }
-.tool-video { display: block; width: 100%; height: auto; margin: 0 0 .5rem; background: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius); }
+.tool-video { display: block; width: 100%; max-width: 960px; height: auto; margin: 0 0 .5rem; background: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius); }
 .tool-video-note { margin: 0; color: var(--muted); font-size: var(--text-sm); }
+@media (orientation: landscape) and (max-height: 30em) {
+  .tools-recording .tool-video {
+    width: auto;
+    max-width: 100%;
+    max-height: calc(100svh - 6rem);
+    margin-inline: auto;
+    object-fit: contain;
+  }
+}
 .tool-table { width: 100%; margin: 1rem 0; border-collapse: collapse; }
 .tool-table th, .tool-table td { padding: .6rem .5rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
 @media (max-width: 40em) {
