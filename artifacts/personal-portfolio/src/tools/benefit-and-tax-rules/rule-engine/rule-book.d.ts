@@ -2,7 +2,7 @@
 export type RuleValue = number | boolean | string | unknown[] | Record<string, unknown>;
 export type Facts = Record<string, number | boolean | string | unknown[] | Record<string, unknown>>;
 export interface RuleSource { label: string; url: string; detail: string | null }
-export interface RuleExplanation { id: string; title: string; statement: string | null; versionFrom: string; inForceFrom: string; evidenceTier: number | null; sources: RuleSource[] }
+export interface RuleExplanation { id: string; title: string; statement: string | null; versionFrom: string; inForceFrom: string; status: string; sources: RuleSource[] }
 export interface TraceSource { citation: string; url: string | null; role: string; quoteSha256: string | null }
 export interface TraceEntry {
   id: string;
@@ -17,7 +17,6 @@ export interface TraceEntry {
   overridden: boolean;
   value: RuleValue;
   reads: Record<string, unknown>;
-  evidenceTier: number | null;
   matchedCase: { index: number; priority: number; legalBasis: TraceSource[] } | null;
   sources: TraceSource[];
 }

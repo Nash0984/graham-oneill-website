@@ -4706,6 +4706,46 @@
    "expect": 4125000
   }
  ],
+ "snap.eligible": [
+  {
+   "name": "Four-person household passes the federal financial worksheet",
+   "on": "2026-03-01",
+   "facts": {
+    "hh": 4,
+    "earned": 200000,
+    "unearned": 0,
+    "cat": false,
+    "ed": false,
+    "depcare": 0,
+    "child": 0,
+    "medical": 0,
+    "rent": 80000,
+    "util": 0,
+    "homeless": false,
+    "homeless_actual": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Four-person household above the gross income limit fails",
+   "on": "2026-03-01",
+   "facts": {
+    "hh": 4,
+    "earned": 450000,
+    "unearned": 0,
+    "cat": false,
+    "ed": false,
+    "depcare": 0,
+    "child": 0,
+    "medical": 0,
+    "rent": 80000,
+    "util": 0,
+    "homeless": false,
+    "homeless_actual": false
+   },
+   "expect": false
+  }
+ ],
  "snap.exp.entitled": [
   {
    "name": "Test (i): $149.99 income and $100 in the bank: entitled",
