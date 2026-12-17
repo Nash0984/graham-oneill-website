@@ -1,4 +1,4 @@
-- [Personal software showcase](portfolio-showcase.md) — choose real projects for working features and demonstrated coding ability, not production status; exclude the portfolio and APS versions.
+- [Personal software showcase](portfolio-showcase.md) — demonstrate verified user benefit, tool capability and policy traceability, not production status; exclude portfolio and APS versions.
 - [JAWN portfolio evidence](jawn-portfolio-evidence.md) — user confirms authorship and wants VITA, tax, cross-enrollment and predictive work represented without unsupported claims.
 - [Policy-to-software opportunities](policy-systems-opportunities.md) — connect research findings to service ideas, product messaging, portfolio evidence and potential ecosystem collaborators.
 - [Source access routes](integration-access.md) — check native discovery before Admin API, distinguish auth/runtime gaps, and verify remote state before retrying Git cleanup.

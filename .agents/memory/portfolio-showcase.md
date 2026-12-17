@@ -15,6 +15,12 @@ Choose projects for functional correctness and what they demonstrate about the u
 
 **How to apply:** Aim the portfolio at prospective employers and hiring decision-makers, not agency users of a JAWN product. Verify the particular features described by inspecting code, tests, or a working preview/API. Explain what those features demonstrate about the user's technical range, and label prototypes or incomplete projects honestly. A project need not be independently deployed if its functionality and role can be substantiated. If a source cannot be accessed, report the limitation rather than inventing evidence.
 
+For interactive tools, explain both the user's practical benefit—such as improving access, clarifying a process, or reducing administrative burden—and what the working tool demonstrates about the owner's capabilities. The user describes these tools as part of a rules-as-code system designed for compliance by design, using primary sources and explicit policy parameters as much as possible so policy provenance and system behavior can be shown transparently.
+
+**Why:** The user explicitly directed that tool reviews and portfolio descriptions account for both public-service value and the tools as evidence of their capabilities, while preserving the system's source-traceability and transparency intent.
+
+**How to apply:** Review the whole visitor journey and verify the stated user benefit against what the tool actually does. Trace policy behavior to its primary source, jurisdiction, effective date and parameters where available; test the implementation against those rules; and make provenance and limitations visible. Treat compliance-by-design as a design goal unless independently verified evidence supports a stronger claim. Never imply complete provenance, compliance or burden reduction when a source, parameter, implementation path or outcome remains unverified.
+
 The purpose of repository-wide research is to understand the code built across all discoverable Replit projects and GitHub repositories in full detail: each application and its component parts, and how the complete body of work fits together—including shared capabilities, overlap, integration, lineage, and differences in scope or completeness.
 
 **Why:** The user explicitly clarified that the goal is an authoritative, detailed account of the software work across projects and repositories, not merely a shortlist of showcase projects.
