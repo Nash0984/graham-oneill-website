@@ -148,7 +148,6 @@ export const forBrowser = (rule) => ({
   versions: rule.versions.map((version) => ({
     ...pick(version, ['effective', 'status', 'value', 'logic']),
     legal_basis: (version.legal_basis ?? []).map((basis) => pick(basis, ['citation', 'url', 'locator'])),
-    evidence: { tier: version.evidence?.tier ?? null },
   })),
 });
 const byCodeUnit = (a, b) => (a < b ? -1 : Number(a > b));

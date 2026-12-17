@@ -112,6 +112,8 @@ test('the rule lists the screens read are the bundled files, split the same way 
   const again = splitRuleFiles(allRules).files;
   assert.equal(`${JSON.stringify(again.rules)}\n`, rulesText, 'splitting the bundled rules again gives rules.json byte for byte');
   for (const own of OWN_FILES) assert.equal(`${JSON.stringify(again[{ 'school-meals-and-summer-ebt-rules.json': 'schoolMealsAndSummerEbt', 'tanf-rules.json': 'tanf', 'state-eitc-rules.json': 'stateEitc' }[own.file]])}\n`, own.text, own.file);
+  const withEvidence = allRules.map((rule) => ({ ...rule, versions: rule.versions.map((v) => ({ ...v, evidence: { tier: 0 } })) }));
+  assert.deepEqual(splitRuleFiles(withEvidence).files, again, 'full records with version.evidence split identically to running records without it');
 });
 
 test('the browser takes rules from the API only when every rule matches the pinned release, and otherwise the bundled copy', async () => {
