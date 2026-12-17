@@ -1,0 +1,47 @@
+{
+  "name": "@workspace/api-server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26 <27"
+  },
+  "scripts": {
+    "dev": "export NODE_ENV=development && pnpm run build && pnpm run start",
+    "build": "node ./build.mjs",
+    "start": "node --enable-source-maps ./dist/index.mjs",
+    "db:migrate": "node ./src/migrate-dev.mjs",
+    "owner-setup:issue": "node ./scripts/issue-owner-setup-code.mjs",
+    "recording:setup": "node ./scripts/walkthrough-staging.mjs setup",
+    "recording:cleanup": "node ./scripts/walkthrough-staging.mjs cleanup",
+    "test": "tsx --test test/*.test.js",
+    "lint": "pnpm -w run lint",
+    "lint:ts": "pnpm -w run lint:ts",
+    "lint:js": "pnpm -w run lint:js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/exporter-metrics-otlp-http": "^0.302.0",
+    "@opentelemetry/sdk-metrics": "^3.1.2",
+    "@workspace/design-tokens": "workspace:*",
+    "canonicalize": "5.1.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "pino": "^9.14.0",
+    "pino-http": "^10.5.0",
+    "z3-solver": "^5.5.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.10",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "catalog:",
+    "esbuild": "0.28.2",
+    "esbuild-plugin-pino": "^2.3.3",
+    "pino-pretty": "^13.2.0",
+    "thread-stream": "3.1.0",
+    "tsx": "catalog:"
+  }
+}

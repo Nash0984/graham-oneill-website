@@ -1,0 +1,31 @@
+{
+  "name": "@workspace/partner-change-reporting",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.config.ts --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build --config vite.config.ts",
+    "test": "node --test src/*.test.ts",
+    "lint:ts": "pnpm --dir ../.. run lint:ts -- artifacts/partner-change-reporting/src",
+    "typecheck": "tsc --noEmit",
+    "serve": "vite preview --config vite.config.ts --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@uswds/uswds": "3.14.0",
+    "@workspace/design-tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "lucide-react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "sass": "^1.109.0",
+    "typescript": "^5.9.3",
+    "vite": "6.4.6",
+    "wouter": "catalog:"
+  }
+}
