@@ -300,6 +300,14 @@ function save(state: Saved) {
   }
 }
 
+function clearSaved() {
+  try {
+    window.sessionStorage.removeItem(SAVED_KEY);
+  } catch {
+    // Storage is blocked: nothing was saved.
+  }
+}
+
 /**
  * A "Why?" tip: a short link-styled summary beside the thing it explains, closed until the visitor opens it. The panel
  * carries the hidden attribute while closed, so a screen reader's reading order never reaches its tables before the
@@ -574,7 +582,10 @@ export default function TaxCreditsAndBenefitsScreening() {
   };
 
   // A reload keeps the answers: they stay in this browser tab, and Start again clears them.
-  useEffect(() => { save({ answers, results }); }, [answers, results]);
+  useEffect(() => {
+    if (answers === BLANK && results === null) clearSaved();
+    else save({ answers, results });
+  }, [answers, results]);
 
   // Each new screen starts at the top with focus on its heading, so a screen reader reads the question first. The
   // results screen loads on its own, so it calls this again once its heading is there.
@@ -669,6 +680,7 @@ export default function TaxCreditsAndBenefitsScreening() {
   };
 
   const startAgain = () => {
+    clearSaved();
     setAnswers(BLANK);
     setResults(null);
     setStatusCleared(false);
@@ -837,7 +849,7 @@ export default function TaxCreditsAndBenefitsScreening() {
               >{question.id === 'review' ? 'See the results' : 'Continue'}</button>
             </form>
           </div>
-          <VisitSummary answers={answers} />
+          <VisitSummary answers={answers} onStartAgain={startAgain} />
           </div>
         )}
 
@@ -982,7 +994,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
           ))}
         </ul>
       </section>
-      <p className="screener-private">Nothing you type is sent.</p>
+      <p className="screener-private">Nothing you type is sent. Your answers stay in this browser tab until you close it or start again.</p>
       <p className="screener-byline">
         Built from the same-visit tax and benefits help I trained staff to give at Campaign for Working Families.
       </p>
@@ -994,7 +1006,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
  * The visit so far, beside the questions on wide screens: where the household lives, who is on the intake, the filing
  * status, wages and the consents, each as answered so far. It is a reading aid; the quality review is where answers change.
  */
-function VisitSummary({ answers }: { answers: Answers }) {
+function VisitSummary({ answers, onStartAgain }: { answers: Answers; onStartAgain: () => void }) {
   const { household } = answers;
   const people = household.maritalStatus === null ? null : 1 + (household.maritalStatus === 'married' ? 1 : 0) + household.people.length;
   const wages = readAmount('wagesCents', answers.texts.wagesCents);
@@ -1013,6 +1025,11 @@ function VisitSummary({ answers }: { answers: Answers }) {
         {rows.map((row) => <div key={row.key}><dt>{row.key}</dt><dd>{row.value}</dd></div>)}
       </dl>
       <p className="screener-aside-note">Answers stay in this browser tab. Nothing typed here is sent.</p>
+      <p className="screener-aside-note">
+        <button type="button" className="usa-button usa-button--unstyled" onClick={onStartAgain} data-testid="button-visit-start-again">
+          Start again
+        </button>
+      </p>
     </aside>
   );
 }

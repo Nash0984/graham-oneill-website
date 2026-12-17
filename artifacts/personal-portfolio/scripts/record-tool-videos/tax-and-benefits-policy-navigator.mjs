@@ -3,7 +3,7 @@
 // card and closed by a card with the estimate. The navigator runs on its own host; NAVIGATOR_URL points the recording
 // at a copy of it, such as `policy-system serve --seed-sql-dev` from Nash0984/tax-benefits-policy-system.
 // Each caption names what it describes, so the recorder keeps the caption off the screen whenever that is out of frame.
-const PUBLIC_HOST = 'https://tax-benefits-policy-system.vercel.app';
+const PUBLIC_HOST = 'https://tax-benefits-policy-system-production-7d3854b0.up.railway.app';
 
 export const video = {
   name: 'tax-and-benefits-policy-navigator',

@@ -133,7 +133,6 @@ export function Layout({ children }: { children: ReactNode }) {
               <a href={LINKEDIN} data-testid="link-footer-linkedin">LinkedIn</a>
             </li>
           </ul>
-          <p className="footer-note">No tracking, no cookies.</p>
         </div>
       </footer>
     </>

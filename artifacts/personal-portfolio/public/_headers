@@ -1,3 +1,4 @@
+# script-src and connect-src allow Cloudflare Web Analytics (cookie-free aggregate traffic metrics enabled on the zone).
 # connect-src also allows the rules API, from which the tax credits and benefits screening fetches the rules of the
 # release its build pinned. Those requests carry only the release and rule ids, never anything typed into a tool.
 /*
@@ -6,7 +7,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://benefit-and-tax-rules-api.graham-oneill.workers.dev; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://benefit-and-tax-rules-api.graham-oneill.workers.dev https://cloudflareinsights.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
 
 /fonts/*.woff2
   Cache-Control: public, max-age=31536000, immutable

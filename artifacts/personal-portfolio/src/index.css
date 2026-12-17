@@ -291,9 +291,8 @@ p, li { max-width: var(--measure); }
 .footer-grid { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .5rem 2rem; }
 .site-footer p { margin: .2rem 0; }
 .footer-line { color: var(--text); font: 600 var(--text-base) var(--serif); }
-.footer-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; grid-row: span 2; list-style: none; margin: 0; padding: 0; }
+.footer-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; list-style: none; margin: 0; padding: 0; }
 .footer-links a { display: inline-flex; min-height: 2.75rem; align-items: center; }
-.footer-note { font-size: var(--text-sm); }
 .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
 .reveal.is-in { opacity: 1; transform: translateY(0); }
 .stagger { animation: stagger-in .65s both; animation-delay: calc(var(--d, 0) * 90ms); }

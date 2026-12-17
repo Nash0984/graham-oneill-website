@@ -193,9 +193,10 @@ test('Tools lists the Tax and Benefits Policy Navigator at its public address an
   // Dec 5, 2026: Graham renamed it from the Living Policy Manual to the Tax and Benefits Policy System.
   // Dec 6, 2026: renamed again, to the Tax and Benefits Policy Navigator. Its hosted address keeps the older name.
   // Dec 12, 2026: Graham moved its hosting from Render to Vercel.
+  // Dec 17, 2026: updated to the live Railway deployment after the Vercel deployment was removed.
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
   const links = readFileSync(new URL('../src/data/tool-links.ts', import.meta.url), 'utf8');
-  assert.match(links, /policyNavigator: 'https:\/\/tax-benefits-policy-system\.vercel\.app',/);
+  assert.match(links, /policyNavigator: 'https:\/\/tax-benefits-policy-system-production-7d3854b0\.up\.railway\.app',/);
   assert.match(tools, /linkId: 'policyNavigator',/);
   assert.match(tools, /name: 'Tax and Benefits Policy Navigator',/);
   assert.match(tools, /action: 'Open the policy navigator',/);
@@ -249,9 +250,9 @@ test('Tools lists partner change reporting at its public address and names no JA
   assert.doesNotMatch(partnerRow, /Maryland|\bfiled with\b/);
   const ownSiteRows = tools.match(/where: OWN_SITE,/g) ?? [];
   assert.equal(ownSiteRows.length, 1, 'only the Navigator advertises its free host');
-  // The partner app's old Vercel copy is retired; the only vercel.app address left is the Navigator's.
+  // Both retired Vercel copies are gone; no vercel.app addresses remain in tool-links.ts.
   assert.doesNotMatch(tools, /github\.com\/Nash0984\/partner-change-reporting|partner-change-reporting[\w-]*\.vercel\.app/);
-  assert.deepEqual(links.match(/https:\/\/[\w.-]+\.vercel\.app/g), ['https://tax-benefits-policy-system.vercel.app']);
+  assert.doesNotMatch(links, /https:\/\/[\w.-]+\.vercel\.app/);
   assert.doesNotMatch(tools, /https:\/\/[\w.-]+\.(vercel\.app|onrender\.com|appliedpolicysystems\.com)/);
   assert.doesNotMatch(tools, /\bJAWN\b|\btenant\b/i);
   const blueprint = readFileSync(new URL('../src/pages/notes/where-ai-touches-a-benefits-case.tsx', import.meta.url), 'utf8');

@@ -26,9 +26,10 @@ test('every page asks browsers to keep using HTTPS for six months', () => {
   assert.match(read('../public/_headers'), /^\/\*\n  Strict-Transport-Security: max-age=15552000$/m);
 });
 
-test('the app allows only its own scripts, never inline ones', () => {
+test('the app allows only its own scripts and Cloudflare Web Analytics, never inline scripts', () => {
   const appHeaders = read('../public/_headers');
 
-  assert.match(appHeaders, /script-src 'self'/);
+  assert.match(appHeaders, /script-src 'self' https:\/\/static\.cloudflareinsights\.com;/);
+  assert.match(appHeaders, /connect-src[^;]*https:\/\/cloudflareinsights\.com/);
   assert.doesNotMatch(appHeaders, /script-src[^;]*unsafe-inline/);
 });
