@@ -964,9 +964,9 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
       </ul>
       <h2 className="screener-start-title">How one visit connects tax and benefits</h2>
       <ol className="usa-list screener-bring" data-testid="list-one-visit">
-        <li>The intake follows Form 13614-C and adds a few site questions needed for benefit checks.</li>
+        <li>The intake follows Form 13614-C (the IRS intake form for free tax sites) and adds a few site questions needed for benefit checks.</li>
         <li>An IRS-certified volunteer settles filing status and prepares the return in the tax site’s software.</li>
-        <li>The taxpayer chooses which checks may use return information (consent to use). Separately, consent to disclose lets the site prepare a referral with listed details for a named agency. Saying no to either does not affect tax preparation.</li>
+        <li>The taxpayer chooses which benefit checks may use their tax answers (consent to use). Separately, they choose whether the site may share listed details in a referral to a named agency (consent to disclose). Saying no to either does not affect tax preparation.</li>
         <li>A second volunteer reviews the answers and forms. Results put the estimated refund and selected benefit checks side by side: what the family may qualify for, what to do next and how one program may help with another.</li>
       </ol>
       <p>The tool covers those parts in 6 steps: the household, filing status, income, expenses, consents and quality review.</p>
@@ -997,7 +997,8 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
       </section>
       <p className="screener-private">Your answers stay in this browser tab. The tool loads program rules online but sends no answers. It can prepare a referral with only the details the taxpayer chose to disclose; this website does not send the referral. The taxpayer or tax site gives it to the named agency, which decides eligibility.</p>
       <p className="screener-byline">
-        Built from the same-visit tax and benefits help I trained staff to give at Campaign for Working Families.
+        Built from the same-visit tax and benefits help I trained staff to give at Campaign for Working Families and the{' '}
+        <Link href="/work#case-tax-and-benefits">Tax and benefits at one table</Link> program I led in Maryland.
       </p>
     </div>
   );

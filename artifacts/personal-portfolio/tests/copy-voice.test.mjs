@@ -16,7 +16,7 @@ const contact = readFileSync(new URL('../src/pages/contact.tsx', import.meta.url
 const guide = readFileSync(new URL('../../../docs/website-voice.md', import.meta.url), 'utf8');
 
 test('portfolio narrative uses first person and keeps the approved positioning', () => {
-  assert.match(home, /I make <em>complex public programs<\/em> easier to use, and easier to run\./);
+  assert.match(home, /I make <em>complex public programs<\/em> easier to use—and easier to run\./);
   // The November 2026 plan names the tools and the rules they follow; "I also write code" was retired with it.
   assert.match(home, /I also build software/);
   // Nov 27, 2026: Graham asked that the site lead with program leadership, with software as a supporting skill.
@@ -289,9 +289,8 @@ test('Tools states the limits of the screening and immigration rows from their r
 
 test('Tools links QC Platform and describes example records and authorized sign-in', () => {
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
-  // Dec 12, 2026: its Render service is suspended, so it has no default address until it is served again.
   const links = readFileSync(new URL('../src/data/tool-links.ts', import.meta.url), 'utf8');
-  assert.match(links, /qcPlatform: '',/);
+  assert.match(links, /qcPlatform: 'https:\/\/qc\.appliedpolicysystems\.com',/);
   assert.match(tools, /linkId: 'qcPlatform',/);
   assert.match(tools, /testId: 'link-tool-qc-platform-run'/);
   // Dec 11, 2026: the row shows the apsllccode name. "QC" is an acronym the naming guidance avoids; ids,
@@ -300,8 +299,9 @@ test('Tools links QC Platform and describes example records and authorized sign-
   assert.doesNotMatch(tools, /name: 'QC Platform'/);
   assert.match(tools, /id: 'tool-qc-review',/);
   assert.match(tools, /walkthroughs show QC Platform with practice cases/);
-  assert.match(tools, /Staff access requires an authorized\s+account/);
-  assert.match(tools, /where: 'Separate service\.'/);
+  assert.match(tools, /create a practice account or sign in with an\s+authorized staff account/);
+  const qcRow = tools.slice(tools.indexOf("id: 'tool-qc-review'"));
+  assert.match(qcRow, /where: OWN_SITE_PARTNER,/);
   assert.doesNotMatch(tools, /Sign in as a QC reviewer|Example State/);
   assert.doesNotMatch(tools, /\bJAWN\b|synthetic|Maryland/i);
 });

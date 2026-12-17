@@ -18,7 +18,7 @@ export default function Home() {
         <div className="hero-text">
           <p className="eyebrow stagger" style={{ ['--d' as string]: 0 }}>Benefits access, tax and public programs</p>
           <h1 id="hero-title" className="stagger" style={{ ['--d' as string]: 1 }}>
-            I make <em>complex public programs</em> easier to use, and easier to run.
+            I make <em>complex public programs</em> easier to use—and easier to run.
           </h1>
           <p className="lede stagger" style={{ ['--d' as string]: 2 }}>
             For {claimText('career.experience-years')} I've led public programs and the teams and partners behind them—from

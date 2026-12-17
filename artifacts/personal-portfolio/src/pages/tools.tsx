@@ -136,7 +136,8 @@ const TOOLS: Tool[] = [
           <p id="tool-partner-change-reporting-note">
             Apply and the API directory are public. Staff screens require an account and can
             review Medicaid records before asking for more; VITA e-file screens are previews, never filed. Organizations
-            send reports through the signed API, and consent uses a one-time code; do not enter real personal or taxpayer information on the public version.
+            send reports through the signed API, and consent uses a one-time code. The public copy saves the names,
+            answers and contact details you enter, so do not enter real personal or taxpayer information on the public version.
           </p>
         </details>
         <PartnerChangeReportingVideos />
@@ -153,13 +154,14 @@ const TOOLS: Tool[] = [
     answers: 'A SNAP quality control review from the case record to supervisor clearance, with policy guidance, quality checks, reporting and audit history.',
     purpose: 'Keeps case reviews, rules and sign-offs together so reviewers can focus on the case, not paperwork.',
     forWhom: 'State quality control reviewers, supervisors and payment accuracy teams',
-    where: 'Separate service.',
+    where: OWN_SITE_PARTNER,
     more: (
       <>
         <details className="tools-tip">
           <summary>Before you open it</summary>
           <p id="tool-qc-platform-note">
-            The walkthroughs show QC Platform with practice cases. Staff access requires an authorized account.
+            The walkthroughs show QC Platform with practice cases. You can create a practice account or sign in with an
+            authorized staff account.
           </p>
         </details>
         <QcPlatformVideos />

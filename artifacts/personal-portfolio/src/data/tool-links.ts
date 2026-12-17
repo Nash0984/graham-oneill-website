@@ -14,10 +14,10 @@ export const TOOL_LINK_SETTINGS: Record<ToolLinkId, string> = {
   partnerReporting: 'VITE_TOOL_URL_PARTNER_REPORTING',
 };
 
-/** Used when a setting is not set. The quality control system is off until it has a live address. */
+/** Used when a setting is not set. */
 export const DEFAULT_TOOL_LINKS: ToolLinks = {
   policyNavigator: 'https://tax-benefits-policy-system-production-7d3854b0.up.railway.app',
-  qcPlatform: '',
+  qcPlatform: 'https://qc.appliedpolicysystems.com',
   partnerReporting: 'https://cpvp.appliedpolicysystems.com',
 };
 
