@@ -189,8 +189,8 @@ export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, 
 
 /** The line over the summary: how many programs the one visit checked and how many the family may get. */
 export function summaryLead({ checked, consented, likely, cantTell }, total = PROGRAMS.length) {
-  if (consented === 0) return `The intake can check ${total} benefits programs, but the taxpayer signed no consent to use, so none was checked.`;
-  if (checked === 0) return 'The taxpayer signed a consent to use, but none of those checks can run yet. Each row says why.';
+  if (consented === 0) return 'No benefits checks ran because the taxpayer did not consent to the site using return information for them. The tax return still goes ahead.';
+  if (checked === 0) return 'The taxpayer signed a consent to use, but none of the selected checks could run. Each row explains why.';
   const may = likely === 0 ? 'none looks likely' : `the family may qualify for ${likely}`;
   const unsure = cantTell > 0 ? `, and the screen can't tell yet for ${cantTell}` : '';
   return `The intake checked ${checked} of ${total} benefits ${plural(total, 'program', 'programs')}: ${may}${unsure}.`;

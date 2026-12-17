@@ -82,8 +82,8 @@ export default function Home() {
         </div>
         <ul className="home-tools-grid">
           <li className="home-tools-card">
-            <h3><Link href="/tools/tax-credits-and-benefits-screening">Tax and Benefits Screener</Link></h3>
-            <p>Estimates federal refunds and checks SNAP, Medicaid/CHIP, WIC, LIHEAP, school meals, Summer EBT and TANF.</p>
+            <h3><Link href="/tools/tax-credits-and-benefits-screening">Tax help and benefits in one visit</Link></h3>
+            <p>One tax-site intake estimates a refund and checks selected public benefits. Results show next steps and where one program may help with another.</p>
           </li>
           <li className="home-tools-card">
             <h3><Link href="/tools/benefits-by-immigration-status">Benefits by immigration status</Link></h3>

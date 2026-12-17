@@ -58,7 +58,7 @@ test('no consent to use: nothing is checked, and the lead says so', () => {
   const summary = crossEnrollment(visit({ uses: null }));
   assert.equal(summary.checked, 0);
   assert.ok(summary.rows.every((entry) => entry.outcome === 'not_consented'));
-  assert.equal(summaryLead(summary), 'The intake can check 7 benefits programs, but the taxpayer signed no consent to use, so none was checked.');
+  assert.equal(summaryLead(summary), 'No benefits checks ran because the taxpayer did not consent to the site using return information for them. The tax return still goes ahead.');
 });
 
 test('no State in Part I: SNAP still runs on federal figures, and the State programs wait for the place', () => {
@@ -94,9 +94,9 @@ test('a consent signed only for checks that cannot run says so, and never says n
   assert.equal(row(summary, 'wic').outcome, 'needs_place');
   assert.equal(summary.checked, 0);
   assert.equal(summary.consented, 1);
-  assert.equal(summaryLead(summary), 'The taxpayer signed a consent to use, but none of those checks can run yet. Each row says why.');
+  assert.equal(summaryLead(summary), 'The taxpayer signed a consent to use, but none of the selected checks could run. Each row explains why.');
   const onlyTanf = crossEnrollment(visit({ jurisdiction: 'ID', county: '', uses: Object.fromEntries(PROGRAMS.map(({ id }) => [id, id === 'tanf'])) }));
-  assert.equal(summaryLead(onlyTanf), 'The taxpayer signed a consent to use, but none of those checks can run yet. Each row says why.');
+  assert.equal(summaryLead(onlyTanf), 'The taxpayer signed a consent to use, but none of the selected checks could run. Each row explains why.');
 });
 
 test('a member who may be an ineligible non-citizen: SNAP can\'t tell, and no other program counts SNAP (7 CFR 273.4, 273.11(c))', () => {

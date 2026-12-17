@@ -282,7 +282,7 @@ test('Tools states the limits of the screening and immigration rows from their r
   assert.equal(rules.jurisdictions.length, 9);
   assert.match(rules.about, /for Medicaid and CHIP, SNAP and TANF only/);
   assert.match(tools, /Nine jurisdictions add rules for Medicaid\/CHIP, SNAP and TANF only/);
-  assert.match(tools, /SNAP estimates include utility allowances where shared rules support them/);
+  assert.match(tools, /SNAP estimates include standard utility allowances where the shared rules support them/);
   assert.match(screening, /SNAP utility allowances the shared rules do not hold yet/);
   assert.doesNotMatch(tools, /leaves out utility allowances/);
 });
@@ -306,12 +306,15 @@ test('Tools links QC Platform and describes example records and authorized sign-
   assert.doesNotMatch(tools, /\bJAWN\b|synthetic|Maryland/i);
 });
 
-test('the screener page says how it differs from the other tools, and its name lives in one place', () => {
-  // Dec 12, 2026: Graham asked that the screener's name match the Tax and Benefits Policy Navigator and that
-  // the page say how it differs from the other tools. The name is a working name until he confirms it.
+test('the tax and benefits visit explains cross-enrollment and distinguishes the other tools', () => {
   const page = readFileSync(new URL('../src/pages/tax-credits-and-benefits-screening.tsx', import.meta.url), 'utf8');
   const blueprint = readFileSync(new URL('../src/pages/notes/where-ai-touches-a-benefits-case.tsx', import.meta.url), 'utf8');
-  assert.equal(META.taxCreditsAndBenefitsScreening.title, 'Tax and Benefits Screener');
+  assert.equal(META.taxCreditsAndBenefitsScreening.title, 'Tax help and benefits in one visit');
+  assert.match(page, /That connected approach is called\s+cross-enrollment/);
+  assert.match(page, /consent to use/);
+  assert.match(page, /consent to disclose/);
+  assert.match(page, /does not affect tax preparation/);
+  assert.match(page, /loads program rules online but sends no answers/);
   assert.match(page, /How it differs from my other tools/);
   // Dec 12, 2026: Graham meant every other tool on the site. Each Tools row after the screener gets one line,
   // in Tools page order, linked to its row.

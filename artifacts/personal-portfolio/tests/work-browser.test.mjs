@@ -1020,7 +1020,7 @@ for (const width of [390, 1280]) {
     try {
       await page.goto(`${baseURL}/tools`);
       for (const [rowId, file, name] of [
-        ['tool-screening', 'tax-credits-and-benefits-screening', 'Tax and Benefits Screener'],
+        ['tool-screening', 'tax-credits-and-benefits-screening', 'Tax help and benefits in one visit'],
         ['tool-immigration-status', 'benefits-by-immigration-status', 'Benefits by immigration status'],
         ['tool-form-checker', 'medical-exemption-form-checker', 'Medical exemption form checker'],
         ['tool-plain-language-glossary', 'plain-language-public-benefits-glossary', 'Plain language benefits glossary'],
@@ -1062,7 +1062,7 @@ test('every individual tool page uses the shared accessible video player with de
   page.on('pageerror', (error) => errors.push(error.message));
   try {
     for (const [route, file, name] of [
-      ['/tools/tax-credits-and-benefits-screening', 'tax-credits-and-benefits-screening', 'Tax and Benefits Screener'],
+      ['/tools/tax-credits-and-benefits-screening', 'tax-credits-and-benefits-screening', 'Tax help and benefits in one visit'],
       ['/tools/benefits-by-immigration-status', 'benefits-by-immigration-status', 'Benefits by immigration status'],
       ['/tools/medical-exemption-form-checker', 'medical-exemption-form-checker', 'Medical exemption form checker'],
       ['/tools/plain-language-public-benefits-glossary', 'plain-language-public-benefits-glossary', 'Plain language benefits glossary'],
@@ -1246,9 +1246,11 @@ const CONSENT_STATEMENTS = [
   'If you believe your tax return information has been disclosed or used improperly in a manner unauthorized by law or without your permission, you may contact the Treasury Inspector General for Tax Administration (TIGTA) by telephone at 1-800-366-4484, or by email at complaints@tigta.treas.gov.',
 ];
 
-test('the tax credits and SNAP screening walks a VITA site visit at phone width', async () => {
+test('one tax-site visit connects tax results with optional benefit checks at phone width', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
+  const requests = [];
+  page.on('request', (request) => requests.push({ method: request.method(), url: request.url() }));
   page.on('pageerror', (error) => errors.push(error.message));
   const heading = () => page.evaluate(() => document.activeElement?.textContent?.trim());
   const changeAnswer = async (name) => {
@@ -1279,6 +1281,8 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
   };
   try {
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
+    await page.getByRole('heading', { level: 1, name: 'Tax help and benefits in one visit' }).waitFor();
+    assert.match(await page.locator('.screener-start').innerText(), /cross-enrollment[\s\S]*consent to use[\s\S]*consent to disclose[\s\S]*does not affect tax preparation/);
     // The sample family without its consents: the return shows, and no benefits check runs.
     await page.getByTestId('button-wages-2220000').click();
     await page.getByTestId('text-screen-refund').filter({ hasText: '$10,271' }).waitFor();
@@ -1295,8 +1299,8 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     }
     assert.equal(await page.getByTestId('text-snap-estimate').count(), 0, 'no SNAP figure without a consent to use');
     assert.equal(await row('text-no-referral'), 'No referral: the taxpayer did not consent to disclosure.');
-    // The cross-enrollment summary sits under the refund and lists all 7 programs, none checked without a consent.
-    assert.equal(await row('text-cross-enrollment-lead'), 'The intake can check 7 benefits programs, but the taxpayer signed no consent to use, so none was checked.');
+    // The cross-enrollment summary sits under the refund and explains why no benefit checks ran.
+    assert.equal(await row('text-cross-enrollment-lead'), 'No benefits checks ran because the taxpayer did not consent to the site using return information for them. The tax return still goes ahead.');
     assert.equal(await page.getByTestId('table-cross-enrollment').locator('tbody tr').count(), 7);
 
     // The sample family with both consents signed, which the visitor chooses on the start screen.
@@ -1347,8 +1351,10 @@ test('the tax credits and SNAP screening walks a VITA site visit at phone width'
     await openTip('tip-tanf');
     assert.match(await ruleDetail('tip-tanf', 'tanf.screen.maximum-grant'), /version in force from January 1, 2026\.$/);
     assert.match(await page.getByTestId('referral').innerText(), /Rests on the consent to disclose[\s\S]*the Pennsylvania agency that runs SNAP, Medicaid and TANF[\s\S]*County\s*Philadelphia[\s\S]*Rent or mortgage a month\s*\$1,000/);
-    assert.equal(await row('text-referral-not-sent'), 'This website sends nothing. The taxpayer, or the tax site under the signed consent, gives the referral to the Pennsylvania agency that runs SNAP, Medicaid and TANF.');
+    assert.equal(await row('text-referral-not-sent'), 'This website does not send the referral. The taxpayer, or the tax site under the signed consent, gives it to the Pennsylvania agency that runs SNAP, Medicaid and TANF.');
     assert.match(await page.getByTestId('referral').innerText(), /Taxpayer name\s*Jordan Rivera/);
+    assert.deepEqual(requests.filter((request) => request.method !== 'GET'), [], 'the tool makes no data-submission requests');
+    assert.ok(requests.every(({ url }) => !url.includes('22200')), 'the sample wages do not appear in request URLs');
     await openTip('tip-refund');
     await page.getByRole('button', { name: /\$30,000/ }).click();
     await page.getByTestId('row-eitc').filter({ hasText: '$6,024' }).waitFor();

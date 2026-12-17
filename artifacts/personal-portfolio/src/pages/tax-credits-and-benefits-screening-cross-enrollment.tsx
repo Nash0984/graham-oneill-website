@@ -38,11 +38,11 @@ export default function CrossEnrollmentSummary({ roster, who, jurisdiction, coun
   const notConsented = summary.rows.some((row) => row.outcome === 'not_consented');
   return (
     <section aria-labelledby="every-program" className="screener-programs" data-testid="cross-enrollment">
-      <h2 id="every-program">Every program from this one visit</h2>
+      <h2 id="every-program">Benefits checks from one visit</h2>
       <p className="screener-snap-lead" data-testid="text-cross-enrollment-lead">{summaryLead(summary)}</p>
       <p>
-        The same intake answers feed every check the taxpayer signed for, so the family does not answer them again for
-        each program. Each agency decides.
+        The tool reuses the same answers for each check the taxpayer chose, so the family does not repeat them. One
+        program may help with another; each agency decides eligibility.
       </p>
       <table className="tool-table screener-programs-table" data-testid="table-cross-enrollment">
         <caption className="sr-only">Each benefits program, its result and what happens next</caption>
@@ -69,13 +69,13 @@ export default function CrossEnrollmentSummary({ roster, who, jurisdiction, coun
       </table>
       {notConsented && (
         <p>
-          A check the taxpayer did not sign for stays unchecked.{' '}
+          A benefit check stays off unless the taxpayer agrees to it.{' '}
           <button type="button" className="usa-button usa-button--unstyled screener-inline-button" onClick={onChangeConsents}>Change the consents</button>
         </p>
       )}
       {summary.links.length > 0 && (
         <>
-          <h3 className="screener-check-title">How one program opens another</h3>
+          <h3 className="screener-check-title">How one program may help with another</h3>
           <ul className="usa-list" data-testid="list-cross-enrollment-links">
             {summary.links.map((link) => (
               <li key={link.id}>

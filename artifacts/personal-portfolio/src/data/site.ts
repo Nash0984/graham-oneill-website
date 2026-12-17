@@ -36,12 +36,10 @@ export const META = {
       'Tools I built to help people navigate public programs and help staff apply rules, check forms and review cases.',
   },
   taxCreditsAndBenefitsScreening: {
-    // The tool's one display name: its page, its Tools row, the notes that name it and its walkthrough script all
-    // read it from here. Dec 12, 2026: working name, matching the Tax and Benefits Policy Navigator, until Graham
-    // confirms it. The route and file names still say tax-credits-and-benefits-screening.
-    title: 'Tax and Benefits Screener',
+    // The page, Tools row and walkthrough share this display name; the route stays unchanged.
+    title: 'Tax help and benefits in one visit',
     description:
-      'Estimate a family\'s 2026 refund at a free tax site, then check SNAP, Medicaid, WIC, school meals and more from the same answers, on signed consent.',
+      'I built a browser tool showing one tax-site visit: a refund, selected benefit checks, next steps and referral choices. Answers stay in the browser.',
   },
   benefitsByImmigrationStatus: {
     title: 'Benefits by immigration status',

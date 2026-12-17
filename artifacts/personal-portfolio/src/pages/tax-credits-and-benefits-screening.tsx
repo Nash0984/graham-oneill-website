@@ -892,7 +892,7 @@ export default function TaxCreditsAndBenefitsScreening() {
               { term: 'Covers', detail: 'W-2 wages up to $100,000, the taxpayer, a spouse and up to 5 other people' },
               { term: 'Consents', detail: 'A consent to use for each benefits check and a consent to disclose for a referral, each signed with a PIN the taxpayer types' },
               { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, the amount of income other than wages, State income taxes other than the earned income credit, SNAP utility allowances the shared rules do not hold yet, SNAP resource limits, a SNAP member\'s immigration status, Medicaid for people 65 or older, the WIC nutrition risk check, LIHEAP limits a jurisdiction sets below the federal maximum, whether a State takes part in Summer EBT, TANF jurisdictions without published income limits in the shared rules, and TANF resources, work rules and time limits' },
-              { term: 'Your entries', detail: 'Stay in this browser tab. Nothing is sent, and no referral leaves the page.' },
+              { term: 'Your entries', detail: 'Stay in this browser tab. The tool loads program rules online, but sends no answers or referral.' },
             ]}
           />
           <h3>Use it at a tax site</h3>
@@ -945,13 +945,14 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
         <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
         <p className="lede">
-          At a free tax site, one intake can do two jobs. It estimates the family's refund, its credits and the State
-          earned income credit, and it checks the family for benefits from the same answers, which is called
-          cross-enrollment. The benefits checks cover Supplemental Nutrition Assistance Program
-          (SNAP) benefits, Medicaid, the Children's Health Insurance Program (CHIP), the Special Supplemental Nutrition
-          Program for Women, Infants, and Children (WIC), the Low Income Home Energy Assistance Program (LIHEAP), free
-          or reduced price school meals, Summer EBT and Temporary Assistance for Needy Families (TANF) cash assistance.
-          Each check runs only on the taxpayer's signed consent, and the return is prepared either way.
+          This tool shows how one free tax-site visit can connect tax preparation with selected benefit checks. It
+          estimates tax credits and a refund, then reuses the same answers to check public benefits. Results show
+          possible next steps and where one program may help with another. That connected approach is called
+          cross-enrollment.
+        </p>
+        <p>
+          Checks can include SNAP food benefits; Medicaid and CHIP health coverage; WIC nutrition support; help with
+          energy bills (LIHEAP); free or reduced-price school meals; Summer EBT; and TANF cash assistance.
         </p>
       </header>
       <h2 className="screener-start-title">What the taxpayer brings</h2>
@@ -961,12 +962,12 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         <li>Picture ID</li>
         <li>The monthly rent, utilities and child care, for the benefits checks</li>
       </ul>
-      <h2 className="screener-start-title">How one visit reaches every program</h2>
+      <h2 className="screener-start-title">How one visit connects tax and benefits</h2>
       <ol className="usa-list screener-bring" data-testid="list-one-visit">
-        <li>A screener goes over Form 13614-C with the taxpayer, with a few site questions the benefits checks need.</li>
-        <li>An IRS-certified volunteer settles the filing status and prepares the return.</li>
-        <li>A benefits screener, often from a partner organization, offers each benefits check on a signed consent to use, and a referral on a separate consent to disclose. The return is prepared whatever the taxpayer decides.</li>
-        <li>A quality reviewer goes over every answer and both consents with the taxpayer. The results show the refund and every program side by side: what the family may get, what to do next, and where one program opens another.</li>
+        <li>The intake follows Form 13614-C and adds a few site questions needed for benefit checks.</li>
+        <li>An IRS-certified volunteer settles filing status and prepares the return in the tax site’s software.</li>
+        <li>The taxpayer chooses which checks may use return information (consent to use). Separately, consent to disclose lets the site prepare a referral with listed details for a named agency. Saying no to either does not affect tax preparation.</li>
+        <li>A second volunteer reviews the answers and forms. Results put the estimated refund and selected benefit checks side by side: what the family may qualify for, what to do next and how one program may help with another.</li>
       </ol>
       <p>The tool covers those parts in 6 steps: the household, filing status, income, expenses, consents and quality review.</p>
       <p className="screener-start-actions">
@@ -985,8 +986,8 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
       <section className="screener-others" aria-labelledby="screener-others-title">
         <h2 id="screener-others-title" className="screener-start-title">How it differs from my other tools</h2>
         <p>
-          This screener follows one free tax site visit: the intake in Form 13614-C order, the federal return, then
-          every benefits check the taxpayer signs for, side by side. Each of my other tools does a different job:
+          This tool follows one tax-site visit: the intake, tax return, selected benefits checks and next steps, all
+          from one set of answers. It also shows where one program may help with another. My other tools do different jobs:
         </p>
         <ul className="usa-list" data-testid="list-screener-others">
           {OTHER_TOOLS.map((tool) => (
@@ -994,7 +995,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
           ))}
         </ul>
       </section>
-      <p className="screener-private">Nothing you type is sent. Your answers stay in this browser tab until you close it or start again.</p>
+      <p className="screener-private">Your answers stay in this browser tab. The tool loads program rules online but sends no answers. It can prepare a referral with only the details the taxpayer chose to disclose; this website does not send the referral. The taxpayer or tax site gives it to the named agency, which decides eligibility.</p>
       <p className="screener-byline">
         Built from the same-visit tax and benefits help I trained staff to give at Campaign for Working Families.
       </p>

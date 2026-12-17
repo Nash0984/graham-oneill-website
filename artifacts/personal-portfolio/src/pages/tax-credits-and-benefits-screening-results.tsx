@@ -429,7 +429,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
 
       <section aria-labelledby="benefits-checks" data-testid="benefits-checks">
         <h2 id="benefits-checks">Benefits checks</h2>
-        <p>Each check uses the intake answers only if the taxpayer signed a consent to use for it. Nothing is sent anywhere.</p>
+        <p>Each check uses the intake answers only if the taxpayer signed a consent to use for it. The tool loads program rules online, but sends no taxpayer answers.</p>
 
         <h3 className="screener-check-title">SNAP screening</h3>
         {consentToUse?.uses.snap ? (
@@ -575,7 +575,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
             <p className="screener-basis">Rests on the consent to disclose, signed {longDate(referral.signedOn)}.</p>
             <p>This referral is prepared for the taxpayer to take or send to {agency}. It carries these fields, and nothing else from the return:</p>
             <ReferralTable fields={referralFields} label={`Referral to ${agency}`} />
-            <p className="screener-strong" data-testid="text-referral-not-sent">This website sends nothing. The taxpayer, or the tax site under the signed consent, gives the referral to {agency}.</p>
+            <p className="screener-strong" data-testid="text-referral-not-sent">This website does not send the referral. The taxpayer, or the tax site under the signed consent, gives it to {agency}.</p>
           </>
         ) : (
           <p className="screener-strong" data-testid="text-no-referral">

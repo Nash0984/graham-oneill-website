@@ -1,4 +1,4 @@
-A tax-site volunteer helps a single parent. Recently unemployed, what credits and benefits might their family get?
+A tax-site volunteer helps a single parent. One visit can connect the family’s tax return with selected benefit checks.
 
 California; parent, 34, valid work SSN.
 
@@ -18,13 +18,15 @@ $1,100 rent; separate heat adds $686 allowance.
 
 $40 in bank; SNAP within 7 days.
 
-Both consents carry taxpayer and site names.
+Both forms name the taxpayer and tax site.
 
-Two required consents; nothing starts checked.
+Consent to use: choose each benefit check.
 
-Parent signs consent to use with a PIN.
+Taxpayer signs consent to use with a PIN.
 
-Disclosure consent lists referral fields; parent signs.
+Consent to disclose lists the referral details.
+
+The taxpayer may decline either form; tax preparation continues.
 
 They could get back about $4,585.
 

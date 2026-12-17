@@ -36,8 +36,8 @@ export const video = {
     await r.begin('/tools', tool, {
       label: TOOL_NAME,
       title: 'A tax-site volunteer helps a single parent',
-      detail: 'Recently unemployed, what credits and benefits might their family get?',
-      where: 'grahamoneill.com/tools/tax-credits-and-benefits-screening',
+      detail: 'One visit can connect the family’s tax return with selected benefit checks.',
+      where: 'Open this tool from the Tools page',
     });
     await r.click(tool, false);
     await r.click(page.getByRole('button', { name: 'Start the intake' }), false);
@@ -100,7 +100,7 @@ export const video = {
     const taxpayerName = page.getByRole('textbox', { name: 'Taxpayer\'s name' });
     const siteName = page.getByRole('textbox', { name: 'Tax site name' });
     await r.show(taxpayerName);
-    await r.say('Both consents carry taxpayer and site names', [taxpayerName, siteName]);
+    await r.say('Both forms name the taxpayer and tax site.', [taxpayerName, siteName]);
     await r.type(taxpayerName, 'Ana Lopez');
     await r.type(siteName, 'Eastside Free Tax Site');
     const useForm = page.getByTestId('consent-to-use');
@@ -110,21 +110,22 @@ export const video = {
     const mealsUse = page.getByRole('checkbox', { name: 'School meals screening (free or reduced price)' });
     const summerUse = page.getByRole('checkbox', { name: 'Summer EBT screening' });
     await r.show(snapUse);
-    await r.say('Two required consents; nothing starts checked', [snapUse, wicUse]);
+    await r.say('Consent to use: choose each benefit check.', [snapUse, wicUse]);
     for (const use of [snapUse, healthUse, wicUse]) await r.check(use);
     await r.show(mealsUse);
     for (const use of [mealsUse, summerUse]) await r.check(use);
     const usePin = page.getByRole('textbox', { name: 'PIN to sign the consent to use' });
     await r.show(usePin);
-    await r.say('Parent signs consent to use with a PIN', [usePin, useForm.getByText(/^Date: /u)]);
+    await r.say('Taxpayer signs consent to use with a PIN.', [usePin, useForm.getByText(/^Date: /u)]);
     await r.type(usePin, '58213');
     const discloseForm = page.getByTestId('consent-to-disclose');
     const fields = discloseForm.getByTestId('referral-fields');
     const referral = page.getByRole('checkbox', { name: /agrees to this referral/ });
     const disclosePin = page.getByRole('textbox', { name: 'PIN to sign the consent to disclose' });
     await r.show(fields);
-    await r.say('Disclosure consent lists referral fields; parent signs', fields);
+    await r.say('Consent to disclose lists the referral details.', fields);
     await r.show(referral);
+    await r.say('The taxpayer may decline either form; tax preparation continues.', referral);
     await r.check(referral);
     await r.type(disclosePin, '58213');
     await r.click(continueButton, false);
@@ -160,7 +161,7 @@ export const video = {
       label: 'The outcome',
       title: refundText,
       detail: endDetail(snapText, expeditedText, coverageText, wicText, mealsText),
-      where: 'grahamoneill.com/tools/tax-credits-and-benefits-screening',
+      where: 'Open this tool from the Tools page',
     });
   },
 };
