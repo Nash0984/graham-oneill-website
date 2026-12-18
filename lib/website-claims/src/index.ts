@@ -628,8 +628,10 @@ export function getClaim(id: ClaimId): (typeof CLAIMS)[ClaimId] {
 
 export const { claimText, resolveClaimText, resolveClaimReferences } = claimReader;
 
+// Matches a number with a unit, such as "$1,200 in refunds" or "45 households"; rejects a bare number such as "1,200".
+// The lookbehind makes a match start at the front of a digit run, so a long run of digits is scanned once.
 const OUTCOME_FIGURE =
-  /\$?\d[\d,]*(?:\.\d+)?\+?(?: (?:million|billion|thousand)(?: in (?:(?:federal|state) )?(?:benefits?|refunds?|grants?|funding|fees|cash[- ]match))?| (?:households?|returns?|refunds?|jurisdictions?|navigators?|programs?|weeks?|months?|seasons?|sites?|people|families|clients|staff|specialists|practitioners|enrollments?|awards?|dollars?|grants?|petitions?|years?|employees?|applications?|members?|taxpayers?|transactions?|in (?:(?:federal|state) )?(?:benefits?|refunds?|grants?|funding|fees|cash[- ]match|SNAP))|%)/gi;
+  /(?<![\d,])\$?\d[\d,]*(?:\.\d+)?\+?(?: (?:million|billion|thousand)(?: in (?:(?:federal|state) )?(?:benefits?|refunds?|grants?|funding|fees|cash[- ]match))?| (?:households?|returns?|refunds?|jurisdictions?|navigators?|programs?|weeks?|months?|seasons?|sites?|people|families|clients|staff|specialists|practitioners|enrollments?|awards?|dollars?|grants?|petitions?|years?|employees?|applications?|members?|taxpayers?|transactions?|in (?:(?:federal|state) )?(?:benefits?|refunds?|grants?|funding|fees|cash[- ]match|SNAP))|%)/gi;
 
 export function claimReferences(text: string): string[] {
   return [...text.matchAll(CLAIM_TOKEN)].map((match) => match[1]);

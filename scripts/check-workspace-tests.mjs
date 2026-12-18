@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { resolveExecutable } from "./resolve-executable.mjs";
 
 const ignoredDirectories = new Set([
   "node_modules", "dist", "build", "coverage", "generated-artifacts",
@@ -13,7 +14,7 @@ const testFilePattern = /\.(?:test|spec)\.[cm]?[jt]sx?$/iu;
 const sourceFilePattern = /\.[cm]?[jt]sx?$/iu;
 
 function getWorkspacePackages(rootDir) {
-  const result = spawnSync("pnpm", ["list", "--recursive", "--depth", "-1", "--json"], {
+  const result = spawnSync(resolveExecutable("pnpm"), ["list", "--recursive", "--depth", "-1", "--json"], {
     cwd: rootDir,
     encoding: "utf8",
     timeout: 15_000,

@@ -100,6 +100,10 @@ test("test coverage check reports only configured packages with test files but n
     path.join(rootDir, "scripts/check-workspace-tests.mjs"),
     path.join(fixture, "scripts/check-workspace-tests.mjs"),
   );
+  fs.copyFileSync(
+    path.join(rootDir, "scripts/resolve-executable.mjs"),
+    path.join(fixture, "scripts/resolve-executable.mjs"),
+  );
   const result = spawnSync(process.execPath, ["scripts/check-workspace-tests.mjs"], {
     cwd: fixture,
     encoding: "utf8",
@@ -124,6 +128,7 @@ test("the test coverage check reports omitted package tests and honors workspace
   const checker = path.join(fixture, "scripts", "check-test-coverage.mjs");
   fs.mkdirSync(path.dirname(checker), { recursive: true });
   fs.copyFileSync(path.join(rootDir, "scripts/check-test-coverage.mjs"), checker);
+  fs.copyFileSync(path.join(rootDir, "scripts/resolve-executable.mjs"), path.join(fixture, "scripts", "resolve-executable.mjs"));
 
   const addPackage = (directory, command) => {
     const packageDir = path.join(fixture, directory);

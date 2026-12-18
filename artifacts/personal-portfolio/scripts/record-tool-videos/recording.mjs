@@ -4,6 +4,7 @@
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { resolveExecutable } from '../../../../scripts/resolve-executable.mjs';
 
 export const VIEWPORT = { width: 1280, height: 800 };
 
@@ -422,7 +423,7 @@ export async function startRecording(chromium, workDir) {
 }
 
 function ffmpeg(args) {
-  const result = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], { stdio: 'inherit' });
+  const result = spawnSync(resolveExecutable('ffmpeg'), ['-hide_banner', '-loglevel', 'error', '-y', ...args], { stdio: 'inherit' });
   if (result.status !== 0) throw new Error(`ffmpeg failed: ffmpeg ${args.join(' ')}`);
 }
 
