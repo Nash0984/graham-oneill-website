@@ -61,7 +61,7 @@ export const video = {
     const fix = (name) => page.locator('[data-testid="list-text-checks"] li.is-error').filter({ hasText: name });
     await r.show(textResult);
     const failed = await page.locator('[data-testid="list-text-checks"] li.is-error').count();
-    await r.say(`One message, but ${failed} checks need a fix`, textResult);
+    await r.say(`${failed} checks need a fix before it goes out`, textResult);
     // Each fix is narrated only while it is in the frame.
     const link = fix('No shortened links');
     await r.show(link);
