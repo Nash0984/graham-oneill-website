@@ -12,31 +12,31 @@ Shown on each tool's own page through `ToolWalkthrough` (`src/components/tool-pa
 
 | Video | Person and task | Seconds | Size |
 | --- | --- | --- | --- |
-| `tax-credits-and-benefits-screening` | A tax site volunteer screens a single parent of two for tax credits, SNAP, Medicaid, CHIP, WIC and LIHEAP | 177 | 3073 KB |
-| `benefits-by-immigration-status` | A benefits navigator checks a green card holder in Pennsylvania | 63 | 1178 KB |
-| `medical-exemption-form-checker` | A clinic checks a medical exemption form against the SNAP and Medicaid rules | 141 | 2546 KB |
-| `plain-language-public-benefits-glossary` | An agency writer in Pennsylvania makes a SNAP notice plainer | 73 | 1671 KB |
-| `tax-and-benefits-policy-navigator` | A benefits navigator in Philadelphia checks every program for a parent of two | 121 | 3448 KB |
+| `tax-credits-and-benefits-screening` | A tax site volunteer screens a single parent of two for tax credits, SNAP, Medicaid, CHIP, WIC and LIHEAP | 147 | 4245 KB |
+| `benefits-by-immigration-status` | A benefits navigator checks a green card holder in Pennsylvania | 63 | 1221 KB |
+| `medical-exemption-form-checker` | A clinic checks a medical exemption form against the SNAP and Medicaid rules | 121 | 2696 KB |
+| `plain-language-public-benefits-glossary` | An agency writer in Pennsylvania makes a SNAP notice plainer | 120 | 2264 KB |
+| `tax-and-benefits-policy-navigator` | A benefits navigator in Philadelphia checks every program for a parent of two | 105 | 3156 KB |
 
 The navigator runs on its own host, which the recorder cannot reach. Its video is recorded from a local copy of `Nash0984/tax-benefits-policy-system` (`uv run policy-system serve --seed-sql-dev`), named with `NAVIGATOR_URL`; the recorder serves that copy's pages at the public address, so the video shows the real journey from the Tools page.
 
 ## QC Platform walkthroughs (11)
 
-Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-videos.tsx`). Recorded in the separate `Nash0984/qc_platform` repo (`test/platform_video_recording.browser.ts`, then `scripts/render_platform_videos.py`). The clips were re-recorded on 2026-12-14 from qc_platform main `54e100a` with the single-sign-in recorder update on the USWDS portal. `01-overview` shows the full password-and-passkey sign-in; clips `02-reviewer-submission` through `11-policy-reader` sign in off-camera through the real authentication flow and begin on the signed-in portal, opening only the workspaces that role can see. 1440 by 900 (1440 by 1024 with caption strip).
+Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-videos.tsx`). Recorded in the separate `Nash0984/qc_platform` repo (`test/platform_video_recording.browser.ts`, then `scripts/render_platform_videos.py`). The clips were re-recorded on 2026-12-18 from qc_platform main `e03b278` (the latest main that day) with the single-sign-in recorder, on the USWDS portal, and qc_platform's `videos:check-fresh` passes on them. `01-overview` shows the full password-and-passkey sign-in; clips `02-reviewer-submission` through `11-policy-reader` sign in off-camera through the real authentication flow and begin on the signed-in portal, opening only the workspaces that role can see. 1440 by 900 (1440 by 1024 with caption strip).
 
 | File | Title on the page | Seconds | Size |
 | --- | --- | --- | --- |
-| `01-overview` | A QC director starts the week | 42 | 812 KB |
-| `02-reviewer-submission` | A reviewer finishes a case and sends it on | 32 | 592 KB |
-| `03-supervisory-clearance` | A supervisor clears a reviewer's case | 21 | 376 KB |
-| `04-casework` | A supervisor runs the casework day | 33 | 616 KB |
-| `05-policy` | A reviewer checks policy before deciding | 22 | 348 KB |
-| `06-quality` | A director checks that reviews are accurate | 34 | 544 KB |
-| `07-performance` | A director prepares the monthly report | 42 | 796 KB |
-| `08-administration` | A new system administrator's first day | 28 | 532 KB |
-| `09-integrations-ai` | A director checks connections and AI governance | 23 | 432 KB |
-| `10-reviewer-work-queue` | A reviewer works through assigned cases | 24 | 476 KB |
-| `11-policy-reader` | A reviewer reads the policy behind a rule | 15 | 236 KB |
+| `01-overview` | A QC director starts the week | 41 | 830 KB |
+| `02-reviewer-submission` | A reviewer finishes a case and sends it on | 33 | 597 KB |
+| `03-supervisory-clearance` | A supervisor clears a reviewer's case | 21 | 328 KB |
+| `04-casework` | A supervisor runs the casework day | 33 | 583 KB |
+| `05-policy` | A reviewer checks policy before deciding | 22 | 319 KB |
+| `06-quality` | A director checks that reviews are accurate | 34 | 490 KB |
+| `07-performance` | A director prepares the monthly report | 42 | 766 KB |
+| `08-administration` | A new system administrator's first day | 28 | 503 KB |
+| `09-integrations-ai` | A director checks connections and AI governance | 23 | 409 KB |
+| `10-reviewer-work-queue` | A reviewer works through assigned cases | 24 | 467 KB |
+| `11-policy-reader` | A reviewer reads the policy behind a rule | 15 | 220 KB |
 
 Each has `.jpg` (poster), `.vtt` and `.txt` files. The page loads the `.vtt` as a scene-description track and links the `.txt`. `videos.json` lists the clips for the browser test.
 
