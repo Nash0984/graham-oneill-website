@@ -9,7 +9,7 @@ import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY, SAMPLE_HOUSEHOLD } from '@/t
 import type { FilingStatus, Household, NewYorkArea, UtilityKind } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
 import { NEW_YORK, isUtilityKind, newYorkAreaWords, utilityKindWords } from '@/tools/tax-credits-and-benefits-screening/snap-answers.js';
 import {
-  BLANK_HOUSEHOLD, HouseholdScreen, asksPregnancy, SAMPLE_HOUSEHOLD_ANSWERS, SITE_QUESTION_WORDS, VolunteerPanel, evaluationFrom, householdInput, householdProblems,
+  BLANK_HOUSEHOLD, HouseholdScreen, MEDICAL_QUESTION_WORDS, PART_III_QUESTION_WORDS, asksPregnancy, SAMPLE_HOUSEHOLD_ANSWERS, SITE_QUESTION_WORDS, VolunteerPanel, evaluationFrom, householdInput, householdProblems,
   countyName, householdSummary, inTaxpayerWords, jurisdictionName, relationshipName, restoredHousehold, type HouseholdAnswers,
 } from './tax-credits-and-benefits-screening-household';
 import {
@@ -80,12 +80,12 @@ export interface Answers {
 }
 
 /** The typed amounts. A blank optional amount counts as $0, so "none" needs no typing. */
-const AMOUNT_FIELDS: Record<AmountKey, { label: string; summary: string; hint: string; maximumCents: number; optional: boolean; testId: string; siteQuestion?: boolean }> = {
+const AMOUNT_FIELDS: Record<AmountKey, { label: string; summary: string; hint: string; maximumCents: number; optional: boolean; testId: string; siteQuestion?: boolean | string }> = {
   wagesCents: { label: 'Wages', summary: 'Wages from jobs', hint: 'Box 1 of Form W-2. Add up every W-2.', maximumCents: MAXIMUM_WAGES_CENTS, optional: false, testId: 'input-wages' },
   withheldCents: { label: 'Federal income tax withheld', summary: 'Federal income tax withheld', hint: 'Box 2 of Form W-2. Leave blank if none.', maximumCents: MAXIMUM_WAGES_CENTS, optional: true, testId: 'input-withheld' },
   childCareCents: { label: 'Child care', summary: 'Child care a month', hint: 'Care that lets the taxpayer work, a month. Leave blank if none.', maximumCents: MAXIMUM_MONTHLY_COST_CENTS, optional: true, testId: 'input-child-care' },
   rentCents: { label: 'Rent or mortgage', summary: 'Rent or mortgage a month', hint: 'Rent or the mortgage payment, a month, without utilities billed apart from it.', maximumCents: MAXIMUM_MONTHLY_COST_CENTS, optional: false, testId: 'input-rent', siteQuestion: true },
-  medicalCents: { label: 'Medical costs', summary: 'Medical costs a month', hint: 'What the household pays itself a month for the care of these members: doctor and dentist bills, prescriptions, health insurance premiums and trips to care. Leave blank if none.', maximumCents: MAXIMUM_MONTHLY_COST_CENTS, optional: true, testId: 'input-medical', siteQuestion: true },
+  medicalCents: { label: 'Medical costs', summary: 'Medical costs a month', hint: 'What the household pays itself a month for the care of these members: doctor and dentist bills, prescriptions, health insurance premiums and trips to care. Leave blank if none.', maximumCents: MAXIMUM_MONTHLY_COST_CENTS, optional: true, testId: 'input-medical', siteQuestion: MEDICAL_QUESTION_WORDS },
   utilityCostsCents: { label: 'Utilities the household pays', summary: 'Utilities a month', hint: 'What the household pays a month for these utilities. Leave blank if none.', maximumCents: MAXIMUM_MONTHLY_COST_CENTS, optional: true, testId: 'input-utility-costs', siteQuestion: true },
   liquidResourcesCents: { label: 'Cash and bank accounts', summary: 'Cash and bank accounts', hint: 'Cash on hand plus money in checking and savings accounts today, for everyone in the household. Enter 0 if none.', maximumCents: MAXIMUM_WAGES_CENTS, optional: false, testId: 'input-cash-and-bank', siteQuestion: true },
 };
@@ -444,7 +444,7 @@ export function MoneyField({ id, field, text, error, onChange }: { id: string; f
   return (
     <div className={`screener-field${error ? ' screener-group-error' : ''}`}>
       <label className="usa-label screener-label" htmlFor={id}>{label}</label>
-      <p id={`${id}-hint`} className="usa-hint screener-hint">{hint}{siteQuestion ? ` ${SITE_QUESTION_WORDS}` : ''}</p>
+      <p id={`${id}-hint`} className="usa-hint screener-hint">{hint}{siteQuestion ? ` ${typeof siteQuestion === 'string' ? siteQuestion : SITE_QUESTION_WORDS}` : ''}</p>
       <FieldError id={`${id}-error`} message={error} />
       <div className="screener-money">
         <span aria-hidden="true">$</span>
@@ -473,15 +473,17 @@ const YES_NO_WORDS: Record<string, string> = { true: 'Yes', false: 'No', null: '
  * A yes or no question the site adds to the intake, such as Part III's other income question. The intake asks only
  * whether there is any: the screen does not add other income up, and each result says where it leaves the answer unknown.
  */
-export function YesNoQuestion({ id, legend, hint, value, error, onChange, testId }: {
+export function YesNoQuestion({ id, legend, hint, value, error, onChange, testId, formWords = SITE_QUESTION_WORDS }: {
   id: string; legend: string; hint: ReactNode; value: boolean | null; error?: string; onChange: (value: boolean) => void; testId: string;
+  /** What Form 13614-C asks of this question, when it asks a narrower form of it. */
+  formWords?: string;
 }) {
   const described = [`${id}-hint`, error ? `${id}-error` : ''].filter(Boolean).join(' ');
   return (
     <div className={`screener-field screener-other-income${error ? ' screener-group-error' : ''}`}>
       <fieldset className="usa-fieldset" aria-describedby={described}>
         <legend className="usa-legend screener-label">{legend}</legend>
-        <p id={`${id}-hint`} className="usa-hint screener-hint">{hint} {SITE_QUESTION_WORDS}</p>
+        <p id={`${id}-hint`} className="usa-hint screener-hint">{hint} {formWords}</p>
         <FieldError id={`${id}-error`} message={error} />
         <div className="screener-radios">
           {([true, false] as const).map((option) => {
@@ -788,6 +790,7 @@ export default function TaxCreditsAndBenefitsScreening() {
                           id={fieldId('otherIncome')} testId="other-income" value={answers.otherIncome} error={errors.otherIncome}
                           legend={`Did anyone in the household have income other than wages in ${TAX_YEAR}?`}
                           hint="For example Social Security, SSI, unemployment, child support, self-employment, a pension or disability payments."
+                          formWords={PART_III_QUESTION_WORDS}
                           onChange={(otherIncome) => { setAnswers((current) => ({ ...current, otherIncome })); }}
                         />
                         <Suspense fallback={<p className="screener-loading" role="status">Loading the SNAP questions...</p>}>

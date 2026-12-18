@@ -30,7 +30,7 @@ export function StateEitcRow(props: Props) {
   const credit = useStateEitc(props);
   return (
     <div data-testid="row-state-eitc">
-      <dt>{credit.jurisdiction.name} earned income credit, on the State return</dt>
+      <dt>{credit.jurisdiction.name} earned income credit{credit.refundable === false ? ', up to' : ''}</dt>
       <dd>{credit.cents === null ? 'No figure' : money(credit.cents)}</dd>
     </div>
   );
@@ -46,6 +46,9 @@ export function StateEitcDetail(props: Props) {
           {inTaxpayerWords(credit.title ?? '')}: worked from the {money(props.federalEitcCents)} federal Earned Income Tax Credit
           above. It goes on the {credit.jurisdiction.name} return, so it is not part of the federal refund. The rule rounds to
           the cent; the State's own form may round to whole dollars.
+          {credit.refundable === false
+            ? ` It is not refundable: it can lower the ${credit.jurisdiction.name} income tax the family owes, but not below zero, and this screen does not work out that tax. So the family may get less of it, or none.`
+            : ''}
         </p>
       ) : (
         <p data-testid="text-state-eitc">

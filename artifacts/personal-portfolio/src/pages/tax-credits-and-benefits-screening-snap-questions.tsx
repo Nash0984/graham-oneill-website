@@ -12,7 +12,7 @@ import {
 } from '@/tools/tax-credits-and-benefits-screening/snap-rules.js';
 import type { NewYorkArea, UtilityKind } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
 import { FieldError, MoneyField, YesNoQuestion, type AmountKey, type Answers, type Errors } from './tax-credits-and-benefits-screening';
-import { SITE_QUESTION_WORDS, evaluationFrom, householdInput, jurisdictionName } from './tax-credits-and-benefits-screening-household';
+import { PART_III_QUESTION_WORDS, SITE_QUESTION_WORDS, evaluationFrom, householdInput, jurisdictionName } from './tax-credits-and-benefits-screening-household';
 
 type Change = Partial<Pick<Answers, 'disabilityBenefits' | 'destituteFarmworker' | 'utilityKind' | 'newYorkArea'>>;
 
@@ -28,6 +28,7 @@ export function SnapIncomeQuestions({ answers, errors, fieldId, onChange }: { an
         id={fieldId('disabilityBenefits')} testId="disability-benefits" value={answers.disabilityBenefits} error={errors.disabilityBenefits}
         legend="Does anyone in the household get disability benefits?"
         hint="For example SSI, Social Security disability, veterans disability, or disability retirement from a government job. SNAP gives such a household its medical deduction and no cap on the shelter deduction."
+        formWords={PART_III_QUESTION_WORDS}
         onChange={(disabilityBenefits) => { onChange({ disabilityBenefits }); }}
       />
       <YesNoQuestion
@@ -154,7 +155,7 @@ export function SnapCostQuestions({ answers, errors, fieldId, onChange, onText }
       )}
       {asksCosts && (
         <>
-          <div className="usa-alert usa-alert--warning usa-alert--slim screener-allowance" data-testid="text-utility-allowance-unknown">
+          <div className="usa-alert usa-alert--warning usa-alert--slim screener-allowance" role="status" data-testid="text-utility-allowance-unknown">
             <div className="usa-alert__body">
               <p className="usa-alert__text">
                 {place

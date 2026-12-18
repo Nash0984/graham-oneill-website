@@ -233,9 +233,12 @@ export function ToolBar({ name, links }: { name: string; links: { href: string; 
   return (
     <nav className="tool-bar" aria-label={name}>
       <a className="tool-bar-name" href="#main">{name}</a>
-      <ul>
-        {links.map((link) => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}
-      </ul>
+      {/* An empty list reads to a screen reader as "list, 0 items", so a tool with no parts to link leaves it out. */}
+      {links.length > 0 && (
+        <ul>
+          {links.map((link) => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}
+        </ul>
+      )}
     </nav>
   );
 }

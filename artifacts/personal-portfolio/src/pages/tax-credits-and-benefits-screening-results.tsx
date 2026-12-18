@@ -36,6 +36,8 @@ function childCreditCovers(usedCents: number, taxCents: number): string {
 const HealthCoverage = lazy(() => import('./tax-credits-and-benefits-screening-coverage'));
 const WicAndLiheap = lazy(() => import('./tax-credits-and-benefits-screening-wic-and-liheap'));
 const SchoolMealsAndTanf = lazy(() => import('./tax-credits-and-benefits-screening-school-meals-and-tanf'));
+/** Where USDA sets SNAP figures of their own, apart from the 48 States and DC that the screen's SNAP rules hold. */
+const SNAP_HIGHER_FIGURES: Record<string, string> = { AK: 'Alaska', HI: 'Hawaii' };
 const StateEitcRow = lazy(async () => ({ default: (await import('./tax-credits-and-benefits-screening-state-eitc')).StateEitcRow }));
 const CrossEnrollmentSummary = lazy(() => import('./tax-credits-and-benefits-screening-cross-enrollment'));
 const StateEitcDetail = lazy(async () => ({ default: (await import('./tax-credits-and-benefits-screening-state-eitc')).StateEitcDetail }));
@@ -346,6 +348,13 @@ export default function Results({ household: input, who, roster, jurisdiction, c
         )}
         <dl className="screener-rows">
           <div data-testid="row-eitc"><dt>Earned Income Tax Credit</dt><dd>{money(tax.eitcCents)}</dd></div>
+          <div data-testid="row-child-credit"><dt>Child Tax Credit paid as a refund</dt><dd>{money(tax.refundableChildCreditCents)}</dd></div>
+          <div data-testid="row-withheld"><dt>Federal income tax withheld</dt><dd>{money(tax.withheldCents)}</dd></div>
+          {tax.taxOwedCents > 0 && <div data-testid="row-tax-left"><dt>Income tax still due</dt><dd>-{money(tax.taxOwedCents)}</dd></div>}
+        </dl>
+        {/* The State credit goes on the State return, so it sits apart from the federal lines that add up to the figure above. */}
+        <p className="screener-state-return-lead">On the State return, apart from the federal figure above:</p>
+        <dl className="screener-rows">
           {jurisdiction ? (
             <Suspense fallback={<div><dt>State earned income credit</dt><dd className="screener-loading">Working it out</dd></div>}>
               <StateEitcRow jurisdiction={jurisdiction} federalEitcCents={tax.eitcCents} eitcChildren={tax.eicChildren} roster={roster} who={who} />
@@ -353,9 +362,6 @@ export default function Results({ household: input, who, roster, jurisdiction, c
           ) : (
             <div data-testid="row-state-eitc"><dt>State earned income credit</dt><dd>No State given</dd></div>
           )}
-          <div data-testid="row-child-credit"><dt>Child Tax Credit paid as a refund</dt><dd>{money(tax.refundableChildCreditCents)}</dd></div>
-          <div data-testid="row-withheld"><dt>Federal income tax withheld</dt><dd>{money(tax.withheldCents)}</dd></div>
-          {tax.taxOwedCents > 0 && <div data-testid="row-tax-left"><dt>Income tax still due</dt><dd>-{money(tax.taxOwedCents)}</dd></div>}
         </dl>
         {who?.earnedCreditReason && <p data-testid="text-eitc-reason">{inTaxpayerWords(who.earnedCreditReason)}</p>}
         <Tip summary="How is this worked out?" testId="tip-refund" onOpen={() => { setChartOpen(true); }}>
@@ -456,6 +462,12 @@ export default function Results({ household: input, who, roster, jurisdiction, c
                 {snap.grossFail
                   ? `Their pay, ${money(snap.monthlyPayCents)} a month, is over the ${money(snap.grossLimitCents)} monthly limit for ${peopleIn(snap.householdSize)}.`
                   : `After costs, their income is over the ${money(snap.netLimitCents)} monthly limit for ${peopleIn(snap.householdSize)}.`}
+              </p>
+            )}
+            {SNAP_HIGHER_FIGURES[jurisdiction.toUpperCase()] && !snapCantTell && (
+              <p data-testid="text-snap-alaska-hawaii">
+                This uses the SNAP figures for the 48 States and DC. {SNAP_HIGHER_FIGURES[jurisdiction.toUpperCase()]} has its own
+                higher income limits, deductions and benefit amounts, so the SNAP agency there may find a higher amount.
               </p>
             )}
             {otherIncome && snap.eligible && !snapCantTell && (

@@ -1292,7 +1292,7 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     assert.match(await row('row-eitc'), /Earned Income Tax Credit\s*\$7,316/);
     // The State credit is part of the return, so it shows with no consent: Pennsylvania's is 10 percent of the federal credit.
     await page.getByTestId('row-state-eitc').filter({ hasText: '$731.60' }).waitFor();
-    assert.match(await row('row-state-eitc'), /^Pennsylvania earned income credit, on the State return\s*\$731\.60$/);
+    assert.match(await row('row-state-eitc'), /^Pennsylvania earned income credit\s*\$731\.60$/);
     // Nothing explanatory is open until the visitor asks for it.
     assert.equal(await page.locator('.screener-results details[open]').count(), 0, 'every tip starts closed');
     for (const testId of ['text-snap-not-checked', 'text-coverage-not-checked', 'text-wic-not-checked', 'text-liheap-not-checked', 'text-schoolMeals-not-checked', 'text-summerEbt-not-checked', 'text-tanf-not-checked']) {
@@ -1402,7 +1402,7 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     await next();
     // Part III asks whether anyone in the household had other income: yes or no, with nothing chosen ahead of time.
     await page.getByRole('alert').filter({ hasText: 'Select whether anyone in the household had income other than wages.' }).waitFor();
-    assert.match(await page.locator('.screener-other-income').first().innerText(), /Asked for the benefits checks\. Form 13614-C does not ask this\./);
+    assert.match(await page.locator('.screener-other-income').first().innerText(), /Asked for the benefits checks\. Form 13614-C asks only whether the taxpayer or spouse received this kind of money; this question covers everyone in the household\./);
     await page.getByTestId('button-other-income-no').check();
     // The SNAP questions in Part III: disability benefits, and the farmworker test explained with the rule's figures.
     await page.getByRole('alert').filter({ hasText: 'Select whether anyone in the household gets disability benefits.' }).waitFor();
