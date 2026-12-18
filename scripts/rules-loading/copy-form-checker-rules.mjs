@@ -1,9 +1,10 @@
 // Copies the 8 shared rules the medical exemption form checker rests on from a local clone of
-// Nash0984/benefit-and-tax-rules into artifacts/personal-portfolio/src/tools/medical-exemption-form-checker/shared-rules.json.
+// Nash0984/rules-jawn (formerly benefit-and-tax-rules) into artifacts/personal-portfolio/src/tools/medical-exemption-form-checker/shared-rules.json.
 //
 //   node scripts/rules-loading/copy-form-checker-rules.mjs   (from the repository root)
 //
-// The rules clone must sit beside this repository's clone, in a folder named benefit-and-tax-rules, with the commit
+// The rules clone must sit beside this repository's clone, in a folder named rules-jawn (a clone made before the rename may still be
+// named benefit-and-tax-rules), with the commit
 // to copy checked out, as for copy-benefit-and-tax-rules.mjs. Each rule keeps its active versions with their dates,
 // values and sources, the source's own words included, since the checker shows the rule's words beside each part of
 // a form. The site's no accents and no typographic marks rule applies, so marks become plain ASCII; quote_sha256 is
@@ -26,7 +27,8 @@ export const FORM_CHECKER_RULES = [
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const target = path.resolve(here, '..', '..', 'artifacts', 'personal-portfolio', 'src', 'tools', 'medical-exemption-form-checker', 'shared-rules.json');
-const clone = path.resolve(here, '..', '..', '..', 'benefit-and-tax-rules');
+// A clone made before the rename sits in a folder named benefit-and-tax-rules.
+const clone = ['rules-jawn', 'benefit-and-tax-rules'].map((name) => path.resolve(here, '..', '..', '..', name)).find((dir) => fs.existsSync(dir)) ?? path.resolve(here, '..', '..', '..', 'rules-jawn');
 const sha256 = (data) => crypto.createHash('sha256').update(data).digest('hex');
 
 /** The commit the clone has checked out, read from its .git folder so no program needs to run. */
@@ -64,7 +66,7 @@ const toAscii = (node) => {
 const pick = (object, keys) => Object.fromEntries(keys.filter((key) => key in object).map((key) => [key, object[key]]));
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  if (!fs.existsSync(path.join(clone, 'rules'))) throw new Error(`Clone Nash0984/benefit-and-tax-rules to ${clone} first.`);
+  if (!fs.existsSync(path.join(clone, 'rules'))) throw new Error(`Clone Nash0984/rules-jawn to ${clone} first.`);
   const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)]));
   const files = new Map(walk(path.join(clone, 'rules')).filter((name) => name.endsWith('.json')).map((file) => [path.basename(file, '.json'), file]));
   const sourceFiles = {};

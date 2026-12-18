@@ -12,8 +12,8 @@
 // any other failure fails the build, so the last good deployment stays live. The files it writes are the bundled copy: the page fetches the same release
 // from the API at run time (src/tools/benefit-and-tax-rules/rule-files.js) and falls back to them.
 //
-// Without --from-api, the rules clone must sit beside this repository's clone, in a folder named benefit-and-tax-rules,
-// with the commit to copy checked out.
+// Without --from-api, the rules clone must sit beside this repository's clone, in a folder named rules-jawn (a clone made
+// before the rename may still be named benefit-and-tax-rules), with the commit to copy checked out.
 //
 // It writes the seven rule files (rules.json, snap-worksheet-rules.json, medicaid-and-chip-rules.json,
 // wic-and-liheap-rules.json, school-meals-and-summer-ebt-rules.json, tanf-rules.json and state-eitc-rules.json: what the
@@ -34,7 +34,8 @@ import { retryTransient, TransientError } from './retry-transient.mjs';
 export const DEFAULT_RULES_API = 'https://benefit-and-tax-rules-api.graham-oneill.workers.dev';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const target = path.resolve(here, '..', '..', 'artifacts', 'personal-portfolio', 'src', 'tools', 'benefit-and-tax-rules');
-const clone = path.resolve(here, '..', '..', '..', 'benefit-and-tax-rules');
+// A clone made before the rename sits in a folder named benefit-and-tax-rules.
+const clone = ['rules-jawn', 'benefit-and-tax-rules'].map((name) => path.resolve(here, '..', '..', '..', name)).find((dir) => fs.existsSync(dir)) ?? path.resolve(here, '..', '..', '..', 'rules-jawn');
 const fromApi = process.argv.includes('--from-api');
 
 const sha256 = (data) => crypto.createHash('sha256').update(data).digest('hex');
@@ -90,7 +91,7 @@ const ENGINE_FILES = ['rule-engine/rule-book.js', 'rule-engine/rule-book.d.ts'];
 
 /** The rules, engine and provenance from a local clone. */
 function fromClone() {
-  if (!fs.existsSync(path.join(clone, 'rules'))) throw new Error(`Clone Nash0984/benefit-and-tax-rules to ${clone} first, or use --from-api.`);
+  if (!fs.existsSync(path.join(clone, 'rules'))) throw new Error(`Clone Nash0984/rules-jawn to ${clone} first, or use --from-api.`);
   const byId = new Map();
   const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)]));
   for (const file of walk(path.join(clone, 'rules')).filter((name) => name.endsWith('.json'))) {
