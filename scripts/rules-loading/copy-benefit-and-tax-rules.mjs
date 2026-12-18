@@ -122,7 +122,8 @@ async function fromPublishedRelease() {
   // The API is the fixed address above. Nothing in the environment changes it, so nothing can send the build elsewhere.
   const api = DEFAULT_RULES_API;
   // A timeout, a dropped connection, a 429 or a 5xx answer is tried again after 2 and then 6 seconds. If it lasts, the build
-  // still fails, so the last good deployment stays live. A missing Worker, a missing release and any other 4xx are not retried.
+  // still fails with the full error, so the last good deployment stays live. The retry notice names only the try and the pause,
+  // so nothing from an answer reaches the log. A missing Worker, a missing release and any other 4xx are not retried.
   const get = (route, as = 'json') => retryTransient(async () => {
     // The deadline covers the body too, so a stalled answer cannot hold the build.
     const signal = AbortSignal.timeout(FETCH_SECONDS * 1000);
@@ -144,7 +145,7 @@ async function fromPublishedRelease() {
       throw response.status >= 500 || response.status === 429 ? new TransientError(message) : new Error(message);
     }
     return as === 'json' ? JSON.parse(body) : body;
-  }, { onRetry: (error, attempt, delayMs) => console.log(`Rules API try ${attempt} failed (${error.message.slice(0, 120)}); trying again in ${delayMs / 1000} s.`) });
+  }, { onRetry: (_error, attempt, delayMs) => console.log(`Rules API try ${attempt} failed; trying again in ${delayMs / 1000} s.`) });
   let release;
   try { release = await get('/v1/releases/latest'); } catch (error) {
     // A host with no Worker may not resolve at all yet, which is the same as not set up.
