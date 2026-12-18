@@ -441,7 +441,7 @@ for (const viewport of [
 test('Back to top shows after a screen of scrolling and returns to the page heading by keyboard', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   try {
-    await page.goto(`${baseURL}/tools`);
+    await page.goto(`${baseURL}/tools`, { waitUntil: 'networkidle' });
     const back = page.getByTestId('link-back-to-top');
     // goto resolves at the load event, and React may not have drawn the page yet. Until the page's own content is in, the
     // page is short, a scroll clamps near the top, and no later scroll event comes, so the link would never show. The link
