@@ -27,25 +27,25 @@ export const video = {
       detail: 'Which of 40 tax and benefit programs might the family get?',
       where: 'grahamoneill.com/tools',
     });
-    await r.say('The navigator starts on the Tools page', page.getByRole('heading', { level: 1, name: 'Tools' }));
+    await r.say('Start on the Tools page', page.getByRole('heading', { level: 1, name: 'Tools' }));
     await r.show(page.getByRole('heading', { name: 'Tax and Benefits Policy Navigator' }));
-    await r.say('The policy navigator keeps tax and benefit rules in one place, each with its source',
+    await r.say('Tax and benefit rules, each with its source',
       page.getByRole('heading', { name: 'Tax and Benefits Policy Navigator' }));
     await r.click(tool, false);
     const help = page.getByRole('link', { name: 'Find benefits and tax help' }).last();
     await r.show(help);
-    await r.say('The question is what the family can get', help);
+    await r.say('What can the family get?', help);
     await r.click(help, false);
     const check = page.getByRole('link', { name: 'Check household program rules' });
     await r.show(check);
-    await r.say('So the navigator checks the household against every program', check);
+    await r.say('Check the household against every program', check);
     await r.click(check, false);
     const roster = page.locator('#roster-table');
     await roster.waitFor({ state: 'visible' });
     await r.toTop();
     const place = page.getByRole('combobox', { name: 'Jurisdiction' });
     await r.show(place);
-    await r.say('The family lives in Philadelphia, so Philadelphia, Pennsylvania and federal rules all apply', place);
+    await r.say('In Philadelphia, city, state and federal rules apply', place);
     // Changing Jurisdiction submits the context bar form and reloads /screener for Philadelphia.
     await Promise.all([
       page.waitForNavigation({ waitUntil: 'networkidle' }),
@@ -55,29 +55,29 @@ export const video = {
     const audience = page.getByRole('combobox', { name: 'Tailor explanations for' });
     await r.say('Explanations written for a caseworker', audience);
     await r.show(roster);
-    await r.say('One parent and two children in the household roster', roster);
+    await r.say('One parent, two children', roster);
     const wages = page.getByRole('textbox', { name: 'Monthly wages in dollars for p1' });
-    await r.say('The parent earns $2,300 a month before taxes', wages);
+    await r.say('Wages: $2,300 a month before taxes', wages);
     await wages.fill('');
     await r.type(wages, '2300');
     const rent = page.getByRole('spinbutton', { name: 'Monthly Rent / Mortgage ($)' });
     await r.show(rent);
-    await r.say('Rent is $1,100 a month, and the family pays for heat', rent);
+    await r.say('Rent is $1,100; the family pays heat', rent);
     await rent.fill('');
     await r.type(rent, '1100');
     const sua = page.getByRole('checkbox', { name: 'Heating/Cooling or LIHEAP > $20' });
     if (!(await sua.isChecked())) await r.check(sua);
     const owner = page.getByRole('checkbox', { name: 'Primary Residence Homeowner' });
     await r.show(owner);
-    await r.say('The family rents, so the homeowner box is cleared', owner);
+    await r.say('The family rents: no homeowner box', owner);
     if (await owner.isChecked()) await r.click(owner);
     if (await owner.isChecked()) throw new Error('The homeowner box did not clear.');
     const consent = page.getByRole('checkbox', { name: 'IRC sec. 7216 Consent Signed' });
     await r.show(consent);
-    await r.say('Tax facts go into a benefit check only after the client signs a consent form', consent);
+    await r.say('Tax facts need the client\'s signed consent', consent);
     const evaluateButton = page.getByRole('button', { name: 'Evaluate All Programs, Proofs & QC' });
     await r.show(evaluateButton);
-    await r.say('Then the navigator checks every program at once', evaluateButton);
+    await r.say('Then check every program at once', evaluateButton);
     const headline = page.locator('#sc-headline strong');
     const beforeHeadline = await r.textOf(headline);
     let estimateText = '';
@@ -96,11 +96,11 @@ export const video = {
     await r.markPoster();
     const units = page.locator('#sc-units');
     await r.show(units);
-    await r.say('SNAP, tax and Medicaid rules each group the same household differently', units);
+    await r.say('SNAP, tax and Medicaid group the household differently', units);
     const snapCard = page.locator('#sc-program-cards .card')
       .filter({ has: page.getByRole('heading', { level: 3, name: 'SNAP', exact: true }) }).first();
     await r.show(snapCard);
-    await r.say('Each program card shows its calculation and the primary source for every step', snapCard);
+    await r.say('Each card shows the steps and sources', snapCard);
     await r.end({
       label: 'The estimate',
       title: estimateText.replace(/^Estimated recurring monthly support:\s*/u, '').replace(/^./u, (first) => first.toUpperCase()),
