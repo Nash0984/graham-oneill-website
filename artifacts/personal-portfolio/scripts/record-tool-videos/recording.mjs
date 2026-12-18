@@ -325,7 +325,7 @@ export async function startRecording(chromium, workDir) {
      * later say, after the part it describes has been scrolled into view.
      */
     async click(locator, next, anchor) {
-      if (next !== undefined) await letRead();
+      // The pointer travels to the control while the caption is still being read; hideCaption below waits out what is left.
       await helpers.pointAt(locator);
       const box = await locator.boundingBox();
       if (box) {
@@ -340,16 +340,16 @@ export async function startRecording(chromium, workDir) {
       // With next false the caption's part of the story is over: it is not waiting to come back.
       if (next === false) current = null;
       if (next) await helpers.say(typeof next === 'function' ? await next() : next, anchor);
-      await page.waitForTimeout(900);
+      await page.waitForTimeout(500);
     },
-    async check(locator) { await helpers.pointAt(locator); await locator.check(); await page.waitForTimeout(600); },
+    async check(locator) { await helpers.pointAt(locator); await locator.check(); await page.waitForTimeout(400); },
     async type(locator, text) {
       await helpers.pointAt(locator);
       await locator.click();
       await locator.pressSequentially(text, { delay: 90 });
-      await page.waitForTimeout(500);
+      await page.waitForTimeout(300);
     },
-    async choose(locator, label) { await helpers.pointAt(locator); await locator.selectOption({ label }); await page.waitForTimeout(900); },
+    async choose(locator, label) { await helpers.pointAt(locator); await locator.selectOption({ label }); await page.waitForTimeout(500); },
     /**
      * Scrolls the page with the mouse wheel, in small ticks, the way a visitor does. The mouse moves over the
      * page first, so the wheel acts on the content under it.
@@ -369,7 +369,7 @@ export async function startRecording(chromium, workDir) {
         left -= step;
         await page.waitForTimeout(45);
       }
-      await page.waitForTimeout(700);
+      await page.waitForTimeout(450);
       await restoreCaption();
     },
     /**
