@@ -131,10 +131,9 @@ Inputs: resume data, resume evidence map, and shared website claim register. Thi
 
 // The report may be written inside this repository or the system temp folder, and only as an .html file. Symlinks are
 // followed before the check, so a link inside those folders cannot send the file somewhere else.
-const reportRoots = [
-  fs.realpathSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..")),
-  fs.realpathSync(os.tmpdir()),
-];
+const repoRoot = fs.realpathSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../.."));
+const tempRoot = fs.realpathSync(os.tmpdir());
+const reportRoots = [repoRoot, tempRoot];
 
 /** The real location of a path whose last parts may not exist yet: the nearest existing folder, with symlinks resolved. */
 function realLocation(target) {
@@ -160,6 +159,10 @@ export function resolveReportPath(outputPath) {
 
 export function writeResumeEvidenceReport(resume, evidence, outputPath) {
   const resolvedPath = resolveReportPath(outputPath);
+  // Checked again here, where the file is written, so the folder rule holds even if resolveReportPath changes.
+  if (!resolvedPath.startsWith(repoRoot + path.sep) && !resolvedPath.startsWith(tempRoot + path.sep)) {
+    throw new Error(`The evidence report must be inside this repository or the system temp folder: ${resolvedPath}`);
+  }
   const report = renderResumeEvidenceReport(resume, evidence);
   fs.mkdirSync(path.dirname(resolvedPath), { recursive: true });
   fs.writeFileSync(resolvedPath, report, "utf8");

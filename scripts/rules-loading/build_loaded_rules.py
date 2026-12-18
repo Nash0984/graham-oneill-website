@@ -811,7 +811,7 @@ def table_tab(b, src, number, *, prog, base, jcol=None, jfixed='US', keycols=(),
 def hh_list_params(b, *, label, loc, row, base, j, prog, raw, unit, dollars, title, citation, start, end, notes):
     """'298,546,785' or '1=238; 2=313' or 'HH<=3:209; HH<=4:223' into one parameter per household size."""
     text = ascii_text(raw)
-    pairs = re.findall(r'(?:HH ?<= ?)?(?<!\d)(\d+) ?[=:] ?(\d+(?:\.\d+)?)', text)
+    pairs = re.findall(r'(?:HH ?<= ?)?(?<!\d)(\d++) ?[=:] ?(\d++(?:\.\d++)?)', text)
     if not pairs:
         pairs = [(str(k), v) for k, v in enumerate([x.strip() for x in text.split(',') if x.strip()], start=1)]
     for size, val in pairs:
