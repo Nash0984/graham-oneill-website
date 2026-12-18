@@ -8,6 +8,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from safe_paths import checked_path  # noqa: E402
+
 TOPICS = [
     ('gross income limit', r'gross[ _]?income'), ('net income limit', r'net[ _]?income'),
     ('resource limit', r'resource|asset'), ('standard utility allowance', r'standard[ _]utility|\bsua\b'),
@@ -44,7 +47,7 @@ def topics(r):
 
 
 def main():
-    qc, loaded, out = rules(sys.argv[1]), rules(sys.argv[2]), Path(sys.argv[3])
+    qc, loaded, out = rules(checked_path(sys.argv[1])), rules(checked_path(sys.argv[2])), checked_path(sys.argv[3])
     index = {}
     for f, r in qc:
         fam = FAMILY.get(r['program'])
@@ -103,4 +106,4 @@ def list_conflicts(loaded_folder, out_md):
 
 
 if __name__ == '__main__' and len(sys.argv) > 4:
-    list_conflicts(sys.argv[2], sys.argv[4])
+    list_conflicts(checked_path(sys.argv[2]), checked_path(sys.argv[4]))

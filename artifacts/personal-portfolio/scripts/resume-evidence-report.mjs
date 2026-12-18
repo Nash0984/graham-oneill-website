@@ -1,5 +1,7 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   CLAIMS,
   claimReferences,
@@ -127,9 +129,26 @@ Inputs: resume data, resume evidence map, and shared website claim register. Thi
 `;
 }
 
+// The report may be written inside this repository or the system temp folder, and only as an .html file.
+const reportRoots = [
+  path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../.."),
+  path.resolve(os.tmpdir()),
+];
+
+export function resolveReportPath(outputPath) {
+  const resolvedPath = path.resolve(String(outputPath));
+  if (path.extname(resolvedPath) !== ".html") {
+    throw new Error(`The evidence report must be an .html file: ${resolvedPath}`);
+  }
+  if (!reportRoots.some((root) => resolvedPath.startsWith(root + path.sep))) {
+    throw new Error(`The evidence report must be inside this repository or the system temp folder: ${resolvedPath}`);
+  }
+  return resolvedPath;
+}
+
 export function writeResumeEvidenceReport(resume, evidence, outputPath) {
+  const resolvedPath = resolveReportPath(outputPath);
   const report = renderResumeEvidenceReport(resume, evidence);
-  const resolvedPath = path.resolve(outputPath);
   fs.mkdirSync(path.dirname(resolvedPath), { recursive: true });
   fs.writeFileSync(resolvedPath, report, "utf8");
   return resolvedPath;
