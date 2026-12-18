@@ -3889,8 +3889,7 @@
       ],
       "exclude": [
         "artifacts/applied-policy-systems/tests/**",
-        "apps/mailer/tests/**",
-        "apps/staticGFO/tests/**"
+        "apps/mailer/tests/**"
       ]
     },
     {

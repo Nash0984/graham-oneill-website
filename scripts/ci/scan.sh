@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-# Cloudflare Pages sets CF_PAGES=1 in its build environment.
-if [[ "${CF_PAGES:-}" != "1" ]]; then
-  echo "This scanner bootstrap is for the Cloudflare Pages build only." >&2
+# Cloudflare Pages sets CF_PAGES=1 in its build environment; pass --local to run before pushing.
+if [[ "${CF_PAGES:-}" != "1" && "${1:-}" != "--local" ]]; then
+  echo "This scanner bootstrap is for the Cloudflare Pages build (or pass --local to run before pushing)." >&2
   exit 1
 fi
 
