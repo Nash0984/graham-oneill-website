@@ -7,6 +7,7 @@
     "ci:cloudflare": "pnpm run rules:fetch && pnpm run ci && pnpm run check:dependencies && bash scripts/ci/scan.sh",
     "rules:fetch": "node scripts/rules-loading/copy-benefit-and-tax-rules.mjs --from-api",
     "check:dependencies": "pnpm audit --audit-level=high",
+    "check:security": "bash scripts/ci/scan.sh --local",
     "dev": "pnpm --filter @workspace/personal-portfolio run dev",
     "build": "BASE_PATH=/ pnpm --filter @workspace/personal-portfolio run build",
     "smoke:release-link-previews": "node scripts/smoke-test-release-link-previews.mjs",

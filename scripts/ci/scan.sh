@@ -7,8 +7,8 @@ if [[ "${CF_PAGES:-}" != "1" && "${1:-}" != "--local" ]]; then
   exit 1
 fi
 
-# Apache-2.0. Matches the scanner shipped by the reviewed Trivy action update.
-version="0.76.2"
+# Apache-2.0. Current reviewed Trivy release with SHA-256 verification.
+version="0.77.0"
 archive="trivy_${version}_Linux-64bit.tar.gz"
 tools="$(mktemp -d "${TMPDIR:-/tmp}/aps-ci-trivy.XXXXXX")"
 trap 'rm -rf "$tools"' EXIT
