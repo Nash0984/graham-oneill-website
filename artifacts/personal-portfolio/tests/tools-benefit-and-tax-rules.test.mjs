@@ -28,7 +28,8 @@ const ownRules = OWN_FILES.flatMap((own) => own.rules);
 const allRules = [...rules, ...snapWorksheetRules, ...medicaidAndChipRules, ...wicAndLiheapRules, ...ownRules];
 // The examples of the Medicaid, CHIP, WIC and LIHEAP rules need the files their screens load together.
 const BOTH = new RuleBook(allRules);
-const rulesClone = path.resolve(here, '..', '..', '..', '..', 'benefit-and-tax-rules');
+// The rules repository is named rules-jawn; a clone made before the rename sits in a folder named benefit-and-tax-rules.
+const rulesClone = ['rules-jawn', 'benefit-and-tax-rules'].map((name) => path.resolve(here, '..', '..', '..', '..', name)).find((dir) => fs.existsSync(dir)) ?? path.resolve(here, '..', '..', '..', '..', 'rules-jawn');
 const hasRulesClone = fs.existsSync(path.join(rulesClone, '.git', 'HEAD'));
 /** The commit the rules clone beside this repository has checked out (a loose or packed ref, or a detached HEAD). */
 function cloneCommit() {

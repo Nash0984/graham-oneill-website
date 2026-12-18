@@ -21,7 +21,7 @@ The user corrected that PolicyEngine is a nonprofit organization. Keep organizat
 
 Sources:
 
-- https://github.com/Nash0984/benefit-and-tax-rules
+- https://github.com/Nash0984/rules-jawn (formerly benefit-and-tax-rules)
 - https://github.com/Nash0984/graham-oneill-website
 - https://github.com/Nash0984/partner-change-reporting
 - https://github.com/Nash0984/jawn_the_younger

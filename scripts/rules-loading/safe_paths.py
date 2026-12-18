@@ -1,7 +1,7 @@
 """Command-line paths for the rules-loading scripts.
 
 A path is accepted when it resolves, with symlinks followed, to a place inside the folder that holds this repository
-(where a sibling clone such as ../benefit-and-tax-rules sits) or inside the system temp folder. Anything else, such as
+(where a sibling clone such as ../rules-jawn sits) or inside the system temp folder. Anything else, such as
 ../../etc or a symlink that leaves those folders, stops the script before it reads or writes a file.
 """
 import os
