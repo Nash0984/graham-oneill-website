@@ -36,7 +36,7 @@ function listSourceFiles(directory) {
 
 const copyPaths = [
   ...listSourceFiles("artifacts/personal-portfolio/src"),
-].sort();
+].sort((a, b) => a.localeCompare(b));
 const outcomeCopyPaths = new Set([
   "artifacts/personal-portfolio/src/data/home.ts",
   "artifacts/personal-portfolio/src/data/cases.ts",

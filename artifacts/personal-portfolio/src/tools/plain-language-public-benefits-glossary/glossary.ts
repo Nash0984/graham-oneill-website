@@ -221,7 +221,7 @@ export const TERMS: Term[] = REPO.entries
     };
   });
 
-export const PROGRAMS = [...new Set(TERMS.map((term) => term.program))].sort();
+export const PROGRAMS = [...new Set(TERMS.map((term) => term.program))].sort((a, b) => a.localeCompare(b));
 
 // Escapes the characters a regular expression treats as special, so a search word is matched as typed:
 // "7 CFR 273.2" matches the dot itself; plain "income" passes through unchanged.

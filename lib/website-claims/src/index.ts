@@ -629,7 +629,7 @@ export function getClaim(id: ClaimId): (typeof CLAIMS)[ClaimId] {
 export const { claimText, resolveClaimText, resolveClaimReferences } = claimReader;
 
 const OUTCOME_FIGURE =
-  /(?:\$\s*)?\d[\d,]*(?:\.\d+)?(?:\s*\+)?(?:\s+(?:million|billion|thousand)(?:\s+in\s+(?:(?:federal|state)\s+)?(?:benefits?|refunds?|grants?|funding|fees|cash[- ]match))?|\s+(?:households?|returns?|refunds?|jurisdictions?|navigators?|programs?|weeks?|months?|seasons?|sites?|people|families|clients|staff|specialists|practitioners|enrollments?|awards?|dollars?|grants?|petitions?|years?|employees?|applications?|members?|taxpayers?|transactions?|in\s+(?:(?:federal|state)\s+)?(?:benefits?|refunds?|grants?|funding|fees|cash[- ]match|SNAP))|\s*%)/gi;
+  /\$?\d[\d,]*(?:\.\d+)?\+?(?: (?:million|billion|thousand)(?: in (?:(?:federal|state) )?(?:benefits?|refunds?|grants?|funding|fees|cash[- ]match))?| (?:households?|returns?|refunds?|jurisdictions?|navigators?|programs?|weeks?|months?|seasons?|sites?|people|families|clients|staff|specialists|practitioners|enrollments?|awards?|dollars?|grants?|petitions?|years?|employees?|applications?|members?|taxpayers?|transactions?|in (?:(?:federal|state) )?(?:benefits?|refunds?|grants?|funding|fees|cash[- ]match|SNAP))|%)/gi;
 
 export function claimReferences(text: string): string[] {
   return [...text.matchAll(CLAIM_TOKEN)].map((match) => match[1]);
@@ -639,7 +639,8 @@ export function findUnregisteredOutcomeFigures(text: string): string[] {
   const copyWithoutReferences = text
     .replace(CLAIM_TOKEN, "")
     .replace(/https?:\/\/[^\s'"`]+/g, "")
-    .replace(/\bCOVID-19\b/g, "COVID");
+    .replace(/\bCOVID-19\b/g, "COVID")
+    .replace(/\s+/g, " ");
   return [...copyWithoutReferences.matchAll(OUTCOME_FIGURE)].map((match) => match[0].trim());
 }
 
@@ -648,11 +649,11 @@ export const OUTCOME_REVIEW_WINDOW_DAYS = 365;
 const DAY_MS = 86_400_000;
 
 function reviewDateTimestamp(value: string): number {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return NaN;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return Number.NaN;
   const timestamp = Date.parse(`${value}T00:00:00.000Z`);
   return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === value
     ? timestamp
-    : NaN;
+    : Number.NaN;
 }
 
 /** Checks register dates only; never fetches or continuously monitors sources. */

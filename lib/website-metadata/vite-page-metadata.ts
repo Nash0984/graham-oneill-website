@@ -24,7 +24,9 @@ function pathOnly(url: string) {
 }
 
 function routePath(path: string) {
-  return path.replace(/\/+$/, '').toLowerCase() || '/';
+  let end = path.length;
+  while (end > 0 && path.charCodeAt(end - 1) === 47) end -= 1;
+  return path.slice(0, end).toLowerCase() || '/';
 }
 
 /** Emit route-specific documents using the same bundled entry and assets. */

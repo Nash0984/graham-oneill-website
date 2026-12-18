@@ -89,7 +89,7 @@ function collectTestFiles(packageDir, scopes) {
     if (!fs.existsSync(scopePath) || !fs.statSync(scopePath).isDirectory()) continue;
     visit(scopePath, path.relative(packageRoot, scopePath).split(path.sep).join("/"), true);
   }
-  return files.toSorted();
+  return files.toSorted((a, b) => a.localeCompare(b));
 }
 
 export function findUncoveredTests(packageDir, command, { commandScoped = false } = {}) {
@@ -129,7 +129,7 @@ export function checkTestCoverage(workspaceDir = rootDir) {
   }
 
   const errors = [];
-  for (const manifest of [...manifests].toSorted()) {
+  for (const manifest of [...manifests].toSorted((a, b) => a.localeCompare(b))) {
     const manifestPath = path.join(workspaceDir, manifest);
     const { scripts = {} } = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
     if (typeof scripts.test !== "string") continue;

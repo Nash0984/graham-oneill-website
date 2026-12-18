@@ -231,20 +231,20 @@ export async function startRecording(chromium, workDir) {
     if (current && !shown && (await inFrame(current.anchors))) await showCaption();
   }
   // Every quarter second, notes a caption that sits over something it describes that is not in the frame.
-  let watching = true;
+  const watch = new AbortController();
   const watcher = (async () => {
-    while (watching) {
+    while (!watch.signal.aborted) {
       await page.waitForTimeout(250);
       // The caption checked is held, because a step can change or end it while the check runs; a caption that changed
       // or hid meanwhile is not counted.
       const watched = current;
-      if (watching && shown && watched?.anchors.length && !(await inFrame(watched.anchors).catch(() => true))
+      if (!watch.signal.aborted && shown && watched?.anchors.length && !(await inFrame(watched.anchors).catch(() => true))
         && watched === current && shown) {
         const where = await Promise.all(watched.anchors.map((anchor) => measure(anchor).catch(() => null)));
         const seen = drift.get(watched.text) ?? { seconds: 0 };
         drift.set(watched.text, { seconds: seen.seconds + 0.25, at: now().toFixed(1), where: JSON.stringify(where) });
       }
-      if (watching && current && !shown) hiddenFor.set(current.text, (hiddenFor.get(current.text) ?? 0) + 0.25);
+      if (!watch.signal.aborted && current && !shown) hiddenFor.set(current.text, (hiddenFor.get(current.text) ?? 0) + 0.25);
     }
   })();
 
@@ -401,7 +401,7 @@ export async function startRecording(chromium, workDir) {
 
   async function finish() {
     const endSeconds = (Date.now() - startedAt) / 1000;
-    watching = false;
+    watch.abort();
     await watcher;
     await context.close();
     await browser.close();

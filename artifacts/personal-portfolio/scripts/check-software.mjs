@@ -15,7 +15,7 @@ function contrast(a, b) {
     // The build minifies #ffffff to #fff, so expand three-digit colors before reading the channels.
     const digits = hex.replace('#', '');
     const full = digits.length === 3 ? [...digits].map(d => d + d).join('') : digits;
-    const channels = full.match(/.{2}/g).map(n => parseInt(n, 16) / 255);
+    const channels = full.match(/.{2}/g).map(n => Number.parseInt(n, 16) / 255);
     const [r, g, b] = channels.map(n => n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4);
     return .2126 * r + .7152 * g + .0722 * b;
   };

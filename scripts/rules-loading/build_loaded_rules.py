@@ -59,7 +59,7 @@ def ascii_text(value: object) -> str:
     s = re.sub(r'[ \t]+', ' ', s)
     s = s.replace('tenantId', 'jurisdictionId')
     # Rules name no other project's variables (Graham, 2026-12-06).
-    s = re.sub(r'\s*Closes Direction A coverage gap for [a-z-]+ variable [a-z_]+\.', '', s, flags=re.I)
+    s = re.sub(r' ?Closes Direction A coverage gap for [a-z-]+ variable [a-z_]+\.', '', s, flags=re.I)
     return s.strip()
 
 
@@ -808,7 +808,7 @@ def table_tab(b, src, number, *, prog, base, jcol=None, jfixed='US', keycols=(),
 def hh_list_params(b, *, label, loc, row, base, j, prog, raw, unit, dollars, title, citation, start, end, notes):
     """'298,546,785' or '1=238; 2=313' or 'HH<=3:209; HH<=4:223' into one parameter per household size."""
     text = ascii_text(raw)
-    pairs = re.findall(r'(?:HH\s*<=\s*)?(\d+)\s*[=:]\s*([\d.]+)', text)
+    pairs = re.findall(r'(?:HH ?<= ?)?(\d+) ?[=:] ?(\d+(?:\.\d+)?)', text)
     if not pairs:
         pairs = [(str(k), v) for k, v in enumerate([x.strip() for x in text.split(',') if x.strip()], start=1)]
     for size, val in pairs:

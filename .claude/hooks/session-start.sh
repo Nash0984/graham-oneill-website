@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Cloud sessions only.
-if [ "${CLAUDE_CODE_REMOTE:-}" != "true" ]; then
+if [[ "${CLAUDE_CODE_REMOTE:-}" != "true" ]]; then
   exit 0
 fi
 
@@ -13,8 +13,8 @@ NODE_HOME="/opt/node${NODE_MAJOR}"
 PNPM_VERSION="$(node -p "require('./package.json').packageManager.split('@')[1]" 2>/dev/null || echo 10.26.1)"
 
 # Node: install the major pinned in .nvmrc when the active one differs.
-if [ ! -x "$NODE_HOME/bin/node" ]; then
-  if [ "$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || true)" != "$NODE_MAJOR" ]; then
+if [[ ! -x "$NODE_HOME/bin/node" ]]; then
+  if [[ "$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || true)" != "$NODE_MAJOR" ]]; then
     version="$(curl -fsS https://nodejs.org/dist/index.json |
       node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const m=process.argv[1];const v=JSON.parse(s).find(r=>r.version.startsWith("v"+m+"."));if(!v)process.exit(1);console.log(v.version)})' "$NODE_MAJOR")"
     mkdir -p "$NODE_HOME"
@@ -22,19 +22,19 @@ if [ ! -x "$NODE_HOME/bin/node" ]; then
       tar -xJ --strip-components=1 -C "$NODE_HOME"
   fi
 fi
-if [ -x "$NODE_HOME/bin/node" ]; then
+if [[ -x "$NODE_HOME/bin/node" ]]; then
   export PATH="$NODE_HOME/bin:$PATH"
 fi
 
 # pnpm: Node 25+ no longer bundles corepack, so install the pinned version.
-if [ "$(pnpm -v 2>/dev/null || true)" != "$PNPM_VERSION" ]; then
+if [[ "$(pnpm -v 2>/dev/null || true)" != "$PNPM_VERSION" ]]; then
   npm install -g "pnpm@${PNPM_VERSION}"
 fi
 
 # Persist for the session.
-if [ -n "${CLAUDE_ENV_FILE:-}" ]; then
+if [[ -n "${CLAUDE_ENV_FILE:-}" ]]; then
   echo "export PATH=\"$NODE_HOME/bin:\$PATH\"" >> "$CLAUDE_ENV_FILE"
-  if [ -d /opt/pw-browsers ]; then
+  if [[ -d /opt/pw-browsers ]]; then
     echo 'export PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers' >> "$CLAUDE_ENV_FILE"
   fi
 fi
