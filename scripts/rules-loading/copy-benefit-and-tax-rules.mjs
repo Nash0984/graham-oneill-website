@@ -28,6 +28,7 @@ import { fileURLToPath } from 'node:url';
 import {
   ROOTS, ROOT_PREFIXES, RULE_FILES, splitRuleFiles,
 } from '../../artifacts/personal-portfolio/src/tools/benefit-and-tax-rules/rules-for-the-browser.js';
+import { retryTransient, TransientError } from './retry-transient.mjs';
 
 
 export const DEFAULT_RULES_API = 'https://benefit-and-tax-rules-api.graham-oneill.workers.dev';
@@ -120,19 +121,30 @@ const FETCH_SECONDS = 60;
 async function fromPublishedRelease() {
   // The API is the fixed address above. Nothing in the environment changes it, so nothing can send the build elsewhere.
   const api = DEFAULT_RULES_API;
-  const get = async (route, as = 'json') => {
+  // A timeout, a dropped connection, a 429 or a 5xx answer is tried again after 2 and then 6 seconds. If it lasts, the build
+  // still fails, so the last good deployment stays live. A missing Worker, a missing release and any other 4xx are not retried.
+  const get = (route, as = 'json') => retryTransient(async () => {
     // The deadline covers the body too, so a stalled answer cannot hold the build.
     const signal = AbortSignal.timeout(FETCH_SECONDS * 1000);
-    const response = await fetch(`${api}${route}`, { signal, headers: { accept: as === 'json' ? 'application/json' : '*/*' } });
-    const body = await response.text();
+    let response;
+    let body;
+    try {
+      response = await fetch(`${api}${route}`, { signal, headers: { accept: as === 'json' ? 'application/json' : '*/*' } });
+      body = await response.text();
+    } catch (error) {
+      // A host that does not resolve is the same as not set up, which the caller decides.
+      if (error.cause?.code === 'ENOTFOUND') throw error;
+      throw new TransientError(`${api}${route} could not be read: ${error.message}`, { cause: error });
+    }
     if (!response.ok) {
       let code;
       try { code = JSON.parse(body).error?.code; } catch { code = undefined; }
       if ((response.status === 404 && !code) || code === 'no_release_published') throw new ApiNotSetUp(`${api}${route} answered ${response.status}${code ? ` (${code})` : ''}.`);
-      throw new Error(`${api}${route} answered ${response.status}: ${body.slice(0, 300)}`);
+      const message = `${api}${route} answered ${response.status}: ${body.slice(0, 300)}`;
+      throw response.status >= 500 || response.status === 429 ? new TransientError(message) : new Error(message);
     }
     return as === 'json' ? JSON.parse(body) : body;
-  };
+  }, { onRetry: (error, attempt, delayMs) => console.log(`Rules API try ${attempt} failed (${error.message.slice(0, 120)}); trying again in ${delayMs / 1000} s.`) });
   let release;
   try { release = await get('/v1/releases/latest'); } catch (error) {
     // A host with no Worker may not resolve at all yet, which is the same as not set up.
