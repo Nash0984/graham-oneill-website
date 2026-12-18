@@ -28,7 +28,6 @@ export const video = {
       where: 'grahamoneill.com/tools',
     });
     await r.say('The navigator starts on the Tools page', page.getByRole('heading', { level: 1, name: 'Tools' }));
-    await r.pause(1500);
     await r.show(page.getByRole('heading', { name: 'Tax and Benefits Policy Navigator' }));
     await r.say('The policy navigator keeps tax and benefit rules in one place, each with its source',
       page.getByRole('heading', { name: 'Tax and Benefits Policy Navigator' }));
@@ -55,7 +54,6 @@ export const video = {
     await roster.waitFor({ state: 'visible' });
     const audience = page.getByRole('combobox', { name: 'Tailor explanations for' });
     await r.say('Explanations written for a caseworker', audience);
-    await r.pause(1500);
     await r.show(roster);
     await r.say('One parent and two children in the household roster', roster);
     const wages = page.getByRole('textbox', { name: 'Monthly wages in dollars for p1' });
@@ -77,7 +75,6 @@ export const video = {
     const consent = page.getByRole('checkbox', { name: 'IRC sec. 7216 Consent Signed' });
     await r.show(consent);
     await r.say('Tax facts go into a benefit check only after the client signs a consent form', consent);
-    await r.pause(1500);
     const evaluateButton = page.getByRole('button', { name: 'Evaluate All Programs, Proofs & QC' });
     await r.show(evaluateButton);
     await r.say('Then the navigator checks every program at once', evaluateButton);
@@ -97,16 +94,13 @@ export const video = {
       return estimateText;
     }, headline);
     await r.markPoster();
-    await r.pause(2500);
     const units = page.locator('#sc-units');
     await r.show(units);
     await r.say('SNAP, tax and Medicaid rules each group the same household differently', units);
-    await r.pause(2500);
     const snapCard = page.locator('#sc-program-cards .card')
       .filter({ has: page.getByRole('heading', { level: 3, name: 'SNAP', exact: true }) }).first();
     await r.show(snapCard);
     await r.say('Each program card shows its calculation and the primary source for every step', snapCard);
-    await r.pause(3500);
     await r.end({
       label: 'The estimate',
       title: estimateText.replace(/^Estimated recurring monthly support:\s*/u, '').replace(/^./u, (first) => first.toUpperCase()),
