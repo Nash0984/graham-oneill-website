@@ -11,6 +11,7 @@ import { chromiumExecutablePath } from "./chromium-path.mjs";
 import { readPdfWordBoxes } from "./document-text.mjs";
 import {
   renderResumeEvidenceReport,
+  resolveReportPath,
   writeResumeEvidenceReport,
 } from "../scripts/resume-evidence-report.mjs";
 
@@ -305,4 +306,25 @@ test("A4 and Letter PDFs keep fitting entries together and paginate oversized ev
       }
     });
   }
+});
+
+test("the report path must be an .html file inside the repository or the temp folder", () => {
+  const inTemp = path.join(os.tmpdir(), "resume-report-check", "report.html");
+  const inRepo = path.join(artifactDir, "../../generated-artifacts/resume-evidence.html");
+  assert.equal(resolveReportPath(inTemp), path.join(fs.realpathSync(os.tmpdir()), "resume-report-check", "report.html"));
+  assert.equal(resolveReportPath(inRepo), path.join(fs.realpathSync(path.resolve(artifactDir, "../..")), "generated-artifacts", "resume-evidence.html"));
+  assert.throws(() => resolveReportPath(path.join(os.tmpdir(), "report.txt")), /must be an \.html file/);
+  assert.throws(() => resolveReportPath("/etc/cron.d/report.html"), /inside this repository or the system temp folder/);
+  assert.throws(() => resolveReportPath(path.join(artifactDir, "../../../outside/report.html")), /inside this repository/);
+  assert.throws(() => resolveReportPath(path.join(os.tmpdir(), "..", "report.html")), /inside this repository/);
+});
+
+test("a symlink inside the temp folder cannot send the report outside the allowed folders", (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "resume-report-link-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.symlinkSync("/etc", path.join(dir, "escape"));
+  assert.throws(() => resolveReportPath(path.join(dir, "escape", "report.html")), /inside this repository or the system temp folder/);
+  assert.throws(() => resolveReportPath(path.join(dir, "escape", "new-folder", "report.html")), /inside this repository or the system temp folder/);
+  fs.symlinkSync(os.tmpdir(), path.join(dir, "stay"));
+  assert.equal(resolveReportPath(path.join(dir, "stay", "report.html")), path.join(fs.realpathSync(os.tmpdir()), "report.html"));
 });

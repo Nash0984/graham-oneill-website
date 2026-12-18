@@ -29,6 +29,9 @@ import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from safe_paths import checked_path  # noqa: E402
+
 DEFAULT_FROM = '2025-10-01'
 DEFAULT_FROM_NOTE = (
     'The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same '
@@ -1531,7 +1534,7 @@ def file_for(program: str) -> str:
 
 
 def main():
-    src, out = Path(sys.argv[1]), Path(sys.argv[2])
+    src, out = checked_path(sys.argv[1]), checked_path(sys.argv[2])
     b = Builder()
     load_z3_rules(b, src)
     load_ontology_rules(b, src)
@@ -1542,7 +1545,7 @@ def main():
     load_parameters_json(b, src)
     load_waivers(b, src)
     apply_approved_changes(b)
-    proof = apply_proof(b, Path(sys.argv[4])) if len(sys.argv) > 4 else None
+    proof = apply_proof(b, checked_path(sys.argv[4])) if len(sys.argv) > 4 else None
     # The federal batch of official yearly figures Graham approved on 2026-12-06 (official_yearly_figures.py).
     from official_yearly_figures import apply_official_yearly_figures
     apply_official_yearly_figures(b.records)
@@ -1591,7 +1594,7 @@ def main():
     lines += [f"  '{n}': {ident(n)}," for n in names]
     lines += ['};', '']
     (out / 'index.js').write_text('\n'.join(lines), encoding='ascii')
-    docs = Path(sys.argv[3]) if len(sys.argv) > 3 else out
+    docs = checked_path(sys.argv[3]) if len(sys.argv) > 3 else out
     docs.mkdir(parents=True, exist_ok=True)
     (docs / 'loaded-rules-not-loaded.json').write_text(json.dumps(b.skipped, indent=2, ensure_ascii=True) + '\n', encoding='ascii')
     counts = defaultdict(lambda: defaultdict(int))
