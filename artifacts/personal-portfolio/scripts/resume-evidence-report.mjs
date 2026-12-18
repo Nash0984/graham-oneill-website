@@ -129,14 +129,26 @@ Inputs: resume data, resume evidence map, and shared website claim register. Thi
 `;
 }
 
-// The report may be written inside this repository or the system temp folder, and only as an .html file.
+// The report may be written inside this repository or the system temp folder, and only as an .html file. Symlinks are
+// followed before the check, so a link inside those folders cannot send the file somewhere else.
 const reportRoots = [
-  path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../.."),
-  path.resolve(os.tmpdir()),
+  fs.realpathSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..")),
+  fs.realpathSync(os.tmpdir()),
 ];
 
+/** The real location of a path whose last parts may not exist yet: the nearest existing folder, with symlinks resolved. */
+function realLocation(target) {
+  let existing = path.resolve(target);
+  const missing = [];
+  while (!fs.existsSync(existing) && path.dirname(existing) !== existing) {
+    missing.unshift(path.basename(existing));
+    existing = path.dirname(existing);
+  }
+  return path.join(fs.realpathSync(existing), ...missing);
+}
+
 export function resolveReportPath(outputPath) {
-  const resolvedPath = path.resolve(String(outputPath));
+  const resolvedPath = realLocation(String(outputPath));
   if (path.extname(resolvedPath) !== ".html") {
     throw new Error(`The evidence report must be an .html file: ${resolvedPath}`);
   }
