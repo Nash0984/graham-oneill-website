@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { resolveExecutable } from "./resolve-executable.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ignoredDirectories = new Set([
@@ -109,7 +110,7 @@ export function findUncoveredTests(packageDir, command, { commandScoped = false 
 }
 
 export function checkTestCoverage(workspaceDir = rootDir) {
-  const discovery = spawnSync("pnpm", ["list", "--recursive", "--depth", "-1", "--json"], {
+  const discovery = spawnSync(resolveExecutable("pnpm"), ["list", "--recursive", "--depth", "-1", "--json"], {
     cwd: workspaceDir,
     encoding: "utf8",
     timeout: 15_000,
