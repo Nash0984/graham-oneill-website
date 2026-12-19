@@ -9,7 +9,7 @@ import { plainCitation } from '../src/tools/tax-credits-and-benefits-screening/c
 import { evaluateHousehold } from '../src/tools/tax-credits-and-benefits-screening/household.js';
 import { PENNSYLVANIA_COUNTIES } from '../src/tools/tax-credits-and-benefits-screening/pennsylvania-counties.js';
 import { schoolMeals, summerEbt } from '../src/tools/tax-credits-and-benefits-screening/school-meals-and-summer-ebt.js';
-import { hasDependentUnderThree, stateEitc } from '../src/tools/tax-credits-and-benefits-screening/state-eitc.js';
+import { hasDependentUnderThree, refundableFrom, stateEitc } from '../src/tools/tax-credits-and-benefits-screening/state-eitc.js';
 import { tanf } from '../src/tools/tax-credits-and-benefits-screening/tanf.js';
 
 const MONTHS = 12;
@@ -171,6 +171,18 @@ test('State EITC: the rule\'s own examples, and no figure where the rules hold n
     assert.equal(credit.cents, null, code);
   }
   assert.deepEqual(stateEitc('PA', 400000, 2, false).rules.map((rule) => rule.id), ['state-eitc.published', 'state-eitc.credit-amount', 'state-eitc.credit.pa']);
+});
+
+// Dec 18, 2026: a credit that is not refundable cannot go below the State tax owed, which the rules do not compute, so
+// the results show its figure as "up to". Each State rule's own statement says which kind it is.
+test('State EITC: whether the credit is refundable comes from the rule\'s own statement', () => {
+  assert.equal(stateEitc('OH', 400000, 2, false).refundable, false);
+  assert.equal(stateEitc('SC', 400000, 2, false).refundable, false);
+  assert.equal(stateEitc('PA', 400000, 2, false).refundable, true);
+  assert.equal(stateEitc('CA', 400000, 2, false).refundable, null);
+  assert.equal(refundableFrom('30 percent of the federal credit. It is not refundable.'), false);
+  assert.equal(refundableFrom('10 percent of the federal credit. It is refundable.'), true);
+  assert.equal(refundableFrom('No word on refunds.'), null);
 });
 
 test('State EITC: a dependent under 3 on December 31 is one the return claims', () => {
