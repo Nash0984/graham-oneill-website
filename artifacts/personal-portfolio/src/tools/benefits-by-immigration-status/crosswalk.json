@@ -78,6 +78,10 @@
       "rule": "Since July 4, 2025, only green card holders, Cuban and Haitian entrants and COFA citizens qualify among noncitizens. Green card holders who were refugees or asylees have no five-year wait: a federal court said so on September 17, 2026, and USDA reissued its guidance to match on November 19, 2026.",
       "sources": [
         {
+          "label": "8 U.S.C. 1255a(h)",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1255a"
+        },
+        {
           "label": "P.L. 119-21, sec. 10108",
           "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm"
         },
@@ -105,6 +109,10 @@
       "shortName": "TANF",
       "rule": "The federal rule follows PRWORA's qualified alien list and five-year wait. Each state sets its own rules within it.",
       "sources": [
+        {
+          "label": "8 U.S.C. 1255a(h)",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1255a"
+        },
         {
           "label": "8 U.S.C. 1641",
           "url": "https://www.law.cornell.edu/uscode/text/8/1641"
@@ -205,6 +213,10 @@
       "shortName": "Medicaid",
       "rule": "Since October 1, 2026, full coverage is limited to green card holders, Cuban and Haitian entrants and COFA citizens. Some means children and pregnant people in states using the CHIPRA 214 option, plus qualified noncitizens on SSI in Washington under a court order.",
       "sources": [
+        {
+          "label": "8 U.S.C. 1255a(h)",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1255a"
+        },
         {
           "label": "CMS SHO 26-001",
           "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf"
@@ -457,6 +469,35 @@
         "Y",
         "Y",
         "Y"
+      ]
+    },
+    {
+      "id": "ltr",
+      "name": "Lawful temporary resident (1986 legalization)",
+      "documents": "Work permit category A02",
+      "codes": [
+        "A02"
+      ],
+      "codeFamilies": [],
+      "answers": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "Y",
+        "Y",
+        "N",
+        "S",
+        "Y",
+        "N",
+        "E",
+        "Y",
+        "Y",
+        "N",
+        "Y",
+        "Y",
+        "Y",
+        "S"
       ]
     },
     {
