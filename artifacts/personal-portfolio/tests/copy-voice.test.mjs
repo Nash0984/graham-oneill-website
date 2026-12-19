@@ -243,14 +243,15 @@ test('Tools lists partner change reporting at its public address and names no JA
   const partnerRow = tools.slice(tools.indexOf("id: 'tool-partner-change-reporting'"), tools.indexOf("id: 'tool-qc-review'"));
   assert.match(partnerRow, /where: OWN_SITE_PARTNER,/);
   assert.doesNotMatch(partnerRow, /free host|quiet spell|may take a minute/);
-  assert.match(partnerRow, /VITA e-file screens are previews, never filed/);
+  // Dec 19, 2026: the note uses the app's own link names (Apply for benefits, API directory) and spells out VITA.
+  assert.match(partnerRow, /volunteer tax help \(VITA\) screens show return previews,\s+and nothing is filed/);
   assert.match(partnerRow, /do not enter real personal or taxpayer information on the public version/);
   // Dec 12, 2026: the app has a public Apply for benefits page (one screening into one application, no sign-in; which
   // programs it offers depends on where the person lives), a public API directory, and staff ex parte renewals that
   // default to Medicaid. The row names all three (Graham's Dec 6 rule that copy about a tool stays current with it).
   assert.match(partnerRow, /single application for covered federal, state and city benefits and tax credits/);
   assert.doesNotMatch(partnerRow, /\b41\b/);
-  assert.match(partnerRow, /Apply and the API directory are public/);
+  assert.match(partnerRow, /Apply for benefits and the API directory are open to anyone/);
   assert.match(partnerRow, /review Medicaid records before asking for more/);
   assert.doesNotMatch(partnerRow, /Maryland|\bfiled with\b/);
   const ownSiteRows = tools.match(/where: OWN_SITE,/g) ?? [];
