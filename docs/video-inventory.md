@@ -1,6 +1,6 @@
 # Video inventory
 
-Taken on 2026-12-11 from branch `claude/re-record-every-video-2026-12-11`, after every tool and QC Platform video was re-recorded. It lists every video on grahamoneill.com, where it is shown and how it is made. Lengths and sizes come from `ffprobe` and `du` on the files in `artifacts/personal-portfolio/public/videos`. The rows of the four tool videos re-recorded on 2026-12-12 (screening, immigration status, form checker, glossary) were updated that day; the navigator row was not.
+Taken on 2026-12-11 from branch `claude/re-record-every-video-2026-12-11`, after every tool and QC Platform video was re-recorded. It lists every video on grahamoneill.com, where it is shown and how it is made. Lengths and sizes come from `ffprobe` and `du` on the files in `artifacts/personal-portfolio/public/videos`. The rows of the screening video (2026-12-12) and of the immigration status, form checker and glossary videos (re-recorded 2026-12-19 with the shorter captions and the faster recorder) are current; the navigator row was not updated.
 
 The site has 19 videos, about 28 MB, all silent MP4. It has no GIFs, WebM files, iframes or embedded players. One external link goes to a video: the 2023 Prosperity Now webinar on YouTube, which is not embedded.
 
@@ -13,9 +13,9 @@ Shown on each tool's own page through `ToolWalkthrough` (`src/components/tool-pa
 | Video | Person and task | Seconds | Size |
 | --- | --- | --- | --- |
 | `tax-credits-and-benefits-screening` | A tax site volunteer screens a single parent of two for tax credits, SNAP, Medicaid, CHIP, WIC and LIHEAP | 147 | 4245 KB |
-| `benefits-by-immigration-status` | A benefits navigator checks a green card holder in Pennsylvania | 63 | 1221 KB |
-| `medical-exemption-form-checker` | A clinic checks a medical exemption form against the SNAP and Medicaid rules | 121 | 2696 KB |
-| `plain-language-public-benefits-glossary` | An agency writer in Pennsylvania makes a SNAP notice plainer | 120 | 2264 KB |
+| `benefits-by-immigration-status` | A benefits navigator checks a green card holder in Pennsylvania | 48 | 858 KB |
+| `medical-exemption-form-checker` | A clinic checks a medical exemption form against the SNAP and Medicaid rules | 106 | 2557 KB |
+| `plain-language-public-benefits-glossary` | An agency writer in Pennsylvania makes a SNAP notice plainer | 86 | 1935 KB |
 | `tax-and-benefits-policy-navigator` | A benefits navigator in Philadelphia checks every program for a parent of two | 105 | 3156 KB |
 
 The navigator runs on its own host, which the recorder cannot reach. Its video is recorded from a local copy of `Nash0984/tax-benefits-policy-system` (`uv run policy-system serve --seed-sql-dev`), named with `NAVIGATOR_URL`; the recorder serves that copy's pages at the public address, so the video shows the real journey from the Tools page.

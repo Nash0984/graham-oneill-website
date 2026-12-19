@@ -14,19 +14,19 @@ export const TOOL_VIDEOS = {
   },
   'benefits-by-immigration-status': {
     file: 'benefits-by-immigration-status',
-    seconds: 63,
+    seconds: 48,
     shows:
       'A benefits navigator helps a green card holder in Pennsylvania, starting from the Tools page. The category code IR1 is typed from USCIS\'s sample card, and 13 of 18 federal programs come back. Picking Pennsylvania adds its own rules, for 14 of 18. The SNAP row opens to show the rule and its primary sources.',
   },
   'medical-exemption-form-checker': {
     file: 'medical-exemption-form-checker',
-    seconds: 121,
+    seconds: 106,
     shows:
       'A clinic gets a medical exemption form for SNAP and Medicaid, starting from the Tools page. "Do I need a form?" shows the ways the federal rules skip a medical form, each linked to its rule. Then the form is checked against both rules. The checker reads a photo of the form in the browser, with nothing uploaded, and picks answers for 7 of 8 questions, each with the line of the form it came from: who can sign, a diagnosis, what the doctor or nurse decides, clear cases, agency records first, a medical records release, how it asks about medical frailty and a way to ask when a condition is not on a list. The clinic confirms each one. The review finds 7 of 8 parts don\'t fully match, gives one line for each program, opens what the rule says about a diagnosis with its source, and ends on the model form and a one-page letter a provider can sign.',
   },
   'plain-language-public-benefits-glossary': {
     file: 'plain-language-public-benefits-glossary',
-    seconds: 120,
+    seconds: 86,
     shows:
       'An agency writer in Pennsylvania must tell a household its SNAP will end, starting from the Tools page. "Fair hearing" is looked up with Pennsylvania picked, showing plain words, an example and the primary source, then eCIS, Pennsylvania\'s benefit system. Then the draft notice is checked, one click swaps in 6 plain words, and the result lists what is left to fix, each with a plain fix and its source. The office\'s text message about the notice is checked too: it takes one message, and 3 checks need a fix, a short link, a text that calls itself a notice and a link that is not an official site.',
   },

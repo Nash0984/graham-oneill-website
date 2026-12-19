@@ -1,35 +1,35 @@
 An agency writer in Pennsylvania must tell a household its SNAP will end. Will the household understand the notice?
 
-The writer starts on the Tools page.
+Start on the Tools page.
 
-First, how to say "fair hearing" in plain words.
+Say "fair hearing" in plain words.
 
-Plain words and an example, with the primary source one click away.
+Plain words, an example and the source.
 
-Staff call Pennsylvania's benefit system eCIS, so the writer looks that up too.
+Pennsylvania's benefit system is eCIS.
 
-eCIS in plain words, for the person reading the notice.
+eCIS in plain words.
 
-Now the writer checks the draft notice.
+Now check the draft notice.
 
-The draft notice goes in here.
+The draft notice goes here.
 
-One click swaps in the plain words.
+One click swaps in plain words.
 
-6 plain word swaps made in the notice.
+6 plain word swaps made.
 
-What is left to fix, each with a plain fix and its source.
+What's left to fix, with fixes and sources.
 
-The office also texts the household, so the writer checks the text.
+The office also texts, so check that too.
 
-The text the office plans to send goes in here.
+The planned text goes here.
 
-It takes one message, and 3 checks need a fix before it goes out.
+3 checks need a fix before it goes out.
 
-A short link hides where it goes, and scam texts do the same.
+A short link hides where it goes.
 
-A text is not a legal notice, so it must not call itself one.
+A text can't call itself a notice.
 
-The link should go to the agency's own .gov site.
+Link to the agency's own .gov site.
 
 6 hard words swapped in the notice, and 3 problems caught in the text. Each fix has plain wording and its source.
