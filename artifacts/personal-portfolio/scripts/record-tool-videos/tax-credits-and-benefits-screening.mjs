@@ -14,18 +14,19 @@ const TOOL_NAME = META.taxCreditsAndBenefitsScreening.title;
 function endDetail(snapText, expeditedText, coverageText, wicText, mealsText) {
   const amount = snapText.match(/\$[\d,]+/u)?.[0];
   const days = expeditedText.match(/may get SNAP within (\d+) days/u)?.[1];
-  const snap = amount ? `${amount}/mo SNAP${days ? ` (${days}-day test)` : ''}` : snapText.replace(/\.$/u, '');
+  const snap = amount ? `${amount} a month in SNAP${days ? ` (${days}-day test)` : ''}` : snapText.replace(/\.$/u, '');
   const coverage = coverageText.match(/^(\d+) of (\d+) people/u);
-  const health = coverage ? `Medicaid/CHIP for ${coverage[1] === coverage[2] ? coverage[2] : `${coverage[1]} of ${coverage[2]}`}` : coverageText.replace(/\.$/u, '');
+  const health = coverage ? `Medicaid or CHIP for ${coverage[1] === coverage[2] ? coverage[2] : `${coverage[1]} of ${coverage[2]}`} people` : coverageText.replace(/\.$/u, '');
   const wic = wicText.match(/^(?:.+ is the only person in the home in a WIC group, and may qualify|All (\d+) people in a WIC group may qualify|(\d+) of the \d+ people in a WIC group may qualify)/u);
   const wicCount = wic ? Number(wic[1] ?? wic[2] ?? 1) : 0;
-  const wicWords = wic ? `WIC for ${wicCount}` : wicText.replace(/\.$/u, '');
+  const wicWords = wic ? `WIC for ${wicCount} ${wicCount === 1 ? 'person' : 'people'}` : wicText.replace(/\.$/u, '');
   const meals = /: Free meals\./u.test(mealsText) ? 'free school meals' : mealsText.replace(/\.$/u, '');
   return `${snap}, ${health}, ${wicWords}, ${meals}.`;
 }
 
 export const video = {
   name: 'tax-credits-and-benefits-screening',
+  film: true,
   async run(r) {
     const { page } = r;
     const tool = page.getByTestId('link-tool-tax-credits-run');
@@ -39,8 +40,11 @@ export const video = {
       detail: 'One visit can connect the family’s tax return with selected benefit checks.',
       where: 'Open this tool from the Tools page',
     });
+    await r.say('Open the tool from the Tools page', tool);
     await r.click(tool, false);
-    await r.click(page.getByRole('button', { name: 'Start the intake' }), false);
+    const start = page.getByRole('button', { name: 'Start the intake' });
+    await r.say('Start with the household questions', start);
+    await r.click(start, false);
     const filerAge = page.getByRole('textbox', { name: 'Taxpayer\'s age' });
     const filerNumber = page.getByRole('combobox', { name: 'Taxpayer\'s identification number' });
     const place = page.getByRole('combobox', { name: 'State where the household lives' });

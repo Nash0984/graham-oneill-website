@@ -70,3 +70,39 @@ Length: aim for 150 seconds or less for any tool video. Guides for product walkt
 minutes, with 60 to 90 seconds for one task, and the recording prints a warning above 150 seconds and fails above 180.
 A video that runs long should cut steps or split into two. A caption that states what the tool picked or found must
 check the page first, so the words cannot disagree with the screen (see `picked` in `medical-exemption-form-checker.mjs`).
+
+## Film-style tool videos
+
+A video whose script sets `film: true` (so far `tax-credits-and-benefits-screening`) is made in three steps instead of
+one burned-in recording. The other four tool videos still use `recording.mjs` and are unchanged.
+
+1. **Record** (`recorder.mjs`, `capture.mjs`). Playwright's `page.screencast.start({ onFrame })` delivers JPEG frames
+   from a 1920 by 1080 page. Playwright caps each frame at the page's CSS size, so a 1280 by 720 page at a device
+   scale factor of 1.5 still gives 1280 by 720 frames; the page itself is 1920 by 1080. ffmpeg turns the frames into
+   H.264 (`libx264`, constant rate factor 18, 30 frames a second, constant rate from the frame timestamps) in one pass.
+   Nothing is drawn into the page. Each helper (`say`, `click`, `type`, `check`, `choose`, `show`, `wheel`) logs its
+   time, its caption, the screen boxes of what it is about and each scroll and pointer move to `recording.json`.
+2. **Plan** (`plan-film.mjs`). The log becomes camera moves (a move in on each step's subject, back to the whole page
+   for a long scroll, a slow push in during any hold over 1.4 seconds), caption cues, the pointer's path, the title and
+   end card timing and the `.vtt` and `.txt` files. The plan fails the video when a caption is up for less than its
+   reading time (a third of a second a word plus half a second, 2 seconds at least), when a subject is off screen or
+   under the caption bar with the camera where the plan puts it, or when the video runs over 150 seconds (180 is the limit).
+3. **Render** (`render-film.mjs`, `film/`). Remotion draws the title card, the footage through the Better Design
+   `recording-shot` camera, the captions, the pointer and the end card in the site's colours and typefaces, with plain
+   dissolves between them, and writes H.264 at a constant rate factor of 22. `check-film.mjs` then runs ffmpeg
+   `freezedetect` and fails the video if any frame stays unchanged for more than 2 seconds outside the two cards.
+
+```sh
+pnpm --filter @workspace/personal-portfolio run build && pnpm --filter @workspace/personal-portfolio run serve
+# in a second terminal:
+pnpm --filter @workspace/personal-portfolio run videos:record -- tax-credits-and-benefits-screening
+pnpm --filter @workspace/personal-portfolio run videos:record -- tax-credits-and-benefits-screening --reuse   # plan and render the last recording again
+pnpm --filter @workspace/personal-portfolio run videos:record -- tax-credits-and-benefits-screening --reuse --stills   # a frame from each beat, in /tmp
+```
+
+Look at the stills (or run Better Design's `render-video-frames` on composition `ToolFilm`) before the full render, and
+run Better Design's `video` task `watch` on the MP4 to read its shots, pacing and frozen stretches. The Remotion
+sources are in `film/src`; `film/src/components/bd-video` and `film/src/lib/bd-video` are the Better Design video kit
+(`recording-shot` has two marked local changes: a per-move easing and a layer for the pointer). The film needs
+`remotion`, `@remotion/bundler` and `@remotion/renderer`, all pinned to 4.0.513. Remotion's licence is free for an
+individual or a company of up to three people; the owner decides whether it fits before the videos are used for paid work.

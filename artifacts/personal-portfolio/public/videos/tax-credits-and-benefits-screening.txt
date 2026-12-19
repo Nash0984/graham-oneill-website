@@ -1,5 +1,9 @@
 A tax-site volunteer helps a single parent. One visit can connect the family’s tax return with selected benefit checks.
 
+Open the tool from the Tools page.
+
+Start with the household questions.
+
 California; parent, 34, valid work SSN.
 
 Single on December 31.
@@ -38,4 +42,4 @@ WIC for the 4-year-old.
 
 Free meals for the 7-year-old.
 
-They could get back about $4,585. $808/mo SNAP (7-day test), Medicaid/CHIP for 3, WIC for 1, free school meals.
+They could get back about $4,585. $808 a month in SNAP (7-day test), Medicaid or CHIP for 3 people, WIC for 1 person, free school meals.

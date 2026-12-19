@@ -20,3 +20,4 @@
 - [Fragment navigation timing](fragment-navigation-timing.md) — reduced motion does not prevent font-swap layout shifts; test delayed fonts and never override subsequent visitor scrolling.
 - [Screener rules-engine intent](screener-rules-engine-intent.md) — trace intended rule sources separately from the rules currently loaded by the screener.
 - [Rules distribution review](rules-distribution-review.md) — portfolio already fetches pinned rule data from its API; verify live release commits against GitHub before trusting provenance.
+- [Film-style tool video pipeline](film-video-pipeline.md) — screencast frames cap at the CSS viewport, footage needs short keyframes, and Remotion needs audit overrides.

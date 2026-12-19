@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { resolveExecutable } from '../../../../scripts/resolve-executable.mjs';
+import { inFrame, measure, scrollNeeded, scrollToFrame } from './frame-geometry.mjs';
 
 export const VIEWPORT = { width: 1280, height: 800 };
 
@@ -87,69 +88,6 @@ const OVERLAY = () => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install);
   else install();
 };
-
-/** The bottom of the frame the caption bar covers. A thing narrated must sit above it. */
-const CAPTION_ZONE = 96;
-
-/** How much of a thing must be in the frame, in pixels, for a viewer to see it: all of a short thing, a slice of a tall one. */
-const SEEN = 160;
-
-/** Where a locator's element sits in the frame, and how far down a bar that stays at the top of the screen reaches. Null when it is missing. */
-async function measure(locator) {
-  if (!(await locator.count())) return null;
-  return locator.first().evaluate((element) => {
-    let covered = 0;
-    for (const bar of document.querySelectorAll('body *')) {
-      const style = getComputedStyle(bar);
-      if (style.position !== 'sticky' && style.position !== 'fixed') continue;
-      const top = Number.parseFloat(style.top);
-      const box = bar.getBoundingClientRect();
-      if (!Number.isFinite(top) || top > 200 || box.height > 200 || box.width < innerWidth * 0.6) continue;
-      covered = Math.max(covered, top + box.height);
-    }
-    const box = element.getBoundingClientRect();
-    return { top: box.top, bottom: box.bottom, height: box.height, covered, viewport: innerHeight };
-  });
-}
-
-/**
- * Whether every locator's element is in the part of the frame a viewer sees: below any bar that stays at the top
- * of the screen, above the caption bar and at least partly on screen. A missing element is not on screen. `scrolled`
- * asks about the frame after the page scrolls down by that many pixels.
- */
-async function inFrame(locators, scrolled = 0) {
-  for (const locator of locators) {
-    const box = await measure(locator);
-    if (!box || box.height <= 0) return false;
-    const shown = Math.min(box.bottom - scrolled, box.viewport - CAPTION_ZONE) - Math.max(box.top - scrolled, box.covered);
-    if (shown < Math.min(box.height, SEEN) - 1) return false;
-  }
-  return true;
-}
-
-/** The smallest scroll, in pixels, that puts the whole of a control in the frame; 0 when it is there. */
-async function scrollNeeded(locator) {
-  const box = await measure(locator);
-  if (!box) return 0;
-  const floor = box.viewport - CAPTION_ZONE;
-  if (box.top < box.covered + 8) return Math.round(box.top - box.covered - 24);
-  if (box.bottom > floor) return Math.round(Math.min(box.bottom - floor + 16, box.top - box.covered - 24));
-  return 0;
-}
-
-/**
- * The smallest scroll, in pixels, that puts every locator's element in the frame as inFrame counts it: all of a short
- * element, or its first SEEN pixels of a tall one, above the caption bar and below any bar at the top of the screen.
- * 0 when they are all in the frame already or cannot all fit.
- */
-async function scrollToFrame(locators) {
-  const boxes = (await Promise.all(locators.map((locator) => measure(locator)))).filter((box) => box && box.height > 0);
-  if (!boxes.length) return 0;
-  const below = Math.max(...boxes.map((box) => box.top + Math.min(box.height, SEEN) - (box.viewport - CAPTION_ZONE) + 16));
-  const room = Math.min(...boxes.map((box) => box.top - box.covered - 24));
-  if (below <= 0 || room < below) return 0;
-  return Math.round(below);
-}
 
 /** Opens a recording browser. Set PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH to use a Chromium already on the machine. */
 export async function startRecording(chromium, workDir) {
