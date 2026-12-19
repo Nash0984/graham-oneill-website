@@ -35,12 +35,15 @@ const PROGRAMS: Program[] = CROSSWALK.programs;
 const STATUSES: Status[] = CROSSWALK.statuses;
 const ANSWER_ORDER: AnswerCode[] = ['Y', 'W', 'S', 'E', 'N', 'C', 'U'];
 const KEY_ORDER: AnswerCode[] = ['Y', 'W', 'S', 'E', 'N', 'U'];
-const AS_OF = new Date(`${CROSSWALK.asOf}T12:00:00Z`).toLocaleDateString('en-US', {
-  month: 'long',
-  day: 'numeric',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
+const writtenDay = (isoDate: string) =>
+  new Date(`${isoDate}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const AS_OF = writtenDay(CROSSWALK.asOf);
+/** A status added or rechecked after the whole table's date carries its own `checkedOn` day, and the page says so. */
+const checkedOnOf = (status: Status) => (status as { checkedOn?: string }).checkedOn;
+const LATER_CHECKS = STATUSES.flatMap((status) => {
+  const day = checkedOnOf(status);
+  return day ? [`The answers for ${status.name} were checked on ${writtenDay(day)}.`] : [];
+}).join(' ');
 const M274 =
   'https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/130-acceptable-documents-for-verifying-employment-authorization-and-identity/131-list-a-documents-that-establish-identity-and-employment-authorization';
 const SAVE = 'https://www.uscis.gov/save/current-user-agencies/commonly-used-immigration-documents';
@@ -716,7 +719,7 @@ export default function BenefitsByImmigrationStatus() {
         <p className="status-private">Nothing you type is sent.</p>
         <p className="status-byline">
           Since 2025, one card can mean a dozen answers, so each answer here was checked against its law, rule or court
-          order on {AS_OF}.
+          order on {AS_OF}. {LATER_CHECKS}
         </p>
         <section className="status-other-ways" aria-labelledby="status-other-ways-title">
           <h2 id="status-other-ways-title">Other ways to check</h2>
@@ -1034,7 +1037,7 @@ export default function BenefitsByImmigrationStatus() {
           facts={[
             {
               term: 'Checked',
-              detail: `Against each law, rule or court order on ${AS_OF}`,
+              detail: `Against each law, rule or court order on ${AS_OF}. ${LATER_CHECKS}`,
             },
             {
               term: 'Covers',
@@ -1050,7 +1053,7 @@ export default function BenefitsByImmigrationStatus() {
         <h3>Why I built it</h3>
         <p>
           Caseworkers, benefits navigators and volunteer tax preparers read these codes by hand. Since 2025, one card can mean a dozen
-          different answers. Every answer was checked against its law, rule or court order on {AS_OF}.
+          different answers. Every answer was checked against its law, rule or court order on {AS_OF}. {LATER_CHECKS}
         </p>
         <h3>Use it with clients</h3>
         <ul>
@@ -1116,6 +1119,7 @@ function HowSure({ status }: { status?: Status }) {
   return (
     <Tip label="How sure is this?" testId="button-how-sure">
       <p>Checked against each law, rule or court order on {AS_OF}.</p>
+      {status && checkedOnOf(status) && <p>The answers for this status were checked on {writtenDay(checkedOnOf(status) as string)}.</p>}
       {status && <p>Papers that show this status: {status.documents}.</p>}
       <p>
         The agency makes the decision after it checks status in SAVE. Where an answer reads "Some people or some places," "Not settled" or

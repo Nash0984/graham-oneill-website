@@ -474,6 +474,7 @@
     {
       "id": "ltr",
       "name": "Lawful temporary resident (1986 legalization)",
+      "checkedOn": "2026-12-19",
       "documents": "Work permit category A02",
       "codes": [
         "A02"
