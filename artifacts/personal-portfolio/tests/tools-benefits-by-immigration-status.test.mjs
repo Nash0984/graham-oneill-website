@@ -189,3 +189,28 @@ test('a person with no lawful status reads the same for unemployment, the Earned
   const answerFor = (id) => none.answers[crosswalk.programs.findIndex((program) => program.id === id)];
   assert.deepEqual(['ui', 'eitc', 'ctc'].map(answerFor), ['S', 'S', 'S']);
 });
+
+const { answerOn } = await import('../src/tools/benefits-by-immigration-status/effective.ts');
+
+test('an answer that the law changes on a set day flips on that day and not before', () => {
+  const changes = [{ from: '2027-01-01', program: 'mcr', statuses: ['che', 'cofa'], answer: 'Y' }];
+  assert.equal(answerOn('S', 'che', 'mcr', '2026-12-31', changes), 'S');
+  assert.equal(answerOn('S', 'che', 'mcr', '2027-01-01', changes), 'Y');
+  assert.equal(answerOn('S', 'cofa', 'mcr', '2030-06-15', changes), 'Y');
+  assert.equal(answerOn('N', 'ref', 'mcr', '2027-01-01', changes), 'N', 'another status keeps its answer');
+  assert.equal(answerOn('S', 'che', 'snap', '2027-01-01', changes), 'S', 'another program keeps its answer');
+  const later = [...changes, { from: '2028-01-01', program: 'mcr', statuses: ['che'], answer: 'N' }];
+  assert.equal(answerOn('S', 'che', 'mcr', '2028-01-01', later), 'N', 'the newest change that has begun wins');
+});
+
+test('the Medicare change names real statuses and programs, a real day and a known answer', () => {
+  assert.deepEqual(crosswalk.effective.map((change) => [change.program, change.from, change.statuses.join(',')]), [['mcr', '2027-01-01', 'che,cofa']]);
+  const statusIds = new Set(crosswalk.statuses.map((status) => status.id));
+  const programIds = new Set(crosswalk.programs.map((program) => program.id));
+  for (const change of crosswalk.effective) {
+    assert.match(change.from, /^\d{4}-\d{2}-\d{2}$/u);
+    assert.ok(programIds.has(change.program), `${change.program} is a program`);
+    for (const id of change.statuses) assert.ok(statusIds.has(id), `${id} is a status`);
+    assert.ok(change.answer in crosswalk.answers, `${change.answer} is an answer`);
+  }
+});

@@ -107,3 +107,21 @@ test('the immigration status start page names the day the lawful temporary resid
     await context.close();
   }
 });
+
+test('on January 1, 2027 the Medicare answer for a Cuban or Haitian entrant turns to Yes with no edit to the page', async () => {
+  const { page, context } = await site.openPage();
+  try {
+    const openMedicare = async (day) => {
+      await page.clock.setFixedTime(new Date(`${day}T12:00:00Z`));
+      await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status?step=table`);
+      await page.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
+      const row = page.locator('tbody tr').filter({ hasText: 'Cuban or Haitian entrant' }).first();
+      const cell = row.locator('td[data-label="Medicare"]');
+      return (await cell.getAttribute('title')) ?? '';
+    };
+    assert.match(await openMedicare('2026-12-31'), /Medicare: Some people or some places/u);
+    assert.match(await openMedicare('2027-01-01'), /Medicare: Yes/u);
+  } finally {
+    await context.close();
+  }
+});
