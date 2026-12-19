@@ -167,6 +167,11 @@
   .status-grid caption { display: block; max-width: none; }
 }
 @media (max-width: 40rem) { .status-grid-wrap { max-height: none; overflow: visible; border: 0; } }
+.status-program-links { display: none; margin: 0 0 1rem; padding: 0; list-style: none; }
+@media (max-width: 40rem) {
+  .status-program-links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+  .status-program-links a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--link); font-weight: 700; }
+}
 .status-rules { margin: 0; padding-left: 1rem; }
 .status-rules li { margin: .5rem 0; }
 
@@ -187,7 +192,7 @@
 
 @media print {
   .status-head, .status-back, .status-progress, .status-actions, .status-aside, .status-tip-button,
-  .status-from a, .status-key, .status-place .status-tip { display: none !important; }
+  .status-from a, .status-key, .status-program-links, .status-place .status-tip { display: none !important; }
   .status-place label { font-size: 10pt; }
   .status-place select { min-height: 0; height: auto; padding: 0; border: 0; font-size: 10pt; appearance: none; }
   .status-flow { max-width: none; margin: 0; font-size: 10pt; animation: none; }

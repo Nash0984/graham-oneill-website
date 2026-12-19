@@ -1002,8 +1002,10 @@
     {
       "id": "nim",
       "name": "Visa holder, such as H-1B or F-1",
-      "documents": "I-94 class such as H1B, F1 or J1",
+      "documents": "I-94 class such as B1, B2, H1B, F1 or J1",
       "codes": [
+        "B1",
+        "B2",
         "H1B",
         "F1",
         "J1"

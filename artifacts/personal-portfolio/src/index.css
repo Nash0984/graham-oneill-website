@@ -437,7 +437,7 @@ p, li { max-width: var(--measure); }
 .tool-bar ul a { display: inline-flex; align-items: center; min-height: var(--tool-bar-height); color: var(--paper-on-ink); font-size: var(--text-md); text-decoration: none; border-bottom: 3px solid transparent; }
 .tool-bar a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .tool-bar a:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
-@media (max-width: 48em) { .tool-bar { position: static; flex-wrap: wrap; padding-top: .5rem; margin-bottom: 1.5rem; } .tool-bar ul { width: 100%; } .tool-bar ul a { min-height: 2.75rem; } }
+@media (max-width: 48em) { .tool-bar { position: static; flex-wrap: wrap; padding-top: .5rem; margin-bottom: 1.5rem; } .tool-bar ul { width: 100%; flex-wrap: wrap; gap: 0 1.5rem; overflow-x: visible; } .tool-bar ul a { min-height: 2.75rem; } }
 @media print { .tool-bar, .tool-about { display: none; } }
 .tool-facts { display: grid; gap: .9rem 2rem; margin: 1.4rem 0 0; max-width: 64rem; }
 .tool-facts { grid-template-columns: 1fr 1fr; }

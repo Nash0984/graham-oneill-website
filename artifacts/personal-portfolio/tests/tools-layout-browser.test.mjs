@@ -55,3 +55,40 @@ test('the utility answers on the screening expenses screen are at least 24 px ta
     await context.close();
   }
 });
+
+test('on the immigration status tool at 320 px every tool bar link is on screen and every program can be opened from the table', async () => {
+  const { page, context } = await site.openPage();
+  try {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status`);
+    await page.getByRole('heading', { level: 1, name: 'Benefits by immigration status' }).waitFor();
+    const bar = await page.locator('.tool-bar ul').evaluate((list) => ({ scroll: list.scrollWidth, client: list.clientWidth }));
+    assert.ok(bar.scroll <= bar.client, `the tool bar scrolls sideways: ${bar.scroll} px in ${bar.client} px`);
+
+    await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status?step=table`);
+    await page.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
+    const links = page.locator('[data-testid^="link-program-"]');
+    assert.ok(await links.count() >= 18, 'one link for each program');
+    const box = await links.first().boundingBox();
+    assert.ok(box && box.width >= 24 && box.height >= 24, 'a program link is on screen and at least 24 px');
+    await links.first().click();
+    await page.getByTestId('text-detail-title').waitFor();
+  } finally {
+    await context.close();
+  }
+});
+
+test('the visitor class B2 on an I-94 reads as a visa holder', async () => {
+  const { page, context } = await site.openPage();
+  try {
+    await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status`);
+    await page.getByTestId('button-start').click();
+    await page.getByTestId('radio-document-i94').check();
+    await page.getByTestId('button-continue').click();
+    await page.getByTestId('input-code').fill('B2');
+    await page.getByTestId('button-code-lookup').click();
+    await page.getByTestId('text-detail-title').filter({ hasText: 'Visa holder' }).waitFor();
+  } finally {
+    await context.close();
+  }
+});
