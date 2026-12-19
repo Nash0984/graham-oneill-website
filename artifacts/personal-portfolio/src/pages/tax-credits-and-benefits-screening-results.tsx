@@ -2,7 +2,7 @@
 // taxpayer signed a consent to use for, then what a referral would carry if they signed a consent to disclose. It
 // loads on its own, after the questions, because it carries the tax return, the copied SNAP rules engine and the
 // pay chart: the question screens open without them.
-import { Suspense, lazy, useEffect, useMemo, useState, type ReactNode, type RefObject } from 'react';
+import { Suspense, lazy, useEffect, useMemo, type ReactNode, type RefObject } from 'react';
 import { LinesTable, RuleDetails, SourceLink, Sources, money, peopleIn } from '@/components/tool-parts';
 import { Tip } from './tax-credits-and-benefits-screening';
 import { ReferralTable, USES, longDate, type ReferralField, type UseId } from './tax-credits-and-benefits-screening-consents';
@@ -40,6 +40,8 @@ const SchoolMealsAndTanf = lazy(() => import('./tax-credits-and-benefits-screeni
 const SNAP_HIGHER_FIGURES: Record<string, string> = { AK: 'Alaska', HI: 'Hawaii' };
 const StateEitcRow = lazy(async () => ({ default: (await import('./tax-credits-and-benefits-screening-state-eitc')).StateEitcRow }));
 const CrossEnrollmentSummary = lazy(() => import('./tax-credits-and-benefits-screening-cross-enrollment'));
+const YearTotal = lazy(async () => ({ default: (await import('./tax-credits-and-benefits-screening-cross-enrollment')).YearTotal }));
+const FamilyPlan = lazy(async () => ({ default: (await import('./tax-credits-and-benefits-screening-cross-enrollment')).FamilyPlan }));
 const StateEitcDetail = lazy(async () => ({ default: (await import('./tax-credits-and-benefits-screening-state-eitc')).StateEitcDetail }));
 
 /** The checks that load with the school meals, Summer EBT and TANF rules, with each check's heading. */
@@ -152,6 +154,8 @@ const NONCITIZEN_SOURCES = [
   { label: '7 CFR 273.4', url: 'https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-A/section-273.4', detail: 'citizenship and non-citizen status' },
   { label: '7 CFR 273.11(c)', url: 'https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-D/section-273.11#p-273.11(c)', detail: 'income and size when a member is ineligible' },
 ];
+/** The IRS rule that a tax site may use or disclose return information for another purpose only on the taxpayer's signed consent. */
+const CONSENT_RULE = { label: '26 CFR 301.7216-3', url: 'https://www.ecfr.gov/current/title-26/section-301.7216-3', detail: 'consent before any use or disclosure' };
 /** The number kinds that say a person is not a citizen and may not be an eligible non-citizen for SNAP: an ITIN, or a Social Security number not valid for work. */
 const MAYBE_INELIGIBLE_NUMBERS = new Set(['itin', 'ssn_no_work']);
 
@@ -328,7 +332,10 @@ export default function Results({ household: input, who, roster, jurisdiction, c
     () => ({ likely: snap.eligible, benefitCents: snap.benefitCents, otherIncome, expeditedDays: snap.expedited?.entitled ? snap.expedited.issueDays : null, memberKeys: snapGroup?.memberKeys ?? [], noncitizen: snapCantTell }),
     [snap, otherIncome, snapGroup, snapCantTell],
   );
-  const [chartOpen, setChartOpen] = useState(false);
+  const summaryProps = {
+    roster, who, jurisdiction, county, wagesCents: household.wagesCents, otherIncome, uses: consentToUse?.uses ?? null,
+    snap: snapSummary, referralAgency: referral && agency ? agency : null, onChangeConsents,
+  };
   const months = monthsFrom(SAMPLE_FAMILY.refundMonth, LINKS.refundNotCountedMonths);
   const status = FILING_STATUSES.find((entry) => entry.id === (household.filingStatus as FilingStatus));
   const owes = tax.refundCents < 0;
@@ -384,7 +391,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
           )}
         </dl>
         {who?.earnedCreditReason && <p data-testid="text-eitc-reason">{inTaxpayerWords(who.earnedCreditReason)}</p>}
-        <Tip summary="How is this worked out?" testId="tip-refund" onOpen={() => { setChartOpen(true); }}>
+        <Tip summary="How is this worked out?" testId="tip-refund">
           <p>
             This follows the 2026 federal tax rules for W-2 wages. It is an estimate. The IRS decides the refund.
             {tax.childCreditUsedCents > 0 ? childCreditCovers(tax.childCreditUsedCents, tax.taxCents) : ''}
@@ -395,25 +402,6 @@ export default function Results({ household: input, who, roster, jurisdiction, c
               ? 'Each line was worked two ways, from the shared benefit and tax rules and from the IRS tables, and both give the same amount.'
               : `The shared rules and the IRS tables disagree on ${tax.crossCheck.differences.length} ${tax.crossCheck.differences.length === 1 ? 'line' : 'lines'}, so treat this estimate with care.`}
           </p>
-          <h2 className="screener-tip-heading" id="pay-levels">At other levels of pay</h2>
-          {isSample && (
-            <div className="screener-samples" role="group" aria-labelledby="pay-levels">
-              {WAGE_CHOICES.map((choice) => (
-                <button
-                  key={choice.cents}
-                  type="button"
-                  className="screener-choice-button"
-                  aria-pressed={household.wagesCents === choice.cents}
-                  onClick={() => { onSample(choice.cents); }}
-                  data-testid={`button-wages-${choice.cents}`}
-                >
-                  {choice.label}
-                  <span>{choice.note}</span>
-                </button>
-              ))}
-            </div>
-          )}
-          {chartOpen && <PayLevels household={household} householdSize={snap.householdSize} eitcAndChildCents={tax.eitcCents + tax.refundableChildCreditCents} snapCents={snap.benefitCents} earnedCreditReason={who?.earnedCreditReason ?? ''} />}
         </Tip>
         {jurisdiction && (
           <Suspense fallback={null}>
@@ -422,12 +410,38 @@ export default function Results({ household: input, who, roster, jurisdiction, c
         )}
       </section>
 
-      <Suspense fallback={<p className="screener-loading" role="status">Checking every program...</p>}>
-        <CrossEnrollmentSummary
-          roster={roster} who={who} jurisdiction={jurisdiction} county={county} wagesCents={household.wagesCents} otherIncome={otherIncome}
-          uses={consentToUse?.uses ?? null} snap={snapSummary} referralAgency={referral && agency ? agency : null} onChangeConsents={onChangeConsents}
+      <Suspense fallback={<p className="screener-loading" role="status">Adding up the year...</p>}>
+        <YearTotal
+          {...summaryProps} refundCents={tax.refundCents} federalEitcCents={tax.eitcCents} eitcChildren={tax.eicChildren}
         />
       </Suspense>
+
+      <Suspense fallback={<p className="screener-loading" role="status">Checking every program...</p>}>
+        <CrossEnrollmentSummary {...summaryProps} />
+      </Suspense>
+
+      <section aria-labelledby="checked" className="screener-checked" data-testid="checked">
+        <h2 id="checked">How these results were checked</h2>
+        <ul className="usa-list">
+          <li data-testid="checked-tax">
+            {tax.crossCheck.agrees
+              ? 'The return was worked two ways, from the shared benefit and tax rules and from the IRS tables, and both give the same amount.'
+              : 'The return was worked two ways, from the shared rules and from the IRS tables, and they disagree, so treat it with care.'}
+          </li>
+          {consentToUse?.uses.snap && !snapCantTell && (
+            <li data-testid="checked-snap">
+              {snap.crossCheck.agrees
+                ? 'SNAP was worked two ways, from the shared rules and from the calculation code of my SNAP quality control review platform, and both give the same amount.'
+                : 'SNAP was worked two ways, and they disagree, so treat it with care.'}
+            </li>
+          )}
+          <li data-testid="checked-consent">
+            Each benefits check ran only on a signed consent to use, and the referral carries only the fields the taxpayer
+            agreed to share, as the IRS rules on tax return information require (<SourceLink source={CONSENT_RULE} />).
+          </li>
+          <li data-testid="checked-private">Nothing typed here left this browser tab. The tool loads program rules online and sends no answers.</li>
+        </ul>
+      </section>
 
       {who && <WhoCounts evaluation={who} />}
 
@@ -451,6 +465,36 @@ export default function Results({ household: input, who, roster, jurisdiction, c
             </Tip>
           </>
         )}
+      </section>
+
+      <Suspense fallback={null}>
+        <FamilyPlan {...summaryProps} />
+      </Suspense>
+
+      <section aria-labelledby="pay-goes-up" data-testid="pay-goes-up">
+        <h2 id="pay-goes-up">If pay goes up</h2>
+        <p>
+          The chart adds up the tax credits and a year of SNAP at every level of pay from $0 to $100,000, for this family's
+          size and costs. It shows where the credits level off and where SNAP stops, so a raise can be weighed before it comes.
+        </p>
+        {isSample && (
+          <div className="screener-samples" role="group" aria-labelledby="pay-goes-up">
+            {WAGE_CHOICES.map((choice) => (
+              <button
+                key={choice.cents}
+                type="button"
+                className="screener-choice-button"
+                aria-pressed={household.wagesCents === choice.cents}
+                onClick={() => { onSample(choice.cents); }}
+                data-testid={`button-wages-${choice.cents}`}
+              >
+                {choice.label}
+                <span>{choice.note}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        <PayLevels household={household} householdSize={snap.householdSize} eitcAndChildCents={tax.eitcCents + tax.refundableChildCreditCents} snapCents={snap.benefitCents} earnedCreditReason={who?.earnedCreditReason ?? ''} />
       </section>
 
       <section aria-labelledby="benefits-checks" data-testid="benefits-checks">
@@ -623,9 +667,13 @@ export default function Results({ household: input, who, roster, jurisdiction, c
       </div>
       <OnThisPage sections={[
         { id: 'screener-result', label: 'Refund' },
+        { id: 'year-total', label: 'In the year after this visit' },
         { id: 'every-program', label: 'Benefits checks from one visit' },
+        { id: 'checked', label: 'How these results were checked' },
         ...(who ? [{ id: 'screener-who-title', label: 'Who counts for each credit' }] : []),
         { id: 'next-steps', label: 'Next at this site' },
+        { id: 'family-plan', label: "The family's plan to take home" },
+        { id: 'pay-goes-up', label: 'If pay goes up' },
         { id: 'benefits-checks', label: 'How each check is worked out' },
         { id: 'referral', label: 'Referral' },
       ]}

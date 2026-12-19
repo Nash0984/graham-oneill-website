@@ -1307,14 +1307,36 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     // The cross-enrollment summary sits under the refund and explains why no benefit checks ran.
     assert.equal(await row('text-cross-enrollment-lead'), 'No benefits checks ran because the taxpayer did not consent to the site using return information for them. The tax return still goes ahead.');
     assert.equal(await page.getByTestId('table-cross-enrollment').locator('tbody tr').count(), 7);
+    // With no consent, the year counts the return alone: $10,271 federal plus $731.60 from Pennsylvania.
+    await page.getByTestId('year-total').waitFor();
+    assert.equal(await row('text-year-total'), '$11,003');
+    assert.equal(await page.getByTestId('year-row-snap').count(), 0, 'no SNAP is counted without a consent to use');
+    assert.match(await row('text-year-no-consent'), /did not consent to the benefits checks/);
+    assert.equal(await row('text-family-plan-empty'), 'No benefits check found a program to follow up. The return goes ahead at this site.');
+    assert.equal(await page.getByTestId('checked-snap').count(), 0, 'the SNAP double-check shows only when SNAP ran');
 
     // The sample family with both consents signed, which the visitor chooses on the start screen.
     await page.getByRole('button', { name: 'Start again' }).click();
+    // The start screen's line about the sample matches what its results show below: $10,271, $539 and 6 programs.
+    assert.match(await row('text-sample-outcome'), /about \$10,271 back[\s\S]*about \$539 a month in SNAP, and 5 more programs/);
     await page.getByTestId('button-sample-signed').click();
     await page.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
     // Every program from the one visit, side by side, with where SNAP opens school meals, Summer EBT and WIC.
     await page.getByTestId('cross-enrollment').waitFor();
     assert.equal(await row('text-cross-enrollment-lead'), 'The intake checked 7 of 7 benefits programs: the family may qualify for 6.');
+    // The year after the visit: the $10,271 refund, Pennsylvania's $731.60 and $539 of SNAP for 12 months ($6,468).
+    assert.equal(await row('text-year-total'), '$17,471');
+    assert.match(await row('year-row-snap'), /SNAP, \$539 a month for 12 months\s*\$6,468/);
+    assert.match(await row('text-year-others'), /Medicaid and CHIP health coverage \(all 3 people\)[\s\S]*WIC nutrition help \(Maya, age 4\)/);
+    // The family's plan names each program to follow up, what to bring and where no application is needed.
+    assert.match(await row('plan-snap'), /^SNAP food benefits\. Referral ready[\s\S]*Bring: Photo ID[\s\S]*7 CFR 273\.2\(f\)\(1\)/);
+    assert.match(await row('plan-schoolMeals'), /No application once the family gets SNAP[\s\S]*Nothing to bring\.$/);
+    assert.equal(await page.getByTestId('plan-tanf').count(), 0, 'a program not likely is not in the plan');
+    await page.getByTestId('button-print-plan').waitFor();
+    // How the results were checked: both cross-checks agree, the consent rule, and nothing sent.
+    assert.match(await row('checked-tax'), /both give the same amount/);
+    assert.match(await row('checked-snap'), /both give the same amount/);
+    assert.match(await row('checked-consent'), /26 CFR 301\.7216-3/);
     assert.match(await row('program-snap'), /SNAP food benefits\s*May qualify: about \$539 a month/);
     assert.match(await row('program-schoolMeals'), /No application once the family gets SNAP: the school district certifies from SNAP records\./);
     assert.match(await page.getByTestId('list-cross-enrollment-links').innerText(), /42 U\.S\.C\. 1758\(b\)\(4\)/);
@@ -1483,7 +1505,8 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     assert.doesNotMatch(await ruleDetail('tip-snap', 'snap.l9'), /in force from/);
     await page.getByTestId('snap-cross-check').filter({ hasText: 'both give the same amount' }).waitFor();
     await openTip('tip-refund');
-    await page.getByTestId('tip-refund').getByRole('img', { name: /Tax credits and a year of SNAP from \$0 to \$100,000 of pay/ }).waitFor();
+    // The pay chart stands in its own section, open, so a raise can be weighed without opening a tip.
+    await page.getByTestId('pay-goes-up').getByRole('img', { name: /Tax credits and a year of SNAP from \$0 to \$100,000 of pay/ }).waitFor();
     // The return's lines read the shared rules, which cite Rev. Proc. 2025-32 as printed in Internal Revenue Bulletin 2025-45.
     assert.ok(await page.getByTestId('tip-refund').locator('a[href^="https://www.irs.gov/irb/2025-45_IRB"]').count() > 0, 'the return lines link to Rev. Proc. 2025-32');
     assert.match(await ruleDetail('tip-refund', 'federal.income-tax.regular-tax'), /version in force from January 1, 2026\.$/);
@@ -1703,8 +1726,7 @@ test('a spouse with only an ITIN: no Earned Income Tax Credit with its reason, a
     assert.match(await page.getByTestId('program-snap').innerText(), /Can't tell yet: a member may not be an eligible non-citizen/);
     assert.match(await page.getByTestId('text-snap-noncitizen').innerText(), /The spouse has an ITIN or a Social Security number not valid for work[\s\S]*7 CFR 273\.4[\s\S]*7 CFR 273\.11\(c\)/);
     // The pay chart says plainly that no credit applies at any pay.
-    await page.getByTestId('tip-refund').locator(':scope > summary').click();
-    await page.getByTestId('tip-refund').getByText(/No Earned Income Tax Credit at any level of pay/).waitFor();
+    await page.getByTestId('pay-goes-up').getByText(/No Earned Income Tax Credit at any level of pay/).waitFor();
     // The result's actions are USWDS buttons.
     assert.equal(await page.locator('.screener-actions .usa-button').count(), 3);
     assert.deepEqual(errors, []);
