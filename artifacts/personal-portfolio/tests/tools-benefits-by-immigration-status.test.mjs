@@ -89,7 +89,7 @@ const HTTP_ONLY_AGENCY_HOSTS = new Set(['services.dpw.state.pa.us']);
 const ruleSources = (place) => [...place.rules.flatMap((rule) => rule.sources), ...(place.matchesFederal ?? []).flatMap((entry) => entry.sources)];
 
 test('every jurisdiction answer quotes a government source with the day it was read', () => {
-  assert.equal(jurisdictionRules.asOf, '2026-12-05');
+  assert.equal(jurisdictionRules.asOf, '2026-12-19');
   const sources = [...jurisdictionRules.federalOptions, ...jurisdictionRules.jurisdictions.filter((place) => place.rules).flatMap(ruleSources)];
   assert.ok(sources.length > 20);
   for (const source of sources) {
@@ -178,10 +178,10 @@ test('work permit code A02 belongs to the lawful temporary resident status only,
   }
 });
 
-test('the federal table was read again on 19 December 2026 and the state and city rules keep their own earlier day', () => {
+test('the federal table and the state and city rules were both read again on 19 December 2026', () => {
   assert.equal(crosswalk.asOf, '2026-12-19');
   assert.deepEqual(crosswalk.statuses.filter((status) => status.checkedOn).map((status) => status.id), [], 'one day covers the table');
-  assert.equal(jurisdictionRules.asOf, '2026-12-05', 'Pennsylvania, Philadelphia, Virginia, New York, New York City and Texas were not read again');
+  assert.equal(jurisdictionRules.asOf, '2026-12-19');
 });
 
 test('a person with no lawful status reads the same for unemployment, the Earned Income Credit and the Child Tax Credit, because a C18 work permit can meet each test', () => {

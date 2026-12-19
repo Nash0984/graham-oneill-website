@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-19",
   "about": "Rules that a jurisdiction sets on top of the federal answers in crosswalk.json, for Medicaid and CHIP, SNAP and TANF only. Each rule names the statuses it changes, the answer there, and its source with the exact words and the date read.",
   "programs": [
     "mcd",
@@ -51,7 +51,7 @@
               "label": "DHCS ACWDL 26-13",
               "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
               "quote": "In California, QNCs who would meet the eligibility requirements for federal full scope Medicaid but for the five-year bar are granted state-funded full scope Medi-Cal until they are eligible for full scope Medicaid.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -75,7 +75,7 @@
               "label": "DHCS: Medi-Cal changes",
               "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
               "quote": "If you are affected, you will get state-funded full-scope Medi-Cal until June 30, 2027.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -92,13 +92,13 @@
               "label": "Cal. Welf. & Inst. Code 14007.8(b)(1)",
               "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
               "quote": "No sooner than January 1, 2026, an individual who is 19 years of age or older, who does not have satisfactory immigration status as required by Section 14011.2, who is otherwise eligible for Medi-Cal services pursuant to subdivision (e) of Section 14007.5, and who applies for Medi-Cal on or after January 1, 2026, shall only be eligible for medically necessary pregnancy-related services, and care and services necessary for the treatment of an emergency medical condition and medical care directly related to the emergency, as defined in federal law.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             },
             {
               "label": "DHCS: Medi-Cal changes",
               "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
               "quote": "If you already have full-scope Medi-Cal, you can keep it, no matter your immigration status.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -115,20 +115,20 @@
               "label": "DHCS MEDIL I 25-27, questions and answers",
               "url": "https://www.dhcs.ca.gov/hi/wp-content/uploads/2025/12/I25-27.pdf",
               "quote": "No. Only individuals 19 and older who are not pregnant with the following immigration statuses are impacted by this change: - No immigration status - Unverified immigration status - Certain non-immigrant visa holders",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             },
             {
               "label": "DHCS Immigration Status Categories, July 2025 (columns: satisfactory status, freeze applies, dental removal, premium)",
               "url": "https://web.archive.org/web/20251007215400/https://www.dhcs.ca.gov/Budget/Documents/Final-Budget-Act-25-26/Immigration-Categories.pdf",
               "archivedCopy": true,
               "quote": "Deferred Action for Childhood Arrivals (DACA) Recipients No No Yes Yes",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             },
             {
               "label": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A)",
               "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
               "quote": "No sooner than July 1, 2027, all individuals described in subdivision (a), except for those individuals described in subparagraph (B), shall be required to pay a monthly premium as a condition of eligibility for Medi-Cal benefits, if they are otherwise eligible for benefits under this chapter.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -140,13 +140,19 @@
           ],
           "answer": "S",
           "word": "Adults in the five-year wait, through CFAP",
-          "rule": "Parolees and conditional entrants who are still in the five-year wait can get CFAP, paid by California. Children under 18 in these groups cannot get CalFresh or CFAP.",
+          "rule": "Parolees and conditional entrants who are still in the five-year wait can get CFAP, paid by California. Children under 18 in these groups cannot get CalFresh or CFAP. Afghan and Ukrainian humanitarian parolees who lost CalFresh under H.R. 1 cannot get CFAP, even with a new period of parole.",
           "sources": [
             {
               "label": "CDSS ACIN I-29-26 (June 30, 2026)",
               "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
               "quote": "Parolees and conditional entrants are eligible to CFAP if they have not met the five-year waiting period or qualify for an exemption. However, parolees and conditional entrants who are children under the age of 18 are not eligible for CFAP because they meet the age exemption for CalFresh (7 CFR 273.4(a)(6)(ii)(J)).",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
+            },
+            {
+              "label": "CDSS ACIN I-29-26E (September 30, 2026)",
+              "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26E.pdf",
+              "quote": "AHPs and UHPs who are no longer eligible for CalFresh due to HR 1 are also not eligible for CFAP, even if they are granted a new period of parole, also known as re-parole.",
+              "read": "2026-12-19"
             }
           ]
         },
@@ -163,7 +169,7 @@
               "label": "CDSS ACIN I-29-26 (June 30, 2026)",
               "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
               "quote": "Noncitizens who filed an application for a U visa or have received a U visa may be eligible for CFAP if they meet all other eligibility criteria.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -180,7 +186,7 @@
               "label": "CDSS ACIN I-29-26",
               "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
               "quote": "LPRs who have not met the five-year waiting period, do not qualify for an exemption, and are not conferred immediate eligibility may be eligible for CFAP, provided they meet all other program eligibility criteria.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -197,7 +203,7 @@
               "label": "CDSS ACL 25-92",
               "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-92.pdf",
               "quote": "Thus, most lawfully present noncitizens who lose CalFresh eligibility due to H.R. 1 are not eligible for CFAP, with the exception of battered noncitizens per WIC Section 18930(b)(2).",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -216,7 +222,7 @@
               "label": "CDSS CalWORKs regulations, citizenship and immigration",
               "url": "https://www.cdss.ca.gov/Portals/13/Benefits%20and%20Services/Hearings%20and%20Appeals/ParaRegs%20Text/CalWORKs/ParaRegs-CalWORKs-Citizenship-Immigration-Residency.pdf",
               "quote": "Noncitizens who entered the U.S. on or after August 22, 1996, may be eligible for state-funded benefits provided that all other CalWORKs eligibility requirements are met.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -233,7 +239,7 @@
               "label": "CDSS ACIN I-15-26",
               "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-15_26.pdf",
               "quote": "CalWORKs: In accordance with the Manual of Policies and Procedures (MPP) 42-431.221(c), individuals paroled into the U.S. under INA section 212(d)(5) meet the qualified noncitizen requirements under CalWORKs and are eligible for assistance if all other program eligibility criteria are met.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         }
@@ -253,13 +259,13 @@
               "label": "DC DHS ESA Policy Manual, chapter 7 (TANF/GC immigrant eligibility table)",
               "url": "https://dhs.dc.gov/sites/default/files/dc/sites/dhs/page_content/attachments/ESA_Policy_Manual_Combined.pdf",
               "quote": "entered the country on or after August 22, 1996 and has been in the U.S. in a 'qualified' status for more than 5 years",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             },
             {
               "label": "D.C. Code 4-205.24(b)",
               "url": "https://code.dccouncil.gov/us/dc/council/code/sections/4-205.24",
               "quote": "Any person who is not a citizen of the United States and who is a \"qualified alien\", as defined by section 431 of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996, may receive any District-funded benefit if otherwise eligible under applicable District law, regardless of the person's date of entry into the United States.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         }
@@ -294,13 +300,13 @@
               "label": "DHCF: DC Health Care Alliance for Adults",
               "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
               "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             },
             {
               "label": "DHCF Medicaid Director Letter 26-03",
               "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
               "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         }
@@ -331,13 +337,13 @@
               "label": "NM Health Care Authority: Medicaid changes",
               "url": "https://www.hca.nm.gov/medicaid-changes",
               "quote": "New Mexico created a program to cover these Medicaid members who are enrolled as of Sept. 30, 2026 and will lose Medicaid coverage on October 1, 2026.",
-              "read": "2026-12-05"
+              "read": "2026-12-19"
             },
             {
               "label": "8.200.410 NMAC",
               "url": "https://www.srca.nm.gov/parts/title08/08.200.0410.html",
               "quote": "Children under age 21 and pregnant individuals under Section 214 of the Children's Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option).",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -357,7 +363,7 @@
               "label": "8.102.410.10(E)(8) NMAC",
               "url": "https://srca.nm.gov/parts/title08/08.102.0410.html",
               "quote": "a qualified non-citizen who entered the United States on or after August 22, 1996, to whom the five-year bar applies, may participate in the state-funded TANF program without regard to how long the non-citizen has been residing in the United States.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -379,7 +385,7 @@
               "label": "8.200.410 NMAC",
               "url": "https://www.srca.nm.gov/parts/title08/08.200.0410.html",
               "quote": "Children under age 21 and pregnant individuals under Section 214 of the Children's Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option).",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         }
@@ -410,13 +416,13 @@
               "label": "NY DOH GIS 26 MA/14",
               "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
               "quote": "As described below, these federal changes do not mean that individuals in these categories will no longer be eligible for health coverage in New York, but rather that federal funding is no longer available.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             },
             {
               "label": "NY DOH GIS 26 MA/14",
               "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
               "quote": "Non-citizens age 21 through 64 who no longer qualify for federally funded Medicaid will be transitioned to the Essential Plan (EP), if eligible, based on their immigration status and other applicable eligibility criteria.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -433,7 +439,7 @@
               "label": "NY State of Health: Immigration changes under H.R. 1",
               "url": "https://info.nystateofhealth.ny.gov/sites/default/files/Immigration%20Changes%20Under%20H.R.1.pdf",
               "quote": "New York State is required under the Aliessa v. Novello Court of Appeals decision to provide state-funded Medicaid to legal immigrants in the federal 5-year ban and some categories of PRUCOL who meet income eligibility requirements, regardless of whether they qualify for federally-funded Medicaid.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -454,7 +460,7 @@
               "label": "NY DOH documentation guide OHIP-0046",
               "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
               "quote": "PRUCOL immigrants ages of 21 to 64 may be eligible for State funded Medicaid or EP, if otherwise eligible.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -471,13 +477,13 @@
               "label": "NY DOH documentation guide OHIP-0046",
               "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
               "quote": "Certain categories of PRUCOL, including Deferred Action for Childhood Arrivals (DACAs), Requests for Deferred Action cases that are pending for longer than 15 business days, and Applicants for Asylum without Employment Authorization, are not eligible for federally funded Medicaid (FFP) and are ONLY eligible for State funded Medicaid, if otherwise eligible.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             },
             {
               "label": "NY State of Health: Immigration changes under H.R. 1",
               "url": "https://info.nystateofhealth.ny.gov/sites/default/files/Immigration%20Changes%20Under%20H.R.1.pdf",
               "quote": "DACA recipients are eligible for state-funded Medicaid.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -494,13 +500,13 @@
               "label": "NY DOH documentation guide OHIP-0046",
               "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
               "quote": "Undocumented children may be eligible for CHPlus, if otherwise eligible.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             },
             {
               "label": "NY DOH documentation guide OHIP-0046",
               "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
               "quote": "Undocumented consumers aged 65 or older may be eligible for coverage through a Mainstream Medicaid Managed Care Plan.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -520,7 +526,7 @@
               "label": "N.Y. Social Services Law 158(1)(g)",
               "url": "https://www.nysenate.gov/legislation/laws/SOS/158",
               "quote": "is a qualified alien who is ineligible to receive assistance funded under the temporary assistance for needy families block grant solely because of section four hundred three of the federal personal responsibility and work opportunity reconciliation act of 1996 (P.L. 104-193) or is a noncitizen who is permanently residing under color of law but is not a qualified alien.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -540,19 +546,19 @@
               "label": "OTDA GIS 23 TA/DC039",
               "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
               "quote": "As a reminder, OTDA already considers the following categories as PRUCOL and eligible for SNA, if otherwise eligible.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             },
             {
               "label": "OTDA GIS 23 TA/DC039",
               "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
               "quote": "- Granted Deferred Action for Childhood Arrivals (DACA) - Granted Deferred Action Status - \"U\" visa granted",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             },
             {
               "label": "OTDA GIS 23 TA/DC039",
               "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
               "quote": "- Granted Temporary Protected Status (TPS) - Granted Deferred Enforced Departure (DED) - Asylum Applicant with Employment Authorization - Persons granted withholding or deferral of removal under Convention Against Torture (CAT)",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -569,7 +575,7 @@
               "label": "OTDA GIS 23 TA/DC039",
               "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
               "quote": "If otherwise eligible, asylum applicants with or without employment authorization may now receive SNA.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -586,13 +592,13 @@
               "label": "OTDA GIS 23 TA/DC039",
               "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
               "quote": "Effective immediately, OTDA recognizes non-citizens in any of the following categories as PRUCOL for the purposes of SNA eligibility.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             },
             {
               "label": "OTDA GIS 23 TA/DC039",
               "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
               "quote": "Applicants for Adjustment of Status to Lawful Permanent Residence (LPR)",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         }
@@ -622,7 +628,7 @@
               "label": "PA DHS Medical Assistance Eligibility Handbook 322.3",
               "url": "http://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
               "quote": "Qualified non-citizens subject to the five year bar may receive State-funded MA (GA-related MA).",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -652,13 +658,13 @@
               "label": "PA DHS Medical Assistance Eligibility Handbook 322.3",
               "url": "http://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
               "quote": "Lawfully present non-pregnant adults age 21 and over may receive State-funded MA (GA-related MA).",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             },
             {
               "label": "PA DHS Operations Memorandum 26-09-01",
               "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
               "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12-month postpartum period may receive federally funded MA.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -678,7 +684,7 @@
               "label": "PA DHS Cash Assistance policy clarification PCT-18946-122",
               "url": "http://services.dpw.state.pa.us/oimpolicymanuals/cash/assets/docs/c_275375.pdf",
               "quote": "Non-citizens who are subject to the five-year bar may qualify for state-funded cash assistance in the C/04 or U/04 category/PSC if all other conditions of eligibility for TANF are met.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         }
@@ -708,7 +714,7 @@
               "label": "Texas Works Handbook A-342, Chart C",
               "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
               "quote": "meets the 40 qualifying quarters requirements and five years have passed since the alien's legal date of entry.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -725,7 +731,7 @@
               "label": "Texas Works Handbook A-342, Chart C",
               "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
               "quote": "meets the 40 qualifying quarters requirements and five years have passed since the alien's legal date of entry.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -754,7 +760,7 @@
               "label": "Texas Medicaid and CHIP Reference Guide, 15th edition",
               "url": "https://www.hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
               "quote": "Some qualified immigrant and non-immigrant alien children lawfully residing in the U.S. may qualify for Medicaid or CHIP regardless of their date of entry",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         }
@@ -774,13 +780,13 @@
               "label": "VDSS TANF Manual 201.7, Citizenship and Alienage",
               "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-200---Categorical-Eligibility-Requirements.pdf",
               "quote": "ineligible for assistance for five years from the date of entry",
-              "read": "2026-12-05"
+              "read": "2026-12-19"
             },
             {
               "label": "VDSS TANF Manual 201.7, Citizenship and Alienage",
               "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-200---Categorical-Eligibility-Requirements.pdf",
               "quote": "The State assists qualified aliens to the full extent permitted by federal law.",
-              "read": "2026-12-05"
+              "read": "2026-12-19"
             }
           ]
         }
@@ -811,7 +817,7 @@
               "label": "DMAS Medical Assistance Eligibility Manual M0220.200 (Transmittal DMAS-40)",
               "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
               "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         },
@@ -829,7 +835,7 @@
               "label": "DMAS Medical Assistance Eligibility Manual M0220.200 (Transmittal DMAS-40)",
               "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
               "quote": "Pregnant noncitizens who are not lawfully residing may be enrolled in FAMIS Prenatal, regardless of their immigration status, if they meet all other eligibility requirements.",
-              "read": "2026-11-30"
+              "read": "2026-12-19"
             }
           ]
         }
