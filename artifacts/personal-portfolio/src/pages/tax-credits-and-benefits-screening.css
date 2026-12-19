@@ -27,6 +27,8 @@
 .screener-screen .screener-start-title { margin: 2rem 0 .5rem; font-size: 1.25rem; }
 .screener.uswds-tool .screener-bring { margin: 0 0 1rem; }
 .screener-sample { margin: 2rem 0 0; padding: 1rem 1.5rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
+.screener.uswds-tool .screener-sample-button { margin: 0; }
+.screener-screen .screener-sample .screener-hint { margin: .5rem 0 1rem; }
 .screener-screen .screener-sample .screener-start-title { margin-top: 0; }
 .screener-sample .screener-check { margin-bottom: .5rem; }
 .screener-screen .screener-byline { margin: .5rem 0 0; color: var(--muted); font-size: .95rem; }
@@ -56,6 +58,25 @@
 @media (max-width: 39.99em) {
   .screener.uswds-tool .usa-step-indicator__segment-label { display: block; margin-top: calc(.5rem + 8px); padding-right: .25rem; font-size: .6875rem; line-height: 1.2; overflow-wrap: normal; hyphens: auto; }
 }
+
+/* Start and results layout: the same 40rem column as the intake, with a sidebar beside it on wide screens (USWDS
+   sidebar layout). On the start screen the filled-in intake sits beside the introduction; on the results, the list of
+   sections. On a phone the page reads in order: introduction, filled-in intake, then the rest. */
+.screener-screen.screener-screen-wide { max-width: none; }
+.screener-layout { display: grid; gap: 0 4rem; }
+.screener-layout > * { min-width: 0; max-width: 40rem; }
+.screener-on-this-page { display: none; }
+@media (min-width: 64em) {
+  .screener-layout { grid-template-columns: minmax(0, 40rem) minmax(14rem, 20rem); align-items: start; }
+  .screener-layout-top, .screener-layout-bottom, .screener-layout-main { grid-column: 1; }
+  .screener-layout-aside { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 7rem; }
+  .screener-start .screener-sample { margin-top: 0; }
+  .screener-on-this-page { display: block; padding: 1.5rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
+}
+.screener-on-this-page li { margin: 0 0 .5rem; }
+.screener-not-checked { margin: 0 0 2rem; }
+.screener-not-checked .usa-list { margin: 0 0 1rem; }
+.screener.uswds-tool .screener-name-input { max-width: 20rem; }
 
 /* Intake layout: the 40rem question column, and on wide screens a summary of the visit beside it (USWDS sidebar layout). */
 .screener-screen.screener-screen-intake { max-width: none; }

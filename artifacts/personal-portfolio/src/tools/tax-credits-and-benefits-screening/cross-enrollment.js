@@ -71,6 +71,16 @@ function unchecked(id, outcome, answer, nextStep) {
  *   referralAgency: string | null,
  * }} visit
  */
+/**
+ * The people a result names, by name when it is one or two people from Part II, such as "Maya, age 4", or else the
+ * counted words. The taxpayer and spouse keep the counted words, since their labels read "The filer".
+ */
+const namedOr = (people, counted) => (people.length > 0 && people.length <= 2 && people.every((person) => person.label && person.key?.startsWith('person-'))
+  ? people.map((person) => person.label).join(' and ')
+  : counted);
+/** Who may get WIC, by name when it is one or two people. */
+const wicAnswer = (likely, served) => namedOr(likely, `${likely.length} of the ${served} ${served === 1 ? 'person' : 'people'} WIC serves`);
+
 export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, referralAgency }) {
   const consented = (id) => uses?.[id] === true;
   const placed = input !== null && who !== null && jurisdiction !== '';
@@ -115,7 +125,7 @@ export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, 
       return {
         id,
         outcome: 'likely',
-        answer: `${someOf(likely.length, result.people.length, plural(result.people.length, 'person in a WIC group', 'people in a WIC group'))}`,
+        answer: wicAnswer(likely, result.people.length),
         nextStep: 'The family contacts the WIC clinic, which checks nutrition risk and decides.',
         opensFrom: through.length > 0 ? `Once they get ${programs}, that meets WIC's income test.` : null,
       };
@@ -142,7 +152,7 @@ export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, 
       return {
         id,
         outcome: 'likely',
-        answer: `${someOf(likely.length, result.people.length, plural(result.people.length, 'child checked', 'children checked'))}, for ${likely.every((person) => person.result === 'free') ? 'free' : 'free or reduced price'} meals`,
+        answer: `${namedOr(likely, someOf(likely.length, result.people.length, plural(result.people.length, 'child checked', 'children checked')))}, for ${likely.every((person) => person.result === 'free') ? 'free' : 'free or reduced price'} meals`,
         nextStep: direct.length === likely.length ? 'No application once the family gets SNAP: the school district certifies from SNAP records.' : 'The family fills out the school meals application.',
         opensFrom: direct.length > 0 ? 'Once the family gets SNAP, the child gets free meals with no application.' : null,
       };
@@ -159,7 +169,7 @@ export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, 
       return {
         id,
         outcome: 'likely',
-        answer: `${someOf(likely.length, result.people.length, plural(result.people.length, 'child checked', 'children checked'))}, for summer ${result.summer}`,
+        answer: `${namedOr(likely, someOf(likely.length, result.people.length, plural(result.people.length, 'child checked', 'children checked')))}, for summer ${result.summer}`,
         nextStep: `${result.jurisdiction.name}'s agency decides whether it takes part. ${streamlined.length === likely.length ? 'No application where it does.' : 'The family applies where it does.'}`,
         opensFrom: streamlinedWords(streamlined, snapKnown.snapKeys),
       };

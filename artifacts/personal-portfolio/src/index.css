@@ -196,6 +196,11 @@ p, li { max-width: var(--measure); }
 .back-to-top[hidden] { display: none; }
 .back-to-top a { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .4rem; margin-top: 1rem; padding: .45rem 1rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); font-size: var(--text-sm); font-weight: 600; text-decoration: none; white-space: nowrap; pointer-events: auto; }
 .back-to-top a:hover { background: var(--surface-2); }
+/* On a phone the link shrinks to its arrow, a 44px circle in the corner, so it covers as little of the text as it can. */
+@media (max-width: 39.99em) {
+  .back-to-top a { width: 2.75rem; justify-content: center; padding: 0; gap: 0; box-shadow: 0 1px 4px rgb(0 0 0 / .15); }
+  .back-to-top a .back-to-top-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 .case { max-width: none; overflow: hidden; border: 1px solid var(--rule); border-left: 5px solid var(--case-accent, var(--accent)); border-radius: var(--radius); background: var(--surface); }
 .case article { padding: clamp(1.1rem, 2.5vw, 1.55rem); }
 .case-top { display: flex; gap: .9rem; }
