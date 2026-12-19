@@ -175,11 +175,15 @@ ${items}
 <p>${escape(NEED_FORM.ask)}</p>`;
 }
 
+// The shared letter intro says "Fill it in here", which is true on the page. This file has no script and no fields,
+// so its letter is printed and filled in by hand.
+const OFFLINE_LETTER_INTRO = LETTER.intro.replace('Fill it in here, then print it.', 'Print it, then fill in the blanks by hand.');
+
 function letterSection() {
   const lines = buildLetter({ name: '', programs: ['snap', 'medicaid'], groups: [], duration: '', note: '' });
   const body = lines.map((line) => `<p>${escape(line)}</p>`).join('\n');
   return `<h2 id="letter">${escape(LETTER.title)}</h2>
-<p>${escape(LETTER.intro)} Delete the sentence for a program that does not apply.</p>
+<p>${escape(OFFLINE_LETTER_INTRO)} Delete the sentence for a program that does not apply.</p>
 <div class="letter">
 ${body}
 <p>Person's name: ________________ Case number, if known: ________________</p>

@@ -333,3 +333,9 @@ test('the good faith effort exemption is in the terms with its rule, and its end
   const page = readFileSync(new URL('../src/pages/medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
   assert.match(page, /good faith effort to start it/);
 });
+
+test('the offline copy does not tell the reader to fill in the letter on the page', () => {
+  const html = offlinePage();
+  assert.doesNotMatch(html, /Fill it in here, then print it/u);
+  assert.match(html, /Print it, then fill in the blanks by hand\./u);
+});
