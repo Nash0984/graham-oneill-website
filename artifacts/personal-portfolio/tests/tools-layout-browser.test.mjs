@@ -87,7 +87,9 @@ test('the visitor class B2 on an I-94 reads as a visa holder', async () => {
     await page.getByTestId('button-continue').click();
     await page.getByTestId('input-code').fill('B2');
     await page.getByTestId('button-code-lookup').click();
-    await page.getByTestId('text-detail-title').filter({ hasText: 'Visa holder' }).waitFor();
+    const title = page.getByTestId('text-detail-title');
+    await title.waitFor();
+    assert.match(await title.textContent(), /Visa holder/u);
   } finally {
     await context.close();
   }
