@@ -95,7 +95,7 @@ export default function Home() {
           </li>
           <li className="home-tools-card">
             <h3><Link href="/tools#tool-policy-navigator">Tax and Benefits Policy Navigator</Link></h3>
-            <p>Checks eligibility, answers policy questions and compares rules across 42 programs and 61 jurisdictions.</p>
+            <p>Checks eligibility, answers policy questions and compares rules across 40 programs and 61 jurisdictions.</p>
           </li>
         </ul>
         <div className="actions">

@@ -934,7 +934,7 @@ const OTHER_TOOLS = [
   { id: 'tool-immigration-status', name: META.benefitsByImmigrationStatus.title, does: 'shows which of 18 federal programs a person can get from the code on their green card, I-94 or work permit.' },
   { id: 'tool-form-checker', name: META.medicalExemptionFormChecker.title, does: 'shows whether a person needs a SNAP or Medicaid medical exemption form, and whether a form asks for more than the federal rules.' },
   { id: 'tool-plain-language-glossary', name: META.plainLanguagePublicBenefitsGlossary.title, does: 'gives the plain words for a benefits term with the rule behind it, and checks whether a notice or text message reads plainly.' },
-  { id: 'tool-policy-navigator', name: 'Tax and Benefits Policy Navigator', does: 'quotes tax and benefit rules across 42 programs and 61 jurisdictions in their sources\' exact words.' },
+  { id: 'tool-policy-navigator', name: 'Tax and Benefits Policy Navigator', does: 'quotes tax and benefit rules across 40 programs and 61 jurisdictions in their sources\' exact words.' },
   { id: 'tool-partner-change-reporting', name: 'Community Partner Reporting System', does: 'takes one application for benefits and tax credits, and checks whether an organization\'s report of a person\'s SNAP or Medicaid work hours or exemption can count.' },
   { id: 'tool-qc-review', name: 'Benefits Quality Control System', does: 'keeps a SNAP quality control review in one place, from the case record to supervisor clearance.' },
 ];

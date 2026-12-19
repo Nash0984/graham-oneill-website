@@ -218,7 +218,9 @@ test('Tools lists the Tax and Benefits Policy Navigator at its public address an
   // 45-tool MCP server, and its chat page sends a question to an outside AI company only with that question's consent.
   // Dec 18, 2026: its policy chapters carry 44 program labels; "Cross Program" and "State Median Income" are not
   // programs, so the site says 42 (Graham's call).
-  assert.match(tools, /across 42 programs and 61 jurisdictions/);
+  // Dec 19, 2026: Graham chose 40, the count the navigator's own screener and its video show.
+  assert.match(tools, /across 40 programs and 61 jurisdictions/);
+  assert.doesNotMatch(tools, /42 programs/);
   assert.doesNotMatch(tools, /44 programs/);
   assert.doesNotMatch(tools, /14 programs/);
   assert.match(tools, /REST API and MCP server let other software and\s+AI assistants ask the same questions/);
