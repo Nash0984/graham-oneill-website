@@ -3,7 +3,7 @@
 // with the program rules once the results show, so the questions stay small. The answers come from
 // cross-enrollment.js, which runs the same program checks as the sections below it.
 import { useEffect, useMemo } from 'react';
-import { SourceLink, money } from '@/components/tool-parts';
+import { SourceLink, money, toWholeDollars } from '@/components/tool-parts';
 import type { HouseholdEvaluation, HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
 import { crossEnrollment, summaryLead, type CrossEnrollmentId, type CrossEnrollmentOutcome, type CrossEnrollmentRow } from '@/tools/tax-credits-and-benefits-screening/cross-enrollment.js';
 import { hasDependentUnderThree, stateEitc } from '@/tools/tax-credits-and-benefits-screening/state-eitc.js';
@@ -46,7 +46,8 @@ function useSummary({ roster, who, jurisdiction, county, wagesCents, otherIncome
 /**
  * What the visit could bring in the year after it, in dollars: the federal refund, a refundable State earned income
  * credit, and SNAP for 12 months at the amount the screen found. Programs that pay in kind, or whose amount the screen
- * does not work out, are named under the total and left out of it.
+ * does not work out, are named under the total and left out of it. Each line shows whole dollars, and the total adds
+ * those lines, so the figures on the page add up.
  */
 export function YearTotal(props: SummaryProps & { refundCents: number; federalEitcCents: number; eitcChildren: number }) {
   const { roster, who, jurisdiction, refundCents, federalEitcCents, eitcChildren, snap, uses } = props;
@@ -61,14 +62,14 @@ export function YearTotal(props: SummaryProps & { refundCents: number; federalEi
     ...(refundCents > 0 ? [{ id: 'refund', label: 'Federal refund', cents: refundCents }] : []),
     ...(state && state.cents !== null && state.cents > 0 && state.refundable !== false ? [{ id: 'state', label: `${state.jurisdiction.name} earned income credit`, cents: state.cents }] : []),
     ...(snapCounts ? [{ id: 'snap', label: `SNAP, ${money(snap.benefitCents)} a month for 12 months`, cents: snap.benefitCents * MONTHS_IN_YEAR }] : []),
-  ];
+  ].map((line) => ({ ...line, cents: toWholeDollars(line.cents) }));
   const totalCents = lines.reduce((sum, line) => sum + line.cents, 0);
   const others = summary.rows.filter((row) => row.outcome === 'likely' && row.id !== 'snap');
   return (
     <section aria-labelledby="year-total" className="screener-year-total" data-testid="year-total">
       <h2 id="year-total" className="screener-answer">
         In the year after this visit, about{' '}
-        <span className="screener-answer-figure" data-testid="text-year-total">{money(Math.round(totalCents / 100) * 100)}</span>
+        <span className="screener-answer-figure" data-testid="text-year-total">{money(totalCents)}</span>
       </h2>
       <dl className="screener-rows">
         {lines.map((line) => <div key={line.id} data-testid={`year-row-${line.id}`}><dt>{line.label}</dt><dd>{money(line.cents)}</dd></div>)}

@@ -1292,8 +1292,8 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     assert.match(page.url(), /\?step=results$/);
     assert.match(await row('row-eitc'), /Earned Income Tax Credit\s*\$7,316/);
     // The State credit is part of the return, so it shows with no consent: Pennsylvania's is 10 percent of the federal credit.
-    await page.getByTestId('row-state-eitc').filter({ hasText: '$731.60' }).waitFor();
-    assert.match(await row('row-state-eitc'), /^Pennsylvania earned income credit\s*\$731\.60$/);
+    await page.getByTestId('row-state-eitc').filter({ hasText: '$732' }).waitFor();
+    assert.match(await row('row-state-eitc'), /^Pennsylvania earned income credit\s*\$732$/);
     // Nothing explanatory is open until the visitor asks for it.
     assert.equal(await page.locator('.screener-results details[open]').count(), 0, 'every tip starts closed');
     // One note names every check that did not run, with one way back to the consents, and no check heading repeats it.
@@ -1308,7 +1308,7 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     // The cross-enrollment summary sits under the refund and explains why no benefit checks ran.
     assert.equal(await row('text-cross-enrollment-lead'), 'No benefits checks ran because the taxpayer did not consent to the site using return information for them. The tax return still goes ahead.');
     assert.equal(await page.getByTestId('table-cross-enrollment').locator('tbody tr').count(), 7);
-    // With no consent, the year counts the return alone: $10,271 federal plus $731.60 from Pennsylvania.
+    // With no consent, the year counts the return alone: $10,271 federal plus $732 from Pennsylvania.
     await page.getByTestId('year-total').waitFor();
     assert.equal(await row('text-year-total'), '$11,003');
     assert.equal(await page.getByTestId('year-row-snap').count(), 0, 'no SNAP is counted without a consent to use');
@@ -1325,7 +1325,9 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     // Every program from the one visit, side by side, with where SNAP opens school meals, Summer EBT and WIC.
     await page.getByTestId('cross-enrollment').waitFor();
     assert.equal(await row('text-cross-enrollment-lead'), 'The intake checked 7 of 7 benefits programs: the family may qualify for 6.');
-    // The year after the visit: the $10,271 refund, Pennsylvania's $731.60 and $539 of SNAP for 12 months ($6,468).
+    // The year after the visit: the $10,271 refund, Pennsylvania's $732 and $539 of SNAP for 12 months ($6,468).
+    // Pennsylvania's rule works its credit to the cent ($731.60); the page shows every dollar figure whole.
+    assert.match(await row('year-row-state'), /^Pennsylvania earned income credit\s*\$732$/);
     assert.equal(await row('text-year-total'), '$17,471');
     assert.match(await row('year-row-snap'), /SNAP, \$539 a month for 12 months\s*\$6,468/);
     assert.match(await row('text-year-others'), /Medicaid and CHIP health coverage \(all 3 people\)[\s\S]*WIC nutrition help \(Maya, age 4\)/);

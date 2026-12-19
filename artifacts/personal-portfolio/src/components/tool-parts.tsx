@@ -59,6 +59,9 @@ export const money = (cents: number) =>
     maximumFractionDigits: cents % CENTS_PER_DOLLAR === 0 ? 0 : CENT_DIGITS,
   });
 
+/** An amount in cents rounded half up to whole dollars, for figures a rule works out to the cent. */
+export const toWholeDollars = (cents: number) => Math.round(cents / CENTS_PER_DOLLAR) * CENTS_PER_DOLLAR;
+
 export const peopleIn = (size: number) => `${size} ${size === 1 ? 'person' : 'people'}`;
 
 export function StepHeading({ id, number, children }: { id: string; number: number; children: string }) {
