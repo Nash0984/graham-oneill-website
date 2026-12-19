@@ -979,6 +979,10 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
       <aside className="screener-layout-aside screener-sample" aria-labelledby="screener-sample-title">
         <h2 id="screener-sample-title" className="screener-start-title">Or open a filled-in intake</h2>
         <p>A single parent in Philadelphia County, Pennsylvania, with two children, Maya, 4, and Leo, 7, and $22,200 in wages. Leo goes to a school that serves school meals.</p>
+        <p className="screener-sample-outcome" data-testid="text-sample-outcome">
+          With both consents signed: about $10,271 back from the federal return, about $539 a month in SNAP, and 5 more
+          programs the family may qualify for.
+        </p>
         <p>
           <button type="button" className="usa-button usa-button--outline screener-secondary screener-sample-button" onClick={() => { onSample(true); }} data-testid="button-sample-signed">Open it with both consents signed</button>
         </p>

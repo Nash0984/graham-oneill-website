@@ -54,7 +54,7 @@ The 28 test failures come from this audit sandbox having Playwright chromium bui
 
 These came with the project template and no record shows the owner chose them. They need a keep or drop decision, not a fix.
 
-- The `minimumReleaseAge: 1440` setting and its "DO NOT DISABLE" comment in `pnpm-workspace.yaml`. It delayed no fix here, because `dompurify` 3.5.1 was published two days before the override.
+- The `minimumReleaseAge: 1440` setting in `pnpm-workspace.yaml`. It delayed no fix here, because `dompurify` 3.5.1 was published two days before the override. The "DO NOT DISABLE" comment that the audit quoted is no longer in the file (checked 2026-12-19).
 - The `allowBuilds` list and the version-pinning overrides for transitive packages.
 - The Expo and Replit-era comments in the catalog (D7) were removed. The `minimumReleaseAge` and `allowBuilds` settings are still in `pnpm-workspace.yaml` (checked 2026-12-19).
 

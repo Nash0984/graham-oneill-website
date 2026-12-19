@@ -39,7 +39,7 @@ export const META = {
     // The page, Tools row and walkthrough share this display name; the route stays unchanged.
     title: 'Tax help and benefits in one visit',
     description:
-      'I built a browser tool showing one tax-site visit: a refund, selected benefit checks, next steps and referral choices. Answers stay in the browser.',
+      'I built a browser tool showing one tax-site visit: a refund, benefit checks, a one-year total and a take-home plan for the family. Answers stay in the browser.',
   },
   benefitsByImmigrationStatus: {
     title: 'Benefits by immigration status',

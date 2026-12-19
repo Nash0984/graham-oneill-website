@@ -288,3 +288,17 @@
 /* The State earned income credit sits apart from the federal lines that add up to the result's figure. */
 .screener-screen .screener-state-return-lead { margin: 1.5rem 0 .5rem; color: var(--muted); font-size: var(--text-sm); }
 .screener-screen .screener-state-return-lead + .screener-rows { margin-top: 0; }
+
+/* The year after the visit: the total in the same large figure as the refund, then its lines. */
+.screener-screen .screener-year-total { margin-top: 3rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
+.screener-screen .screener-year-total h2 { margin-top: 0; }
+.screener-screen .screener-year-figure { margin: 0 0 1rem; font-size: 1.25rem; font-weight: 700; }
+.screener-screen .screener-sample-outcome { font-weight: 600; }
+.screener-plan-list li { margin-bottom: .75rem; }
+/* Print the family's plan alone: everything else on the page hides while the plan prints. */
+@media print {
+  body.screener-print-plan * { visibility: hidden; }
+  body.screener-print-plan .screener-family-plan, body.screener-print-plan .screener-family-plan * { visibility: visible; }
+  body.screener-print-plan .screener-family-plan { position: absolute; inset: 0 auto auto 0; width: 100%; }
+  body.screener-print-plan .screener-family-plan .no-print { display: none; }
+}
