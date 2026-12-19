@@ -30,6 +30,9 @@ export const video = {
     await r.click(page.getByRole('button', { name: 'Show benefits' }), count, programCount);
     const place = page.getByRole('combobox', { name: 'Where do they live?' });
     await r.say('Pennsylvania adds its own rules', place);
+    // The pointer travels to the list while the caption is read, and the choice lands once it has been read.
+    await r.pointAt(place);
+    await r.readOut();
     await r.choose(place, 'Pennsylvania');
     await r.say(await count(), programCount);
     const food = page.getByRole('region', { name: 'Food and cash' });

@@ -48,6 +48,8 @@ const OVERLAY = () => {
         max-width: 80%; padding: 10px 18px; border-radius: 6px; background: rgba(17, 24, 39, 0.92);
         color: #fff; font: 600 20px/1.35 system-ui, sans-serif; text-align: center; z-index: 2147483647;
         pointer-events: none; opacity: 0; transition: opacity 200ms; }
+      /* Room under the page, so the caption bar never covers the last lines of a page scrolled to its end. */
+      body::after { content: ''; display: block; height: 96px; }
       #walkthrough-pointer { position: fixed; width: 22px; height: 22px; margin: -11px 0 0 -11px;
         border-radius: 50%; background: rgba(37, 99, 235, 0.35); border: 3px solid #2563eb;
         z-index: 2147483646; pointer-events: none; left: 640px; top: 400px;
@@ -305,6 +307,8 @@ export async function startRecording(chromium, workDir) {
       await showCaption();
     },
     pause: (ms) => page.waitForTimeout(ms),
+    /** Waits out what is left of the reading time of the caption on screen, for a step that should land only after it. */
+    readOut: () => letRead(),
     /** Reads a line of text from the page, so a caption repeats what the tool says today. */
     async textOf(locator) { return (await locator.first().innerText()).replace(/\s+/gu, ' ').trim(); },
     /** Marks this moment as the frame for the poster image. */

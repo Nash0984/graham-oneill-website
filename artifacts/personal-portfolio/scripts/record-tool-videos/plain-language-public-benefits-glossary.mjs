@@ -50,6 +50,8 @@ export const video = {
     // The office also texts the household that a letter is coming. The writer checks that text in its own tab.
     await r.toTop();
     const textTab = page.getByRole('tab', { name: 'Check a text message' });
+    // The pointer travels to the tab while the caption before it is read.
+    await r.pointAt(textTab);
     await r.say('The office also texts, so check that too', textTab);
     await r.click(textTab, false);
     const textBox = page.getByRole('textbox', { name: 'Text message' });
