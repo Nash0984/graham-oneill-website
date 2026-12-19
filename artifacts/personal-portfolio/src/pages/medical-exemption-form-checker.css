@@ -4,7 +4,6 @@
    content; the only borders are on controls and the hairlines between answer rows. */
 
 .form-checker { --step-width: 40rem; }
-.form-checker .tool-bar-name { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
 
 /* Type: Source Sans 3 everywhere in the tool; Source Serif 4 stays only on the start screen's h1. */
 .checker-screen, .checker-screen h1, .checker-screen h2, .checker-start h2 { font-family: var(--sans); }

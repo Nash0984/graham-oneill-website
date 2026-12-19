@@ -3,7 +3,6 @@
    controls. */
 
 .plain-glossary { --glossary-width: 48rem; }
-.plain-glossary .tool-bar-name { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
 .glossary-panel, .glossary-panel h2, .glossary-panel h3 { font-family: var(--sans); }
 .glossary-panel { padding-top: 1.5rem; font-size: 1.125rem; line-height: 1.5; }
 

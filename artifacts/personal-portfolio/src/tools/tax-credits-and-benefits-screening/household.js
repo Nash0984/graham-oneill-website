@@ -92,6 +92,8 @@ function childTests(person, filerAges) {
 }
 
 const tinWorks = (number) => number === 'ssn_work';
+/** A person's name for a note: their label without its age, such as "Maya", or "Person 1" when there is no label. */
+const nameOf = (person, index) => (person.label ? person.label.replace(/, age \d+$/u, '') : `Person ${index + 1}`);
 
 /** What each person means for the credits, and the filing statuses open to the filer. */
 export function evaluateHousehold(input) {
@@ -147,8 +149,8 @@ export function evaluateHousehold(input) {
     else if (otherDependent) outcome = `Credit for other dependents: $500. ${eicWords}`;
     else if (!qualifyingChild) outcome = 'Not a qualifying child. May be a qualifying relative, which this screen does not work out.';
     else outcome = 'No credit from this person.';
-    if (!qualifyingChild && relationship(person.relationship).child === false) notes.push(`Person ${index + 1}: a qualifying relative needs their income and the support the filer gave, which this screen does not ask.`);
-    if (!qualifyingChild && relationship(person.relationship).child === true && tests.age.pass === false) notes.push(`Person ${index + 1}: too old or not younger than the filer for the qualifying child test. They may still be a qualifying relative, which this screen does not work out.`);
+    if (!qualifyingChild && relationship(person.relationship).child === false) notes.push(`${nameOf(person, index)}: a qualifying relative needs their income and the support the filer gave, which this screen does not ask.`);
+    if (!qualifyingChild && relationship(person.relationship).child === true && tests.age.pass === false) notes.push(`${nameOf(person, index)}: too old or not younger than the filer for the qualifying child test. They may still be a qualifying relative, which this screen does not work out.`);
 
     return { index, label: person.label || `Person ${index + 1}`, tests, qualifyingChild, eicChildTests, eicStatutoryChild, eicChild, ctcTests, ctcChild, dependentChild, otherDependent, outcome };
   });
