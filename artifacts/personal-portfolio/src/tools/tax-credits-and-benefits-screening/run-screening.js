@@ -28,7 +28,8 @@ const MAXIMUM_SNAP_HOUSEHOLD = 7;
 const SOURCE = RULES.sources;
 
 /** A source a visitor can open: its label, a link, and the part of it a line relies on. */
-const cite = (source, detail) => ({ label: source.label, url: source.url, detail: detail ?? null });
+// Each source carries the day its file's figures were last read from it (checkedOn in the rules file).
+const cite = (source, detail, checkedOn = RULES.checkedOn) => ({ label: source.label, url: source.url, detail: detail ?? null, checkedOn });
 
 /** Rounds a non-negative amount, given in cents times `scale`, to whole dollars, half up, as the IRS tables do. */
 const toDollars = (amount, scale) => {
@@ -214,6 +215,7 @@ export function taxReturn(input) {
 export { SNAP_RULES_DAY };
 const SNAP_CONTEXT = { rules: loadSnapWorksheetRuleSet(), scope: { jurisdiction: 'US', rulesInForceOn: SNAP_RULES_DAY } };
 const S = SNAP_SOURCES;
+const snapCite = (source) => cite(source, null, SNAP_SOURCES.checkedOn);
 
 /** The FNS-380 worksheet lines qc_platform's calc() returns, by line number. Each is the shared rule snap.l<number>. */
 const SNAP_LINES = [1, 9, 10, 11, 12, 13, 14, 15, 17, 19, 21, 22, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 34];
@@ -305,7 +307,7 @@ export function snapScreen(input) {
     line('Gross monthly pay', 'snap.l9', []),
     line(ed.elderlyOrDisabled
       ? `Gross income limit for ${people} (130% of poverty), which does not apply with ${edWords}`
-      : `Gross income limit for ${people} (130% of poverty)`, 'snap.l10', [cite(S.cola), cite(S.incomeLimits)]),
+      : `Gross income limit for ${people} (130% of poverty)`, 'snap.l10', [snapCite(S.cola), snapCite(S.incomeLimits)]),
   ];
   const medicalLines = !ed.elderlyOrDisabled ? [] : [
     medical.standard
@@ -318,22 +320,22 @@ export function snapScreen(input) {
       : { label: 'Utilities the household pays', cents: utilCents, sources: [], entered: true },
   ];
   const netLines = grossFail ? [] : [
-    line('Earned income deduction (20% of pay)', 'snap.l11', [cite(S.earnedIncomeDeduction)]),
-    line(`Standard deduction for ${people}`, 'snap.l13', [cite(S.cola), cite(S.standardDeduction)]),
+    line('Earned income deduction (20% of pay)', 'snap.l11', [snapCite(S.earnedIncomeDeduction)]),
+    line(`Standard deduction for ${people}`, 'snap.l13', [snapCite(S.cola), snapCite(S.standardDeduction)]),
     ...medicalLines,
-    line('Child care (dependent care deduction)', 'snap.l17', [cite(S.dependentCareDeduction)]),
+    line('Child care (dependent care deduction)', 'snap.l17', [snapCite(S.dependentCareDeduction)]),
     line('Income after these deductions', 'snap.l22', []),
     { label: 'Rent or mortgage', cents: household.rentCents, sources: [], entered: true },
     ...utilityLines,
     line('Rent or mortgage plus utilities', 'snap.l24', []),
-    line('Half of income after deductions', 'snap.l23', [cite(S.shelterDeduction)]),
+    line('Half of income after deductions', 'snap.l23', [snapCite(S.shelterDeduction)]),
     line(ed.elderlyOrDisabled
       ? `Shelter deduction: costs over that half, with no cap for ${edWords}`
-      : `Shelter deduction: costs over that half, up to ${money(L(27))}`, 'snap.l29', [cite(S.cola), cite(S.shelterDeduction)]),
-    line('Net income', 'snap.l30', [cite(S.netIncomeRounding)]),
-    line(`Net income limit for ${people} (100% of poverty)`, 'snap.l31', [cite(S.cola), cite(S.incomeLimits)]),
-    line('Household share: 30% of net income, rounded up', 'snap.l33', [cite(S.householdShare)]),
-    line(`Maximum SNAP for ${people}`, 'snap.l32', [cite(S.cola)]),
+      : `Shelter deduction: costs over that half, up to ${money(L(27))}`, 'snap.l29', [snapCite(S.cola), snapCite(S.shelterDeduction)]),
+    line('Net income', 'snap.l30', [snapCite(S.netIncomeRounding)]),
+    line(`Net income limit for ${people} (100% of poverty)`, 'snap.l31', [snapCite(S.cola), snapCite(S.incomeLimits)]),
+    line('Household share: 30% of net income, rounded up', 'snap.l33', [snapCite(S.householdShare)]),
+    line(`Maximum SNAP for ${people}`, 'snap.l32', [snapCite(S.cola)]),
     line('Estimated SNAP a month', 'snap.allotment', []),
   ];
   // Expedited service: only when the intake gave the cash and bank accounts and the farmworker answer.

@@ -8,7 +8,8 @@ export type Status = 'follows' | 'asks-more' | 'leaves-out' | 'mixed';
 /** A result, or `unsure` when the visitor could not tell what the form says. */
 export type Verdict = Status | 'unsure';
 export type SourceKey = keyof typeof DATA.sources;
-export interface Link { label: string; url: string }
+/** A link to a source; `checkedOn` is the day its page was last read, from `checkedOn` in form-checks.json. */
+export interface Link { label: string; url: string; checkedOn?: string | null }
 export interface Answer {
   id: string;
   label: string;
@@ -55,7 +56,9 @@ export const PROGRAMS = DATA.programs as Record<Program, { name: string }>;
 export type ProgramChoice = Program | 'both';
 /** The checks for the program picked. With no choice yet, a visitor who came by a link gets every check. */
 export const checksFor = (choice: string): Check[] => CHECKS.filter((check) => choice !== 'snap' && choice !== 'medicaid' ? true : check.programs.includes(choice));
-export const SOURCES: Record<SourceKey, Link> = DATA.sources;
+export const SOURCES = Object.fromEntries(
+  Object.entries(DATA.sources).map(([key, source]) => [key, { ...source, checkedOn: DATA.checkedOn }]),
+) as Record<SourceKey, Link>;
 export const MODEL_FORM = DATA.modelForm;
 export const AUDIENCES: Audience[] = DATA.audiences;
 export const GLOSSARY: Term[] = DATA.glossary;
@@ -69,19 +72,19 @@ export const longDate = (isoDate: string) =>
 /** The rule's link with the paragraph a check relies on, as "7 CFR 273.24(c)(2)(iii)". */
 export const ruleCitation = (check: Check): Link => {
   const source = SOURCES[check.source ?? 'rule'];
-  return { label: `${source.label}${check.paragraph}`, url: source.url };
+  return { ...source, label: `${source.label}${check.paragraph}` };
 };
 /** The court order's link for a check whose rule a court changed, as "Commonwealth of Massachusetts v. Oz ... , Doc. 147". */
 export const rulingCitation = (check: Check): Link | null => {
   if (!check.ruling) return null;
   const source = SOURCES[check.ruling.source];
-  return { label: `${source.label}, ${check.ruling.detail}`, url: source.url };
+  return { ...source, label: `${source.label}, ${check.ruling.detail}` };
 };
 /** The Medicaid rule's link with its paragraph, for a check that serves both programs. */
 export const medicaidCitation = (check: Check): Link | null => {
   if (!check.medicaid) return null;
   const source = SOURCES[check.medicaid.source];
-  return { label: `${source.label}${check.medicaid.paragraph}`, url: source.url };
+  return { ...source, label: `${source.label}${check.medicaid.paragraph}` };
 };
 
 /** "a", "a and b", "a, b and c". */
@@ -154,7 +157,7 @@ export const NEED_FORM = DATA.needForm as unknown as { title: string; intro: str
 /** The ways to skip a form that match the boxes ticked, in the order the data lists them. */
 export const needMatches = (ticked: string[]): NeedItem[] => NEED_FORM.items.filter((item) => ticked.includes(item.id));
 /** An item's link and paragraph, such as "7 CFR 273.24(c)(2)(i)". */
-export const needCitation = (cite: NeedCite): Link => ({ label: `${SOURCES[cite.source].label}${cite.detail}`, url: SOURCES[cite.source].url });
+export const needCitation = (cite: NeedCite): Link => ({ ...SOURCES[cite.source], label: `${SOURCES[cite.source].label}${cite.detail}` });
 
 export const LETTER = DATA.letter;
 export interface LetterInput {

@@ -1,0 +1,59 @@
+{
+  "$comment": "Each change to a source the tools on this site cite, newest first: the day it was made, the tool, what changed and why. The Source changes page lists these; add an entry with every change to a tool's sources. Shared facts match the Applied Policy Systems copy; each site lists the changes made to its own tools.",
+  "changes": [
+    {
+      "date": "2026-12-19",
+      "tool": "All tools",
+      "change": "Each source now shows the day it was last checked, and a link that opens an archived copy says so.",
+      "reason": "So a reader can see how current each source is without opening it."
+    },
+    {
+      "date": "2026-12-19",
+      "tool": "Plain language benefits glossary",
+      "change": "The TANF sanction term now cites 45 CFR 261.56, and its note follows that section's words.",
+      "reason": "45 CFR 261.15 is reserved and no longer in force. 45 CFR 261.56 holds the same protection for a single parent of a child under 6 who cannot get child care."
+    },
+    {
+      "date": "2026-12-19",
+      "tool": "Plain language benefits glossary",
+      "change": "21 citations of digital.gov's \"Familiar terms\" page now open an archived copy of that page.",
+      "reason": "digital.gov took the page down."
+    },
+    {
+      "date": "2026-12-19",
+      "tool": "Plain language benefits glossary",
+      "change": "Utah's Home Energy Assistance Target (HEAT) program links to its current page.",
+      "reason": "The old address stopped loading."
+    },
+    {
+      "date": "2026-12-19",
+      "tool": "Plain language benefits glossary",
+      "change": "The Alaska, Nevada, New Mexico and Illinois benefit agencies link to each agency's current site. New Mexico's entry names the Health Care Authority.",
+      "reason": "The old addresses moved, and Illinois's no longer loads. New Mexico's Human Services Department became the Health Care Authority on July 1, 2024."
+    },
+    {
+      "date": "2026-12-19",
+      "tool": "Plain language benefits glossary",
+      "change": "Florida's benefit system links to the Department of Children and Families' public benefits page.",
+      "reason": "The department lists its public benefits on that page now."
+    },
+    {
+      "date": "2026-12-19",
+      "tool": "Benefits by immigration status",
+      "change": "California's July 2025 immigration status table from the Department of Health Care Services now opens an archived copy.",
+      "reason": "The department took the table down."
+    },
+    {
+      "date": "2026-12-19",
+      "tool": "Benefits by immigration status",
+      "change": "42 U.S.C. 1395mmm and 42 U.S.C. 1436a link to their current pages on the U.S. Code site, and the USCIS SAVE list links to its current address.",
+      "reason": "The old U.S. Code addresses stopped working. USCIS moved the SAVE list."
+    },
+    {
+      "date": "2026-12-19",
+      "tool": "Tax help and benefits in one visit",
+      "change": "The SNAP rule file behind the screening's second check links to the fiscal year 2026 SNAP cost-of-living memo at the address Alaska serves it at now.",
+      "reason": "The old address stopped working. The memo is the same."
+    }
+  ]
+}

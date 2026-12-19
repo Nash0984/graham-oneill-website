@@ -38,6 +38,10 @@ export interface Binding {
   citation_label: string;
   authority_url: string;
   staff_qc_operational_note: string;
+  /** The YYYY-MM-DD day the citation was last checked. */
+  last_verified_date: string;
+  /** True when authority_url opens an Internet Archive copy because the government page was taken down. */
+  authority_is_archived_copy?: boolean;
 }
 interface ParameterSlot { param_key: string; label: string; show_on_card?: boolean; value_kind: string }
 export interface ParameterResult {
@@ -153,7 +157,7 @@ const DOMAIN_LABELS: Record<string, string> = {
 };
 export const programLabel = (domain: string) => DOMAIN_LABELS[domain] ?? domain;
 
-export interface Citation { label: string; url: string }
+export interface Citation { label: string; url: string; checkedOn?: string | null; archivedCopy?: boolean }
 export interface Term {
   id: string;
   replaces: string | null;
@@ -178,7 +182,29 @@ export interface Term {
   federalCitations: Citation[];
 }
 
-const cite = (binding: Binding): Citation => ({ label: binding.citation_label, url: binding.authority_url });
+const cite = (binding: Binding): Citation => ({
+  label: binding.citation_label,
+  url: binding.authority_url,
+  checkedOn: binding.last_verified_date,
+  archivedCopy: binding.authority_is_archived_copy === true,
+});
+
+interface FindingSource { label: string; url: string; is_archived_copy?: boolean }
+// The text checker's findings link to a binding's source or to a style guide named in lint_spec's finding_sources.
+// Each address maps to what its record says: the latest day a binding with it was checked, and whether it is an
+// archived copy. A style guide source keeps no checked day, so it shows none.
+const SOURCE_RECORDS = new Map<string, { checkedOn: string | null; archivedCopy: boolean }>();
+Object.values((LINT_SPEC as { finding_sources?: Record<string, FindingSource> }).finding_sources ?? {}).forEach((source) => {
+  SOURCE_RECORDS.set(source.url, { checkedOn: null, archivedCopy: source.is_archived_copy === true });
+});
+Object.values(REPO.bindingsByEntry).flat().forEach((binding) => {
+  const known = SOURCE_RECORDS.get(binding.authority_url);
+  const checkedOn = known?.checkedOn && known.checkedOn > binding.last_verified_date ? known.checkedOn : binding.last_verified_date;
+  SOURCE_RECORDS.set(binding.authority_url, { checkedOn, archivedCopy: (known?.archivedCopy ?? false) || binding.authority_is_archived_copy === true });
+});
+
+/** A finding's source with what its record says about when it was checked and whether it is an archived copy. */
+export const withSourceRecord = (source: { label: string; url: string }): Citation => ({ ...source, ...SOURCE_RECORDS.get(source.url) });
 
 /**
  * The terms the lookup shows: every verified entry written for residents. The 8 staff-only entries (error rate
@@ -388,7 +414,8 @@ function ruleValue(label: string, code: string, result: ParameterResult, asOf: s
       text: result.rendered_text ?? '',
       dateLabel: result.date_label,
       since: result.effective_from_plain,
-      source: { label: result.authority_citation ?? '', url: result.authority_url ?? '' },
+      // A rule value shows the day it took effect, so its source shows no checked day of its own.
+      source: { label: result.authority_citation ?? '', url: result.authority_url ?? '', checkedOn: null },
     };
   }
   const reason = result.error && !result.error.startsWith('Fail-closed') ? ` ${result.error}` : '';

@@ -8,6 +8,7 @@ import {
   LIMITS as HOUSEHOLD_LIMITS, NUMBER_TYPES, RELATIONSHIPS, evaluateHousehold,
   type HouseholdEvaluation, type HouseholdInput, type NumberTypeId, type RelationshipId,
 } from '@/tools/tax-credits-and-benefits-screening/household.js';
+import { SourceRecord } from '@/components/tool-parts';
 import { JURISDICTIONS } from '@/tools/tax-credits-and-benefits-screening/jurisdictions.js';
 import { POSTPARTUM_PERIOD_FROM_WORDS, SCHOOL_QUESTIONS_UNDER_AGE } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
 import { PENNSYLVANIA_COUNTIES } from '@/tools/tax-credits-and-benefits-screening/pennsylvania-counties.js';
@@ -24,6 +25,8 @@ const AGE_TEXT = /^\d{1,3}$/;
 const MONTHS_TEXT = /^\d{1,2}$/;
 
 export interface PersonAnswers {
+  /** First name, as Part II of Form 13614-C asks. Optional here: the results call a person with no name "Person 1". */
+  name: string;
   relationship: RelationshipId | '';
   age: string;
   monthsInHome: string;
@@ -75,7 +78,7 @@ export interface HouseholdAnswers {
 export type HouseholdErrors = Partial<Record<string, string>>;
 
 export const BLANK_PERSON: PersonAnswers = {
-  relationship: '', age: '', monthsInHome: '12', bornOrDied: false, monthsAlive: '', number: '', citizenOrResident: true,
+  name: '', relationship: '', age: '', monthsInHome: '12', bornOrDied: false, monthsAlive: '', number: '', citizenOrResident: true,
   student: false, disabled: false, paysOwnSupport: false, filesJoint: false, marriedAtYearEnd: false, pregnant: false, breastfeeding: false, postpartum: false, inPostpartumPeriod: false, buysFoodTogether: true,
   inSchoolWithMeals: false, fosterChild: false, homelessChild: false, migrantChild: false, runawayChild: false, headStart: false,
 };
@@ -90,10 +93,13 @@ export const BLANK_HOUSEHOLD: HouseholdAnswers = {
 export const SAMPLE_HOUSEHOLD_ANSWERS: HouseholdAnswers = {
   jurisdiction: 'PA', pennsylvaniaCounty: 'philadelphia', filerPregnant: false, spousePregnant: false, filerBreastfeeding: false, filerPostpartum: false, filerInPostpartumPeriod: false, spouseBreastfeeding: false, spousePostpartum: false, spouseInPostpartumPeriod: false, maritalStatus: 'single', filerAge: '34', filerNumber: 'ssn_work', spouseAge: '', spouseNumber: '', keepsUpHome: true, claimedByOther: false,
   people: [
-    { ...BLANK_PERSON, relationship: 'child', age: '4', number: 'ssn_work' },
-    { ...BLANK_PERSON, relationship: 'child', age: '7', number: 'ssn_work', inSchoolWithMeals: true },
+    { ...BLANK_PERSON, name: 'Maya', relationship: 'child', age: '4', number: 'ssn_work' },
+    { ...BLANK_PERSON, name: 'Leo', relationship: 'child', age: '7', number: 'ssn_work', inSchoolWithMeals: true },
   ],
 };
+
+/** What the results call a person: their first name when the intake has it, or "Person 1" in the order of Part II. */
+export const personName = (person: Pick<PersonAnswers, 'name'>, index: number) => person.name.trim() || `Person ${index + 1}`;
 
 const readAge = (text: string, maximum: number, minimum = 0) => {
   if (!AGE_TEXT.test(text)) return null;
@@ -148,7 +154,7 @@ export function householdInput(answers: HouseholdAnswers): HouseholdInput | null
     } : undefined,
     keepsUpHome: answers.keepsUpHome,
     people: answers.people.map((person, index) => ({
-      label: `Person ${index + 1}, age ${readAge(person.age, MAXIMUM_AGE) ?? 0}`,
+      label: `${personName(person, index)}, age ${readAge(person.age, MAXIMUM_AGE) ?? 0}`,
       relationship: person.relationship as RelationshipId,
       age: readAge(person.age, MAXIMUM_AGE) ?? 0,
       monthsInHome: Number(person.monthsInHome),
@@ -479,6 +485,12 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
           return (
             <fieldset className="usa-fieldset screener-person" key={key('card')}>
               <legend className="usa-legend">Person {index + 1}</legend>
+              <Field id={key('name')} label="First name" hint="Optional. The results use it in place of the person's number.">
+                <input
+                  id={key('name')} className="usa-input screener-name-input" type="text" autoComplete="off" spellCheck={false} maxLength={40}
+                  aria-describedby={`${key('name')}-hint`} value={person.name} onChange={(event) => { setPerson(index, { name: event.target.value }); }}
+                />
+              </Field>
               <Field id={key('relationship')} label="Relationship to the taxpayer" error={errors[`person-${index}-relationship`]}>
                 <select
                   id={key('relationship')} className="usa-select screener-select" value={person.relationship}
@@ -600,6 +612,7 @@ export function WhoCounts({ evaluation }: { evaluation: HouseholdEvaluation }) {
                         <li key={row.id}>
                           <strong>{row.pass ? 'Met' : 'Not met'}:</strong> {inTaxpayerWords(row.label)}. {inTaxpayerWords(row.detail)}.{' '}
                           <a href={row.source.url} target="_blank" rel="noreferrer">{citationText(row.source)}<span className="sr-only"> (opens in a new tab)</span></a>
+                          <SourceRecord source={row.source} />
                         </li>
                       ))}
                     </ul>

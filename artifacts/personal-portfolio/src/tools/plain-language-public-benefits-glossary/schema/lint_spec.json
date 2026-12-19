@@ -847,7 +847,8 @@
   "finding_sources": {
     "legalese": {
       "label": "Plain Language Guide Series: Familiar terms",
-      "url": "https://digital.gov/guides/writing-understanding/familiar-terms"
+      "url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+      "is_archived_copy": true
     },
     "passive_voice": {
       "label": "Plain Language Guide Series: Writing for understanding",

@@ -2,10 +2,11 @@
 // visit checks, side by side, with what the family does next and where one program's result opens another. It loads
 // with the program rules once the results show, so the questions stay small. The answers come from
 // cross-enrollment.js, which runs the same program checks as the sections below it.
-import { useMemo } from 'react';
-import { SourceLink } from '@/components/tool-parts';
+import { useEffect, useMemo } from 'react';
+import { SourceLink, money } from '@/components/tool-parts';
 import type { HouseholdEvaluation, HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
-import { crossEnrollment, summaryLead, type CrossEnrollmentOutcome } from '@/tools/tax-credits-and-benefits-screening/cross-enrollment.js';
+import { crossEnrollment, summaryLead, type CrossEnrollmentId, type CrossEnrollmentOutcome, type CrossEnrollmentRow } from '@/tools/tax-credits-and-benefits-screening/cross-enrollment.js';
+import { hasDependentUnderThree, stateEitc } from '@/tools/tax-credits-and-benefits-screening/state-eitc.js';
 
 /** The word over each answer, so the eye can run down the column. */
 const OUTCOME_WORDS: Record<CrossEnrollmentOutcome, string> = {
@@ -17,7 +18,9 @@ const OUTCOME_WORDS: Record<CrossEnrollmentOutcome, string> = {
   not_held: 'Not checked',
 };
 
-export default function CrossEnrollmentSummary({ roster, who, jurisdiction, county, wagesCents, otherIncome, uses, snap, referralAgency, onChangeConsents }: {
+const MONTHS_IN_YEAR = 12;
+
+interface SummaryProps {
   roster: HouseholdInput | null;
   who: HouseholdEvaluation | null;
   jurisdiction: string;
@@ -30,11 +33,129 @@ export default function CrossEnrollmentSummary({ roster, who, jurisdiction, coun
   /** The agency a signed consent to disclose names, or null when there is no referral. */
   referralAgency: string | null;
   onChangeConsents: () => void;
-}) {
-  const summary = useMemo(
+}
+
+/** Every program the visit checks, worked from the same answers the sections below use. */
+function useSummary({ roster, who, jurisdiction, county, wagesCents, otherIncome, uses, snap, referralAgency }: SummaryProps) {
+  return useMemo(
     () => crossEnrollment({ input: roster ? { ...roster, wagesCents, otherIncome } : null, who, jurisdiction, county, uses, snap, referralAgency }),
     [roster, who, jurisdiction, county, wagesCents, otherIncome, uses, snap, referralAgency],
   );
+}
+
+/**
+ * What the visit could bring in the year after it, in dollars: the federal refund, a refundable State earned income
+ * credit, and SNAP for 12 months at the amount the screen found. Programs that pay in kind, or whose amount the screen
+ * does not work out, are named under the total and left out of it.
+ */
+export function YearTotal(props: SummaryProps & { refundCents: number; federalEitcCents: number; eitcChildren: number }) {
+  const { roster, who, jurisdiction, refundCents, federalEitcCents, eitcChildren, snap, uses } = props;
+  const summary = useSummary(props);
+  const state = useMemo(
+    () => (jurisdiction ? stateEitc(jurisdiction, federalEitcCents, eitcChildren, roster && who ? hasDependentUnderThree(roster, who) : false) : null),
+    [jurisdiction, federalEitcCents, eitcChildren, roster, who],
+  );
+  const snapRow = summary.rows.find((row) => row.id === 'snap');
+  const snapCounts = uses?.snap === true && snapRow?.outcome === 'likely' && !snap.otherIncome && !snap.noncitizen;
+  const lines = [
+    ...(refundCents > 0 ? [{ id: 'refund', label: 'Federal refund', cents: refundCents }] : []),
+    ...(state && state.cents !== null && state.cents > 0 && state.refundable !== false ? [{ id: 'state', label: `${state.jurisdiction.name} earned income credit`, cents: state.cents }] : []),
+    ...(snapCounts ? [{ id: 'snap', label: `SNAP, ${money(snap.benefitCents)} a month for 12 months`, cents: snap.benefitCents * MONTHS_IN_YEAR }] : []),
+  ];
+  const totalCents = lines.reduce((sum, line) => sum + line.cents, 0);
+  const others = summary.rows.filter((row) => row.outcome === 'likely' && row.id !== 'snap');
+  return (
+    <section aria-labelledby="year-total" className="screener-year-total" data-testid="year-total">
+      <h2 id="year-total">In the year after this visit</h2>
+      <p className="screener-year-figure">
+        About <span className="screener-answer-figure" data-testid="text-year-total">{money(Math.round(totalCents / 100) * 100)}</span>
+      </p>
+      <dl className="screener-rows">
+        {lines.map((line) => <div key={line.id} data-testid={`year-row-${line.id}`}><dt>{line.label}</dt><dd>{money(line.cents)}</dd></div>)}
+      </dl>
+      {others.length > 0 && (
+        <p data-testid="text-year-others">
+          Also may qualify, not counted in dollars: {others.map((row) => `${row.program} (${row.answer})`).join('; ')}.
+        </p>
+      )}
+      {uses === null && <p data-testid="text-year-no-consent">No benefits are counted: the taxpayer did not consent to the benefits checks.</p>}
+      <p className="screener-hint">
+        An estimate. {snapCounts ? 'SNAP is counted at this month\'s amount for 12 months; the agency decides how long it approves SNAP for and reviews it. ' : ''}The IRS, the State tax agency and each program's agency decide.
+      </p>
+    </section>
+  );
+}
+
+/** What each program asks the family to bring, from the federal rule where one names the documents. */
+const BRING: Record<CrossEnrollmentId, { words: string; source?: { label: string; url: string; detail: string } }> = {
+  snap: {
+    words: 'Photo ID, the Social Security cards, the W-2 or recent pay stubs, and a lease or rent receipt. The SNAP agency must check identity, income, Social Security numbers, where the family lives and who lives in the home.',
+    source: { label: '7 CFR 273.2(f)(1)', url: 'https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-B/section-273.2#p-273.2(f)(1)', detail: 'mandatory verification' },
+  },
+  medicaidAndChip: {
+    words: 'Photo ID and the W-2. The agency checks most facts through its own data sources and asks for papers only when those fall short.',
+    source: { label: '42 CFR 435.952(c)', url: 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/section-435.952#p-435.952(c)', detail: 'when the agency may ask for documents' },
+  },
+  wic: {
+    words: 'Proof of identity and of where the family lives, and proof of income. Proof that the family gets SNAP or Medicaid meets the income test.',
+    source: { label: '7 CFR 246.7(c)(2), (d)(2)', url: 'https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-246/subpart-C/section-246.7', detail: 'residency, identity and income documents' },
+  },
+  liheap: { words: 'Each LIHEAP agency sets its own list, so the family asks the agency where they live.' },
+  schoolMeals: { words: 'The school district can say what it needs.' },
+  summerEbt: { words: 'The Summer EBT agency can say what it needs.' },
+  tanf: { words: 'The TANF agency lists what to bring.' },
+};
+
+/** Prints the family's plan on its own: the page hides everything else while this class is on the page. */
+function usePrintPlanOnly() {
+  useEffect(() => {
+    const after = () => { document.body.classList.remove('screener-print-plan'); };
+    window.addEventListener('afterprint', after);
+    return () => { window.removeEventListener('afterprint', after); after(); };
+  }, []);
+  return () => { document.body.classList.add('screener-print-plan'); window.print(); };
+}
+
+/**
+ * The family's plan to take home, in plain words: each program to follow up, where, what to bring, and which start
+ * with no application once the family gets SNAP. It prints on its own page.
+ */
+export function FamilyPlan(props: SummaryProps) {
+  const summary = useSummary(props);
+  const printPlan = usePrintPlanOnly();
+  const steps = summary.rows.filter((row) => row.outcome === 'likely' || row.outcome === 'cant_tell');
+  const nothingToBring = (row: CrossEnrollmentRow) => row.nextStep.startsWith('No application');
+  return (
+    <section aria-labelledby="family-plan" className="screener-family-plan" data-testid="family-plan">
+      <h2 id="family-plan">The family's plan to take home</h2>
+      {steps.length === 0 ? (
+        <p data-testid="text-family-plan-empty">No benefits check found a program to follow up. The return goes ahead at this site.</p>
+      ) : (
+        <>
+          <p>What to do next for each program the checks found. Each agency decides.</p>
+          <ol className="usa-list screener-plan-list">
+            {steps.map((row) => (
+              <li key={row.id} data-testid={`plan-${row.id}`}>
+                <span className="screener-strong">{row.program}.</span> {row.nextStep}{' '}
+                {nothingToBring(row) ? 'Nothing to bring.' : (
+                  <>Bring: {BRING[row.id].words}{BRING[row.id].source && <> (<SourceLink source={BRING[row.id].source!} />)</>}</>
+                )}
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+      <p className="screener-plan-refund">The refund: the tax site files the return, and the IRS sends the refund.</p>
+      <p className="no-print">
+        <button type="button" className="usa-button usa-button--outline screener-secondary" onClick={printPlan} data-testid="button-print-plan">Print the family's plan</button>
+      </p>
+    </section>
+  );
+}
+
+export default function CrossEnrollmentSummary(props: SummaryProps) {
+  const { onChangeConsents } = props;
+  const summary = useSummary(props);
   const notConsented = summary.rows.some((row) => row.outcome === 'not_consented');
   return (
     <section aria-labelledby="every-program" className="screener-programs" data-testid="cross-enrollment">

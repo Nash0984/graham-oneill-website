@@ -93,7 +93,11 @@ test('every jurisdiction answer quotes a government source with the day it was r
   const sources = [...jurisdictionRules.federalOptions, ...jurisdictionRules.jurisdictions.filter((place) => place.rules).flatMap(ruleSources)];
   assert.ok(sources.length > 20);
   for (const source of sources) {
-    const url = new URL(source.url);
+    // A government page that has since gone dead is cited by its Internet Archive copy; the original address inside it
+    // is the one checked. Dec 19, 2026: DHCS took down its July 2025 immigration categories table.
+    const archived = source.url.startsWith('https://web.archive.org/web/') ? source.url.replace(/^https:\/\/web\.archive\.org\/web\/\d{14}\//, '') : null;
+    if (archived) assert.notEqual(archived, source.url, `${source.label} archive address names its snapshot time and original page`);
+    const url = new URL(archived ?? source.url);
     assert.ok(url.protocol === 'https:' || HTTP_ONLY_AGENCY_HOSTS.has(url.hostname), `${source.label} uses https`);
     assert.match(url.hostname, /(\.gov|\.state\.pa\.us|law\.cornell\.edu)$/, `${source.label} is a government or official law host`);
     assert.ok(source.quote.trim().length > 20, `${source.label} has the source's own words`);

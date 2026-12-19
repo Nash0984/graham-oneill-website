@@ -39,7 +39,7 @@ export const META = {
     // The page, Tools row and walkthrough share this display name; the route stays unchanged.
     title: 'Tax help and benefits in one visit',
     description:
-      'I built a browser tool showing one tax-site visit: a refund, selected benefit checks, next steps and referral choices. Answers stay in the browser.',
+      'I built a browser tool showing one tax-site visit: a refund, benefit checks, a one-year total and a take-home plan for the family. Answers stay in the browser.',
   },
   benefitsByImmigrationStatus: {
     title: 'Benefits by immigration status',
@@ -55,6 +55,11 @@ export const META = {
     title: 'Plain language benefits glossary',
     description:
       'Find the plain words for a public benefits term and the rule behind it, or check a notice, screen or text message before it goes out, each linked to its source.',
+  },
+  sourceChanges: {
+    title: 'Source changes',
+    description:
+      'Every change to a source my tools cite, newest first, with the reason. Each tool shows beside each link the day that source was last checked.',
   },
   publications: {
     title: 'Publications',
@@ -113,6 +118,7 @@ export const PORTFOLIO_METADATA = {
     '/tools/benefits-by-immigration-status': withSiteTitle(META.benefitsByImmigrationStatus),
     '/tools/medical-exemption-form-checker': withSiteTitle(META.medicalExemptionFormChecker),
     '/tools/plain-language-public-benefits-glossary': withSiteTitle(META.plainLanguagePublicBenefitsGlossary),
+    '/tools/source-changes': withSiteTitle(META.sourceChanges),
     '/notes/where-ai-touches-a-benefits-case': withSiteTitle(META.whereAiTouchesABenefitsCase),
     '/notes/five-questions-before-an-ai-tool-touches-a-benefits-case': withSiteTitle(META.fiveQuestionsBeforeAnAiTool),
     '/notes/missing-is-not-no': withSiteTitle(META.missingIsNotNo),

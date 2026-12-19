@@ -17,7 +17,7 @@ function endDetail(snapText, expeditedText, coverageText, wicText, mealsText) {
   const snap = amount ? `${amount} a month in SNAP${days ? ` (${days}-day test)` : ''}` : snapText.replace(/\.$/u, '');
   const coverage = coverageText.match(/^(\d+) of (\d+) people/u);
   const health = coverage ? `Medicaid or CHIP for ${coverage[1] === coverage[2] ? coverage[2] : `${coverage[1]} of ${coverage[2]}`} people` : coverageText.replace(/\.$/u, '');
-  const wic = wicText.match(/^(?:.+ is the only person in the home in a WIC group, and may qualify|All (\d+) people in a WIC group may qualify|(\d+) of the \d+ people in a WIC group may qualify)/u);
+  const wic = wicText.match(/^(?:.+ is the only person in the home WIC serves, and may qualify|All (\d+) people WIC serves here may qualify|(\d+) of the \d+ people WIC serves here may qualify)/u);
   const wicCount = wic ? Number(wic[1] ?? wic[2] ?? 1) : 0;
   const wicWords = wic ? `WIC for ${wicCount} ${wicCount === 1 ? 'person' : 'people'}` : wicText.replace(/\.$/u, '');
   const meals = /: Free meals\./u.test(mealsText) ? 'free school meals' : mealsText.replace(/\.$/u, '');

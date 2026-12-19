@@ -163,6 +163,7 @@ test('the frailty check shows the court order that set aside the work-rule test,
   assert.deepEqual(rulingCitation(frailty), {
     label: 'Commonwealth of Massachusetts v. Oz, No. 1:26-cv-12962 (D. Mass. Oct. 29, 2026), Memorandum and Order on Cross-Motions for Summary Judgment, Doc. 147',
     url: 'https://www.govinfo.gov/app/details/USCOURTS-mad-1_26-cv-12962',
+    checkedOn: '2026-12-04',
   });
   assert.equal(rulingCitation(CHECKS.find((check) => check.id === 'signers')), null);
   const offline = offlinePage();

@@ -240,7 +240,9 @@ export default function Tools() {
         <p className="eyebrow">Tools</p>
         <h1>Tools</h1>
         <p className="lede">
-          I build tools that help people use public programs and help staff apply their rules.
+          I build tools that help people use public programs and help staff apply their rules. Each answer links to its
+          source, with the day I last checked it. <Link href="/tools/source-changes" data-testid="link-source-changes">Source
+          changes</Link> lists each change to those sources.
         </p>
       </header>
 
