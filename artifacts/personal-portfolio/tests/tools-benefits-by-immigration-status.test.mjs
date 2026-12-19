@@ -177,3 +177,9 @@ test('work permit code A02 belongs to the lawful temporary resident status only,
     assert.ok(crosswalk.programs.find((program) => program.id === id).sources.some((source) => source.label === '8 U.S.C. 1255a(h)'), `${id} cites 8 U.S.C. 1255a(h)`);
   }
 });
+
+test('only the lawful temporary resident status carries its own checked day, 19 December 2026', () => {
+  const dated = crosswalk.statuses.filter((status) => status.checkedOn).map((status) => [status.id, status.checkedOn]);
+  assert.deepEqual(dated, [['ltr', '2026-12-19']]);
+  assert.equal(crosswalk.asOf, '2026-12-05', 'the other 22 statuses were last read on the table date');
+});
