@@ -2,7 +2,7 @@
 // rules behind it. It is part of the tax return, so it needs no consent to use. It loads on its own with the copied
 // State credit rules, so the rest of the results stays small.
 import { useMemo } from 'react';
-import { money } from '@/components/tool-parts';
+import { money, toWholeDollars } from '@/components/tool-parts';
 import { Tip } from './tax-credits-and-benefits-screening';
 import { inTaxpayerWords } from './tax-credits-and-benefits-screening-household';
 import { RuleList } from './tax-credits-and-benefits-screening-rule-list';
@@ -31,7 +31,7 @@ export function StateEitcRow(props: Props) {
   return (
     <div data-testid="row-state-eitc">
       <dt>{credit.jurisdiction.name} earned income credit{credit.refundable === false ? ', up to' : ''}</dt>
-      <dd>{credit.cents === null ? 'No figure' : money(credit.cents)}</dd>
+      <dd>{credit.cents === null ? 'No figure' : money(toWholeDollars(credit.cents))}</dd>
     </div>
   );
 }
@@ -44,8 +44,8 @@ export function StateEitcDetail(props: Props) {
       {credit.published ? (
         <p data-testid="text-state-eitc">
           {inTaxpayerWords(credit.title ?? '')}: worked from the {money(props.federalEitcCents)} federal Earned Income Tax Credit
-          above. It goes on the {credit.jurisdiction.name} return, so it is not part of the federal refund. The rule rounds to
-          the cent; the State's own form may round to whole dollars.
+          above. It goes on the {credit.jurisdiction.name} return, so it is not part of the federal refund. The rule works it
+          out to the cent, and this page shows it to the nearest dollar.
           {credit.refundable === false
             ? ` It is not refundable: it can lower the ${credit.jurisdiction.name} income tax the family owes, but not below zero, and this screen does not work out that tax. So the family may get less of it, or none.`
             : ''}
