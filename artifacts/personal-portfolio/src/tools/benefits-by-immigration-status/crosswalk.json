@@ -291,7 +291,7 @@
       "id": "hud",
       "name": "Public housing and Section 8",
       "shortName": "Housing",
-      "rule": "Section 214 lists the eligible groups. HUD's final rule takes effect December 14, 2026: every household member is verified, and prorated help for mixed families becomes temporary. Withholding is contested: the statute lists it, but a January 2026 HUD letter does not. VAWA self-petitioners are contested: HUD's 2017 notice counts them, but the 2026 letter does not.",
+      "rule": "Section 214 lists the eligible groups. HUD's final rule was due to take effect December 14, 2026: every household member is verified, and prorated help for mixed families becomes temporary. The National Low Income Housing Coalition reports that a federal judge in Massachusetts halted it on December 11, 2026 while the case continues. Withholding is contested: the statute lists it, but a January 2026 HUD letter does not. VAWA self-petitioners are contested: HUD's 2017 notice counts them, but the 2026 letter does not.",
       "sources": [
         {
           "label": "42 U.S.C. 1436a",
@@ -315,8 +315,12 @@
       "id": "hs",
       "name": "Head Start",
       "shortName": "Head Start",
-      "rule": "No status test. HHS's July 2025 notice was vacated September 21, 2026, and a separate order has blocked it for Head Start since September 11, 2025.",
+      "rule": "No status test. HHS's July 2025 notice was vacated September 21, 2026, and a separate order has blocked it for Head Start since September 11, 2025. On December 11, 2026, HHS proposed a rule to add citizenship and immigration status checks to Head Start. It is proposed only, and comments are due January 11, 2027.",
       "sources": [
+        {
+          "label": "HHS proposed rule, December 11, 2026",
+          "url": "https://www.federalregister.gov/d/2026-25211"
+        },
         {
           "label": "New York v. DOJ",
           "url": "https://www.govinfo.gov/content/pkg/USCOURTS-rid-1_25-cv-00345/pdf/USCOURTS-rid-1_25-cv-00345-1.pdf"
@@ -1097,8 +1101,8 @@
         "N",
         "Y",
         "N",
-        "N",
-        "N",
+        "S",
+        "S",
         "S",
         "S"
       ]

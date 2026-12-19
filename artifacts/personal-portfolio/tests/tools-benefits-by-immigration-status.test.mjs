@@ -183,3 +183,9 @@ test('only the lawful temporary resident status carries its own checked day, 19 
   assert.deepEqual(dated, [['ltr', '2026-12-19']]);
   assert.equal(crosswalk.asOf, '2026-12-05', 'the other 22 statuses were last read on the table date');
 });
+
+test('a person with no lawful status reads the same for unemployment, the Earned Income Credit and the Child Tax Credit, because a C18 work permit can meet each test', () => {
+  const none = crosswalk.statuses.find((status) => status.id === 'none');
+  const answerFor = (id) => none.answers[crosswalk.programs.findIndex((program) => program.id === id)];
+  assert.deepEqual(['ui', 'eitc', 'ctc'].map(answerFor), ['S', 'S', 'S']);
+});
