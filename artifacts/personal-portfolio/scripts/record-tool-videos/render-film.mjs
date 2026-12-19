@@ -45,6 +45,9 @@ export async function renderFilm({ props, footagePath, outPath, workDir = path.j
   const composition = await selectComposition({ ...common(serveUrl, props), id: 'ToolFilm' });
   await renderMedia({
     ...common(serveUrl, props), composition, outputLocation: outPath, codec: 'h264', crf: FINAL_CRF, pixelFormat: 'yuv420p',
+    // PNG frames and a bt709 tag give limited-range yuv420p that every browser decodes alike; the default left a full-range
+    // file that Chromium drew with blown-out light colours (the page background read 255 for 240).
+    colorSpace: 'bt709', imageFormat: 'png',
     x264Preset: 'slow', muted: true,
     onProgress: ({ progress }) => { const step = Math.floor(progress * 10); if (step > (renderFilm.step ?? -1)) { renderFilm.step = step; console.log(`  render ${step * 10}%`); } }, concurrency: Math.max(1, Math.min(4, os.cpus().length)),
   });

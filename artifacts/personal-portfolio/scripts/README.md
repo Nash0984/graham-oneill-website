@@ -89,7 +89,8 @@ one burned-in recording. The other four tool videos still use `recording.mjs` an
    under the caption bar with the camera where the plan puts it, or when the video runs over 150 seconds (180 is the limit).
 3. **Render** (`render-film.mjs`, `film/`). Remotion draws the title card, the footage through the Better Design
    `recording-shot` camera, the captions, the pointer and the end card in the site's colours and typefaces, with plain
-   dissolves between them, and writes H.264 at a constant rate factor of 22. `check-film.mjs` then runs ffmpeg
+   dissolves between them, and writes H.264 at a constant rate factor of 29 from PNG frames tagged limited-range BT.709. `check-film.mjs` then fails the
+   video if it is not `yuv420p`, `tv`, `bt709` (a full-range file shows blown-out light colours in Chromium), and runs ffmpeg
    `freezedetect` and fails the video if any frame stays unchanged for more than 2 seconds outside the two cards.
 
 ```sh

@@ -14,6 +14,19 @@ export function findStills(mp4, cards) {
   return stillsOutsideCards(parseFreezes(result.stderr), cards);
 }
 
+/** Whether ffprobe's pixel format and colour tags describe the plain limited-range BT.709 video every browser decodes the same way. */
+export function isPlainVideo({ pix_fmt: format, color_range: range, color_space: space }) {
+  return format === 'yuv420p' && range === 'tv' && space === 'bt709';
+}
+
+/** Throws unless the finished video is limited-range BT.709 yuv420p; a full-range (yuvj420p) file shows blown-out colours in Chromium. */
+export function assertPlainVideo(mp4) {
+  const result = spawnSync(resolveExecutable('ffprobe'), ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=pix_fmt,color_range,color_space', '-of', 'json', mp4], { encoding: 'utf8' });
+  if (result.status !== 0) throw new Error(`ffprobe failed: ${result.stderr}`);
+  const stream = JSON.parse(result.stdout).streams?.[0] ?? {};
+  if (!isPlainVideo(stream)) throw new Error(`The video is ${stream.pix_fmt}, range ${stream.color_range}, space ${stream.color_space}; it must be yuv420p, tv, bt709.`);
+}
+
 /** Throws with every still found. */
 export function assertNoStills(mp4, cards) {
   const stills = findStills(mp4, cards);
