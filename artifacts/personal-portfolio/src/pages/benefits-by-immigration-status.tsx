@@ -788,7 +788,7 @@ export default function BenefitsByImmigrationStatus() {
     const doc = docById(view.doc) ?? DOCUMENTS[0];
     let message: string | null = null;
     if (problem?.kind === 'empty') message = `Enter the code from the ${doc.name.toLowerCase()}`;
-    if (problem?.kind === 'none') message = `No status on this page uses the code "${problem.code ?? ''}". Check it against the picture.`;
+    if (problem?.kind === 'none') message = `No status on this page uses the code "${problem.code ?? ''}". It may belong to a status this page does not cover. Check it against the picture, or choose a status instead.`;
     step = (
       <>
         {backLink(PAPERS)}
@@ -1406,6 +1406,14 @@ function AllStatuses({
             <span className="status-key-place" aria-hidden="true" /> Changed by {where}
           </li>
         )}
+      </ul>
+      {/* On a narrow screen the table's column headings are hidden, so each program gets a link here. */}
+      <ul className="status-program-links" aria-label="Open one program">
+        {PROGRAMS.map((program) => (
+          <li key={program.id}>
+            <a {...stepLink({ step: 'answers', program: program.id, doc: 'table' })} data-testid={`link-program-${program.id}`}>{program.shortName}</a>
+          </li>
+        ))}
       </ul>
       <div className="status-grid-wrap" tabIndex={0} role="region" aria-labelledby="status-grid-caption">
         <table className="status-grid">
