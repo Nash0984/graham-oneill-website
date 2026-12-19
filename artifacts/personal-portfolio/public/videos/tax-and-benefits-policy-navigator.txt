@@ -1,33 +1,33 @@
 A benefits navigator in Philadelphia meets a parent of two. Which of 40 tax and benefit programs might the family get?
 
-The navigator starts on the Tools page.
+Start on the Tools page.
 
-The policy navigator keeps tax and benefit rules in one place, each with its source.
+Tax and benefit rules, each with its source.
 
-The question is what the family can get.
+What can the family get?
 
-So the navigator checks the household against every program.
+Check the household against every program.
 
-The family lives in Philadelphia, so Philadelphia, Pennsylvania and federal rules all apply.
+In Philadelphia, city, state and federal rules apply.
 
 Explanations written for a caseworker.
 
-One parent and two children in the household roster.
+One parent, two children.
 
-The parent earns $2,300 a month before taxes.
+Wages: $2,300 a month before taxes.
 
-Rent is $1,100 a month, and the family pays for heat.
+Rent is $1,100; the family pays heat.
 
-The family rents, so the homeowner box is cleared.
+The family rents: no homeowner box.
 
-Tax facts go into a benefit check only after the client signs a consent form.
+Tax facts need the client's signed consent.
 
-Then the navigator checks every program at once.
+Then check every program at once.
 
 Estimated recurring monthly support: $3,002.87/mo plus $11,628.76/yr in tax credits and forgiveness.
 
-SNAP, tax and Medicaid rules each group the same household differently.
+SNAP, tax and Medicaid group the household differently.
 
-Each program card shows its calculation and the primary source for every step.
+Each card shows the steps and sources.
 
 $3,002.87/mo plus $11,628.76/yr in tax credits and forgiveness. Every figure links to the rule it came from. The agency makes the final decision.
