@@ -31,7 +31,7 @@ export function BackToTop({ location }: { location: string }) {
   return (
     <div className="wrap back-to-top no-print" hidden={!shown}>
       <a href="#main" onClick={toTop} data-testid="link-back-to-top">
-        <ArrowUp size={16} aria-hidden="true" /> Back to top
+        <ArrowUp size={16} aria-hidden="true" /><span className="back-to-top-words"> Back to top</span>
       </a>
     </div>
   );

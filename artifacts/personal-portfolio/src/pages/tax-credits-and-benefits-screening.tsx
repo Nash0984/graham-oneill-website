@@ -712,7 +712,7 @@ export default function TaxCreditsAndBenefitsScreening() {
     <div className="tool-page screener uswds-tool">
       <ToolBar name={TOOL_NAME} links={[]} />
 
-      <div id="screener" key={screen} className={`screener-screen${question ? ' screener-screen-intake' : ''}${moved ? ' screener-screen-moved' : ''}`}>
+      <div id="screener" key={screen} className={`screener-screen${question ? ' screener-screen-intake' : ' screener-screen-wide'}${moved ? ' screener-screen-moved' : ''}`}>
         {screen === 'start' && (
           <StartScreen
             headingRef={headingRef}
@@ -940,69 +940,72 @@ const OTHER_TOOLS = [
 ];
 
 function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<HTMLHeadingElement | null>; onStart: () => void; onSample: (withConsents: boolean) => void }) {
-  const [withConsents, setWithConsents] = useState(false);
-  const consentsId = useId();
   return (
-    <div className="screener-start">
-      <header className="page-head">
-        <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
-        <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
-        <p className="lede">
-          This tool shows how one free tax-site visit can connect tax preparation with selected benefit checks. It
-          estimates tax credits and a refund, then reuses the same answers to check public benefits. Results show
-          possible next steps and where one program may help with another. That connected approach is called
-          cross-enrollment.
-        </p>
-        <p>
-          Checks can include SNAP food benefits; Medicaid and CHIP health coverage; WIC nutrition support; help with
-          energy bills (LIHEAP); free or reduced-price school meals; Summer EBT; and TANF cash assistance.
-        </p>
-      </header>
-      <h2 className="screener-start-title">What the taxpayer brings</h2>
-      <ul className="usa-list screener-bring">
-        <li>Every Form W-2 from {TAX_YEAR}</li>
-        <li>Social Security cards or ITIN letters for everyone on the return</li>
-        <li>Picture ID</li>
-        <li>The monthly rent, utilities and child care, for the benefits checks</li>
-      </ul>
-      <h2 className="screener-start-title">How one visit connects tax and benefits</h2>
-      <ol className="usa-list screener-bring" data-testid="list-one-visit">
-        <li>The intake follows Form 13614-C (the IRS intake form for free tax sites) and adds a few site questions needed for benefit checks.</li>
-        <li>An IRS-certified volunteer settles filing status and prepares the return in the tax site’s software.</li>
-        <li>The taxpayer chooses which benefit checks may use their tax answers (consent to use). Separately, they choose whether the site may share listed details in a referral to a named agency (consent to disclose). Saying no to either does not affect tax preparation.</li>
-        <li>A second volunteer reviews the answers and forms. Results put the estimated refund and selected benefit checks side by side: what the family may qualify for, what to do next and how one program may help with another.</li>
-      </ol>
-      <p>The tool covers those parts in 6 steps: the household, filing status, income, expenses, consents and quality review.</p>
-      <p className="screener-start-actions">
-        <button type="button" className="usa-button screener-primary" onClick={onStart}>Start the intake</button>
-      </p>
-      <div className="screener-sample">
-        <h2 className="screener-start-title">Or open a filled-in intake</h2>
-        <p>A single parent in Philadelphia County, Pennsylvania, with two children, ages 4 and 7, and $22,200 in wages. The 7-year-old goes to a school that serves school meals.</p>
-        <div className="usa-checkbox screener-check">
-          <input className="usa-checkbox__input" type="checkbox" id={consentsId} checked={withConsents} onChange={(event) => { setWithConsents(event.target.checked); }} data-testid="check-sample-consents" />
-          <label className="usa-checkbox__label" htmlFor={consentsId}>Sign both consents in the filled-in intake too</label>
-          <p className="usa-hint screener-hint">Signed with the PIN {SAMPLE_PIN}. At a real visit the taxpayer types their own.</p>
-        </div>
-        <button type="button" className="usa-button usa-button--outline screener-secondary" onClick={() => { onSample(withConsents); }} data-testid="button-wages-2220000">Open the filled-in intake</button>
-      </div>
-      <section className="screener-others" aria-labelledby="screener-others-title">
-        <h2 id="screener-others-title" className="screener-start-title">How it differs from my other tools</h2>
-        <p>
-          This tool follows one tax-site visit: the intake, tax return, selected benefits checks and next steps, all
-          from one set of answers. It also shows where one program may help with another. My other tools do different jobs:
-        </p>
-        <ul className="usa-list" data-testid="list-screener-others">
-          {OTHER_TOOLS.map((tool) => (
-            <li key={tool.id}><Link href={`/tools#${tool.id}`}>{tool.name}</Link> {tool.does}</li>
-          ))}
+    <div className="screener-start screener-layout">
+      <div className="screener-layout-top">
+        <header className="page-head">
+          <p className="eyebrow"><Link href="/tools" data-testid="link-tool-back">Tools</Link></p>
+          <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
+          <p className="lede">
+            This tool shows how one free tax-site visit can connect tax preparation with selected benefit checks. It
+            estimates tax credits and a refund, then reuses the same answers to check public benefits. Results show
+            possible next steps and where one program may help with another. That connected approach is called
+            cross-enrollment.
+          </p>
+          <p>
+            Checks can include SNAP food benefits; Medicaid and CHIP health coverage; WIC nutrition support; help with
+            energy bills (LIHEAP); free or reduced-price school meals; Summer EBT; and TANF cash assistance.
+          </p>
+        </header>
+        <h2 className="screener-start-title">What the taxpayer brings</h2>
+        <ul className="usa-list screener-bring">
+          <li>Every Form W-2 from {TAX_YEAR}</li>
+          <li>Social Security cards or ITIN letters for everyone on the return</li>
+          <li>Picture ID</li>
+          <li>The monthly rent, utilities and child care, for the benefits checks</li>
         </ul>
-      </section>
-      <p className="screener-private">Your answers stay in this browser tab. The tool loads program rules online but sends no answers. It can prepare a referral with only the details the taxpayer chose to disclose; this website does not send the referral. The taxpayer or tax site gives it to the named agency, which decides eligibility.</p>
-      <p className="screener-byline">
-        Built from the same-visit tax and benefits help I trained staff to give at Campaign for Working Families and the{' '}
-        <Link href="/work#case-tax-and-benefits">Tax and benefits at one table</Link> program I led in Maryland.
-      </p>
+        <h2 className="screener-start-title">How one visit connects tax and benefits</h2>
+        <ol className="usa-list screener-bring" data-testid="list-one-visit">
+          <li>The intake follows Form 13614-C (the IRS intake form for free tax sites) and adds a few site questions needed for benefit checks.</li>
+          <li>An IRS-certified volunteer settles filing status and prepares the return in the tax site’s software.</li>
+          <li>The taxpayer chooses which benefit checks may use their tax answers (consent to use). Separately, they choose whether the site may share listed details in a referral to a named agency (consent to disclose). Saying no to either does not affect tax preparation.</li>
+          <li>A second volunteer reviews the answers and forms. Results put the estimated refund and selected benefit checks side by side: what the family may qualify for, what to do next and how one program may help with another.</li>
+        </ol>
+        <p>The tool covers those parts in 6 steps: the household, filing status, income, expenses, consents and quality review.</p>
+        <p className="screener-start-actions">
+          <button type="button" className="usa-button screener-primary" onClick={onStart}>Start the intake</button>
+        </p>
+      </div>
+      <aside className="screener-layout-aside screener-sample" aria-labelledby="screener-sample-title">
+        <h2 id="screener-sample-title" className="screener-start-title">Or open a filled-in intake</h2>
+        <p>A single parent in Philadelphia County, Pennsylvania, with two children, Maya, 4, and Leo, 7, and $22,200 in wages. Leo goes to a school that serves school meals.</p>
+        <p>
+          <button type="button" className="usa-button usa-button--outline screener-secondary screener-sample-button" onClick={() => { onSample(true); }} data-testid="button-sample-signed">Open it with both consents signed</button>
+        </p>
+        <p className="usa-hint screener-hint">Signed with the PIN {SAMPLE_PIN}, so every benefits check and the referral show. At a real visit the taxpayer chooses each consent and types their own PIN.</p>
+        <p>
+          <button type="button" className="usa-button usa-button--unstyled screener-inline-button" onClick={() => { onSample(false); }} data-testid="button-sample-unsigned">Open it with no consents signed</button>
+        </p>
+      </aside>
+      <div className="screener-layout-bottom">
+        <section className="screener-others" aria-labelledby="screener-others-title">
+          <h2 id="screener-others-title" className="screener-start-title">How it differs from my other tools</h2>
+          <p>
+            This tool follows one tax-site visit: the intake, tax return, selected benefits checks and next steps, all
+            from one set of answers. It also shows where one program may help with another. My other tools do different jobs:
+          </p>
+          <ul className="usa-list" data-testid="list-screener-others">
+            {OTHER_TOOLS.map((tool) => (
+              <li key={tool.id}><Link href={`/tools#${tool.id}`}>{tool.name}</Link> {tool.does}</li>
+            ))}
+          </ul>
+        </section>
+        <p className="screener-private">Your answers stay in this browser tab. The tool loads program rules online but sends no answers. It can prepare a referral with only the details the taxpayer chose to disclose; this website does not send the referral. The taxpayer or tax site gives it to the named agency, which decides eligibility.</p>
+        <p className="screener-byline">
+          Built from the same-visit tax and benefits help I trained staff to give at Campaign for Working Families and the{' '}
+          <Link href="/work#case-tax-and-benefits">Tax and benefits at one table</Link> program I led in Maryland.
+        </p>
+      </div>
     </div>
   );
 }

@@ -1285,7 +1285,7 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     await page.getByRole('heading', { level: 1, name: 'Tax help and benefits in one visit' }).waitFor();
     assert.match(await page.locator('.screener-start').innerText(), /cross-enrollment[\s\S]*consent to use[\s\S]*consent to disclose[\s\S]*does not affect tax preparation/);
     // The sample family without its consents: the return shows, and no benefits check runs.
-    await page.getByTestId('button-wages-2220000').click();
+    await page.getByTestId('button-sample-unsigned').click();
     await page.getByTestId('text-screen-refund').filter({ hasText: '$10,271' }).waitFor();
     assert.match(await heading(), /They could get back about\s*\$10,271/, 'focus moves to the result');
     assert.match(page.url(), /\?step=results$/);
@@ -1295,9 +1295,13 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     assert.match(await row('row-state-eitc'), /^Pennsylvania earned income credit\s*\$731\.60$/);
     // Nothing explanatory is open until the visitor asks for it.
     assert.equal(await page.locator('.screener-results details[open]').count(), 0, 'every tip starts closed');
+    // One note names every check that did not run, with one way back to the consents, and no check heading repeats it.
+    assert.match(await row('text-not-checked'), /^Not checked: the taxpayer did not consent to these uses\./);
     for (const testId of ['text-snap-not-checked', 'text-coverage-not-checked', 'text-wic-not-checked', 'text-liheap-not-checked', 'text-schoolMeals-not-checked', 'text-summerEbt-not-checked', 'text-tanf-not-checked']) {
-      assert.match(await row(testId), /Not checked: the taxpayer did not consent to this use\./);
+      await page.getByTestId(testId).waitFor();
     }
+    assert.equal(await page.getByTestId('benefits-checks').getByRole('button', { name: 'Change the consents' }).count(), 1, 'one way back to the consents');
+    assert.equal(await page.getByTestId('benefits-checks').locator('h3').count(), 0, 'no heading for a check that did not run');
     assert.equal(await page.getByTestId('text-snap-estimate').count(), 0, 'no SNAP figure without a consent to use');
     assert.equal(await row('text-no-referral'), 'No referral: the taxpayer did not consent to disclosure.');
     // The cross-enrollment summary sits under the refund and explains why no benefit checks ran.
@@ -1306,8 +1310,7 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
 
     // The sample family with both consents signed, which the visitor chooses on the start screen.
     await page.getByRole('button', { name: 'Start again' }).click();
-    await page.getByTestId('check-sample-consents').check();
-    await page.getByTestId('button-wages-2220000').click();
+    await page.getByTestId('button-sample-signed').click();
     await page.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
     // Every program from the one visit, side by side, with where SNAP opens school meals, Summer EBT and WIC.
     await page.getByTestId('cross-enrollment').waitFor();
@@ -1322,9 +1325,10 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     assert.match(await row('basis-snap'), /^Rests on the consent to use, signed [A-Z][a-z]+ \d{1,2}, \d{4}, for SNAP screening\.$/);
     await page.getByTestId('medicaid-and-chip').waitFor();
     assert.match(await page.getByTestId('medicaid-and-chip').innerText(), /The taxpayer, age 34: Medicaid likely/, 'the rules\' "filer" reads as the taxpayer');
-    // WIC: only the 4-year-old is in a WIC group, and $1,850 a month is under the $4,212 limit for 3.
+    // WIC: only the 4-year-old is someone WIC serves, and $1,850 a month is under the $4,212 limit for 3. The sample names the children.
     await page.getByTestId('wic').waitFor();
-    assert.match(await row('wic-person-0'), /^Person 1, age 4, a child under 5: WIC likely\./);
+    assert.match(await row('wic-person-0'), /^Maya, age 4, a child under 5: WIC likely\./);
+    assert.match(await row('program-wic'), /May qualify: Maya, age 4/);
     assert.match(await row('basis-wic'), /for WIC screening\.$/);
     await openTip('tip-wic');
     assert.match(await ruleDetail('tip-wic', 'wic.monthly-income-eligibility-guideline-for-family-size'), /version in force from July 1, 2026\.$/);
@@ -1338,12 +1342,12 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     await page.getByTestId('tip-liheap').getByText('$65,359').waitFor();
     // School meals: the 7-year-old's school serves meals, and the SNAP check found the family likely, so free meals by direct certification.
     await page.getByTestId('school-meals').waitFor();
-    assert.match(await row('school-meals-person-1'), /^Person 2, age 7: Free meals\. The family may get SNAP[\s\S]*certifies the child for free meals from SNAP records/);
+    assert.match(await row('school-meals-person-1'), /^Leo, age 7: Free meals\. The family may get SNAP[\s\S]*certifies the child for free meals from SNAP records/);
     await openTip('tip-school-meals');
     assert.match(await ruleDetail('tip-school-meals', 'free-and-reduced-price-meals.eligibility'), /version in force from July 1, 2026\.$/);
     // Summer EBT: the 7-year-old may be eligible for summer 2027; Pennsylvania's agency decides whether it takes part.
     await page.getByTestId('summer-ebt').waitFor();
-    assert.match(await row('summer-ebt-person-1'), /^Person 2, age 7: May be eligible\./);
+    assert.match(await row('summer-ebt-person-1'), /^Leo, age 7: May be eligible\./);
     assert.match(await row('text-summer-ebt-takes-part'), /^Pennsylvania's agency decides whether it takes part in Summer EBT for summer 2027/);
     assert.match(await row('text-summer-ebt-amount'), /In summer 2026[\s\S]*\$120 for the summer/);
     // TANF: $1,850 a month is over Philadelphia County's limits for a family of 3.
@@ -1373,7 +1377,7 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     // A household the volunteer sets, one part of the intake a screen: married filing jointly, three children,
     // $39,000, $1,400 rent with no utilities apart from it (hand-worked in expected-results.json). Blank optional amounts count as $0.
     await page.getByRole('button', { name: 'Start again' }).click();
-    assert.equal(await page.getByTestId('check-sample-consents').isChecked(), false, 'the sample consents start unchecked');
+    assert.equal(await page.getByTestId('button-sample-signed').innerText(), 'Open it with both consents signed', 'the sample offers its consents as a button, not a box that starts checked');
     await page.getByRole('button', { name: 'Start the intake', exact: true }).click();
     assert.equal(await heading(), 'Parts I and II: the taxpayer and the household');
     assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'Parts I and II: the taxpayer and the household', 'the screen title is the page heading');
@@ -1467,7 +1471,9 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     await seeResults();
     await page.getByTestId('text-screen-refund').filter({ hasText: '$11,675' }).waitFor();
     await page.getByTestId('text-snap-estimate').filter({ hasText: '$587' }).waitFor();
-    assert.match(await row('text-coverage-not-checked'), /Not checked: the taxpayer did not consent to this use\./, 'only the chosen use runs');
+    assert.match(await row('text-not-checked'), /^Not checked: the taxpayer did not consent to these uses\./, 'only the chosen use runs');
+    await page.getByTestId('text-coverage-not-checked').waitFor();
+    assert.equal(await page.getByTestId('text-snap-not-checked').count(), 0, 'the chosen use is not listed as not checked');
     assert.equal(await row('text-no-referral'), 'No referral: the taxpayer did not consent to disclosure.');
     await openTip('tip-snap');
     assert.ok(await page.getByTestId('tip-snap').locator('a[href^="https://www.usda.gov/"]').count() > 0, 'the SNAP lines link to the USDA memo');
@@ -1485,7 +1491,7 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     await openTip('tip-refund-benefits');
     assert.ok(await page.getByTestId('tip-refund-benefits').locator('a').count() > 0, 'the refund rule links its source');
     // A check not consented to leads back to the consent form, and a change there returns to the quality review.
-    await page.getByTestId('text-coverage-not-checked').getByRole('button', { name: 'Change the consents' }).click();
+    await page.getByTestId('text-not-checked').getByRole('button', { name: 'Change the consents' }).click();
     assert.equal(await heading(), 'Consents for the benefits checks');
     await page.getByTestId('check-use-medicaidAndChip').check();
     await next();
@@ -1566,8 +1572,7 @@ test('a signed consent stops counting when the answers it covers change, until t
   page.on('pageerror', (error) => errors.push(error.message));
   try {
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
-    await page.getByTestId('check-sample-consents').check();
-    await page.getByTestId('button-wages-2220000').click();
+    await page.getByTestId('button-sample-signed').click();
     await page.getByTestId('referral').waitFor();
     // A pregnancy added after signing is a new fact in the referral, so the consent to disclose stops counting.
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=household&change=1`);
@@ -1597,7 +1602,7 @@ test('a signed consent stops counting when the answers it covers change, until t
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=review`);
     assert.match(await page.locator('.screener-summary').innerText(), /Consent to use\s*The consent to use changed after signing/);
     await page.getByRole('button', { name: 'See the results' }).click();
-    assert.match(await page.getByTestId('text-snap-not-checked').innerText(), /changed after the taxpayer signed/);
+    assert.match(await page.getByTestId('text-not-checked').innerText(), /changed after the taxpayer signed/);
     assert.deepEqual(errors, []);
   } finally {
     await page.close();
@@ -1612,8 +1617,7 @@ test('the SNAP check uses the jurisdiction\'s utility allowance, the medical ded
   const review = async () => { await page.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor(); };
   try {
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
-    await page.getByTestId('check-sample-consents').check();
-    await page.getByTestId('button-wages-2220000').click();
+    await page.getByTestId('button-sample-signed').click();
     await page.getByTestId('text-snap-expedited').waitFor();
     assert.match(await page.getByTestId('text-snap-expedited').innerText(), /No test for SNAP within 7 days passed/);
     // The family moves to California, the parent gets disability benefits and earned $9,000.
@@ -1665,8 +1669,7 @@ async function filledInResults() {
   page.on('pageerror', (error) => errors.push(error.message));
   try {
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
-    await page.getByTestId('check-sample-consents').check();
-    await page.getByTestId('button-wages-2220000').click();
+    await page.getByTestId('button-sample-signed').click();
   } catch (error) {
     await page.close();
     throw error;
@@ -1724,7 +1727,7 @@ test('consents saved before the forms asked for names are not in effect until th
     });
     await page.reload();
     await page.getByTestId('text-snap-not-checked').waitFor();
-    assert.match(await page.getByTestId('text-snap-not-checked').innerText(), /lacks the taxpayer's or the tax site's name/);
+    assert.match(await page.getByTestId('text-not-checked').innerText(), /lacks the taxpayer's or the tax site's name/);
     assert.match(await page.getByTestId('text-no-referral').innerText(), /lacks the taxpayer's or the tax site's name/);
     assert.equal(await page.getByTestId('basis-snap').count(), 0, 'no check rests on an unnamed consent');
     // Typing the names in does not revive the old signature: the taxpayer signs again.
@@ -1733,7 +1736,7 @@ test('consents saved before the forms asked for names are not in effect until th
     await page.getByTestId('input-site-name').fill('Riverside Free Tax Site');
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=results`);
     await page.getByTestId('text-snap-not-checked').waitFor();
-    assert.match(await page.getByTestId('text-snap-not-checked').innerText(), /changed after the taxpayer signed/);
+    assert.match(await page.getByTestId('text-not-checked').innerText(), /changed after the taxpayer signed/);
     // Signing on the consents screen puts the names into what the taxpayer signed for.
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=consents&change=1`);
     await page.getByRole('button', { name: 'Continue' }).click();

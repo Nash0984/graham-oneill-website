@@ -161,7 +161,7 @@ function maybeIneligibleNonCitizens(roster: HouseholdInput | null, memberKeys: s
   const numbers: [string, string, string][] = [
     ['filer', 'The taxpayer', roster.taxpayer.number],
     ...(roster.spouse ? [['spouse', 'The spouse', roster.spouse.number] as [string, string, string]] : []),
-    ...roster.people.map((person, index) => [`person-${index}`, `Person ${index + 1}`, person.number] as [string, string, string]),
+    ...roster.people.map((person, index) => [`person-${index}`, person.label?.replace(/, age \d+$/u, '') || `Person ${index + 1}`, person.number] as [string, string, string]),
   ];
   return numbers.filter(([key, , number]) => memberKeys.includes(key) && MAYBE_INELIGIBLE_NUMBERS.has(number)).map(([, name]) => name);
 }
@@ -238,18 +238,37 @@ function ConsentBasis({ use, signedOn }: { use: UseId; signedOn: string }) {
   return <p className="screener-basis" data-testid={`basis-${use}`}>Rests on the consent to use, signed {longDate(signedOn)}, for {name}.</p>;
 }
 
-/** The line for a check the taxpayer did not consent to, with the way back to the consent form. */
-function NotConsented({ testId, stale, namesMissing, onChangeConsents }: { testId: string; stale: boolean; namesMissing: boolean; onChangeConsents: () => void }) {
-  const staleWords = namesMissing
+/** Each check in the order the results show it, with the test id of its line when it did not run. */
+const CHECK_ORDER: { use: UseId; testId: string }[] = [
+  { use: 'snap', testId: 'text-snap-not-checked' },
+  { use: 'medicaidAndChip', testId: 'text-coverage-not-checked' },
+  { use: 'wic', testId: 'text-wic-not-checked' },
+  { use: 'liheap', testId: 'text-liheap-not-checked' },
+  { use: 'schoolMeals', testId: 'text-schoolMeals-not-checked' },
+  { use: 'summerEbt', testId: 'text-summerEbt-not-checked' },
+  { use: 'tanf', testId: 'text-tanf-not-checked' },
+];
+
+/**
+ * One note for every check the taxpayer did not consent to, named once with one way back to the consent form, so the
+ * worked-out checks below are not broken up by a repeated line and button for each check that did not run.
+ */
+function NotConsented({ uses, stale, namesMissing, onChangeConsents }: { uses: UseId[]; stale: boolean; namesMissing: boolean; onChangeConsents: () => void }) {
+  if (uses.length === 0) return null;
+  const reason = stale && namesMissing
     ? 'Not checked: the signed form lacks the taxpayer\'s or the tax site\'s name, so the volunteer types them and the taxpayer signs again.'
-    : 'Not checked: the consent to use changed after the taxpayer signed, so the taxpayer signs again.';
+    : stale ? 'Not checked: the consent to use changed after the taxpayer signed, so the taxpayer signs again.'
+      : uses.length === 1 ? 'Not checked: the taxpayer did not consent to this use.' : 'Not checked: the taxpayer did not consent to these uses.';
   return (
-    <p data-testid={testId}>
-      <span className="screener-strong">
-        {stale ? staleWords : 'Not checked: the taxpayer did not consent to this use.'}
-      </span>{' '}
-      <button type="button" className="usa-button usa-button--unstyled screener-inline-button" onClick={onChangeConsents}>Change the consents</button>
-    </p>
+    <div className="screener-not-checked" data-testid="text-not-checked">
+      <p><span className="screener-strong">{reason}</span></p>
+      <ul className="usa-list">
+        {CHECK_ORDER.filter((entry) => uses.includes(entry.use)).map((entry) => (
+          <li key={entry.use} data-testid={entry.testId}>{USES.find((use) => use.id === entry.use)?.name}</li>
+        ))}
+      </ul>
+      <p><button type="button" className="usa-button usa-button--unstyled screener-inline-button" onClick={onChangeConsents}>Change the consents</button></p>
+    </div>
   );
 }
 
@@ -331,7 +350,8 @@ export default function Results({ household: input, who, roster, jurisdiction, c
   }, []);
 
   return (
-    <div className="screener-results">
+    <div className="screener-results screener-layout">
+      <div className="screener-layout-main">
       <section aria-labelledby="screener-result">
         <h1 id="screener-result" className="screener-answer" ref={headingRef} tabIndex={-1}>
           {owes ? 'They may owe about' : 'They could get back about'}{' '}
@@ -434,12 +454,16 @@ export default function Results({ household: input, who, roster, jurisdiction, c
       </section>
 
       <section aria-labelledby="benefits-checks" data-testid="benefits-checks">
-        <h2 id="benefits-checks">Benefits checks</h2>
+        <h2 id="benefits-checks">How each check is worked out</h2>
         <p>Each check uses the intake answers only if the taxpayer signed a consent to use for it. The tool loads program rules online, but sends no taxpayer answers.</p>
+        <NotConsented
+          uses={CHECK_ORDER.map((entry) => entry.use).filter((use) => !consentToUse?.uses[use])}
+          stale={staleConsents.use} namesMissing={staleConsents.namesMissing} onChangeConsents={onChangeConsents}
+        />
 
-        <h3 className="screener-check-title">SNAP screening</h3>
-        {consentToUse?.uses.snap ? (
+        {consentToUse?.uses.snap && (
           <div className="screener-snap-answer">
+            <h3 className="screener-check-title">SNAP screening</h3>
             <ConsentBasis use="snap" signedOn={consentToUse.signedOn} />
             {snapCantTell ? (
               <>
@@ -513,13 +537,11 @@ export default function Results({ household: input, who, roster, jurisdiction, c
               </p>
             </Tip>
           </div>
-        ) : (
-          <NotConsented testId="text-snap-not-checked" stale={staleConsents.use} namesMissing={staleConsents.namesMissing} onChangeConsents={onChangeConsents} />
         )}
 
-        <h3 className="screener-check-title">Medicaid and CHIP screening</h3>
-        {consentToUse?.uses.medicaidAndChip ? (
+        {consentToUse?.uses.medicaidAndChip && (
           <div className="screener-snap-answer">
+            <h3 className="screener-check-title">Medicaid and CHIP screening</h3>
             <ConsentBasis use="medicaidAndChip" signedOn={consentToUse.signedOn} />
             {roster && who && jurisdiction ? (
               <Suspense fallback={<p className="screener-loading" role="status">Checking Medicaid and CHIP...</p>}>
@@ -529,14 +551,12 @@ export default function Results({ household: input, who, roster, jurisdiction, c
               <p data-testid="text-coverage-skipped">{NEEDS_PLACE}</p>
             )}
           </div>
-        ) : (
-          <NotConsented testId="text-coverage-not-checked" stale={staleConsents.use} namesMissing={staleConsents.namesMissing} onChangeConsents={onChangeConsents} />
         )}
 
-        {(['wic', 'liheap'] as const).map((check) => (
+        {(['wic', 'liheap'] as const).filter((check) => consentToUse?.uses[check]).map((check) => (
           <div key={check}>
             <h3 className="screener-check-title">{check === 'wic' ? 'WIC screening' : 'LIHEAP screening'}</h3>
-            {consentToUse?.uses[check] ? (
+            {consentToUse && (
               <div className="screener-snap-answer">
                 <ConsentBasis use={check} signedOn={consentToUse.signedOn} />
                 {roster && who && jurisdiction ? (
@@ -550,16 +570,14 @@ export default function Results({ household: input, who, roster, jurisdiction, c
                   <p data-testid={`text-${check}-skipped`}>{NEEDS_PLACE}</p>
                 )}
               </div>
-            ) : (
-              <NotConsented testId={`text-${check}-not-checked`} stale={staleConsents.use} namesMissing={staleConsents.namesMissing} onChangeConsents={onChangeConsents} />
             )}
           </div>
         ))}
 
-        {LATER_CHECKS.map(({ check, title, loading }) => (
+        {LATER_CHECKS.filter(({ check }) => consentToUse?.uses[check]).map(({ check, title, loading }) => (
           <div key={check}>
             <h3 className="screener-check-title">{title}</h3>
-            {consentToUse?.uses[check] ? (
+            {consentToUse && (
               <div className="screener-snap-answer">
                 <ConsentBasis use={check} signedOn={consentToUse.signedOn} />
                 {roster && who && jurisdiction ? (
@@ -573,8 +591,6 @@ export default function Results({ household: input, who, roster, jurisdiction, c
                   <p data-testid={`text-${check}-skipped`}>{NEEDS_PLACE}</p>
                 )}
               </div>
-            ) : (
-              <NotConsented testId={`text-${check}-not-checked`} stale={staleConsents.use} namesMissing={staleConsents.namesMissing} onChangeConsents={onChangeConsents} />
             )}
           </div>
         ))}
@@ -604,6 +620,35 @@ export default function Results({ household: input, who, roster, jurisdiction, c
         <li className="usa-button-group__item"><button type="button" className="usa-button usa-button--outline screener-secondary" onClick={() => { window.print(); }}>Print</button></li>
         <li className="usa-button-group__item"><button type="button" className="usa-button usa-button--outline screener-secondary" onClick={onStartAgain}>Start again</button></li>
       </ul>
+      </div>
+      <OnThisPage sections={[
+        { id: 'screener-result', label: 'Refund' },
+        { id: 'every-program', label: 'Benefits checks from one visit' },
+        ...(who ? [{ id: 'screener-who-title', label: 'Who counts for each credit' }] : []),
+        { id: 'next-steps', label: 'Next at this site' },
+        { id: 'benefits-checks', label: 'How each check is worked out' },
+        { id: 'referral', label: 'Referral' },
+      ]}
+      />
     </div>
+  );
+}
+
+/**
+ * The sections of the results, beside them on wide screens: the USWDS in-page navigation for a long page, so a
+ * volunteer can jump to the refund, the benefits summary, the worked checks or the referral. Phones get the page alone.
+ */
+function OnThisPage({ sections }: { sections: { id: string; label: string }[] }) {
+  return (
+    <aside className="screener-layout-aside screener-on-this-page no-print" data-testid="results-on-this-page">
+      <nav aria-labelledby="screener-on-this-page-title">
+        <h2 id="screener-on-this-page-title" className="screener-aside-title">On this page</h2>
+        <ul className="usa-list usa-list--unstyled">
+          {sections.map((section) => (
+            <li key={section.id}><a className="usa-link" href={`#${section.id}`}>{section.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
   );
 }

@@ -57,8 +57,7 @@ try {
     }
     await page.goto(`${base}/tools/tax-credits-and-benefits-screening`);
     // The sample family with both consents signed: the return, then the SNAP check the consent to use allows.
-    await page.getByTestId('check-sample-consents').check();
-    await page.getByTestId('button-wages-2220000').click();
+    await page.getByTestId('button-sample-signed').click();
     assert.equal(await page.getByTestId('text-screen-refund').innerText(), '$10,271');
     assert.equal(await page.getByTestId('text-snap-estimate').innerText(), '$539');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Screening overflow ${width}`);
