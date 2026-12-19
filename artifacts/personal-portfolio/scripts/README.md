@@ -107,3 +107,18 @@ sources are in `film/src`; `film/src/components/bd-video` and `film/src/lib/bd-v
 (`recording-shot` has two marked local changes: a per-move easing and a layer for the pointer). The film needs
 `remotion`, `@remotion/bundler` and `@remotion/renderer`, all pinned to 4.0.513. Remotion's licence is free for an
 individual or a company of up to three people; the owner decides whether it fits before the videos are used for paid work.
+
+## Video checks are not merge gates
+
+Owner decision, 2026-12-19: no video check blocks a merge or a build. The checks that read the videos (length against the
+data file, caption and poster files, the recorder's planning rules, and the browser tests that play each walkthrough and
+check its poster, captions and player controls) are in `tests/*.check.mjs`, which `pnpm test` does not run. Run them by
+hand after a re-record:
+
+```sh
+pnpm --filter @workspace/personal-portfolio run videos:check
+```
+
+The recorder still stops its own run on a narration problem, a still over 2 seconds or a video that is not
+limited-range BT.709; those stop a recording, not a merge. `scripts/record-tool-videos/**` is excluded from SonarCloud
+code analysis in `.sonarcloud.properties`.
