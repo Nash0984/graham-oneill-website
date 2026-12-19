@@ -58,6 +58,16 @@ function unchecked(id, outcome, answer, nextStep) {
 }
 
 /**
+ * The people a result names, by name when it is one or two people from Part II, such as "Maya, age 4", or else the
+ * counted words. The taxpayer and spouse keep the counted words, since their labels read "The filer".
+ */
+const namedOr = (people, counted) => (people.length > 0 && people.length <= 2 && people.every((person) => person.label && person.key?.startsWith('person-'))
+  ? people.map((person) => person.label).join(' and ')
+  : counted);
+/** Who may get WIC, by name when it is one or two people. */
+const wicAnswer = (likely, served) => namedOr(likely, `${likely.length} of the ${served} ${served === 1 ? 'person' : 'people'} WIC serves`);
+
+/**
  * Every program the visit checks, with its outcome: 'likely', 'not_likely', 'cant_tell', 'not_consented',
  * 'needs_place' or 'not_held' (a program the screen holds no rules for in that jurisdiction). A check runs only on a consent to use that names it, exactly as the results screen's checks do.
  *
@@ -71,16 +81,6 @@ function unchecked(id, outcome, answer, nextStep) {
  *   referralAgency: string | null,
  * }} visit
  */
-/**
- * The people a result names, by name when it is one or two people from Part II, such as "Maya, age 4", or else the
- * counted words. The taxpayer and spouse keep the counted words, since their labels read "The filer".
- */
-const namedOr = (people, counted) => (people.length > 0 && people.length <= 2 && people.every((person) => person.label && person.key?.startsWith('person-'))
-  ? people.map((person) => person.label).join(' and ')
-  : counted);
-/** Who may get WIC, by name when it is one or two people. */
-const wicAnswer = (likely, served) => namedOr(likely, `${likely.length} of the ${served} ${served === 1 ? 'person' : 'people'} WIC serves`);
-
 export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, referralAgency }) {
   const consented = (id) => uses?.[id] === true;
   const placed = input !== null && who !== null && jurisdiction !== '';
