@@ -7,6 +7,7 @@ import {
   checkReadingTime, checkSubjectsInView, clearOfCaption, DISSOLVE, filmTimeline, frameBox, MAX_ZOOM, parseFreezes, planCamera, planFilm, REST,
   stillsOutsideCards, toShotCamera,
 } from '../scripts/record-tool-videos/plan-film.mjs';
+import { isPlainVideo } from '../scripts/record-tool-videos/check-film.mjs';
 import { CAPTION_ZONE, readingSeconds } from '../scripts/record-tool-videos/recorder.mjs';
 import { video as screening } from '../scripts/record-tool-videos/tax-credits-and-benefits-screening.mjs';
 
@@ -145,4 +146,11 @@ test('the screener video starts on the Tools page and its cards follow the writi
   const source = screening.run.toString();
   assert.match(source, /r\.begin\('\/tools'/u, 'a real visitor starts on the Tools page, not an owner page');
   assert.doesNotMatch(source, /Maryland|walk a site visit/iu);
+});
+
+test('only limited-range BT.709 yuv420p counts as a plain video', () => {
+  assert.equal(isPlainVideo({ pix_fmt: 'yuv420p', color_range: 'tv', color_space: 'bt709' }), true);
+  // A full-range file (yuvj420p) drew blown-out light colours in Chromium.
+  assert.equal(isPlainVideo({ pix_fmt: 'yuvj420p', color_range: 'pc', color_space: 'bt709' }), false);
+  assert.equal(isPlainVideo({ pix_fmt: 'yuv420p', color_range: 'tv' }), false);
 });

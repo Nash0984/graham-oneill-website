@@ -20,7 +20,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveExecutable } from '../../../../scripts/resolve-executable.mjs';
-import { assertNoStills } from './check-film.mjs';
+import { assertNoStills, assertPlainVideo } from './check-film.mjs';
 import { planFilm } from './plan-film.mjs';
 import { renderFilm, renderStills } from './render-film.mjs';
 import { startFilm } from './recorder.mjs';
@@ -85,6 +85,7 @@ async function recordFilm(video, { reuse, stills }) {
   const rendered = path.join(work, 'film.mp4');
   await renderFilm({ props, footagePath: footage, outPath: rendered, workDir: work });
   assertNoStills(rendered, plan.cards);
+  assertPlainVideo(rendered);
   mkdirSync(outDir, { recursive: true });
   const mp4 = path.join(outDir, `${video.name}.mp4`);
   const run = (args) => {
