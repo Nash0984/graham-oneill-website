@@ -479,6 +479,7 @@ p, li { max-width: var(--measure); }
 /* A source link is its own tap target, at least 24 by 24 CSS pixels (WCAG 2.2, 2.5.8). */
 .screen-cite a, .tool-facts dd a { display: inline-block; min-height: 24px; line-height: 24px; }
 .screen-cite a { font-weight: 700; }
+.source-record { color: var(--muted); }
 .screen-rule-details { margin: .25rem 0 1rem; font-size: var(--text-sm); color: var(--muted); }
 .screen-rule-details > summary { cursor: pointer; color: var(--link); text-decoration: underline; text-underline-offset: .15em; min-height: 24px; }
 .screen-rule-details ul { margin: .5rem 0 0; padding-left: 1.25rem; }

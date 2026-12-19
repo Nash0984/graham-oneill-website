@@ -6,7 +6,7 @@
 import RULES from './federal-tax-rules-2026.json' with { type: 'json' };
 
 const SOURCE = RULES.sources;
-const cite = (source, detail) => ({ label: source.label, url: source.url, detail });
+const cite = (source, detail) => ({ label: source.label, url: source.url, detail, checkedOn: RULES.checkedOn });
 
 /** How a person is related, as the qualifying child test words it (26 U.S.C. 152(c)(2)). */
 export const RELATIONSHIPS = [

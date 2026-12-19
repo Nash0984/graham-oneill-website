@@ -1,5 +1,6 @@
 {
   "$comment": "Federal figures for a tax year 2026 return, filed in 2027. Money in cents. Each figure names the primary source it was read from on 2026-11-29; sources lists the link for each. Rates in basis points (765 is 7.65%).",
+  "checkedOn": "2026-11-29",
   "taxYear": 2026,
   "sources": {
     "revProc": { "label": "Rev. Proc. 2025-32", "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" },

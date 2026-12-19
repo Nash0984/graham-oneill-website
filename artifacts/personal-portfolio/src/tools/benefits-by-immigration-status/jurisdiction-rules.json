@@ -119,7 +119,8 @@
             },
             {
               "label": "DHCS Immigration Status Categories, July 2025 (columns: satisfactory status, freeze applies, dental removal, premium)",
-              "url": "https://www.dhcs.ca.gov/Budget/Documents/Final-Budget-Act-25-26/Immigration-Categories.pdf",
+              "url": "https://web.archive.org/web/20251007215400/https://www.dhcs.ca.gov/Budget/Documents/Final-Budget-Act-25-26/Immigration-Categories.pdf",
+              "archivedCopy": true,
               "quote": "Deferred Action for Childhood Arrivals (DACA) Recipients No No Yes Yes",
               "read": "2026-11-30"
             },

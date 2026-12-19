@@ -56,6 +56,11 @@ export const META = {
     description:
       'Find the plain words for a public benefits term and the rule behind it, or check a notice, screen or text message before it goes out, each linked to its source.',
   },
+  sourceChanges: {
+    title: 'Source changes',
+    description:
+      'Every change to a source my tools cite, newest first, with the reason. Each tool shows beside each link the day that source was last checked.',
+  },
   publications: {
     title: 'Publications',
     description:
@@ -113,6 +118,7 @@ export const PORTFOLIO_METADATA = {
     '/tools/benefits-by-immigration-status': withSiteTitle(META.benefitsByImmigrationStatus),
     '/tools/medical-exemption-form-checker': withSiteTitle(META.medicalExemptionFormChecker),
     '/tools/plain-language-public-benefits-glossary': withSiteTitle(META.plainLanguagePublicBenefitsGlossary),
+    '/tools/source-changes': withSiteTitle(META.sourceChanges),
     '/notes/where-ai-touches-a-benefits-case': withSiteTitle(META.whereAiTouchesABenefitsCase),
     '/notes/five-questions-before-an-ai-tool-touches-a-benefits-case': withSiteTitle(META.fiveQuestionsBeforeAnAiTool),
     '/notes/missing-is-not-no': withSiteTitle(META.missingIsNotNo),

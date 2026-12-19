@@ -40,7 +40,7 @@ export interface Household {
 }
 export type UtilityKind = 'heating-and-cooling' | 'limited' | 'electricity' | 'gas-and-fuel' | 'water' | 'sewage' | 'trash' | 'telephone' | 'none';
 export type NewYorkArea = 'new-york-city' | 'nassau-or-suffolk' | 'rest-of-state';
-export interface Source { label: string; url: string; detail: string | null }
+export interface Source { label: string; url: string; detail: string | null; checkedOn?: string | null }
 /** versionFrom: the latest start day among the line's rule and the rules it reads, so a line shows when its figures took effect. */
 export interface LineRule { id: string; title: string; versionFrom: string }
 export interface Line { label: string; cents: number; sources: Source[]; entered?: boolean; rule?: LineRule }

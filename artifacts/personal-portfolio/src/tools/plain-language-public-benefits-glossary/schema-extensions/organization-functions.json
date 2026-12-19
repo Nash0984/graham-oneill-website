@@ -2302,9 +2302,9 @@
       "usc_title": null,
       "usc_section": null,
       "citation_label": "Alaska Division of Public Assistance (DPA)",
-      "authority_url": "https://dhss.alaska.gov/dpa/",
+      "authority_url": "https://health.alaska.gov/en/division-of-public-assistance/",
       "staff_qc_operational_note": "Agency: Alaska Division of Public Assistance. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-19"
     },
     {
       "binding_id": "bind-org-system-ak-federal",
@@ -2472,9 +2472,9 @@
       "usc_title": null,
       "usc_section": null,
       "citation_label": "Florida Department of Children and Families (DCF)",
-      "authority_url": "https://www.myflorida.com/accessflorida",
+      "authority_url": "https://www.myflfamilies.com/services/public-assistance",
       "staff_qc_operational_note": "Automated Community Connection to Economic Self Sufficiency (FL DCF). Agency: Florida Department of Children and Families. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-12"
     },
     {
       "binding_id": "bind-org-system-fl-federal",
@@ -2574,9 +2574,9 @@
       "usc_title": null,
       "usc_section": null,
       "citation_label": "Illinois Department of Human Services (DHS)",
-      "authority_url": "https://www.dhs.illinois.gov",
+      "authority_url": "https://www.dhs.state.il.us/",
       "staff_qc_operational_note": "Application for Benefits Eligibility (Illinois DHS). Agency: Illinois Department of Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-19"
     },
     {
       "binding_id": "bind-org-system-il-federal",
@@ -3050,9 +3050,9 @@
       "usc_title": null,
       "usc_section": null,
       "citation_label": "Division of Welfare and Supportive Services (DWSS)",
-      "authority_url": "https://dwss.nv.gov",
+      "authority_url": "https://www.dss.nv.gov/",
       "staff_qc_operational_note": "Nevada Operations Modernization Automation for Data Systems (DWSS). Agency: Division of Welfare and Supportive Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-19"
     },
     {
       "binding_id": "bind-org-system-nv-federal",
@@ -3117,10 +3117,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Human Services Department (HSD)",
-      "authority_url": "https://www.hsd.state.nm.us",
-      "staff_qc_operational_note": "Automated System Program and Eligibility Network. Agency: Human Services Department. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Health Care Authority (HCA), formerly the Human Services Department",
+      "authority_url": "https://www.hca.nm.gov/",
+      "staff_qc_operational_note": "Automated System Program and Eligibility Network. Agency: Health Care Authority, which the Human Services Department became on July 1, 2024 (New Mexico Register, Vol. XXXV, Issue 9). Check the agency site before relying on the system name for a notice.",
+      "last_verified_date": "2026-12-19"
     },
     {
       "binding_id": "bind-org-system-nm-federal",

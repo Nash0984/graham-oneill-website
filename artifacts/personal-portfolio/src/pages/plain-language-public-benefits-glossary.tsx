@@ -25,6 +25,7 @@ import {
   type Finding,
   type Report,
   type Term,
+  withSourceRecord,
 } from '@/tools/plain-language-public-benefits-glossary/glossary.ts';
 import { TEXT_SOURCES } from '@/tools/plain-language-public-benefits-glossary/text-message-sources.ts';
 import { ALERT_KIND, SelectField, Sources, plural, useCalmAnnouncement, type Language } from './plain-language-public-benefits-glossary-parts';
@@ -440,7 +441,7 @@ function Checker({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
               {report.findings.length > 0 && (
                 <ol className="glossary-findings" data-testid="list-check-findings">
                   {report.findings.map((finding, index) => {
-                    const citations = finding.citations ?? (finding.url ? [{ label: finding.citation ?? 'Source', url: finding.url }] : []);
+                    const citations = (finding.citations ?? (finding.url ? [{ label: finding.citation ?? 'Source', url: finding.url }] : [])).map(withSourceRecord);
                     return (
                       <li key={`${finding.matched}-${index}`} className={`is-${finding.severity}`}>
                         <p className="glossary-finding-head">
