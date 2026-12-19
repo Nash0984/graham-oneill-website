@@ -66,15 +66,15 @@ export function YearTotal(props: SummaryProps & { refundCents: number; federalEi
   const others = summary.rows.filter((row) => row.outcome === 'likely' && row.id !== 'snap');
   return (
     <section aria-labelledby="year-total" className="screener-year-total" data-testid="year-total">
-      <h2 id="year-total">In the year after this visit</h2>
-      <p className="screener-year-figure">
-        About <span className="screener-answer-figure" data-testid="text-year-total">{money(Math.round(totalCents / 100) * 100)}</span>
-      </p>
+      <h2 id="year-total" className="screener-answer">
+        In the year after this visit, about{' '}
+        <span className="screener-answer-figure" data-testid="text-year-total">{money(Math.round(totalCents / 100) * 100)}</span>
+      </h2>
       <dl className="screener-rows">
         {lines.map((line) => <div key={line.id} data-testid={`year-row-${line.id}`}><dt>{line.label}</dt><dd>{money(line.cents)}</dd></div>)}
       </dl>
       {others.length > 0 && (
-        <p data-testid="text-year-others">
+        <p className="screener-year-others" data-testid="text-year-others">
           Also may qualify, not counted in dollars: {others.map((row) => `${row.program} (${row.answer})`).join('; ')}.
         </p>
       )}
@@ -87,7 +87,7 @@ export function YearTotal(props: SummaryProps & { refundCents: number; federalEi
 }
 
 /** What each program asks the family to bring, from the federal rule where one names the documents. */
-const BRING: Record<CrossEnrollmentId, { words: string; source?: { label: string; url: string; detail: string } }> = {
+const BRING: Record<CrossEnrollmentId, { words: string; ask?: boolean; source?: { label: string; url: string; detail: string } }> = {
   snap: {
     words: 'Photo ID, the Social Security cards, the W-2 or recent pay stubs, and a lease or rent receipt. The SNAP agency must check identity, income, Social Security numbers, where the family lives and who lives in the home.',
     source: { label: '7 CFR 273.2(f)(1)', url: 'https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-B/section-273.2#p-273.2(f)(1)', detail: 'mandatory verification' },
@@ -100,10 +100,10 @@ const BRING: Record<CrossEnrollmentId, { words: string; source?: { label: string
     words: 'Proof of identity and of where the family lives, and proof of income. Proof that the family gets SNAP or Medicaid meets the income test.',
     source: { label: '7 CFR 246.7(c)(2), (d)(2)', url: 'https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-246/subpart-C/section-246.7', detail: 'residency, identity and income documents' },
   },
-  liheap: { words: 'Each LIHEAP agency sets its own list, so the family asks the agency where they live.' },
-  schoolMeals: { words: 'The school district can say what it needs.' },
-  summerEbt: { words: 'The Summer EBT agency can say what it needs.' },
-  tanf: { words: 'The TANF agency lists what to bring.' },
+  liheap: { words: 'Each LIHEAP agency sets its own list, so the family asks the agency what to bring.', ask: true },
+  schoolMeals: { words: 'The family asks the school district what to bring.', ask: true },
+  summerEbt: { words: 'The family asks the Summer EBT agency what to bring.', ask: true },
+  tanf: { words: 'The family asks the TANF agency what to bring.', ask: true },
 };
 
 /** Prints the family's plan on its own: the page hides everything else while this class is on the page. */
@@ -124,7 +124,7 @@ export function FamilyPlan(props: SummaryProps) {
   const summary = useSummary(props);
   const printPlan = usePrintPlanOnly();
   const steps = summary.rows.filter((row) => row.outcome === 'likely' || row.outcome === 'cant_tell');
-  const nothingToBring = (row: CrossEnrollmentRow) => row.nextStep.startsWith('No application');
+  const nothingToBring = (row: CrossEnrollmentRow) => row.nextStep.includes('No application');
   return (
     <section aria-labelledby="family-plan" className="screener-family-plan" data-testid="family-plan">
       <h2 id="family-plan">The family's plan to take home</h2>
@@ -137,15 +137,15 @@ export function FamilyPlan(props: SummaryProps) {
             {steps.map((row) => (
               <li key={row.id} data-testid={`plan-${row.id}`}>
                 <span className="screener-strong">{row.program}.</span> {row.nextStep}{' '}
-                {nothingToBring(row) ? 'Nothing to bring.' : (
-                  <>Bring: {BRING[row.id].words}{BRING[row.id].source && <> (<SourceLink source={BRING[row.id].source!} />)</>}</>
+                {nothingToBring(row) ? 'Nothing to bring for that.' : (
+                  <>{BRING[row.id].ask ? '' : 'Bring: '}{BRING[row.id].words}{BRING[row.id].source && <> (<SourceLink source={BRING[row.id].source!} />)</>}</>
                 )}
               </li>
             ))}
           </ol>
         </>
       )}
-      <p className="screener-plan-refund">The refund: the tax site files the return, and the IRS sends the refund.</p>
+      <p className="screener-plan-refund">The refund: the tax site files the return, and the IRS sends it.</p>
       <p className="no-print">
         <button type="button" className="usa-button usa-button--outline screener-secondary" onClick={printPlan} data-testid="button-print-plan">Print the family's plan</button>
       </p>

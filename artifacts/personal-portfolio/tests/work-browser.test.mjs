@@ -1331,7 +1331,8 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     assert.match(await row('text-year-others'), /Medicaid and CHIP health coverage \(all 3 people\)[\s\S]*WIC nutrition help \(Maya, age 4\)/);
     // The family's plan names each program to follow up, what to bring and where no application is needed.
     assert.match(await row('plan-snap'), /^SNAP food benefits\. Referral ready[\s\S]*Bring: Photo ID[\s\S]*7 CFR 273\.2\(f\)\(1\)/);
-    assert.match(await row('plan-schoolMeals'), /No application once the family gets SNAP[\s\S]*Nothing to bring\.$/);
+    assert.match(await row('plan-schoolMeals'), /No application once the family gets SNAP[\s\S]*Nothing to bring for that\.$/);
+    assert.match(await row('plan-liheap'), /asks the agency what to bring\.$/);
     assert.equal(await page.getByTestId('plan-tanf').count(), 0, 'a program not likely is not in the plan');
     await page.getByTestId('button-print-plan').waitFor();
     // How the results were checked: both cross-checks agree, the consent rule, and nothing sent.
