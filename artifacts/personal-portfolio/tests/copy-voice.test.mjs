@@ -230,7 +230,9 @@ test('Tools lists partner change reporting at its public address and names no JA
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
   // Dec 12, 2026: tool addresses are build settings (src/data/tool-links.ts), not constants in the page.
   const links = readFileSync(new URL('../src/data/tool-links.ts', import.meta.url), 'utf8');
-  assert.match(links, /partnerReporting: 'https:\/\/cpvp\.appliedpolicysystems\.com',/);
+  // Dec 19, 2026: cpvp.appliedpolicysystems.com has no DNS record; the tool answers at verify.appliedpolicysystems.com.
+  assert.match(links, /partnerReporting: 'https:\/\/verify\.appliedpolicysystems\.com',/);
+  assert.doesNotMatch(links, /cpvp\./);
   assert.match(tools, /linkId: 'partnerReporting',/);
   assert.match(tools, /name: 'Partner change reporting',/);
   assert.match(tools, /testId: 'link-tool-partner-change-reporting-run'/);

@@ -18,7 +18,7 @@ export const TOOL_LINK_SETTINGS: Record<ToolLinkId, string> = {
 export const DEFAULT_TOOL_LINKS: ToolLinks = {
   policyNavigator: 'https://tax-benefits-policy-system-production-7d3854b0.up.railway.app',
   qcPlatform: 'https://qc.appliedpolicysystems.com',
-  partnerReporting: 'https://cpvp.appliedpolicysystems.com',
+  partnerReporting: 'https://verify.appliedpolicysystems.com',
 };
 
 /** A setting is an https address with no sign-in details in it, or "off" or empty to turn the link off. */
