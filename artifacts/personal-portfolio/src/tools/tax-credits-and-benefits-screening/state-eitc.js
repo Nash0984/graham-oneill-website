@@ -17,6 +17,17 @@ const STATE_EITC_DAY = `${SAMPLE_FAMILY.taxYear}-12-31`;
 /** Oregon's larger credit for a dependent under 3 at the end of the year (ORS 315.266(1)(b)). */
 const YOUNG_DEPENDENT_UNDER_AGE = 3;
 
+/**
+ * Whether the rule's own statement says the credit is refundable: each State rule says "It is refundable" or "It is not
+ * refundable". null when it says neither. A credit that is not refundable cannot go below the State tax owed, which the
+ * rules do not compute, so the screen shows its figure as an upper bound.
+ */
+export function refundableFrom(statement) {
+  if (/\bIt is not refundable\b/u.test(statement)) return false;
+  if (/\bIt is refundable\b/u.test(statement)) return true;
+  return null;
+}
+
 const explain = (id) => withPlainCitations(BOOK.explain(id, STATE_EITC_DAY));
 /** A rule that reads every jurisdiction's own rule, shown without the 26 statutes those rules cite. */
 const general = (id) => ({ ...explain(id), sources: [] });
@@ -37,11 +48,12 @@ export function stateEitc(jurisdictionCode, federalEitcCents, eitcChildren, depe
   const facts = { jurisdiction_code: code, federal_eitc: federalEitcCents, eitc_qualifying_children: eitcChildren, has_dependent_under_age_3: dependentUnderThree };
   const published = BOOK.value('state-eitc.published', facts, STATE_EITC_DAY) === true;
   if (!published) {
-    return { jurisdiction, published, cents: null, title: null, rules: [general('state-eitc.published')] };
+    return { jurisdiction, published, cents: null, title: null, refundable: null, rules: [general('state-eitc.published')] };
   }
   const own = explain(`state-eitc.credit.${code.toLowerCase()}`);
   return {
     jurisdiction, published, cents: BOOK.value('state-eitc.credit-amount', facts, STATE_EITC_DAY), title: own.title,
+    refundable: refundableFrom(own.statement ?? ''),
     rules: [general('state-eitc.published'), general('state-eitc.credit-amount'), own],
   };
 }

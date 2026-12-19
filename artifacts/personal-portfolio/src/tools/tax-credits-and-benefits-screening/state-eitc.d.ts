@@ -10,7 +10,10 @@ export interface StateEitc {
   cents: number | null;
   /** The title of the jurisdiction's own rule, or null when not published. */
   title: string | null;
+  /** What the rule's statement says: true refundable, false not refundable (the figure is an upper bound), null unsaid or unpublished. */
+  refundable: boolean | null;
   rules: RuleExplanation[];
 }
+export function refundableFrom(statement: string): boolean | null;
 export function hasDependentUnderThree(input: HouseholdInput, evaluation: HouseholdEvaluation): boolean;
 export function stateEitc(jurisdictionCode: string, federalEitcCents: number, eitcChildren: number, dependentUnderThree: boolean): StateEitc;

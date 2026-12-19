@@ -322,6 +322,13 @@ const STATUS_HINT = 'Any of these gives free school meals and Summer EBT with no
 
 /** The USWDS hint over the questions this site adds for the benefits checks. Form 13614-C does not ask them. */
 export const SITE_QUESTION_WORDS = 'Asked for the benefits checks. Form 13614-C does not ask this.';
+/**
+ * The hint over a site question that Form 13614-C (Rev. 10-2026) asks in a narrower form: Part III asks only whether the
+ * taxpayer or spouse received Social Security, disability benefits, unemployment, a pension, alimony or
+ * self-employment money, and the expenses page asks only whether they paid medical costs to itemize.
+ */
+export const PART_III_QUESTION_WORDS = 'Asked for the benefits checks. Form 13614-C asks only whether the taxpayer or spouse received this kind of money; this question covers everyone in the household.';
+export const MEDICAL_QUESTION_WORDS = 'Asked for the benefits checks. Form 13614-C asks only whether the taxpayer paid medical costs to itemize; this asks the amount a month.';
 export function SiteQuestion() {
   return <p className="usa-hint screener-hint screener-site-hint">{SITE_QUESTION_WORDS}</p>;
 }
@@ -353,7 +360,7 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
 
       <fieldset className="usa-fieldset screener-household-section">
         <legend className="usa-legend">Part I: the taxpayer</legend>
-        <Field id={fieldId('jurisdiction')} label="State where the household lives" hint="Part I asks for the address. The screen needs only the State or DC, for the Medicaid, CHIP, WIC and LIHEAP limits and a referral. Leave it blank to skip those.">
+        <Field id={fieldId('jurisdiction')} label="State where the household lives" hint="Part I asks for the address. The screen needs only the State or DC, for the State earned income credit, the benefits checks that depend on where the family lives and a referral. Leave it blank to skip those.">
           <select
             id={fieldId('jurisdiction')} className="usa-select screener-select" value={answers.jurisdiction ?? ''} aria-describedby={`${fieldId('jurisdiction')}-hint`}
             onChange={(event) => { set({ jurisdiction: event.target.value }); }} data-testid="select-jurisdiction"
