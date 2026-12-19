@@ -431,7 +431,7 @@ p, li { max-width: var(--measure); }
 .tool-page .page-head { margin-bottom: 1.6rem; }
 .tool-page { --tool-bar-height: 3.25rem; }
 .tool-bar { position: sticky; top: var(--portfolio-header-height, 5rem); z-index: 5; display: flex; align-items: center; gap: .25rem 2rem; min-height: var(--tool-bar-height); margin: -2.5rem 0 2rem; background: var(--ink); color: var(--paper-on-ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
-.tool-bar-name { flex: none; color: var(--paper-on-ink); font-family: var(--serif); font-size: var(--text-lg); font-weight: 600; text-decoration: none; }
+.tool-bar-name { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; color: var(--paper-on-ink); font-family: var(--serif); font-size: var(--text-lg); font-weight: 600; text-decoration: none; }
 .tool-bar ul { display: flex; gap: 1.5rem; margin: 0; padding: 0; overflow-x: auto; list-style: none; scrollbar-width: none; }
 .tool-bar li { flex: none; max-width: none; }
 .tool-bar ul a { display: inline-flex; align-items: center; min-height: var(--tool-bar-height); color: var(--paper-on-ink); font-size: var(--text-md); text-decoration: none; border-bottom: 3px solid transparent; }
