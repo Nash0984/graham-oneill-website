@@ -9,7 +9,7 @@ const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 
 
 test('every status has one answer for every program, from the key', () => {
   assert.equal(crosswalk.programs.length, 18);
-  assert.equal(crosswalk.statuses.length, 22);
+  assert.equal(crosswalk.statuses.length, 23);
   const codes = new Set(Object.keys(crosswalk.answers));
   for (const status of crosswalk.statuses) {
     assert.equal(status.answers.length, crosswalk.programs.length, `${status.id} answers`);
@@ -161,4 +161,19 @@ test('jurisdiction answers that rest on 2025 and 2026 notices stay as read on De
     assert.ok(jurisdictionRules.jurisdictions.find((place) => place.id === id).matchesFederal.some((entry) => entry.program === 'tanf'), `${id} TANF follows the federal rule`);
   }
   assert.equal(jurisdictionRules.jurisdictions.flatMap((place) => place.notConfirmed ?? []).length, 0, 'every jurisdiction rule is settled by a source');
+});
+
+test('work permit code A02 belongs to the lawful temporary resident status only, and its answers follow the rules read on 19 December 2026', () => {
+  const owners = crosswalk.statuses.filter((status) => status.codes.includes('A02')).map((status) => status.id);
+  assert.deepEqual(owners, ['ltr']);
+  const row = crosswalk.statuses.find((status) => status.id === 'ltr');
+  const byProgram = Object.fromEntries(crosswalk.programs.map((program, index) => [program.id, row.answers[index]]));
+  // 8 U.S.C. 1255a(h) bars SNAP, TANF and Medicaid for five years, and 8 U.S.C. 1641(b) leaves temporary residents out of the qualified alien list.
+  for (const id of ['snap', 'tanf', 'ssi', 'rca', 'liheap', 'mcr', 'fsa']) assert.equal(byProgram[id], 'N', `${id} is closed to a temporary resident`);
+  // 42 U.S.C. 1436a(a)(6) lists temporary residents under 8 U.S.C. 1255a for housing, and 45 CFR 155.20 counts them as lawfully present.
+  assert.equal(byProgram.hud, 'Y');
+  assert.equal(byProgram.ptc, 'E');
+  for (const id of ['snap', 'tanf', 'mcd']) {
+    assert.ok(crosswalk.programs.find((program) => program.id === id).sources.some((source) => source.label === '8 U.S.C. 1255a(h)'), `${id} cites 8 U.S.C. 1255a(h)`);
+  }
 });
