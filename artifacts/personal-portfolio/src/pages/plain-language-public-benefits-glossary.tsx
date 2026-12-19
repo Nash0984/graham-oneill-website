@@ -120,10 +120,15 @@ function TermEntry({ term, jurisdiction, asOf, Heading = 'h3' }: { term: Term; j
   );
 }
 
+// The data lists jurisdictions by code (US-AK before US-AL), which puts Alaska before Alabama. The picker lists them by name, federal first.
+const federalFirst = (place: { jurisdiction_code: string }) => (place.jurisdiction_code === 'US' ? 0 : 1);
+const PICKER_JURISDICTIONS = [...JURISDICTIONS].sort((a, b) =>
+  federalFirst(a) - federalFirst(b) || a.select_label.localeCompare(b.select_label));
+
 const JurisdictionOptions = () => (
   <>
     <option value="ALL">All jurisdictions</option>
-    {JURISDICTIONS.map((place) => <option key={place.jurisdiction_code} value={place.jurisdiction_code}>{place.select_label}</option>)}
+    {PICKER_JURISDICTIONS.map((place) => <option key={place.jurisdiction_code} value={place.jurisdiction_code}>{place.select_label}</option>)}
   </>
 );
 
