@@ -23,11 +23,23 @@ export function plainCitation(label) {
   return kept.length ? `${head} (${kept.join('; ')})` : head;
 }
 
-/** A rule's explanation with plain citations, dropping a source that repeats the one before it. */
+/** The day a citation's reading note says its text was read, as YYYY-MM-DD, or undefined when it names none. */
+export function citationReadDay(label) {
+  return /read (\d{4}-\d{2}-\d{2})/u.exec(label)?.[1];
+}
+
+/**
+ * A rule's explanation with plain citations, dropping a source that repeats the one before it. A citation whose reading
+ * note names the day its text was read keeps that day as `checkedOn`, so the page can say when the source was last
+ * checked after the note itself is dropped.
+ */
 export function withPlainCitations(explained) {
   const seen = new Set();
   const sources = explained.sources
-    .map((source) => ({ ...source, label: plainCitation(source.label) }))
+    .map((source) => {
+      const readDay = citationReadDay(source.label);
+      return { ...source, label: plainCitation(source.label), ...(readDay ? { checkedOn: readDay } : {}) };
+    })
     .filter((source) => { const key = `${source.label}|${source.url}`; if (seen.has(key)) return false; seen.add(key); return true; });
   return { ...explained, sources };
 }

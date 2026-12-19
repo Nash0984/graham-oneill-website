@@ -8,6 +8,7 @@ import {
   LIMITS as HOUSEHOLD_LIMITS, NUMBER_TYPES, RELATIONSHIPS, evaluateHousehold,
   type HouseholdEvaluation, type HouseholdInput, type NumberTypeId, type RelationshipId,
 } from '@/tools/tax-credits-and-benefits-screening/household.js';
+import { SourceRecord } from '@/components/tool-parts';
 import { JURISDICTIONS } from '@/tools/tax-credits-and-benefits-screening/jurisdictions.js';
 import { POSTPARTUM_PERIOD_FROM_WORDS, SCHOOL_QUESTIONS_UNDER_AGE } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
 import { PENNSYLVANIA_COUNTIES } from '@/tools/tax-credits-and-benefits-screening/pennsylvania-counties.js';
@@ -611,6 +612,7 @@ export function WhoCounts({ evaluation }: { evaluation: HouseholdEvaluation }) {
                         <li key={row.id}>
                           <strong>{row.pass ? 'Met' : 'Not met'}:</strong> {inTaxpayerWords(row.label)}. {inTaxpayerWords(row.detail)}.{' '}
                           <a href={row.source.url} target="_blank" rel="noreferrer">{citationText(row.source)}<span className="sr-only"> (opens in a new tab)</span></a>
+                          <SourceRecord source={row.source} />
                         </li>
                       ))}
                     </ul>

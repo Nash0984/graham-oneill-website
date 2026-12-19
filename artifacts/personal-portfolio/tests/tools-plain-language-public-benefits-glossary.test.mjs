@@ -1,5 +1,6 @@
-// The plain language benefits glossary runs Graham's v3 engine and data, copied unchanged. These tests check that
-// the copied files match the v3 fingerprints, that the engine on this page gives every result in the v3 test
+// The plain language benefits glossary runs Graham's v3 engine and data, copied unchanged except for the dead source
+// links fixed on 2026-12-19 (see src/tools/README.md). These tests check that the copied files match the manifest
+// fingerprints, that the engine on this page gives every result in the v3 test
 // cases, that each term links to an https source, and that search, rule values and the offline copy work.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -24,7 +25,9 @@ test('the six data files match the v3 fingerprints, file by file and as one bund
     assert.equal(sha256(bytes), expected, file);
   });
   assert.equal(bundle.digest('hex'), manifest.bundle_sha256);
-  assert.equal(BUNDLE_FINGERPRINT, '1b23b735b9a93dc2236052d13815960f638fed8a3c7043fd205c96571ddab96b');
+  // The v3 package as published had bundle fingerprint 1b23b735b9a93dc2236052d13815960f638fed8a3c7043fd205c96571ddab96b.
+  // The copy here differs from it only by the 2026-12-19 source fixes in bindings.json and lint_spec.json.
+  assert.equal(BUNDLE_FINGERPRINT, 'f7bf77baa57f21a27b9910ef31be4ef55a5a4fa24937b5576c177442b2dfe25f');
   assert.equal(manifest.schema_version, '3.0.0');
 });
 
