@@ -1,4 +1,4 @@
-// Benefits by immigration status: one benefits navigator's story, from the Tools page to the answer for a green card
+// Benefits by Immigration Status: one benefits navigator's story, from the Tools page to the answer for a green card
 // holder in Pennsylvania, opened by a title card and closed by a card with the answer.
 // Each caption names what it describes, so the recorder keeps the caption off the screen whenever that is out of frame.
 export const video = {
@@ -10,7 +10,7 @@ export const video = {
     const count = async () =>
       `${await r.textOf(programCount)} ${await r.textOf(page.getByText(/programs they can get now/u))}`;
     await r.begin('/tools', tool, {
-      label: 'Benefits by immigration status',
+      label: 'Benefits by Immigration Status',
       title: 'A benefits navigator helps a green card holder in Pennsylvania',
       detail: 'Which federal programs can the person get now?',
       where: 'grahamoneill.com/tools/benefits-by-immigration-status',

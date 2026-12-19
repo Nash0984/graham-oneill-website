@@ -1,4 +1,4 @@
-// Medical exemption form checker: one clinic's story, from the Tools page through the ways to skip a form, a check of its
+// Medical Exemption Form Checker: one clinic's story, from the Tools page through the ways to skip a form, a check of its
 // form against the SNAP and Medicaid rules read from a photo of the form, the model form and a short letter, opened by
 // a title card and closed by a card with the result.
 import path from 'node:path';
@@ -22,13 +22,13 @@ export const video = {
       if (!new RegExp(expected.source, 'iu').test(text)) throw new Error(`A caption no longer matches the checker's pick (${expected}): ${text}`);
     };
     await r.begin('/tools', tool, {
-      label: 'Medical exemption form checker',
+      label: 'Medical Exemption Form Checker',
       title: 'A clinic checks a SNAP and Medicaid exemption form',
       detail: 'Does the patient need it, and does it ask too much?',
       where: 'grahamoneill.com/tools/medical-exemption-form-checker',
     });
     await r.click(tool, 'Federal SNAP and Medicaid rules',
-      heading('Medical exemption form checker'));
+      heading('Medical Exemption Form Checker'));
     await r.click(page.getByRole('link', { name: 'Do I need a form?' }).first(), 'First: is a form needed?',
       heading('Do I need a form?'));
     await r.check(page.getByRole('checkbox', { name: /It is obvious the person cannot work/ }));

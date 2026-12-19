@@ -1,4 +1,4 @@
-// The SNAP medical exemption form checker reads form-checks.json. These tests check that every question has a
+// The SNAP Medical Exemption Form Checker reads form-checks.json. These tests check that every question has a
 // result for each answer, that each link goes to an official page, that each answer gives the result its rule
 // calls for, that no State is named, and that the offline copy is one file with no script and every check in it.
 import assert from 'node:assert/strict';
@@ -246,13 +246,13 @@ test('the front-facing copy says SNAP and Medicaid, not SNAP alone', () => {
   const site = read('../src/data/site.ts');
   const tools = read('../src/pages/tools.tsx');
   const offline = offlinePage();
-  assert.match(page, /const TOOL_NAME = 'Medical exemption form checker'/);
+  assert.match(page, /const TOOL_NAME = 'Medical Exemption Form Checker'/);
   assert.match(page, /federal work rules for the Supplemental Nutrition Assistance Program \(SNAP\) and Medicaid/);
-  for (const [name, text] of [['page', page], ['site metadata', site], ['Tools page', tools], ['offline copy', offline]]) assert.doesNotMatch(text, /SNAP medical exemption form checker/, name);
-  assert.match(site, /title: 'Medical exemption form checker'/);
+  for (const [name, text] of [['page', page], ['site metadata', site], ['Tools page', tools], ['offline copy', offline]]) assert.doesNotMatch(text, /SNAP Medical Exemption Form Checker/, name);
+  assert.match(site, /title: 'Medical Exemption Form Checker'/);
   assert.match(site, /SNAP or Medicaid medical exemption form/);
-  assert.match(tools, /name: 'Medical exemption form checker'/);
-  assert.match(offline, /<h1>Medical exemption form checker<\/h1>/);
+  assert.match(tools, /name: 'Medical Exemption Form Checker'/);
+  assert.match(offline, /<h1>Medical Exemption Form Checker<\/h1>/);
   assert.match(MODEL_FORM.title, /SNAP and Medicaid/);
   assert.ok(GLOSSARY.some((entry) => entry.term === 'Medicaid work rule'));
   assert.ok(GLOSSARY.some((entry) => entry.term === 'Specified excluded individual'));

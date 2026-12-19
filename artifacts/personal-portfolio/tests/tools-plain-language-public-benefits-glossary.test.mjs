@@ -1,4 +1,4 @@
-// The plain language benefits glossary runs Graham's v3 engine and data, copied unchanged except for the dead source
+// The Plain Language Benefits Glossary runs Graham's v3 engine and data, copied unchanged except for the dead source
 // links fixed on 2026-12-19 (see src/tools/README.md). These tests check that the copied files match the manifest
 // fingerprints, that the engine on this page gives every result in the v3 test
 // cases, that each term links to an https source, and that search, rule values and the offline copy work.

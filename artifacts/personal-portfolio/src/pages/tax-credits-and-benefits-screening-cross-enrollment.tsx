@@ -91,7 +91,7 @@ export function YearTotal(props: SummaryProps & { refundCents: number; federalEi
 const BRING: Record<CrossEnrollmentId, { words: string; ask?: boolean; source?: { label: string; url: string; detail: string } }> = {
   snap: {
     words: 'Photo ID, the Social Security cards, the W-2 or recent pay stubs, and a lease or rent receipt. The SNAP agency must check identity, income, Social Security numbers, where the family lives and who lives in the home.',
-    source: { label: '7 CFR 273.2(f)(1)', url: 'https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-B/section-273.2#p-273.2(f)(1)', detail: 'mandatory verification' },
+    source: { label: '7 CFR 273.2(f)(1)', url: 'https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)(1)', detail: 'mandatory verification' },
   },
   medicaidAndChip: {
     words: 'Photo ID and the W-2. The agency checks most facts through its own data sources and asks for papers only when those fall short.',

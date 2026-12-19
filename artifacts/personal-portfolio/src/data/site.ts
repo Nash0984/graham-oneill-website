@@ -37,22 +37,22 @@ export const META = {
   },
   taxCreditsAndBenefitsScreening: {
     // The page, Tools row and walkthrough share this display name; the route stays unchanged.
-    title: 'Tax help and benefits in one visit',
+    title: 'Tax Help and Benefits in One Visit',
     description:
       'I built a browser tool showing one tax-site visit: a refund, benefit checks, a one-year total and a take-home plan for the family. Answers stay in the browser.',
   },
   benefitsByImmigrationStatus: {
-    title: 'Benefits by immigration status',
+    title: 'Benefits by Immigration Status',
     description:
       'Find the code on a green card, I-94 or work permit and see which of 18 federal programs it opens since H.R. 1, each answer linked to its law.',
   },
   medicalExemptionFormChecker: {
-    title: 'Medical exemption form checker',
+    title: 'Medical Exemption Form Checker',
     description:
       'See if a person needs a SNAP or Medicaid medical exemption form, check a form or a photo of it against the federal work rules, and print a model form or letter.',
   },
   plainLanguagePublicBenefitsGlossary: {
-    title: 'Plain language benefits glossary',
+    title: 'Plain Language Benefits Glossary',
     description:
       'Find the plain words for a public benefits term and the rule behind it, or check a notice, screen or text message before it goes out, each linked to its source.',
   },

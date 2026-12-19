@@ -36,7 +36,7 @@ const TextMessageChecker = lazy(() => import('./plain-language-public-benefits-g
 // Three jobs on one page, as three tabs: look up a term, check text, or check a text message. Each tab has its own
 // address (?view=check, ?view=text), so a link or the browser's Back button opens the right one. Everything runs in
 // the browser; nothing is sent.
-const TOOL_NAME = 'Plain language benefits glossary';
+const TOOL_NAME = 'Plain Language Benefits Glossary';
 const OFFLINE_URL = `${import.meta.env.BASE_URL}${OFFLINE_FILE}`;
 const LOOKUP = 'lookup';
 const CHECK = 'check';

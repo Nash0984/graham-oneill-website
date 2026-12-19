@@ -10,7 +10,7 @@ const WALKTHROUGHS = [
   ['06-quality', 'A director checks that reviews are accurate'],
   ['07-performance', 'A director prepares the monthly report'],
   ['08-administration', "A new system administrator's first day"],
-  ['09-integrations-ai', 'A director checks connections and AI governance'],
+  ['09-integrations-ai', 'A director checks case flags, AI governance and alerts'],
   ['10-reviewer-work-queue', 'A reviewer works through assigned cases'],
   ['11-policy-reader', 'A reviewer reads the policy behind a rule'],
 ] as const;
@@ -42,9 +42,9 @@ function Recording({ id, title, overview = false }: { id: string; title: string;
 
 export function QcPlatformVideos() {
   return (
-    <section aria-label="QC Platform video walkthroughs">
+    <section aria-label="Benefits Quality Control System video walkthroughs">
       <Recording id="01-overview" title="A QC director starts the week" overview />
-      <p>Recorded in QC Platform with practice cases. Each video follows a staff member using their own role.</p>
+      <p>Recorded in the Benefits Quality Control System with practice cases. Each video follows a staff member using their own role.</p>
       <details className="tools-tip">
         <summary>Watch a focused walkthrough</summary>
         <p>
@@ -61,7 +61,7 @@ export function QcPlatformVideos() {
       <details className="tools-tip">
         <summary>Read the overview in words</summary>
         <p>
-          QC Platform connects case records, policy guidance, quality checks, reporting, configuration and audit history.
+          The Benefits Quality Control System connects case records, policy guidance, quality checks, reporting, configuration and audit history.
           Reviewers submit cases; supervisors inspect and clear them. Policy is advisory; staff make eligibility
           decisions. Workspace access follows assigned roles, and connected systems use their own accounts.
         </p>

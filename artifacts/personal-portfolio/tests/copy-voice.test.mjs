@@ -194,9 +194,10 @@ test('Tools lists the Tax and Benefits Policy Navigator at its public address an
   // Dec 6, 2026: renamed again, to the Tax and Benefits Policy Navigator. Its hosted address keeps the older name.
   // Dec 12, 2026: Graham moved its hosting from Render to Vercel.
   // Dec 17, 2026: updated to the live Railway deployment after the Vercel deployment was removed.
+  // Dec 19, 2026: the navigator answers at navigator.appliedpolicysystems.com, the address the APS site uses.
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
   const links = readFileSync(new URL('../src/data/tool-links.ts', import.meta.url), 'utf8');
-  assert.match(links, /policyNavigator: 'https:\/\/tax-benefits-policy-system-production-7d3854b0\.up\.railway\.app',/);
+  assert.match(links, /policyNavigator: 'https:\/\/navigator\.appliedpolicysystems\.com',/);
   assert.match(tools, /linkId: 'policyNavigator',/);
   assert.match(tools, /name: 'Tax and Benefits Policy Navigator',/);
   assert.match(tools, /action: 'Open the policy navigator',/);
@@ -209,13 +210,17 @@ test('Tools lists the Tax and Benefits Policy Navigator at its public address an
   // sign-in and rule-change drafting, and its jurisdiction count was not verified, so the note says "the jurisdictions it covers".
   assert.doesNotMatch(tools, /read-only|10 jurisdictions/);
   assert.match(tools, /for federal rules and the jurisdictions it covers/);
-  assert.match(tools, /The free host may take a\s+moment to load/);
+  // Dec 19, 2026: the navigator runs on a paid Railway plan, so the note no longer calls it a free host.
+  assert.match(tools, /The first load may take a\s+moment\./);
+  assert.doesNotMatch(tools, /free host/);
   assert.doesNotMatch(tools, /\bdemos?\b|synthetic|Maryland/i);
   // Dec 12, 2026: version 5.0 combined 2.0.0 and 4.4.0. Its code loads 61 jurisdictions and a
   // 45-tool MCP server, and its chat page sends a question to an outside AI company only with that question's consent.
   // Dec 18, 2026: its policy chapters carry 44 program labels; "Cross Program" and "State Median Income" are not
   // programs, so the site says 42 (Graham's call).
-  assert.match(tools, /across 42 programs and 61 jurisdictions/);
+  // Dec 19, 2026: Graham chose 40, the count the navigator's own screener and its video show.
+  assert.match(tools, /across 40 programs and 61 jurisdictions/);
+  assert.doesNotMatch(tools, /42 programs/);
   assert.doesNotMatch(tools, /44 programs/);
   assert.doesNotMatch(tools, /14 programs/);
   assert.match(tools, /REST API and MCP server let other software and\s+AI assistants ask the same questions/);
@@ -236,7 +241,7 @@ test('Tools lists partner change reporting at its public address and names no JA
   assert.match(tools, /linkId: 'partnerReporting',/);
   // Dec 19, 2026: Graham approved the name "Community partner reporting system" and the button "Open the partner
   // reporting system", so the name ends in the kind of tool like the others on Tools. The id and anchor stay the same.
-  assert.match(tools, /name: 'Community partner reporting system',/);
+  assert.match(tools, /name: 'Community Partner Reporting System',/);
   assert.match(tools, /action: 'Open the partner reporting system',/);
   assert.doesNotMatch(tools, /Partner change reporting|Open partner change reporting/);
   assert.match(tools, /testId: 'link-tool-partner-change-reporting-run'/);
@@ -259,19 +264,19 @@ test('Tools lists partner change reporting at its public address and names no JA
   assert.match(partnerRow, /review Medicaid records before asking for more/);
   assert.doesNotMatch(partnerRow, /Maryland|\bfiled with\b/);
   const ownSiteRows = tools.match(/where: OWN_SITE,/g) ?? [];
-  assert.equal(ownSiteRows.length, 1, 'only the Navigator advertises its free host');
+  assert.equal(ownSiteRows.length, 1, 'only the Navigator uses the shared own-site line');
   // Both retired Vercel copies are gone; no vercel.app addresses remain in tool-links.ts.
   assert.doesNotMatch(tools, /github\.com\/Nash0984\/partner-change-reporting|partner-change-reporting[\w-]*\.vercel\.app/);
   assert.doesNotMatch(links, /https:\/\/[\w.-]+\.vercel\.app/);
   assert.doesNotMatch(tools, /https:\/\/[\w.-]+\.(vercel\.app|onrender\.com|appliedpolicysystems\.com)/);
   assert.doesNotMatch(tools, /\bJAWN\b|\btenant\b/i);
   const blueprint = readFileSync(new URL('../src/pages/notes/where-ai-touches-a-benefits-case.tsx', import.meta.url), 'utf8');
-  assert.match(blueprint, /<li>Report changes and renew: the community partner reporting system<\/li>/);
+  assert.match(blueprint, /<li>Report changes and renew: the Community Partner Reporting System<\/li>/);
 });
 
 test('Tools gives every tool a plain purpose line, and the form checker centers on the least paperwork', () => {
   // Dec 5, 2026: Graham asked that each tool on Tools say what problem it solves and how it lowers the burden,
-  // starting with the medical exemption form checker.
+  // starting with the Medical Exemption Form Checker.
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
   const rows = tools.match(/^ {4}id: 'tool-/gm) ?? [];
   const purposes = tools.match(/^ {4}purpose: '(?:[^'\\]|\\.)+',$/gm) ?? [];
@@ -291,7 +296,8 @@ test('Tools states the limits of the screening and immigration rows from their r
   const rules = JSON.parse(readFileSync(new URL('../src/tools/benefits-by-immigration-status/jurisdiction-rules.json', import.meta.url), 'utf8'));
   assert.equal(rules.jurisdictions.length, 9);
   assert.match(rules.about, /for Medicaid and CHIP, SNAP and TANF only/);
-  assert.match(tools, /Nine jurisdictions add rules for Medicaid\/CHIP, SNAP and TANF only/);
+  // Dec 19, 2026: 7 of the 9 hold rules of their own; New York City and Philadelphia only follow their state.
+  assert.match(tools, /Seven jurisdictions add their own rules for Medicaid and CHIP, SNAP and TANF; New York City and Philadelphia follow their state\./);
   assert.match(tools, /SNAP estimates include standard utility allowances where the shared rules support them/);
   assert.match(screening, /SNAP utility allowances the shared rules do not hold yet/);
   assert.doesNotMatch(tools, /leaves out utility allowances/);
@@ -305,10 +311,10 @@ test('Tools links QC Platform and describes example records and authorized sign-
   assert.match(tools, /testId: 'link-tool-qc-platform-run'/);
   // Dec 11, 2026: the row shows the apsllccode name. "QC" is an acronym the naming guidance avoids; ids,
   // addresses, test ids and video files keep their QC names.
-  assert.match(tools, /name: 'Benefits quality control system',/);
+  assert.match(tools, /name: 'Benefits Quality Control System',/);
   assert.doesNotMatch(tools, /name: 'QC Platform'/);
   assert.match(tools, /id: 'tool-qc-review',/);
-  assert.match(tools, /walkthroughs show QC Platform with practice cases/);
+  assert.match(tools, /walkthroughs show the Benefits Quality Control System with practice cases/);
   // Dec 19, 2026: the button names the tool as its heading does (Graham approved "Open the quality control system").
   assert.match(tools, /action: 'Open the quality control system',/);
   assert.doesNotMatch(tools, /action: 'Open QC Platform'/);
@@ -322,7 +328,7 @@ test('Tools links QC Platform and describes example records and authorized sign-
 test('the tax and benefits visit explains cross-enrollment and distinguishes the other tools', () => {
   const page = readFileSync(new URL('../src/pages/tax-credits-and-benefits-screening.tsx', import.meta.url), 'utf8');
   const blueprint = readFileSync(new URL('../src/pages/notes/where-ai-touches-a-benefits-case.tsx', import.meta.url), 'utf8');
-  assert.equal(META.taxCreditsAndBenefitsScreening.title, 'Tax help and benefits in one visit');
+  assert.equal(META.taxCreditsAndBenefitsScreening.title, 'Tax Help and Benefits in One Visit');
   assert.match(page, /That connected approach is called\s+cross-enrollment/);
   assert.match(page, /consent to use/);
   assert.match(page, /consent to disclose/);

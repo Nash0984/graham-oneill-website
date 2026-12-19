@@ -129,7 +129,7 @@ export const CLAIMS = {
     "Justin Chu, author; Graham O'Neill, acknowledged contributor",
     {
       type: "public_source",
-      label: "Prosperity Now, Examining Outreach Strategies for VITA Programs, January 2023",
+      label: "Prosperity Now, Examining Outreach Strategies for VITA Programs, February 2023",
       url: "https://prosperitynow.org/wp-content/uploads/2023/03/Citi_Report_022823.pdf",
     },
     {

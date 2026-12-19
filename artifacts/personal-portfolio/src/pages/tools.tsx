@@ -16,7 +16,7 @@ import './tools.css';
 // The addresses of tools on their own sites are build settings (src/data/tool-links.ts), not code.
 
 const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
-const OWN_SITE = 'Opens on its own site, on a free host.';
+const OWN_SITE = 'Opens on its own site.';
 const OWN_SITE_PARTNER = 'Opens on its own site.';
 
 type Tool = {
@@ -57,19 +57,19 @@ const TOOLS: Tool[] = [
   },
   {
     id: 'tool-immigration-status',
-    name: 'Benefits by immigration status',
+    name: 'Benefits by Immigration Status',
     href: '/tools/benefits-by-immigration-status',
     action: 'Look up a card',
     testId: 'link-tool-immigration-status-run',
-    answers: 'Checks an immigration-document code against 18 federal rules after H.R. 1 (July 4, 2025). Nine jurisdictions add rules for Medicaid/CHIP, SNAP and TANF only.',
+    answers: 'Checks an immigration-document code against 18 federal rules after H.R. 1 (July 4, 2025). Seven jurisdictions add their own rules for Medicaid and CHIP, SNAP and TANF; New York City and Philadelphia follow their state.',
     purpose: 'Links each program result to its source instead of treating one status as a blanket answer.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
     where: IN_BROWSER,
-    more: <ToolRowVideo video={TOOL_VIDEOS['benefits-by-immigration-status']} name="Benefits by immigration status" />,
+    more: <ToolRowVideo video={TOOL_VIDEOS['benefits-by-immigration-status']} name="Benefits by Immigration Status" />,
   },
   {
     id: 'tool-form-checker',
-    name: 'Medical exemption form checker',
+    name: 'Medical Exemption Form Checker',
     href: '/tools/medical-exemption-form-checker',
     action: 'Check a form',
     testId: 'link-tool-form-checker-run',
@@ -77,11 +77,11 @@ const TOOLS: Tool[] = [
     purpose: 'Shows the federal minimum and offers a model form and short letter to cut unnecessary paperwork.',
     forWhom: 'Applicants, providers, caseworkers and agency staff',
     where: 'Runs in your browser. Nothing you type or upload is sent.',
-    more: <ToolRowVideo video={TOOL_VIDEOS['medical-exemption-form-checker']} name="Medical exemption form checker" />,
+    more: <ToolRowVideo video={TOOL_VIDEOS['medical-exemption-form-checker']} name="Medical Exemption Form Checker" />,
   },
   {
     id: 'tool-plain-language-glossary',
-    name: 'Plain language benefits glossary',
+    name: 'Plain Language Benefits Glossary',
     href: '/tools/plain-language-public-benefits-glossary',
     action: 'Look up a term',
     testId: 'link-tool-plain-language-glossary-run',
@@ -89,7 +89,7 @@ const TOOLS: Tool[] = [
     purpose: 'Helps residents and staff write clearer benefit notices without changing the rules.',
     forWhom: 'Residents, navigators and agency writers',
     where: IN_BROWSER,
-    more: <ToolRowVideo video={TOOL_VIDEOS['plain-language-public-benefits-glossary']} name="Plain language benefits glossary" />,
+    more: <ToolRowVideo video={TOOL_VIDEOS['plain-language-public-benefits-glossary']} name="Plain Language Benefits Glossary" />,
   },
   {
     id: 'tool-policy-navigator',
@@ -99,7 +99,7 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the policy navigator',
     testId: 'link-tool-policy-navigator-run',
-    answers: 'Checks household eligibility, answers policy questions, finds rules and compares years across 42 programs and 61 jurisdictions.',
+    answers: 'Checks household eligibility, answers policy questions, finds rules and compares years across 40 programs and 61 jurisdictions.',
     purpose: 'A dated, source-linked view makes rules easier to compare than separate, changing manuals.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
     where: OWN_SITE,
@@ -110,8 +110,8 @@ const TOOLS: Tool[] = [
           <p id="tool-policy-navigator-note">
             Use it for federal rules and the jurisdictions it covers. Its REST API and MCP server let other software and
             AI assistants ask the same questions. Chat sends a question to an outside AI provider only when you choose
-            that option and agree. Results are estimates; each agency decides eligibility. The free host may take a
-            moment to load.
+            that option and agree. Results are estimates; each agency decides eligibility. The first load may take a
+            moment.
           </p>
         </details>
         <ToolRowVideo video={TOOL_VIDEOS['tax-and-benefits-policy-navigator']} name="Tax and Benefits Policy Navigator" />
@@ -120,7 +120,7 @@ const TOOLS: Tool[] = [
   },
   {
     id: 'tool-partner-change-reporting',
-    name: 'Community partner reporting system',
+    name: 'Community Partner Reporting System',
     linkId: 'partnerReporting',
     external: true,
     action: 'Open the partner reporting system',
@@ -146,7 +146,7 @@ const TOOLS: Tool[] = [
   },
   {
     id: 'tool-qc-review',
-    name: 'Benefits quality control system',
+    name: 'Benefits Quality Control System',
     linkId: 'qcPlatform',
     external: true,
     action: 'Open the quality control system',
@@ -160,7 +160,7 @@ const TOOLS: Tool[] = [
         <details className="tools-tip">
           <summary>Before you open it</summary>
           <p id="tool-qc-platform-note">
-            The walkthroughs show QC Platform with practice cases. You can create a practice account or sign in with an
+            The walkthroughs show the Benefits Quality Control System with practice cases. You can create a practice account or sign in with an
             authorized staff account.
           </p>
         </details>
@@ -191,7 +191,7 @@ const BLUEPRINT = note('where-ai-touches-a-benefits-case');
 
 /**
  * The same walkthrough the tool's own page shows under "How this tool works", here on the tool's row so every
- * tool on Tools has its recording in view, as the community partner reporting system and the quality control system do.
+ * tool on Tools has its recording in view, as the Community Partner Reporting System and the Benefits Quality Control System do.
  */
 function ToolRowVideo({ video, name }: { video: ToolVideo; name: string }) {
   const base = toolVideoBase(video);

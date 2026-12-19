@@ -64,7 +64,7 @@ function inSentence(name: string): string {
 }
 /** Longer than any code a card carries (CFA/FSM is 7), so a paste cannot fill the screen. */
 const CODE_MAX_LENGTH = 20;
-const TOOL_NAME = 'Benefits by immigration status';
+const TOOL_NAME = 'Benefits by Immigration Status';
 
 /** The three documents in USCIS's sample picture, the line on each that holds the code, and what the sample shows there. */
 const DOCUMENTS = [
@@ -1423,7 +1423,7 @@ function AllStatuses({
       <div className="status-grid-wrap" tabIndex={0} role="region" aria-labelledby="status-grid-caption">
         <table className="status-grid">
           <caption id="status-grid-caption">
-            {where ? `Benefits by immigration status in ${where}` : 'Federal benefits by immigration status'}, as of {where ? PLACES_AS_OF : AS_OF}
+            {where ? `Benefits by Immigration Status in ${where}` : 'Federal Benefits by Immigration Status'}, as of {where ? PLACES_AS_OF : AS_OF}
           </caption>
           <thead>
             <tr>
