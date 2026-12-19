@@ -275,7 +275,8 @@
   .screener-tip > summary::before { display: none; }
 }
 /* The SNAP questions' longer lists of answers use plain USWDS radios, one line each, in place of tiles. */
-.screener.uswds-tool .screener-radio-compact .usa-radio__label { margin-top: .5rem; font-size: 1.0625rem; }
+/* Each row is at least 40 px tall, so a tap target is never under the 24 px minimum (WCAG 2.5.8). */
+.screener.uswds-tool .screener-radio-compact .usa-radio__label { margin-top: 0; padding-block: .6rem; font-size: 1.0625rem; }
 .screener.uswds-tool .screener-allowance { margin-block: 1rem; }
 .screener.uswds-tool .screener-expedited { margin-block: 1rem; }
 /* The cross-enrollment summary: every program from the one visit, side by side, under the refund. */

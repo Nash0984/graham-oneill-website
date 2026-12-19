@@ -36,3 +36,22 @@ test('the screening page does not scroll sideways at 320 px', async () => {
     await context.close();
   }
 });
+
+test('the utility answers on the screening expenses screen are at least 24 px tall', async () => {
+  const { page, context } = await site.openPage();
+  try {
+    await page.goto(`${site.baseURL}/tools/tax-credits-and-benefits-screening`);
+    await page.getByRole('button', { name: 'Open it with both consents signed' }).click();
+    await page.getByRole('button', { name: 'Change answers' }).first().click();
+    await page.locator('a[href*="step=expenses&change=1"]').first().click();
+    await page.getByRole('heading', { level: 1, name: 'Expenses, cash and bank accounts' }).waitFor();
+    await page.locator('input[name="utility-kind"]').first().waitFor({ state: 'attached' });
+    const heights = await page.locator('input[name="utility-kind"]').evaluateAll(
+      (inputs) => inputs.map((input) => Math.min(input.getBoundingClientRect().height, input.labels[0].getBoundingClientRect().height)),
+    );
+    assert.ok(heights.length >= 9, `found ${heights.length} utility answers`);
+    heights.forEach((height) => { assert.ok(height >= 24, `an answer is ${height} px tall`); });
+  } finally {
+    await context.close();
+  }
+});
