@@ -151,6 +151,12 @@ test('jurisdiction answers that rest on 2025 and 2026 notices stay as read on De
   assert.equal(rule('ny', 'mcd', 'daca').answer, 'Y', 'New York pays for Medicaid for DACA recipients');
   assert.equal(rule('tx', 'mcd', 'lpr').answer, 'S', 'Texas requires 40 quarters of adult green card holders');
   assert.equal(rule('va', 'mcd', 'none').answer, 'S', 'FAMIS Prenatal covers pregnancy whatever the status');
+  // Dec 19, 2026: DMAS-40 Appendix 1 gives green card holders in the wait full benefit under 19 and when pregnant,
+  // and M0220.314 counts conditional entrants and 245A temporary residents as lawfully residing.
+  assert.match(rule('va', 'mcd', 'lpr').word, /under 19 and pregnant/);
+  for (const id of ['ce', 'ltr']) assert.equal(rule('va', 'mcd', id).answer, 'S', `Virginia covers ${id} children under 19 and pregnant people`);
+  // Ops Memo 26-09-01: lawfully present includes green card holders, so under-21s and pregnant people keep federal MA.
+  assert.match(rule('pa', 'mcd', 'lpr').rule, /under 21, or pregnant or in the 12 months after a pregnancy, keep federal Medical Assistance/);
   assert.equal(rule('dc', 'mcd', 'none').answer, 'Y', 'the DC Health Care Alliance covers residents who cannot get Medicaid');
   assert.equal(rule('ca', 'mcd', 'daca').answer, 'Y', 'the 2026 Medi-Cal enrollment freeze leaves out DACA recipients');
   assert.equal(rule('ca', 'snap', 'par').answer, 'S', 'CDSS ACIN I-29-26: adult parolees in the five-year wait get CFAP');
