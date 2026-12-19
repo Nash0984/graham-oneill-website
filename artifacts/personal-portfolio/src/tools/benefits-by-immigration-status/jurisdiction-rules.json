@@ -621,9 +621,21 @@
             "lpr"
           ],
           "answer": "S",
-          "word": "Some, Medical Assistance paid by Pennsylvania",
-          "rule": "Green card holders in the five-year wait can get Medical Assistance paid by Pennsylvania if they fit one of its General Assistance groups.",
+          "word": "Children under 21, pregnant people and some adults",
+          "rule": "Green card holders under 21, or pregnant or in the 12 months after a pregnancy, keep federal Medical Assistance during the five-year wait. Other adults in the wait can get Medical Assistance paid by Pennsylvania if they fit one of its General Assistance groups.",
           "sources": [
+            {
+              "label": "PA DHS Operations Memorandum 26-09-01",
+              "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+              "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12-month postpartum period may receive federally funded MA.",
+              "read": "2026-12-19"
+            },
+            {
+              "label": "PA DHS Operations Memorandum 26-09-01",
+              "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+              "quote": "Lawfully present individuals include LPRs",
+              "read": "2026-12-19"
+            },
             {
               "label": "PA DHS Medical Assistance Eligibility Handbook 322.3",
               "url": "http://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
@@ -652,7 +664,7 @@
           ],
           "answer": "S",
           "word": "Children under 21, pregnant people and some adults",
-          "rule": "Lawfully present children under 21 and pregnant people keep federal Medical Assistance. Other lawfully present adults can get Medical Assistance paid by Pennsylvania if they fit one of its General Assistance groups.",
+          "rule": "Lawfully present children under 21, and people who are pregnant or in the 12 months after a pregnancy, keep federal Medical Assistance. Other lawfully present adults can get Medical Assistance paid by Pennsylvania if they fit one of its General Assistance groups.",
           "sources": [
             {
               "label": "PA DHS Medical Assistance Eligibility Handbook 322.3",
@@ -795,6 +807,30 @@
         {
           "program": "mcd",
           "statuses": [
+            "lpr"
+          ],
+          "answer": "S",
+          "word": "Children under 19 and pregnant people",
+          "rule": "Virginia covers green card holders under 19 and pregnant people during the five-year wait. Other adults in the wait get emergency care only.",
+          "sources": [
+            {
+              "label": "DMAS Medical Assistance Eligibility Manual M0220.200 (Transmittal DMAS-40)",
+              "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+              "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+              "read": "2026-12-19"
+            },
+            {
+              "label": "DMAS Medical Assistance Eligibility Manual M0220.314 (Transmittal DMAS-40)",
+              "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+              "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+              "read": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "program": "mcd",
+          "statuses": [
+            "ltr",
             "ref",
             "asy",
             "wh",
@@ -807,7 +843,8 @@
             "tps",
             "pasy",
             "padj",
-            "nim"
+            "nim",
+            "ce"
           ],
           "answer": "S",
           "word": "Children under 19 and pregnant people",
@@ -817,6 +854,18 @@
               "label": "DMAS Medical Assistance Eligibility Manual M0220.200 (Transmittal DMAS-40)",
               "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
               "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+              "read": "2026-12-19"
+            },
+            {
+              "label": "DMAS Medical Assistance Eligibility Manual M0220.314 (Transmittal DMAS-40)",
+              "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+              "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+              "read": "2026-12-19"
+            },
+            {
+              "label": "DMAS Medical Assistance Eligibility Manual M0220.314 (Transmittal DMAS-40)",
+              "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+              "quote": "noncitizens currently in temporary resident status pursuant to section 210 or 245A of the INA",
               "read": "2026-12-19"
             }
           ]
