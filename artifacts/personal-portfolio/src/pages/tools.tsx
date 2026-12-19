@@ -99,7 +99,7 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the policy navigator',
     testId: 'link-tool-policy-navigator-run',
-    answers: 'Checks household eligibility, answers policy questions, finds rules and compares years across 44 programs and 61 jurisdictions.',
+    answers: 'Checks household eligibility, answers policy questions, finds rules and compares years across 42 programs and 61 jurisdictions.',
     purpose: 'A dated, source-linked view makes rules easier to compare than separate, changing manuals.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
     where: OWN_SITE,
