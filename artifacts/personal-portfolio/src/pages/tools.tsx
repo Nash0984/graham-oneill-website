@@ -120,10 +120,10 @@ const TOOLS: Tool[] = [
   },
   {
     id: 'tool-partner-change-reporting',
-    name: 'Partner change reporting',
+    name: 'Community partner reporting system',
     linkId: 'partnerReporting',
     external: true,
-    action: 'Open partner change reporting',
+    action: 'Open the partner reporting system',
     testId: 'link-tool-partner-change-reporting-run',
     answers: 'Turns one screening into a single application for covered federal, state and city benefits and tax credits, plus partner work-hour checks.',
     purpose: 'With consent, partners send signed work-hour reports directly so people do not carry proof between offices.',
@@ -149,7 +149,7 @@ const TOOLS: Tool[] = [
     name: 'Benefits quality control system',
     linkId: 'qcPlatform',
     external: true,
-    action: 'Open QC Platform',
+    action: 'Open the quality control system',
     testId: 'link-tool-qc-platform-run',
     answers: 'A SNAP quality control review from the case record to supervisor clearance, with policy guidance, quality checks, reporting and audit history.',
     purpose: 'Keeps case reviews, rules and sign-offs together so reviewers can focus on the case, not paperwork.',
@@ -191,7 +191,7 @@ const BLUEPRINT = note('where-ai-touches-a-benefits-case');
 
 /**
  * The same walkthrough the tool's own page shows under "How this tool works", here on the tool's row so every
- * tool on Tools has its recording in view, as Partner change reporting and QC Platform do.
+ * tool on Tools has its recording in view, as the community partner reporting system and the quality control system do.
  */
 function ToolRowVideo({ video, name }: { video: ToolVideo; name: string }) {
   const base = toolVideoBase(video);

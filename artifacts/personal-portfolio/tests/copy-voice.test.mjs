@@ -234,7 +234,11 @@ test('Tools lists partner change reporting at its public address and names no JA
   assert.match(links, /partnerReporting: 'https:\/\/verify\.appliedpolicysystems\.com',/);
   assert.doesNotMatch(links, /cpvp\./);
   assert.match(tools, /linkId: 'partnerReporting',/);
-  assert.match(tools, /name: 'Partner change reporting',/);
+  // Dec 19, 2026: Graham approved the name "Community partner reporting system" and the button "Open the partner
+  // reporting system", so the name ends in the kind of tool like the others on Tools. The id and anchor stay the same.
+  assert.match(tools, /name: 'Community partner reporting system',/);
+  assert.match(tools, /action: 'Open the partner reporting system',/);
+  assert.doesNotMatch(tools, /Partner change reporting|Open partner change reporting/);
   assert.match(tools, /testId: 'link-tool-partner-change-reporting-run'/);
   assert.match(tools, /Staff\s+screens require an account/);
   // Dec 11, 2026: the app runs on its own domain, so its row says "Opens on its own site." with no free-host line.
@@ -262,7 +266,7 @@ test('Tools lists partner change reporting at its public address and names no JA
   assert.doesNotMatch(tools, /https:\/\/[\w.-]+\.(vercel\.app|onrender\.com|appliedpolicysystems\.com)/);
   assert.doesNotMatch(tools, /\bJAWN\b|\btenant\b/i);
   const blueprint = readFileSync(new URL('../src/pages/notes/where-ai-touches-a-benefits-case.tsx', import.meta.url), 'utf8');
-  assert.match(blueprint, /<li>Report changes and renew: partner change reporting<\/li>/);
+  assert.match(blueprint, /<li>Report changes and renew: the community partner reporting system<\/li>/);
 });
 
 test('Tools gives every tool a plain purpose line, and the form checker centers on the least paperwork', () => {
@@ -305,6 +309,9 @@ test('Tools links QC Platform and describes example records and authorized sign-
   assert.doesNotMatch(tools, /name: 'QC Platform'/);
   assert.match(tools, /id: 'tool-qc-review',/);
   assert.match(tools, /walkthroughs show QC Platform with practice cases/);
+  // Dec 19, 2026: the button names the tool as its heading does (Graham approved "Open the quality control system").
+  assert.match(tools, /action: 'Open the quality control system',/);
+  assert.doesNotMatch(tools, /action: 'Open QC Platform'/);
   assert.match(tools, /create a practice account or sign in with an\s+authorized staff account/);
   const qcRow = tools.slice(tools.indexOf("id: 'tool-qc-review'"));
   assert.match(qcRow, /where: OWN_SITE_PARTNER,/);
