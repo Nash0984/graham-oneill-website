@@ -16,7 +16,7 @@ export const TOOL_LINK_SETTINGS: Record<ToolLinkId, string> = {
 
 /** Used when a setting is not set. */
 export const DEFAULT_TOOL_LINKS: ToolLinks = {
-  policyNavigator: 'https://tax-benefits-policy-system-production-7d3854b0.up.railway.app',
+  policyNavigator: 'https://navigator.appliedpolicysystems.com',
   qcPlatform: 'https://qc.appliedpolicysystems.com',
   partnerReporting: 'https://verify.appliedpolicysystems.com',
 };

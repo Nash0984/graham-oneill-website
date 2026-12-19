@@ -25,7 +25,7 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
         </>
       }
       reading={[
-        { label: 'QC Platform', href: '/tools#tool-qc-review' },
+        { label: 'Benefits Quality Control System', href: '/tools#tool-qc-review' },
         APS_GUIDE.accessMetrics,
       ]}
       sources={[
@@ -60,7 +60,7 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
         produce a different rate depending on the year.
       </p>
       <p>
-        Some years have no reading at all. In 2015, FNS found data quality problems in 42 of 53 state agencies'
+        Some years have no reading at all. In 2014 and 2015, USDA reviews found data quality problems in 42 of 53 state agencies'
         reviews and couldn't calculate a national rate (<Cite href={SOURCES.snapFy2015Measurement}>FNS</Cite>).
         Congress removed the quality control requirement for fiscal years 2020 and 2021
         (<Cite href={SOURCES.snapFy2022Release}>FNS</Cite>), so there are no national rates for those years either.

@@ -1,6 +1,5 @@
 import { Link } from 'wouter';
 import { APS_GUIDE, SOURCES, cfr7, cfr29, cfr42 } from '@/data/notes';
-import { META } from '@/data/site';
 import { Cite, NotePage, NoteTable } from './note-parts';
 
 const STAGES = [
@@ -125,12 +124,12 @@ export default function WhereAiTouchesABenefitsCase() {
         The <Link href="/tools">tools on this site</Link> sit at these stages:
       </p>
       <ul>
-        <li>Apply: the {META.taxCreditsAndBenefitsScreening.title}, benefits by immigration status, and the application in the community partner reporting system</li>
-        <li>Verify: the medical exemption form checker</li>
+        <li>Apply: Tax Help and Benefits in One Visit, Benefits by Immigration Status, and the application in the Community Partner Reporting System</li>
+        <li>Verify: the Medical Exemption Form Checker</li>
         <li>Interview and decide: the Tax and Benefits Policy Navigator</li>
-        <li>Notice: the plain language benefits glossary</li>
-        <li>Report changes and renew: the community partner reporting system</li>
-        <li>Quality control: QC Platform</li>
+        <li>Notice: the Plain Language Benefits Glossary</li>
+        <li>Report changes and renew: the Community Partner Reporting System</li>
+        <li>Quality control: the Benefits Quality Control System</li>
       </ul>
 
       <h2 id="the-blueprint">The blueprint</h2>

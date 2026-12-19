@@ -1,4 +1,4 @@
-// Plain language benefits glossary: one agency writer's story, from the Tools page to a hearing notice checked and made
+// Plain Language Benefits Glossary: one agency writer's story, from the Tools page to a hearing notice checked and made
 // plainer before it goes out, then the text reminder that goes with it checked against what scam texts do, opened by
 // a title card and closed by a card with the result.
 // Each caption names what it describes, so the recorder keeps the caption off the screen whenever that is out of frame.
@@ -10,7 +10,7 @@ export const video = {
     const search = page.getByRole('searchbox');
     const matches = page.getByRole('region', { name: 'Best matches first' });
     await r.begin('/tools', tool, {
-      label: 'Plain language benefits glossary',
+      label: 'Plain Language Benefits Glossary',
       title: 'An agency writer in Pennsylvania must tell a household its SNAP will end',
       detail: 'Will the household understand the notice?',
       where: 'grahamoneill.com/tools/plain-language-public-benefits-glossary',

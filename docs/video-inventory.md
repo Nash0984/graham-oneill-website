@@ -34,7 +34,7 @@ Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-vi
 | `06-quality` | A director checks that reviews are accurate | 34 | 490 KB |
 | `07-performance` | A director prepares the monthly report | 42 | 766 KB |
 | `08-administration` | A new system administrator's first day | 28 | 503 KB |
-| `09-integrations-ai` | A director checks connections and AI governance | 23 | 409 KB |
+| `09-integrations-ai` | A director checks case flags, AI governance and alerts | 23 | 409 KB |
 | `10-reviewer-work-queue` | A reviewer works through assigned cases | 24 | 467 KB |
 | `11-policy-reader` | A reviewer reads the policy behind a rule | 15 | 220 KB |
 
@@ -53,6 +53,8 @@ Shown together on `/tools` in the Partner change reporting row through `PartnerC
 The "Send a report" and "Report Medicaid hours" clips were taken off on 2026-12-12. They showed a web form that the app has retired: partners now send reports through the signed API. The Applied Policy Systems site does not show partner videos.
 
 ## Still to check
+
+- Checked 2026-12-19 against each source repo's main (review notes in the project folder `website-review-2026-12-19`). All 3 partner clips wait on a re-record: their end cards show a local test address, their cards use the old name, and sign-in, the person page and staff accounts changed on main. QC `07-performance` shows the old payment error rate warning, and `04`, `05`, `06`, `09` and `11` show empty pages with no outcome. The navigator and glossary tool videos also wait on a re-record. The website copies of the QC clips come from `e03b278`; qc_platform's own `videos:check-fresh` result applies to its newer Dec 19 renders, not to these files.
 
 - The navigator video shows the header from tax-benefits-policy-system pull request 21 (Tax and Benefits Policy Navigator); the live navigator shows it once that pull request is merged.
 - The Applied Policy Systems site keeps its own copies of the tool and QC videos, so each re-record needs a copy there too.

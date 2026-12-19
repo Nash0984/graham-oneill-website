@@ -97,7 +97,7 @@ export const CASES: CaseStudy[] = [
     outcome:
       'USDA publishes each year\'s SNAP payment error rate the following June, so I set measures that move sooner: list quality, call volume, form turnaround and how fast supervisors heard about errors.',
     source: {
-      label: 'Maryland DHS on its payment accuracy partners, including Georgetown and Code for America, June 25, 2026',
+      label: 'Maryland DHS on its payment accuracy work with Code for America, June 25, 2026',
       href: 'https://dhs.maryland.gov/maryland-delivers-nation-leading-turnaround-in-snap-payment-accuracy',
     },
     reading: [readingFor('did-the-error-rate-move-or-did-the-ruler')],

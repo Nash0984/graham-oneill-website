@@ -12,7 +12,7 @@ test('the glossary jurisdiction picker lists places by name, federal first', asy
   const { page, context } = await site.openPage();
   try {
     await page.goto(`${site.baseURL}/tools/plain-language-public-benefits-glossary`);
-    await page.getByRole('heading', { level: 1, name: 'Plain language benefits glossary' }).waitFor();
+    await page.getByRole('heading', { level: 1, name: 'Plain Language Benefits Glossary' }).waitFor();
     const labels = await page.getByTestId('select-lookup-jurisdiction').locator('option').allTextContents();
     assert.deepEqual(labels.slice(0, 2), ['All jurisdictions', 'Federal (US)']);
     const places = labels.slice(2);
@@ -29,7 +29,7 @@ test('the screening page does not scroll sideways at 320 px', async () => {
   try {
     await page.setViewportSize({ width: 320, height: 900 });
     await page.goto(`${site.baseURL}/tools/tax-credits-and-benefits-screening`);
-    await page.getByRole('heading', { level: 1, name: 'Tax help and benefits in one visit' }).waitFor();
+    await page.getByRole('heading', { level: 1, name: 'Tax Help and Benefits in One Visit' }).waitFor();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     assert.equal(overflow, 0);
   } finally {
@@ -61,7 +61,7 @@ test('on the immigration status tool at 320 px every tool bar link is on screen 
   try {
     await page.setViewportSize({ width: 320, height: 900 });
     await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status`);
-    await page.getByRole('heading', { level: 1, name: 'Benefits by immigration status' }).waitFor();
+    await page.getByRole('heading', { level: 1, name: 'Benefits by Immigration Status' }).waitFor();
     const bar = await page.locator('.tool-bar ul').evaluate((list) => ({ scroll: list.scrollWidth, client: list.clientWidth }));
     assert.ok(bar.scroll <= bar.client, `the tool bar scrolls sideways: ${bar.scroll} px in ${bar.client} px`);
 
@@ -99,7 +99,7 @@ test('the immigration status start page says when the federal answers and the st
   const { page, context } = await site.openPage();
   try {
     await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status`);
-    await page.getByRole('heading', { level: 1, name: 'Benefits by immigration status' }).waitFor();
+    await page.getByRole('heading', { level: 1, name: 'Benefits by Immigration Status' }).waitFor();
     const byline = await page.locator('.status-byline').textContent();
     assert.match(byline, /each federal answer here was checked against its law, rule or\s+court order on December 19, 2026\./u);
     assert.match(byline, /State and city rules were read on December 19, 2026\. Pennsylvania's list of its newest operations memos could not be read/u);

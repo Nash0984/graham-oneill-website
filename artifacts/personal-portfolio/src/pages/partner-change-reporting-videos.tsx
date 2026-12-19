@@ -31,7 +31,7 @@ function Recording({ id, title, first = false }: { id: string; title: string; fi
 export function PartnerChangeReportingVideos() {
   const [first, ...rest] = PARTNER_CHANGE_REPORTING_VIDEOS;
   return (
-    <section aria-label="Community partner reporting system video walkthroughs">
+    <section aria-label="Community Partner Reporting System video walkthroughs">
       <Recording {...first} first />
       <p>
         Recorded in a test version with practice records. The first two videos follow one report: a caseworker approves

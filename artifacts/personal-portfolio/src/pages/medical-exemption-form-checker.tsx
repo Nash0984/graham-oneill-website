@@ -41,7 +41,7 @@ import { ProposalNote, ReadFormScreen, type Proposals } from './medical-exemptio
 // The checker is a GOV.UK question flow: a start screen, one question per screen, the answer, and the model form.
 // Each screen has its own address (?step=), so the browser's Back button works. A question screen shows the
 // question, its answers and Continue; the rule behind it opens from "What the rule says" under the question.
-const TOOL_NAME = 'Medical exemption form checker';
+const TOOL_NAME = 'Medical Exemption Form Checker';
 const SITE_TITLE = `${TOOL_NAME} | Graham O'Neill`;
 const OFFLINE_URL = `${import.meta.env.BASE_URL}${OFFLINE_FILE}`;
 const REVIEW = 'review';

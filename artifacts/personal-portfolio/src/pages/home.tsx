@@ -82,15 +82,15 @@ export default function Home() {
         </div>
         <ul className="home-tools-grid">
           <li className="home-tools-card">
-            <h3><Link href="/tools/tax-credits-and-benefits-screening">Tax help and benefits in one visit</Link></h3>
+            <h3><Link href="/tools/tax-credits-and-benefits-screening">Tax Help and Benefits in One Visit</Link></h3>
             <p>One tax-site intake estimates a refund and checks selected public benefits. Results show next steps and where one program may help with another.</p>
           </li>
           <li className="home-tools-card">
-            <h3><Link href="/tools/benefits-by-immigration-status">Benefits by immigration status</Link></h3>
+            <h3><Link href="/tools/benefits-by-immigration-status">Benefits by Immigration Status</Link></h3>
             <p>Checks an immigration-document code against 18 federal program rules after H.R. 1.</p>
           </li>
           <li className="home-tools-card">
-            <h3><Link href="/tools/medical-exemption-form-checker">Medical exemption form checker</Link></h3>
+            <h3><Link href="/tools/medical-exemption-form-checker">Medical Exemption Form Checker</Link></h3>
             <p>Checks if a SNAP or Medicaid medical form is needed and compares it to federal rules.</p>
           </li>
           <li className="home-tools-card">

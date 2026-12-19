@@ -23,12 +23,12 @@ export const PUBLICATIONS: Entry[] = [
   {
     title: 'Innovations to Improve Access & Build a More Equitable Tax System',
     href: 'https://www.taxequityfunders.org/wp-content/uploads/2023/09/Innovation-Briefs-FINAL-Sept-2023.pdf',
-    meta: 'Tax Equity Funders Network and Prosperity Now, August 2023. Editor and publisher of six partner briefs',
+    meta: 'Tax Equity Funders Network and Prosperity Now, September 2023. Editor and publisher of six partner briefs',
   },
   {
     title: 'Examining Outreach Strategies for VITA Programs',
     href: getClaim('publication.vita-outreach-credit').sources[0].url,
-    meta: `Prosperity Now, January 2023. ${claimText('publication.vita-outreach-credit')}`,
+    meta: `Prosperity Now, February 2023. ${claimText('publication.vita-outreach-credit')}`,
   },
   {
     title: 'Alternative Tax-Refund Products: A VITA Program Opportunity?',
@@ -50,7 +50,7 @@ export const PUBLICATIONS: Entry[] = [
     href: 'https://www.phila.gov/media/20181128100255/2018-EITC-implementation-report.pdf',
     meta: 'City of Philadelphia, tax years 2015, 2016 and 2017. Writer and editor',
     extra: {
-      prefix: '. Earlier years: ',
+      prefix: '. Every year: ',
       label: 'Department of Revenue reports',
       href: 'https://www.phila.gov/departments/department-of-revenue/reports',
     },

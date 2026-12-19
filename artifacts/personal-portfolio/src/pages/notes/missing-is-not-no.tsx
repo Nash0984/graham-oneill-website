@@ -14,7 +14,7 @@ export default function MissingIsNotNo() {
         </>
       }
       reading={[
-        { label: 'Medical exemption form checker', href: '/tools/medical-exemption-form-checker' },
+        { label: 'Medical Exemption Form Checker', href: '/tools/medical-exemption-form-checker' },
         APS_GUIDE.verifyFromData,
       ]}
       sources={[
@@ -74,7 +74,7 @@ export default function MissingIsNotNo() {
       <p>
         An AI tool follows the same rule. If it can't find a fact, it says so and hands the case to a person. It never
         fills the gap with a guess. When an agency does ask for proof of an exemption, the{' '}
-        <Link href="/tools/medical-exemption-form-checker">medical exemption form checker</Link> on this site
+        <Link href="/tools/medical-exemption-form-checker">Medical Exemption Form Checker</Link> on this site
         shows whether its form asks for more than the federal rules require.
       </p>
 

@@ -591,7 +591,7 @@ for (const width of [390, 1280]) {
       const manifest = await manifestResponse.json();
       const overview = manifest.find((clip) => clip.id === '01-overview');
       assert.ok(overview && duration > 0 && Math.abs(duration - overview.duration) < 1, 'overview duration matches the exported recording');
-      assert.equal(await page.getByRole('region', { name: 'QC Platform video walkthroughs' }).locator('video').count(), manifest.length);
+      assert.equal(await page.getByRole('region', { name: 'Benefits Quality Control System video walkthroughs' }).locator('video').count(), manifest.length);
       await player.getByRole('button', { name: 'Play', exact: true }).click();
       await page.waitForFunction(() => document.querySelector('[data-testid="video-qc-review"]').currentTime > 0);
       await player.getByRole('button', { name: 'Pause', exact: true }).click();
@@ -613,7 +613,7 @@ test('Partner Change Reporting videos play and posters, captions and transcripts
   page.on('pageerror', (error) => errors.push(error.message));
   try {
     await page.goto(`${baseURL}/tools`);
-    const section = page.getByRole('region', { name: 'Community partner reporting system video walkthroughs' });
+    const section = page.getByRole('region', { name: 'Community Partner Reporting System video walkthroughs' });
     const videos = section.locator('video.tool-video');
     assert.equal(await videos.count(), PARTNER_CHANGE_REPORTING_VIDEOS.length, 'every listed walkthrough is rendered');
     await section.locator('details').evaluateAll((details) => details.forEach((detail) => { detail.open = true; }));
@@ -845,7 +845,7 @@ test('every Partner Change Reporting video and poster fits phone and tablet scre
   const page = await browser.newPage({ viewport: viewports[0], reducedMotion: 'reduce' });
   try {
     await page.goto(`${baseURL}/tools`);
-    const section = page.getByRole('region', { name: 'Community partner reporting system video walkthroughs' });
+    const section = page.getByRole('region', { name: 'Community Partner Reporting System video walkthroughs' });
     const videos = section.locator('video.tool-video');
     assert.equal(await videos.count(), PARTNER_CHANGE_REPORTING_VIDEOS.length, 'every listed walkthrough is rendered');
     await section.locator('details').evaluateAll((details) => details.forEach((detail) => { detail.open = true; }));
@@ -938,7 +938,7 @@ test('every Partner Change Reporting video keeps playing and usable through phon
   const page = await browser.newPage({ viewport: orientations[0], reducedMotion: 'reduce' });
   try {
     await page.goto(`${baseURL}/tools`);
-    const section = page.getByRole('region', { name: 'Community partner reporting system video walkthroughs' });
+    const section = page.getByRole('region', { name: 'Community Partner Reporting System video walkthroughs' });
     await section.locator('details').evaluateAll((details) => details.forEach((detail) => { detail.open = true; }));
 
     for (const { id, title } of PARTNER_CHANGE_REPORTING_VIDEOS) {
@@ -1021,10 +1021,10 @@ for (const width of [390, 1280]) {
     try {
       await page.goto(`${baseURL}/tools`);
       for (const [rowId, file, name] of [
-        ['tool-screening', 'tax-credits-and-benefits-screening', 'Tax help and benefits in one visit'],
-        ['tool-immigration-status', 'benefits-by-immigration-status', 'Benefits by immigration status'],
-        ['tool-form-checker', 'medical-exemption-form-checker', 'Medical exemption form checker'],
-        ['tool-plain-language-glossary', 'plain-language-public-benefits-glossary', 'Plain language benefits glossary'],
+        ['tool-screening', 'tax-credits-and-benefits-screening', 'Tax Help and Benefits in One Visit'],
+        ['tool-immigration-status', 'benefits-by-immigration-status', 'Benefits by Immigration Status'],
+        ['tool-form-checker', 'medical-exemption-form-checker', 'Medical Exemption Form Checker'],
+        ['tool-plain-language-glossary', 'plain-language-public-benefits-glossary', 'Plain Language Benefits Glossary'],
         ['tool-policy-navigator', 'tax-and-benefits-policy-navigator', 'Tax and Benefits Policy Navigator'],
       ]) {
         const row = page.locator('.tools-item', { has: page.locator(`#${rowId}`) });
@@ -1063,10 +1063,10 @@ test('every individual tool page uses the shared accessible video player with de
   page.on('pageerror', (error) => errors.push(error.message));
   try {
     for (const [route, file, name] of [
-      ['/tools/tax-credits-and-benefits-screening', 'tax-credits-and-benefits-screening', 'Tax help and benefits in one visit'],
-      ['/tools/benefits-by-immigration-status', 'benefits-by-immigration-status', 'Benefits by immigration status'],
-      ['/tools/medical-exemption-form-checker', 'medical-exemption-form-checker', 'Medical exemption form checker'],
-      ['/tools/plain-language-public-benefits-glossary', 'plain-language-public-benefits-glossary', 'Plain language benefits glossary'],
+      ['/tools/tax-credits-and-benefits-screening', 'tax-credits-and-benefits-screening', 'Tax Help and Benefits in One Visit'],
+      ['/tools/benefits-by-immigration-status', 'benefits-by-immigration-status', 'Benefits by Immigration Status'],
+      ['/tools/medical-exemption-form-checker', 'medical-exemption-form-checker', 'Medical Exemption Form Checker'],
+      ['/tools/plain-language-public-benefits-glossary', 'plain-language-public-benefits-glossary', 'Plain Language Benefits Glossary'],
     ]) {
       await page.goto(`${baseURL}${route}`);
       await page.locator('#tool-about-title').click();
@@ -1089,7 +1089,7 @@ test('every individual tool page uses the shared accessible video player with de
 });
 
 for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900]]) {
-  test(`benefits by immigration status answers by status and by program at ${label} width`, async () => {
+  test(`Benefits by Immigration Status answers by status and by program at ${label} width`, async () => {
     const page = await browser.newPage({ viewport: { width, height } });
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -1102,7 +1102,7 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
     try {
       await page.goto(`${baseURL}/tools/benefits-by-immigration-status`);
       // The start screen reads like the other tools': its title, one primary action, a second way in, and nothing sent.
-      await title.filter({ hasText: 'Benefits by immigration status' }).waitFor();
+      await title.filter({ hasText: 'Benefits by Immigration Status' }).waitFor();
       assert.match(await page.locator('.status-start').innerText(), /Nothing you type is sent\./);
       await page.getByTestId('button-start').click();
       await title.filter({ hasText: 'What papers does the person have?' }).waitFor();
@@ -1197,7 +1197,7 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       await page.getByTestId('text-detail-title').filter({ hasText: 'Visa holder, such as H-1B or F-1' }).waitFor();
 
       // The full table opens a status's answer.
-      await page.getByRole('navigation', { name: 'Benefits by immigration status' }).getByRole('link', { name: 'Every status and program' }).click();
+      await page.getByRole('navigation', { name: 'Benefits by Immigration Status' }).getByRole('link', { name: 'Every status and program' }).click();
       await title.filter({ hasText: 'Every status and program' }).waitFor();
       await page.getByTestId('button-status-tps').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Temporary Protected Status' }).waitFor();
@@ -1283,7 +1283,7 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
   };
   try {
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening`);
-    await page.getByRole('heading', { level: 1, name: 'Tax help and benefits in one visit' }).waitFor();
+    await page.getByRole('heading', { level: 1, name: 'Tax Help and Benefits in One Visit' }).waitFor();
     assert.match(await page.locator('.screener-start').innerText(), /cross-enrollment[\s\S]*consent to use[\s\S]*consent to disclose[\s\S]*does not affect tax preparation/);
     // The sample family without its consents: the return shows, and no benefits check runs.
     await page.getByTestId('button-sample-unsigned').click();
@@ -1827,13 +1827,13 @@ test('the screening opens answers saved before the consents screen, with the con
   }
 });
 
-test('the medical exemption form checker checks a form against the Medicaid rule and both rules', async () => {
+test('the Medical Exemption Form Checker checks a form against the Medicaid rule and both rules', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   try {
     await page.goto(`${baseURL}/tools/medical-exemption-form-checker`);
-    assert.match(await page.locator('h1').first().innerText(), /^Medical exemption form checker$/);
+    assert.match(await page.locator('h1').first().innerText(), /^Medical Exemption Form Checker$/);
     assert.match(await page.locator('.lede').innerText(), /federal work rules for the Supplemental Nutrition Assistance Program \(SNAP\) and Medicaid/);
     await page.getByTestId('button-start').click();
     await page.getByTestId('answer-program-medicaid').check();
@@ -1872,7 +1872,7 @@ test('the medical exemption form checker checks a form against the Medicaid rule
   }
 });
 
-test('the medical exemption form checker answers Do I need a form? and builds a letter that prints alone', async () => {
+test('the Medical Exemption Form Checker answers Do I need a form? and builds a letter that prints alone', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -1914,7 +1914,7 @@ test('the medical exemption form checker answers Do I need a form? and builds a 
   }
 });
 
-test('the SNAP medical exemption form checker works by keyboard at phone width and prints the form only', async () => {
+test('the SNAP Medical Exemption Form Checker works by keyboard at phone width and prints the form only', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -2030,7 +2030,7 @@ test('the SNAP medical exemption form checker works by keyboard at phone width a
   }
 });
 
-test('the plain language benefits glossary looks up a term and checks a notice by keyboard at phone width', async () => {
+test('the Plain Language Benefits Glossary looks up a term and checks a notice by keyboard at phone width', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));

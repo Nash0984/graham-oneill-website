@@ -215,13 +215,13 @@ export function offlinePage() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Medical exemption form checker | Graham O'Neill</title>
+<title>Medical Exemption Form Checker | Graham O'Neill</title>
 <meta name="description" content="See whether a person needs a SNAP or Medicaid medical exemption form, check a form against the federal work rules, and print a model form. Works offline.">
 <style>${STYLES}</style>
 </head>
 <body>
 <main>
-<h1>Medical exemption form checker</h1>
+<h1>Medical Exemption Form Checker</h1>
 <p>Have a SNAP or Medicaid medical exemption form in front of you? Check it against the federal rules: ${link({ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url })} for SNAP, and ${link({ label: SOURCES.frailRule.label, url: SOURCES.frailRule.url })} and ${link({ label: SOURCES.medicaidVerify.label, url: SOURCES.medicaidVerify.url })} for Medicaid, as changed by ${link(SOURCES.frailRuling)}. It helps the person asked for the form, the provider asked to sign it, caseworkers, and outreach and agency staff. It shows the least paperwork the federal rules require, so no one fills in more than that.</p>
 <p class="notice">The rules were read on their official pages on ${escape(longDate(CHECKED_ON))}. These are the federal rules, the least any form can ask for. States and some counties run SNAP and Medicaid. They can ask for more. Check with the agency that gave you the form. This copy works offline and was saved from grahamoneill.com/tools/medical-exemption-form-checker.</p>
 ${start()}

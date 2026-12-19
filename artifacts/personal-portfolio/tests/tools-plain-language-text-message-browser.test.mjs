@@ -13,7 +13,7 @@ test('the text message tab checks a sample, swaps curly quotes, and sends nothin
   const { page, context, requests } = await site.openPage();
   try {
     await page.goto(`${site.baseURL}/tools/plain-language-public-benefits-glossary?view=text`);
-    await page.getByRole('heading', { level: 1, name: 'Plain language benefits glossary' }).waitFor();
+    await page.getByRole('heading', { level: 1, name: 'Plain Language Benefits Glossary' }).waitFor();
     assert.equal(await page.getByRole('tab', { name: 'Check a text message' }).getAttribute('aria-selected'), 'true');
 
     await page.getByTestId('button-sample-risky').click();
@@ -43,7 +43,7 @@ test('the arrow keys move between all three tabs, and wrap at the ends', async (
   const { page, context } = await site.openPage();
   try {
     await page.goto(`${site.baseURL}/tools/plain-language-public-benefits-glossary`);
-    await page.getByRole('heading', { level: 1, name: 'Plain language benefits glossary' }).waitFor();
+    await page.getByRole('heading', { level: 1, name: 'Plain Language Benefits Glossary' }).waitFor();
     await page.getByRole('tab', { name: 'Look up a term' }).focus();
     const selected = () => page.locator('[role="tab"][aria-selected="true"]').textContent();
     await page.keyboard.press('ArrowRight');
