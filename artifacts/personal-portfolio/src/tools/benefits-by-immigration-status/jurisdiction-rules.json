@@ -814,15 +814,15 @@
           "rule": "Virginia covers green card holders under 19 and pregnant people during the five-year wait. Other adults in the wait get emergency care only.",
           "sources": [
             {
-              "label": "DMAS Medical Assistance Eligibility Manual, Appendix 1 Noncitizen Eligibility Chart (Transmittal DMAS-40)",
-              "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
-              "quote": "Lawful Permanent Resident 5-year waiting period not met Emergency Only Full Benefit Full Benefit",
-              "read": "2026-12-19"
-            },
-            {
               "label": "DMAS Medical Assistance Eligibility Manual M0220.200 (Transmittal DMAS-40)",
               "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
               "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+              "read": "2026-12-19"
+            },
+            {
+              "label": "DMAS Medical Assistance Eligibility Manual M0220.314 (Transmittal DMAS-40)",
+              "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+              "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
               "read": "2026-12-19"
             }
           ]
