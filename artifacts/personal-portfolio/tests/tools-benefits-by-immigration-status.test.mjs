@@ -32,12 +32,12 @@ test('every program links its rule to a primary source', () => {
   }
 });
 
-test('answers that rest on the 2025 and 2026 changes stay as checked on December 5, 2026', () => {
+test('answers that rest on the 2025 and 2026 changes stay as checked on December 19, 2026', () => {
   const at = (statusId, programId) => {
     const status = crosswalk.statuses.find((entry) => entry.id === statusId);
     return status.answers[crosswalk.programs.findIndex((program) => program.id === programId)];
   };
-  assert.equal(crosswalk.asOf, '2026-12-05');
+  assert.equal(crosswalk.asOf, '2026-12-19');
   assert.equal(at('ref', 'snap'), 'N', 'refugees without a green card lost SNAP (P.L. 119-21, sec. 10108)');
   assert.equal(at('lprh', 'snap'), 'Y', 'LPRs who were refugees have no wait');
   assert.equal(at('lpr', 'snap'), 'W');
@@ -178,10 +178,10 @@ test('work permit code A02 belongs to the lawful temporary resident status only,
   }
 });
 
-test('only the lawful temporary resident status carries its own checked day, 19 December 2026', () => {
-  const dated = crosswalk.statuses.filter((status) => status.checkedOn).map((status) => [status.id, status.checkedOn]);
-  assert.deepEqual(dated, [['ltr', '2026-12-19']]);
-  assert.equal(crosswalk.asOf, '2026-12-05', 'the other 22 statuses were last read on the table date');
+test('the federal table was read again on 19 December 2026 and the state and city rules keep their own earlier day', () => {
+  assert.equal(crosswalk.asOf, '2026-12-19');
+  assert.deepEqual(crosswalk.statuses.filter((status) => status.checkedOn).map((status) => status.id), [], 'one day covers the table');
+  assert.equal(jurisdictionRules.asOf, '2026-12-05', 'Pennsylvania, Philadelphia, Virginia, New York, New York City and Texas were not read again');
 });
 
 test('a person with no lawful status reads the same for unemployment, the Earned Income Credit and the Child Tax Credit, because a C18 work permit can meet each test', () => {
