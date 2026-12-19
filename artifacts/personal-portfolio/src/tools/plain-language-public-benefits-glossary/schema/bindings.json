@@ -1249,13 +1249,13 @@
     "authority_type": "cfr",
     "cfr_title": 45,
     "cfr_part": "261",
-    "cfr_section": "261.15",
+    "cfr_section": "261.56",
     "usc_title": null,
     "usc_section": null,
-    "citation_label": "45 CFR 261.15",
-    "authority_url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-II/part-261/subpart-A/section-261.15",
-    "staff_qc_operational_note": "Under 45 CFR 261.15, assistance may not be reduced or ended when a single custodial parent of a young child cannot get needed child care; jurisdiction good-cause and conciliation rules also apply.",
-    "last_verified_date": "2026-11-30"
+    "citation_label": "45 CFR 261.56",
+    "authority_url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-II/part-261/subpart-E/section-261.56",
+    "staff_qc_operational_note": "Under 45 CFR 261.56, assistance may not be reduced or ended for refusing required work when a single custodial parent of a child under age six shows they cannot get needed child care; each jurisdiction sets the criteria for showing it.",
+    "last_verified_date": "2026-12-19"
   },
   {
     "binding_id": "bind-tanf-countable-work-activity-primary",
@@ -2341,7 +2341,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series says to use simple, familiar words and phrases. This glossary suggests 'written promise to pay back money'. In SSI and SNAP resource rules, whether a loan is real turns on 20 CFR 416.1201 and 7 CFR 273.8.",
     "last_verified_date": "2026-12-01"
   },
@@ -2358,7 +2359,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series word table lists 'use' for 'utilize' and 'utilization'.",
     "last_verified_date": "2026-12-01"
   },
@@ -2375,7 +2377,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series says to use simple, familiar words and phrases. This glossary suggests 'help or make easier'.",
     "last_verified_date": "2026-12-01"
   },
@@ -2392,7 +2395,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series says to use simple, familiar words and phrases. This glossary suggests 'show or prove'.",
     "last_verified_date": "2026-12-01"
   },
@@ -2409,7 +2413,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series word table lists 'aid' or 'help' for 'assist' and 'assistance'. Keep official program titles as they are.",
     "last_verified_date": "2026-12-01"
   },
@@ -2443,7 +2448,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series says to use simple, familiar words and phrases. This glossary suggests 'proof or papers'.",
     "last_verified_date": "2026-12-01"
   },
@@ -2460,7 +2466,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series says to use simple, familiar words and phrases. This glossary suggests 'under the rule'.",
     "last_verified_date": "2026-12-01"
   },
@@ -2477,7 +2484,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series says to use simple, familiar words and phrases. This glossary suggests 'next or after'.",
     "last_verified_date": "2026-12-01"
   },
@@ -2494,7 +2502,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series says to use simple, familiar words and phrases. This glossary suggests 'before a date or step'.",
     "last_verified_date": "2026-12-01"
   },
@@ -2511,7 +2520,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series says to use simple, familiar words and phrases. This glossary suggests 'instead of'.",
     "last_verified_date": "2026-12-01"
   },
@@ -2528,7 +2538,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series says to use simple, familiar words and phrases. This glossary suggests 'pay or wages'.",
     "last_verified_date": "2026-12-01"
   },
@@ -2545,7 +2556,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series says to use simple, familiar words and phrases. This glossary suggests 'cost or bills'.",
     "last_verified_date": "2026-12-01"
   },
@@ -2562,7 +2574,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series says to use simple words; its word table lists 'begin' or 'start' for 'commence'.",
     "last_verified_date": "2026-12-01"
   },
@@ -2579,7 +2592,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series says to use simple, familiar words and phrases. This glossary suggests 'end or stop'.",
     "last_verified_date": "2026-12-01"
   },
@@ -2596,7 +2610,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series says to use simple, familiar words and phrases. This glossary suggests 'send or give'.",
     "last_verified_date": "2026-12-01"
   },
@@ -2613,7 +2628,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series word table lists 'issue' or 'publish' for 'promulgate'.",
     "last_verified_date": "2026-12-01"
   },
@@ -2630,7 +2646,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series says to use simple, familiar words and phrases. This glossary suggests 'matching or equal to'.",
     "last_verified_date": "2026-12-01"
   },
@@ -2647,7 +2664,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series says to use 'must' for requirements and to avoid 'shall', which can mean a duty or a prediction.",
     "last_verified_date": "2026-12-01"
   },
@@ -2664,7 +2682,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series says to use simple, familiar words and phrases. This glossary suggests 'if you choose'.",
     "last_verified_date": "2026-12-01"
   },
@@ -2681,7 +2700,8 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Plain Language Guide Series: Familiar terms",
-    "authority_url": "https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_url": "https://web.archive.org/web/20261018070931/https://digital.gov/guides/writing-understanding/familiar-terms",
+    "authority_is_archived_copy": true,
     "staff_qc_operational_note": "The Plain Language Guide Series says to use simple, familiar words and phrases. This glossary suggests 'money paid back to you'.",
     "last_verified_date": "2026-12-01"
   },
@@ -3089,7 +3109,7 @@
     "usc_title": null,
     "usc_section": null,
     "citation_label": "Utah Department of Workforce Services: HEAT",
-    "authority_url": "https://jobs.utah.gov/housing/scso/seal/heat.html",
+    "authority_url": "https://jobs.utah.gov/heat/",
     "staff_qc_operational_note": "Year-round Utah program. Local HEAT offices take applications and crisis requests. Bring power and heat bills and proof of last month's income.",
     "last_verified_date": "2026-12-01"
   },
