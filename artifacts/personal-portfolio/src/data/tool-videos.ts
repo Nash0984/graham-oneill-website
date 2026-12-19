@@ -8,7 +8,7 @@ export interface ToolVideo { file: string; seconds: number; shows: string }
 export const TOOL_VIDEOS = {
   'tax-credits-and-benefits-screening': {
     file: 'tax-credits-and-benefits-screening',
-    seconds: 132,
+    seconds: 130,
     shows:
       'A tax-site volunteer uses one intake for a sample family’s tax return and selected benefit checks. The taxpayer chooses which checks may use return information with consent to use, and separately whether listed details may be disclosed in a referral with consent to disclose. Results show possible next steps and how one program may help with another. The tool loads program rules online but sends no taxpayer answers. The taxpayer or tax site gives the printed referral to the agency; the website does not send it, and the agency decides eligibility.',
   },

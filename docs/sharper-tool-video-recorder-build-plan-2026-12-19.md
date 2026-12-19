@@ -48,7 +48,7 @@ name first. Graham merges.
   page at scale 1.5 gives 1280 by 720 frames. The page is 1920 by 1080 and the camera moves in on each step.
 - Step 2 gained a keyframe every 15 frames in the footage. Remotion decodes each frame from the last keyframe, and the
   default gap made the render slow and, once, fail with "No frame found at position".
-- The finished video is a second and last H.264 pass at constant rate factor 29, which gives 14.5 MB for 132 seconds.
+- The finished video is a second and last H.264 pass at constant rate factor 29, which gives 15 MB for 130 seconds.
 - Remotion pins `ws` and `zod` versions that fail `pnpm audit --audit-level=high`, which Cloudflare Pages runs on every
   build. Two overrides in `pnpm-workspace.yaml` raise them.
 - Branch: the session's own branch `claude/ecstatic-ptolemy-6w16rg`, not the one named in step 1.
