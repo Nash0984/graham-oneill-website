@@ -10,7 +10,7 @@ The detailed project context lives in `.agents/memory/` topic files. Keep each d
 
 ## JAWN Brand
 
-JAWN products are separate from this site. Their brand kit starts at `docs/brand/README.md` in the agency-benefits-and-tax-platform-jawn repository. It is a proposal that the owner has not approved. This site's voice follows `docs/website-voice.md`.
+JAWN products are separate from this site. Their brand kit starts at `docs/brand/README.md` in the jawn_the_younger repository. It is a proposal that the owner has not approved. This site's voice follows `docs/website-voice.md`.
 
 ## Keep Instructions In Their Right Place
 
