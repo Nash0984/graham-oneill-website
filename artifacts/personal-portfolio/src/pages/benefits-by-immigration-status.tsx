@@ -41,9 +41,9 @@ const KEY_ORDER: AnswerCode[] = ['Y', 'W', 'S', 'E', 'N', 'U'];
 const writtenDay = (isoDate: string) =>
   new Date(`${isoDate}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const AS_OF = writtenDay(CROSSWALK.asOf);
-/** The state and city rules have their own day: not every one was read again when the federal table was. */
+/** The state and city rules have their own day and their own gap. */
 const PLACES_AS_OF = writtenDay(RULES.asOf);
-const PLACES_NOTE = `State and city rules were read on ${PLACES_AS_OF}.`;
+const PLACES_NOTE = `State and city rules were read on ${PLACES_AS_OF}. Pennsylvania's list of its newest operations memos could not be read, so a memo issued after November 1, 2026 may be missing.`;
 const M274 =
   'https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/130-acceptable-documents-for-verifying-employment-authorization-and-identity/131-list-a-documents-that-establish-identity-and-employment-authorization';
 const SAVE = 'https://www.uscis.gov/save/current-user-agencies/commonly-used-immigration-documents';

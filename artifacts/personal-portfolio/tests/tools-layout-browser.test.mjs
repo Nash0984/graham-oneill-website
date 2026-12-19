@@ -102,7 +102,7 @@ test('the immigration status start page says when the federal answers and the st
     await page.getByRole('heading', { level: 1, name: 'Benefits by immigration status' }).waitFor();
     const byline = await page.locator('.status-byline').textContent();
     assert.match(byline, /each federal answer here was checked against its law, rule or\s+court order on December 19, 2026\./u);
-    assert.match(byline, /State and city rules were read on December 5, 2026\./u);
+    assert.match(byline, /State and city rules were read on December 19, 2026\. Pennsylvania's list of its newest operations memos could not be read/u);
   } finally {
     await context.close();
   }
