@@ -41,12 +41,9 @@ const KEY_ORDER: AnswerCode[] = ['Y', 'W', 'S', 'E', 'N', 'U'];
 const writtenDay = (isoDate: string) =>
   new Date(`${isoDate}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const AS_OF = writtenDay(CROSSWALK.asOf);
-/** A status added or rechecked after the whole table's date carries its own `checkedOn` day, and the page says so. */
-const checkedOnOf = (status: Status) => (status as { checkedOn?: string }).checkedOn;
-const LATER_CHECKS = STATUSES.flatMap((status) => {
-  const day = checkedOnOf(status);
-  return day ? [`The answers for ${status.name} were checked on ${writtenDay(day)}.`] : [];
-}).join(' ');
+/** The state and city rules have their own day: not every one was read again when the federal table was. */
+const PLACES_AS_OF = writtenDay(RULES.asOf);
+const PLACES_NOTE = `State and city rules were read on ${PLACES_AS_OF}.`;
 const M274 =
   'https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/130-acceptable-documents-for-verifying-employment-authorization-and-identity/131-list-a-documents-that-establish-identity-and-employment-authorization';
 const SAVE = 'https://www.uscis.gov/save/current-user-agencies/commonly-used-immigration-documents';
@@ -723,8 +720,8 @@ export default function BenefitsByImmigrationStatus() {
         </p>
         <p className="status-private">Nothing you type is sent.</p>
         <p className="status-byline">
-          Since 2025, one card can mean a dozen answers, so each answer here was checked against its law, rule or court
-          order on {AS_OF}. {LATER_CHECKS}
+          Since 2025, one card can mean a dozen answers, so each federal answer here was checked against its law, rule or
+          court order on {AS_OF}. {PLACES_NOTE}
         </p>
         <section className="status-other-ways" aria-labelledby="status-other-ways-title">
           <h2 id="status-other-ways-title">Other ways to check</h2>
@@ -1042,7 +1039,7 @@ export default function BenefitsByImmigrationStatus() {
           facts={[
             {
               term: 'Checked',
-              detail: `Against each law, rule or court order on ${AS_OF}. ${LATER_CHECKS}`,
+              detail: `Federal answers against each law, rule or court order on ${AS_OF}. ${PLACES_NOTE}`,
             },
             {
               term: 'Covers',
@@ -1058,7 +1055,7 @@ export default function BenefitsByImmigrationStatus() {
         <h3>Why I built it</h3>
         <p>
           Caseworkers, benefits navigators and volunteer tax preparers read these codes by hand. Since 2025, one card can mean a dozen
-          different answers. Every answer was checked against its law, rule or court order on {AS_OF}. {LATER_CHECKS}
+          different answers. Every federal answer was checked against its law, rule or court order on {AS_OF}. {PLACES_NOTE}
         </p>
         <h3>Use it with clients</h3>
         <ul>
@@ -1123,8 +1120,7 @@ export default function BenefitsByImmigrationStatus() {
 function HowSure({ status }: { status?: Status }) {
   return (
     <Tip label="How sure is this?" testId="button-how-sure">
-      <p>Checked against each law, rule or court order on {AS_OF}.</p>
-      {status && checkedOnOf(status) && <p>The answers for this status were checked on {writtenDay(checkedOnOf(status) as string)}.</p>}
+      <p>Federal answers were checked against each law, rule or court order on {AS_OF}. {PLACES_NOTE}</p>
       {status && <p>Papers that show this status: {status.documents}.</p>}
       <p>
         The agency makes the decision after it checks status in SAVE. Where an answer reads "Some people or some places," "Not settled" or
@@ -1427,7 +1423,7 @@ function AllStatuses({
       <div className="status-grid-wrap" tabIndex={0} role="region" aria-labelledby="status-grid-caption">
         <table className="status-grid">
           <caption id="status-grid-caption">
-            {where ? `Benefits by immigration status in ${where}` : 'Federal benefits by immigration status'}, as of {AS_OF}
+            {where ? `Benefits by immigration status in ${where}` : 'Federal benefits by immigration status'}, as of {where ? PLACES_AS_OF : AS_OF}
           </caption>
           <thead>
             <tr>

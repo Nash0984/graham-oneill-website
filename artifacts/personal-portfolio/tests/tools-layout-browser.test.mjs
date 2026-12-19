@@ -95,14 +95,14 @@ test('the visitor class B2 on an I-94 reads as a visa holder', async () => {
   }
 });
 
-test('the immigration status start page names the day the lawful temporary resident answers were checked', async () => {
+test('the immigration status start page says when the federal answers and the state and city rules were checked', async () => {
   const { page, context } = await site.openPage();
   try {
     await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status`);
     await page.getByRole('heading', { level: 1, name: 'Benefits by immigration status' }).waitFor();
     const byline = await page.locator('.status-byline').textContent();
-    assert.match(byline, /on December 5, 2026\./u);
-    assert.match(byline, /Lawful temporary resident \(1986 legalization\) were checked on December 19, 2026\./u);
+    assert.match(byline, /each federal answer here was checked against its law, rule or\s+court order on December 19, 2026\./u);
+    assert.match(byline, /State and city rules were read on December 5, 2026\./u);
   } finally {
     await context.close();
   }
