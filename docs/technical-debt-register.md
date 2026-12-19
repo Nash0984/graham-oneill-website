@@ -4,7 +4,7 @@ Audit of the whole repository on 2026-12-04, run on Node 26.14.0 and pnpm 10.26.
 
 The repository has no formal debt standard, so debt here means a gap between what the repo says and what it does, plus code and configuration nothing uses. The rules that are the owner's own are `AGENTS.md`, `.agents/memory/`, `docs/website-voice.md`, `docs/design-system.md` and the license review policy. Rules inherited from a project template are listed separately and are not treated as owner decisions.
 
-**Status review 2026-12-19**, from `main` at `057a502`. Each row below was checked against the files on `main`, and the proposed-call and finding cells were updated where the repository had changed. The audit text and the baseline table are as written on 2026-12-04. Commit `090e25b` (2026-12-15) removed several checks and notes this register relies on; rows it affects say so.
+**Status review 2026-12-19**, from `main` at `057a502`. Each row below was checked against the files on `main`, and the proposed-call and finding cells were updated where the repository had changed. The audit text and the baseline table are as written on 2026-12-04. Commit `090e25b` (2026-12-15) removed several checks and notes this register relies on; rows it affects say so. Rechecked the same day from `main` at `d2b27a8`: D3, the baseline note and the unexamined list were corrected, and every other row still matches.
 
 ## Baseline
 
@@ -18,7 +18,7 @@ The repository has no formal debt standard, so debt here means a gap between wha
 | `pnpm run check:dependencies` | fail, 1 high and 1 moderate | ran |
 | `pnpm run check:licenses` | fail, 3 packages | ran |
 
-The 28 test failures come from this audit sandbox having Playwright chromium build 1243 where the lockfile needs 1255. They are not a repository defect. Run the browser tests with `playwright install` on a clean machine before relying on them.
+The 28 test failures come from this audit sandbox having Playwright chromium build 1243 where the lockfile needs 1255. They are not a repository defect. Run the browser tests with `playwright install` on a clean machine before relying on them. Since 2026-11-23 the root `pnpm test` script runs `playwright install chromium` before the tests, so a machine that can download the browser gets the build the lockfile needs (checked 2026-12-19).
 
 ## Register
 
@@ -26,7 +26,7 @@ The 28 test failures come from this audit sandbox having Playwright chromium bui
 | --- | --- | --- | --- |
 | D1 | `dompurify` 3.4.17 (through `jspdf`) fails the dependency audit, GHSA-hrxw-jjj6-2g2j, and blocks every Cloudflare build | ran | Done. `pnpm-workspace.yaml` overrides `dompurify@^3` to 3.5.1 (checked 2026-12-19). |
 | D2 | License gate fails because Dependabot moved `axe-core` to 4.14.1 and `lightningcss` plus `lightningcss-linux-x64-gnu` to 1.33.0. `scripts/license-reviews.json` approves only 4.14.0 and 1.32.0 | ran | Superseded 2026-12-15: `scripts/license-reviews.json` and the license check were removed in `090e25b`, so there is no gate left to fail. Resolved in pull request #86 before that. |
-| D3 | `check:licenses`, `check:agent-memory` and `claims:check-links` were in neither `ci` nor `ci:cloudflare`, so D2 never failed a build | read | Partly fixed 2026-12-05: `ci` now runs `check:licenses` and `check:agent-memory`, both offline. `claims:check-links` stays out because it fetches external URLs and would fail builds on a remote outage. Superseded 2026-12-15: `check:licenses` and `check:agent-memory` no longer exist (removed in `090e25b`), so `ci` does not run them. `ci:cloudflare` still runs `check:dependencies` (`pnpm audit --audit-level=high`) and `scripts/ci/scan.sh`. |
+| D3 | `check:licenses`, `check:agent-memory` and `claims:check-links` were in neither `ci` nor `ci:cloudflare`, so D2 never failed a build | read | Partly fixed 2026-12-05: `ci` now runs `check:licenses` and `check:agent-memory`, both offline. `claims:check-links` stays out because it fetches external URLs and would fail builds on a remote outage. Superseded 2026-12-15: `check:licenses` and `check:agent-memory` no longer exist (removed in `090e25b`), so `ci` does not run them. `ci:cloudflare` still runs `check:dependencies` (`pnpm audit --audit-level=high`) and `scripts/ci/scan.sh`. Since 2026-12-12 (`d95fba4`) it also starts with `rules:fetch`, which copies the screening's rules from the rules API's published release. A timeout or any failure other than an API that is not set up yet fails the build, which is the remote-outage risk this row gives for leaving out `claims:check-links` (checked 2026-12-19). |
 | D4 | No GitHub Actions workflow. The only automated check is the Cloudflare Pages build. The pull request checklist is manual | read | Closed 2026-12-05, owner decision: no second CI. The Cloudflare Pages build already runs `ci:cloudflare` on every pull request. To block merges on a failure, require the Cloudflare check in GitHub branch protection. |
 | D5 | `docs/getting-started.md` told the reader to run `pnpm --filter @workspace/applied-policy-systems exec wrangler login`. That package is not in this workspace | read | Done. The sentence is gone from `docs/getting-started.md` (checked 2026-12-19). |
 | D6 | `scripts/src/hello.ts` and the `hello` script print one line and are template leftovers. The file is also the only input to the `scripts` typecheck, so deleting it fails `pnpm run typecheck` (error TS18003) | ran | Reduced 2026-12-05 to an empty module with a comment. The file stays because `typecheck` needs one input. The `hello` script now prints nothing. |
@@ -60,4 +60,4 @@ These came with the project template and no record shows the owner chose them. T
 
 ## Unexamined
 
-`artifacts/personal-portfolio/public` (17 MB of assets), the `.codacy` configuration, page and data code quality under `src/pages` and `src/data`, accessibility, whether the `.agents/memory` notes are still true, and dependency age beyond the audit.
+`artifacts/personal-portfolio/public` (17 MB of assets on 2026-12-04, 38 MB on 2026-12-19), the `.codacy` configuration, page and data code quality under `src/pages` and `src/data`, accessibility, whether the `.agents/memory` notes are still true, and dependency age beyond the audit.
