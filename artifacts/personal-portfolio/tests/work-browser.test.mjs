@@ -1153,7 +1153,8 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       const medicaidTip = medicaidRow.locator('.status-tip-panel');
       assert.ok(await medicaidTip.locator('a[href^="https://www.dhcs.ca.gov/"]').first().isVisible(), 'the tip links the DHCS notice');
       assert.match(await medicaidTip.innerText(), /"If you are affected, you will get state-funded full-scope Medi-Cal until June 30, 2027\."/, 'the tip quotes DHCS');
-      assert.match(await medicaidTip.innerText(), /read November 30, 2026/);
+      // Dec 19, 2026: each source shows the day it was last checked, here the day the DHCS page was read.
+      assert.match(await medicaidTip.innerText(), /DHCS: Medi-Cal changes \(last checked November 30, 2026\)/);
       await page.getByTestId('select-place').selectOption('');
       await page.getByTestId('text-lead').filter({ hasText: 'federal programs they can get now' }).waitFor();
       assert.match(await page.getByTestId('text-lead').innerText(), /^14 of 18\s+federal programs they can get now$/, 'federal rules only puts the count back');
@@ -1642,7 +1643,7 @@ test('the SNAP check uses the jurisdiction\'s utility allowance, the medical ded
     // $750 of pay and $50 is less than $1,000 rent and the $686 allowance: test (iii) of 7 CFR 273.2(i)(1).
     await page.getByTestId('text-snap-estimate').filter({ hasText: '$808' }).waitFor();
     const expedited = await page.getByTestId('text-snap-expedited').innerText();
-    assert.match(expedited, /They may get SNAP within 7 days of applying\. Test passed: Monthly gross income plus cash and bank accounts less than rent or mortgage plus utilities \(7 CFR 273\.2\(i\)\(1\)\(iii\)\)/);
+    assert.match(expedited, /They may get SNAP within 7 days of applying\. Test passed: Monthly gross income plus cash and bank accounts less than rent or mortgage plus utilities \(7 CFR 273\.2\(i\)\(1\)\(iii\) \(last checked [A-Z][a-z]+ \d{1,2}, \d{4}\)\)/);
     assert.doesNotMatch(expedited, /Rule snap\.|December 22, 2016/, 'no rule id or stand-in start day in the answer');
     assert.equal(await page.getByTestId('text-snap-expedited').locator('code').count(), 2, 'both rules sit in the rule details');
     await page.getByTestId('tip-snap').locator(':scope > summary').click();
