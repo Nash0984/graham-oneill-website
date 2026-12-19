@@ -6,6 +6,7 @@ import { SourceLink, ToolAbout, ToolBar, ToolFacts, ToolWalkthrough } from '@/co
 import { TOOL_VIDEOS } from '@/data/tool-videos';
 import CROSSWALK from '@/tools/benefits-by-immigration-status/crosswalk.json' with { type: 'json' };
 import JURISDICTION_RULES from '@/tools/benefits-by-immigration-status/jurisdiction-rules.json' with { type: 'json' };
+import { answerOn, type EffectiveAnswer } from '@/tools/benefits-by-immigration-status/effective';
 import sampleGreenCard from '@/tools/benefits-by-immigration-status/sample-green-card.webp';
 import sampleI94 from '@/tools/benefits-by-immigration-status/sample-i94.webp';
 import sampleWorkPermit from '@/tools/benefits-by-immigration-status/sample-work-permit.webp';
@@ -32,6 +33,8 @@ type PlaceAnswer =
 const RULES = JURISDICTION_RULES as { asOf: string; federalOptions: QuotedSource[]; leftOut: { name: string; reason: string }[]; jurisdictions: Place[] };
 const PLACES: Place[] = RULES.jurisdictions;
 const PROGRAMS: Program[] = CROSSWALK.programs;
+/** Answers that change on a day the law sets. The page reads today's date each time it shows an answer. */
+const EFFECTIVE: EffectiveAnswer[] = CROSSWALK.effective;
 const STATUSES: Status[] = CROSSWALK.statuses;
 const ANSWER_ORDER: AnswerCode[] = ['Y', 'W', 'S', 'E', 'N', 'C', 'U'];
 const KEY_ORDER: AnswerCode[] = ['Y', 'W', 'S', 'E', 'N', 'U'];
@@ -204,7 +207,9 @@ function placeAnswer(placeId: string, programId: string, statusId: string): Plac
 /** The answer mark that shows for a status and program where the person lives: the jurisdiction's, or else federal. */
 function codeFor(status: Status, index: number, placeId: string) {
   const local = placeId ? placeAnswer(placeId, PROGRAMS[index].id, status.id) : null;
-  return local?.kind === 'rule' ? local.rule.answer : status.answers[index];
+  if (local?.kind === 'rule') return local.rule.answer;
+  const today = new Date().toISOString().slice(0, 'YYYY-MM-DD'.length);
+  return answerOn(status.answers[index], status.id, PROGRAMS[index].id, today, EFFECTIVE);
 }
 
 /** A jurisdiction's source as the shared source line takes it: checked on the day it was read. */
