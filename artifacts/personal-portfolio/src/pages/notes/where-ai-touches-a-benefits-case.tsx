@@ -125,11 +125,11 @@ export default function WhereAiTouchesABenefitsCase() {
         The <Link href="/tools">tools on this site</Link> sit at these stages:
       </p>
       <ul>
-        <li>Apply: the {META.taxCreditsAndBenefitsScreening.title}, benefits by immigration status, and the application in partner change reporting</li>
+        <li>Apply: the {META.taxCreditsAndBenefitsScreening.title}, benefits by immigration status, and the application in the community partner reporting system</li>
         <li>Verify: the medical exemption form checker</li>
         <li>Interview and decide: the Tax and Benefits Policy Navigator</li>
         <li>Notice: the plain language benefits glossary</li>
-        <li>Report changes and renew: partner change reporting</li>
+        <li>Report changes and renew: the community partner reporting system</li>
         <li>Quality control: QC Platform</li>
       </ul>
 

@@ -613,7 +613,7 @@ test('Partner Change Reporting videos play and posters, captions and transcripts
   page.on('pageerror', (error) => errors.push(error.message));
   try {
     await page.goto(`${baseURL}/tools`);
-    const section = page.getByRole('region', { name: 'Partner change reporting video walkthroughs' });
+    const section = page.getByRole('region', { name: 'Community partner reporting system video walkthroughs' });
     const videos = section.locator('video.tool-video');
     assert.equal(await videos.count(), PARTNER_CHANGE_REPORTING_VIDEOS.length, 'every listed walkthrough is rendered');
     await section.locator('details').evaluateAll((details) => details.forEach((detail) => { detail.open = true; }));
@@ -845,7 +845,7 @@ test('every Partner Change Reporting video and poster fits phone and tablet scre
   const page = await browser.newPage({ viewport: viewports[0], reducedMotion: 'reduce' });
   try {
     await page.goto(`${baseURL}/tools`);
-    const section = page.getByRole('region', { name: 'Partner change reporting video walkthroughs' });
+    const section = page.getByRole('region', { name: 'Community partner reporting system video walkthroughs' });
     const videos = section.locator('video.tool-video');
     assert.equal(await videos.count(), PARTNER_CHANGE_REPORTING_VIDEOS.length, 'every listed walkthrough is rendered');
     await section.locator('details').evaluateAll((details) => details.forEach((detail) => { detail.open = true; }));
@@ -938,7 +938,7 @@ test('every Partner Change Reporting video keeps playing and usable through phon
   const page = await browser.newPage({ viewport: orientations[0], reducedMotion: 'reduce' });
   try {
     await page.goto(`${baseURL}/tools`);
-    const section = page.getByRole('region', { name: 'Partner change reporting video walkthroughs' });
+    const section = page.getByRole('region', { name: 'Community partner reporting system video walkthroughs' });
     await section.locator('details').evaluateAll((details) => details.forEach((detail) => { detail.open = true; }));
 
     for (const { id, title } of PARTNER_CHANGE_REPORTING_VIDEOS) {
