@@ -33,7 +33,7 @@ The owner wants the tool to use the federal and jurisdiction-level coverage the 
 
 ### Total rules coverage across all repositories
 
-`qc_platform/research/rules-inventory/` holds the cross-repository rules corpus, built from 8 owned repositories (`apsllccode`, `income-verification-screens`, `jawnarch`, `JAWNmono1`, `og2`, `ogqc1`, `qc_platform`, `qc_platform_ag`). Its README states the scope as all United States tax and benefit programs at every federal, state, DC, territorial, tribal, county, city and district level. Figures below are copied from its README and `PORTFOLIO-COVERAGE.md` (November 2026), not recounted.
+`qc_platform/research/rules-inventory/` holds the cross-repository rules corpus, built from 8 owned repositories (`apsllccode`, `jawn_the_younger`, `jawnarch`, `JAWNmono1`, `og2`, `ogqc1`, `qc_platform`, `qc_platform_ag`). Its README states the scope as all United States tax and benefit programs at every federal, state, DC, territorial, tribal, county, city and district level. Figures below are copied from its README and `PORTFOLIO-COVERAGE.md` (November 2026), not recounted.
 
 | Measure | Count |
 | --- | ---: |
