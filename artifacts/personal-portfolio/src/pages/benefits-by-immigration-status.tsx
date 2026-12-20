@@ -6,7 +6,7 @@ import { SourceLink, ToolAbout, ToolBar, ToolFacts, ToolWalkthrough } from '@/co
 import { TOOL_VIDEOS } from '@/data/tool-videos';
 import CROSSWALK from '@/tools/benefits-by-immigration-status/crosswalk.json' with { type: 'json' };
 import JURISDICTION_RULES from '@/tools/benefits-by-immigration-status/jurisdiction-rules.json' with { type: 'json' };
-import { answerOn, type EffectiveAnswer } from '@/tools/benefits-by-immigration-status/effective';
+import { federalAnswerOn, tablesOn, RULES_LOADED, RELEASE_COMMIT, type Basis } from '@/tools/benefits-by-immigration-status/rules-release.js';
 import sampleGreenCard from '@/tools/benefits-by-immigration-status/sample-green-card.webp';
 import sampleI94 from '@/tools/benefits-by-immigration-status/sample-i94.webp';
 import sampleWorkPermit from '@/tools/benefits-by-immigration-status/sample-work-permit.webp';
@@ -16,14 +16,16 @@ type Program = (typeof CROSSWALK.programs)[number];
 type Status = (typeof CROSSWALK.statuses)[number];
 
 /** A source a jurisdiction's rule rests on, with its exact words and the day they were read. */
-type QuotedSource = { label: string; url: string; quote: string; read: string; archivedCopy?: boolean };
+type QuotedSource = { label: string; url: string; quote?: string; read?: string; archivedCopy?: boolean };
 type PlaceRule = { program: string; statuses: string[]; answer: string; word: string; rule: string; sources: QuotedSource[] };
+/** A jurisdiction rule's page words and the quotes this page holds for its sources; the statuses, the answer and the law come from the rules release. */
+type PlaceText = { id: string; word: string; rule: string; sources: QuotedSource[] };
 type Unconfirmed = { program: string; statuses: string[]; reason: string };
 type SameAsFederal = { program: string; reason: string; sources: QuotedSource[] };
 type Place =
-  | { id: string; name: string; agency: string; rules: PlaceRule[]; notConfirmed: Unconfirmed[]; matchesFederal?: SameAsFederal[] }
+  | { id: string; name: string; agency: string; rules: PlaceText[]; notConfirmed: Unconfirmed[]; matchesFederal?: SameAsFederal[] }
   | { id: string; name: string; follows: string };
-type RuleBook = Place & { rules: PlaceRule[] };
+type RuleBook = Place & { rules: PlaceText[] };
 /** What a jurisdiction says for one status and one program: its own answer, or that its rule could not be confirmed. */
 type PlaceAnswer =
   | { kind: 'rule'; where: string; rule: PlaceRule }
@@ -33,8 +35,6 @@ type PlaceAnswer =
 const RULES = JURISDICTION_RULES as { asOf: string; federalOptions: QuotedSource[]; leftOut: { name: string; reason: string }[]; jurisdictions: Place[] };
 const PLACES: Place[] = RULES.jurisdictions;
 const PROGRAMS: Program[] = CROSSWALK.programs;
-/** Answers that change on a day the law sets. The page reads today's date each time it shows an answer. */
-const EFFECTIVE: EffectiveAnswer[] = CROSSWALK.effective;
 const STATUSES: Status[] = CROSSWALK.statuses;
 const ANSWER_ORDER: AnswerCode[] = ['Y', 'W', 'S', 'E', 'N', 'C', 'U'];
 const KEY_ORDER: AnswerCode[] = ['Y', 'W', 'S', 'E', 'N', 'U'];
@@ -179,6 +179,25 @@ function choicesForCode(code: string, docId: DocId): Status[] {
 }
 
 const answer = (code: string) => CROSSWALK.answers[code as AnswerCode];
+/** Today as the rules read it: answers come from the version of each rule in force on this day. */
+const today = () => new Date().toISOString().slice(0, 'YYYY-MM-DD'.length);
+/** A source as the page shows it: the release's link and quote, with this page's own label and, where the release has no quote, its quote for the same link. */
+function withQuotes(basis: Basis[], held: QuotedSource[]): QuotedSource[] {
+  const shown = basis.map((item) => {
+    const own = held.find((source) => source.url === item.url);
+    return { label: own?.label ?? item.label, url: item.url, quote: item.quote ?? own?.quote, read: item.read ?? own?.read, archivedCopy: own?.archivedCopy };
+  });
+  // The release can cite a source by another address than the one this page holds. With no quote among the release's, the page's own sources show too.
+  return shown.some((source) => source.quote) ? shown : [...shown, ...held.filter((source) => !shown.some((item) => item.url === source.url))];
+}
+/** A jurisdiction's rules on a day: each page entry joined to its rule in the release by rule id. A rule with no version in force that day is left out. */
+function rulesOf(book: RuleBook, date: string): PlaceRule[] {
+  const live = new Map((tablesOn(date).places.get(book.id) ?? []).map((rule) => [rule.id, rule]));
+  return book.rules.flatMap((text) => {
+    const rule = live.get(text.id);
+    return rule ? [{ program: rule.program, statuses: rule.statuses, answer: rule.answer, word: text.word, rule: text.rule, sources: withQuotes(rule.sources, text.sources) }] : [];
+  });
+}
 const placeById = (id: string | undefined) => PLACES.find((place) => place.id === id);
 /** The jurisdiction whose rules apply: a city that follows its state's rules reads them from there. */
 function ruleBook(id: string | undefined): RuleBook | undefined {
@@ -192,7 +211,7 @@ function ruleBook(id: string | undefined): RuleBook | undefined {
 function placeAnswer(placeId: string, programId: string, statusId: string): PlaceAnswer | null {
   const book = ruleBook(placeId);
   if (!book || !('agency' in book)) return null;
-  const rule = book.rules.find((entry) => entry.program === programId && entry.statuses.includes(statusId));
+  const rule = rulesOf(book, today()).find((entry) => entry.program === programId && entry.statuses.includes(statusId));
   if (rule) return { kind: 'rule', where: book.name, rule };
   const open = book.notConfirmed.find((entry) => entry.program === programId && entry.statuses.includes(statusId));
   if (open) return { kind: 'unconfirmed', where: book.name, reason: open.reason };
@@ -205,12 +224,17 @@ function placeAnswer(placeId: string, programId: string, statusId: string): Plac
 function codeFor(status: Status, index: number, placeId: string) {
   const local = placeId ? placeAnswer(placeId, PROGRAMS[index].id, status.id) : null;
   if (local?.kind === 'rule') return local.rule.answer;
-  const today = new Date().toISOString().slice(0, 'YYYY-MM-DD'.length);
-  return answerOn(status.answers[index], status.id, PROGRAMS[index].id, today, EFFECTIVE);
+  return federalAnswerOn(PROGRAMS[index].id, status.id, today())?.answer ?? 'U';
 }
 
 /** A jurisdiction's source as the shared source line takes it: checked on the day it was read. */
 const quotedSourceLink = (source: QuotedSource) => ({ label: source.label, url: source.url, checkedOn: source.read, archivedCopy: source.archivedCopy === true });
+
+/** The law behind a federal answer: the quote and link the rules release holds for this status and program. */
+function FederalBasis({ programId, statusId }: { programId: string; statusId: string }) {
+  const basis = federalAnswerOn(programId, statusId, today())?.basis ?? [];
+  return basis.length > 0 ? <QuotedSources sources={basis} /> : null;
+}
 
 /** The place a saved history entry names, if it is still on the list. */
 function savedPlace(saved: unknown) {
@@ -511,7 +535,7 @@ function QuotedSources({ sources }: { sources: QuotedSource[] }) {
     <>
       {sources.map((source, position) => (
         <blockquote key={`${source.url}-${position}`} cite={source.url}>
-          <p>"{source.quote}"</p>
+          {source.quote && <p>"{source.quote}"</p>}
           <p className="status-sources">
             <SourceLink source={quotedSourceLink(source)} />.
           </p>
@@ -562,7 +586,21 @@ function placeMarker(local: PlaceAnswer | null) {
   );
 }
 
+/** The page when the rules could not load at all: no answer is shown rather than a guess. */
+function RulesMissing() {
+  return (
+    <div className="tool-answer status-sheet" role="alert" data-testid="text-rules-missing">
+      <h1>The rules did not load</h1>
+      <p>This tool reads its answers from the rules release {RELEASE_COMMIT.slice(0, 8)}. Neither the rules service nor the copy kept with this page loaded, so no answer is shown. Reload the page to try again.</p>
+    </div>
+  );
+}
+
 export default function BenefitsByImmigrationStatus() {
+  return RULES_LOADED ? <StatusTool /> : <RulesMissing />;
+}
+
+function StatusTool() {
   const codeField = useId();
   const codeHint = useId();
   const codeError = useId();
@@ -1292,6 +1330,7 @@ function AnswerSheet({
                       <p className="status-sources">
                         Sources: <Sources program={program} />.
                       </p>
+                      {local?.kind !== 'rule' && <FederalBasis programId={programId} statusId={status.id} />}
                       {local && <PlaceNote local={local} />}
                     </AnswerRow>
                   );
@@ -1353,6 +1392,7 @@ function AnswerSheet({
                 local={local}
               >
                 <p>Look for: {entry.documents}.</p>
+                {local?.kind !== 'rule' && <FederalBasis programId={program.id} statusId={entry.id} />}
                 {local && <PlaceNote local={local} />}
               </AnswerRow>
             );
@@ -1468,7 +1508,7 @@ function AllStatuses({
                     <span>{status.documents}</span>
                   </a>
                 </th>
-                {status.answers.map((_, index) => {
+                {PROGRAMS.map((_, index) => {
                   const code = codeFor(status, index, place);
                   const local = place ? placeAnswer(place, PROGRAMS[index].id, status.id) : null;
                   const word = local?.kind === 'rule' ? local.rule.word : answer(code).word;

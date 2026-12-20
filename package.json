@@ -6,6 +6,7 @@
     "ci": "pnpm run typecheck && pnpm run lint && pnpm test && pnpm run build",
     "ci:cloudflare": "pnpm run rules:fetch && pnpm run ci && pnpm run check:dependencies && bash scripts/ci/scan.sh",
     "rules:fetch": "node scripts/rules-loading/copy-benefit-and-tax-rules.mjs --from-api",
+    "rules:immigration": "node scripts/rules-loading/copy-immigration-rules.mjs",
     "check:dependencies": "pnpm audit --audit-level=high",
     "check:security": "bash scripts/ci/scan.sh --local",
     "dev": "pnpm --filter @workspace/personal-portfolio run dev",

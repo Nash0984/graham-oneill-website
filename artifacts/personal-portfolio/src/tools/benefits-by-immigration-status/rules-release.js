@@ -1,0 +1,81 @@
+// The answers of the Benefits By Immigration Status tool, read from the pinned rules release (release.json), not kept in
+// this folder. Each program has one rule, immigration.<program>.status-answer, and each jurisdiction that changes a federal
+// answer has more, immigration.<program>.status-answer-<statuses>.<code>. A rule is a decision table: one case per
+// immigration status, with the answer that case gives and the law behind it, in dated versions. This file loads the
+// pinned pack through the same loader the screening uses (../benefit-and-tax-rules/pinned-pack.js), then reads the table
+// for the day the visitor is on. Page words (a program's rule sentence, a jurisdiction rule's plain-words line) stay in
+// crosswalk.json and jurisdiction-rules.json; the answer and its quoted law come only from here.
+import RELEASE from './release.json' with { type: 'json' };
+import { loadPinned, recordsFromApi } from '../benefit-and-tax-rules/pinned-pack.js';
+import { plain } from '../benefit-and-tax-rules/rules-for-the-browser.js';
+
+/** The bundled copy of the pinned records, written by scripts/rules-loading/copy-immigration-rules.mjs. Node, which runs the tests, needs the JSON import attribute; Vite does not. */
+function bundledRecords() {
+  return (typeof window === 'undefined' ? import('./rules.json', { with: { type: 'json' } }) : import('./rules.json')).then((loaded) => loaded.default);
+}
+
+const { files, source } = await loadPinned({
+  release: RELEASE,
+  inBrowser: typeof window !== 'undefined',
+  fetchRules: globalThis.fetch?.bind(globalThis),
+  fromApi: recordsFromApi,
+  bundled: bundledRecords,
+  empty: [],
+});
+
+/** Where the rules came from: 'rules API' or 'bundled copy'; null when neither loaded. */
+export const RULES_SOURCE = source;
+/** False when the rules could not load at all; the page then says so instead of showing answers. */
+export const RULES_LOADED = source !== null;
+export const IMMIGRATION_RULES = files;
+export const RELEASE_COMMIT = RELEASE.commit;
+
+const FEDERAL = /^immigration\.([a-z0-9]+)\.status-answer$/u;
+const PLACE = /^immigration\.([a-z0-9]+)\.status-answer-[a-z0-9-]+\.([a-z]{2})$/u;
+
+/** The version of a rule in force on a day (YYYY-MM-DD, compared as text). A draft version counts: the proposed rule is shown as proposed. */
+export const versionOn = (record, date) => record.versions.find((version) => version.effective.from <= date && (!version.effective.to || date <= version.effective.to));
+
+/** Plain ASCII text: the zero-width marks some sources carry (word joiner, zero-width space, byte order mark) are dropped first, then the site's plain-text rule applies. */
+const clean = (text) => plain(text.replace(/[\u2060\u200b\ufeff]/gu, ''));
+
+/** The law behind one case, in plain ASCII: the case's own sources, else the version's. */
+function basisOf(entry, version) {
+  const own = entry.legal_basis?.length ? entry.legal_basis : (version.legal_basis ?? []);
+  const seen = new Set();
+  return own
+    .map((item) => ({ label: clean(item.citation), url: item.url, quote: item.quote ? clean(item.quote) : undefined, read: item.retrieved_at }))
+    .filter((item) => { const key = `${item.label}|${item.url}|${item.quote}`; return seen.has(key) ? false : seen.add(key); });
+}
+
+const tables = new Map();
+/** Every answer on a day, built once per day: federal by "program/status", and each jurisdiction's rules in id order. */
+export function tablesOn(date, records = IMMIGRATION_RULES) {
+  const key = records === IMMIGRATION_RULES ? date : null;
+  if (key && tables.has(key)) return tables.get(key);
+  const federal = new Map();
+  const places = new Map();
+  for (const record of records) {
+    const version = versionOn(record, date);
+    if (!version) continue;
+    const fed = FEDERAL.exec(record.id);
+    const place = PLACE.exec(record.id);
+    if (fed) {
+      for (const entry of version.logic.cases) federal.set(`${fed[1]}/${entry.when.args[1]}`, { answer: entry.then, basis: basisOf(entry, version), proposed: version.status === 'draft' });
+    } else if (place) {
+      const answers = new Set(version.logic.cases.map((entry) => entry.then));
+      if (answers.size !== 1) throw new Error(`${record.id} gives more than one answer; the page reads one answer per jurisdiction rule.`);
+      const list = places.get(place[2]) ?? [];
+      const seen = new Set();
+      const basis = version.logic.cases.flatMap((entry) => basisOf(entry, version)).filter((item) => { const k = `${item.label}|${item.url}|${item.quote}`; return seen.has(k) ? false : seen.add(k); });
+      list.push({ id: record.id, program: place[1], statuses: version.logic.cases.map((entry) => entry.when.args[1]), answer: [...answers][0], sources: basis });
+      places.set(place[2], list);
+    }
+  }
+  const built = { federal, places };
+  if (key) tables.set(key, built);
+  return built;
+}
+
+/** The federal answer for a program and a status on a day: { answer, basis[], proposed }, or undefined when the rules have none. */
+export const federalAnswerOn = (programId, statusId, date) => tablesOn(date).federal.get(`${programId}/${statusId}`);

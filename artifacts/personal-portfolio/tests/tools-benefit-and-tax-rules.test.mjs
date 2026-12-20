@@ -96,8 +96,8 @@ test(hasRulesClone
 
 test('the site keeps no evaluator of its own', () => {
   const siteFiles = fs.readdirSync(folder, { recursive: true }).filter((name) => name.endsWith('.js')).map((name) => name.split(path.sep).join('/'));
-  assert.deepEqual(siteFiles.sort(), ['rule-book.js', 'rule-engine/rule-book.js', 'rule-files.js', 'rules-for-the-browser.js']);
-  for (const name of ['rule-files.js', 'rules-for-the-browser.js']) assert.doesNotMatch(fs.readFileSync(path.join(folder, name), 'utf8'), /\bclass\b|evaluate\(|\.value\(/u, `${name} loads and splits rules; the engine evaluates`);
+  assert.deepEqual(siteFiles.sort(), ['pinned-pack.js', 'rule-book.js', 'rule-engine/rule-book.js', 'rule-files.js', 'rules-for-the-browser.js']);
+  for (const name of ['pinned-pack.js', 'rule-files.js', 'rules-for-the-browser.js']) assert.doesNotMatch(fs.readFileSync(path.join(folder, name), 'utf8'), /\bclass\b|evaluate\(|\.value\(/u, `${name} loads and splits rules; the engine evaluates`);
   assert.doesNotMatch(fs.readFileSync(path.join(folder, 'rule-book.js'), 'utf8'), /\bclass\b|function /u, 'rule-book.js only builds the book; the engine evaluates');
 });
 

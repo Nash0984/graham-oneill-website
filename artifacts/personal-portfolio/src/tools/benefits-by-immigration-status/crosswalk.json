@@ -424,26 +424,6 @@
         "F",
         "E",
         "DV"
-      ],
-      "answers": [
-        "W",
-        "W",
-        "S",
-        "N",
-        "Y",
-        "Y",
-        "Y",
-        "W",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y"
       ]
     },
     {
@@ -457,26 +437,6 @@
         "CU",
         "CH",
         "HA"
-      ],
-      "answers": [
-        "Y",
-        "Y",
-        "S",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y"
       ]
     },
     {
@@ -486,27 +446,7 @@
       "codes": [
         "A02"
       ],
-      "codeFamilies": [],
-      "answers": [
-        "N",
-        "N",
-        "N",
-        "N",
-        "Y",
-        "Y",
-        "N",
-        "S",
-        "Y",
-        "N",
-        "E",
-        "Y",
-        "Y",
-        "N",
-        "Y",
-        "Y",
-        "Y",
-        "S"
-      ]
+      "codeFamilies": []
     },
     {
       "id": "ref",
@@ -515,27 +455,7 @@
       "codes": [
         "A03"
       ],
-      "codeFamilies": [],
-      "answers": [
-        "N",
-        "Y",
-        "S",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "S",
-        "Y",
-        "N",
-        "E",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y"
-      ]
+      "codeFamilies": []
     },
     {
       "id": "asy",
@@ -544,27 +464,7 @@
       "codes": [
         "A05"
       ],
-      "codeFamilies": [],
-      "answers": [
-        "N",
-        "Y",
-        "S",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "S",
-        "Y",
-        "N",
-        "E",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y"
-      ]
+      "codeFamilies": []
     },
     {
       "id": "wh",
@@ -573,27 +473,7 @@
       "codes": [
         "A10"
       ],
-      "codeFamilies": [],
-      "answers": [
-        "N",
-        "Y",
-        "S",
-        "N",
-        "Y",
-        "Y",
-        "Y",
-        "S",
-        "Y",
-        "N",
-        "E",
-        "C",
-        "Y",
-        "N",
-        "Y",
-        "Y",
-        "Y",
-        "Y"
-      ]
+      "codeFamilies": []
     },
     {
       "id": "cat",
@@ -603,27 +483,7 @@
         "A10",
         "C18"
       ],
-      "codeFamilies": [],
-      "answers": [
-        "N",
-        "N",
-        "N",
-        "N",
-        "Y",
-        "Y",
-        "N",
-        "S",
-        "Y",
-        "N",
-        "E",
-        "N",
-        "Y",
-        "N",
-        "Y",
-        "Y",
-        "Y",
-        "S"
-      ]
+      "codeFamilies": []
     },
     {
       "id": "par",
@@ -632,54 +492,14 @@
       "codes": [
         "C11"
       ],
-      "codeFamilies": [],
-      "answers": [
-        "N",
-        "W",
-        "S",
-        "N",
-        "Y",
-        "Y",
-        "Y",
-        "S",
-        "Y",
-        "N",
-        "E",
-        "Y",
-        "Y",
-        "S",
-        "Y",
-        "Y",
-        "Y",
-        "Y"
-      ]
+      "codeFamilies": []
     },
     {
       "id": "che",
       "name": "Cuban or Haitian entrant",
       "documents": "I-94 Cuban/Haitian Entrant",
       "codes": [],
-      "codeFamilies": [],
-      "answers": [
-        "Y",
-        "Y",
-        "S",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "S",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y"
-      ]
+      "codeFamilies": []
     },
     {
       "id": "cofa",
@@ -691,27 +511,7 @@
         "CFA/PAL",
         "A08"
       ],
-      "codeFamilies": [],
-      "answers": [
-        "Y",
-        "Y",
-        "Y",
-        "N",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "S",
-        "Y",
-        "Y",
-        "Y",
-        "S",
-        "Y",
-        "Y",
-        "Y",
-        "Y"
-      ]
+      "codeFamilies": []
     },
     {
       "id": "t",
@@ -728,27 +528,7 @@
         "C25",
         "C40"
       ],
-      "codeFamilies": [],
-      "answers": [
-        "N",
-        "Y",
-        "S",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "S",
-        "Y",
-        "N",
-        "E",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "U"
-      ]
+      "codeFamilies": []
     },
     {
       "id": "vawa",
@@ -757,27 +537,7 @@
       "codes": [
         "C31"
       ],
-      "codeFamilies": [],
-      "answers": [
-        "N",
-        "W",
-        "S",
-        "N",
-        "Y",
-        "Y",
-        "S",
-        "S",
-        "Y",
-        "N",
-        "E",
-        "C",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "U"
-      ]
+      "codeFamilies": []
     },
     {
       "id": "u",
@@ -792,27 +552,7 @@
         "A19",
         "A20"
       ],
-      "codeFamilies": [],
-      "answers": [
-        "N",
-        "N",
-        "N",
-        "N",
-        "Y",
-        "Y",
-        "N",
-        "S",
-        "Y",
-        "N",
-        "E",
-        "N",
-        "Y",
-        "N",
-        "Y",
-        "Y",
-        "Y",
-        "S"
-      ]
+      "codeFamilies": []
     },
     {
       "id": "siv",
@@ -823,26 +563,6 @@
         "SQ",
         "SI",
         "CQ"
-      ],
-      "answers": [
-        "Y",
-        "Y",
-        "S",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y"
       ]
     },
     {
@@ -852,27 +572,7 @@
       "codes": [
         "C11"
       ],
-      "codeFamilies": [],
-      "answers": [
-        "N",
-        "Y",
-        "S",
-        "N",
-        "Y",
-        "Y",
-        "Y",
-        "S",
-        "Y",
-        "N",
-        "E",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y"
-      ]
+      "codeFamilies": []
     },
     {
       "id": "am",
@@ -882,26 +582,6 @@
       "codeFamilies": [
         "AM",
         "AR"
-      ],
-      "answers": [
-        "Y",
-        "Y",
-        "S",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y"
       ]
     },
     {
@@ -909,27 +589,7 @@
       "name": "Conditional entrant, before 1980",
       "documents": "I-94 section 203(a)(7)",
       "codes": [],
-      "codeFamilies": [],
-      "answers": [
-        "N",
-        "W",
-        "S",
-        "N",
-        "Y",
-        "Y",
-        "Y",
-        "S",
-        "Y",
-        "N",
-        "E",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y",
-        "Y"
-      ]
+      "codeFamilies": []
     },
     {
       "id": "tps",
@@ -939,27 +599,7 @@
         "A12",
         "C19"
       ],
-      "codeFamilies": [],
-      "answers": [
-        "N",
-        "N",
-        "N",
-        "N",
-        "Y",
-        "Y",
-        "N",
-        "S",
-        "Y",
-        "N",
-        "E",
-        "N",
-        "Y",
-        "N",
-        "Y",
-        "Y",
-        "Y",
-        "S"
-      ]
+      "codeFamilies": []
     },
     {
       "id": "daca",
@@ -968,27 +608,7 @@
       "codes": [
         "C33"
       ],
-      "codeFamilies": [],
-      "answers": [
-        "N",
-        "N",
-        "N",
-        "N",
-        "Y",
-        "Y",
-        "N",
-        "N",
-        "Y",
-        "N",
-        "N",
-        "N",
-        "Y",
-        "N",
-        "Y",
-        "Y",
-        "Y",
-        "S"
-      ]
+      "codeFamilies": []
     },
     {
       "id": "pasy",
@@ -997,27 +617,7 @@
       "codes": [
         "C08"
       ],
-      "codeFamilies": [],
-      "answers": [
-        "N",
-        "N",
-        "N",
-        "N",
-        "Y",
-        "Y",
-        "N",
-        "S",
-        "Y",
-        "N",
-        "E",
-        "N",
-        "Y",
-        "N",
-        "S",
-        "S",
-        "S",
-        "S"
-      ]
+      "codeFamilies": []
     },
     {
       "id": "padj",
@@ -1026,27 +626,7 @@
       "codes": [
         "C09"
       ],
-      "codeFamilies": [],
-      "answers": [
-        "N",
-        "N",
-        "N",
-        "N",
-        "Y",
-        "Y",
-        "N",
-        "S",
-        "Y",
-        "N",
-        "E",
-        "N",
-        "Y",
-        "N",
-        "S",
-        "S",
-        "S",
-        "S"
-      ]
+      "codeFamilies": []
     },
     {
       "id": "nim",
@@ -1059,27 +639,7 @@
         "F1",
         "J1"
       ],
-      "codeFamilies": [],
-      "answers": [
-        "N",
-        "N",
-        "N",
-        "N",
-        "Y",
-        "Y",
-        "N",
-        "S",
-        "Y",
-        "N",
-        "E",
-        "N",
-        "Y",
-        "N",
-        "S",
-        "S",
-        "S",
-        "S"
-      ]
+      "codeFamilies": []
     },
     {
       "id": "none",
@@ -1088,38 +648,7 @@
       "codes": [
         "C18"
       ],
-      "codeFamilies": [],
-      "answers": [
-        "N",
-        "N",
-        "N",
-        "N",
-        "Y",
-        "Y",
-        "N",
-        "N",
-        "Y",
-        "N",
-        "N",
-        "N",
-        "Y",
-        "N",
-        "S",
-        "S",
-        "S",
-        "S"
-      ]
-    }
-  ],
-  "effective": [
-    {
-      "from": "2027-01-01",
-      "program": "mcr",
-      "statuses": [
-        "che",
-        "cofa"
-      ],
-      "answer": "Y"
+      "codeFamilies": []
     }
   ]
 }
