@@ -11,6 +11,12 @@ test('tool addresses come from build settings', () => {
   assert.equal(links.policyNavigator, DEFAULT_TOOL_LINKS.policyNavigator);
 });
 
+test('the program case system has no address until a build setting names one', () => {
+  assert.equal(DEFAULT_TOOL_LINKS.programCases, '');
+  assert.equal(readToolLinks({}).programCases, '');
+  assert.equal(readToolLinks({ VITE_TOOL_URL_PROGRAM_CASES: 'https://cases.example.org/' }).programCases, 'https://cases.example.org/');
+});
+
 test('empty or off turns a link off', () => {
   for (const value of ['', '  ', 'off', 'OFF']) assert.equal(readToolLink(value, 'https://example.org/'), '', JSON.stringify(value));
 });

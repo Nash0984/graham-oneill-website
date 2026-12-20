@@ -1,0 +1,13 @@
+A caseworker opens a Pennsylvania Medicaid case for a resident. What does the resident need to send, and who decides?
+
+Each case starts from a rule source.
+
+A separate record for one program.
+
+The agency enters the figures it holds.
+
+Each figure belongs to this one program case.
+
+The resident gets a code, shown once.
+
+A separate Medicaid case, and a code for the resident. Staff gave the code. The resident adds their own information.

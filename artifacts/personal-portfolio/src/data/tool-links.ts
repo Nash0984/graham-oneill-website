@@ -1,9 +1,9 @@
 /**
  * The address of each tool that opens on its own site. These are build settings, not code: set them in the host's
- * project settings as VITE_TOOL_URL_POLICY_NAVIGATOR, VITE_TOOL_URL_QC_PLATFORM and VITE_TOOL_URL_PARTNER_REPORTING.
+ * project settings as VITE_TOOL_URL_POLICY_NAVIGATOR, VITE_TOOL_URL_QC_PLATFORM, VITE_TOOL_URL_PARTNER_REPORTING and VITE_TOOL_URL_PROGRAM_CASES.
  * This site has no server, so a changed setting takes effect at the next build.
  */
-export const TOOL_LINK_IDS = ['policyNavigator', 'qcPlatform', 'partnerReporting'] as const;
+export const TOOL_LINK_IDS = ['policyNavigator', 'qcPlatform', 'partnerReporting', 'programCases'] as const;
 export type ToolLinkId = (typeof TOOL_LINK_IDS)[number];
 /** An address for each tool. An empty string means the tool has no address right now and the page shows no link. */
 export type ToolLinks = Record<ToolLinkId, string>;
@@ -12,6 +12,7 @@ export const TOOL_LINK_SETTINGS: Record<ToolLinkId, string> = {
   policyNavigator: 'VITE_TOOL_URL_POLICY_NAVIGATOR',
   qcPlatform: 'VITE_TOOL_URL_QC_PLATFORM',
   partnerReporting: 'VITE_TOOL_URL_PARTNER_REPORTING',
+  programCases: 'VITE_TOOL_URL_PROGRAM_CASES',
 };
 
 /** Used when a setting is not set. */
@@ -19,6 +20,8 @@ export const DEFAULT_TOOL_LINKS: ToolLinks = {
   policyNavigator: 'https://navigator.appliedpolicysystems.com',
   qcPlatform: 'https://qc.appliedpolicysystems.com',
   partnerReporting: 'https://verify.appliedpolicysystems.com',
+  // The program case system has no public address yet, so its row says it is not available until a build setting names one.
+  programCases: '',
 };
 
 /** A setting is an https address with no sign-in details in it, or "off" or empty to turn the link off. */

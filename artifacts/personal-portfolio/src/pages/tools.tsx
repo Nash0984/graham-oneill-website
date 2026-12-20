@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'wouter';
 import { ArrowUpRight } from 'lucide-react';
 import { PartnerChangeReportingVideos } from './partner-change-reporting-videos';
+import { ProgramCaseVideos } from './program-case-videos';
 import { QcPlatformVideos } from './qc-platform-videos';
 import { RelatedReading } from '@/components/related-reading';
 import { PageWithIndex } from '@/components/on-this-page';
@@ -141,6 +142,30 @@ const TOOLS: Tool[] = [
           </p>
         </details>
         <PartnerChangeReportingVideos />
+      </>
+    ),
+  },
+  {
+    id: 'tool-program-cases',
+    name: 'Benefits Program Case System',
+    linkId: 'programCases',
+    external: true,
+    action: 'Open the case system',
+    testId: 'link-tool-program-cases-run',
+    answers: 'Follows one program case from the facts a resident files to a staff decision, with a rule check and a practice receipt.',
+    purpose: 'Keeps each program’s case apart, ties every figure to its source and leaves every decision to a person.',
+    forWhom: 'Caseworkers, residents and community partners',
+    where: 'The recordings show practice records in a test version. This site has no address to open it yet.',
+    more: (
+      <>
+        <details className="tools-tip">
+          <summary>Before you watch</summary>
+          <p id="tool-program-cases-note">
+            Medicaid is the example program, and each program keeps its own case. A rule check supports the review and
+            staff make the decision. The practice receipt is not a filing, and no agency receives it.
+          </p>
+        </details>
+        <ProgramCaseVideos />
       </>
     ),
   },
