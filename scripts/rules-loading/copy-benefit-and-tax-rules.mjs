@@ -1,16 +1,16 @@
-// Loads the rules the tax credits and benefits screening reads into artifacts/personal-portfolio/src/tools/benefit-and-tax-rules,
-// with every rule they refer to and the rules repository's engine, from one of two places:
+// Pins the rules the tax credits and benefits screening reads in artifacts/personal-portfolio/src/tools/benefit-and-tax-rules,
+// with every rule they refer to and the rules repository's engine, to one release of Nash0984/rules-jawn, from one of two places:
 //
-//   node scripts/rules-loading/copy-benefit-and-tax-rules.mjs --from-api   (the build does this: pnpm run rules:fetch)
-//   node scripts/rules-loading/copy-benefit-and-tax-rules.mjs              (from a local clone, as before)
+//   node scripts/rules-loading/copy-benefit-and-tax-rules.mjs --from-api <release commit>   (pnpm run rules:pin -- <commit>)
+//   node scripts/rules-loading/copy-benefit-and-tax-rules.mjs                               (from a local clone)
 //
-// --from-api reads the newest release the rules repository published into Neon, through its HTTP API worker at the
-// address below. It checks the manifest's SHA-256, every
-// rule against the manifest and that the release runs the reviewed engine already in rule-engine/, and fails the
-// build on any difference. It keeps the files already here, and says so, only when the API is not set up yet (no
-// Worker, nothing published) or the release needs a newer engine; RULES_API_REQUIRED=1 fails then too. A timeout or
-// any other failure fails the build, so the last good deployment stays live. The files it writes are the bundled copy: the page fetches the same release
-// from the API at run time (src/tools/benefit-and-tax-rules/rule-files.js) and falls back to them.
+// --from-api reads the named release through the rules repository's HTTP API worker at the one address below, as the
+// immigration pin does (copy-immigration-rules.mjs). It never asks for the newest release, and the build does not run it:
+// a newer release is a reviewed pull request that runs this script. It checks the manifest's SHA-256, every rule against the
+// manifest and that the release runs the reviewed engine already in rule-engine/, and fails on any difference. A release that
+// runs another engine fails too: copy the engine, with its types, from a clone of that commit first (the clone mode below)
+// and run --from-api after it. The files it writes are the bundled copy: the page fetches the same release from the API at run
+// time (src/tools/benefit-and-tax-rules/rule-files.js) and falls back to them.
 //
 // Without --from-api, the rules clone must sit beside this repository's clone, in a folder named rules-jawn (a clone made
 // before the rename may still be named benefit-and-tax-rules), with the commit to copy checked out.
@@ -37,6 +37,7 @@ const target = path.resolve(here, '..', '..', 'artifacts', 'personal-portfolio',
 // A clone made before the rename sits in a folder named benefit-and-tax-rules.
 const clone = ['rules-jawn', 'benefit-and-tax-rules'].map((name) => path.resolve(here, '..', '..', '..', name)).find((dir) => fs.existsSync(dir)) ?? path.resolve(here, '..', '..', '..', 'rules-jawn');
 const fromApi = process.argv.includes('--from-api');
+const requestedCommit = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
 
 const sha256 = (data) => crypto.createHash('sha256').update(data).digest('hex');
 const byCodeUnit = (a, b) => (a < b ? -1 : Number(a > b));
@@ -104,29 +105,25 @@ function fromClone() {
   return {
     records: [...byId.values()].map((entry) => entry.rule),
     engine: Object.fromEntries(ENGINE_FILES.map((name) => [name, fs.readFileSync(path.join(clone, name))])),
-    release: { repository: 'Nash0984/benefit-and-tax-rules', commit, branch, ...(note ? { note } : {}) },
+    release: { repository: 'Nash0984/rules-jawn', commit, branch, ...(note ? { note } : {}) },
     provenance: (ids) => ({ sourceFiles: Object.fromEntries(ids.map((id) => [byId.get(id).file, byId.get(id).hash])) }),
   };
 }
 
-// The API is not set up yet: no Worker answers at the address (Cloudflare's own 404 page) or nothing is published.
-// Only then does the build keep the committed copy. Any other failure (a timeout, a 5xx, a broken answer) fails the
-// build, so Cloudflare keeps the last good deployment live rather than rolling it back to the committed copy.
-class ApiNotSetUp extends Error {}
-// The published release runs an engine other than the reviewed copy in rule-engine/. The build keeps the committed
-// copy until a reviewed pull request copies the new engine (and its types) with the clone mode of this script.
+// The published release runs an engine other than the reviewed copy in rule-engine/. A reviewed pull request copies the new
+// engine (and its types) with the clone mode of this script first.
 class EngineChanged extends Error {}
 const FETCH_SECONDS = 60;
 
-/** The rules and provenance of the newest published release, read from the rules API and checked against its manifest. */
-async function fromPublishedRelease() {
-  // The API is the fixed address above. Nothing in the environment changes it, so nothing can send the build elsewhere.
+/** The rules and provenance of the named release, read from the rules API and checked against its manifest. */
+async function fromPublishedRelease(requested) {
+  // The API is the fixed address above. Nothing in the environment changes it, so nothing can send this script elsewhere.
   const api = DEFAULT_RULES_API;
-  // A timeout, a dropped connection, a 429 or a 5xx answer is tried again after 2 and then 6 seconds. If it lasts, the build
-  // still fails with the full error, so the last good deployment stays live. The retry notice names only the try and the pause,
-  // so nothing from an answer reaches the log. A missing Worker, a missing release and any other 4xx are not retried.
+  // A timeout, a dropped connection, a 429 or a 5xx answer is tried again after 2 and then 6 seconds. If it lasts, the script
+  // still fails with the full error. The retry notice names only the try and the pause, so nothing from an answer reaches
+  // the log. Any other failure is not retried.
   const get = (route, as = 'json') => retryTransient(async () => {
-    // The deadline covers the body too, so a stalled answer cannot hold the build.
+    // The deadline covers the body too, so a stalled answer cannot hold the script.
     const signal = AbortSignal.timeout(FETCH_SECONDS * 1000);
     let response;
     let body;
@@ -134,29 +131,17 @@ async function fromPublishedRelease() {
       response = await fetch(`${api}${route}`, { signal, headers: { accept: as === 'json' ? 'application/json' : '*/*' } });
       body = await response.text();
     } catch (error) {
-      // A host that does not resolve is the same as not set up, which the caller decides.
-      if (error.cause?.code === 'ENOTFOUND') throw error;
       throw new TransientError(`${api}${route} could not be read: ${error.message}`, { cause: error });
     }
     if (!response.ok) {
-      let code;
-      try { code = JSON.parse(body).error?.code; } catch { code = undefined; }
-      if ((response.status === 404 && !code) || code === 'no_release_published') throw new ApiNotSetUp(`${api}${route} answered ${response.status}${code ? ` (${code})` : ''}.`);
       const message = `${api}${route} answered ${response.status}: ${body.slice(0, 300)}`;
       throw response.status >= 500 || response.status === 429 ? new TransientError(message) : new Error(message);
     }
     return as === 'json' ? JSON.parse(body) : body;
   }, { onRetry: (_error, attempt, delayMs) => console.log(`Rules API try ${attempt} failed; trying again in ${delayMs / 1000} s.`) });
-  let release;
-  try { release = await get('/v1/releases/latest'); } catch (error) {
-    // A host with no Worker may not resolve at all yet, which is the same as not set up.
-    if (error.cause?.code === 'ENOTFOUND') throw new ApiNotSetUp(`${api} does not resolve yet.`);
-    throw error;
-  }
-  if (!SHA.test(release.commit ?? '')) throw new Error('The API named no release commit.');
-  // The commit goes into the next addresses only as numbers rebuilt into hex, so no text from an answer reaches a URL.
-  const commit = release.commit.match(/[0-9a-f]{8}/gu).map((part) => Number.parseInt(part, 16).toString(16).padStart(8, '0')).join('');
-  const base = `/v1/releases/${commit}`;
+  const base = `/v1/releases/${requested}`;
+  const release = await get(base);
+  if (release.commit !== requested) throw new Error(`The API answered for ${release.commit}, not the requested release.`);
   const manifest = await get(`${base}/manifest`, 'text');
   if (sha256(manifest) !== release.manifestSha256) throw new Error(`The manifest of ${release.commit} does not have the SHA-256 the release records.`);
   const listed = new Map(manifest.trim().split('\n').map((line) => { const [full, running, id] = line.split(' '); return [id, { full, running }]; }));
@@ -168,10 +153,10 @@ async function fromPublishedRelease() {
       if (sha256(JSON.stringify(rule.record)) !== rule.sha256 || listed.get(rule.id)?.[which] !== rule.sha256) throw new Error(`${rule.id} in the ${which} pack does not match the manifest of ${release.commit}.`);
     }
   }
-  // The engine is code the page runs, so the build never takes it from the API: the release must use the engine
+  // The engine is code the page runs, so this script never takes it from the API: the release must use the engine
   // already reviewed into rule-engine/rule-book.js.
   const reviewedEngine = fs.readFileSync(path.join(target, 'rule-engine', 'rule-book.js'));
-  if (sha256(reviewedEngine) !== release.engineSha256) throw new EngineChanged(`Release ${release.commit} runs another engine than rule-engine/rule-book.js. Copy the new engine from a rules clone in a reviewed pull request (node scripts/rules-loading/copy-benefit-and-tax-rules.mjs).`);
+  if (sha256(reviewedEngine) !== release.engineSha256) throw new EngineChanged(`Release ${release.commit} runs another engine than rule-engine/rule-book.js. Copy the new engine from a rules clone of that commit in a reviewed pull request (node scripts/rules-loading/copy-benefit-and-tax-rules.mjs), then run this script again.`);
   // The running pack is what the page fetches at run time. It must split into the same files as the full records.
   const fromRunning = splitRuleFiles(running.rules.map((rule) => rule.record));
   const fromFull = splitRuleFiles(full.rules.map((rule) => rule.record));
@@ -180,20 +165,14 @@ async function fromPublishedRelease() {
   return {
     records: full.rules.map((rule) => rule.record),
     engine: Object.fromEntries(ENGINE_FILES.map((name) => [name, fs.readFileSync(path.join(target, name))])),
-    release: { repository: 'Nash0984/benefit-and-tax-rules', commit: release.commit, branch: 'main', version: release.version, api, manifestSha256: release.manifestSha256, prefixes: ROOT_PREFIXES },
+    release: { repository: 'Nash0984/rules-jawn', commit: release.commit, branch: 'main', version: release.version, api, manifestSha256: release.manifestSha256, prefixes: ROOT_PREFIXES },
     // The SHA-256 of each rule's running view, which the page checks each fetched rule against.
     provenance: (ids) => ({ runningSha256: Object.fromEntries(ids.map((id) => [id, runningById.get(id)])) }),
   };
 }
 
-let source;
-try {
-  source = fromApi ? await fromPublishedRelease() : fromClone();
-} catch (error) {
-  if (!(error instanceof ApiNotSetUp || error instanceof EngineChanged) || process.env.RULES_API_REQUIRED === '1') throw error;
-  console.log(`Kept the bundled rules: ${error.message}`);
-  process.exit(0);
-}
+if (fromApi && !SHA.test(requestedCommit ?? '')) throw new Error('Name the release commit: node scripts/rules-loading/copy-benefit-and-tax-rules.mjs --from-api <40 hex digits>');
+const source = fromApi ? await fromPublishedRelease(requestedCommit) : fromClone();
 
 const { ids, plainRules, files } = splitRuleFiles(source.records);
 const texts = Object.fromEntries(RULE_FILES.map((entry) => [entry.name, `${JSON.stringify(files[entry.name])}\n`]));
@@ -222,4 +201,4 @@ manifest.files = Object.fromEntries(Object.entries(manifest.files).sort(([a], [b
 fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 // Only checked values are printed: the commit matched /^[0-9a-f]{40}$/ and the branch is a ref name from the clone.
 const printable = (text) => String(text).replace(/[^0-9A-Za-z._/-]/gu, '');
-console.log(`Loaded ${ids.length} rules and the engine from ${fromApi ? `the published release ${printable(release.commit)}` : `${printable(release.branch)} at ${printable(release.commit)}`}.`);
+console.log(`Loaded ${ids.length} rules and the engine from ${fromApi ? `the pinned release ${printable(release.commit)}` : `${printable(release.branch)} at ${printable(release.commit)}`}.`);
