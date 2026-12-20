@@ -271,7 +271,7 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
       }) === true;
       const points = group.standard + (withDisregard ? DISREGARD_POINTS : 0);
       const wagesPass = unknownIncome.length === 0 && value('medicaid.magi-income-at-or-under-standard', {
-        household_monthly_magi_cents: monthlyIncomeCents, income_standard_percent_fpl: group.standard,
+        magi_income: monthlyIncomeCents, income_standard_percent_fpl: group.standard,
         group_has_highest_income_standard: withDisregard, ...family, ...place,
       }) === true;
       return {

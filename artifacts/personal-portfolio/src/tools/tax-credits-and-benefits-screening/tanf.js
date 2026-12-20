@@ -137,7 +137,7 @@ export function tanf(input, evaluation, jurisdictionCode, county) {
     passesIncome = monthlyEarningsCents <= incomeLimitCents;
     lines.push(line(`Income limit a month for ${group.length} in ${jurisdiction.name} (${limitPct}% of federal poverty)`, incomeLimitCents, incomeRule.id));
   } else {
-    passesIncome = value(incomeRule.id, { monthlyGrossIncome: monthlyEarningsCents, federalPovertyLevel: monthlyFplCents }) === true;
+    passesIncome = value(incomeRule.id, { gross_monthly_income: monthlyEarningsCents, federal_poverty_level: monthlyFplCents }) === true;
     lines.push(line(`Federal poverty guideline a month for ${group.length}`, monthlyFplCents, 'fpl.annual.guideline-for-household'));
   }
 

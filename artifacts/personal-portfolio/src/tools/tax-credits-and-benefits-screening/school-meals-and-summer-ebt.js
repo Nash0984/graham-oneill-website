@@ -84,7 +84,7 @@ function familyOf(input, evaluation, jurisdictionCode) {
     home,
     incomeNotKnown,
     monthlyIncomeCents,
-    facts: { household_size: home.length, family_monthly_gross_income_cents: monthlyIncomeCents, ...placeFacts(code), ...NOT_ASKED },
+    facts: { household_size: home.length, gross_monthly_income: monthlyIncomeCents, ...placeFacts(code), ...NOT_ASKED },
   };
 }
 
@@ -103,7 +103,7 @@ function mealsFor(member, family, snapKeys) {
   const snap = snapFor(member, snapKeys);
   const facts = { ...family.facts, ...statusFacts(member), household_member_receives_snap: snap === true };
   const onWages = value('free-and-reduced-price-meals.eligibility', facts);
-  const onAnyIncome = value('free-and-reduced-price-meals.eligibility', { ...facts, family_monthly_gross_income_cents: ANY_INCOME_CENTS });
+  const onAnyIncome = value('free-and-reduced-price-meals.eligibility', { ...facts, gross_monthly_income: ANY_INCOME_CENTS });
   const categorical = value('free-and-reduced-price-meals.categorically-eligible', facts) === true;
   const size = family.home.length;
 
@@ -175,7 +175,7 @@ export function summerEbt(input, evaluation, jurisdictionCode, known) {
     };
     const ageUnknown = { child_is_school_aged: schoolAged(member) };
     const onWages = answers('summer-ebt.eligible-child', facts, ageUnknown);
-    const onAnyIncome = answers('summer-ebt.eligible-child', { ...facts, family_monthly_gross_income_cents: ANY_INCOME_CENTS }, ageUnknown);
+    const onAnyIncome = answers('summer-ebt.eligible-child', { ...facts, gross_monthly_income: ANY_INCOME_CENTS }, ageUnknown);
     const eligible = only(onWages);
     const categorical = value('summer-ebt.categorically-eligible', facts) === true;
     const certified = meals !== null && (meals.result === 'free' || meals.result === 'reduced-price');

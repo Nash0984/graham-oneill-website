@@ -7,7 +7,7 @@
     }
   },
   "files": {
-    "README.md": "b0447dc3a6ac0651c5e6d24f6cdfea84bd61711a415170071e5916406087dd42",
+    "README.md": "724212575258489fb54320b8cbf87618ee5812515f77b87361ceb0e6199ea8b5",
     "benefit-and-tax-rules/medicaid-and-chip-rules.json": "e85936a5a07860843236b13dc2c1258abd70dee1d8b65944fcbfc67072d1bc4a",
     "benefit-and-tax-rules/pinned-pack.d.ts": "ecbd0ac6a0701d856905112ddcd9effb86655672e289437b4a4cdf3c8f0c27ac",
     "benefit-and-tax-rules/pinned-pack.js": "27a2fac67210604c11428193d8385cab865dcb1998f44bf13d69e30ce1c7f916",
@@ -223,24 +223,24 @@
     "tax-credits-and-benefits-screening/jurisdictions.d.ts": "e18ee921c3bf322b2799a61b2f88339f3203f9d3c54e3df345e07bfcb8e2a968",
     "tax-credits-and-benefits-screening/jurisdictions.js": "eec3fbe6d2967d774dcc904b265e3640f306b602e166747e0277cbfedce8a473",
     "tax-credits-and-benefits-screening/medicaid-and-chip.d.ts": "e74e9c710ba792d780a1ffa1732b148fb2579a11095f1c55bd52ccf0903eb467",
-    "tax-credits-and-benefits-screening/medicaid-and-chip.js": "2588de76fb73bffe08566f392f5b0e400442894053de3cd57d1925876125421c",
+    "tax-credits-and-benefits-screening/medicaid-and-chip.js": "16596dd940cd776bb0200367c04d73aae37bb8603cd2014294578a6015fa20f3",
     "tax-credits-and-benefits-screening/pennsylvania-counties.d.ts": "7519f866a23ba73edec87fa65635f4e2539e6256aec88b5d571e027bfb307602",
     "tax-credits-and-benefits-screening/pennsylvania-counties.js": "2dc1040515ee7377b111679705b2aeb701b3d808871fa91816eca1e8b85847c0",
     "tax-credits-and-benefits-screening/run-screening.d.ts": "ae1868bdd9c2a7573fa3a3588d04c94372d4a4139c32aa6af266e65164bc84e3",
     "tax-credits-and-benefits-screening/run-screening.js": "99c67c43b9d17063f81e72d93c5b8b56c621a93cc25fd43537d25ab195885a00",
     "tax-credits-and-benefits-screening/sample-family.js": "744f0ae3e2fae255222a7fa91825d0dd6b876cf0e631e313434d7655df25520f",
     "tax-credits-and-benefits-screening/school-meals-and-summer-ebt.d.ts": "278f05948bccdfc38c9d470232968313166ae21d5d1a03cd9ac18260319f7631",
-    "tax-credits-and-benefits-screening/school-meals-and-summer-ebt.js": "21a03e6edb8728584bea573168ec01a8c9730bddc27810632c4fe0e4e789b182",
+    "tax-credits-and-benefits-screening/school-meals-and-summer-ebt.js": "c0bcc4f76819270be56ba00923de6143265568641cd40e1125ededda1083b2ef",
     "tax-credits-and-benefits-screening/snap-answers.d.ts": "2c2f6916c9618922be8e5415c272389758ae225a013d45e63074f6fa518970de",
     "tax-credits-and-benefits-screening/snap-answers.js": "fe1f7d83445eb0cac16891a8e980ffe3d0338e6de8112f2dda145ccc2ff1ae99",
     "tax-credits-and-benefits-screening/snap-rules.d.ts": "43792a566d9de139275ea1041294bc75bb87a6dadca1a26fdf05cdae9b86baa2",
-    "tax-credits-and-benefits-screening/snap-rules.js": "3280440a26ebe74aaaa9b77aafd8b3e55eb9fb995380dd5d42408d70312a224b",
+    "tax-credits-and-benefits-screening/snap-rules.js": "53cf082da00dde46ec08d7511b5b5311498cdd81e28bf9ca8eee6dc091620d61",
     "tax-credits-and-benefits-screening/snap-sources.json": "c37cb3b493886dabf28c7bc1326f2d1ef15d518a6b8eaba0f95ba486582b543e",
     "tax-credits-and-benefits-screening/state-eitc.d.ts": "a7c3939b0a86435ab149e5814c738eedcd7d4a38556b509b4bab6265ce37ffc1",
     "tax-credits-and-benefits-screening/state-eitc.js": "39a0b2b162ebc79b7069d139bbeccf624092e1d4d74f07f034f5f1004a3521d1",
     "tax-credits-and-benefits-screening/tanf.d.ts": "a091866715e8ef56b50785ee9a7578676b298261875cb4d889143056464a5174",
-    "tax-credits-and-benefits-screening/tanf.js": "d2c5fe142c56838b84b3c0fca5e7f6c2d5044f614f926c377cbb093f4638ed25",
+    "tax-credits-and-benefits-screening/tanf.js": "007c04d3223106b03f6e9acdb9a07da884760ee4e6f9c2993c630532c762afd0",
     "tax-credits-and-benefits-screening/wic-and-liheap.d.ts": "9d42ef56c07351f0e11d4952ba366669e309a939545750a8ef40d168d74da175",
-    "tax-credits-and-benefits-screening/wic-and-liheap.js": "55dd66bcc9355d600b64c2979cf45bbc9db8544bcb05754600f9a1d6ebff2272"
+    "tax-credits-and-benefits-screening/wic-and-liheap.js": "47b5884a40df8bcb571a157f3fb9d226fc72b0e32dee62325cddce3cab8d8ceb"
   }
 }

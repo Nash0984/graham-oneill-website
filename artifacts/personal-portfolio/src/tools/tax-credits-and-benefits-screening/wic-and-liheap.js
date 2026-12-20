@@ -73,7 +73,7 @@ export function wic(input, evaluation, jurisdictionCode, known) {
       ...family, x_is_pregnant: member.pregnant,
       // The pregnancy increase may be used for the pregnant woman's family members in a WIC category too (7 CFR 246.7(d)(2)(vii)).
       x_is_family_member_of_pregnant_woman_and_increase_used: !member.pregnant && pregnantWomen > 0,
-      family_monthly_gross_income_cents: monthlyIncomeCents,
+      gross_monthly_income: monthlyIncomeCents,
     };
     const adjunct = {
       x_certified_eligible_for_snap: known.snapKeys?.includes(member.key) === true,
@@ -136,7 +136,7 @@ export function liheap(input, evaluation, jurisdictionCode, snapLikely) {
       lines: [line('Poverty guideline for the household, a year', guidelineCents, 'fpl.annual.guideline-for-household')], rules: rules.map(explain),
     };
   }
-  const facts = { ...size, jurisdiction_code: code, household_yearly_income_cents: input.wagesCents };
+  const facts = { ...size, jurisdiction_code: code, annual_household_income: input.wagesCents };
   const categorical = {
     household_member_receives_tanf_assistance: false, household_member_receives_ssi: false, household_member_receives_snap: false,
     household_member_receives_needs_based_veterans_payment: false, household_ssi_link_excluded_by_8624_i: false,
