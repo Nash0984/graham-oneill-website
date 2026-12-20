@@ -80,7 +80,7 @@ one burned-in recording. The other four tool videos still use `recording.mjs` an
    from a 1920 by 1080 page. Playwright caps each frame at the page's CSS size, so a 1280 by 720 page at a device
    scale factor of 1.5 still gives 1280 by 720 frames; the page itself is 1920 by 1080. ffmpeg turns the frames into
    H.264 (`libx264`, constant rate factor 18, 30 frames a second, constant rate from the frame timestamps) in one pass.
-   Nothing is drawn into the page. Each helper (`say`, `click`, `type`, `check`, `choose`, `show`, `wheel`) logs its
+   Nothing is drawn into the page, and the footage carries no captions. Each helper (`say`, `click`, `type`, `check`, `choose`, `show`, `wheel`) logs its
    time, its caption, the screen boxes of what it is about and each scroll and pointer move to `recording.json`.
 2. **Plan** (`plan-film.mjs`). The log becomes camera moves (a move in on each step's subject, back to the whole page
    for a long scroll, a slow push in during any hold over 1.4 seconds), caption cues, the pointer's path, the title and
@@ -89,7 +89,9 @@ one burned-in recording. The other four tool videos still use `recording.mjs` an
    under the caption bar with the camera where the plan puts it, or when the video runs over 150 seconds (180 is the limit).
 3. **Render** (`render-film.mjs`, `film/`). Remotion draws the title card, the footage through the Better Design
    `recording-shot` camera, the captions, the pointer and the end card in the site's colours and typefaces, with plain
-   dissolves between them, and writes H.264 at a constant rate factor of 29 from PNG frames tagged limited-range BT.709. `check-film.mjs` then fails the
+   dissolves between them. The captions run in a dark band under the footage (`CAPTION_ZONE`, 150 pixels), so a caption
+   covers no part of the page; the footage fills the frame above the band, and the recorder scrolls and frames every
+   step's subject clear of it. The render writes H.264 at a constant rate factor of 29 from PNG frames tagged limited-range BT.709. `check-film.mjs` then fails the
    video if it is not `yuv420p`, `tv`, `bt709` (a full-range file shows blown-out light colours in Chromium), and runs ffmpeg
    `freezedetect` and fails the video if any frame stays unchanged for more than 2 seconds outside the two cards.
 

@@ -2,12 +2,13 @@
  * One tool walkthrough: a title card, the screen footage with a camera that follows each step, captions and a
  * pointer drawn from the recorder's log, and an end card. The cards dissolve into the footage and back out; nothing
  * else cuts or wipes. The footage is the only thing recorded; everything else is drawn here from the log.
+ * The captions run in a band under the footage, so a caption never sits over the page.
  */
 import { useEffect, useState } from "react";
 import { AbsoluteFill, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { RecordingShot, type CameraMove } from "@/components/bd-video/recording-shot";
 import { VideoThemeProvider } from "@/lib/bd-video";
-import { SANS, SERIF, SITE, filmTheme } from "./theme";
+import { CAPTION_BAND, SANS, SERIF, SITE, filmTheme } from "./theme";
 
 export type Story = { label?: string; title: string; detail?: string; where?: string };
 type Point = { x: number; y: number };
@@ -26,6 +27,8 @@ export type FilmProps = {
   dissolveFrames: number;
   camera: CameraMove[];
   captions: { from: number; to: number; text: string }[];
+  /** Height in pixels of the caption band at the foot of the frame; the footage fills the frame above it. */
+  captionZone: number;
   pointer: PointerEvent[];
   footageSrc: string;
 };
@@ -59,14 +62,14 @@ function Card({ story, fade }: { story: Story; fade: number }) {
   );
 }
 
-/** A step caption: a dark bar at the foot of the frame that fades in and out. */
-function Caption({ text, frames }: { text: string; frames: number }) {
+/** A step caption: white text in the band under the footage, fading in and out. The band itself is drawn by the film. */
+function Caption({ text, frames, zone, height }: { text: string; frames: number; zone: number; height: number }) {
   const frame = useCurrentFrame();
   const opacity = interpolate(frame, [0, 6, Math.max(7, frames - 6), Math.max(8, frames)], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 48, opacity }}>
-      <p style={{ margin: 0, maxWidth: 1560, padding: "18px 40px", borderRadius: 8, background: "rgba(24, 28, 26, 0.94)", color: "#fff", font: `600 40px/1.3 ${SANS}`, textAlign: "center" }}>{text}</p>
-    </AbsoluteFill>
+    <div style={{ position: "absolute", left: 0, top: height - zone, width: "100%", height: zone, display: "flex", alignItems: "center", justifyContent: "center", opacity }}>
+      <p style={{ margin: 0, maxWidth: 1560, color: "#fff", font: `600 40px/1.3 ${SANS}`, textAlign: "center" }}>{text}</p>
+    </div>
   );
 }
 
@@ -110,16 +113,21 @@ export function Film(props: FilmProps) {
     <VideoThemeProvider theme={filmTheme}>
       <AbsoluteFill style={{ background: SITE.bg }}>
         <Sequence from={footage.from} durationInFrames={footage.frames} layout="none">
-          <Sequence from={0} durationInFrames={footage.frames}><Footage props={props} /></Sequence>
-          {props.captions.map((cue) => {
-            const from = Math.round(cue.from * props.fps);
-            const frames = Math.max(1, Math.round((cue.to - cue.from) * props.fps));
-            return (
-              <Sequence key={`${cue.from}-${cue.text}`} from={from} durationInFrames={frames}>
-                <Caption text={cue.text} frames={frames} />
-              </Sequence>
-            );
-          })}
+          <AbsoluteFill style={{ background: CAPTION_BAND }}>
+            <div style={{ position: "absolute", left: 0, top: 0, width: props.width, height: props.height - props.captionZone, overflow: "hidden" }}>
+              <Sequence from={0} durationInFrames={footage.frames}><Footage props={props} /></Sequence>
+            </div>
+            <div style={{ position: "absolute", left: 0, top: props.height - props.captionZone, width: "100%", height: 4, background: SITE.rust }} />
+            {props.captions.map((cue) => {
+              const from = Math.round(cue.from * props.fps);
+              const frames = Math.max(1, Math.round((cue.to - cue.from) * props.fps));
+              return (
+                <Sequence key={`${cue.from}-${cue.text}`} from={from} durationInFrames={frames}>
+                  <Caption text={cue.text} frames={frames} zone={props.captionZone} height={props.height} />
+                </Sequence>
+              );
+            })}
+          </AbsoluteFill>
         </Sequence>
         {titleCard ? <Sequence from={titleCard.from} durationInFrames={titleCard.frames}><Card story={titleCard.story} fade={titleFade} /></Sequence> : null}
         {endCard ? <Sequence from={endCard.from} durationInFrames={endCard.frames}><Card story={endCard.story} fade={endFade} /></Sequence> : null}
