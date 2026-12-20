@@ -4,7 +4,7 @@
 
 This is a preserved implementation/design checkpoint, not proof that the original exhaustive software assessment or the current two-site review is complete. The older “completed capability atlas” description below overstates that assessment's recorded status; use the corpus's [authoritative limitations](https://github.com/Nash0984/apsllccode/blob/main/docs/software-evidence-corpus/00-start-here/scope-and-status.md). Historical test counts and source identities below describe that checkpoint, not a newly executed or independently approved review.
 
-The current [website review](website-review/README.md) challenges this implementation rather than presuming it was correct. In particular, the locally scripted illustrations are openly disclosed but do **not** satisfy the owner's requirement for working demonstrations from real applications. Four explorer cards do not settle product boundaries or exhaust the authored work. Current inspection found 15 displayed source links; the older count of 14 below is historical. Source links resolving to retained Git objects do not establish anonymous access, UI fidelity or execution.
+The website review (its records were removed on 2026-12-20 and stay in Git history) challenged this implementation rather than presuming it was correct. In particular, the locally scripted illustrations are openly disclosed but do **not** satisfy the owner's requirement for working demonstrations from real applications. Four explorer cards do not settle product boundaries or exhaust the authored work. Current inspection found 15 displayed source links; the older count of 14 below is historical. Source links resolving to retained Git objects do not establish anonymous access, UI fidelity or execution.
 
 The existing voice guide, shared claims package, résumé data/evidence map, generators and tests remain the baseline infrastructure. This qualification preserves earlier work without treating its conclusions as current acceptance.
 
@@ -14,7 +14,7 @@ The personal portfolio should show software as part of the same practice as poli
 
 This document is the repository copy of the design record. The chat records the decisions and delivery summary; Miro records the visual rationale; Drive retains a supporting document snapshot. These are manually aligned snapshots, not a continuous synchronization service. Final checks and external-copy status are recorded below.
 
-**New proposed branding comparisons:** [Directions 1 and 2 for both sites](website-review/brand-directions.md) are separately labeled **BRAND-PORT-1/2** and **BRAND-APS-1/2**. They are not applied to the live sites. This comparison delivery is preserved in Drive and canvas only, following the owner's current instruction; no new Miro board or update is included.
+**New proposed branding comparisons:** Directions 1 and 2 for both sites (removed on 2026-12-20 with the website review records; in Git history) are separately labeled **BRAND-PORT-1/2** and **BRAND-APS-1/2**. They are not applied to the live sites. This comparison delivery is preserved in Drive and canvas only, following the owner's current instruction; no new Miro board or update is included.
 
 ## User requirements
 

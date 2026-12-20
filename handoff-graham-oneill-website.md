@@ -36,7 +36,7 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 2. "Do not link to the owner's Google Drive (Drive, Docs, Sheets or file downloads) from any file in this repository." (`AGENTS.md`, enforced by `scripts/no-google-drive-links.test.mjs`)
 3. "The site uses no secrets, no database and no server functions. Do not add them without the owner's decision." (`AGENTS.md`)
 4. Replit is retired: do not add Replit files, workflows, packages or environment variables.
-5. Before repository work, read `.agents/memory/MEMORY.md`. Before proposing or changing design, public copy or demos, use `docs/website-review/README.md` and the generated evidence scan, and name the evidence used.
+5. Before repository work, read `.agents/memory/MEMORY.md`. Before proposing or changing design, public copy or demos, name the evidence used. (`docs/website-review` was deleted on 2026-12-20 by owner decision; Git history keeps it.)
 6. Career facts live in `lib/website-claims`. A changed shared fact must also be changed in `Nash0984/apsllccode`.
 7. Treat only exact package name, version and license matches in `scripts/license-reviews.json` as owner-reviewed. Present new versions for explicit owner review. Never approve a license without the owner's word.
 8. Use pnpm only, with Node 26 and pnpm 10.26.1. Run `pnpm run ci` before opening a pull request.
@@ -96,11 +96,11 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 |---|---|---|---|
 | Debt register work | Final | `main` after #97 | Post-merge Cloudflare build of #97 not confirmed |
 | `handoff-graham-oneill-website.md` | Draft, untracked | repo root | Do not commit unless the user asks |
-| Product journey review | Not started | `docs/website-review/README.md` | See section 11 |
+| Product journey review | Not started | `docs/website-review` (deleted 2026-12-20) | See section 11 |
 | Local checkout | Merged | branch `claude/followup-recs-1796482558` | Safe to replace with a new branch from `origin/main` |
 
 ## 11. Next steps
-1. **Next action:** Confirm the post-merge Cloudflare build of `main` (`gh api repos/Nash0984/graham-oneill-website/commits/main/check-runs`), then start the product journey review: read `docs/website-review/README.md` and its generated evidence scan, and ask the user which part to take first (page acceptance for APS-01 to APS-08 and PORT-01 to PORT-06, or the software demo redesign).
+1. **Next action:** Confirm the post-merge Cloudflare build of `main` (`gh api repos/Nash0984/graham-oneill-website/commits/main/check-runs`), then start the product journey review: ask the user which part to take first (page acceptance for APS-01 to APS-08 and PORT-01 to PORT-06, or the software demo redesign).
 2. Check whether #90 (draft) and the videos session have changed `main` before any video or tool-page work.
 3. Optional: recommend skills for the journey work, such as `website-design:review-page`, `a11y-enforcer:a11y-check` and `agent-engineering:review-change`.
 
