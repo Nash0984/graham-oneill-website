@@ -20,6 +20,9 @@ export const SITE = {
   pointer: "#005ea2",
 };
 
+/** The band under the footage that carries the captions: the site's ink, darkened, with white text. */
+export const CAPTION_BAND = "#1c211e";
+
 export const filmTheme: VideoTheme = {
   ...lightVideoTheme,
   background: SITE.bg,

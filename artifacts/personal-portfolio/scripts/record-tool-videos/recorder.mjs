@@ -10,8 +10,12 @@ import path from 'node:path';
 import { encodeFootage, startCapture, VIEWPORT } from './capture.mjs';
 import { makeGeometry } from './frame-geometry.mjs';
 
-/** The bottom of the frame the caption bar covers. A thing narrated must sit above it. */
-export const CAPTION_ZONE = 170;
+/**
+ * The bottom of the frame, in pixels, that holds the captions. The film draws the captions in a band there, under the
+ * footage, so nothing on the page is covered; the footage shows only the frame above it. Whatever a step narrates must
+ * sit above the band, and the recorder adds this much room under every page so the last lines can scroll up clear of it.
+ */
+export const CAPTION_ZONE = 150;
 
 /** The tool pages' own bar at the top is 1120 pixels wide, 0.58 of the 1920 pixel page, so a bar counts from 0.4. */
 const { measure, inFrame, scrollNeeded, scrollToFrame } = makeGeometry({ zone: CAPTION_ZONE, barShare: 0.4 });

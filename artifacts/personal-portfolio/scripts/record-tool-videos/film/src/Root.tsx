@@ -12,6 +12,7 @@ const empty: FilmProps = {
   dissolveFrames: 18,
   camera: [],
   captions: [],
+  captionZone: 150,
   pointer: [],
   footageSrc: "footage.mp4",
 };
