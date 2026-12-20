@@ -1,7 +1,7 @@
 // Pins the immigration rules the Benefits By Immigration Status tool loads: the rules whose id starts with "immigration"
 // in one release of the rules repository, read through its HTTP API and checked against that release's manifest.
 //
-//   node scripts/rules-loading/copy-immigration-rules.mjs <release commit>   (pnpm run rules:immigration -- <commit>)
+//   node scripts/rules-loading/copy-immigration-rules.mjs <release commit>   (pnpm run rules:immigration -- <commit>, or pnpm run rules:pin <commit> --tool immigration)
 //
 // It writes release.json (the commit, the manifest's SHA-256 and the SHA-256 of every rule, which the page checks before it
 // trusts a pack from the API) and rules.json (the same records, which the page loads when the API cannot be reached) into
