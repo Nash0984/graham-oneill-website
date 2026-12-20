@@ -1,0 +1,13 @@
+A resident files income information for a Medicaid case. What does the agency see, and what can the resident change?
+
+The person ID and code come from the agency.
+
+The agency’s figures cannot be edited.
+
+The resident corrects their own reported income.
+
+Each figure names its source and date.
+
+It waits for staff review.
+
+Income information is filed and waiting for review. Nothing changes the case until staff review it.

@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { chromium } from 'playwright';
 import { PARTNER_CHANGE_REPORTING_VIDEOS } from '../src/data/partner-change-reporting-videos.ts';
+import { PROGRAM_CASE_VIDEOS } from '../src/data/program-case-videos.ts';
 import { chromiumExecutablePath } from './chromium-path.mjs';
 
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
@@ -125,6 +126,56 @@ for (const width of [390, 1280]) {
     }
   });
 }
+
+test('Benefits Program Case System videos play and their files load on Tools, which offers no link to the system', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    await page.goto(`${baseURL}/tools`);
+    const row = page.locator('#tool-program-cases').locator('xpath=ancestor::li');
+    assert.equal(await row.getByTestId('link-tool-program-cases-run').innerText(), 'Not available right now',
+      'the row says the system is not available instead of linking to an address that does not exist');
+    const section = row.getByRole('region', { name: 'Benefits Program Case System video walkthroughs' });
+    const videos = section.locator('video.tool-video');
+    assert.equal(await videos.count(), PROGRAM_CASE_VIDEOS.length, 'every listed walkthrough is rendered');
+    await section.locator('details').evaluateAll((details) => details.forEach((detail) => { detail.open = true; }));
+
+    for (const { id, title } of PROGRAM_CASE_VIDEOS) {
+      const video = section.getByTestId(`video-pc-${id}`);
+      const expectedBase = `/videos/program-cases/${id}`;
+      assert.equal(await video.getAttribute('aria-label'), title, `${id} keeps its accessible title`);
+      assert.equal(new URL(await video.getAttribute('poster'), baseURL).pathname, `${expectedBase}.jpg`, `${id} uses its poster`);
+      assert.equal(new URL(await video.locator('source').getAttribute('src'), baseURL).pathname, `${expectedBase}.mp4`, `${id} uses its MP4`);
+      assert.equal(new URL(await video.locator('track').getAttribute('src'), baseURL).pathname, `${expectedBase}.vtt`, `${id} uses its caption track`);
+      const transcriptLink = section.getByRole('link', { name: `Read the scene descriptions: ${title}` });
+      assert.equal(new URL(await transcriptLink.getAttribute('href'), baseURL).pathname, `${expectedBase}.txt`, `${id} links its transcript`);
+      for (const extension of ['mp4', 'jpg', 'vtt', 'txt']) {
+        const response = await page.request.get(`${baseURL}${expectedBase}.${extension}`);
+        assert.equal(response.status(), 200, `${id}.${extension} loads from Tools`);
+        assert.doesNotMatch(response.headers()['content-type'] ?? '', /text\/html/u, `${id}.${extension} is not an HTML fallback`);
+      }
+      await video.evaluate((element) => {
+        element.preload = 'metadata';
+        element.load();
+      });
+      await page.waitForFunction((id) => document.querySelector(`[data-testid="video-pc-${id}"]`)?.readyState >= 1, id, { timeout: 10_000 });
+      await video.scrollIntoViewIfNeeded();
+      await video.evaluate(async (element) => {
+        element.muted = true;
+        await element.play();
+      });
+      await page.waitForFunction((id) => {
+        const element = document.querySelector(`[data-testid="video-pc-${id}"]`);
+        return element && !element.paused && element.currentTime > 0;
+      }, id, { timeout: 10_000 });
+      await video.evaluate((element) => element.pause());
+    }
+    assert.deepEqual(errors, [], 'the page raised no errors');
+  } finally {
+    await page.close();
+  }
+});
 
 test('Partner Change Reporting videos play and posters, captions and transcripts load on Tools', async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });

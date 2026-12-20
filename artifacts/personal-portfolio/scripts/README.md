@@ -122,3 +122,18 @@ pnpm --filter @workspace/personal-portfolio run videos:check
 The recorder still stops its own run on a narration problem, a still over 2 seconds or a video that is not
 limited-range BT.709; those stop a recording, not a merge. `scripts/record-tool-videos/**` is excluded from SonarCloud
 code analysis in `.sonarcloud.properties`.
+
+## Program case walkthroughs
+
+`scripts/record-tool-videos/program-case-videos.mjs` records the three Benefits Program Case System videos from the separate
+`Nash0984/income-verification-screens` repository, whose test server runs the real pages on a Pennsylvania practice agency. Postgres
+refuses to run as root, so run it as another user, through that repository's test runner and a wrapper that starts the script in a clean
+child process (the repository's own browser tests do the same; without it the rule solver fails inside `node --test`):
+
+```sh
+cd <income-verification-screens> && npm ci
+PROGRAM_CASES_REPO=<that checkout> PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=<chromium> PROGRAM_CASE_VIDEOS_OUT=<folder> \
+  node scripts/run-tests-with-postgres.mjs <wrapper that spawns the script>
+```
+
+Copy the folder's `.mp4`, `.jpg`, `.vtt` and `.txt` files into `public/videos/program-cases`. Re-record after the app's case pages change.

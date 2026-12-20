@@ -6,12 +6,14 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { PARTNER_CHANGE_REPORTING_VIDEOS } from '../src/data/partner-change-reporting-videos.ts';
+import { PROGRAM_CASE_VIDEOS } from '../src/data/program-case-videos.ts';
 import { TOOL_VIDEOS } from '../src/data/tool-videos.ts';
 import { buildVtt, vttTime } from '../scripts/record-tool-videos/recording.mjs';
 import { TARGET_SECONDS, VIDEOS } from '../scripts/record-tool-videos/record-tool-videos.mjs';
 
 const videoDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public/videos');
 const partnerChangeReportingVideoDir = path.join(videoDir, 'partner-change-reporting');
+const programCaseVideoDir = path.join(videoDir, 'program-cases');
 
 test('every Partner Change Reporting walkthrough has its MP4, poster, captions and transcript', () => {
   const ids = PARTNER_CHANGE_REPORTING_VIDEOS.map(({ id }) => id);
@@ -29,6 +31,26 @@ test('every Partner Change Reporting walkthrough has its MP4, poster, captions a
     assert.deepEqual([...poster.subarray(-2)], [0xff, 0xd9], `${id}.jpg has a JPEG end marker`);
     assert.match(captions, /^WEBVTT(?:\r?\n\r?\n)/u, `${id}.vtt starts with a WebVTT header`);
     assert.ok(transcript.trim().length > 0, `${id}.txt has transcript content`);
+  }
+});
+
+test('every Benefits Program Case System walkthrough has its MP4, poster, captions and transcript', () => {
+  const ids = PROGRAM_CASE_VIDEOS.map(({ id }) => id);
+  assert.deepEqual(ids, ['01-open-a-case', '02-resident-files-income', '03-review-and-decide']);
+  assert.equal(new Set(ids).size, ids.length, 'walkthrough ids are unique');
+
+  for (const id of ids) {
+    const mp4 = readFileSync(path.join(programCaseVideoDir, `${id}.mp4`));
+    const poster = readFileSync(path.join(programCaseVideoDir, `${id}.jpg`));
+    const captions = readFileSync(path.join(programCaseVideoDir, `${id}.vtt`), 'utf8');
+    const transcript = readFileSync(path.join(programCaseVideoDir, `${id}.txt`), 'utf8');
+
+    assert.equal(mp4.toString('ascii', 4, 8), 'ftyp', `${id}.mp4 has an ISO BMFF file-type header`);
+    assert.deepEqual([...poster.subarray(0, 3)], [0xff, 0xd8, 0xff], `${id}.jpg has a JPEG start marker`);
+    assert.match(captions, /^WEBVTT(?:\r?\n\r?\n)/u, `${id}.vtt starts with a WebVTT header`);
+    assert.ok(transcript.trim().length > 0, `${id}.txt has transcript content`);
+    // The practice case is a Pennsylvania one. No caption or card may name another state's agency.
+    assert.doesNotMatch(`${captions}\n${transcript}`, /Maryland/u, `${id} does not name Maryland`);
   }
 });
 

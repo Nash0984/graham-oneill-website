@@ -2,7 +2,7 @@
 
 Taken on 2026-12-11 from branch `claude/re-record-every-video-2026-12-11`, after every tool and QC Platform video was re-recorded. It lists every video on grahamoneill.com, where it is shown and how it is made. Lengths and sizes come from `ffprobe` and `du` on the files in `artifacts/personal-portfolio/public/videos`. The row of the screening video (re-made 2026-12-19 the film way) and the rows of the immigration status, form checker and glossary videos (re-recorded 2026-12-19 with the shorter captions and the faster recorder) are current; the navigator row was not updated.
 
-The site has 19 videos, about 37 MB, all silent MP4. It has no GIFs, WebM files, iframes or embedded players. One external link goes to a video: the 2023 Prosperity Now webinar on YouTube, which is not embedded.
+The site has 22 videos, about 40 MB, all silent MP4. It has no GIFs, WebM files, iframes or embedded players. One external link goes to a video: the 2023 Prosperity Now webinar on YouTube, which is not embedded.
 
 Every tool, QC Platform, and Partner Change Reporting video follows one person's task to an outcome. Full sign-in is shown once per series (`01-overview` for QC Platform, `01-review-a-report` for Partner Change Reporting staff sign-in, plus the one-time code handoff in `02-your-consent`); the remaining clips start already signed in. None starts on an owner page, and none uses Maryland as the example jurisdiction.
 
@@ -52,9 +52,20 @@ Shown together on `/tools` in the Partner change reporting row through `PartnerC
 
 The "Send a report" and "Report Medicaid hours" clips were taken off on 2026-12-12. They showed a web form that the app has retired: partners now send reports through the signed API. The Applied Policy Systems site does not show partner videos.
 
+## Program case walkthroughs (3)
+
+Shown together on `/tools` in the Benefits Program Case System row through `ProgramCaseVideos` (`src/pages/program-case-videos.tsx`), in `public/videos/program-cases`. Recorded on 2026-12-20 from `Nash0984/income-verification-screens` main `fcfebed` by `scripts/record-tool-videos/program-case-videos.mjs`, which starts that repo's own test server with its Pennsylvania practice agency and drives its real pages: `/program-cases.html` for staff and `?applicant=1` for the resident. The recorder is the same one the tool walkthroughs use (1280 by 800, 25 frames per second, constant rate factor 30, no sound, a title card and an end card, captions that show only while what they describe is on screen). A community partner's signed income record is sent to the service between the second and third clip, because the partner portal is a separate screen that these clips do not show. The rule check in the third clip ran the app's own solver. The row has no "Open" link: the product has no public address in `src/data/tool-links.ts`, so it reads "Not available right now" until `VITE_TOOL_URL_PROGRAM_CASES` names one.
+
+| File | Title on the page | Seconds | Size |
+| --- | --- | --- | --- |
+| `01-open-a-case` | Caseworker: open a Medicaid case and give the resident a code | 38 | 849 KB |
+| `02-resident-files-income` | Resident: file income information for review | 50 | 567 KB |
+| `03-review-and-decide` | Caseworker: review two income sources and decide | 61 | 1322 KB |
+
 ## Still to check
 
 - Checked 2026-12-19 against each source repo's main (review notes in the project folder `website-review-2026-12-19`). All 3 partner clips wait on a re-record: their end cards show a local test address, their cards use the old name, and sign-in, the person page and staff accounts changed on main. QC `07-performance` shows the old payment error rate warning, and `04`, `05`, `06`, `09` and `11` show empty pages with no outcome. The navigator and glossary tool videos also wait on a re-record. The website copies of the QC clips come from `e03b278`; qc_platform's own `videos:check-fresh` result applies to its newer Dec 19 renders, not to these files.
 
+- The program case clips show the app's own page names (`pa_medicaid`, a source package) and a case number, and they have no resident view of the outcome after the decision. The app's applicant page after a decision has not been recorded or checked.
 - The navigator video shows the header from tax-benefits-policy-system pull request 21 (Tax and Benefits Policy Navigator); the live navigator shows it once that pull request is merged.
 - The Applied Policy Systems site keeps its own copies of the tool and QC videos, so each re-record needs a copy there too.
