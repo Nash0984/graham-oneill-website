@@ -1,11 +1,11 @@
 // Program case walkthroughs: three videos of one synthetic case in the program case system, recorded from a running
 // copy of the app and saved to public/videos/program-cases/<id>.{mp4,jpg,vtt,txt}.
 //
-// The app is the separate repository Nash0984/income-verification-screens. Its own test server runs the real pages and
+// The app is the separate repository Nash0984/jawn_the_younger. Its own test server runs the real pages and
 // routes on a synthetic agency, with a signed-in staff account and sample facts only. Run this file through that repo's
 // Postgres test runner, as a user other than root (Postgres refuses root):
 //
-//   cd <income-verification-screens> && npm ci
+//   cd <jawn_the_younger> && npm ci
 //   PROGRAM_CASES_REPO=<that checkout> PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=<chromium> PROGRAM_CASE_VIDEOS_OUT=<folder> \
 //     node scripts/run-tests-with-postgres.mjs <this file>
 //
@@ -18,7 +18,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { saveVideo, startRecording } from './recording.mjs';
 
-const repo = path.resolve(process.env.PROGRAM_CASES_REPO || '../income-verification-screens');
+const repo = path.resolve(process.env.PROGRAM_CASES_REPO || '../jawn_the_younger');
 const outDir = path.resolve(process.env.PROGRAM_CASE_VIDEOS_OUT || path.join(os.tmpdir(), 'program-case-videos'));
 const fromRepo = (file) => import(pathToFileURL(path.join(repo, file)).href);
 const { startTestServer } = await fromRepo('tests/helpers/startTestServer.js');
