@@ -50,7 +50,7 @@ for (const rule of pack.rules) {
   if (sha256(JSON.stringify(rule.record)) !== rule.sha256 || listed.get(rule.id) !== rule.sha256) throw new Error(`${rule.id} does not match the manifest of ${commit}.`);
 }
 const release = {
-  repository: 'Nash0984/benefit-and-tax-rules',
+  repository: 'Nash0984/rules-jawn',
   commit,
   version: pack.release.version,
   api: API,
