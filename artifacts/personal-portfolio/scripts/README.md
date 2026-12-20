@@ -125,7 +125,7 @@ code analysis in `.sonarcloud.properties`.
 
 ## Program case walkthroughs
 
-`scripts/record-tool-videos/program-case-videos.mjs` records the three Benefits Program Case System videos from the separate
+`scripts/record-tool-videos/program-case-videos.mjs` records the four Benefits Program Case System videos from the separate
 `Nash0984/jawn_the_younger` repository, whose test server runs the real pages on a Pennsylvania practice agency. Postgres
 refuses to run as root, so run it as another user, through that repository's test runner and a wrapper that starts the script in a clean
 child process (the repository's own browser tests do the same; without it the rule solver fails inside `node --test`):

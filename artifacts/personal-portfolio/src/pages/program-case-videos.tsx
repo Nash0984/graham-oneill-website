@@ -10,7 +10,7 @@ export function ProgramCaseVideos() {
       prefix="pc"
       width={1280}
       height={800}
-      intro="Recorded in a test version with practice records. The three videos follow one Pennsylvania Medicaid case: a caseworker opens it, the resident files income information, and a caseworker reviews two sources and decides."
+      intro="Recorded in a test version with practice records. The four videos follow one Pennsylvania Medicaid case: a caseworker opens it, the resident files income information, a caseworker reviews two sources and decides, and the resident sees the decision."
       more="Watch the resident and the decision"
     />
   );

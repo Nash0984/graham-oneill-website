@@ -1,4 +1,4 @@
-// Program case walkthroughs: three videos of one synthetic case in the program case system, recorded from a running
+// Program case walkthroughs: four videos of one synthetic case in the program case system, recorded from a running
 // copy of the app and saved to public/videos/program-cases/<id>.{mp4,jpg,vtt,txt}.
 //
 // The app is the separate repository Nash0984/jawn_the_younger. Its own test server runs the real pages and
@@ -209,6 +209,43 @@ try {
       where: WHERE,
     });
   }, { staff: true });
+
+  // 4. The resident signs in again, with a new code, and sees what the agency decided.
+  const again = (await api(`/api/program-cases/${state.view.id}/access-code`, { method: 'POST', body: {} })).json;
+  await record('04-resident-sees-outcome', async (r) => {
+    const { page } = r;
+    await r.begin(`${origin}/program-cases.html?applicant=1&case=${state.view.id}`, noLink, {
+      label: 'Resident',
+      title: 'A resident sees what the agency decided',
+      detail: 'What does the resident see after staff decide?',
+      where: WHERE,
+    });
+    await r.say('A new code opens the same case', page.locator('#person-id'));
+    await enter(r, page.locator('#person-id'), again.personId);
+    await enter(r, page.locator('#person-code'), again.code);
+    await r.click(page.locator('#person-code').locator('xpath=ancestor::form').locator('button[type=submit]'), false);
+    const status = page.getByText('What happens next').first();
+    const sent = page.getByText(/Your submission · approved/u).first();
+    const decision = page.getByText('Recorded staff decision').first();
+    const receipt = page.getByText(/Local packet tests produce test receipts/u).first();
+    await decision.waitFor({ state: 'visible', timeout: 15_000 });
+    await r.show(status);
+    await r.say('The case shows where it stands', status);
+    await r.show(sent);
+    await r.say('Staff reviewed what the resident sent', sent);
+    await r.show(decision);
+    await r.markPoster();
+    await r.say('The decision comes with the reason a person gave', decision);
+    await r.show(receipt);
+    await r.say('The practice receipt is not an agency receipt', receipt);
+    await r.pause(1500);
+    await r.end({
+      label: 'The resident',
+      title: 'The decision, the reason and a practice receipt',
+      detail: 'A person recorded the decision. No agency receives the receipt.',
+      where: WHERE,
+    });
+  }, { staff: false });
 } finally {
   await app.close();
 }
