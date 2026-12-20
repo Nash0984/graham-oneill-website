@@ -35,7 +35,7 @@ The 28 test failures come from this audit sandbox having Playwright chromium bui
 | D9 | Six dependencies of `artifacts/personal-portfolio` appear nowhere in `src`, `index.html`, `vite.config.ts`, `scripts` or `tests`: `@hookform/resolvers`, `@tailwindcss/typography`, `@tanstack/react-query`, `date-fns`, `framer-motion`, `react-icons` | read | Done 2026-12-05: all six removed with the other dependencies that D10 freed. |
 | D10 | `src/components/ui` has 55 files. Only 11 are imported by name from outside that folder (`button`, `dialog`, `input`, `label`, `separator`, `sheet`, `skeleton`, `textarea`, `toast`, `toggle`, `tooltip`). Up to 44 are unused, and some Radix packages exist only for them | read | Done 2026-12-05. The register's count was wrong: none of the 55 files was imported from outside the folder, so all were deleted, with `use-toast.ts`, `use-mobile.tsx` and 44 packages. Typecheck, lint, tests and build pass. `components.json` was deleted afterwards (checked 2026-12-19). |
 | D11 | `apps/staticGFO` is retired and unpublished, yet `pnpm test` builds and tests it and `pnpm run coverage` measures it. About 608 KB | read | Done 2026-12-05, owner decision: deleted. Git history keeps it. The `coverage` and `build:static-gfo` scripts went with it, since they only served this package. No `.codacy` file mentions `staticGFO` now (checked 2026-12-19). |
-| D12 | `docs/website-review` holds 2.7 MB of retained evidence that `AGENTS.md` tells every design or copy change to cite | read | Keep. Review for stale records only when a change cites one. |
+| D12 | `docs/website-review` held 2.7 MB of retained evidence | read | Done 2026-12-20, owner decision: deleted. Git history keeps it. `AGENTS.md` never named it. |
 
 ## Rules audit
 
