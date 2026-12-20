@@ -36,7 +36,7 @@ test('every Partner Change Reporting walkthrough has its MP4, poster, captions a
 
 test('every Benefits Program Case System walkthrough has its MP4, poster, captions and transcript', () => {
   const ids = PROGRAM_CASE_VIDEOS.map(({ id }) => id);
-  assert.deepEqual(ids, ['01-open-a-case', '02-resident-files-income', '03-review-and-decide']);
+  assert.deepEqual(ids, ['01-open-a-case', '02-resident-files-income', '03-review-and-decide', '04-resident-sees-outcome']);
   assert.equal(new Set(ids).size, ids.length, 'walkthrough ids are unique');
 
   for (const id of ids) {
