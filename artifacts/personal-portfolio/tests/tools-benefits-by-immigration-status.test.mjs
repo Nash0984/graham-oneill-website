@@ -54,6 +54,7 @@ test('answers that rest on the 2025 and 2026 changes stay as checked on December
   assert.equal(answerAt('rca', 'hp'), 'S', 'Pub. L. 117-128 and 117-43 cover some Afghan and Ukrainian parolees, spouses and children; main-window parolees are past 12 months');
   assert.equal(answerAt('mcd', 'ce'), 'S', 'the Washington order covers every qualified noncitizen on SSI');
   assert.equal(answerAt('mcd', 'siv'), 'W', 'special immigrants wait five years for Medicaid');
+  assert.equal(answerAt('mcd', 'am'), 'S', 'Amerasians: release a4259959 (PR 97) changed Medicaid from Y to S');
   assert.equal(answerAt('hud', 'ce'), 'Y', 'a statutory note to 42 U.S.C. 1436a covers conditional entrants');
   assert.equal(answerAt('hud', 'ltr'), 'C', 'the statute says yes and the January 2026 HUD letter says no');
   assert.equal(answerAt('hud', 't'), 'U', 'HUD has not settled trafficking survivors');
@@ -240,7 +241,7 @@ test('the Medicare rule has one version that ends the day before the next begins
 });
 
 test('the tool loads the rules of the pinned release: 51 rules, each with the SHA-256 the pin records', () => {
-  assert.equal(release.commit, '02bef6b66f5688f30491c1f7dc94c2f97e64636a');
+  assert.equal(release.commit, 'a42599595d5776f8f4c6a39e18ac3fdaffcb70aa');
   assert.deepEqual(release.prefixes, ['immigration']);
   assert.equal(RULES_SOURCE, 'bundled copy', 'the tests read the bundled copy');
   assert.doesNotMatch(readFileSync(new URL('../src/tools/benefits-by-immigration-status/rules.json', import.meta.url), 'utf8'), /[^\x00-\x7f]/u, 'the bundled file is plain ASCII, its marks written as escapes that parse back to the pinned text');
@@ -269,6 +270,13 @@ test('every federal rule gives each of the 23 statuses an answer and a source wi
   }
   assert.equal(federalAnswerOn('l8', 'tps', TODAY).proposed, true, 'the draft rule shows as proposed');
   assert.equal(federalAnswerOn('snap', 'tps', TODAY).proposed, false);
+});
+
+test('every answer, federal and jurisdiction, carries a quote from the law behind it', () => {
+  const t = tablesOn(TODAY);
+  for (const [key, entry] of t.federal) assert.ok(entry.basis.some((source) => source.quote), `${key} has a quote`);
+  for (const rules of t.places.values()) for (const rule of rules) assert.ok(rule.sources.some((source) => source.quote), `${rule.id} has a quote`);
+  for (const record of bundled) for (const version of record.versions) for (const entry of version.logic.cases) assert.ok(entry.legal_basis?.some((item) => item.quote), `${record.id} ${entry.when.args[1]} has its own quote in the running view`);
 });
 
 test('every quote the page shows is plain ASCII with no zero-width marks', () => {

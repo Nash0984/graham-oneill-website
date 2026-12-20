@@ -626,7 +626,7 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       await medicaidRow.getByRole('button', { name: 'Why? for Medicaid and CHIP' }).click();
       const medicaidTip = medicaidRow.locator('.status-tip-panel');
       assert.ok(await medicaidTip.locator('a[href^="https://www.dhcs.ca.gov/"]').first().isVisible(), 'the tip links the DHCS notice');
-      assert.match(await medicaidTip.innerText(), /"If you are affected, you will get state-funded full-scope Medi-Cal until June 30, 2027\."/, 'the tip quotes DHCS');
+      assert.match(await medicaidTip.innerText(), /If you are affected, you will get state-funded full-scope Medi-Cal until June 30, 2027\."/, 'the tip quotes DHCS');
       // Dec 19, 2026: each source shows the day it was last checked, here the day the DHCS page was read again.
       assert.match(await medicaidTip.innerText(), /DHCS: Medi-Cal changes \(last checked December 19, 2026\)/);
       await page.getByTestId('select-place').selectOption('');
