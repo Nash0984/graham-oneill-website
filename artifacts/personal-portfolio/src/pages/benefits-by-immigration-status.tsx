@@ -533,14 +533,21 @@ function PlacePicker({ value, onChange }: { value: string; onChange: (id: string
 function QuotedSources({ sources }: { sources: QuotedSource[] }) {
   return (
     <>
-      {sources.map((source, position) => (
-        <blockquote key={`${source.url}-${position}`} cite={source.url}>
-          {source.quote && <p>"{source.quote}"</p>}
-          <p className="status-sources">
+      {sources.map((source, position) =>
+        source.quote ? (
+          <blockquote key={`${source.url}-${position}`} cite={source.url}>
+            <p>"{source.quote}"</p>
+            <p className="status-sources">
+              <SourceLink source={quotedSourceLink(source)} />.
+            </p>
+          </blockquote>
+        ) : (
+          // A source with no words to quote is a plain line, so a screen reader does not announce a quotation around a link.
+          <p key={`${source.url}-${position}`} className="status-sources">
             <SourceLink source={quotedSourceLink(source)} />.
           </p>
-        </blockquote>
-      ))}
+        ),
+      )}
     </>
   );
 }
