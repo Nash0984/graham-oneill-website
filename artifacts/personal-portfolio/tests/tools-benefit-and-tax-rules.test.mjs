@@ -229,3 +229,18 @@ test('each rule explains itself with its quoted sources', () => {
   assert.ok(explained.sources.length > 0);
   for (const source of explained.sources) assert.match(source.url, /^https:\/\//u);
 });
+
+test('every tool reads the rules from one address fixed to a named release, and no script or build step asks for the newest', () => {
+  const root = path.resolve(import.meta.dirname, '..', '..', '..');
+  const tools = path.resolve(import.meta.dirname, '..', 'src', 'tools');
+  const screening = JSON.parse(fs.readFileSync(path.join(tools, 'benefit-and-tax-rules', 'release.json'), 'utf8'));
+  const immigration = JSON.parse(fs.readFileSync(path.join(tools, 'benefits-by-immigration-status', 'release.json'), 'utf8'));
+  assert.equal(screening.api, immigration.api, 'both tools use the same rules address');
+  assert.match(screening.commit, /^[0-9a-f]{40}$/u);
+  for (const script of ['copy-benefit-and-tax-rules.mjs', 'copy-immigration-rules.mjs']) {
+    const text = fs.readFileSync(path.join(root, 'scripts', 'rules-loading', script), 'utf8');
+    assert.doesNotMatch(text.replace(/^\/\/.*$/gmu, ''), /releases\/latest/u, `${script} must not ask for the newest release`);
+  }
+  const scripts = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).scripts;
+  assert.doesNotMatch(scripts['ci:cloudflare'], /rules:/u, 'the Cloudflare build must not move a rules pin');
+});

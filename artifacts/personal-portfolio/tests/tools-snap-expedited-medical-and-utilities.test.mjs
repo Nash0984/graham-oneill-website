@@ -42,7 +42,7 @@ test('expedited service gives every worked example of snap.exp.entitled and name
   for (const example of examplesOf('snap.exp.entitled')) {
     const answer = expeditedService({
       monthlyGrossIncomeCents: example.facts['hh.monthly_gross_income'],
-      liquidResourcesCents: example.facts['hh.liquid_resources'],
+      liquidResourcesCents: example.facts.liquid_resources,
       destituteFarmworker: example.facts['hh.migrant_or_seasonal_farmworker_destitute'],
       rentOrMortgageAndUtilitiesCents: example.facts['hh.monthly_rent_or_mortgage_and_utilities'],
     });
@@ -114,8 +114,8 @@ test('a California household with a member 64 gets the heating and cooling allow
 });
 
 test('where the shared rules hold no allowance, the screen uses the utility costs the household enters', () => {
-  // Ohio's fiscal year 2027 allowance is not in the shared rules yet.
-  const snap = snapScreen({ ...SINGLE, wagesCents: 1200000, rentCents: 70000, jurisdiction: 'OH', utilityKind: 'heating-and-cooling', utilityCostsCents: 15000 });
+  // Texas's fiscal year 2027 allowance is not in the shared rules yet.
+  const snap = snapScreen({ ...SINGLE, wagesCents: 1200000, rentCents: 70000, jurisdiction: 'TX', utilityKind: 'heating-and-cooling', utilityCostsCents: 15000 });
   assert.deepEqual([snap.utilities.published, snap.utilities.utilCents], [false, 15000]);
   const entered = snap.lines.find((line) => line.label === 'Utilities the household pays');
   assert.deepEqual([entered.cents, entered.entered], [15000, true]);
@@ -124,6 +124,12 @@ test('where the shared rules hold no allowance, the screen uses the utility cost
   // A household that pays no utilities apart from rent reads no allowance and enters none.
   const none = snapScreen({ ...SINGLE, wagesCents: 1200000, rentCents: 70000, jurisdiction: 'CA', utilityKind: 'none', utilityCostsCents: 15000 });
   assert.equal(none.utilities.utilCents, 0);
+});
+
+test('Ohio reads its $793 heating and cooling allowance from Food Assistance Change Transmittal No. 112', () => {
+  // The shared rules hold Ohio's allowance since rules pull requests 66 and 70; the rule's source is the October 1, 2026 mass change.
+  const utilities = snapScreen({ ...SINGLE, wagesCents: 1200000, rentCents: 70000, jurisdiction: 'OH', utilityKind: 'heating-and-cooling', utilityCostsCents: 15000 }).utilities;
+  assert.deepEqual([utilities.published, utilities.utilCents], [true, 79300]);
 });
 
 test('Pennsylvania reads its own fiscal year 2027 allowances from its SNAP Handbook, Chapter 560 Appendix A', () => {

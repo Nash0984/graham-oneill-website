@@ -93,7 +93,7 @@ const EXPEDITED_TESTS = [
 export function expeditedService({ monthlyGrossIncomeCents, liquidResourcesCents, destituteFarmworker, rentOrMortgageAndUtilitiesCents }) {
   const facts = {
     'hh.monthly_gross_income': monthlyGrossIncomeCents,
-    'hh.liquid_resources': liquidResourcesCents,
+    liquid_resources: liquidResourcesCents,
     'hh.migrant_or_seasonal_farmworker_destitute': destituteFarmworker,
     'hh.monthly_rent_or_mortgage_and_utilities': rentOrMortgageAndUtilitiesCents,
   };

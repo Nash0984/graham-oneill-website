@@ -1658,7 +1658,7 @@
    "name": "Pennsylvania household of 4 on $3,575 a month: free",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 357500,
+    "gross_monthly_income": 357500,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -1677,7 +1677,7 @@
    "name": "Pennsylvania household of 4 on $3,576 a month: reduced price",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 357600,
+    "gross_monthly_income": 357600,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -1696,7 +1696,7 @@
    "name": "Pennsylvania household of 4 on $5,088 a month: reduced price",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 508800,
+    "gross_monthly_income": 508800,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -1715,7 +1715,7 @@
    "name": "Pennsylvania household of 4 on $5,089 a month: not income eligible",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 508900,
+    "gross_monthly_income": 508900,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -1734,7 +1734,7 @@
    "name": "Pennsylvania household of 4 on $9,000 a month that gets SNAP: free",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 900000,
+    "gross_monthly_income": 900000,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -1753,7 +1753,7 @@
    "name": "Pennsylvania household of 4 on $9,000 a month, child in Head Start: free",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 900000,
+    "gross_monthly_income": 900000,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -1772,7 +1772,7 @@
    "name": "Alaska household of 4 on $4,469 a month: free",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 446900,
+    "gross_monthly_income": 446900,
     "household_size": 4,
     "lives_in_alaska": true,
     "lives_in_hawaii": false,
@@ -1791,7 +1791,7 @@
    "name": "Alaska household of 4 on $4,470 a month: reduced price",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 447000,
+    "gross_monthly_income": 447000,
     "household_size": 4,
     "lives_in_alaska": true,
     "lives_in_hawaii": false,
@@ -1810,7 +1810,7 @@
    "name": "Hawaii household of 4 on $5,851 a month: reduced price",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 585100,
+    "gross_monthly_income": 585100,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": true,
@@ -1829,7 +1829,7 @@
    "name": "Hawaii household of 4 on $5,852 a month: not income eligible",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 585200,
+    "gross_monthly_income": 585200,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": true,
@@ -2152,7 +2152,7 @@
    "name": "Pennsylvania household of 4 on $3,575 a month, the guideline: free",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 357500,
+    "gross_monthly_income": 357500,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false
@@ -2163,7 +2163,7 @@
    "name": "Pennsylvania household of 4 on $3,575.01 a month: not free",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 357501,
+    "gross_monthly_income": 357501,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false
@@ -2174,7 +2174,7 @@
    "name": "Pennsylvania household of 9 on $6,653 a month ($6,037 plus $616): free",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 665300,
+    "gross_monthly_income": 665300,
     "household_size": 9,
     "lives_in_alaska": false,
     "lives_in_hawaii": false
@@ -2185,7 +2185,7 @@
    "name": "Alaska household of 3 on $3,700 a month: free",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 370000,
+    "gross_monthly_income": 370000,
     "household_size": 3,
     "lives_in_alaska": true,
     "lives_in_hawaii": false
@@ -2196,7 +2196,7 @@
    "name": "Alaska household of 3 on $3,701 a month: not free",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 370100,
+    "gross_monthly_income": 370100,
     "household_size": 3,
     "lives_in_alaska": true,
     "lives_in_hawaii": false
@@ -2207,7 +2207,7 @@
    "name": "Hawaii household of 2 on $2,697 a month: free",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 269700,
+    "gross_monthly_income": 269700,
     "household_size": 2,
     "lives_in_alaska": false,
     "lives_in_hawaii": true
@@ -2218,7 +2218,7 @@
    "name": "Hawaii household of 2 on $2,698 a month: not free",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 269800,
+    "gross_monthly_income": 269800,
     "household_size": 2,
     "lives_in_alaska": false,
     "lives_in_hawaii": true
@@ -2231,7 +2231,7 @@
    "name": "Pennsylvania household of 4 on $5,088 a month, the guideline: eligible",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 508800,
+    "gross_monthly_income": 508800,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false
@@ -2242,7 +2242,7 @@
    "name": "Pennsylvania household of 4 on $5,088.01 a month: not eligible",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 508801,
+    "gross_monthly_income": 508801,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false
@@ -2253,7 +2253,7 @@
    "name": "Alaska household of 4 on $6,360 a month: eligible",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 636000,
+    "gross_monthly_income": 636000,
     "household_size": 4,
     "lives_in_alaska": true,
     "lives_in_hawaii": false
@@ -2264,7 +2264,7 @@
    "name": "Hawaii household of 2 on $3,839 a month: not eligible ($3,838)",
    "on": "2026-12-31",
    "facts": {
-    "family_monthly_gross_income_cents": 383900,
+    "gross_monthly_income": 383900,
     "household_size": 2,
     "lives_in_alaska": false,
     "lives_in_hawaii": true
@@ -2665,7 +2665,7 @@
    "name": "Pennsylvania, 4 people, $77,809: at 60 percent of SMI",
    "on": "2026-12-31",
    "facts": {
-    "household_yearly_income_cents": 7780900,
+    "annual_household_income": 7780900,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -2677,7 +2677,7 @@
    "name": "Pennsylvania, 4 people, $77,809.01 fails",
    "on": "2026-12-31",
    "facts": {
-    "household_yearly_income_cents": 7780901,
+    "annual_household_income": 7780901,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -2689,7 +2689,7 @@
    "name": "Mississippi, 7 people, $75,060: 150 percent of the guideline ($50,040) is above 60 percent of SMI ($72,920)",
    "on": "2026-12-31",
    "facts": {
-    "household_yearly_income_cents": 7506000,
+    "annual_household_income": 7506000,
     "household_size": 7,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -2701,7 +2701,7 @@
    "name": "Mississippi, 7 people, $75,060.01 fails",
    "on": "2026-12-31",
    "facts": {
-    "household_yearly_income_cents": 7506001,
+    "annual_household_income": 7506001,
     "household_size": 7,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -2713,7 +2713,7 @@
    "name": "Alaska, 1 person, $43,444 passes at 60 percent of SMI",
    "on": "2026-12-31",
    "facts": {
-    "household_yearly_income_cents": 4344400,
+    "annual_household_income": 4344400,
     "household_size": 1,
     "lives_in_alaska": true,
     "lives_in_hawaii": false,
@@ -2725,7 +2725,7 @@
    "name": "Hawaii, 2 people, $56,493 fails ($56,492)",
    "on": "2026-12-31",
    "facts": {
-    "household_yearly_income_cents": 5649300,
+    "annual_household_income": 5649300,
     "household_size": 2,
     "lives_in_alaska": false,
     "lives_in_hawaii": true,
@@ -2737,7 +2737,7 @@
    "name": "Ohio, 13 people, $126,180: 150 percent of the guideline ($84,120) is above 60 percent of SMI for 13 ($108,149)",
    "on": "2026-12-31",
    "facts": {
-    "household_yearly_income_cents": 12618000,
+    "annual_household_income": 12618000,
     "household_size": 13,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -2749,7 +2749,7 @@
    "name": "Ohio, 13 people, $126,180.01 fails",
    "on": "2026-12-31",
    "facts": {
-    "household_yearly_income_cents": 12618001,
+    "annual_household_income": 12618001,
     "household_size": 13,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -2763,7 +2763,7 @@
    "name": "Pennsylvania, 3 people, $30,051.99 is under 110 percent of $27,320 ($30,052)",
    "on": "2026-12-31",
    "facts": {
-    "household_yearly_income_cents": 3005199,
+    "annual_household_income": 3005199,
     "household_size": 3,
     "lives_in_alaska": false,
     "lives_in_hawaii": false
@@ -2774,7 +2774,7 @@
    "name": "Pennsylvania, 3 people, $30,052 is not less than 110 percent",
    "on": "2026-12-31",
    "facts": {
-    "household_yearly_income_cents": 3005200,
+    "annual_household_income": 3005200,
     "household_size": 3,
     "lives_in_alaska": false,
     "lives_in_hawaii": false
@@ -2785,7 +2785,7 @@
    "name": "Alaska, 1 person, $21,944 is under 110 percent of $19,950 ($21,945)",
    "on": "2026-12-31",
    "facts": {
-    "household_yearly_income_cents": 2194400,
+    "annual_household_income": 2194400,
     "household_size": 1,
     "lives_in_alaska": true,
     "lives_in_hawaii": false
@@ -2941,7 +2941,7 @@
    "name": "Pennsylvania, 4 people, $77,809, no benefits: within",
    "on": "2026-12-31",
    "facts": {
-    "household_yearly_income_cents": 7780900,
+    "annual_household_income": 7780900,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -2958,7 +2958,7 @@
    "name": "Pennsylvania, 4 people, $90,000, no benefits: outside",
    "on": "2026-12-31",
    "facts": {
-    "household_yearly_income_cents": 9000000,
+    "annual_household_income": 9000000,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -2975,7 +2975,7 @@
    "name": "Pennsylvania, 4 people, $90,000 with a member on SSI: within",
    "on": "2026-12-31",
    "facts": {
-    "household_yearly_income_cents": 9000000,
+    "annual_household_income": 9000000,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -4434,7 +4434,7 @@
    "name": "Parent and two children on $1,850 a month, children 1 to 5 standard 157%",
    "on": "2026-12-31",
    "facts": {
-    "household_monthly_magi_cents": 185000,
+    "magi_income": 185000,
     "income_standard_percent_fpl": 157,
     "group_has_highest_income_standard": true,
     "household_size": 3,
@@ -4449,7 +4449,7 @@
    "name": "Adult group 133% for 3: $3,141.80 a month is exactly 138% of $27,320 / 12",
    "on": "2026-12-31",
    "facts": {
-    "household_monthly_magi_cents": 314180,
+    "magi_income": 314180,
     "income_standard_percent_fpl": 133,
     "group_has_highest_income_standard": true,
     "household_size": 3,
@@ -4464,7 +4464,7 @@
    "name": "One cent over 138% fails",
    "on": "2026-12-31",
    "facts": {
-    "household_monthly_magi_cents": 314181,
+    "magi_income": 314181,
     "income_standard_percent_fpl": 133,
     "group_has_highest_income_standard": true,
     "household_size": 3,
@@ -4479,7 +4479,7 @@
    "name": "Without the disregard, 133% for 3 is $3,027.96 a month or less",
    "on": "2026-12-31",
    "facts": {
-    "household_monthly_magi_cents": 302796,
+    "magi_income": 302796,
     "income_standard_percent_fpl": 133,
     "group_has_highest_income_standard": false,
     "household_size": 3,
@@ -4494,7 +4494,7 @@
    "name": "Without the disregard, $3,027.97 a month fails 133% for 3",
    "on": "2026-12-31",
    "facts": {
-    "household_monthly_magi_cents": 302797,
+    "magi_income": 302797,
     "income_standard_percent_fpl": 133,
     "group_has_highest_income_standard": false,
     "household_size": 3,
@@ -4509,7 +4509,7 @@
    "name": "One person in Alaska at 138% of $19,950",
    "on": "2026-12-31",
    "facts": {
-    "household_monthly_magi_cents": 229425,
+    "magi_income": 229425,
     "income_standard_percent_fpl": 133,
     "group_has_highest_income_standard": true,
     "household_size": 1,
@@ -4524,7 +4524,7 @@
    "name": "A pregnant woman alone on $3,500 a month passes 220% of the guideline for 2 ($3,967.33)",
    "on": "2026-12-31",
    "facts": {
-    "household_monthly_magi_cents": 350000,
+    "magi_income": 350000,
     "income_standard_percent_fpl": 215,
     "group_has_highest_income_standard": true,
     "household_size": 1,
@@ -4539,7 +4539,7 @@
    "name": "The same woman not counted as pregnant fails 220% of the guideline for 1 ($2,926.00)",
    "on": "2026-12-31",
    "facts": {
-    "household_monthly_magi_cents": 350000,
+    "magi_income": 350000,
     "income_standard_percent_fpl": 215,
     "group_has_highest_income_standard": true,
     "household_size": 1,
@@ -4752,7 +4752,7 @@
    "on": "2026-12-12",
    "facts": {
     "hh.monthly_gross_income": 14999,
-    "hh.liquid_resources": 10000,
+    "liquid_resources": 10000,
     "hh.migrant_or_seasonal_farmworker_destitute": false,
     "hh.monthly_rent_or_mortgage_and_utilities": 0
    },
@@ -4763,7 +4763,7 @@
    "on": "2026-12-12",
    "facts": {
     "hh.monthly_gross_income": 15000,
-    "hh.liquid_resources": 0,
+    "liquid_resources": 0,
     "hh.migrant_or_seasonal_farmworker_destitute": false,
     "hh.monthly_rent_or_mortgage_and_utilities": 0
    },
@@ -4774,7 +4774,7 @@
    "on": "2026-12-12",
    "facts": {
     "hh.monthly_gross_income": 0,
-    "hh.liquid_resources": 10001,
+    "liquid_resources": 10001,
     "hh.migrant_or_seasonal_farmworker_destitute": false,
     "hh.monthly_rent_or_mortgage_and_utilities": 0
    },
@@ -4785,7 +4785,7 @@
    "on": "2026-12-12",
    "facts": {
     "hh.monthly_gross_income": 90000,
-    "hh.liquid_resources": 10000,
+    "liquid_resources": 10000,
     "hh.migrant_or_seasonal_farmworker_destitute": true,
     "hh.monthly_rent_or_mortgage_and_utilities": 0
    },
@@ -4796,7 +4796,7 @@
    "on": "2026-12-12",
    "facts": {
     "hh.monthly_gross_income": 90000,
-    "hh.liquid_resources": 15000,
+    "liquid_resources": 15000,
     "hh.migrant_or_seasonal_farmworker_destitute": true,
     "hh.monthly_rent_or_mortgage_and_utilities": 0
    },
@@ -4807,7 +4807,7 @@
    "on": "2026-12-12",
    "facts": {
     "hh.monthly_gross_income": 120000,
-    "hh.liquid_resources": 5000,
+    "liquid_resources": 5000,
     "hh.migrant_or_seasonal_farmworker_destitute": false,
     "hh.monthly_rent_or_mortgage_and_utilities": 158600
    },
@@ -4818,7 +4818,7 @@
    "on": "2026-12-12",
    "facts": {
     "hh.monthly_gross_income": 158600,
-    "hh.liquid_resources": 0,
+    "liquid_resources": 0,
     "hh.migrant_or_seasonal_farmworker_destitute": false,
     "hh.monthly_rent_or_mortgage_and_utilities": 158600
    },
@@ -5288,14 +5288,44 @@
    "expect": 11100
   },
   {
-   "name": "Ohio, heating and cooling, October 2026: no figure held, 0",
+   "name": "Ohio, heating and cooling, October 2026: $793",
    "on": "2026-12-12",
    "facts": {
     "jurisdiction_code": "OH",
     "snap_utility_allowance_kind": "heating-and-cooling",
     "hh": 3
    },
-   "expect": 0
+   "expect": 79300
+  },
+  {
+   "name": "Ohio, limited, October 2026: $496",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "OH",
+    "snap_utility_allowance_kind": "limited",
+    "hh": 3
+   },
+   "expect": 49600
+  },
+  {
+   "name": "Ohio, water alone, October 2026: $112",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "OH",
+    "snap_utility_allowance_kind": "water",
+    "hh": 3
+   },
+   "expect": 11200
+  },
+  {
+   "name": "Ohio, telephone, October 2026: $48",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "OH",
+    "snap_utility_allowance_kind": "telephone",
+    "hh": 3
+   },
+   "expect": 4800
   },
   {
    "name": "Pennsylvania, heating and cooling, FY 2026: $857 from the State Handbook",
@@ -5432,10 +5462,20 @@
    "expect": true
   },
   {
-   "name": "Ohio, October 2026: not held",
+   "name": "Ohio, October 2026: held",
    "on": "2026-12-12",
    "facts": {
     "jurisdiction_code": "OH",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": true
+  },
+  {
+   "name": "Kentucky, October 2026: not held",
+   "on": "2026-12-12",
+   "facts": {
+    "jurisdiction_code": "KY",
     "snap_utility_allowance_kind": "heating-and-cooling",
     "hh": 3
    },
@@ -6168,7 +6208,7 @@
     "child_is_migrant_child": false,
     "child_is_runaway_child": false,
     "child_is_head_start_child": false,
-    "family_monthly_gross_income_cents": 900000,
+    "gross_monthly_income": 900000,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -6192,7 +6232,7 @@
     "child_is_migrant_child": false,
     "child_is_runaway_child": false,
     "child_is_head_start_child": false,
-    "family_monthly_gross_income_cents": 900000,
+    "gross_monthly_income": 900000,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -6216,7 +6256,7 @@
     "child_is_migrant_child": false,
     "child_is_runaway_child": false,
     "child_is_head_start_child": false,
-    "family_monthly_gross_income_cents": 508800,
+    "gross_monthly_income": 508800,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -6240,7 +6280,7 @@
     "child_is_migrant_child": false,
     "child_is_runaway_child": false,
     "child_is_head_start_child": false,
-    "family_monthly_gross_income_cents": 508900,
+    "gross_monthly_income": 508900,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -6264,7 +6304,7 @@
     "child_is_migrant_child": false,
     "child_is_runaway_child": false,
     "child_is_head_start_child": false,
-    "family_monthly_gross_income_cents": 508800,
+    "gross_monthly_income": 508800,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": false,
@@ -6288,7 +6328,7 @@
     "child_is_migrant_child": false,
     "child_is_runaway_child": false,
     "child_is_head_start_child": false,
-    "family_monthly_gross_income_cents": 636000,
+    "gross_monthly_income": 636000,
     "household_size": 4,
     "lives_in_alaska": true,
     "lives_in_hawaii": false,
@@ -6312,7 +6352,7 @@
     "child_is_migrant_child": false,
     "child_is_runaway_child": false,
     "child_is_head_start_child": false,
-    "family_monthly_gross_income_cents": 585200,
+    "gross_monthly_income": 585200,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": true,
@@ -6336,7 +6376,7 @@
     "child_is_migrant_child": false,
     "child_is_runaway_child": false,
     "child_is_head_start_child": false,
-    "family_monthly_gross_income_cents": 900000,
+    "gross_monthly_income": 900000,
     "household_size": 4,
     "lives_in_alaska": false,
     "lives_in_hawaii": true,
@@ -8036,7 +8076,7 @@
     "x_certified_or_presumptively_eligible_for_medicaid": false,
     "x_family_certified_eligible_for_tanf": false,
     "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
-    "family_monthly_gross_income_cents": 421200
+    "gross_monthly_income": 421200
    },
    "expect": true
   },
@@ -8056,7 +8096,7 @@
     "x_certified_or_presumptively_eligible_for_medicaid": false,
     "x_family_certified_eligible_for_tanf": false,
     "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
-    "family_monthly_gross_income_cents": 421201
+    "gross_monthly_income": 421201
    },
    "expect": false
   },
@@ -8076,7 +8116,7 @@
     "x_certified_or_presumptively_eligible_for_medicaid": true,
     "x_family_certified_eligible_for_tanf": false,
     "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
-    "family_monthly_gross_income_cents": 600000
+    "gross_monthly_income": 600000
    },
    "expect": true
   },
@@ -8096,7 +8136,7 @@
     "x_certified_or_presumptively_eligible_for_medicaid": false,
     "x_family_certified_eligible_for_tanf": false,
     "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
-    "family_monthly_gross_income_cents": 400000
+    "gross_monthly_income": 400000
    },
    "expect": true
   },
@@ -8116,7 +8156,7 @@
     "x_certified_or_presumptively_eligible_for_medicaid": false,
     "x_family_certified_eligible_for_tanf": false,
     "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
-    "family_monthly_gross_income_cents": 400000
+    "gross_monthly_income": 400000
    },
    "expect": false
   },
@@ -8136,7 +8176,7 @@
     "x_certified_or_presumptively_eligible_for_medicaid": false,
     "x_family_certified_eligible_for_tanf": false,
     "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
-    "family_monthly_gross_income_cents": 636000
+    "gross_monthly_income": 636000
    },
    "expect": true
   },
@@ -8156,7 +8196,7 @@
     "x_certified_or_presumptively_eligible_for_medicaid": false,
     "x_family_certified_eligible_for_tanf": false,
     "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
-    "family_monthly_gross_income_cents": 383900
+    "gross_monthly_income": 383900
    },
    "expect": false
   }
