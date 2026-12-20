@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-19",
-  "about": "Rules that a jurisdiction sets on top of the federal answers in crosswalk.json, for Medicaid and CHIP, SNAP and TANF only. Each rule names the statuses it changes, the answer there, and its source with the exact words and the date read.",
+  "about": "Page words and quoted sources for the rules a jurisdiction sets on top of the federal answers, for Medicaid and CHIP, SNAP and TANF only. Each entry belongs to one rule of the pinned rules release (release.json), which holds the statuses it changes, the answer and the law; rules-release.js joins them by rule id. Where the release cites a source without its words, the quote here for the same link is shown.",
   "programs": [
     "mcd",
     "snap",
@@ -39,11 +39,7 @@
       "agency": "California Department of Health Care Services and Department of Social Services",
       "rules": [
         {
-          "program": "mcd",
-          "statuses": [
-            "lpr"
-          ],
-          "answer": "Y",
+          "id": "immigration.mcd.status-answer-lpr.ca",
           "word": "Yes, Medi-Cal paid by California during the wait",
           "rule": "California pays for full Medi-Cal for green card holders who are still in the five-year wait.",
           "sources": [
@@ -56,18 +52,7 @@
           ]
         },
         {
-          "program": "mcd",
-          "statuses": [
-            "ref",
-            "asy",
-            "wh",
-            "par",
-            "ce",
-            "t",
-            "vawa",
-            "hp"
-          ],
-          "answer": "E",
+          "id": "immigration.mcd.status-answer-ref-and-5-more.ca",
           "word": "Yes, paid by California until June 30, 2027",
           "rule": "People who lost federal Medicaid on October 1, 2026 keep full Medi-Cal paid by California until June 30, 2027. After that, adults who are not pregnant get emergency and pregnancy care only.",
           "sources": [
@@ -80,11 +65,13 @@
           ]
         },
         {
-          "program": "mcd",
-          "statuses": [
-            "none"
-          ],
-          "answer": "S",
+          "id": "immigration.mcd.status-answer-wh-ce.ca",
+          "word": "Yes, with a premium",
+          "rule": "Withholding of removal and conditional entry keep full Medi-Cal and pay a premium, per the Department of Health Care Services chart.",
+          "sources": []
+        },
+        {
+          "id": "immigration.mcd.status-answer-none.ca",
           "word": "Children, pregnant people and adults enrolled before 2026",
           "rule": "Children under 19 and pregnant people can still enroll in full Medi-Cal whatever their status. Adults 19 and older without a status who apply since January 1, 2026 get emergency and pregnancy care only. Adults already enrolled keep full coverage.",
           "sources": [
@@ -103,11 +90,7 @@
           ]
         },
         {
-          "program": "mcd",
-          "statuses": [
-            "daca"
-          ],
-          "answer": "Y",
+          "id": "immigration.mcd.status-answer-daca.ca",
           "word": "Yes, Medi-Cal paid by California",
           "rule": "The 2026 enrollment freeze covers adults with no status, an unverified status or some visas. DACA recipients are not in it, so they can still enroll in full Medi-Cal paid by California. From July 1, 2027, adults 19 to 59 pay a monthly premium, and adults 19 and older get dental care for emergencies only.",
           "sources": [
@@ -133,12 +116,7 @@
           ]
         },
         {
-          "program": "snap",
-          "statuses": [
-            "par",
-            "ce"
-          ],
-          "answer": "S",
+          "id": "immigration.snap.status-answer-par-ce.ca",
           "word": "Adults in the five-year wait, through CFAP",
           "rule": "Parolees and conditional entrants who are still in the five-year wait can get CFAP, paid by California. Children under 18 in these groups cannot get CalFresh or CFAP. Afghan and Ukrainian humanitarian parolees who lost CalFresh under H.R. 1 cannot get CFAP, even with a new period of parole.",
           "sources": [
@@ -157,11 +135,7 @@
           ]
         },
         {
-          "program": "snap",
-          "statuses": [
-            "u"
-          ],
-          "answer": "Y",
+          "id": "immigration.snap.status-answer-u.ca",
           "word": "Yes, through CFAP, paid by California",
           "rule": "People who applied for or have a U visa can get CFAP, paid by California.",
           "sources": [
@@ -174,11 +148,7 @@
           ]
         },
         {
-          "program": "snap",
-          "statuses": [
-            "lpr"
-          ],
-          "answer": "Y",
+          "id": "immigration.snap.status-answer-lpr.ca",
           "word": "Yes, through CFAP, paid by California",
           "rule": "The California Food Assistance Program (CFAP) gives food benefits to green card holders who are still in the five-year wait for CalFresh.",
           "sources": [
@@ -191,11 +161,7 @@
           ]
         },
         {
-          "program": "snap",
-          "statuses": [
-            "vawa"
-          ],
-          "answer": "Y",
+          "id": "immigration.snap.status-answer-vawa.ca",
           "word": "Yes, through CFAP, paid by California",
           "rule": "Battered noncitizens who lost CalFresh under H.R. 1 can get CFAP. Most other people who lost CalFresh under H.R. 1 cannot.",
           "sources": [
@@ -208,13 +174,7 @@
           ]
         },
         {
-          "program": "tanf",
-          "statuses": [
-            "lpr",
-            "vawa",
-            "ce"
-          ],
-          "answer": "Y",
+          "id": "immigration.tanf.status-answer-lpr-vawa-ce.ca",
           "word": "Yes, CalWORKs paid by California during the wait",
           "rule": "California pays for CalWORKs for qualified noncitizens during the federal five-year wait.",
           "sources": [
@@ -227,11 +187,7 @@
           ]
         },
         {
-          "program": "tanf",
-          "statuses": [
-            "par"
-          ],
-          "answer": "Y",
+          "id": "immigration.tanf.status-answer-par.ca",
           "word": "Yes, CalWORKs paid by California during the wait",
           "rule": "Parolees meet the CalWORKs noncitizen rule from the start. California pays during the federal five-year wait.",
           "sources": [
@@ -272,27 +228,7 @@
       ],
       "rules": [
         {
-          "program": "mcd",
-          "statuses": [
-            "lpr",
-            "ref",
-            "asy",
-            "wh",
-            "cat",
-            "par",
-            "t",
-            "vawa",
-            "u",
-            "hp",
-            "tps",
-            "pasy",
-            "padj",
-            "nim",
-            "ce",
-            "daca",
-            "none"
-          ],
-          "answer": "Y",
+          "id": "immigration.mcd.status-answer-lpr-and-16-more.dc",
           "word": "Yes, through the DC Health Care Alliance",
           "rule": "The DC Health Care Alliance is paid by DC for residents who cannot get Medicaid. Adults 21 and older can apply from October 1, 2026 to September 30, 2027 with income up to 133% of the poverty line plus a 5% disregard. Children under 21 have their own Alliance group.",
           "sources": [
@@ -319,17 +255,7 @@
       "agency": "New Mexico Health Care Authority",
       "rules": [
         {
-          "program": "mcd",
-          "statuses": [
-            "ref",
-            "asy",
-            "wh",
-            "par",
-            "t",
-            "vawa",
-            "hp"
-          ],
-          "answer": "S",
+          "id": "immigration.mcd.status-answer-ref-and-6-more.nm",
           "word": "Children under 21, pregnant people and people enrolled on September 30, 2026",
           "rule": "Lawfully present children under 21 and pregnant people keep Medicaid. People who were on Medicaid on September 30, 2026 and lost it can get coverage through BeWell paid by New Mexico.",
           "sources": [
@@ -348,14 +274,7 @@
           ]
         },
         {
-          "program": "tanf",
-          "statuses": [
-            "lpr",
-            "par",
-            "vawa",
-            "ce"
-          ],
-          "answer": "Y",
+          "id": "immigration.tanf.status-answer-lpr-par-vawa-ce.nm",
           "word": "Yes, New Mexico Works paid by New Mexico during the wait",
           "rule": "Qualified noncitizens in the federal five-year wait can get state-funded New Mexico Works cash assistance.",
           "sources": [
@@ -368,16 +287,7 @@
           ]
         },
         {
-          "program": "mcd",
-          "statuses": [
-            "cat",
-            "u",
-            "tps",
-            "pasy",
-            "padj",
-            "nim"
-          ],
-          "answer": "S",
+          "id": "immigration.mcd.status-answer-cat-and-5-more.nm",
           "word": "Children under 21 and pregnant people",
           "rule": "New Mexico covers lawfully present children under 21 and pregnant people without the five-year wait.",
           "sources": [
@@ -398,17 +308,7 @@
       "agency": "New York State Department of Health and Office of Temporary and Disability Assistance",
       "rules": [
         {
-          "program": "mcd",
-          "statuses": [
-            "ref",
-            "asy",
-            "wh",
-            "par",
-            "t",
-            "vawa",
-            "hp"
-          ],
-          "answer": "Y",
+          "id": "immigration.mcd.status-answer-ref-and-6-more.ny",
           "word": "Yes, Medicaid paid by New York or the Essential Plan",
           "rule": "People who lost federal Medicaid on October 1, 2026 keep coverage in New York. Adults 21 to 64 move to the Essential Plan if they fit it, and the rest stay on Medicaid paid by New York.",
           "sources": [
@@ -427,11 +327,7 @@
           ]
         },
         {
-          "program": "mcd",
-          "statuses": [
-            "lpr"
-          ],
-          "answer": "Y",
+          "id": "immigration.mcd.status-answer-lpr.ny",
           "word": "Yes, Medicaid paid by New York during the wait",
           "rule": "New York pays for Medicaid for green card holders in the five-year wait, under the Aliessa v. Novello decision.",
           "sources": [
@@ -444,15 +340,7 @@
           ]
         },
         {
-          "program": "mcd",
-          "statuses": [
-            "cat",
-            "u",
-            "tps",
-            "pasy",
-            "padj"
-          ],
-          "answer": "Y",
+          "id": "immigration.mcd.status-answer-cat-u-tps-pasy-padj.ny",
           "word": "Yes, Medicaid paid by New York or the Essential Plan",
           "rule": "New York counts these people as PRUCOL. Adults 21 to 64 can get Medicaid paid by New York or the Essential Plan.",
           "sources": [
@@ -465,11 +353,7 @@
           ]
         },
         {
-          "program": "mcd",
-          "statuses": [
-            "daca"
-          ],
-          "answer": "Y",
+          "id": "immigration.mcd.status-answer-daca.ny",
           "word": "Yes, Medicaid paid by New York",
           "rule": "DACA recipients can get Medicaid paid by New York.",
           "sources": [
@@ -488,11 +372,7 @@
           ]
         },
         {
-          "program": "mcd",
-          "statuses": [
-            "none"
-          ],
-          "answer": "S",
+          "id": "immigration.mcd.status-answer-none.ny",
           "word": "Children and people 65 or older",
           "rule": "Children can get Child Health Plus and people 65 or older can get Medicaid managed care whatever their status. Others get emergency care only.",
           "sources": [
@@ -511,14 +391,7 @@
           ]
         },
         {
-          "program": "tanf",
-          "statuses": [
-            "lpr",
-            "par",
-            "vawa",
-            "ce"
-          ],
-          "answer": "Y",
+          "id": "immigration.tanf.status-answer-lpr-par-vawa-ce.ny",
           "word": "Yes, Safety Net Assistance paid by New York",
           "rule": "Qualified noncitizens in the federal five-year wait can get Safety Net Assistance, paid by New York.",
           "sources": [
@@ -531,14 +404,7 @@
           ]
         },
         {
-          "program": "tanf",
-          "statuses": [
-            "tps",
-            "cat",
-            "daca",
-            "u"
-          ],
-          "answer": "Y",
+          "id": "immigration.tanf.status-answer-tps-cat-daca-u.ny",
           "word": "Yes, Safety Net Assistance paid by New York",
           "rule": "New York counts these people as PRUCOL, so they can get Safety Net Assistance, paid by New York.",
           "sources": [
@@ -563,11 +429,7 @@
           ]
         },
         {
-          "program": "tanf",
-          "statuses": [
-            "pasy"
-          ],
-          "answer": "Y",
+          "id": "immigration.tanf.status-answer-pasy.ny",
           "word": "Yes, Safety Net Assistance paid by New York",
           "rule": "Asylum applicants can get Safety Net Assistance, with or without a work permit.",
           "sources": [
@@ -580,11 +442,7 @@
           ]
         },
         {
-          "program": "tanf",
-          "statuses": [
-            "padj"
-          ],
-          "answer": "Y",
+          "id": "immigration.tanf.status-answer-padj.ny",
           "word": "Yes, Safety Net Assistance paid by New York",
           "rule": "People who applied for a green card count as PRUCOL for Safety Net Assistance.",
           "sources": [
@@ -616,11 +474,7 @@
       "agency": "Pennsylvania Department of Human Services",
       "rules": [
         {
-          "program": "mcd",
-          "statuses": [
-            "lpr"
-          ],
-          "answer": "S",
+          "id": "immigration.mcd.status-answer-lpr.pa",
           "word": "Children under 21, pregnant people and some adults",
           "rule": "Green card holders under 21, or pregnant or in the 12 months after a pregnancy, keep federal Medical Assistance during the five-year wait. Other adults in the wait can get Medical Assistance paid by Pennsylvania if they fit one of its General Assistance groups.",
           "sources": [
@@ -645,24 +499,7 @@
           ]
         },
         {
-          "program": "mcd",
-          "statuses": [
-            "ref",
-            "asy",
-            "wh",
-            "cat",
-            "par",
-            "t",
-            "vawa",
-            "u",
-            "hp",
-            "tps",
-            "pasy",
-            "padj",
-            "nim",
-            "ce"
-          ],
-          "answer": "S",
+          "id": "immigration.mcd.status-answer-ref-and-13-more.pa",
           "word": "Children under 21, pregnant people and some adults",
           "rule": "Lawfully present children under 21, and people who are pregnant or in the 12 months after a pregnancy, keep federal Medical Assistance. Other lawfully present adults can get Medical Assistance paid by Pennsylvania if they fit one of its General Assistance groups.",
           "sources": [
@@ -681,14 +518,7 @@
           ]
         },
         {
-          "program": "tanf",
-          "statuses": [
-            "lpr",
-            "par",
-            "vawa",
-            "ce"
-          ],
-          "answer": "Y",
+          "id": "immigration.tanf.status-answer-lpr-par-vawa-ce.pa",
           "word": "Yes, cash assistance paid by Pennsylvania during the wait",
           "rule": "Qualified noncitizens in the federal five-year wait can get cash assistance paid by Pennsylvania.",
           "sources": [
@@ -714,11 +544,7 @@
       "agency": "Texas Health and Human Services Commission",
       "rules": [
         {
-          "program": "mcd",
-          "statuses": [
-            "lpr"
-          ],
-          "answer": "S",
+          "id": "immigration.mcd.status-answer-lpr.tx",
           "word": "Children, or adults with 40 work quarters after five years",
           "rule": "Texas covers lawfully residing children. It does not give Medicaid to adult green card holders who came on or after August 22, 1996, even after five years, unless they have 40 quarters of work or another exception such as a military tie.",
           "sources": [
@@ -731,11 +557,7 @@
           ]
         },
         {
-          "program": "tanf",
-          "statuses": [
-            "lpr"
-          ],
-          "answer": "S",
+          "id": "immigration.tanf.status-answer-lpr.tx",
           "word": "Only with 40 work quarters, after five years",
           "rule": "Texas gives TANF to green card holders who came on or after August 22, 1996 only with 40 quarters of work and five years, or another exception such as a military tie.",
           "sources": [
@@ -748,23 +570,7 @@
           ]
         },
         {
-          "program": "mcd",
-          "statuses": [
-            "ref",
-            "asy",
-            "wh",
-            "cat",
-            "par",
-            "t",
-            "vawa",
-            "u",
-            "hp",
-            "tps",
-            "pasy",
-            "padj",
-            "nim"
-          ],
-          "answer": "S",
+          "id": "immigration.mcd.status-answer-ref-and-12-more.tx",
           "word": "Lawfully residing children",
           "rule": "Texas covers lawfully residing children in Medicaid or CHIP.",
           "sources": [
@@ -805,11 +611,7 @@
       ],
       "rules": [
         {
-          "program": "mcd",
-          "statuses": [
-            "lpr"
-          ],
-          "answer": "S",
+          "id": "immigration.mcd.status-answer-lpr.va",
           "word": "Children under 19 and pregnant people",
           "rule": "Virginia covers green card holders under 19 and pregnant people during the five-year wait. Other adults in the wait get emergency care only.",
           "sources": [
@@ -828,25 +630,7 @@
           ]
         },
         {
-          "program": "mcd",
-          "statuses": [
-            "ltr",
-            "ref",
-            "asy",
-            "wh",
-            "cat",
-            "par",
-            "t",
-            "vawa",
-            "u",
-            "hp",
-            "tps",
-            "pasy",
-            "padj",
-            "nim",
-            "ce"
-          ],
-          "answer": "S",
+          "id": "immigration.mcd.status-answer-ltr-and-14-more.va",
           "word": "Children under 19 and pregnant people",
           "rule": "Virginia covers lawfully residing children under 19 and pregnant people without the five-year wait.",
           "sources": [
@@ -871,12 +655,7 @@
           ]
         },
         {
-          "program": "mcd",
-          "statuses": [
-            "daca",
-            "none"
-          ],
-          "answer": "S",
+          "id": "immigration.mcd.status-answer-daca-none.va",
           "word": "Pregnant people, through FAMIS Prenatal",
           "rule": "FAMIS Prenatal covers pregnancy whatever the person's status. Other adults get emergency care only.",
           "sources": [

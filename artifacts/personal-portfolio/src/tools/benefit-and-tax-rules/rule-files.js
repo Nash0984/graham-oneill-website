@@ -7,25 +7,12 @@
 // it loads the bundled copy of the same release instead. If that fails too, every list is empty and RULES_LOADED is
 // false, and the screening says the rules could not load. Outside a browser (the tests) it reads the bundled copy.
 import RELEASE from './release.json' with { type: 'json' };
+import { loadPinned, recordsFromApi } from './pinned-pack.js';
 import { RULE_FILES, splitRuleFiles } from './rules-for-the-browser.js';
 
-const FETCH_SECONDS = 5;
-const hex = (buffer) => [...new Uint8Array(buffer)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
-const sha256 = async (text) => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
-
-/** The pinned release's rules from the rules API, checked against `release` (release.json). */
+/** The pinned release's rules from the rules API, split into the seven lists the screening reads. */
 export async function rulesFromApi(release, fetchRules = fetch) {
-  const query = `roots=${release.roots.join(',')}&prefixes=${release.prefixes.join(',')}&view=running`;
-  const response = await fetchRules(`${release.api}/v1/releases/${encodeURIComponent(release.commit)}/pack?${query}`, { signal: AbortSignal.timeout(FETCH_SECONDS * 1000), credentials: 'omit' });
-  if (!response.ok) throw new Error(`The rules API answered ${response.status}.`);
-  const pack = await response.json();
-  if (pack.release?.commit !== release.commit || pack.release?.manifestSha256 !== release.manifestSha256) throw new Error('The pack is not from the pinned release.');
-  const pinned = release.runningSha256;
-  const checked = await Promise.all(pack.rules.map(async (rule) => pinned[rule.id] === rule.sha256 && rule.sha256 === await sha256(JSON.stringify(rule.record))));
-  if (checked.includes(false)) throw new Error('A rule in the pack does not match the pinned release.');
-  const { ids, files } = splitRuleFiles(pack.rules.map((rule) => rule.record));
-  if (ids.length !== Object.keys(pinned).length || ids.some((id) => !(id in pinned))) throw new Error('The pack does not hold the pinned rules.');
-  return files;
+  return splitRuleFiles(await recordsFromApi(release, fetchRules)).files;
 }
 
 /**
@@ -65,14 +52,8 @@ async function fromBundle() {
  * Loads the seven lists: from the API when `inBrowser` and `release` pins a published release, else (or when that
  * fails) from `bundled`. Returns { files, source }, source null when neither loaded.
  */
-export async function loadRuleFiles({ release, inBrowser, fetchRules, bundled }) {
-  if (inBrowser && release.api && release.runningSha256) {
-    try { return { files: await rulesFromApi(release, fetchRules), source: 'rules API' }; } catch (error) { console.warn(`Rules from the rules API did not load (${error.message}); using the bundled copy.`); }
-  }
-  try { return { files: await bundled(), source: 'bundled copy' }; } catch (error) {
-    console.error(`The bundled rules did not load either (${error.message}).`);
-    return { files: Object.fromEntries(RULE_FILES.map((entry) => [entry.name, []])), source: null };
-  }
+export function loadRuleFiles({ release, inBrowser, fetchRules, bundled }) {
+  return loadPinned({ release, inBrowser, fetchRules, fromApi: rulesFromApi, bundled, empty: Object.fromEntries(RULE_FILES.map((entry) => [entry.name, []])) });
 }
 
 const { files, source } = await loadRuleFiles({ release: RELEASE, inBrowser: typeof window !== 'undefined', fetchRules: globalThis.fetch?.bind(globalThis), bundled: fromBundle });

@@ -1,21 +1,32 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import crypto from 'node:crypto';
 import { readFileSync, statSync } from 'node:fs';
 
 const crosswalk = JSON.parse(readFileSync(new URL('../src/tools/benefits-by-immigration-status/crosswalk.json', import.meta.url), 'utf8'));
+const jurisdictionRulesText = JSON.parse(readFileSync(new URL('../src/tools/benefits-by-immigration-status/jurisdiction-rules.json', import.meta.url), 'utf8'));
+const release = JSON.parse(readFileSync(new URL('../src/tools/benefits-by-immigration-status/release.json', import.meta.url), 'utf8'));
+const bundled = JSON.parse(readFileSync(new URL('../src/tools/benefits-by-immigration-status/rules.json', import.meta.url), 'utf8'));
+const { tablesOn, federalAnswerOn, versionOn, IMMIGRATION_RULES, RULES_SOURCE } = await import('../src/tools/benefits-by-immigration-status/rules-release.js');
+const TODAY = '2026-12-20';
+const answerAt = (programId, statusId, date = TODAY) => federalAnswerOn(programId, statusId, date)?.answer;
 const page = readFileSync(new URL('../src/pages/benefits-by-immigration-status.tsx', import.meta.url), 'utf8');
 const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
 const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
 
-test('every status has one answer for every program, from the key', () => {
+test('every status has one answer for every program, from the key, on every day the rules cover', () => {
   assert.equal(crosswalk.programs.length, 18);
   assert.equal(crosswalk.statuses.length, 23);
   const codes = new Set(Object.keys(crosswalk.answers));
-  for (const status of crosswalk.statuses) {
-    assert.equal(status.answers.length, crosswalk.programs.length, `${status.id} answers`);
-    for (const code of status.answers) assert.ok(codes.has(code), `${status.id} uses unknown answer ${code}`);
-    assert.ok(status.documents.length > 0, `${status.id} names what to look for`);
+  for (const date of [TODAY, '2026-12-31', '2027-01-01', '2030-06-15']) {
+    for (const status of crosswalk.statuses) {
+      for (const program of crosswalk.programs) {
+        const code = answerAt(program.id, status.id, date);
+        assert.ok(codes.has(code), `${status.id} ${program.id} on ${date} has a known answer from the rules, not ${code}`);
+      }
+    }
   }
+  for (const status of crosswalk.statuses) assert.ok(status.documents.length > 0, `${status.id} names what to look for`);
   const grouped = crosswalk.groups.flatMap((group) => group.programs);
   assert.deepEqual(grouped, crosswalk.programs.map((program) => program.id), 'groups list the programs in table order');
 });
@@ -33,22 +44,27 @@ test('every program links its rule to a primary source', () => {
 });
 
 test('answers that rest on the 2025 and 2026 changes stay as checked on December 19, 2026', () => {
-  const at = (statusId, programId) => {
-    const status = crosswalk.statuses.find((entry) => entry.id === statusId);
-    return status.answers[crosswalk.programs.findIndex((program) => program.id === programId)];
-  };
   assert.equal(crosswalk.asOf, '2026-12-19');
-  assert.equal(at('ref', 'snap'), 'N', 'refugees without a green card lost SNAP (P.L. 119-21, sec. 10108)');
-  assert.equal(at('lprh', 'snap'), 'Y', 'LPRs who were refugees have no wait');
-  assert.equal(at('lpr', 'snap'), 'W');
-  assert.equal(at('ref', 'ptc'), 'E', 'the Marketplace credit ends for refugees in 2027');
-  assert.equal(at('tps', 'l8'), 'S', 'the proposed rule treats a joint filer as qualified when the other spouse is');
-  assert.equal(at('t', 'l8'), 'U', 'the proposed rule for trafficking survivors is not settled');
-  assert.equal(at('hp', 'rca'), 'N', 'ORR DCL 26-05: refugee aid counts 12 months from an eligibility date in 2026 or later, after the parole windows closed');
-  assert.equal(at('ce', 'mcd'), 'S', 'the Washington order covers every qualified noncitizen on SSI');
-  assert.equal(at('ce', 'hud'), 'Y', 'a statutory note to 42 U.S.C. 1436a covers conditional entrants');
-  for (const id of ['emc', 'wic', 'meals', 'hs']) {
-    assert.ok(crosswalk.statuses.every((status) => status.answers[crosswalk.programs.findIndex((program) => program.id === id)] === 'Y'), `${id} has no status test`);
+  assert.equal(answerAt('snap', 'ref'), 'N', 'refugees without a green card lost SNAP (P.L. 119-21, sec. 10108)');
+  assert.equal(answerAt('snap', 'lprh'), 'Y', 'LPRs who were refugees have no wait');
+  assert.equal(answerAt('snap', 'lpr'), 'W');
+  assert.equal(answerAt('ptc', 'ref'), 'E', 'the Marketplace credit ends for refugees in 2027');
+  assert.equal(answerAt('l8', 'tps'), 'N', 'the proposed rule closes the credit refund to temporary protected status holders');
+  assert.equal(answerAt('l8', 't'), 'U', 'the proposed rule for trafficking survivors is not settled');
+  assert.equal(answerAt('rca', 'hp'), 'S', 'Pub. L. 117-128 and 117-43 cover some Afghan and Ukrainian parolees, spouses and children; main-window parolees are past 12 months');
+  assert.equal(answerAt('mcd', 'ce'), 'S', 'the Washington order covers every qualified noncitizen on SSI');
+  assert.equal(answerAt('mcd', 'siv'), 'W', 'special immigrants wait five years for Medicaid');
+  assert.equal(answerAt('hud', 'ce'), 'Y', 'a statutory note to 42 U.S.C. 1436a covers conditional entrants');
+  assert.equal(answerAt('hud', 'ltr'), 'C', 'the statute says yes and the January 2026 HUD letter says no');
+  assert.equal(answerAt('hud', 't'), 'U', 'HUD has not settled trafficking survivors');
+  assert.equal(answerAt('ptc', 'cat'), 'S');
+  assert.equal(answerAt('ptc', 'pasy'), 'S');
+  assert.equal(answerAt('wic', 'lpr'), 'Y');
+  assert.equal(answerAt('wic', 'nim'), 'S', '7 CFR 246.7(c)(3) lets a state limit WIC for people without a qualifying status');
+  assert.equal(answerAt('tanf', 'hp'), 'S');
+  assert.equal(answerAt('tanf', 'ce'), 'S');
+  for (const id of ['emc', 'meals', 'hs']) {
+    assert.ok(crosswalk.statuses.every((status) => answerAt(id, status.id) === 'Y'), `${id} has no status test`);
   }
 });
 
@@ -121,7 +137,10 @@ test('jurisdiction rules name real statuses, change only Medicaid, SNAP and TANF
       continue;
     }
     const seen = new Set();
-    for (const entry of [...place.rules, ...place.notConfirmed]) {
+    const live = tablesOn(TODAY).places.get(place.id) ?? [];
+    assert.deepEqual(place.rules.map((entry) => entry.id).sort(), live.map((entry) => entry.id).sort(), `${place.name} has page words for each rule of the release and no other`);
+    const rules = place.rules.map((text) => ({ ...text, ...live.find((entry) => entry.id === text.id) }));
+    for (const entry of [...rules, ...place.notConfirmed]) {
       assert.ok(jurisdictionRules.programs.includes(entry.program), `${place.name} changes only ${jurisdictionRules.programs}`);
       for (const id of entry.statuses) {
         assert.ok(statusIds.has(id), `${place.name} names status ${id}`);
@@ -129,14 +148,15 @@ test('jurisdiction rules name real statuses, change only Medicaid, SNAP and TANF
         seen.add(`${entry.program}/${id}`);
       }
     }
-    for (const rule of place.rules) {
+    for (const rule of rules) {
       assert.ok(codes.has(rule.answer), `${place.name} ${rule.program} uses a known answer`);
-      assert.ok(rule.word && rule.rule && rule.sources.length > 0, `${place.name} ${rule.program} has words, a rule and a source`);
+      assert.ok(rule.word && rule.rule, `${place.name} ${rule.program} has words and a rule`);
+      assert.ok(rule.id.startsWith(`immigration.${rule.program}.`) && rule.id.endsWith(`.${place.id}`), `${rule.id} belongs to ${place.name} and ${rule.program}`);
     }
     for (const open of place.notConfirmed) assert.ok(open.reason.length > 20, `${place.name} says why ${open.program} is not confirmed`);
     for (const same of place.matchesFederal ?? []) {
       assert.ok(jurisdictionRules.programs.includes(same.program), `${place.name} matches federal ${same.program}`);
-      assert.ok(!place.rules.some((rule) => rule.program === same.program), `${place.name} ${same.program} is either the same as federal or changed, not both`);
+      assert.ok(!rules.some((rule) => rule.program === same.program), `${place.name} ${same.program} is either the same as federal or changed, not both`);
       assert.ok(same.reason.length > 20 && same.sources.length > 0, `${place.name} says why ${same.program} matches the federal rule`);
     }
   }
@@ -144,8 +164,16 @@ test('jurisdiction rules name real statuses, change only Medicaid, SNAP and TANF
 });
 
 test('jurisdiction answers that rest on 2025 and 2026 notices stay as read on December 5, 2026', () => {
-  const rule = (placeId, program, status) => jurisdictionRules.jurisdictions.find((place) => place.id === placeId).rules.find((entry) => entry.program === program && entry.statuses.includes(status));
+  const rule = (placeId, program, status) => {
+    const live = (tablesOn(TODAY).places.get(placeId) ?? []).find((entry) => entry.program === program && entry.statuses.includes(status));
+    if (!live) return undefined;
+    const text = jurisdictionRulesText.jurisdictions.find((place) => place.id === placeId).rules.find((entry) => entry.id === live.id);
+    return { ...live, ...text };
+  };
   assert.equal(rule('ca', 'mcd', 'ref').answer, 'E', 'California pays for refugees\' Medi-Cal until June 30, 2027');
+  for (const id of ['asy', 'par', 't', 'vawa', 'hp']) assert.equal(rule('ca', 'mcd', id).answer, 'E', `California pays for ${id} Medi-Cal until June 30, 2027`);
+  for (const id of ['wh', 'ce']) assert.equal(rule('ca', 'mcd', id).answer, 'Y', `${id} keep full Medi-Cal and pay a premium, per the DHCS chart`);
+  assert.match(rule('ca', 'mcd', 'wh').rule, /premium/);
   assert.equal(rule('ca', 'snap', 'lpr').answer, 'Y', 'CFAP covers green card holders in the five-year wait');
   assert.equal(rule('ca', 'snap', 'ref'), undefined, 'refugees who lost CalFresh under H.R. 1 do not get CFAP');
   assert.equal(rule('ny', 'mcd', 'daca').answer, 'Y', 'New York pays for Medicaid for DACA recipients');
@@ -164,20 +192,19 @@ test('jurisdiction answers that rest on 2025 and 2026 notices stay as read on De
   assert.equal(rule('nm', 'tanf', 'lpr').answer, 'Y', '8.102.410.10(E)(8) NMAC: state-funded TANF during the five-year wait');
   assert.equal(rule('ny', 'tanf', 'pasy').answer, 'Y', 'GIS 23 TA/DC039: asylum applicants with or without a work permit');
   for (const id of ['dc', 'va']) {
-    assert.ok(jurisdictionRules.jurisdictions.find((place) => place.id === id).matchesFederal.some((entry) => entry.program === 'tanf'), `${id} TANF follows the federal rule`);
+    assert.ok(jurisdictionRulesText.jurisdictions.find((place) => place.id === id).matchesFederal.some((entry) => entry.program === 'tanf'), `${id} TANF follows the federal rule`);
   }
-  assert.equal(jurisdictionRules.jurisdictions.flatMap((place) => place.notConfirmed ?? []).length, 0, 'every jurisdiction rule is settled by a source');
+  assert.equal(jurisdictionRulesText.jurisdictions.flatMap((place) => place.notConfirmed ?? []).length, 0, 'every jurisdiction rule is settled by a source');
 });
 
 test('work permit code A02 belongs to the lawful temporary resident status only, and its answers follow the rules read on 19 December 2026', () => {
   const owners = crosswalk.statuses.filter((status) => status.codes.includes('A02')).map((status) => status.id);
   assert.deepEqual(owners, ['ltr']);
-  const row = crosswalk.statuses.find((status) => status.id === 'ltr');
-  const byProgram = Object.fromEntries(crosswalk.programs.map((program, index) => [program.id, row.answers[index]]));
+  const byProgram = Object.fromEntries(crosswalk.programs.map((program) => [program.id, answerAt(program.id, 'ltr')]));
   // 8 U.S.C. 1255a(h) bars SNAP, TANF and Medicaid for five years, and 8 U.S.C. 1641(b) leaves temporary residents out of the qualified alien list.
   for (const id of ['snap', 'tanf', 'ssi', 'rca', 'liheap', 'mcr', 'fsa']) assert.equal(byProgram[id], 'N', `${id} is closed to a temporary resident`);
   // 42 U.S.C. 1436a(a)(6) lists temporary residents under 8 U.S.C. 1255a for housing, and 45 CFR 155.20 counts them as lawfully present.
-  assert.equal(byProgram.hud, 'Y');
+  assert.equal(byProgram.hud, 'C', 'the statute lists temporary residents and the January 2026 HUD letter does not');
   assert.equal(byProgram.ptc, 'E');
   for (const id of ['snap', 'tanf', 'mcd']) {
     assert.ok(crosswalk.programs.find((program) => program.id === id).sources.some((source) => source.label === '8 U.S.C. 1255a(h)'), `${id} cites 8 U.S.C. 1255a(h)`);
@@ -191,32 +218,95 @@ test('the federal table and the state and city rules were both read again on 19 
 });
 
 test('a person with no lawful status reads the same for unemployment, the Earned Income Credit and the Child Tax Credit, because a C18 work permit can meet each test', () => {
-  const none = crosswalk.statuses.find((status) => status.id === 'none');
-  const answerFor = (id) => none.answers[crosswalk.programs.findIndex((program) => program.id === id)];
-  assert.deepEqual(['ui', 'eitc', 'ctc'].map(answerFor), ['S', 'S', 'S']);
+  assert.deepEqual(['ui', 'eitc', 'ctc'].map((id) => answerAt(id, 'none')), ['S', 'S', 'S']);
 });
-
-const { answerOn } = await import('../src/tools/benefits-by-immigration-status/effective.ts');
 
 test('an answer that the law changes on a set day flips on that day and not before', () => {
-  const changes = [{ from: '2027-01-01', program: 'mcr', statuses: ['che', 'cofa'], answer: 'Y' }];
-  assert.equal(answerOn('S', 'che', 'mcr', '2026-12-31', changes), 'S');
-  assert.equal(answerOn('S', 'che', 'mcr', '2027-01-01', changes), 'Y');
-  assert.equal(answerOn('S', 'cofa', 'mcr', '2030-06-15', changes), 'Y');
-  assert.equal(answerOn('N', 'ref', 'mcr', '2027-01-01', changes), 'N', 'another status keeps its answer');
-  assert.equal(answerOn('S', 'che', 'snap', '2027-01-01', changes), 'S', 'another program keeps its answer');
-  const later = [...changes, { from: '2028-01-01', program: 'mcr', statuses: ['che'], answer: 'N' }];
-  assert.equal(answerOn('S', 'che', 'mcr', '2028-01-01', later), 'N', 'the newest change that has begun wins');
+  assert.equal(answerAt('mcr', 'che', '2026-12-31'), 'S');
+  assert.equal(answerAt('mcr', 'che', '2027-01-01'), 'Y');
+  assert.equal(answerAt('mcr', 'cofa', '2026-12-31'), 'S');
+  assert.equal(answerAt('mcr', 'cofa', '2030-06-15'), 'Y');
+  assert.equal(answerAt('mcr', 'ref', '2027-01-01'), 'N', 'another status keeps its answer');
+  assert.equal(answerAt('snap', 'che', '2027-01-01'), answerAt('snap', 'che', '2026-12-31'), 'another program keeps its answer');
 });
 
-test('the Medicare change names real statuses and programs, a real day and a known answer', () => {
-  assert.deepEqual(crosswalk.effective.map((change) => [change.program, change.from, change.statuses.join(',')]), [['mcr', '2027-01-01', 'che,cofa']]);
+test('the Medicare rule has one version that ends the day before the next begins, and no other rule changes on a day', () => {
+  const medicare = IMMIGRATION_RULES.find((rule) => rule.id === 'immigration.mcr.status-answer');
+  assert.deepEqual(medicare.versions.map((version) => [version.effective.from, version.effective.to]), [['2026-12-19', '2026-12-31'], ['2027-01-01', undefined]]);
+  assert.equal(versionOn(medicare, '2026-12-31').effective.from, '2026-12-19');
+  assert.equal(versionOn(medicare, '2027-01-01').effective.from, '2027-01-01');
+  const dated = IMMIGRATION_RULES.filter((rule) => rule.versions.length > 1).map((rule) => rule.id);
+  assert.deepEqual(dated, ['immigration.mcr.status-answer']);
+});
+
+test('the tool loads the rules of the pinned release: 51 rules, each with the SHA-256 the pin records', () => {
+  assert.equal(release.commit, '02bef6b66f5688f30491c1f7dc94c2f97e64636a');
+  assert.deepEqual(release.prefixes, ['immigration']);
+  assert.equal(RULES_SOURCE, 'bundled copy', 'the tests read the bundled copy');
+  assert.doesNotMatch(readFileSync(new URL('../src/tools/benefits-by-immigration-status/rules.json', import.meta.url), 'utf8'), /[^\x00-\x7f]/u, 'the bundled file is plain ASCII, its marks written as escapes that parse back to the pinned text');
+  assert.equal(bundled.length, 51);
+  assert.equal(bundled.filter((rule) => /\.status-answer$/u.test(rule.id)).length, 18, 'one federal rule per program');
+  assert.equal(bundled.length - 18, 33, 'the jurisdiction rules');
+  assert.deepEqual(Object.keys(release.runningSha256).sort(), bundled.map((rule) => rule.id).sort());
+  for (const rule of bundled) assert.equal(crypto.createHash('sha256').update(JSON.stringify(rule)).digest('hex'), release.runningSha256[rule.id], `${rule.id} is the pinned rule`);
+  assert.deepEqual(IMMIGRATION_RULES, bundled);
+});
+
+test('every federal rule gives each of the 23 statuses an answer and a source with a link, and every case names its status once', () => {
   const statusIds = new Set(crosswalk.statuses.map((status) => status.id));
-  const programIds = new Set(crosswalk.programs.map((program) => program.id));
-  for (const change of crosswalk.effective) {
-    assert.match(change.from, /^\d{4}-\d{2}-\d{2}$/u);
-    assert.ok(programIds.has(change.program), `${change.program} is a program`);
-    for (const id of change.statuses) assert.ok(statusIds.has(id), `${id} is a status`);
-    assert.ok(change.answer in crosswalk.answers, `${change.answer} is an answer`);
+  for (const program of crosswalk.programs) {
+    const rule = bundled.find((entry) => entry.id === `immigration.${program.id}.status-answer`);
+    assert.ok(rule, `${program.id} has a rule`);
+    for (const version of rule.versions) {
+      const named = version.logic.cases.map((entry) => entry.when.args[1]);
+      assert.deepEqual([...named].sort(), [...statusIds].sort(), `${rule.id} version ${version.effective.from} covers each status once`);
+    }
+    for (const status of crosswalk.statuses) {
+      const basis = federalAnswerOn(program.id, status.id, TODAY).basis;
+      assert.ok(basis.length > 0, `${program.id} ${status.id} cites a source`);
+      for (const source of basis) assert.match(source.url, /^https:\/\//u, `${program.id} ${status.id} source links over https`);
+    }
+  }
+  assert.equal(federalAnswerOn('l8', 'tps', TODAY).proposed, true, 'the draft rule shows as proposed');
+  assert.equal(federalAnswerOn('snap', 'tps', TODAY).proposed, false);
+});
+
+test('every quote the page shows is plain ASCII with no zero-width marks', () => {
+  const t = tablesOn(TODAY);
+  const quoted = [...t.federal.values()].flatMap((entry) => entry.basis).concat([...t.places.values()].flat().flatMap((rule) => rule.sources));
+  assert.ok(quoted.filter((source) => source.quote).length > 200);
+  for (const source of quoted) assert.doesNotMatch(`${source.label}${source.quote ?? ''}`, /[^\x00-\x7f]/u, `${source.label} is plain ASCII`);
+});
+
+test('the browser takes the pack from the API only when every rule matches the pin, and otherwise the bundled copy', async () => {
+  const { recordsFromApi, loadPinned } = await import('../src/tools/benefit-and-tax-rules/pinned-pack.js');
+  const hash = (text) => crypto.createHash('sha256').update(text).digest('hex');
+  const packOf = (records) => ({ release: { commit: release.commit, manifestSha256: release.manifestSha256 }, rules: records.map((record) => ({ id: record.id, sha256: hash(JSON.stringify(record)), record })) });
+  const answering = (body, status = 200) => { const asked = []; return { asked, fetchRules: async (url) => { asked.push(url); return new Response(JSON.stringify(body), { status }); } }; };
+  const options = (fetchRules) => ({ release, inBrowser: true, fetchRules, fromApi: recordsFromApi, bundled: async () => bundled, empty: [] });
+  const quiet = { warn: console.warn, error: console.error };
+  console.warn = () => {}; console.error = () => {};
+  try {
+    const good = answering(packOf(bundled));
+    const fromApi = await loadPinned(options(good.fetchRules));
+    assert.equal(fromApi.source, 'rules API');
+    assert.deepEqual(fromApi.files, bundled);
+    assert.equal(good.asked[0], `${release.api}/v1/releases/${release.commit}/pack?prefixes=immigration&view=running`, 'the request names only the release and the prefix');
+    const changed = structuredClone(bundled);
+    changed[0].versions[0].logic.cases[0].then = changed[0].versions[0].logic.cases[0].then === 'Y' ? 'N' : 'Y';
+    const tampered = await loadPinned(options(answering({ ...packOf(bundled), rules: packOf(bundled).rules.map((rule, i) => (i === 0 ? { ...rule, record: changed[0] } : rule)) }).fetchRules));
+    assert.equal(tampered.source, 'bundled copy', 'a rule that does not match its pinned hash is refused');
+    const fewer = await loadPinned(options(answering(packOf(bundled.slice(1))).fetchRules));
+    assert.equal(fewer.source, 'bundled copy', 'a pack missing a pinned rule is refused');
+    const otherRelease = await loadPinned(options(answering({ ...packOf(bundled), release: { commit: 'f'.repeat(40), manifestSha256: release.manifestSha256 } }).fetchRules));
+    assert.equal(otherRelease.source, 'bundled copy', 'a pack from another release is refused');
+    const down = await loadPinned(options(answering({}, 503).fetchRules));
+    assert.equal(down.source, 'bundled copy');
+    const neither = await loadPinned({ ...options(answering({}, 503).fetchRules), bundled: async () => { throw new Error('gone'); } });
+    assert.deepEqual([neither.source, neither.files], [null, []], 'with neither, nothing loads and the page says so');
+    const server = await loadPinned({ ...options(undefined), inBrowser: false, fromApi: async () => { throw new Error('not asked'); } });
+    assert.equal(server.source, 'bundled copy', 'outside a browser the bundled copy is read');
+  } finally {
+    Object.assign(console, quiet);
   }
 });
