@@ -267,6 +267,7 @@ export function planFilm(recording) {
       dissolveFrames: Math.round(DISSOLVE * FRAME.fps),
       camera: toShotCamera(moves),
       captions: captionCues(events, footageSeconds),
+      captionZone: CAPTION_ZONE,
       pointer: pointerTrack(events),
     },
     cards: [
