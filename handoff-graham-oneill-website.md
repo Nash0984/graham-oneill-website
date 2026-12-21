@@ -67,6 +67,7 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 - Appending versions to the `license-reviews.json` `versions` array → replacing them. The gate requires the list to equal the installed versions exactly.
 - `claims:check-links` in `ci` → left out. It fetches external URLs, so a remote outage would fail builds.
 - Deleting `scripts/src/hello.ts` → kept as an empty module. Deleting it fails `typecheck` (TS18003).
+- D6 superseded 2026-12-21: removed the no-op `hello` command and empty scripts typecheck project; the scripts workspace now runs its `.mjs` tests only.
 - ❌ A GitHub Actions workflow (D4). Closed as "no second CI". To block merges on failure, require the Cloudflare check in GitHub branch protection (a GitHub setting Claude cannot change).
 - ❌ Removing the `wouter` catalog entry. The portfolio pins the same `^3.3.5` directly, so it stays as a mismatch.
 
