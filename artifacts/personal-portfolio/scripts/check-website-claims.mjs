@@ -37,11 +37,11 @@ function listSourceFiles(directory) {
 const copyPaths = [
   ...listSourceFiles("artifacts/personal-portfolio/src"),
 ].sort((a, b) => a.localeCompare(b));
+// The homepage's program counts describe product scope, not career outcomes.
 const outcomeCopyPaths = new Set([
   "artifacts/personal-portfolio/src/data/home.ts",
   "artifacts/personal-portfolio/src/data/cases.ts",
   "artifacts/personal-portfolio/src/data/resume-data.json",
-  "artifacts/personal-portfolio/src/pages/home.tsx",
 ]);
 
 const errors = [
