@@ -1176,7 +1176,7 @@ function HowSure({ status }: { status?: Status }) {
       </p>
       <p>
         General information on federal rules as of {AS_OF}, not legal advice or a benefits decision.
-        The tax credit refunds row is a proposed IRS rule, not a final one.
+        The tax credit refunds row was drafted from the August 2026 proposed IRS rule; Treasury and the IRS finalized it on December 21, 2026 (<a href="https://public-inspection.federalregister.gov/2026-26208.pdf">T.D. 10064</a>, applicable starting tax year 2026), classifying the refunded portion of the EITC, Child Tax Credit, American Opportunity Tax Credit and Adoption Tax Credit as a federal public benefit under 8 U.S.C. 1641 and adding 8 U.S.C. 1641(c) abuse survivors.
         Where the person lives can change {PLACE_PROGRAMS}; pick it on the answer.
       </p>
     </Tip>
