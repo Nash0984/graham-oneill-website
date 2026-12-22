@@ -78,8 +78,8 @@ export async function startSite() {
   }
 
   /** A page that notes each request it and its workers make, optionally under the live site's headers. */
-  async function openPage({ headers = false, viewport = { width: 1280, height: 900 } } = {}) {
-    const context = await browser.newContext({ viewport });
+  async function openPage({ headers = false, timezoneId, viewport = { width: 1280, height: 900 } } = {}) {
+    const context = await browser.newContext({ viewport, ...(timezoneId ? { timezoneId } : {}) });
     const requests = [];
     context.on('request', (request) => { requests.push({ url: request.url(), method: request.method(), hasBody: Boolean(request.postDataBuffer()) }); });
     if (headers) {

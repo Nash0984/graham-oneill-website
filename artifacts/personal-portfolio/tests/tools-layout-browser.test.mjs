@@ -25,6 +25,24 @@ test('the glossary jurisdiction picker lists places by name, federal first', asy
   }
 });
 
+test('the glossary date and immigration-status rules use the visitor’s local day', async () => {
+  const { page, context } = await site.openPage({ timezoneId: 'America/Los_Angeles' });
+  try {
+    // It is January 1 in UTC, but still December 31 in Los Angeles.
+    await page.clock.setFixedTime(new Date('2027-01-01T01:00:00.000Z'));
+    await page.goto(`${site.baseURL}/tools/plain-language-public-benefits-glossary`);
+    await page.getByRole('heading', { level: 1, name: 'Plain Language Benefits Glossary' }).waitFor();
+    assert.equal(await page.getByTestId('input-lookup-date').inputValue(), '2026-12-31');
+
+    await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status?step=table`);
+    await page.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
+    const row = page.locator('tbody tr').filter({ hasText: 'Cuban or Haitian entrant' }).first();
+    assert.match(await row.locator('td[data-label="Medicare"]').getAttribute('title'), /Some people or some places/u);
+  } finally {
+    await context.close();
+  }
+});
+
 test('the screening page does not scroll sideways at 320 px', async () => {
   const { page, context } = await site.openPage();
   try {

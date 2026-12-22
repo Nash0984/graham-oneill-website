@@ -1513,6 +1513,11 @@ test('the Plain Language Benefits Glossary looks up a term and checks a notice b
     await page.getByTestId('input-lookup-search').fill('food stamps');
     await page.getByTestId('term-snap-program').waitFor();
     assert.equal(await page.locator('article.glossary-term').first().getAttribute('data-testid'), 'term-snap-program', 'SNAP comes first for food stamps');
+    await page.getByTestId('button-lookup-search').click();
+    assert.ok(await page.getByTestId('term-snap-program').isVisible(), 'the explicit Search button keeps the matching term in view');
+    await page.getByTestId('button-lookup-clear').click();
+    assert.equal(await page.getByTestId('input-lookup-search').inputValue(), '', 'Clear empties the search');
+    assert.ok(await page.locator('article.glossary-term').count() > 100, 'clearing the search restores the browse results');
     await page.getByTestId('select-lookup-jurisdiction').selectOption('US-PA');
     await page.getByTestId('input-lookup-search').fill('eitc');
     assert.equal(await page.locator('article.glossary-term').first().getAttribute('data-testid'), 'term-pa-wptc', 'Pennsylvania\'s credit comes first in Pennsylvania');
