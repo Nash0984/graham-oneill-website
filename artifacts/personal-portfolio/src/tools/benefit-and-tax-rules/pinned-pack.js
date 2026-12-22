@@ -25,7 +25,7 @@ export async function recordsFromApi(release, fetchRules = fetch) {
 
 /** Reads the bundled JSON asset used when the pinned rules API is unavailable. */
 export async function recordsFromBundledAsset(url, fetchRules = fetch) {
-  const response = await fetchRules(url, { signal: AbortSignal.timeout(FETCH_SECONDS * 1000), credentials: 'omit' });
+  const response = await fetchRules(url, { signal: AbortSignal.timeout(FETCH_SECONDS * 1000), credentials: 'same-origin' });
   if (!response.ok) throw new Error(`The bundled rules answered ${response.status}.`);
   const records = await response.json();
   if (!Array.isArray(records)) throw new Error('The bundled rules are not a list.');

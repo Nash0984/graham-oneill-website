@@ -1289,7 +1289,7 @@ function AnswerSheet({
         </h1>
         {doc && code && (
           <p className="status-from">
-            From the {doc.name.toLowerCase()} code <strong data-testid="text-code-entered">{code}</strong>.{' '}
+            From the {doc.name.startsWith('I-') ? doc.name : doc.name.toLowerCase()} code <strong data-testid="text-code-entered">{code}</strong>.{' '}
             <a {...stepLink({ step: 'code', doc: doc.id })}>
               Change<span className="sr-only"> the code</span>
             </a>

@@ -24,7 +24,7 @@
 .form-checker input:focus-visible, .form-checker textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* Buttons: the USWDS button, one primary action per screen; secondary actions are underlined text buttons. */
-.form-checker.uswds-tool .checker-primary { padding: 0 1.5rem; font-weight: 700; }
+.form-checker.uswds-tool .checker-primary { padding: .65rem 1.5rem; font-weight: 700; line-height: 1.3; }
 .form-checker.uswds-tool a.usa-button.checker-primary, .form-checker.uswds-tool a.usa-button.checker-primary:visited { color: var(--on-accent); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
 .form-checker.uswds-tool .checker-text-button { padding: 0 .5rem; font-size: 1.125rem; }
 
@@ -93,7 +93,7 @@
 
 /* Start screen */
 .checker-start-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; max-width: none; margin: 0 0 1rem; }
-.checker-start-actions a:not(.button) { font-size: 1.125rem; }
+.checker-start-actions a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.125rem; }
 .checker-private { margin: 0; color: var(--muted); font-size: .95rem; }
 .checker-byline { margin: .5rem 0 0; color: var(--muted); font-size: .95rem; }
 .checker-questions { max-width: var(--step-width); margin-top: 3rem; }
@@ -114,7 +114,7 @@
 .checker-summary { margin: 0 0 1rem; }
 .checker-next { margin: 0 0 1.5rem; font-weight: 700; }
 .checker-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 0 0 3rem; }
-.checker-actions a { font-size: 1.125rem; }
+.checker-actions a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.125rem; }
 .checker-review-title { margin: 0 0 .5rem; font-size: 1.3rem; font-weight: 700; }
 .checker-review { margin: 0 0 1rem; border-top: 1px solid var(--rule); }
 .checker-review-row { display: grid; gap: 0 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }

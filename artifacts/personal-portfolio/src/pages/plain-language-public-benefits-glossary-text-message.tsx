@@ -55,13 +55,10 @@ export default function TextMessageChecker() {
         </div>
         <div className="usa-form-group glossary-field">
           <label className="usa-label" htmlFor={textId}>Text message</label>
-          <span className="usa-hint glossary-hint" id={`${textId}-hint`}>
-            Paste a draft text, or try a{' '}
-            <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(TEXT_SAMPLES.reminder); }} data-testid="button-sample-reminder">reminder written for practice</button>
-            {' '}or a{' '}
-            <span className="glossary-nowrap">
-              <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(TEXT_SAMPLES.risky); }} data-testid="button-sample-risky">text that looks like a scam</button>.
-            </span>
+          <span className="usa-hint glossary-hint" id={`${textId}-hint`}>Paste a draft text, or load a practice example:</span>
+          <span className="glossary-sample-row">
+            <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(TEXT_SAMPLES.reminder); }} data-testid="button-sample-reminder">Reminder written for practice</button>
+            <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(TEXT_SAMPLES.risky); }} data-testid="button-sample-risky">Text that looks like a scam</button>
           </span>
           <textarea
             className="usa-textarea"

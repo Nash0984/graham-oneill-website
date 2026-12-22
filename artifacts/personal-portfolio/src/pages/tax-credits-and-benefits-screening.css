@@ -36,11 +36,12 @@
 .screener-screen .screener-others .usa-list li { max-width: 68ch; }
 
 /* Buttons: the USWDS button. One primary per screen, outline for the secondary, underlined text for the rest. */
-.screener.uswds-tool .screener-primary, .screener.uswds-tool .screener-secondary { padding: 0 1.5rem; font-weight: 700; }
+.screener.uswds-tool .screener-primary, .screener.uswds-tool .screener-secondary { padding: .65rem 1.5rem; font-weight: 700; line-height: 1.3; }
 .screener.uswds-tool .screener-secondary { color: var(--link); box-shadow: inset 0 0 0 2px var(--control-border); }
 .screener.uswds-tool .screener-secondary:hover { color: var(--link); background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--control-border); }
 .screener.uswds-tool .screener-continue { margin-top: 2.5rem; }
 .screener.uswds-tool .screener-link-button { font-size: 1.125rem; font-weight: 700; }
+.screener.uswds-tool .screener-inline-button { padding-inline: 0; text-align: left; }
 
 /* Back link and step indicator */
 .screener-back { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-bottom: 1rem; color: var(--text); font-size: 1rem; }
@@ -56,7 +57,7 @@
 .screener.uswds-tool .usa-step-indicator__segment--current .usa-step-indicator__segment-label { color: var(--text); font-weight: 700; }
 /* USWDS hides the step names below 40em; the visit keeps them, smaller, so a phone shows where each step sits. */
 @media (max-width: 39.99em) {
-  .screener.uswds-tool .usa-step-indicator__segment-label { display: block; margin-top: calc(.5rem + 8px); padding-right: .25rem; font-size: .6875rem; line-height: 1.2; overflow-wrap: normal; hyphens: auto; }
+  .screener.uswds-tool .usa-step-indicator__segment-label { display: block; margin-top: calc(.5rem + 8px); padding-right: .25rem; font-size: .75rem; line-height: 1.2; overflow-wrap: normal; hyphens: auto; }
 }
 
 /* Start and results layout: the same 40rem column as the intake, with a sidebar beside it on wide screens (USWDS

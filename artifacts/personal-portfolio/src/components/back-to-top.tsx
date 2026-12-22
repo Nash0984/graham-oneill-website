@@ -7,7 +7,7 @@ import { ArrowUp } from 'lucide-react';
  * phone. The link sits at the end of the main content, so a keyboard reaches it after the page and before the
  * footer.
  */
-export function BackToTop({ location }: { location: string }) {
+export function BackToTop({ location, menuOpen = false }: { location: string; menuOpen?: boolean }) {
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
@@ -29,7 +29,7 @@ export function BackToTop({ location }: { location: string }) {
   };
 
   return (
-    <div className="wrap back-to-top no-print" hidden={!shown}>
+    <div className="wrap back-to-top no-print" hidden={!shown || menuOpen}>
       <a href="#main" onClick={toTop} data-testid="link-back-to-top">
         <ArrowUp size={16} aria-hidden="true" /><span className="back-to-top-words"> Back to top</span>
       </a>

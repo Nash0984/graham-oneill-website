@@ -120,7 +120,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="wrap page-enter" key={location}>
           {children}
         </div>
-        <BackToTop location={location} />
+        <BackToTop location={location} menuOpen={open} />
       </main>
       <footer className="site-footer">
         <div className="wrap footer-grid">

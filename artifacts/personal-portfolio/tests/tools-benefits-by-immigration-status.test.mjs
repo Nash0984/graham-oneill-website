@@ -294,7 +294,7 @@ test('the browser takes the pack from the API only when every rule matches the p
   const bundleUrl = '/assets/immigration-rules.json';
   const bundleFetch = async (url, options) => {
     assert.equal(url, bundleUrl);
-    assert.equal(options.credentials, 'omit');
+    assert.equal(options.credentials, 'same-origin');
     return new Response(JSON.stringify(bundled), { status: 200, headers: { 'content-type': 'application/json' } });
   };
   const options = (fetchRules) => ({

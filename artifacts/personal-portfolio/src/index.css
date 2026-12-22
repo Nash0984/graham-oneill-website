@@ -198,7 +198,9 @@ p, li { max-width: var(--measure); }
 .back-to-top a:hover { background: var(--surface-2); }
 /* On a phone the link shrinks to its arrow, a 44px circle in the corner, so it covers as little of the text as it can. */
 @media (max-width: 39.99em) {
-  .back-to-top a { width: 2.75rem; justify-content: center; padding: 0; gap: 0; box-shadow: 0 1px 4px rgb(0 0 0 / .15); }
+  main { padding-bottom: 5.5rem; }
+  .back-to-top { bottom: 3.75rem; }
+  .back-to-top a { width: 2.75rem; justify-content: center; padding: 0; gap: 0; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(4px); box-shadow: 0 1px 4px rgb(0 0 0 / .15); }
   .back-to-top a .back-to-top-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 .case { max-width: none; overflow: hidden; border: 1px solid var(--rule); border-left: 5px solid var(--case-accent, var(--accent)); border-radius: var(--radius); background: var(--surface); }
@@ -208,6 +210,7 @@ p, li { max-width: var(--measure); }
 .case-main { min-width: 0; flex: 1; }
 .case-kicker { margin: 0 0 .35rem; color: var(--muted); font-size: var(--text-sm); font-weight: 600; }
 .case h2 { margin: 0 0 .55rem; font-size: clamp(1.4rem, 3vw, 1.75rem); }
+.case h2[id] { scroll-margin-top: 3.5rem; }
 .case-figure { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .6rem; max-width: none; margin: 0 0 .65rem; padding: .55rem .85rem; border-radius: 6px; background: var(--surface-2); }
 .case-figure .num { font-size: clamp(1.5rem, 3.5vw, 1.95rem); }
 .figure-label { font-size: var(--text-md); font-weight: 600; line-height: 1.35; }

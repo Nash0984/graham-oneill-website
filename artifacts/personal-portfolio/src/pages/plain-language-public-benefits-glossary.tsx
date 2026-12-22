@@ -397,13 +397,10 @@ function Checker({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
         </div>
         <div className="usa-form-group glossary-field">
           <label className="usa-label" htmlFor={textId}>Notice or screen text</label>
-          <span className="usa-hint glossary-hint">
-            Paste a draft, or try a{' '}
-            <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(SAMPLES.notice); }} data-testid="button-sample-notice">notice written for practice</button>
-            {' '}or a{' '}
-            <span className="glossary-nowrap">
-              <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(SAMPLES.screen); }} data-testid="button-sample-screen">screen written for practice</button>.
-            </span>
+          <span className="usa-hint glossary-hint">Paste a draft, or load a practice example:</span>
+          <span className="glossary-sample-row">
+            <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(SAMPLES.notice); }} data-testid="button-sample-notice">Notice written for practice</button>
+            <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(SAMPLES.screen); }} data-testid="button-sample-screen">Screen written for practice</button>
           </span>
           <textarea
             className="usa-textarea"
@@ -423,6 +420,9 @@ function Checker({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
           {undo !== null && <button type="button" className="usa-button usa-button--unstyled glossary-text-button" onClick={restore} data-testid="button-undo-fixes">Undo the swaps</button>}
           {text && <button type="button" className="usa-button usa-button--unstyled glossary-text-button" onClick={() => { setText(''); setOriginal(''); setUndo(null); }}>Clear</button>}
         </p>
+        {!empty && fixes.count === 0 && (report.error_count + report.warning_count) > 0 && (
+          <p className="usa-hint glossary-hint" data-testid="text-manual-rewrite-note">The remaining items need a manual rewrite.</p>
+        )}
         <details className="glossary-compare" open={compareOpen} onToggle={(event) => { setCompareOpen(event.currentTarget.open); }}>
           <summary>Compare with the text you are rewriting</summary>
           <div className="usa-form-group glossary-field">
