@@ -43,7 +43,7 @@ const SECTIONS = [
     id: 'notes',
     title: 'Notes on this site',
     count: NOTES.length,
-    intro: 'Short notes on AI and accuracy in SNAP and Medicaid casework.',
+    intro: 'Short notes on AI, verification and payment accuracy in SNAP and Medicaid.',
     list: <NoteList />,
   },
 ];

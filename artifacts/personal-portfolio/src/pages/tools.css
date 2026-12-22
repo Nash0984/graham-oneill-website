@@ -1,3 +1,6 @@
+/* Tools list: group labels separating built-in browser tools from external systems. */
+.tools-group-head { margin: 0 0 .5rem; }
+.tools-group-head-next { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid var(--rule); }
 /* Tools list: the closed tips under a row, in the same style as the tools' own "What the rule says" tips. */
 .tools-tip { margin: .5rem 0 0; font-size: 1rem; }
 .tools-tip > summary { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--link); cursor: pointer; list-style: none; }

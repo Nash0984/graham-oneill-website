@@ -262,6 +262,26 @@ function ToolLink({ tool, className, testId, children }: { tool: Tool; className
 }
 
 export default function Tools() {
+  const browserTools = TOOLS.filter((tool) => !tool.external);
+  const separateTools = TOOLS.filter((tool) => tool.external);
+  const renderTool = (tool: Tool) => (
+    <li key={tool.id} className="tools-item" data-page-section>
+      <h2 id={tool.id}>{tool.formerIds?.map((formerId) => <span key={formerId} id={formerId} />)}{tool.name}</h2>
+      <p>{tool.answers}</p>
+      <p className="tools-purpose">{tool.purpose}</p>
+      <p className="tools-for"><span>For</span> {tool.forWhom}</p>
+      <p className="tools-for"><span>Where</span> {tool.where}</p>
+      {READING.has(tool.id) && <RelatedReading items={READING.get(tool.id)!} className="tools-for" testId={`reading-${tool.id}`} />}
+      <p className="tools-action">
+        <ToolLink tool={tool} className="button" testId={tool.testId}>
+          {tool.action}
+          {tool.external && <ArrowUpRight size={18} aria-hidden="true" className="btn-arrow" />}
+        </ToolLink>
+      </p>
+      {tool.more && <div className="tools-more">{tool.more}</div>}
+    </li>
+  );
+
   return (
     <>
       <header className="page-head">
@@ -275,24 +295,13 @@ export default function Tools() {
       </header>
 
       <PageWithIndex items={INDEX} testId="nav-tools-index">
-        <ul className="tools-list" aria-label="Tools">
-          {TOOLS.map((tool) => (
-            <li key={tool.id} className="tools-item" data-page-section>
-              <h2 id={tool.id}>{tool.formerIds?.map((formerId) => <span key={formerId} id={formerId} />)}{tool.name}</h2>
-              <p>{tool.answers}</p>
-              <p className="tools-purpose">{tool.purpose}</p>
-              <p className="tools-for"><span>For</span> {tool.forWhom}</p>
-              <p className="tools-for"><span>Where</span> {tool.where}</p>
-              {READING.has(tool.id) && <RelatedReading items={READING.get(tool.id)!} className="tools-for" testId={`reading-${tool.id}`} />}
-              <p className="tools-action">
-                <ToolLink tool={tool} className="button" testId={tool.testId}>
-                  {tool.action}
-                  {tool.external && <ArrowUpRight size={18} aria-hidden="true" className="btn-arrow" />}
-                </ToolLink>
-              </p>
-              {tool.more && <div className="tools-more">{tool.more}</div>}
-            </li>
-          ))}
+        <p className="eyebrow tools-group-head">Try in your browser</p>
+        <ul className="tools-list" aria-label="Browser tools">
+          {browserTools.map(renderTool)}
+        </ul>
+        <p className="eyebrow tools-group-head tools-group-head-next">Other systems and walkthroughs</p>
+        <ul className="tools-list" aria-label="Other systems and walkthroughs">
+          {separateTools.map(renderTool)}
         </ul>
         <p className="tools-blueprint">
           Follow a SNAP or Medicaid case from application to quality control in{' '}

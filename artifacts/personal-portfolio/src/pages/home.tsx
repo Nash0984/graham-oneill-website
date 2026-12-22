@@ -94,8 +94,8 @@ export default function Home() {
             <p>Checks if a SNAP or Medicaid medical form is needed and compares it to federal rules.</p>
           </li>
           <li className="home-tools-card">
-            <h3><Link href="/tools#tool-policy-navigator">Tax and Benefits Policy Navigator</Link></h3>
-            <p>Checks eligibility, answers policy questions and compares rules across 40 programs and 61 jurisdictions.</p>
+            <h3><Link href="/tools/plain-language-public-benefits-glossary">Plain Language Benefits Glossary</Link></h3>
+            <p>Explains benefit terms with source rules, checks notices for plain language and checks text messages for length and scam patterns.</p>
           </li>
         </ul>
         <div className="actions">
@@ -105,7 +105,7 @@ export default function Home() {
 
       <Reveal as="section" className="cta" aria-labelledby="cta-title">
         <h2 id="cta-title">Hiring or looking for a collaborator?</h2>
-        <p>Tell me what your team is trying to improve.</p>
+        <p>I'm open to senior program and policy leadership roles, and I advise agencies on rules and delivery through Applied Policy Systems.</p>
         <div className="actions">
           <Link className="button" href="/contact" data-testid="link-cta-contact">
             Get in touch
