@@ -264,8 +264,10 @@ function Field({ id, label, hint, error, children }: { id: string; label: ReactN
     <div className={`usa-form-group screener-field${error ? ' screener-group-error' : ''}`}>
       <label className="usa-label screener-label" htmlFor={id}>{label}</label>
       {hint && <p id={`${id}-hint`} className="usa-hint screener-hint">{hint}</p>}
-      {error && <p id={`${id}-error`} className="usa-error-message screener-error-message"><span className="sr-only">Error: </span>{error}</p>}
-      {children}
+      <div className="screener-field-error">
+        {error && <p id={`${id}-error`} className="usa-error-message screener-error-message"><span className="sr-only">Error: </span>{error}</p>}
+      </div>
+      <div className="screener-field-control">{children}</div>
     </div>
   );
 }
