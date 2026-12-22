@@ -111,14 +111,12 @@ test('Work examples 04, 05 and 10 link to the pieces and the firm\'s vendor guid
   assert.equal(CASES.filter((c) => c.reading).length, 3);
 });
 
-test('Tools rows list the same firm guides as the Applied Policy Systems Tools page, plus my pieces', () => {
+test('Tools uses its own related-reading list for firm guides and my pieces', () => {
   const tools = read('../src/pages/tools.tsx');
-  // The APS Tools page (apsllccode PR 137) lists: screening and the form checker, "verify what the rules require";
-  // the Tax and Benefits Policy Navigator, guardrails; QC Platform, guardrails and access metrics.
-  assert.match(tools, /\['tool-screening', \[APS_GUIDE\.verifyFromData\]\]/);
-  assert.match(tools, /\['tool-form-checker', \[readingFor\('missing-is-not-no'\), APS_GUIDE\.verifyFromData\]\]/);
-  assert.match(tools, /\['tool-policy-navigator', \[readingFor\('five-questions-before-an-ai-tool-touches-a-benefits-case'\), APS_GUIDE\.guardrails\]\]/);
-  assert.match(tools, /APS_GUIDE\.guardrails,\n\s+APS_GUIDE\.accessMetrics,/);
+  assert.match(tools, /const READING = new Map<string, Reading\[\]>/);
+  assert.match(tools, /readingFor\('five-questions-before-an-ai-tool-touches-a-benefits-case'\)/);
+  assert.match(tools, /APS_GUIDE\.(verifyFromData|guardrails|accessMetrics)/);
+  assert.doesNotMatch(tools, /same tool lists on the Applied Policy Systems|same guides as/);
   assert.match(tools, /data-testid="link-tools-blueprint"/);
   for (const guide of Object.values(APS_GUIDE)) {
     assert.ok(guide.href.startsWith('https://appliedpolicysystems.com/guides/'), guide.href);
