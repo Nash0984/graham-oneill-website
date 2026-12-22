@@ -43,7 +43,10 @@ function Recording({ id, title, overview = false }: { id: string; title: string;
 export function QcPlatformVideos() {
   return (
     <section aria-label="Benefits Quality Control System video walkthroughs">
-      <Recording id="01-overview" title="A QC director starts the week" overview />
+      <details className="tools-video">
+        <summary>A QC director starts the week</summary>
+        <Recording id="01-overview" title="A QC director starts the week" overview />
+      </details>
       <p>Recorded in the Benefits Quality Control System with practice cases. Each video follows a staff member using their own role.</p>
       <details className="tools-tip">
         <summary>Watch a focused walkthrough</summary>

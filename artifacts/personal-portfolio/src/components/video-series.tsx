@@ -45,13 +45,16 @@ function Recording({ video, first, root, prefix, width, height }: Pick<VideoSeri
   );
 }
 
-/** A series of silent walkthroughs under one Tools row: the first in view, the others in a closed group. */
+/** A series of silent walkthroughs under one Tools row: each player opens only when requested. */
 export function VideoSeries({ label, videos, intro, more, ...shared }: VideoSeriesProps) {
   const [first, ...rest] = videos;
   return (
     <section aria-label={label}>
-      <Recording video={first} first {...shared} />
       <p>{intro}</p>
+      <details className="tools-video">
+        <summary>{first.title}</summary>
+        <Recording video={first} first {...shared} />
+      </details>
       <details className="tools-tip">
         <summary>{more}</summary>
         {rest.map((video) => (

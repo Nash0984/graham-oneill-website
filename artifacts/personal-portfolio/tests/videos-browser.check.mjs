@@ -596,6 +596,11 @@ for (const width of [390, 1280]) {
     page.on('pageerror', (error) => errors.push(error.message));
     try {
       await page.goto(`${baseURL}/tools`);
+      const allVideos = await page.locator('.tools-item video').all();
+      assert.ok(allVideos.length > 0, 'walkthrough videos remain available on the Tools page');
+      for (const video of allVideos) {
+        assert.equal(await video.isVisible(), false, 'walkthrough players stay closed until a visitor requests one');
+      }
       for (const [rowId, file, name] of [
         ['tool-screening', 'tax-credits-and-benefits-screening', 'Tax Help and Benefits in One Visit'],
         ['tool-immigration-status', 'benefits-by-immigration-status', 'Benefits by Immigration Status'],
@@ -607,9 +612,11 @@ for (const width of [390, 1280]) {
         const video = row.getByTestId(`video-row-${file}`);
         const figure = video.locator('xpath=ancestor::figure');
         const player = figure.locator('.able-player');
-        await video.scrollIntoViewIfNeeded();
+        await row.scrollIntoViewIfNeeded();
+        assert.equal(await video.isVisible(), false, `${file} stays out of view until its walkthrough is requested`);
+        await row.getByText(`Watch walkthrough: ${name}`, { exact: true }).click();
         await player.waitFor();
-        assert.equal(await video.isVisible(), true, `${file} shows on its row without opening anything`);
+        assert.equal(await video.isVisible(), true, `${file} shows after its walkthrough is opened`);
         assert.equal(await video.getAttribute('aria-label'), `Walkthrough of ${name}`, `${file} keeps its descriptive title`);
         assert.ok((await figure.ariaSnapshot()).includes(`figure "Walkthrough of ${name}"`), `${file} figure is labeled by its title`);
         assert.equal(await player.getByRole('button', { name: 'Play', exact: true }).count(), 1, `${file} exposes a named play control`);

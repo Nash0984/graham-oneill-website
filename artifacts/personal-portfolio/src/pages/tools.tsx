@@ -222,26 +222,29 @@ function ToolRowVideo({ video, name }: { video: ToolVideo; name: string }) {
   const base = toolVideoBase(video);
   const title = `Walkthrough of ${name}`;
   return (
-    <WalkthroughVideo
-      id={`video-row-${video.file}`}
-      title={title}
-      src={`${base}.mp4`}
-      poster={`${base}-poster.jpg`}
-      descriptionsSrc={`${base}.vtt`}
-      transcriptSrc={`${base}.txt`}
-      transcriptLabel={`Read the scene descriptions: ${name}`}
-      downloadLabel={`Download the walkthrough of ${name}`}
-      width={1280}
-      height={800}
-      preload="none"
-      testId={`video-row-${video.file}`}
-      captionId={`tools-video-${video.file}`}
-      caption={(
-        <>
-          <strong>{title}.</strong> {videoLength(video.seconds)}, no sound. Scene descriptions are enabled in the player; a plain-text transcript is linked below.
-        </>
-      )}
-    />
+    <details className="tools-video">
+      <summary>Watch walkthrough: {name}</summary>
+      <WalkthroughVideo
+        id={`video-row-${video.file}`}
+        title={title}
+        src={`${base}.mp4`}
+        poster={`${base}-poster.jpg`}
+        descriptionsSrc={`${base}.vtt`}
+        transcriptSrc={`${base}.txt`}
+        transcriptLabel={`Read the scene descriptions: ${name}`}
+        downloadLabel={`Download the walkthrough of ${name}`}
+        width={1280}
+        height={800}
+        preload="none"
+        testId={`video-row-${video.file}`}
+        captionId={`tools-video-${video.file}`}
+        caption={(
+          <>
+            <strong>{title}.</strong> {videoLength(video.seconds)}, no sound. Scene descriptions are enabled in the player; a plain-text transcript is linked below.
+          </>
+        )}
+      />
+    </details>
   );
 }
 
