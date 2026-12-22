@@ -179,8 +179,11 @@ function choicesForCode(code: string, docId: DocId): Status[] {
 }
 
 const answer = (code: string) => CROSSWALK.answers[code as AnswerCode];
-/** Today as the rules read it: answers come from the version of each rule in force on this day. */
-const today = () => new Date().toISOString().slice(0, 'YYYY-MM-DD'.length);
+/** Today as the rules read it: answers come from the version of each rule in force on this day in the visitor's local time zone. */
+const today = () => {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+};
 /** A source as the page shows it: the release's link and quote, with this page's own label and, where the release has no quote, its quote for the same link. */
 function withQuotes(basis: Basis[], held: QuotedSource[]): QuotedSource[] {
   const shown = basis.map((item) => {

@@ -92,7 +92,7 @@
 .checker-cite a, .checker-tip-panel a { display: inline-block; min-height: 24px; }
 
 /* Start screen */
-.checker-start-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 0 0 1rem; }
+.checker-start-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; max-width: none; margin: 0 0 1rem; }
 .checker-start-actions a:not(.button) { font-size: 1.125rem; }
 .checker-private { margin: 0; color: var(--muted); font-size: .95rem; }
 .checker-byline { margin: .5rem 0 0; color: var(--muted); font-size: .95rem; }

@@ -241,10 +241,10 @@ function Lookup({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
             <ul>
               {areas.map(({ area, groups: inArea }) => (
                 <li key={area.id}>
-                  <a href={`#area-${area.id}`} onClick={(event) => { event.preventDefault(); jumpTo(`area-${area.id}`); }}>{area.label} ({inArea.reduce((total, group) => total + group.terms.length, 0)})</a>
+                  <a href={`#area-${area.id}`} onClick={(event) => { event.preventDefault(); jumpTo(`area-${area.id}`); }}>{area.label}<span className="glossary-nowrap">{`\u00A0(${inArea.reduce((total, group) => total + group.terms.length, 0)})`}</span></a>
                   {inArea.length > 1 && (
                     <ul>
-                      {inArea.map((group) => <li key={group.name}><a href={`#program-${PROGRAMS.indexOf(group.name)}`} data-testid={`link-program-${PROGRAMS.indexOf(group.name)}`} onClick={(event) => { event.preventDefault(); jumpTo(`program-${PROGRAMS.indexOf(group.name)}`); }}>{programLabel(group.name)} ({group.terms.length})</a></li>)}
+                      {inArea.map((group) => <li key={group.name}><a href={`#program-${PROGRAMS.indexOf(group.name)}`} data-testid={`link-program-${PROGRAMS.indexOf(group.name)}`} onClick={(event) => { event.preventDefault(); jumpTo(`program-${PROGRAMS.indexOf(group.name)}`); }}>{programLabel(group.name)}<span className="glossary-nowrap">{`\u00A0(${group.terms.length})`}</span></a></li>)}
                     </ul>
                   )}
                 </li>
@@ -275,11 +275,25 @@ function Lookup({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
 
   return (
     <>
-      <form className="glossary-controls" role="search" onSubmit={(event) => { event.preventDefault(); }}>
+      <form
+        className="glossary-controls"
+        role="search"
+        onSubmit={(event) => {
+          event.preventDefault();
+          const target = document.getElementById('glossary-results-title') ?? document.querySelector('[data-testid="text-lookup-count"]');
+          if (target instanceof HTMLElement) target.scrollIntoView({ block: 'nearest' });
+        }}
+      >
         <div className="usa-form-group glossary-field glossary-search">
           <label className="usa-label" htmlFor={searchId}>Search for a word, its plain wording or a citation</label>
           <span className="usa-hint glossary-hint" id={`${searchId}-hint`}>For example: food stamps, hearing or 7 CFR 273.13</span>
-          <input className="usa-input" id={searchId} type="search" value={query} onChange={(event) => { setQuery(event.target.value); }} aria-describedby={`${searchId}-hint`} autoComplete="off" data-testid="input-lookup-search" />
+          <div className="glossary-search-row">
+            <input className="usa-input" id={searchId} type="search" value={query} onChange={(event) => { setQuery(event.target.value); }} aria-describedby={`${searchId}-hint`} autoComplete="off" data-testid="input-lookup-search" />
+            <button type="submit" className="usa-button glossary-search-button" data-testid="button-lookup-search">Search</button>
+            {query.trim() !== '' && (
+              <button type="button" className="usa-button usa-button--unstyled glossary-text-button" onClick={() => { setQuery(''); }} data-testid="button-lookup-clear">Clear</button>
+            )}
+          </div>
         </div>
         <SelectField label="Jurisdiction" value={jurisdiction} onChange={setJurisdiction} testId="select-lookup-jurisdiction"><JurisdictionOptions /></SelectField>
         <SelectField label="Program" value={program} onChange={setProgram} testId="select-lookup-program">

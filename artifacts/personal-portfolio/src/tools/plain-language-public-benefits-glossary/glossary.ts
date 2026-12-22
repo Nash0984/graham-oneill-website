@@ -128,8 +128,12 @@ export const BUNDLE_FINGERPRINT = MANIFEST.bundle_sha256;
 export const OFFLINE_FILE = 'downloads/plain-language-public-benefits-glossary.html';
 export const JURISDICTIONS: Jurisdiction[] = REPO.jurisdictions;
 export const formatPlainDate = (iso: string) => ENGINE.formatPlainDate(iso);
-const ISO_DATE_LENGTH = 'YYYY-MM-DD'.length;
-export const todayIso = () => new Date().toISOString().slice(0, ISO_DATE_LENGTH);
+const TWO_DIGITS = 2;
+const twoDigits = (value: number) => String(value).padStart(TWO_DIGITS, '0');
+export const todayIso = () => {
+  const now = new Date();
+  return `${now.getFullYear()}-${twoDigits(now.getMonth() + 1)}-${twoDigits(now.getDate())}`;
+};
 
 const JURISDICTION_NAMES: Record<string, string> = Object.fromEntries(JURISDICTIONS.map((j) => [j.jurisdiction_code, j.name]));
 /** The place's name as a reader says it: "Pennsylvania", without the "(US-PA)" code the data carries. */

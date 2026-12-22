@@ -710,7 +710,10 @@ export default function TaxCreditsAndBenefitsScreening() {
 
   return (
     <div className="tool-page screener uswds-tool">
-      <ToolBar name={TOOL_NAME} links={[]} />
+      <ToolBar
+        name={TOOL_NAME}
+        links={screen === 'start' || screen === 'results' ? [{ href: '#tool-about-title', label: 'How it works' }] : []}
+      />
 
       <div id="screener" key={screen} className={`screener-screen${question ? ' screener-screen-intake' : ' screener-screen-wide'}${moved ? ' screener-screen-moved' : ''}`}>
         {screen === 'start' && (
@@ -958,6 +961,10 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
             energy bills (LIHEAP); free or reduced-price school meals; Summer EBT; and TANF cash assistance.
           </p>
         </header>
+        <p className="screener-start-actions">
+          <button type="button" className="usa-button screener-primary" onClick={onStart}>Start the intake</button>
+        </p>
+        <p className="usa-hint screener-hint">6 steps: household, filing status, income, expenses, consents and quality review. Nothing you type is sent.</p>
         <h2 className="screener-start-title">What the taxpayer brings</h2>
         <ul className="usa-list screener-bring">
           <li>Every Form W-2 from {TAX_YEAR}</li>
@@ -972,10 +979,6 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
           <li>The taxpayer chooses which benefit checks may use their tax answers (consent to use). Separately, they choose whether the site may share listed details in a referral to a named agency (consent to disclose). Saying no to either does not affect tax preparation.</li>
           <li>A second volunteer reviews the answers and forms. Results put the estimated refund and selected benefit checks side by side: what the family may qualify for, what to do next and how one program may help with another.</li>
         </ol>
-        <p>The tool covers those parts in 6 steps: the household, filing status, income, expenses, consents and quality review.</p>
-        <p className="screener-start-actions">
-          <button type="button" className="usa-button screener-primary" onClick={onStart}>Start the intake</button>
-        </p>
       </div>
       <aside className="screener-layout-aside screener-sample" aria-labelledby="screener-sample-title">
         <h2 id="screener-sample-title" className="screener-start-title">Or open a filled-in intake</h2>
