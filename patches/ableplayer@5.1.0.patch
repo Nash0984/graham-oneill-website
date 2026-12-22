@@ -1,0 +1,15 @@
+diff --git a/styles/ableplayer.css b/styles/ableplayer.css
+index c55c527c0cb57411306615edc88c556941f4cd08..fd81f1cdea41bdc94042ad47ee07f319787f90ea 100644
+--- a/styles/ableplayer.css
++++ b/styles/ableplayer.css
+@@ -459,8 +459,8 @@ video[data-able-player],
+ }
+ 
+ .able-volume-slider input[type="range"] {
+-	appearance: slider-vertical;
+-	writing-mode: bt-rl;
++	writing-mode: vertical-lr;
++	direction: rtl;
+ 	width: 28px;
+ 	height: 100%;
+ 	background: transparent; /* Otherwise white in Chrome */

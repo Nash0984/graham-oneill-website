@@ -287,14 +287,30 @@ test('every quote the page shows is plain ASCII with no zero-width marks', () =>
 });
 
 test('the browser takes the pack from the API only when every rule matches the pin, and otherwise the bundled copy', async () => {
-  const { recordsFromApi, loadPinned } = await import('../src/tools/benefit-and-tax-rules/pinned-pack.js');
+  const { recordsFromApi, recordsFromBundledAsset, loadPinned } = await import('../src/tools/benefit-and-tax-rules/pinned-pack.js');
   const hash = (text) => crypto.createHash('sha256').update(text).digest('hex');
   const packOf = (records) => ({ release: { commit: release.commit, manifestSha256: release.manifestSha256 }, rules: records.map((record) => ({ id: record.id, sha256: hash(JSON.stringify(record)), record })) });
   const answering = (body, status = 200) => { const asked = []; return { asked, fetchRules: async (url) => { asked.push(url); return new Response(JSON.stringify(body), { status }); } }; };
-  const options = (fetchRules) => ({ release, inBrowser: true, fetchRules, fromApi: recordsFromApi, bundled: async () => bundled, empty: [] });
+  const bundleUrl = '/assets/immigration-rules.json';
+  const bundleFetch = async (url, options) => {
+    assert.equal(url, bundleUrl);
+    assert.equal(options.credentials, 'omit');
+    return new Response(JSON.stringify(bundled), { status: 200, headers: { 'content-type': 'application/json' } });
+  };
+  const options = (fetchRules) => ({
+    release,
+    inBrowser: true,
+    fetchRules,
+    fromApi: recordsFromApi,
+    bundled: () => recordsFromBundledAsset(bundleUrl, bundleFetch),
+    empty: [],
+  });
   const quiet = { warn: console.warn, error: console.error };
   console.warn = () => {}; console.error = () => {};
   try {
+    assert.deepEqual(await recordsFromBundledAsset(bundleUrl, bundleFetch), bundled);
+    await assert.rejects(recordsFromBundledAsset(bundleUrl, async () => new Response('missing', { status: 404 })), /404/u);
+    await assert.rejects(recordsFromBundledAsset(bundleUrl, async () => new Response('{}', { status: 200 })), /not a list/u);
     const good = answering(packOf(bundled));
     const fromApi = await loadPinned(options(good.fetchRules));
     assert.equal(fromApi.source, 'rules API');
@@ -312,7 +328,12 @@ test('the browser takes the pack from the API only when every rule matches the p
     assert.equal(down.source, 'bundled copy');
     const neither = await loadPinned({ ...options(answering({}, 503).fetchRules), bundled: async () => { throw new Error('gone'); } });
     assert.deepEqual([neither.source, neither.files], [null, []], 'with neither, nothing loads and the page says so');
-    const server = await loadPinned({ ...options(undefined), inBrowser: false, fromApi: async () => { throw new Error('not asked'); } });
+    const server = await loadPinned({
+      ...options(undefined),
+      inBrowser: false,
+      fromApi: async () => { throw new Error('not asked'); },
+      bundled: async () => bundled,
+    });
     assert.equal(server.source, 'bundled copy', 'outside a browser the bundled copy is read');
   } finally {
     Object.assign(console, quiet);

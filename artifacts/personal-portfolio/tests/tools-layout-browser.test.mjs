@@ -2,6 +2,7 @@
 // and the tax credits and benefits screening page does not scroll sideways at 320 px.
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import RELEASE from '../src/tools/benefits-by-immigration-status/release.json' with { type: 'json' };
 import { startSite } from './support/site-in-browser.mjs';
 
 let site;
@@ -103,6 +104,29 @@ test('the immigration status start page says when the federal answers and the st
     const byline = await page.locator('.status-byline').textContent();
     assert.match(byline, /each federal answer here was checked against its law, rule or\s+court order on December 19, 2026\./u);
     assert.match(byline, /State and city rules were read on December 19, 2026\. Pennsylvania's list of its newest operations memos could not be read/u);
+  } finally {
+    await context.close();
+  }
+});
+
+test('the immigration status tool fetches its bundled rules asset when the rules API is unavailable', async () => {
+  const { page, context } = await site.openPage();
+  const apiOrigin = new URL(RELEASE.api).origin;
+  const apiPath = `/v1/releases/${RELEASE.commit}/pack`;
+  await page.route((url) => {
+    return url.origin === apiOrigin && url.pathname === apiPath;
+  }, (route) => route.abort());
+  try {
+    const bundledResponse = page.waitForResponse((response) => {
+      return new URL(response.url()).pathname.endsWith('/benefits-by-immigration-status/rules.json')
+        && response.headers()['content-type']?.startsWith('application/json')
+        && response.status() === 200;
+    });
+    await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status?step=table`);
+    await page.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
+    const records = await (await bundledResponse).json();
+    assert.equal(records.length, 51, 'the fallback returns the pinned rule list');
+    assert.ok(await page.locator('tbody tr').count() > 0, 'the table renders answers from the bundled records');
   } finally {
     await context.close();
   }

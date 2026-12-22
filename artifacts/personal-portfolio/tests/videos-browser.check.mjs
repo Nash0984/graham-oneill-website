@@ -95,6 +95,12 @@ for (const width of [390, 1280]) {
       const player = figure.locator('.able-player');
       await video.scrollIntoViewIfNeeded();
       await player.waitFor();
+      const volume = player.locator('.able-volume-slider input[type="range"]');
+      await volume.waitFor({ state: 'attached' });
+      assert.deepEqual(await volume.evaluate((input) => {
+        const style = getComputedStyle(input);
+        return [style.writingMode, style.direction];
+      }), ['vertical-lr', 'rtl'], 'the volume slider uses standard vertical range styling');
       assert.ok((await figure.ariaSnapshot()).includes('figure "A QC director starts the week"'),
         'QC overview is identified by its descriptive figure title');
       assert.equal(await player.getByRole('button', { name: 'Play', exact: true }).count(), 1);

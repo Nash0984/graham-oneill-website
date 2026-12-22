@@ -23,6 +23,15 @@ export async function recordsFromApi(release, fetchRules = fetch) {
   return pack.rules.map((rule) => rule.record);
 }
 
+/** Reads the bundled JSON asset used when the pinned rules API is unavailable. */
+export async function recordsFromBundledAsset(url, fetchRules = fetch) {
+  const response = await fetchRules(url, { signal: AbortSignal.timeout(FETCH_SECONDS * 1000), credentials: 'omit' });
+  if (!response.ok) throw new Error(`The bundled rules answered ${response.status}.`);
+  const records = await response.json();
+  if (!Array.isArray(records)) throw new Error('The bundled rules are not a list.');
+  return records;
+}
+
 /**
  * Loads a tool's pinned rules: from the API when `inBrowser` and `release` pins a published release, else (or when that
  * fails) from `bundled`. `fromApi(release, fetchRules)` turns the checked records into the shape the tool reads, and

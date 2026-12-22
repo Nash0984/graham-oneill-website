@@ -62,6 +62,11 @@ overrides:
   '@remotion/studio>semver': ^7.8.6
   '@remotion/studio>zod': ^4.6.6
 
+patchedDependencies:
+  ableplayer@5.1.0:
+    hash: 40580b12ca18ab23914eb6309f3101ff77dfbad7ff47bb147728573649475dbb
+    path: patches/ableplayer@5.1.0.patch
+
 importers:
 
   .:
@@ -92,7 +97,7 @@ importers:
     dependencies:
       ableplayer:
         specifier: 5.1.0
-        version: 5.1.0
+        version: 5.1.0(patch_hash=40580b12ca18ab23914eb6309f3101ff77dfbad7ff47bb147728573649475dbb)
       docx:
         specifier: 9.18.0
         version: 9.18.0
@@ -3378,7 +3383,7 @@ snapshots:
 
   '@xtuc/long@4.2.2': {}
 
-  ableplayer@5.1.0:
+  ableplayer@5.1.0(patch_hash=40580b12ca18ab23914eb6309f3101ff77dfbad7ff47bb147728573649475dbb):
     dependencies:
       dompurify: 3.5.1
       dotenv: 10.0.0

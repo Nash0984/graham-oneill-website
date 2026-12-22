@@ -9,9 +9,12 @@ import RELEASE from './release.json' with { type: 'json' };
 import { loadPinned, recordsFromApi } from '../benefit-and-tax-rules/pinned-pack.js';
 import { plain } from '../benefit-and-tax-rules/rules-for-the-browser.js';
 
-/** The bundled copy of the pinned records, written by scripts/rules-loading/copy-immigration-rules.mjs. Node, which runs the tests, needs the JSON import attribute; Vite does not. */
+/** Node tests import JSON; the browser fetches the bundled asset only when the rules API fallback is needed. */
 function bundledRecords() {
-  return (typeof window === 'undefined' ? import('./rules.json', { with: { type: 'json' } }) : import('./rules.json')).then((loaded) => loaded.default);
+  if (typeof window === 'undefined') {
+    return import(/* @vite-ignore */ './rules.json', { with: { type: 'json' } }).then((loaded) => loaded.default);
+  }
+  return import('./bundled-rules-asset.js').then(({ loadBundledRecords }) => loadBundledRecords());
 }
 
 const { files, source } = await loadPinned({
