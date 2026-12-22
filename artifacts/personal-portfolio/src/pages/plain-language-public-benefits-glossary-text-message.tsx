@@ -55,7 +55,7 @@ export default function TextMessageChecker() {
         </div>
         <div className="usa-form-group glossary-field">
           <label className="usa-label" htmlFor={textId}>Text message</label>
-          <span className="usa-hint glossary-hint" id={`${textId}-hint`}>Paste a draft text, or load a practice example:</span>
+          <span className="usa-hint glossary-hint" id={`${textId}-hint`}>Paste a draft text, or load an English practice example:</span>
           <span className="glossary-sample-row">
             <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(TEXT_SAMPLES.reminder); }} data-testid="button-sample-reminder">Reminder written for practice</button>
             <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(TEXT_SAMPLES.risky); }} data-testid="button-sample-risky">Text that looks like a scam</button>
@@ -112,7 +112,7 @@ export default function TextMessageChecker() {
               {report.checks.map((check) => (
                 <li key={check.id} className={check.passed ? 'is-pass' : 'is-error'} data-testid={`text-check-${check.id}`}>
                   <p className="glossary-finding-head">
-                    <span className="glossary-severity">{check.passed ? 'Passes' : 'Fix'}</span>{' '}
+                    <span className="glossary-severity">{check.passed ? 'Passes:' : 'Check failed:'}</span>{' '}
                     {check.name}
                   </p>
                   <p>{check.detail}</p>

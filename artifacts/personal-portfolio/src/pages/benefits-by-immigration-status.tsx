@@ -1287,14 +1287,20 @@ function AnswerSheet({
         <h1 id={STEP_TITLE} tabIndex={-1} data-testid="text-detail-title">
           {status.name}
         </h1>
-        {doc && code && (
-          <p className="status-from">
-            From the {doc.name.startsWith('I-') ? doc.name : doc.name.toLowerCase()} code <strong data-testid="text-code-entered">{code}</strong>.{' '}
-            <a {...stepLink({ step: 'code', doc: doc.id })}>
-              Change<span className="sr-only"> the code</span>
-            </a>
-          </p>
-        )}
+        {doc && code && (() => {
+          const docLabel = doc.name.startsWith('I-') ? doc.name : doc.name.toLowerCase();
+          const listedCode = statusesForCode(code, doc.id).length > 0;
+          return (
+            <p className="status-from">
+              {listedCode
+                ? <>From the {docLabel} code <strong data-testid="text-code-entered">{code}</strong>.{' '}</>
+                : <>Status chosen by hand ({docLabel} code <strong data-testid="text-code-entered">{code}</strong> is not on this page's list).{' '}</>}
+              <a {...stepLink({ step: 'code', doc: doc.id })}>
+                Change<span className="sr-only"> the code</span>
+              </a>
+            </p>
+          );
+        })()}
         {picker}
         <p className="status-lead" data-testid="text-lead" aria-live="polite">
           <span className="status-figure">

@@ -783,7 +783,7 @@ export default function TaxCreditsAndBenefitsScreening() {
                 <div className="screener-group">
                   <fieldset className="usa-fieldset">
                     <legend className="usa-legend"><QuestionHeading headingRef={headingRef}>{question.title}</QuestionHeading></legend>
-                    <p className="usa-hint screener-hint">{question.id === 'income' ? `Amounts for all of ${TAX_YEAR}. Cents round to whole dollars, as on the return.` : 'Amounts a month, and the cash and bank accounts the household has today. Cents round to whole dollars.'}</p>
+                    <p className="usa-hint screener-hint">{question.id === 'income' ? `Amounts for all of ${TAX_YEAR}. You may enter dollars and cents; cents round to whole dollars, as on the return.` : 'Amounts a month, and the cash and bank accounts the household has today. You may enter dollars and cents; cents round to whole dollars.'}</p>
                     {(question.id === 'income' ? FIELDS_ON.income ?? [] : ['childCareCents', 'rentCents'] as AmountKey[]).map((field) => (
                       <MoneyField key={field} id={fieldId(field)} field={field} text={answers.texts[field]} error={errors[field]} onChange={(text) => { setText(field, text); }} />
                     ))}
@@ -1027,12 +1027,13 @@ function VisitSummary({ answers, onStartAgain }: { answers: Answers; onStartAgai
   const people = household.maritalStatus === null ? null : 1 + (household.maritalStatus === 'married' ? 1 : 0) + household.people.length;
   const wages = readAmount('wagesCents', answers.texts.wagesCents);
   const use = useInEffect(answers.consents);
+  const signedCount = use ? USES.filter((entry) => use.uses[entry.id]).length : 0;
   const rows = [
     { key: 'Lives in', value: jurisdictionName(household.jurisdiction) ?? 'Not given yet' },
     { key: 'People on the intake', value: people === null ? 'Not answered yet' : String(people) },
     { key: 'Filing status', value: answers.filingStatus ? FILING_NAMES[answers.filingStatus] : 'Not chosen yet' },
     { key: `W-2 wages for ${TAX_YEAR}`, value: answers.texts.wagesCents.trim() && wages !== null ? money(wages) : 'Not entered yet' },
-    { key: 'Benefits checks', value: use ? `${USES.filter((entry) => use.uses[entry.id]).length} signed for` : 'No consent signed yet' },
+    { key: 'Benefits checks', value: use ? `${signedCount} ${signedCount === 1 ? 'program' : 'programs'} signed for` : 'No consent signed yet' },
   ];
   return (
     <aside className="screener-aside" aria-labelledby="screener-aside-title" data-testid="visit-summary">

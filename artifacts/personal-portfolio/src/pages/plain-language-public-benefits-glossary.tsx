@@ -397,7 +397,7 @@ function Checker({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
         </div>
         <div className="usa-form-group glossary-field">
           <label className="usa-label" htmlFor={textId}>Notice or screen text</label>
-          <span className="usa-hint glossary-hint">Paste a draft, or load a practice example:</span>
+          <span className="usa-hint glossary-hint">Paste a draft, or load an English practice example:</span>
           <span className="glossary-sample-row">
             <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(SAMPLES.notice); }} data-testid="button-sample-notice">Notice written for practice</button>
             <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(SAMPLES.screen); }} data-testid="button-sample-screen">Screen written for practice</button>
