@@ -50,7 +50,7 @@ const TOOLS: Tool[] = [
     href: '/tools/tax-credits-and-benefits-screening',
     action: 'Open the intake',
     testId: 'link-tool-tax-credits-run',
-    answers: 'Estimates a family’s federal refund and state earned income tax credit, then checks selected food, health, energy, school-meal and cash-assistance programs from the same intake. SNAP estimates include standard utility allowances where the shared rules support them.',
+    answers: 'Estimates a family’s federal refund and any earned income tax credit its jurisdiction offers where the rules support it, then checks selected food, health, energy, school-meal and cash-assistance programs from the same intake. SNAP estimates include standard utility allowances where the shared rules support them.',
     purpose: 'Shows possible next steps and where one program may help with another. The taxpayer chooses which checks may use tax information and whether to disclose listed details in a referral.',
     forWhom: 'Free tax-site teams and benefits outreach partners',
     where: IN_BROWSER,
@@ -62,7 +62,7 @@ const TOOLS: Tool[] = [
     href: '/tools/benefits-by-immigration-status',
     action: 'Look up a card',
     testId: 'link-tool-immigration-status-run',
-    answers: 'Checks an immigration-document code against 18 federal rules after H.R. 1 (July 4, 2025). Seven jurisdictions add their own rules for Medicaid and CHIP, SNAP and TANF; New York City and Philadelphia follow their state.',
+    answers: 'Checks an immigration-document code against rules for 18 federal programs after H.R. 1 (July 4, 2025). Seven jurisdictions add their own rules for Medicaid and CHIP, SNAP and TANF; New York City follows New York rules, and Philadelphia follows Pennsylvania rules.',
     purpose: 'Links each program result to its source instead of treating one status as a blanket answer.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
     where: IN_BROWSER,
@@ -126,7 +126,7 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the partner reporting system',
     testId: 'link-tool-partner-change-reporting-run',
-    answers: 'Turns one screening into a single application for covered federal, state and city benefits and tax credits, plus partner work-hour checks.',
+    answers: 'Turns one screening into a single application for covered benefits and tax credits available where a household lives, including Philadelphia city programs, plus partner work-hour checks.',
     purpose: 'With consent, partners send signed work-hour reports directly so people do not carry proof between offices.',
     forWhom: 'Applicants, reporting organizations and agency staff',
     where: OWN_SITE_PARTNER,
@@ -178,7 +178,7 @@ const TOOLS: Tool[] = [
     testId: 'link-tool-qc-platform-run',
     answers: 'A SNAP quality control review from the case record to supervisor clearance, with policy guidance, quality checks, reporting and audit history.',
     purpose: 'Keeps case reviews, rules and sign-offs together so reviewers can focus on the case, not paperwork.',
-    forWhom: 'State quality control reviewers, supervisors and payment accuracy teams',
+    forWhom: 'Agency quality control reviewers, supervisors and payment accuracy teams',
     where: OWN_SITE_PARTNER,
     more: (
       <>
@@ -196,8 +196,8 @@ const TOOLS: Tool[] = [
 ];
 
 /**
- * Related reading under each tool: the firm's guides that the same tool lists on the Applied Policy Systems
- * site, so both Tools pages point to the same guides, plus my notes, which only this site lists.
+ * Related reading for each tool is selected for this portfolio page. It can include the firm's guides and my notes;
+ * it does not need to match the Applied Policy Systems page.
  */
 const READING = new Map<string, Reading[]>([
   ['tool-screening', [APS_GUIDE.verifyFromData]],

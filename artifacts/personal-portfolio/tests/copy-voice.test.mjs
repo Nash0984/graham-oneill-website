@@ -258,7 +258,7 @@ test('Tools lists partner change reporting at its public address and names no JA
   // Dec 12, 2026: the app has a public Apply for benefits page (one screening into one application, no sign-in; which
   // programs it offers depends on where the person lives), a public API directory, and staff ex parte renewals that
   // default to Medicaid. The row names all three (Graham's Dec 6 rule that copy about a tool stays current with it).
-  assert.match(partnerRow, /single application for covered federal, state and city benefits and tax credits/);
+  assert.match(partnerRow, /single application for covered benefits and tax credits available where a household lives, including Philadelphia city programs/);
   assert.doesNotMatch(partnerRow, /\b41\b/);
   assert.match(partnerRow, /Apply for benefits and the API directory are open to anyone/);
   assert.match(partnerRow, /review Medicaid records before asking for more/);
@@ -282,6 +282,8 @@ test('Tools gives every tool a plain purpose line, and the form checker centers 
   const purposes = tools.match(/^ {4}purpose: '(?:[^'\\]|\\.)+',$/gm) ?? [];
   assert.equal(purposes.length, rows.length, 'one purpose line for each tool');
   assert.match(tools, /<p className="tools-purpose">\{tool\.purpose\}<\/p>/);
+  assert.match(tools, /any earned income tax credit its jurisdiction offers where the rules support it/);
+  assert.match(tools, /Agency quality control reviewers, supervisors and payment accuracy teams/);
   assert.match(tools, /Shows the federal minimum and offers a model form and short letter/);
   assert.match(META.medicalExemptionFormChecker.description, /needs a SNAP or Medicaid medical exemption form/);
 });
@@ -297,7 +299,7 @@ test('Tools states the limits of the screening and immigration rows from their r
   assert.equal(rules.jurisdictions.length, 9);
   assert.match(rules.about, /for Medicaid and CHIP, SNAP and TANF only/);
   // Dec 19, 2026: 7 of the 9 hold rules of their own; New York City and Philadelphia only follow their state.
-  assert.match(tools, /Seven jurisdictions add their own rules for Medicaid and CHIP, SNAP and TANF; New York City and Philadelphia follow their state\./);
+  assert.match(tools, /Checks an immigration-document code against rules for 18 federal programs after H\.R\. 1 \(July 4, 2025\)\. Seven jurisdictions add their own rules for Medicaid and CHIP, SNAP and TANF; New York City follows New York rules, and Philadelphia follows Pennsylvania rules\./);
   assert.match(tools, /SNAP estimates include standard utility allowances where the shared rules support them/);
   assert.match(screening, /SNAP utility allowances the shared rules do not hold yet/);
   assert.doesNotMatch(tools, /leaves out utility allowances/);

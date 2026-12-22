@@ -17,6 +17,7 @@ Confirmed direction:
 - Apply the appropriate site profile to every generated website text, including technical explanations, warnings, instructions and metadata.
 - Both sites can share the themes of connecting public policy, program operations and technology, making programs easier to use and run, and turning policy into practical tools.
 - The two sites should use varied, page-appropriate wording rather than duplicate whole sentences.
+- Both sites may show the same tools, but their guides and related reading can differ; do not force the same guide set.
 - The portfolio headline “I make complex public programs easier to use—and easier to run” is approved.
 - APS's service areas are flexible themes, not a fixed count. Do not imply the site offers verified production products or official eligibility decisions.
 - Use contractions in public copy when they sound natural.
@@ -26,6 +27,10 @@ Confirmed direction:
 **Why:** The owner explicitly requires an end-of-review comparison that stress-tests whether the LLC presents work for LLC reasons and the portfolio presents personal work, without duplicated messaging or inconsistent facts.
 
 **How to apply:** Compare each site's audience, page purpose, attribution, service promises, software presentation and next action. Shared facts and underlying software should agree; their framing can differ for a stated reason. Do not force different factual software descriptions merely to avoid repetition.
+
+**Why:** Graham clarified that matching tool facts does not require matching guide collections.
+
+**How to apply:** Align tool names, capabilities, counts, coverage limits and availability. Keep guides and related reading specific to each site's purpose unless Graham asks to align them.
 
 The written guide in `docs/website-voice.md` includes these confirmed decisions and separately labels remaining editorial assumptions.
 
