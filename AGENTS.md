@@ -41,13 +41,13 @@ Use this file for project-level guidance. Do not place private, cross-project pr
 
 ## Where Work Happens
 
-GitHub (`Nash0984/graham-oneill-website`, branch `main`) is the single source of truth for grahamoneill.com. The Applied Policy Systems site lives in `Nash0984/apsllccode`. Code changes are made directly on `main`. Cloudflare Pages builds the site from `main`. See [docs/getting-started.md](docs/getting-started.md) and [docs/deployment.md](docs/deployment.md).
+GitHub (`Nash0984/graham-oneill-website`, branch `main`) is the single source of truth for grahamoneill.com. The Applied Policy Systems site lives in `Nash0984/apsllccode`. Make changes on a branch and merge them into `main` through a pull request; Antigravity remote sessions cannot push to `main` directly (GitHub returns HTTP 403). Cloudflare Pages builds a preview for every pull request branch and publishes the site from `main`. See [docs/getting-started.md](docs/getting-started.md) and [docs/deployment.md](docs/deployment.md).
 
 ## Service And Release Safety
 
 - Do not link to the owner's Google Drive (Drive, Docs, Sheets or file downloads) from any file in this repository. `scripts/no-google-drive-links.test.mjs` fails the tests if one appears.
 - The site uses no secrets, no database and no server functions. Do not add them without the owner's decision.
-- Pushing to `main` publishes the site. Do not push to `main`, publish, purchase domains, change DNS or create production credentials without the owner's decision.
+- Merging or pushing to `main` publishes the site. Do not merge into `main`, push to `main`, publish, purchase domains, change DNS or create production credentials without the owner's decision.
 - Career facts live in `lib/website-claims`. The Applied Policy Systems repo keeps its own copy of the facts it shows; when a shared fact changes, change both copies.
 
 ## Before You Push

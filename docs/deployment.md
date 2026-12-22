@@ -1,12 +1,13 @@
 # Deployment
 
-**Bottom line:** GitHub `Nash0984/graham-oneill-website` holds the code. Cloudflare Pages builds `main` and serves grahamoneill.com. Pushing to `main` publishes the site.
+**Bottom line:** GitHub `Nash0984/graham-oneill-website` holds the code. Cloudflare Pages builds `main` and serves grahamoneill.com. Merging or pushing to `main` publishes the site.
 
 ## How a change reaches the site
 
-1. Make the change on `main` and run `pnpm run ci` locally.
-2. With the owner's decision, push `main` to GitHub. Cloudflare Pages builds the new `main` commit and runs every check.
-3. Check the deployment in the Cloudflare dashboard (Workers & Pages, the project, Deployments), then run the release check below.
+1. Make the change on a branch and run `pnpm run ci` locally.
+2. Push the branch and open a pull request. Cloudflare Pages builds a preview of the branch and runs every check; read the check result on GitHub. Antigravity remote sessions cannot push to `main` directly (GitHub returns HTTP 403), so this is the only route from there.
+3. With the owner's decision, merge the pull request. Cloudflare Pages builds the new `main` commit and runs every check again.
+4. Check the deployment in the Cloudflare dashboard (Workers & Pages, the project, Deployments) or the `main` check run on GitHub, then run the release check below.
 
 ## Pages project settings
 
