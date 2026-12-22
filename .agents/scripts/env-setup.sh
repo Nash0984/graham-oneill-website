@@ -18,11 +18,18 @@ if [[ "$active_node_major" != "$NODE_MAJOR" ]]; then
       aarch64|arm64) node_arch="arm64" ;;
       *) echo "Unsupported architecture for Node bootstrap: $arch" >&2; exit 1 ;;
     esac
-    version="$(curl -fsSL https://nodejs.org/dist/index.json |
+    version="$(curl --proto '=https' --tlsv1.2 -fsS https://nodejs.org/dist/index.json |
       node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const m=process.argv[1];const v=JSON.parse(s).find(r=>r.version.startsWith("v"+m+"."));if(!v)process.exit(1);console.log(v.version)})' "$NODE_MAJOR")"
+    tarball="node-${version}-linux-${node_arch}.tar.xz"
+    tmp_dir="$(mktemp -d)"
+    trap 'rm -rf "$tmp_dir"' EXIT
+    curl --proto '=https' --tlsv1.2 -fsS "https://nodejs.org/dist/${version}/SHASUMS256.txt" -o "${tmp_dir}/SHASUMS256.txt"
+    curl --proto '=https' --tlsv1.2 -fsS "https://nodejs.org/dist/${version}/${tarball}" -o "${tmp_dir}/${tarball}"
+    (cd "$tmp_dir" && grep "  ${tarball}\$" SHASUMS256.txt | sha256sum --check --status)
     mkdir -p "$NODE_HOME"
-    curl -fsSL "https://nodejs.org/dist/${version}/node-${version}-linux-${node_arch}.tar.xz" |
-      tar -xJ --strip-components=1 -C "$NODE_HOME"
+    tar -xJf "${tmp_dir}/${tarball}" --strip-components=1 -C "$NODE_HOME"
+    rm -rf "$tmp_dir"
+    trap - EXIT
   fi
   export PATH="$NODE_HOME/bin:$PATH"
 fi
