@@ -1,12 +1,35 @@
 # Shared Project Instructions
 
-This is the shared entry point for repository work. Start at the repository root with these instructions loaded. Claude Code uses [`CLAUDE.md`](CLAUDE.md) to import this file; tools that recognize `AGENTS.md` can read it directly. For any other tool or delegated session, supply this file explicitly if it is not loaded. Loading instructions gives an agent context; it does not enforce compliance.
+This is the shared entry point for repository work. Start at the repository root with these instructions loaded. Google Antigravity and Codex load `AGENTS.md` automatically, and Claude Code imports it via [`CLAUDE.md`](CLAUDE.md). For any other tool or delegated session, supply this file explicitly if it is not loaded. Loading instructions gives an agent context; it does not enforce compliance.
+
+On-demand task runbooks live in `.agents/skills/` (loaded automatically by Antigravity when relevant).
 
 ## Read Project Memory
 
 Before starting repository work, including a review, read [the project memory index](.agents/memory/MEMORY.md). Follow only the topic links relevant to the task, and verify source-based claims against the current source before relying on them. Treat user-confirmed facts, verified implementation, dated historical findings, and inference as different evidence. Respect the user's stated scope and correct a stale note only when the replacement is verified.
 
 The detailed project context lives in `.agents/memory/` topic files. Keep each durable fact in its relevant topic rather than duplicating it in another instruction file. See [.agents/memory/README.md](.agents/memory/README.md) for provenance, privacy, correction, and review conventions.
+
+## Commands
+
+Run from the repository root. Node 26 and pnpm 10.26.1 are declared in `package.json`. Use pnpm only (`preinstall` rejects npm and yarn).
+
+- `pnpm install --frozen-lockfile`, then `pnpm --filter @workspace/personal-portfolio exec playwright install --with-deps chromium` once per machine (Antigravity remote sessions bootstrap via `.agents/environment.json`).
+- `pnpm run dev` serves the site at `http://localhost:5174/` (`PORT` overrides).
+- `pnpm run ci` is the full gate: typecheck, lint, tests, build. `pnpm run ci:cloudflare` adds the dependency audit and Trivy scan that Cloudflare Pages runs on every build.
+- `pnpm run lint` is `tsc` plus ESLint with `--max-warnings=0` on `artifacts/personal-portfolio/src`.
+- `pnpm test` first runs `check-workspace-tests.mjs` and `check-test-coverage.mjs`, which fail when a package has tests that no `test` script runs. A new test file must be reachable from its package's `test` script.
+- One test file: `pnpm --filter @workspace/personal-portfolio exec node --experimental-strip-types --test tests/<name>.test.mjs`. Repo-wide guards live in `scripts/*.test.mjs` and run with `node --experimental-strip-types --test scripts/<name>.test.mjs`.
+- `pnpm --filter @workspace/personal-portfolio run claims:check` validates the shared claim register on demand; `pnpm run claims:check-links` checks citation links. `pnpm run check:dependencies` is a separate gate (see [docs/getting-started.md](docs/getting-started.md)).
+
+## Architecture
+
+pnpm workspace (`artifacts/*`, `lib/*`, `scripts`) with one published site:
+
+- `artifacts/personal-portfolio` is a Vite + React 19 + wouter + Tailwind 4 SPA. Pages live in `src/pages`, content in `src/data` (`cases.ts`, `publications.ts`, `notes.ts`, `boards.ts`, `tool-videos.ts`, resume JSON), and shared UI in `src/components`. Output is `dist/public`, built with `BASE_PATH=/`.
+- `lib/website-claims` is the source of truth for career dates, titles, and outcome figures. Copy references a fact as `{{claim:stable.id}}` in JSON or `claimText("stable.id")` in TS/TSX. Production builds use `publicClaimsOnly()`, stripping review status, dates, and owner notes. A changed shared fact must also be updated in `Nash0984/apsllccode`.
+- `lib/website-metadata` generates page titles, descriptions, and link-preview tags via a Vite plugin. Static fallback metadata and rendered route metadata (`use-page-meta`) both reach the live head, so test both.
+- `scripts/` holds repo-wide guards (citation links, Google Drive link ban, static-site guard, workspace test guards) plus the post-deploy `smoke:release-link-previews`.
 
 ## JAWN Brand
 
