@@ -37,7 +37,6 @@ Do not use npm workspaces or create a second lockfile.
 Open the repository root. [`AGENTS.md`](../AGENTS.md) is the single shared project guide (rules, commands, and architecture).
 
 - **Google Antigravity (Remote, App, CLI `agy`, IDE/extensions)**: Automatically loads [`AGENTS.md`](../AGENTS.md), on-demand skills in `.agents/skills/`, and safety hooks in `.agents/hooks.json`. In Antigravity Remote cloud sessions, `.agents/environment.json` runs `.agents/scripts/env-setup.sh` on VM startup to provision Node 26, `pnpm@10.26.1`, workspace dependencies, and Playwright Chromium (ensure `nodejs.org`, `registry.npmjs.org`, and Playwright Chromium CDN hosts are permitted in your project's network settings). On Windows with WSL 2, open the WSL 2 clone directly (for example `~/graham-oneill-website`).
-- **Claude Code**: [`CLAUDE.md`](../CLAUDE.md) imports `AGENTS.md` without duplicating rules. In a fresh Claude Code session, run `/context all` and check **Memory files** for `CLAUDE.md` and its `AGENTS.md` import. See [Anthropic's instruction-loading guide](https://code.claude.com/docs/en/memory#agents-md).
 - **Codex / other tools**: [Codex loads `AGENTS.md` directly](https://developers.openai.com/codex/guides/agents-md/); for tools that do not load it, supply the root file explicitly.
 
 ## Local preview

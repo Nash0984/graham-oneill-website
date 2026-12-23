@@ -48,7 +48,7 @@ The 28 test failures come from this audit sandbox having Playwright chromium bui
 | Shared claims match across both sites | `AGENTS.md` | `claims:check` for this repo only | Half enforced. The copy in `Nash0984/apsllccode` is not checked from here. On 2026-12-19 that copy held 3 claims, and the 2 it shares with this register (`identity.founder-name`, `career.experience-years`) had identical display text. |
 | Memory notes are structured and current | `.agents/memory/README.md` | nothing | The `check:agent-memory` script was removed in `090e25b`, so nothing checks the notes now. `.agents/memory/` still holds the notes and its README. |
 | Owner-reviewed licenses | none | nothing | Unenforced since 2026-12-15. `scripts/license-reviews.json`, `check:licenses` and the license rule in `AGENTS.md` were removed in `090e25b`. |
-| Published `CLAUDE.md` command list | `CLAUDE.md` | nothing | The first draft listed `pnpm run claims:check`, which is not a root script. Corrected. |
+| Published `CLAUDE.md` command list | `CLAUDE.md` | nothing | The first draft listed `pnpm run claims:check`, which is not a root script. Corrected. Superseded 2026-12-22: `CLAUDE.md` was removed; commands live only in `AGENTS.md`. |
 
 ## Inherited template defaults
 
