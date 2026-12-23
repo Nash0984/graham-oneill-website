@@ -37,7 +37,7 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "remotion": "4.0.550",
-    "sass": "^1.109.0",
+    "sass": "^2.2.0",
     "tailwind-merge": "catalog:",
     "tailwindcss": "catalog:",
     "tesseract.js": "7.0.0",
