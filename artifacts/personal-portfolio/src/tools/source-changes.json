@@ -3,9 +3,33 @@
   "changes": [
     {
       "date": "2026-12-19",
+      "tool": "Benefits by immigration status",
+      "change": "Pennsylvania's Medicaid answer for green card holders in the five-year wait names the groups that keep federal Medical Assistance: people under 21, and people who are pregnant or in the 12 months after a pregnancy. Virginia's Medicaid answer covers green card holders, conditional entrants and lawful temporary residents under 19 and pregnant people.",
+      "reason": "Pennsylvania Operations Memorandum 26-09-01 counts green card holders as lawfully present, and Virginia's manual section M0220.314 counts these groups as lawfully residing."
+    },
+    {
+      "date": "2026-12-19",
+      "tool": "Benefits by immigration status",
+      "change": "California's CFAP rule adds CDSS ACIN I-29-26E (September 30, 2026): Afghan and Ukrainian humanitarian parolees who lost CalFresh under H.R. 1 cannot get CFAP, even with a new period of parole. All 51 quoted state, city and federal option sources show December 19, 2026.",
+      "reason": "Each quoted passage was found on its official page on December 19, 2026. The erratum adds the parolee exclusion to the June notice."
+    },
+    {
+      "date": "2026-12-19",
+      "tool": "Benefits by immigration status",
+      "change": "The federal table adds the lawful temporary resident status (work permit code A02) with 8 U.S.C. 1255a(h), the CMS final rule of November 9, 2026 for Medicare, and HHS's December 11, 2026 proposed Head Start rule.",
+      "reason": "Medicare turns to Yes for Cuban and Haitian entrants and COFA citizens on January 1, 2027 under that rule, and the Head Start rule proposes status checks through SAVE."
+    },
+    {
+      "date": "2026-12-19",
       "tool": "All tools",
       "change": "Each source now shows the day it was last checked, and a link that opens an archived copy says so.",
       "reason": "So a reader can see how current each source is without opening it."
+    },
+    {
+      "date": "2026-12-19",
+      "tool": "Plain language benefits glossary",
+      "change": "Each of the 11 rule values a term card shows, such as the poverty guidelines and the Medicaid work hours, now shows the day it was last checked.",
+      "reason": "Each value and its start date were read in its primary source on December 19, 2026, and all 11 match."
     },
     {
       "date": "2026-12-19",
