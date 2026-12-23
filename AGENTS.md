@@ -1,6 +1,6 @@
 # Shared Project Instructions
 
-This is the shared entry point for repository work. Start at the repository root with these instructions loaded. Google Antigravity and Codex load `AGENTS.md` automatically, and Claude Code imports it via [`CLAUDE.md`](CLAUDE.md). For any other tool or delegated session, supply this file explicitly if it is not loaded. Loading instructions gives an agent context; it does not enforce compliance.
+This is the shared entry point for repository work. Start at the repository root with these instructions loaded. Google Antigravity and Codex load `AGENTS.md` automatically. For any other tool or delegated session, supply this file explicitly if it is not loaded. Loading instructions gives an agent context; it does not enforce compliance.
 
 On-demand task runbooks live in `.agents/skills/` (loaded automatically by Antigravity when relevant).
 
