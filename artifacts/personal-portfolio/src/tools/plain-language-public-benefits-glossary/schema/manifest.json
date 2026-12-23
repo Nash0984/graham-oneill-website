@@ -2,7 +2,7 @@
   "package_name": "plain-language-public-benefits-glossary-v3",
   "schema_version": "3.0.0",
   "generated_date": "2026-12-01",
-  "bundle_sha256": "f7bf77baa57f21a27b9910ef31be4ef55a5a4fa24937b5576c177442b2dfe25f",
+  "bundle_sha256": "ae7a289d14a01fa9d501689878188bf258f21286dc7e78ecafde2ed4695625eb",
   "ecfr_api_titles_endpoint": "https://www.ecfr.gov/api/versioner/v1/titles.json",
   "federal_register_api_endpoint": "https://www.federalregister.gov/api/v1/documents",
   "hhs_aspe_poverty_api_endpoint": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/poverty-guidelines-api",
@@ -10,7 +10,7 @@
     "jurisdictions.json": "4f8bc2118b57fb98843d98e9c3a0e0934d77f0d13fb400d41be126041039debb",
     "entries.json": "9e162a550c99373ecfe9621623875a81b5e557f01ca383bf2b055aa8af9e0167",
     "bindings.json": "092e985120f1e3ad2c45d1903369c5f888269e6e5d752f6f526e3ae9fcf8a908",
-    "parameters.json": "e7dc3a528a249d731ac9932fe82aaf4b181a8d8cc76a24ee4976c72dfb2c63ce",
+    "parameters.json": "9a9c4edf424b5462e97970f5ef6a13757c2dcf8ec247afc6673829671c926a11",
     "lint_spec.json": "aed4366db22b8d89bbe6c34f536f853252562af4736c25a2efaeb9cf29568c9e",
     "golden_lint_vectors.json": "99cc71a86e6849b3838843fd7fc2a46d86c0d7beeb4e581ec8422a4421020a74"
   }

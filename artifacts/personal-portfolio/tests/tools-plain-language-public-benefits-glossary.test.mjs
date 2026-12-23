@@ -27,7 +27,7 @@ test('the six data files match the v3 fingerprints, file by file and as one bund
   assert.equal(bundle.digest('hex'), manifest.bundle_sha256);
   // The v3 package as published had bundle fingerprint 1b23b735b9a93dc2236052d13815960f638fed8a3c7043fd205c96571ddab96b.
   // The copy here differs from it only by the 2026-12-19 source fixes in bindings.json and lint_spec.json.
-  assert.equal(BUNDLE_FINGERPRINT, 'f7bf77baa57f21a27b9910ef31be4ef55a5a4fa24937b5576c177442b2dfe25f');
+  assert.equal(BUNDLE_FINGERPRINT, 'ae7a289d14a01fa9d501689878188bf258f21286dc7e78ecafde2ed4695625eb');
   assert.equal(manifest.schema_version, '3.0.0');
 });
 

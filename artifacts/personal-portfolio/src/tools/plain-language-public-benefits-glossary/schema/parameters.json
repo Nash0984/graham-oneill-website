@@ -124,7 +124,8 @@
         "fail_closed_reason": "The HHS notice (91 FR 1797) says the poverty guidelines are not defined for Puerto Rico or other outlying jurisdictions; the federal office that runs each program decides what to use."
       }
     ],
-    "card_note_template": "HHS must update the poverty guidelines each year. These {guideline_year} values stay in effect until HHS publishes the next update in the Federal Register. The notice says the {effective_from_plain} date applies unless the office that runs a program sets a different date for that program, so a program's own limits may change on another date. This page stops showing these values after {effective_to_plain}, until the new values are added."
+    "card_note_template": "HHS must update the poverty guidelines each year. These {guideline_year} values stay in effect until HHS publishes the next update in the Federal Register. The notice says the {effective_from_plain} date applies unless the office that runs a program sets a different date for that program, so a program's own limits may change on another date. This page stops showing these values after {effective_to_plain}, until the new values are added.",
+    "last_verified_date": "2026-12-19"
   },
   {
     "param_key": "snap.abawd_time_limit_ages",
@@ -161,7 +162,8 @@
           "max_age": 64
         }
       }
-    ]
+    ],
+    "last_verified_date": "2026-12-19"
   },
   {
     "param_key": "snap.abawd_dependent_child_age_limit",
@@ -195,7 +197,8 @@
         "date_label": "in effect since",
         "value": 14
       }
-    ]
+    ],
+    "last_verified_date": "2026-12-19"
   },
   {
     "param_key": "medicaid.renewal_frequency",
@@ -270,7 +273,8 @@
         "verification_status": "unverified",
         "fail_closed_reason": "Not checked for Puerto Rico Medicaid."
       }
-    ]
+    ],
+    "last_verified_date": "2026-12-19"
   },
   {
     "param_key": "medicaid.community_engagement_start_date",
@@ -317,7 +321,8 @@
         "verification_status": "unverified",
         "fail_closed_reason": "Section 1902(xx) of the Social Security Act does not apply to Puerto Rico or the other territories (CMS informational bulletin, December 8, 2025)."
       }
-    ]
+    ],
+    "last_verified_date": "2026-12-19"
   },
   {
     "param_key": "medicaid.community_engagement_hours",
@@ -366,7 +371,8 @@
         "verification_status": "unverified",
         "fail_closed_reason": "Section 1902(xx) of the Social Security Act does not apply to Puerto Rico or the other territories (CMS informational bulletin, December 8, 2025)."
       }
-    ]
+    ],
+    "last_verified_date": "2026-12-19"
   },
   {
     "param_key": "medicaid.community_engagement_ages",
@@ -413,7 +419,8 @@
         "verification_status": "unverified",
         "fail_closed_reason": "Section 1902(xx) of the Social Security Act does not apply to Puerto Rico or the other territories (CMS informational bulletin, December 8, 2025)."
       }
-    ]
+    ],
+    "last_verified_date": "2026-12-19"
   },
   {
     "param_key": "medicaid.community_engagement_caregiver_child_age",
@@ -457,7 +464,8 @@
         "verification_status": "unverified",
         "fail_closed_reason": "Section 1902(xx) of the Social Security Act does not apply to Puerto Rico or the other territories (CMS informational bulletin, December 8, 2025)."
       }
-    ]
+    ],
+    "last_verified_date": "2026-12-19"
   },
   {
     "param_key": "medicaid.community_engagement_response_days",
@@ -504,7 +512,8 @@
         "verification_status": "unverified",
         "fail_closed_reason": "Section 1902(xx) of the Social Security Act does not apply to Puerto Rico or the other territories (CMS informational bulletin, December 8, 2025)."
       }
-    ]
+    ],
+    "last_verified_date": "2026-12-19"
   },
   {
     "param_key": "medicaid.community_engagement_hold_harmless",
@@ -551,7 +560,8 @@
         "verification_status": "unverified",
         "fail_closed_reason": "Section 1902(xx) of the Social Security Act does not apply to Puerto Rico or the other territories (CMS informational bulletin, December 8, 2025)."
       }
-    ]
+    ],
+    "last_verified_date": "2026-12-19"
   },
   {
     "param_key": "pa.working_pennsylvanians_credit_share",
@@ -577,6 +587,7 @@
         "date_label": "for tax years starting",
         "value": 10
       }
-    ]
+    ],
+    "last_verified_date": "2026-12-19"
   }
 ]
