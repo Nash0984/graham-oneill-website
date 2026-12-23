@@ -12,7 +12,7 @@
     "dev": "pnpm --filter @workspace/personal-portfolio run dev",
     "build": "BASE_PATH=/ pnpm --filter @workspace/personal-portfolio run build",
     "smoke:release-link-previews": "node scripts/smoke-test-release-link-previews.mjs",
-    "lint": "pnpm --filter @workspace/personal-portfolio run typecheck && pnpm run lint:security",
+    "lint": "pnpm run typecheck:libs && pnpm --filter @workspace/personal-portfolio run typecheck && pnpm run lint:security",
     "lint:security": "eslint artifacts/personal-portfolio/src --max-warnings=0",
     "test": "pnpm --filter @workspace/personal-portfolio exec playwright install chromium && node scripts/check-workspace-tests.mjs && node scripts/check-test-coverage.mjs && pnpm -r --workspace-concurrency=1 --if-present run test",
     "claims:check-links": "node --experimental-strip-types scripts/check-citation-links.mjs",
