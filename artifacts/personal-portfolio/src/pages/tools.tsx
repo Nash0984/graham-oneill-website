@@ -126,9 +126,9 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the partner reporting system',
     testId: 'link-tool-partner-change-reporting-run',
-    answers: 'Turns one screening into a single application for covered benefits and tax credits available where a household lives, including Philadelphia city programs, plus partner work-hour checks.',
-    purpose: 'With consent, partners send signed work-hour reports directly so people do not carry proof between offices.',
-    forWhom: 'Applicants, reporting organizations and agency staff',
+    answers: 'Turns one screening into a single application for covered benefits and tax credits available where a household lives, including Philadelphia city programs. Community organizations send signed reports of a person\'s SNAP or Medicaid work hours or exemption, and agency staff review them and see each month\'s result. Staff can also run a volunteer tax help (VITA) workflow, from preparing a return through quality review to previews of the federal return and the jurisdiction return. The previews are not ready to file.',
+    purpose: 'Work rules under H.R. 1 ask more people to show their hours each month, and the proof often sits with a job program or food pantry. With the person\'s consent, the organization sends it directly so the person does not carry papers between offices, and the application asks each question once for every program.',
+    forWhom: 'Households applying for benefits, community organizations, agency caseworkers and the people whose hours they report',
     where: OWN_SITE_PARTNER,
     more: (
       <>
