@@ -16,7 +16,7 @@ export const HOW_I_LEAD = [
     body: 'I bridge agency leaders and product teams—including Code for America six years running, on GetYourRefund, the IRS Direct File briefing, renewals and payment accuracy.',
   },
   {
-    title: 'Getting partners started',
-    body: 'Launched Maryland\'s Benefits Access Work Group and partner data agreements within two months of starting.',
+    title: 'Leading coalitions and campaigns',
+    body: 'Led national VITA advocacy, Philadelphia\'s citywide EITC campaign and Maryland\'s Benefits Access Work Group—standing up cross-agency agreements within two months.',
   },
 ];

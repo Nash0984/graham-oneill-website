@@ -22,7 +22,7 @@ export default function Home() {
           </h1>
           <p className="lede stagger" style={{ ['--d' as string]: 2 }}>
             For {claimText('career.experience-years')} I've led public programs and the teams and partners behind them—from
-            the benefits phones to directing Maryland's Office of Benefits Access.
+            Philadelphia's EITC campaign and national VITA coalitions to directing Maryland's Office of Benefits Access.
           </p>
           <div className="actions">
             <Link className="button" href="/work" data-testid="link-hero-work">
