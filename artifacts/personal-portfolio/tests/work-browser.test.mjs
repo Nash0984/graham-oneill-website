@@ -403,6 +403,7 @@ const INDEXED_PAGES = [
   { path: '/notes/pre-release-tax-and-benefits-continuity', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/electronic-tax-administration-and-fed-state-data', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/checks-to-write-into-a-vendor-contract', index: 'nav-note-index', sections: '.article-body > h2' },
+  { path: '/notes/test-cases-for-missing-wages-in-snap-and-medicaid', index: 'nav-note-index', sections: '.article-body > h2' },
 ];
 
 for (const viewport of [
@@ -516,6 +517,7 @@ test('every page names its menu tab, marks it current, and titles the browser ta
     ['/notes/pre-release-tax-and-benefits-continuity', 'Publications'],
     ['/notes/electronic-tax-administration-and-fed-state-data', 'Publications'],
     ['/notes/checks-to-write-into-a-vendor-contract', 'Publications'],
+    ['/notes/test-cases-for-missing-wages-in-snap-and-medicaid', 'Publications'],
     ['/resume', 'Resume'],
     ['/contact', 'Contact'],
   ];
@@ -1716,7 +1718,7 @@ test('old Writing and Articles addresses lead to Publications and each note, and
     await page.getByRole('heading', { level: 2, name: 'Notes on this site' }).waitFor();
     assert.equal(here(), '/publications#notes');
     assert.equal(await page.locator('#site-nav a[aria-current="page"]').textContent(), 'Publications');
-    assert.equal(await page.locator('#notes ~ ul > li').count(), 8);
+    assert.equal(await page.locator('#notes ~ ul > li').count(), 9);
     await page.goto(`${baseURL}/writing`);
     await page.getByRole('heading', { level: 1, name: 'Publications' }).waitFor();
     assert.equal(here(), '/publications');

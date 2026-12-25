@@ -9,7 +9,11 @@
 .article-body li + li { margin-top: .45rem; }
 .article-body blockquote { margin: 1.2rem 0; padding: .9rem 1.2rem; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; }
 .article-body blockquote p { margin: 0; font-family: var(--serif); font-size: var(--text-lg); line-height: 1.5; }
+.article-body blockquote p + p { margin-top: .5rem; }
 .article-body blockquote footer { margin-top: .5rem; color: var(--muted); font-size: var(--text-sm); }
+/* A rule, or a piece of my own advice, beside its label. */
+.article-rule { padding: .1rem 0 .1rem 1rem; border-left: 4px solid var(--accent); }
+.article-rule-practice { border-left-color: var(--rule); }
 .article-note { color: var(--muted); font-size: var(--text-sm); }
 .article-sources li { font-size: var(--text-md); }
 

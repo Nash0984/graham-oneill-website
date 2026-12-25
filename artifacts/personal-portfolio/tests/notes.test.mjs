@@ -25,6 +25,7 @@ test('each note has its own page, route, link preview and sitemap entry, and old
     'pre-release-tax-and-benefits-continuity',
     'electronic-tax-administration-and-fed-state-data',
     'checks-to-write-into-a-vendor-contract',
+    'test-cases-for-missing-wages-in-snap-and-medicaid',
   ]);
   for (const { slug, title } of NOTES) {
     const path = notePath(slug);
@@ -76,7 +77,7 @@ test('Publications keeps published work apart from notes, the boards are on Resu
   assert.doesNotMatch(read('../public/sitemap.xml'), /grahamoneill\.com\/(?:articles|writing)/);
   assert.match(read('../src/pages/notes/note-parts.tsx'), /<Link href="\/publications#notes">Publications<\/Link>/);
   assert.ok([...PUBLICATIONS, ...BOARDS, ...TALKS].every(({ href }) => !href?.startsWith('/')));
-  assert.deepEqual(NOTES.map(({ basedOn }) => basedOn.date), ['December 2025', 'October 2026', 'December 2025', 'May 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026']);
+  assert.deepEqual(NOTES.map(({ basedOn }) => basedOn.date), ['December 2025', 'October 2026', 'December 2025', 'May 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026']);
 });
 
 test('every piece cites primary sources over HTTPS and keeps the site rules', () => {

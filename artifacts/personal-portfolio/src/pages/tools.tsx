@@ -200,7 +200,7 @@ const TOOLS: Tool[] = [
  * it does not need to match the Applied Policy Systems page.
  */
 const READING = new Map<string, Reading[]>([
-  ['tool-screening', [APS_GUIDE.verifyFromData]],
+  ['tool-screening', [readingFor('test-cases-for-missing-wages-in-snap-and-medicaid'), APS_GUIDE.verifyFromData]],
   ['tool-form-checker', [readingFor('missing-is-not-no'), APS_GUIDE.verifyFromData]],
   ['tool-policy-navigator', [readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'), APS_GUIDE.guardrails]],
   ['tool-partner-change-reporting', [readingFor('missing-is-not-no')]],

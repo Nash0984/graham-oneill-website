@@ -10,6 +10,15 @@ export function Cite({ href, children }: { href: string; children: ReactNode }) 
   return <a href={href}>{children}</a>;
 }
 
+export function Rule({ children }: { children: ReactNode }) {
+  return <p className="article-rule"><strong>The rule: </strong>{children}</p>;
+}
+
+/** My own advice, labeled so no reader takes it for a requirement. */
+export function GoodPractice({ children }: { children: ReactNode }) {
+  return <p className="article-rule article-rule-practice"><strong>Good practice: </strong>{children}</p>;
+}
+
 /**
  * A table that stacks into labeled rows on a phone (the USWDS stacked table pattern), so no column scrolls
  * off screen. The first column is each row's header. The explicit roles keep the table's meaning for screen

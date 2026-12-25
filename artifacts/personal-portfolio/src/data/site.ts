@@ -111,6 +111,11 @@ export const META = {
     description:
       'Eight checks I would write into a SNAP or Medicaid system or call center contract, each with its federal rule and a test, plus a one-page checklist.',
   },
+  testCasesForMissingWages: {
+    title: note('test-cases-for-missing-wages-in-snap-and-medicaid').title,
+    description:
+      'Thirteen SNAP and Medicaid test cases that show why a blank wage box is not zero, with expected results, the math and a one-page test sheet.',
+  },
   resume: {
     title: 'Resume',
     description:
@@ -163,6 +168,7 @@ export const PORTFOLIO_METADATA = {
     '/notes/pre-release-tax-and-benefits-continuity': withSiteTitle(META.preReleaseTaxAndBenefitsContinuity),
     '/notes/electronic-tax-administration-and-fed-state-data': withSiteTitle(META.electronicTaxAdministrationAndFedStateData),
     '/notes/checks-to-write-into-a-vendor-contract': withSiteTitle(META.checksToWriteIntoAVendorContract),
+    '/notes/test-cases-for-missing-wages-in-snap-and-medicaid': withSiteTitle(META.testCasesForMissingWages),
     '/publications': withSiteTitle(META.publications),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),
