@@ -21,6 +21,9 @@ const MedicalExemptionFormChecker = lazy(() => import('@/pages/medical-exemption
 // The glossary carries its engine and 142 terms with their sources, so it also loads in its own chunk.
 const PlainLanguagePublicBenefitsGlossary = lazy(() => import('@/pages/plain-language-public-benefits-glossary'));
 const SourceChanges = lazy(() => import('@/pages/source-changes'));
+const RulesApiGuide = lazy(() => import('@/pages/rules-api-guide'));
+const AccessibilityStatement = lazy(() => import('@/pages/accessibility-statement'));
+const PrivacyStatement = lazy(() => import('@/pages/privacy-statement'));
 // Each note loads in its own small chunk.
 const WhereAiTouchesABenefitsCase = lazy(() => import('@/pages/notes/where-ai-touches-a-benefits-case'));
 const FiveQuestionsBeforeAnAiTool = lazy(() => import('@/pages/notes/five-questions-before-an-ai-tool-touches-a-benefits-case'));
@@ -55,6 +58,7 @@ const pages = {
   '/tools/medical-exemption-form-checker': MedicalExemptionFormChecker,
   '/tools/plain-language-public-benefits-glossary': PlainLanguagePublicBenefitsGlossary,
   '/tools/source-changes': SourceChanges,
+  '/tools/rules-api-guide': RulesApiGuide,
   '/notes/where-ai-touches-a-benefits-case': WhereAiTouchesABenefitsCase,
   '/notes/five-questions-before-an-ai-tool-touches-a-benefits-case': FiveQuestionsBeforeAnAiTool,
   '/notes/missing-is-not-no': MissingIsNotNo,
@@ -65,6 +69,8 @@ const pages = {
   '/publications': Publications,
   '/resume': Resume,
   '/contact': Contact,
+  '/accessibility': AccessibilityStatement,
+  '/privacy': PrivacyStatement,
 } satisfies Record<PublicPath, ComponentType>;
 
 function PageMetadata({ path }: { path: PublicPath | null }) {

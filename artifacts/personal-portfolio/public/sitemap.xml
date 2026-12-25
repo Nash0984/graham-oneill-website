@@ -25,6 +25,9 @@
     <loc>https://grahamoneill.com/tools/source-changes</loc>
   </url>
   <url>
+    <loc>https://grahamoneill.com/tools/rules-api-guide</loc>
+  </url>
+  <url>
     <loc>https://grahamoneill.com/notes/where-ai-touches-a-benefits-case</loc>
   </url>
   <url>
@@ -53,5 +56,11 @@
   </url>
   <url>
     <loc>https://grahamoneill.com/contact</loc>
+  </url>
+  <url>
+    <loc>https://grahamoneill.com/accessibility</loc>
+  </url>
+  <url>
+    <loc>https://grahamoneill.com/privacy</loc>
   </url>
 </urlset>
