@@ -10,9 +10,9 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const sourceFiles = readdirSync(SRC, { recursive: true }).filter((file) => /\.(?:tsx?|js)$/.test(file));
 const filesUsing = (pattern) => sourceFiles.filter((file) => pattern.test(readFileSync(`${SRC}${file}`, 'utf8'))).map((file) => file.replaceAll('\\', '/')).sort();
 
-test('only the two tools the privacy statement names keep answers in browser storage', () => {
+test('only the two tools and the video player the privacy statement names use browser storage', () => {
   assert.deepEqual(filesUsing(/sessionStorage\./), ['pages/medical-exemption-form-checker.tsx', 'pages/tax-credits-and-benefits-screening.tsx']);
-  assert.deepEqual(filesUsing(/localStorage\.|document\.cookie|indexedDB\./), []);
+  assert.deepEqual(filesUsing(/localStorage\b|document\.cookie|indexedDB\./), ['components/video-player-settings.ts']);
 });
 
 test('pages can send data only to the places the privacy statement names', () => {
