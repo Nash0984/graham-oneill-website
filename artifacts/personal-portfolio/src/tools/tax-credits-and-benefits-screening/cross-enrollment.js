@@ -177,7 +177,7 @@ export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, 
     const result = tanf(input, who, jurisdiction, county);
     const answers = {
       may_be_eligible: 'within the limits', only_if_recent: 'only if the family got TANF in the last 4 months', not_likely: 'family income is over the limits',
-      cant_tell: CANT_TELL, no_minor_child: 'no child or pregnant woman in the family', needs_county: 'Part I gives no county', not_held: 'the screen holds no TANF limits for this jurisdiction yet',
+      cant_tell: CANT_TELL, no_minor_child: 'no child or pregnant woman in the family', needs_county: 'Part I gives no county', not_held: 'the screen has no confirmed TANF limits here yet',
     };
     const outcome = { may_be_eligible: 'likely', only_if_recent: 'cant_tell', not_likely: 'not_likely', no_minor_child: 'not_likely', not_held: 'not_held' }[result.result] ?? 'cant_tell';
     const grant = result.result === 'may_be_eligible' && result.maximumGrantCents !== null ? `, a grant of up to ${dollars(result.maximumGrantCents)} a month` : '';

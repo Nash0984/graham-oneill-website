@@ -917,6 +917,8 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     await openTip('tip-qualified-alien');
     // The panel shows once the browser reports the tip open, a moment after the click.
     await page.getByTestId('tip-qualified-alien').getByText(/green card holders/).waitFor();
+    // Abuse survivors count under conditions, and the law does not settle protection from torture: "Not sure" is open to both.
+    assert.match(await page.getByTestId('tip-qualified-alien').innerText(), /substantial connection between the abuse[\s\S]*Convention Against Torture[\s\S]*Not sure/);
     assert.match(await row('tip-qualified-alien'), /green card holders[\s\S]*A work permit or a Social Security number does not settle it[\s\S]*T\.D\. 10064[\s\S]*8 U\.S\.C\. 1641/);
     await page.getByTestId('button-status-yes').check();
     await next();
