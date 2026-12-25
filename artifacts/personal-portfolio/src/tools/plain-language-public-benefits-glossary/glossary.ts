@@ -10,6 +10,7 @@ import PARAMETERS_DATA from './schema/parameters.json' with { type: 'json' };
 import LINT_SPEC from './schema/lint_spec.json' with { type: 'json' };
 import MANIFEST from './schema/manifest.json' with { type: 'json' };
 import EXTENSION from './schema-extensions/organization-functions.json' with { type: 'json' };
+import VITA_TAX_EXTENSION from './schema-extensions/vita-tax-and-hearings.json' with { type: 'json' };
 
 export interface Jurisdiction { jurisdiction_code: string; name: string; select_label: string }
 export interface Entry {
@@ -110,13 +111,13 @@ const withoutBuildOnly = <T extends object>(rows: T[]) =>
 // The additive organization-functions terms (schema-extensions/) join the six v3 data files here. The v3 files and
 // their SHA-256 fingerprints in schema/manifest.json stay unchanged; the extension carries its own entries, bindings
 // and jurisdictions and sets no match words, so the text checker and its 58 test cases see no new entries.
-const ALL_JURISDICTIONS = [...JURISDICTIONS_DATA, ...EXTENSION.jurisdictions].sort((a, b) =>
+const ALL_JURISDICTIONS = [...JURISDICTIONS_DATA, ...EXTENSION.jurisdictions, ...VITA_TAX_EXTENSION.jurisdictions].sort((a, b) =>
   a.jurisdiction_code === 'US' ? -1 : b.jurisdiction_code === 'US' ? 1 : a.jurisdiction_code.localeCompare(b.jurisdiction_code));
 
 export const REPO = ENGINE.createRepository({
   jurisdictions: ALL_JURISDICTIONS,
-  entries: withoutBuildOnly([...ENTRIES_DATA, ...EXTENSION.entries]),
-  bindings: [...BINDINGS_DATA, ...EXTENSION.bindings],
+  entries: withoutBuildOnly([...ENTRIES_DATA, ...EXTENSION.entries, ...VITA_TAX_EXTENSION.entries]),
+  bindings: [...BINDINGS_DATA, ...EXTENSION.bindings, ...VITA_TAX_EXTENSION.bindings],
   parameters: withoutBuildOnly(PARAMETERS_DATA),
   lint_spec: LINT_SPEC,
   manifest: MANIFEST,

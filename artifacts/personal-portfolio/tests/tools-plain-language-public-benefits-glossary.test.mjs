@@ -12,6 +12,7 @@ const glossary = await import('../src/tools/plain-language-public-benefits-gloss
 const { REPO, TERMS, JURISDICTIONS, BUNDLE_FINGERPRINT, OFFLINE_FILE, SAMPLES, checkText, lookUp, notCoveredHint, plainWordFixes, ruleValues } = glossary;
 
 const extension = JSON.parse(readFileSync(new URL('schema-extensions/organization-functions.json', TOOL_DIR), 'utf8'));
+const vitaTaxExtension = JSON.parse(readFileSync(new URL('schema-extensions/vita-tax-and-hearings.json', TOOL_DIR), 'utf8'));
 const manifest = JSON.parse(readFileSync(new URL('schema/manifest.json', TOOL_DIR), 'utf8'));
 const vectors = JSON.parse(readFileSync(new URL('schema/golden_lint_vectors.json', TOOL_DIR), 'utf8'));
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -61,10 +62,10 @@ test('the engine here gives every result in the 58 v3 test cases', () => {
 });
 
 test('the lookup shows every term written for residents, each with an https source', () => {
-  // The 150 v3 entries (142 written for residents) plus the additive organization-functions entries.
-  assert.equal(REPO.entries.length, 150 + extension.entries.length);
-  assert.equal(TERMS.length, 142 + extension.entries.length);
-  assert.equal(JURISDICTIONS.length, 10 + extension.jurisdictions.length);
+  // The 150 v3 entries (142 written for residents) plus the additive organization-functions and VITA/tax/hearings entries.
+  assert.equal(REPO.entries.length, 150 + extension.entries.length + vitaTaxExtension.entries.length);
+  assert.equal(TERMS.length, 142 + extension.entries.length + vitaTaxExtension.entries.length);
+  assert.equal(JURISDICTIONS.length, 10 + extension.jurisdictions.length + vitaTaxExtension.jurisdictions.length);
   TERMS.forEach((term) => {
     const links = [...term.citations, ...term.statuteCitations, ...term.federalCitations];
     assert.ok(links.length > 0, term.id);
@@ -88,7 +89,7 @@ test('search finds terms by everyday words, short forms and citations, local pro
   assert.equal(names('eitc', 'US')[0], 'tax-eitc');
   assert.deepEqual(names('medicare'), []);
   assert.match(notCoveredHint('medicare'), /Medicaid and CHIP, not Medicare/);
-  assert.equal(lookUp('').terms.length, 142 + extension.entries.length);
+  assert.equal(lookUp('').terms.length, 142 + extension.entries.length + vitaTaxExtension.entries.length);
 });
 
 test('the Medicaid work hours card works out $580 a month from the federal minimum wage', () => {

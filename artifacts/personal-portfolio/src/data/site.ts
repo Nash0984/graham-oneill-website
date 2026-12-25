@@ -91,6 +91,16 @@ export const META = {
     description:
       'Why Treasury\'s T.D. 10064 rule creates immediate filing, schema, withholding, and intake risks across the IRS, state agencies, and VITA sites in 2027.',
   },
+  preReleaseTaxAndBenefitsContinuity: {
+    title: note('pre-release-tax-and-benefits-continuity').title,
+    description:
+      'How pre-release VITA tax filing, Section 1115 Medicaid waivers, and SNAP continuity fit together under IRC 6103 and 7216 consent rules.',
+  },
+  electronicTaxAdministrationAndFedStateData: {
+    title: note('electronic-tax-administration-and-fed-state-data').title,
+    description:
+      'Why state-federal 6103(d) data exchange, e-file reject remediation, and identity-theft resolution sit at the center of 2027 tax readiness.',
+  },
   resume: {
     title: 'Resume',
     description:
@@ -129,6 +139,8 @@ export const PORTFOLIO_METADATA = {
     '/notes/missing-is-not-no': withSiteTitle(META.missingIsNotNo),
     '/notes/did-the-error-rate-move-or-did-the-ruler': withSiteTitle(META.didTheErrorRateMove),
     '/notes/filing-season-2027-and-td-10064': withSiteTitle(META.filingSeason2027AndTd10064),
+    '/notes/pre-release-tax-and-benefits-continuity': withSiteTitle(META.preReleaseTaxAndBenefitsContinuity),
+    '/notes/electronic-tax-administration-and-fed-state-data': withSiteTitle(META.electronicTaxAdministrationAndFedStateData),
     '/publications': withSiteTitle(META.publications),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),

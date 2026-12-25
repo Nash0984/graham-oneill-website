@@ -27,6 +27,8 @@ const FiveQuestionsBeforeAnAiTool = lazy(() => import('@/pages/notes/five-questi
 const MissingIsNotNo = lazy(() => import('@/pages/notes/missing-is-not-no'));
 const DidTheErrorRateMove = lazy(() => import('@/pages/notes/did-the-error-rate-move-or-did-the-ruler'));
 const FilingSeason2027AndTd10064 = lazy(() => import('@/pages/notes/filing-season-2027-and-td-10064'));
+const PreReleaseTaxAndBenefitsContinuity = lazy(() => import('@/pages/notes/pre-release-tax-and-benefits-continuity'));
+const ElectronicTaxAdministrationAndFedStateData = lazy(() => import('@/pages/notes/electronic-tax-administration-and-fed-state-data'));
 
 type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
 
@@ -58,6 +60,8 @@ const pages = {
   '/notes/missing-is-not-no': MissingIsNotNo,
   '/notes/did-the-error-rate-move-or-did-the-ruler': DidTheErrorRateMove,
   '/notes/filing-season-2027-and-td-10064': FilingSeason2027AndTd10064,
+  '/notes/pre-release-tax-and-benefits-continuity': PreReleaseTaxAndBenefitsContinuity,
+  '/notes/electronic-tax-administration-and-fed-state-data': ElectronicTaxAdministrationAndFedStateData,
   '/publications': Publications,
   '/resume': Resume,
   '/contact': Contact,
