@@ -32,17 +32,19 @@ import { ALERT_KIND, SelectField, Sources, plural, useCalmAnnouncement, type Lan
 import { groupByArea } from './glossary-areas';
 
 const TextMessageChecker = lazy(() => import('./plain-language-public-benefits-glossary-text-message'));
+const CurePacketBuilder = lazy(() => import('./plain-language-public-benefits-glossary-cure'));
 
-// Three jobs on one page, as three tabs: look up a term, check text, or check a text message. Each tab has its own
-// address (?view=check, ?view=text), so a link or the browser's Back button opens the right one. Everything runs in
-// the browser; nothing is sent.
+// Four jobs on one page, as four tabs: look up a term, check text, check a text message, or build a cure packet.
+// Each tab has its own address (?view=check, ?view=text, ?view=cure), so a link or the browser's Back button opens
+// the right one. Everything runs in the browser; nothing is sent.
 const TOOL_NAME = 'Plain Language Benefits Glossary';
 const OFFLINE_URL = `${import.meta.env.BASE_URL}${OFFLINE_FILE}`;
 const LOOKUP = 'lookup';
 const CHECK = 'check';
 const TEXT = 'text';
-type View = typeof LOOKUP | typeof CHECK | typeof TEXT;
-const VIEWS: View[] = [LOOKUP, CHECK, TEXT];
+const CURE = 'cure';
+type View = typeof LOOKUP | typeof CHECK | typeof TEXT | typeof CURE;
+const VIEWS: View[] = [LOOKUP, CHECK, TEXT, CURE];
 type Audience = 'resident' | 'staff';
 const TAB_KEYS: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
 const COPIED_MESSAGE_MS = 2200;
@@ -490,7 +492,7 @@ export default function PlainLanguagePublicBenefitsGlossary() {
   const [view, setView] = useState<View>(readView);
   const [jurisdiction, setJurisdiction] = useState('ALL');
   const [asOf, setAsOf] = useState(todayIso);
-  const tabs = useRef<Record<View, HTMLAnchorElement | null>>({ [LOOKUP]: null, [CHECK]: null, [TEXT]: null });
+  const tabs = useRef<Record<View, HTMLAnchorElement | null>>({ [LOOKUP]: null, [CHECK]: null, [TEXT]: null, [CURE]: null });
 
   useEffect(() => {
     const onPop = () => { setView(readView()); };
@@ -538,24 +540,27 @@ export default function PlainLanguagePublicBenefitsGlossary() {
           { href: viewHref(LOOKUP), label: 'Look up a term' },
           { href: viewHref(CHECK), label: 'Check text' },
           { href: viewHref(TEXT), label: 'Check a text message' },
+          { href: viewHref(CURE), label: 'Cure packet' },
           { href: '#tool-about-title', label: 'How it works' },
         ]}
       />
       <header className="page-head glossary-head">
         <p className="eyebrow"><Link href="/tools">Tools</Link></p>
         <h1>{TOOL_NAME}</h1>
-        <p className="lede">Find the plain words for a benefits term and the rule behind it, or check a notice or a text message before it goes out.</p>
+        <p className="lede">Find the plain words for 251 benefit and tax terms, check a notice or text message, or build a zero-PII IRS notice and e-file reject cure packet.</p>
       </header>
       <div className="glossary-tabs">
         <ul role="tablist" aria-label={TOOL_NAME}>
           {tab(LOOKUP, 'Look up a term')}
           {tab(CHECK, 'Check text')}
           {tab(TEXT, 'Check a text message')}
+          {tab(CURE, 'Cure packet')}
         </ul>
         <section id={`panel-${view}`} role="tabpanel" aria-labelledby={`tab-${view}`} className="glossary-panel">
           {view === LOOKUP && <Lookup {...shared} />}
           {view === CHECK && <Checker {...shared} />}
           {view === TEXT && <Suspense fallback={<p className="usa-hint glossary-hint">Loading the text message check.</p>}><TextMessageChecker /></Suspense>}
+          {view === CURE && <Suspense fallback={<p className="usa-hint glossary-hint">Loading the cure packet builder.</p>}><CurePacketBuilder /></Suspense>}
         </section>
       </div>
       <ToolAbout>

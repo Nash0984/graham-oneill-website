@@ -39,7 +39,7 @@ test('the text message tab checks a sample, swaps curly quotes, and sends nothin
   }
 });
 
-test('the arrow keys move between all three tabs, and wrap at the ends', async () => {
+test('the arrow keys move between all four tabs, and wrap at the ends', async () => {
   const { page, context } = await site.openPage();
   try {
     await page.goto(`${site.baseURL}/tools/plain-language-public-benefits-glossary`);
@@ -52,9 +52,12 @@ test('the arrow keys move between all three tabs, and wrap at the ends', async (
     assert.equal(await selected(), 'Check a text message');
     assert.match(page.url(), /\?view=text$/u);
     await page.keyboard.press('ArrowRight');
+    assert.equal(await selected(), 'Cure packet');
+    assert.match(page.url(), /\?view=cure$/u);
+    await page.keyboard.press('ArrowRight');
     assert.equal(await selected(), 'Look up a term');
     await page.keyboard.press('ArrowLeft');
-    assert.equal(await selected(), 'Check a text message');
+    assert.equal(await selected(), 'Cure packet');
   } finally {
     await context.close();
   }

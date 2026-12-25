@@ -46,6 +46,7 @@
     "medical-exemption-form-checker/read-form-file.ts": "6490cd343ec31903e7796dcc1e89f813f7a37753d90f255b5dbc65d65a0f4cfd",
     "medical-exemption-form-checker/shared-rules.json": "4338f383249556c4fbeb58fa393b111d01b12f26d484eaf5efeab15bed0c91c7",
     "medical-exemption-form-checker/shared-rules.ts": "3bc8f3c808a0112b2b9ea212b789c88837e45e9c2df555e73b779951682880d1",
+    "plain-language-public-benefits-glossary/cure-packets.ts": "3765f4360ed03d4afd293f1e95a5b4bc6dc710e558333f7f920ed895f164eb77",
     "plain-language-public-benefits-glossary/glossary.ts": "eeeee12317a1084d247745df382ca1898f8d9f0cead6af802909734a4e759a88",
     "plain-language-public-benefits-glossary/lint_engine.js": "ab8d5f258dc23c4bcde577f1445ab2b1177da2a075df02fff9f556724be14965",
     "plain-language-public-benefits-glossary/schema-extensions/organization-functions.json": "cb08f7310f8c1d83a492a4710d948868bde832f04b533800b5e004d9b69f764c",

@@ -54,7 +54,7 @@ export const META = {
   plainLanguagePublicBenefitsGlossary: {
     title: 'Plain Language Benefits Glossary',
     description:
-      'Find the plain words for a public benefits term and the rule behind it, or check a notice, screen or text message before it goes out, each linked to its source.',
+      'Find plain words for 251 benefit and tax terms, check a notice or text message, or build a zero-PII IRS notice and e-file reject cure packet.',
   },
   sourceChanges: {
     title: 'Source changes',

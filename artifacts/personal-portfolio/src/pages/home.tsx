@@ -87,7 +87,7 @@ export default function Home() {
           </li>
           <li className="home-tools-card">
             <h3><Link href="/tools/benefits-by-immigration-status">Benefits by Immigration Status</Link></h3>
-            <p>Checks an immigration-document code against 18 federal program rules after H.R. 1.</p>
+            <p>Checks an immigration-document code against 18 federal program rules after H.R. 1 and T.D. 10064.</p>
           </li>
           <li className="home-tools-card">
             <h3><Link href="/tools/medical-exemption-form-checker">Medical Exemption Form Checker</Link></h3>
@@ -95,7 +95,7 @@ export default function Home() {
           </li>
           <li className="home-tools-card">
             <h3><Link href="/tools/plain-language-public-benefits-glossary">Plain Language Benefits Glossary</Link></h3>
-            <p>Explains benefit terms with source rules, checks notices for plain language and checks text messages for length and scam patterns.</p>
+            <p>Explains 251 benefit and tax terms, checks notices and texts, and builds a zero-PII IRS notice and e-file reject cure packet.</p>
           </li>
         </ul>
         <div className="actions">
