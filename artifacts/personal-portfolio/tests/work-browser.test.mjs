@@ -905,6 +905,15 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     assert.equal(await heading(), 'Filing status for the 2026 return');
     assert.match(await page.locator('.screener-volunteer').first().innerText(), /^Must be completed by certified volunteer/i);
     await page.getByTestId('button-filing-status-married_filing_jointly').check();
+    // Schedule 3-A's status question: nothing chosen ahead of time, either spouse on a joint return, and its sources.
+    assert.match(await row('status-question'), /will the taxpayer or the spouse be a U\.S\. citizen, a U\.S\. national or a qualified alien\?[\s\S]*Schedule 3-A[\s\S]*One yes covers both spouses/);
+    assert.equal(await page.getByTestId('status-question').locator('input:checked').count(), 0, 'no answer starts chosen');
+    await next();
+    await page.getByRole('alert').getByRole('link', { name: 'Select yes, no or not sure for the citizenship and status question.' }).click();
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'button-status-yes', 'the summary links to the first answer');
+    await openTip('tip-qualified-alien');
+    assert.match(await row('tip-qualified-alien'), /green card holders[\s\S]*A work permit or a Social Security number does not settle it[\s\S]*T\.D\. 10064[\s\S]*8 U\.S\.C\. 1641/);
+    await page.getByTestId('button-status-yes').check();
     await next();
     await page.getByText('Step 3 of 6').waitFor();
     assert.equal(await heading(), 'Part III: income in 2026');
@@ -1219,6 +1228,62 @@ test('a spouse with only an ITIN: no Earned Income Tax Credit with its reason, a
   }
 });
 
+// T.D. 10064: from tax year 2026 the IRS pays the refunded part of these credits only to a citizen, national or qualified alien.
+for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900]]) {
+  test(`the status question decides the refund, the year total, the plan and the chart on ${label}`, async () => {
+    const { page, errors } = await filledInResults();
+    const text = (testId) => page.getByTestId(testId).innerText();
+    const answer = async (id) => {
+      await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=filing&change=1`);
+      await page.getByTestId(`button-status-${id}`).check();
+      await page.getByRole('button', { name: 'Continue' }).click();
+      await page.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor();
+      const review = await page.locator('.screener-summary').innerText();
+      await page.getByRole('button', { name: 'See the results' }).click();
+      return review;
+    };
+    try {
+      await page.setViewportSize({ width, height });
+      await page.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
+      assert.equal(await page.getByTestId('text-refunded-part').count(), 0, 'a yes leaves nothing out');
+      assert.match(await text('text-schedule-three-a'), /needs Schedule 3-A[\s\S]*under penalty of perjury/);
+
+      assert.match(await answer('no'), /U\.S\. citizen, national or qualified alien at filing\s*No/);
+      await page.getByTestId('text-screen-refund').filter({ hasText: /^\$0$/ }).waitFor();
+      assert.match(await text('row-credits-not-paid'), /Part of these credits the IRS does not pay\s*-\$10,271/);
+      assert.match(await text('text-refunded-part'), /does not pay \$10,271 of these credits[\s\S]*T\.D\. 10064[\s\S]*Tax withheld from pay still comes back/);
+      await page.getByText('No federal refund is expected.', { exact: true }).waitFor();
+      // SNAP is not counted when the taxpayer may not be an eligible non-citizen, so the year has the State credit alone.
+      assert.equal(await text('text-snap-estimate'), "Can't tell yet.");
+      assert.match(await text('text-snap-noncitizen'), /leaves open whether the taxpayer can get SNAP/);
+      await page.getByTestId('text-year-total').filter({ hasText: '$732' }).waitFor();
+      assert.equal(await page.getByTestId('year-row-refund').count(), 0);
+      await page.getByTestId('medicaid-and-chip').waitFor();
+      assert.match(await text('medicaid-and-chip'), /The taxpayer, age 34: Can't tell/i);
+      assert.match(await text('text-status-and-benefits'), /LIHEAP and TANF/);
+      // The plan the family carries never says how the question was answered, and neither does the referral.
+      assert.equal(await text('plan-refund'), 'The return: the tax site files it. No federal refund is expected.');
+      assert.doesNotMatch(await text('family-plan'), /citizen|alien|status/i);
+      assert.doesNotMatch(await text('referral'), /citizen|alien/i);
+      assert.match(await text('pay-goes-up'), /count only up to the income tax they pay off[\s\S]*SNAP is not in the chart/);
+
+      await answer('not_sure');
+      await page.getByTestId('text-screen-refund').filter({ hasText: '$0 to $10,271' }).waitFor();
+      assert.match(await text('text-refunded-part'), /decides \$10,271 of this/);
+      assert.match(await text('text-year-open-credits'), /Not counted: \$10,271 of federal credits/);
+      assert.match(await text('plan-refund'), /answers the question on Schedule 3-A before the tax site files the return/);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `the results overflow at ${width}px`);
+
+      await answer('yes');
+      await page.getByTestId('text-screen-refund').filter({ hasText: /^\$10,271$/ }).waitFor();
+      await page.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
+      assert.deepEqual(errors, []);
+    } finally {
+      await page.close();
+    }
+  });
+}
+
 test('consents saved before the forms asked for names are not in effect until the taxpayer signs again with them', async () => {
   const { page, errors } = await filledInResults();
   try {
@@ -1279,8 +1344,13 @@ test('the screening opens answers saved before the consents screen, with the con
         consent: 'yes',
       }));
     });
-    // The old step name for the check screen opens the quality review, once the answers before it are complete. Part III's
-    // other income question and the SNAP questions came after this save, so the intake opens on them first.
+    // The old step name for the check screen opens the quality review, once the answers before it are complete. Schedule
+    // 3-A's status question came after this save, so the intake opens on it first, with the saved filing status kept.
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=check`);
+    await page.getByRole('heading', { level: 1, name: 'Filing status for the 2026 return' }).waitFor();
+    assert.equal(await page.getByTestId('button-filing-status-head_of_household').isChecked(), true);
+    await page.getByTestId('button-status-yes').check();
+    // Part III's other income question and the SNAP questions came after this save too.
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=check`);
     await page.getByRole('heading', { level: 1, name: 'Part III: income in 2026' }).waitFor();
     assert.match(page.url(), /\?step=income$/);

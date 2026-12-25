@@ -1,4 +1,6 @@
 // Types for run-screening.js, so the site's pages type-check without compiling the copied qc_platform code.
+import type { StatusAnswer } from './household.js';
+
 export type FilingStatus = 'single' | 'head_of_household' | 'married_filing_jointly';
 export interface Household {
   filingStatus: FilingStatus;
@@ -12,6 +14,11 @@ export interface Household {
   ctcChildren?: number;
   otherDependents?: number;
   earnedCreditOpen?: boolean;
+  /**
+   * Schedule 3-A's status question for the filer or, on a joint return, either spouse. The return needs it whenever the
+   * credits come to more than the tax owed; null or left out when the question was not asked.
+   */
+  statusAtFiling?: StatusAnswer | null;
   /** People in the SNAP household from the household table (rule snap.household.same-household). Left out, the filer, a spouse and the children. */
   snapHouseholdSize?: number;
   /**
@@ -60,6 +67,13 @@ export interface TaxReturn {
   otherDependents: number;
   eitcCents: number;
   taxOwedCents: number;
+  statusAtFiling: StatusAnswer | null;
+  /** The Earned Income Tax Credit and refundable Child Tax Credit over the tax owed (26 CFR 1.32-4(c)). */
+  refundedPortionCents: number;
+  /** The refunded portion left out of refundCents: all of it on a no or an open answer, none on a yes. */
+  notPaidCents: number;
+  /** The refund with the refunded portion in it. */
+  refundIfPaidCents: number;
   refundCents: number;
   /** The same return worked from the IRS tables; `differences` names any line where the two ways disagree. */
   crossCheck: { agrees: boolean; differences: string[] };
@@ -103,6 +117,8 @@ export interface PayPoint { wagesCents: number; eitcCents: number; refundableChi
 export function checkHousehold(household: Household): Household & { householdSize: number };
 export function taxFromTable(taxableCents: number, filingStatus?: FilingStatus): number;
 export function earnedIncomeCredit(earnedCents: number, children?: number, joint?: boolean): number;
+export function refundedPortion(amounts: Pick<TaxReturn, 'taxCents' | 'childCreditUsedCents' | 'refundableChildCreditCents' | 'eitcCents'>): number;
+export const CREDIT_REFUND_SOURCES: Source[];
 export function taxReturn(household: Household): TaxReturn;
 export function snapScreen(household: Household): SnapScreen;
 export function payCurve(household: Household, options?: { stepCents?: number; topCents?: number }): PayPoint[];

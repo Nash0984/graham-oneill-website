@@ -3,11 +3,13 @@
 // loads on its own, after the questions, because it carries the tax return, the copied SNAP rules engine and the
 // pay chart: the question screens open without them.
 import { Suspense, lazy, useEffect, useMemo, type ReactNode, type RefObject } from 'react';
+import { Link } from 'wouter';
 import { LinesTable, RuleDetails, SourceLink, Sources, money, peopleIn } from '@/components/tool-parts';
 import { Tip } from './tax-credits-and-benefits-screening';
 import { ReferralTable, USES, longDate, type ReferralField, type UseId } from './tax-credits-and-benefits-screening-consents';
 import { WhoCounts, inTaxpayerWords } from './tax-credits-and-benefits-screening-household';
-import type { HouseholdEvaluation, HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
+import { RefundedPartNote } from './tax-credits-and-benefits-screening-status-question';
+import { statusLeftOpen, type HouseholdEvaluation, type HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
 import { OTHER_INCOME_NOT_ADDED, membersOf, snapHousehold } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
 import { SAMPLE_FAMILY, WAGE_CHOICES } from '@/tools/tax-credits-and-benefits-screening/sample-family.js';
 import {
@@ -21,6 +23,7 @@ import {
   type Household,
   type PayPoint,
   type SnapScreen,
+  type TaxReturn,
 } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
 
 /** Names as one phrase: "A", "A and B", "A, B and C". */
@@ -122,26 +125,42 @@ function PayChart({ points, wagesCents, children }: { points: PayPoint[]; wagesC
 }
 
 /** The chart is worked out only when the visitor opens it: it runs the return and the SNAP screen 101 times. */
-function PayLevels({ household, householdSize, eitcAndChildCents, snapCents, earnedCreditReason }: { household: Household; householdSize: number; eitcAndChildCents: number; snapCents: number; earnedCreditReason: string }) {
-  const { filingStatus, children, rentCents, childCareCents, wagesCents, eicChildren, ctcChildren, otherDependents, earnedCreditOpen } = household;
+function PayLevels({ household, householdSize, creditCents, snapCents, earnedCreditReason }: {
+  household: Household;
+  householdSize: number;
+  creditCents: number;
+  /** SNAP a month, or null when the results give no SNAP amount: no signed consent to that check, or a member who may not be an eligible non-citizen. */
+  snapCents: number | null;
+  earnedCreditReason: string;
+}) {
+  const { filingStatus, children, rentCents, childCareCents, wagesCents, eicChildren, ctcChildren, otherDependents, earnedCreditOpen, statusAtFiling } = household;
+  const showSnap = snapCents !== null;
+  const bands = showSnap ? BANDS : BANDS.filter((band) => band.key !== 'snapYearCents');
   const points = useMemo(
-    () => payCurve({ filingStatus, children, rentCents, childCareCents, eicChildren, ctcChildren, otherDependents, earnedCreditOpen, wagesCents: 0, withheldCents: 0 }),
-    [filingStatus, children, rentCents, childCareCents, eicChildren, ctcChildren, otherDependents, earnedCreditOpen],
+    () => payCurve({ filingStatus, children, rentCents, childCareCents, eicChildren, ctcChildren, otherDependents, earnedCreditOpen, statusAtFiling, wagesCents: 0, withheldCents: 0 })
+      .map((point) => (showSnap ? point : { ...point, snapYearCents: 0, totalCents: point.totalCents - point.snapYearCents })),
+    [filingStatus, children, rentCents, childCareCents, eicChildren, ctcChildren, otherDependents, earnedCreditOpen, statusAtFiling, showSnap],
   );
   const lastWithSnap = points.filter((point) => point.snapYearCents > 0).at(-1);
   const anyEitc = points.some((point) => point.eitcCents > 0);
   return (
     <figure className="screener-figure">
       <PayChart points={points} wagesCents={wagesCents}>
-        {`Tax credits and a year of SNAP from $0 to ${money(points.at(-1)?.wagesCents ?? 0)} of pay. ${lastWithSnap ? `SNAP stops after about ${money(lastWithSnap.wagesCents)}.` : 'No SNAP at any of these levels.'} At ${money(wagesCents)} the credits are ${money(eitcAndChildCents)} and SNAP is ${money(snapCents)} a month.`}
+        {snapCents !== null
+          ? `Tax credits and a year of SNAP from $0 to ${money(points.at(-1)?.wagesCents ?? 0)} of pay. ${lastWithSnap ? `SNAP stops after about ${money(lastWithSnap.wagesCents)}.` : 'No SNAP at any of these levels.'} At ${money(wagesCents)} the credits are ${money(creditCents)} and SNAP is ${money(snapCents)} a month.`
+          : `Tax credits from $0 to ${money(points.at(-1)?.wagesCents ?? 0)} of pay. At ${money(wagesCents)} the credits are ${money(creditCents)}.`}
       </PayChart>
       <figcaption>
         <ul className="screener-key">
-          {BANDS.map((band) => <li key={band.key}><span className={`screener-swatch ${band.className}`} aria-hidden="true" />{band.label}</li>)}
+          {bands.map((band) => <li key={band.key}><span className={`screener-swatch ${band.className}`} aria-hidden="true" />{band.label}</li>)}
         </ul>
         <p>
           The line marks {money(wagesCents)}.{' '}
-          {anyEitc ? 'The Earned Income Tax Credit rises with pay, levels off, then falls.' : `No Earned Income Tax Credit at any level of pay. ${inTaxpayerWords(earnedCreditReason)}`}
+          {anyEitc && statusAtFiling !== 'no' && 'The Earned Income Tax Credit rises with pay, levels off, then falls.'}
+          {!anyEitc && earnedCreditReason && `No Earned Income Tax Credit at any level of pay. ${inTaxpayerWords(earnedCreditReason)}`}
+          {statusAtFiling === 'no' && ' The credits count only up to the income tax they pay off, because the IRS does not pay the rest as a refund.'}
+          {statusAtFiling === 'not_sure' && ' The credits are shown in full, as if the taxpayer can answer yes to the citizenship and status question.'}
+          {!showSnap && ' SNAP is not in the chart, because these results give no SNAP amount.'}
           {lastWithSnap ? ` SNAP stops after about ${money(lastWithSnap.wagesCents)} a year for ${peopleIn(householdSize)}.` : ''}
         </p>
       </figcaption>
@@ -168,6 +187,23 @@ function maybeIneligibleNonCitizens(roster: HouseholdInput | null, memberKeys: s
     ...roster.people.map((person, index) => [`person-${index}`, person.label?.replace(/, age \d+$/u, '') || `Person ${index + 1}`, person.number] as [string, string, string]),
   ];
   return numbers.filter(([key, , number]) => memberKeys.includes(key) && MAYBE_INELIGIBLE_NUMBERS.has(number)).map(([, name]) => name);
+}
+
+/** The filer and a spouse, when their answer to the status question leaves open whether they are eligible non-citizens for SNAP. */
+function statusOpenMembers(roster: HouseholdInput | null, memberKeys: string[] | null): string[] {
+  if (!roster || !memberKeys || !statusLeftOpen(roster)) return [];
+  return [
+    ...(memberKeys.includes('filer') ? ['The taxpayer'] : []),
+    ...(roster.spouse && memberKeys.includes('spouse') ? ['The spouse'] : []),
+  ];
+}
+
+/** The refund line of the family's plan, in words that fit a page they carry: it never says how the status question was answered. */
+function refundPlanWords(tax: TaxReturn) {
+  if (tax.statusAtFiling === 'not_sure' && tax.notPaidCents > 0) return 'The refund: the taxpayer answers the question on Schedule 3-A before the tax site files the return. The answer changes the refund.';
+  if (tax.refundCents < 0) return `The return: the tax site files it. The family may owe about ${money(Math.abs(tax.refundCents))}.`;
+  if (tax.refundCents === 0) return 'The return: the tax site files it. No federal refund is expected.';
+  return 'The refund: the tax site files the return, and the IRS sends it.';
 }
 
 function snapNextStep(eligible: boolean) {
@@ -321,7 +357,12 @@ export default function Results({ household: input, who, roster, jurisdiction, c
   // A member with an ITIN, or a Social Security number not valid for work, may be an ineligible non-citizen. SNAP leaves
   // such a member out and counts part of their income (7 CFR 273.4, 273.11(c)); the shared rules hold no runnable form of that.
   const ineligibleMaybe = useMemo(() => maybeIneligibleNonCitizens(roster, snapGroup?.memberKeys ?? null), [roster, snapGroup]);
-  const snapCantTell = ineligibleMaybe.length > 0;
+  // An open or no answer to Schedule 3-A's status question leaves the same doubt about the filer and a spouse.
+  const statusOpen = useMemo(
+    () => statusOpenMembers(roster, snapGroup?.memberKeys ?? null).filter((name) => !ineligibleMaybe.includes(name)),
+    [roster, snapGroup, ineligibleMaybe],
+  );
+  const snapCantTell = ineligibleMaybe.length > 0 || statusOpen.length > 0;
   // WIC and LIHEAP read the SNAP result only when the taxpayer consented to the SNAP check. A SNAP answer worked on
   // wages alone, with other income left out, is not a likely SNAP household for them.
   const snapForOthers = useMemo(
@@ -339,6 +380,10 @@ export default function Results({ household: input, who, roster, jurisdiction, c
   const months = monthsFrom(SAMPLE_FAMILY.refundMonth, LINKS.refundNotCountedMonths);
   const status = FILING_STATUSES.find((entry) => entry.id === (household.filingStatus as FilingStatus));
   const owes = tax.refundCents < 0;
+  // The status question is still open and decides part of the refund, so the answer is a range.
+  const refundOpen = tax.statusAtFiling === 'not_sure' && tax.notPaidCents > 0;
+  // The pay chart shows SNAP only where these results give a SNAP amount: on a signed consent to that check.
+  const snapShown = consentToUse?.uses.snap === true && !snapCantTell;
 
   // The parent moves focus to the answer once this screen has loaded.
   useEffect(() => { onShown(); }, [onShown]);
@@ -362,7 +407,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
       <section aria-labelledby="screener-result">
         <h1 id="screener-result" className="screener-answer" ref={headingRef} tabIndex={-1}>
           {owes ? 'They may owe about' : 'They could get back about'}{' '}
-          <span className="screener-answer-figure" data-testid="text-screen-refund">{money(Math.abs(tax.refundCents))}</span>
+          <span className="screener-answer-figure" data-testid="text-screen-refund">{money(Math.abs(tax.refundCents))}{refundOpen ? ` to ${money(tax.refundIfPaidCents)}` : ''}</span>
         </h1>
         <p className="screener-answer-who" data-testid="text-screen-who">
           {status?.label}, {childrenText(household.children)}, {money(household.wagesCents)} in wages.
@@ -378,7 +423,14 @@ export default function Results({ household: input, who, roster, jurisdiction, c
           <div data-testid="row-child-credit"><dt>Child Tax Credit paid as a refund</dt><dd>{money(tax.refundableChildCreditCents)}</dd></div>
           <div data-testid="row-withheld"><dt>Federal income tax withheld</dt><dd>{money(tax.withheldCents)}</dd></div>
           {tax.taxOwedCents > 0 && <div data-testid="row-tax-left"><dt>Income tax still due</dt><dd>-{money(tax.taxOwedCents)}</dd></div>}
+          {tax.notPaidCents > 0 && (
+            <div data-testid="row-credits-not-paid">
+              <dt>{refundOpen ? 'Part of these credits left out until the status question is answered' : 'Part of these credits the IRS does not pay'}</dt>
+              <dd>-{money(tax.notPaidCents)}</dd>
+            </div>
+          )}
         </dl>
+        <RefundedPartNote tax={tax} />
         {/* The State credit goes on the State return, so it sits apart from the federal lines that add up to the figure above. */}
         <p className="screener-state-return-lead">On the State return, apart from the federal figure above:</p>
         <dl className="screener-rows">
@@ -412,7 +464,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
 
       <Suspense fallback={<p className="screener-loading" role="status">Adding up the year...</p>}>
         <YearTotal
-          {...summaryProps} refundCents={tax.refundCents} federalEitcCents={tax.eitcCents} eitcChildren={tax.eicChildren}
+          {...summaryProps} refundCents={tax.refundCents} openCreditCents={refundOpen ? tax.notPaidCents : 0} federalEitcCents={tax.eitcCents} eitcChildren={tax.eicChildren}
         />
       </Suspense>
 
@@ -451,11 +503,17 @@ export default function Results({ household: input, who, roster, jurisdiction, c
           The volunteer prepares the return in the site's tax software. A second certified volunteer reviews it with the
           taxpayer before it is filed.
         </p>
-        {owes ? (
-          <p>They may owe about {money(Math.abs(tax.refundCents))}, so no refund is expected.</p>
-        ) : (
+        {tax.refundedPortionCents > 0 && (
+          <p data-testid="text-schedule-three-a">
+            The return needs Schedule 3-A, because these credits come to more than the tax owed. The taxpayer answers its question
+            about citizenship and status under penalty of perjury. The volunteer enters the answer and does not decide it.
+          </p>
+        )}
+        {owes && <p>They may owe about {money(Math.abs(tax.refundCents))}, so no refund is expected.</p>}
+        {tax.refundCents === 0 && !refundOpen && <p>No federal refund is expected.</p>}
+        {(tax.refundCents > 0 || refundOpen) && (
           <>
-            <p>The refund should arrive in {months[0]}.</p>
+            <p>{refundOpen ? 'Any refund' : 'The refund'} should arrive in {months[0]}.</p>
             <Tip summary="Will the refund affect their benefits?" testId="tip-refund-benefits">
               <p>
                 No. Federal law says no federal or federally funded program can count a tax refund as income. It is not
@@ -468,14 +526,15 @@ export default function Results({ household: input, who, roster, jurisdiction, c
       </section>
 
       <Suspense fallback={null}>
-        <FamilyPlan {...summaryProps} />
+        <FamilyPlan {...summaryProps} refundWords={refundPlanWords(tax)} />
       </Suspense>
 
       <section aria-labelledby="pay-goes-up" data-testid="pay-goes-up">
         <h2 id="pay-goes-up">If pay goes up</h2>
         <p>
-          The chart adds up the tax credits and a year of SNAP at every level of pay from $0 to $100,000, for this family's
-          size and costs. It shows where the credits level off and where SNAP stops, so a raise can be weighed before it comes.
+          {snapShown
+            ? "The chart adds up the tax credits and a year of SNAP at every level of pay from $0 to $100,000, for this family's size and costs. It shows where the credits level off and where SNAP stops, so a raise can be weighed before it comes."
+            : "The chart shows the tax credits at every level of pay from $0 to $100,000, for this family's size. It shows where the credits level off, so a raise can be weighed before it comes."}
         </p>
         {isSample && (
           <div className="screener-samples" role="group" aria-labelledby="pay-goes-up">
@@ -494,12 +553,23 @@ export default function Results({ household: input, who, roster, jurisdiction, c
             ))}
           </div>
         )}
-        <PayLevels household={household} householdSize={snap.householdSize} eitcAndChildCents={tax.eitcCents + tax.refundableChildCreditCents} snapCents={snap.benefitCents} earnedCreditReason={who?.earnedCreditReason ?? ''} />
+        <PayLevels
+          household={household} householdSize={snap.householdSize} snapCents={snapShown ? snap.benefitCents : null} earnedCreditReason={who?.earnedCreditReason ?? ''}
+          creditCents={tax.eitcCents + tax.refundableChildCreditCents - (tax.statusAtFiling === 'no' ? tax.notPaidCents : 0)}
+        />
       </section>
 
       <section aria-labelledby="benefits-checks" data-testid="benefits-checks">
         <h2 id="benefits-checks">How each check is worked out</h2>
         <p>Each check uses the intake answers only if the taxpayer signed a consent to use for it. The tool loads program rules online, but sends no taxpayer answers.</p>
+        {roster && statusLeftOpen(roster) && consentToUse && (
+          <p data-testid="text-status-and-benefits">
+            Each program has its own rules on immigration status, apart from the tax rule. Here the answer to the status question
+            changes only the SNAP, Medicaid and CHIP checks. The LIHEAP and TANF checks below look at income and household alone,
+            so those agencies may decide otherwise. The <Link href="/tools/benefits-by-immigration-status">Benefits by Immigration
+            Status</Link> tool covers each program by status.
+          </p>
+        )}
         <NotConsented
           uses={CHECK_ORDER.map((entry) => entry.use).filter((use) => !consentToUse?.uses[use])}
           stale={staleConsents.use} namesMissing={staleConsents.namesMissing} onChangeConsents={onChangeConsents}
@@ -513,10 +583,10 @@ export default function Results({ household: input, who, roster, jurisdiction, c
               <>
                 <p className="screener-snap-lead" data-testid="text-snap-estimate">Can't tell yet.</p>
                 <p data-testid="text-snap-noncitizen">
-                  {listNames(ineligibleMaybe)} {ineligibleMaybe.length === 1 ? 'has' : 'have'} an ITIN or a Social Security number not valid for work, so
-                  {ineligibleMaybe.length === 1 ? ' this person' : ' these people'} may not be eligible non-citizens for SNAP. The SNAP agency then leaves
-                  such a member out of the household and still counts part of their income (<Sources sources={NONCITIZEN_SOURCES} />). This screen
-                  does not ask about immigration status and cannot work that out, so it gives no SNAP amount. The household can still apply;
+                  {ineligibleMaybe.length > 0 && `${listNames(ineligibleMaybe)} ${ineligibleMaybe.length === 1 ? 'has' : 'have'} an ITIN or a Social Security number not valid for work, so ${ineligibleMaybe.length === 1 ? 'this person' : 'these people'} may not be eligible non-citizens for SNAP. `}
+                  {statusOpen.length > 0 && `The answer to the citizenship and status question leaves open whether ${listNames(statusOpen).replaceAll('The ', 'the ')} can get SNAP. `}
+                  The SNAP agency leaves a member who is not eligible out of the household and still counts part of their income (<Sources sources={NONCITIZEN_SOURCES} />). This screen
+                  does not ask which immigration status a person has and cannot work that out, so it gives no SNAP amount. The household can still apply;
                   the members who are citizens or eligible non-citizens may get SNAP.
                 </p>
               </>

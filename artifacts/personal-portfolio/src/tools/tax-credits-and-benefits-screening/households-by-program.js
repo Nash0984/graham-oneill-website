@@ -5,6 +5,7 @@
 // standards. tests/tools-households-by-program.test.mjs checks both.
 import { RULE_BOOK } from '../benefit-and-tax-rules/rule-book.js';
 import { SAMPLE_FAMILY } from './sample-family.js';
+import { statusLeftOpen } from './household.js';
 
 /** The day the SNAP and Medicaid rules are read on: the month the sample family files. */
 export const BENEFIT_RULES_DAY = SAMPLE_FAMILY.screeningRulesOn;
@@ -47,10 +48,10 @@ export function membersOf(input, evaluation) {
     breastfeeding: Boolean(who.breastfeeding), postpartum: Boolean(who.postpartum), inPostpartumPeriod: Boolean(who.postpartum && who.inPostpartumPeriod),
   });
   const members = [{ key: 'filer', label: 'The filer', age: input.taxpayer.age, relation: 'self', livesHere: true, student: false,
-    pregnant: Boolean(input.taxpayer.pregnant), ...afterBirth(input.taxpayer), claimedByFiler: false, buysFood: true, citizenOrResident: true }];
+    pregnant: Boolean(input.taxpayer.pregnant), ...afterBirth(input.taxpayer), claimedByFiler: false, buysFood: true, citizenOrResident: !statusLeftOpen(input) }];
   if (married && input.spouse) {
     members.push({ key: 'spouse', label: 'The spouse', age: input.spouse.age, relation: 'spouse', livesHere: true, student: false,
-      pregnant: Boolean(input.spouse.pregnant), ...afterBirth(input.spouse), claimedByFiler: false, buysFood: true, citizenOrResident: true });
+      pregnant: Boolean(input.spouse.pregnant), ...afterBirth(input.spouse), claimedByFiler: false, buysFood: true, citizenOrResident: !statusLeftOpen(input) });
   }
   input.people.forEach((person, index) => {
     members.push({

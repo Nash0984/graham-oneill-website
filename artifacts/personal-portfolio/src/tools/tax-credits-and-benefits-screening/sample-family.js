@@ -6,6 +6,8 @@ export const SAMPLE_FAMILY = {
   id: 'parent-and-two-children-tax-year-2026',
   taxYear: 2026,
   filingStatus: 'head_of_household',
+  /** Schedule 3-A's status question: the parent is a U.S. citizen. */
+  statusAtFiling: 'yes',
   children: 2,
   childAges: 'ages 4 and 7',
   wagesCents: 2220000,
@@ -30,6 +32,7 @@ export const SAMPLE_FAMILY = {
 /** The household fields a visitor can set, with the sample family's values. */
 export const SAMPLE_HOUSEHOLD = {
   filingStatus: SAMPLE_FAMILY.filingStatus,
+  statusAtFiling: SAMPLE_FAMILY.statusAtFiling,
   children: SAMPLE_FAMILY.children,
   wagesCents: SAMPLE_FAMILY.wagesCents,
   withheldCents: SAMPLE_FAMILY.withheldCents,

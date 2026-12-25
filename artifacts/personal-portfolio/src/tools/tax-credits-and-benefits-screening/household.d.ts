@@ -37,12 +37,16 @@ export interface PersonInput {
   runawayChild?: boolean;
   headStart?: boolean;
 }
+/** The answer to Schedule 3-A's status question for the filer or, on a joint return, either spouse. */
+export type StatusAnswer = 'yes' | 'no' | 'not_sure';
 export interface AdultInput { age: number; number: NumberTypeId; pregnant?: boolean; breastfeeding?: boolean; postpartum?: boolean; inPostpartumPeriod?: boolean }
 export interface HouseholdInput {
   maritalStatus: 'single' | 'married';
   taxpayer: AdultInput;
   spouse?: AdultInput;
   keepsUpHome: boolean;
+  /** Left out or null when the return has no credit the question is about. */
+  statusAtFiling?: StatusAnswer | null;
   people: PersonInput[];
 }
 export interface RuleTest { id: string; label: string; pass: boolean; detail: string; source: Source }
@@ -76,6 +80,10 @@ export interface HouseholdEvaluation {
 }
 export const RELATIONSHIPS: { id: RelationshipId; label: string; child: boolean }[];
 export const NUMBER_TYPES: { id: NumberTypeId; label: string }[];
+export const STATUS_ANSWERS: { id: StatusAnswer; label: string }[];
+export function isStatusAnswer(value: unknown): value is StatusAnswer;
+export function asksStatus(evaluation: Pick<HouseholdEvaluation, 'earnedCreditOpen' | 'ctcChildren'>): boolean;
+export function statusLeftOpen(input: Pick<HouseholdInput, 'statusAtFiling'>): boolean;
 export const LIMITS: { maximumPeople: number; maximumMonths: number };
 export function checkHouseholdPeople(input: HouseholdInput): HouseholdInput;
 export function evaluateHousehold(input: HouseholdInput): HouseholdEvaluation;

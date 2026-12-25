@@ -12,6 +12,7 @@
 import { calc } from '../rules-engine/qc-platform/server/domain/calc.ts';
 import { loadSnapWorksheetRuleSet } from '../rules-engine/qc-platform-snap-worksheet-rules.js';
 import { RULE_BOOK } from '../benefit-and-tax-rules/rule-book.js';
+import { isStatusAnswer } from './household.js';
 import RULES from './federal-tax-rules-2026.json' with { type: 'json' };
 import SNAP_SOURCES from './snap-sources.json' with { type: 'json' };
 import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY } from './sample-family.js';
@@ -51,6 +52,7 @@ export function checkHousehold(household) {
     const value = household[field];
     if (value !== undefined && (!Number.isInteger(value) || value < 0 || value > RULES.limits.maximumChildren)) throw new RangeError(`Choose 0 to ${RULES.limits.maximumChildren} for ${field}.`);
   }
+  if (household.statusAtFiling != null && !isStatusAnswer(household.statusAtFiling)) throw new RangeError('Answer the status question with yes, no or not sure.');
   if (!isWholeCents(household.wagesCents, RULES.limits.maximumWagesCents)) throw new RangeError('Enter wages from $0 to $100,000.');
   if (!isWholeCents(household.withheldCents, household.wagesCents)) throw new RangeError('Tax withheld cannot be more than the wages.');
   for (const [field, name] of [['rentCents', 'Rent'], ['childCareCents', 'Child care']]) {
@@ -129,6 +131,16 @@ function tableReturn(household, eicChildren, ctcChildren, otherDependents) {
   return { standardDeductionCents: status.standardDeductionCents, taxableCents, taxCents, childCreditCents, childCreditUsedCents, refundableChildCreditCents, eitcCents };
 }
 
+/**
+ * The refunded portion of the credits (26 CFR 1.24-3(c)(2) and 1.32-4(c)(2)): the refundable credits this screen works,
+ * added up, over the income tax left after the credits that can only lower tax. The IRS pays it only when the filer, or
+ * one spouse on a joint return, is a U.S. citizen, U.S. national or qualified alien on the day the return is filed. Tax
+ * withheld from pay is not part of it (Example 8). Schedule 3-A works the same amount on lines 2, 5 and 6.
+ */
+export function refundedPortion({ taxCents, childCreditUsedCents, refundableChildCreditCents, eitcCents }) {
+  return Math.max(0, eitcCents + refundableChildCreditCents - (taxCents - childCreditUsedCents));
+}
+
 /** Tax year 2026: the day the rules are read for. */
 export const TAX_RULES_DAY = `${SAMPLE_FAMILY.taxYear}-12-31`;
 
@@ -142,6 +154,13 @@ export const TAX_RULE_IDS = {
   refundableChildCreditCents: 'federal.ctc.additional-child-tax-credit',
   eitcCents: 'federal.eitc.credit-amount',
 };
+
+/** The final rule on the refunded portion, who is a qualified alien, and the schedule that asks. */
+export const CREDIT_REFUND_SOURCES = [
+  cite(SOURCE.creditRefundRule, RULES.creditRefund.ruleCitation, RULES.creditRefund.checkedOn),
+  cite(SOURCE.qualifiedAlienStatute, RULES.creditRefund.qualifiedAlienCitation, RULES.creditRefund.checkedOn),
+  cite(SOURCE.scheduleThreeA, RULES.creditRefund.scheduleCitation, RULES.creditRefund.checkedOn),
+];
 
 /** A line's rule: its id and the day its version starts, and its quoted sources as links. */
 function ruleLine(key) {
@@ -177,7 +196,15 @@ export function taxReturn(input) {
   const differences = Object.keys(second).filter((key) => second[key] !== worked[key]);
   const { standardDeductionCents, taxableCents, taxCents, childCreditCents, childCreditUsedCents, refundableChildCreditCents, eitcCents } = worked;
   const taxOwedCents = taxCents - childCreditUsedCents;
-  const refundCents = eitcCents + refundableChildCreditCents + withheldCents - taxOwedCents;
+  // Schedule 3-A: the refunded portion is paid on a yes. On a no it is not. While the answer is open it is left out of the
+  // refund, and refundIfPaidCents says what the refund would be with it.
+  const refundedPortionCents = refundedPortion(worked);
+  if (refundedPortion(second) !== refundedPortionCents) differences.push('refundedPortionCents');
+  const statusAtFiling = household.statusAtFiling ?? null;
+  if (refundedPortionCents > 0 && statusAtFiling === null) throw new RangeError('Say whether the filer, or a spouse on a joint return, will be a U.S. citizen, U.S. national or qualified alien when the return is filed.');
+  const notPaidCents = statusAtFiling === 'yes' ? 0 : refundedPortionCents;
+  const refundIfPaidCents = eitcCents + refundableChildCreditCents + withheldCents - taxOwedCents;
+  const refundCents = refundIfPaidCents - notPaidCents;
   const creditName = otherDependents ? 'Child Tax Credit and credit for other dependents' : 'Child Tax Credit';
   return {
     filingStatus: household.filingStatus,
@@ -195,6 +222,10 @@ export function taxReturn(input) {
     otherDependents,
     eitcCents,
     taxOwedCents,
+    statusAtFiling,
+    refundedPortionCents,
+    notPaidCents,
+    refundIfPaidCents,
     refundCents,
     crossCheck: { agrees: differences.length === 0, differences },
     lines: [
@@ -206,7 +237,9 @@ export function taxReturn(input) {
       { label: 'Tax owed after credits', cents: taxOwedCents, sources: [] },
       { label: 'Child Tax Credit paid as a refund', cents: refundableChildCreditCents, ...ruleLine('refundableChildCreditCents') },
       { label: 'Earned Income Tax Credit', cents: eitcCents, ...ruleLine('eitcCents') },
+      ...(refundedPortionCents > 0 ? [{ label: 'Refunded portion of these two credits (Schedule 3-A, line 6)', cents: refundedPortionCents, sources: CREDIT_REFUND_SOURCES }] : []),
       { label: 'Federal tax withheld', cents: withheldCents, sources: [], entered: true },
+      ...(notPaidCents > 0 ? [{ label: statusAtFiling === 'no' ? 'Refunded portion the IRS does not pay' : 'Refunded portion left out until the status question is answered', cents: notPaidCents, sources: [] }] : []),
       { label: refundCents >= 0 ? 'Refund' : 'Amount owed', cents: Math.abs(refundCents), sources: [] },
     ],
   };
@@ -384,7 +417,11 @@ function money(cents) {
   return `$${(cents / CENTS_PER_DOLLAR).toLocaleString('en-US')}`;
 }
 
-/** What the household gets at each level of yearly pay, from $0 up, with its other facts held as they are. */
+/**
+ * What the household gets at each level of yearly pay, from $0 up, with its other facts held as they are. On a no to the
+ * status question the credits count only up to the tax they pay off. That part is always Earned Income Tax Credit: while
+ * tax is left, the Child Tax Credit has been used up against it. On an open answer they count in full, as on a yes.
+ */
 export function payCurve(input, { stepCents = 100_000, topCents = RULES.limits.maximumWagesCents } = {}) {
   checkHousehold(input);
   const points = [];
@@ -393,12 +430,15 @@ export function payCurve(input, { stepCents = 100_000, topCents = RULES.limits.m
     const tax = taxReturn(household);
     const snap = snapScreen(household);
     const snapYearCents = snap.benefitCents * MONTHS_PER_YEAR;
+    const paid = tax.statusAtFiling !== 'no' || tax.refundedPortionCents === 0;
+    const eitcCents = paid ? tax.eitcCents : tax.taxOwedCents;
+    const refundableChildCreditCents = paid ? tax.refundableChildCreditCents : 0;
     points.push({
       wagesCents,
-      eitcCents: tax.eitcCents,
-      refundableChildCreditCents: tax.refundableChildCreditCents,
+      eitcCents,
+      refundableChildCreditCents,
       snapYearCents,
-      totalCents: tax.eitcCents + tax.refundableChildCreditCents + snapYearCents,
+      totalCents: eitcCents + refundableChildCreditCents + snapYearCents,
     });
   }
   return points;
