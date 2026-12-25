@@ -5,47 +5,47 @@
     "role": "qc_director",
     "file": "01-overview.mp4",
     "poster": "01-overview.jpg",
-    "duration": 41.521,
-    "bytes": 891061,
+    "duration": 40.742000000000004,
+    "bytes": 888370,
     "chapters": [
       {
         "at": 0,
-        "until": 9.24,
+        "until": 9.078,
         "title": "A quality control director signs in",
         "detail": "A password first, then a passkey kept on the director's own device."
       },
       {
-        "at": 9.9,
-        "until": 13.9,
+        "at": 9.736,
+        "until": 13.736,
         "title": "The home page says what needs attention first",
         "detail": "Quality control (QC) checks that SNAP payments were right."
       },
       {
-        "at": 17.7,
-        "until": 21.7,
+        "at": 17.506,
+        "until": 21.506,
         "title": "Is the review work on track?",
         "detail": "Progress, cases near their deadline and where errors occur."
       },
       {
-        "at": 24.29,
-        "until": 28.29,
+        "at": 23.881,
+        "until": 27.881,
         "title": "Which cases are closest to due?",
         "detail": "Each case shows its stage, its reviewer and the days left."
       },
       {
-        "at": 28.917,
-        "until": 33.787,
+        "at": 28.49,
+        "until": 33.218,
         "title": "Open one case",
         "detail": "Its review steps and eligibility calculation sit side by side."
       },
       {
-        "at": 36.195,
-        "until": 40.195,
+        "at": 35.632,
+        "until": 39.632,
         "title": "What goes to the federal government?",
         "detail": "Only cleared cases go into the federal upload file."
       }
     ],
-    "recordedFrom": "b2848b78e866b4582a7031f9526feaab52ff3091"
+    "recordedFrom": "8d47e216cb1005e60d3cdf48af1cf419777abb2a"
   },
   {
     "id": "02-reviewer-submission",
@@ -53,41 +53,41 @@
     "role": "qc_reviewer",
     "file": "02-reviewer-submission.mp4",
     "poster": "02-reviewer-submission.jpg",
-    "duration": 32.141,
-    "bytes": 641685,
+    "duration": 31.772999999999996,
+    "bytes": 637304,
     "chapters": [
       {
-        "at": 0.614,
-        "until": 4.614,
+        "at": 0.608,
+        "until": 4.608,
         "title": "Start from the home page",
         "detail": "The next step and the open cases are listed here."
       },
       {
-        "at": 5.238,
-        "until": 10.005,
+        "at": 5.218,
+        "until": 9.82,
         "title": "Open an assigned case",
         "detail": "The case opens from the case list, on its calculation tab."
       },
       {
-        "at": 12.11,
-        "until": 16.11,
+        "at": 11.859,
+        "until": 15.859,
         "title": "Open the narrative",
         "detail": "The reviewer explains the evidence and the result."
       },
       {
-        "at": 16.72,
-        "until": 23.177,
+        "at": 16.469,
+        "until": 22.782,
         "title": "Write the narrative",
         "detail": "It saves when the reviewer leaves the box."
       },
       {
-        "at": 25.326,
-        "until": 30.326,
+        "at": 24.907,
+        "until": 29.907,
         "title": "Send the case to a supervisor",
         "detail": "No one can change the case until a supervisor clears or returns it."
       }
     ],
-    "recordedFrom": "b2848b78e866b4582a7031f9526feaab52ff3091"
+    "recordedFrom": "8d47e216cb1005e60d3cdf48af1cf419777abb2a"
   },
   {
     "id": "03-supervisory-clearance",
@@ -95,29 +95,29 @@
     "role": "qc_supervisor",
     "file": "03-supervisory-clearance.mp4",
     "poster": "03-supervisory-clearance.jpg",
-    "duration": 21.372,
-    "bytes": 448058,
+    "duration": 21.275,
+    "bytes": 435455,
     "chapters": [
       {
-        "at": 2.441,
-        "until": 6.441,
+        "at": 2.361,
+        "until": 6.361000000000001,
         "title": "Open the supervisory review queue",
         "detail": "A reviewer's case waits here."
       },
       {
-        "at": 8.533,
-        "until": 12.533,
+        "at": 8.374,
+        "until": 12.374,
         "title": "Open the case",
         "detail": "The supervisor can clear it or return it with a reason."
       },
       {
-        "at": 14.545,
-        "until": 19.545,
+        "at": 14.372,
+        "until": 19.372,
         "title": "Clear the case",
         "detail": "The case is now ready for the federal upload file."
       }
     ],
-    "recordedFrom": "b2848b78e866b4582a7031f9526feaab52ff3091"
+    "recordedFrom": "8d47e216cb1005e60d3cdf48af1cf419777abb2a"
   },
   {
     "id": "04-casework",
@@ -125,41 +125,41 @@
     "role": "qc_supervisor",
     "file": "04-casework.mp4",
     "poster": "04-casework.jpg",
-    "duration": 34.769,
-    "bytes": 676712,
+    "duration": 34.456999999999994,
+    "bytes": 702725,
     "chapters": [
       {
-        "at": 2.504,
-        "until": 6.504,
+        "at": 2.389,
+        "until": 6.388999999999999,
         "title": "Which reviews need a supervisor today?",
         "detail": "Find a review, check its due date and open the case."
       },
       {
-        "at": 8.894,
-        "until": 12.894,
+        "at": 8.767,
+        "until": 12.767,
         "title": "See every open case by stage",
         "detail": "Move a case on when its work is done."
       },
       {
-        "at": 16.698,
-        "until": 20.698,
+        "at": 16.531,
+        "until": 20.531,
         "title": "Approve the letters households receive",
         "detail": "A supervisor approves each template before use."
       },
       {
-        "at": 23.207,
-        "until": 27.207,
+        "at": 22.902,
+        "until": 26.902,
         "title": "Pass new paper to the right case",
         "detail": "Scans arrive sorted by how urgent they are."
       },
       {
-        "at": 29.593,
-        "until": 33.593,
+        "at": 29.342,
+        "until": 33.342,
         "title": "Answer a disagreement about a finding",
         "detail": "The Regional Office can disagree. The record shows each step."
       }
     ],
-    "recordedFrom": "b2848b78e866b4582a7031f9526feaab52ff3091"
+    "recordedFrom": "8d47e216cb1005e60d3cdf48af1cf419777abb2a"
   },
   {
     "id": "05-policy",
@@ -167,29 +167,29 @@
     "role": "qc_reviewer",
     "file": "05-policy.mp4",
     "poster": "05-policy.jpg",
-    "duration": 21.766000000000002,
-    "bytes": 359364,
+    "duration": 21.569,
+    "bytes": 416981,
     "chapters": [
       {
-        "at": 3.815,
-        "until": 7.8149999999999995,
+        "at": 3.752,
+        "until": 7.752,
         "title": "Unsure of a rule? Look it up first",
         "detail": "Ask about policy or open the policy reader."
       },
       {
-        "at": 10.234,
-        "until": 14.234,
+        "at": 10.107,
+        "until": 14.107,
         "title": "Practice before the next case",
         "detail": "Short lessons on reviewing cases correctly."
       },
       {
-        "at": 16.64,
-        "until": 20.64,
+        "at": 16.473,
+        "until": 20.473,
         "title": "Know who decides what",
         "detail": "Each duty is tied to the public rule behind it."
       }
     ],
-    "recordedFrom": "b2848b78e866b4582a7031f9526feaab52ff3091"
+    "recordedFrom": "8d47e216cb1005e60d3cdf48af1cf419777abb2a"
   },
   {
     "id": "06-quality",
@@ -197,41 +197,41 @@
     "role": "qc_director",
     "file": "06-quality.mp4",
     "poster": "06-quality.jpg",
-    "duration": 34.631,
-    "bytes": 543638,
+    "duration": 34.440999999999995,
+    "bytes": 538604,
     "chapters": [
       {
-        "at": 3.845,
-        "until": 7.845000000000001,
+        "at": 3.789,
+        "until": 7.789,
         "title": "Which cases are likely to have an error?",
         "detail": "They are listed before quality control reviews them."
       },
       {
-        "at": 10.245,
-        "until": 14.245,
+        "at": 10.205,
+        "until": 14.205,
         "title": "Check work outside the sample",
         "detail": "Quality assurance (QA) reviews cases the sample did not pick."
       },
       {
-        "at": 16.701,
-        "until": 20.701,
+        "at": 16.581,
+        "until": 20.581,
         "title": "Check finished reviews a second time",
         "detail": "Each audit gets a score."
       },
       {
-        "at": 23.075,
-        "until": 27.075,
+        "at": 22.978,
+        "until": 26.978,
         "title": "Who must fix each error?",
         "detail": "Follow-up shows the owner and how often it happens."
       },
       {
-        "at": 29.488,
-        "until": 33.488,
+        "at": 29.345,
+        "until": 33.345,
         "title": "Turn results into a plan",
         "detail": "Plans come from final results. They cannot change a finding."
       }
     ],
-    "recordedFrom": "b2848b78e866b4582a7031f9526feaab52ff3091"
+    "recordedFrom": "8d47e216cb1005e60d3cdf48af1cf419777abb2a"
   },
   {
     "id": "07-performance",
@@ -323,29 +323,29 @@
     "role": "qc_director",
     "file": "09-integrations-ai.mp4",
     "poster": "09-integrations-ai.jpg",
-    "duration": 23.126,
-    "bytes": 451695,
+    "duration": 23.025,
+    "bytes": 442429,
     "chapters": [
       {
-        "at": 3.85,
-        "until": 7.85,
+        "at": 3.821,
+        "until": 7.821,
         "title": "Which cases get a second look?",
         "detail": "Rules flag sampled cases, beside a random comparison group."
       },
       {
-        "at": 10.242,
-        "until": 14.242,
+        "at": 10.19,
+        "until": 14.19,
         "title": "Who decided about each AI use?",
         "detail": "A working record of each use, its evidence and the human decision."
       },
       {
-        "at": 18.019,
-        "until": 22.019,
+        "at": 17.963,
+        "until": 21.963,
         "title": "Which alerts did the rules raise?",
         "detail": "Reminders from the alert rules the agency sets up."
       }
     ],
-    "recordedFrom": "b2848b78e866b4582a7031f9526feaab52ff3091"
+    "recordedFrom": "8d47e216cb1005e60d3cdf48af1cf419777abb2a"
   },
   {
     "id": "10-reviewer-work-queue",
@@ -353,35 +353,35 @@
     "role": "qc_reviewer",
     "file": "10-reviewer-work-queue.mp4",
     "poster": "10-reviewer-work-queue.jpg",
-    "duration": 24.991,
-    "bytes": 500694,
+    "duration": 24.886,
+    "bytes": 503005,
     "chapters": [
       {
-        "at": 2.367,
-        "until": 6.367,
+        "at": 2.363,
+        "until": 6.3629999999999995,
         "title": "Start with assigned work",
         "detail": "A quality control (QC) reviewer's tasks, each with its next step and due date."
       },
       {
-        "at": 6.976,
-        "until": 11.712,
+        "at": 6.971,
+        "until": 11.602,
         "title": "Open the field investigation",
         "detail": "Review tasks and the contact log for the case."
       },
       {
-        "at": 13.818,
-        "until": 17.817999999999998,
+        "at": 13.694,
+        "until": 17.694000000000003,
         "title": "Compare the agency and QC figures",
         "detail": "The agency's figures sit beside the reviewer's own."
       },
       {
-        "at": 19.999,
-        "until": 24.999,
+        "at": 19.919,
+        "until": 24.919,
         "title": "Add evidence to the case",
         "detail": "Upload a document and link it to a checklist item."
       }
     ],
-    "recordedFrom": "b2848b78e866b4582a7031f9526feaab52ff3091"
+    "recordedFrom": "8d47e216cb1005e60d3cdf48af1cf419777abb2a"
   },
   {
     "id": "11-policy-reader",
