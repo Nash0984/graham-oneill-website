@@ -3,6 +3,30 @@
   "changes": [
     {
       "date": "2026-12-25",
+      "tool": "Medical Exemption Form Checker",
+      "change": "A source for the option to hold off on Medicaid denials and closures under the work rule, for applications and renewals that start through June 30, 2027: CMS letter SMD 26-006 (November 13, 2026). The page and its word list now name it beside the good faith effort exemption.",
+      "reason": "CMS lets a State use this option with its approval. The work rule still starts by January 1, 2027, and the State still checks who meets it."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "Medical Exemption Form Checker",
+      "change": "\"Do I need a form?\" adds three groups that Medicaid leaves out of its work rule: people who meet the State's TANF work rules, people in a SNAP household who are not exempt from SNAP's work rules, and inmates of a public institution, from 42 CFR 435.554(c)(6), (7) and (9). The who-can-sign and diagnosis parts now say what the Medicaid rule allows, from 42 CFR 435.557(f)(1)(i) and 435.554(c)(5)(ii).",
+      "reason": "The list had seven of the ten groups in 42 CFR 435.554(c), and those two parts gave only the SNAP rule when a form covers both programs."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "Benefits by immigration status",
+      "change": "The I-94 step takes refugee classes RE1 to RE5 and V93, asylee classes AS1 to AS3 and V92, and Amerasian classes AM1 to AM3, from the Office of Refugee Resettlement's status and documentation guide. The SNAP note says green card holders under 18 have no five-year wait (8 U.S.C. 1612(a)(2)(J)). The October 31, 2025 USDA memo link now points to its current address on usda.gov.",
+      "reason": "Those I-94 classes were turned away as unknown, the under-18 rule was missing, and the memo's old address on fns.usda.gov no longer loads."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "Plain Language Public Benefits Glossary",
+      "change": "The text message check adds a check for texts that say a card or account is locked, has a problem or shows suspicious activity, from USDA's SNAP scam alerts and the Federal Trade Commission's page on spam texts. A program name alone no longer counts as saying who sent a text. For a text that looks like a scam, the page says what to do if you got it.",
+      "reason": "The scam alerts describe texts that say an EBT card is locked and that name SNAP, and the check passed such a text on most of its checks."
+    },
+    {
+      "date": "2026-12-25",
       "tool": "Tax Help and Benefits in One Visit",
       "change": "The refund follows the final IRS rule on the refunded portion of the Earned Income Tax Credit and the Child Tax Credit (T.D. 10064, 91 FR 85190). The intake asks the question on Schedule 3-A: whether the taxpayer, or either spouse on a joint return, will be a U.S. citizen, a U.S. national or a qualified alien when the return is filed. On a no, the refund leaves that portion out.",
       "reason": "The rule was published December 23, 2026 and applies to tax years ending on or after that day, so it covers 2026 returns. Before this change the tool showed the full refund to every family."

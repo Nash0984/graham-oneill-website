@@ -18,9 +18,11 @@ test('the text message tab checks a sample, swaps curly quotes, and sends nothin
 
     await page.getByTestId('button-sample-risky').click();
     await page.getByTestId('text-message-verdict').waitFor();
-    assert.match(await page.getByTestId('text-message-verdict').textContent(), /^Fix 6 checks of 8/u);
+    assert.match(await page.getByTestId('text-message-verdict').textContent(), /^This looks like a scam text\. It misses 8 checks of 9\./u);
     assert.match(await page.getByTestId('text-message-count').textContent(), /3 messages/u);
-    assert.equal(await page.locator('[data-testid="list-text-checks"] li.is-error').count(), 6);
+    assert.equal(await page.locator('[data-testid="list-text-checks"] li.is-error').count(), 8);
+    await page.getByTestId('text-message-scam-advice').waitFor();
+    assert.match(await page.getByTestId('text-message-scam-advice').innerText(), /If you got this text[\s\S]*Do not reply[\s\S]*7726/u);
 
     await page.getByTestId('button-standard-characters').click();
     assert.match(await page.getByTestId('text-message-count').textContent(), /1 message$/u);
@@ -29,10 +31,11 @@ test('the text message tab checks a sample, swaps curly quotes, and sends nothin
     assert.match(await page.getByTestId('text-message-count').textContent(), /3 messages/u);
 
     await page.getByTestId('button-sample-reminder').click();
-    assert.equal(await page.getByTestId('text-message-verdict').textContent(), 'It passes all 8 checks.');
+    assert.equal(await page.getByTestId('text-message-verdict').textContent(), 'It passes all 9 checks.');
 
     await page.getByTestId('input-text-message').fill('Reply with your PIN to private-check.example 555-0100');
     assert.equal(await page.getByTestId('text-check-no-pin').getAttribute('class'), 'is-error');
+    assert.equal(await page.getByTestId('text-message-scam-advice').count(), 1, 'a PIN request reads as a scam');
     assert.deepEqual(sentOut(requests, site.baseURL), []);
   } finally {
     await context.close();

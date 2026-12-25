@@ -75,11 +75,15 @@
       "id": "snap",
       "name": "SNAP",
       "shortName": "SNAP",
-      "rule": "Since July 4, 2025, only green card holders, Cuban and Haitian entrants and COFA citizens qualify among noncitizens. Green card holders who were refugees or asylees have no five-year wait: a federal court said so on September 17, 2026, and USDA reissued its guidance to match on November 19, 2026.",
+      "rule": "Since July 4, 2025, only green card holders, Cuban and Haitian entrants and COFA citizens qualify among noncitizens. Green card holders who were refugees or asylees have no five-year wait: a federal court said so on September 17, 2026, and USDA reissued its guidance to match on November 19, 2026. Green card holders under 18 have no five-year wait.",
       "sources": [
         {
           "label": "8 U.S.C. 1255a(h)",
           "url": "https://www.law.cornell.edu/uscode/text/8/1255a"
+        },
+        {
+          "label": "8 U.S.C. 1612(a)(2)(J)",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1612"
         },
         {
           "label": "P.L. 119-21, sec. 10108",
@@ -87,7 +91,7 @@
         },
         {
           "label": "FNS memo, October 31, 2025",
-          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf"
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf"
         },
         {
           "label": "USDA memo, November 19, 2026",
@@ -455,8 +459,14 @@
     {
       "id": "ref",
       "name": "Refugee, no green card yet",
-      "documents": "I-94 refugee admission (section 207); work permit A03",
+      "documents": "I-94 refugee admission (section 207), class RE1 to RE5 or V93; work permit A03",
       "codes": [
+        "RE1",
+        "RE2",
+        "RE3",
+        "RE4",
+        "RE5",
+        "V93",
         "A03"
       ],
       "codeFamilies": []
@@ -464,8 +474,12 @@
     {
       "id": "asy",
       "name": "Asylee, no green card yet",
-      "documents": "I-94 asylum grant (section 208); work permit A05",
+      "documents": "I-94 asylum grant (section 208), class AS1 to AS3 or V92; work permit A05",
       "codes": [
+        "AS1",
+        "AS2",
+        "AS3",
+        "V92",
         "A05"
       ],
       "codeFamilies": []
@@ -581,8 +595,12 @@
     {
       "id": "am",
       "name": "Amerasian",
-      "documents": "Green card AM or AR codes",
-      "codes": [],
+      "documents": "Green card AM or AR codes; I-94 class AM1 to AM3",
+      "codes": [
+        "AM1",
+        "AM2",
+        "AM3"
+      ],
       "codeFamilies": [
         "AM",
         "AR"

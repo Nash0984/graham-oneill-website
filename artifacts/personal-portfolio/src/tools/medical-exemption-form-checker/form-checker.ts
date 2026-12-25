@@ -8,7 +8,7 @@ export type Status = 'follows' | 'asks-more' | 'leaves-out' | 'mixed';
 /** A result, or `unsure` when the visitor could not tell what the form says. */
 export type Verdict = Status | 'unsure';
 export type SourceKey = keyof typeof DATA.sources;
-/** A link to a source; `checkedOn` is the day its page was last read, from `checkedOn` in form-checks.json. */
+/** A link to a source; `checkedOn` is the day its page was last read, from its own `checkedOn` in form-checks.json or the file's. */
 export interface Link { label: string; url: string; checkedOn?: string | null }
 export interface Answer {
   id: string;
@@ -57,7 +57,7 @@ export type ProgramChoice = Program | 'both';
 /** The checks for the program picked. With no choice yet, a visitor who came by a link gets every check. */
 export const checksFor = (choice: string): Check[] => CHECKS.filter((check) => choice !== 'snap' && choice !== 'medicaid' ? true : check.programs.includes(choice));
 export const SOURCES = Object.fromEntries(
-  Object.entries(DATA.sources).map(([key, source]) => [key, { ...source, checkedOn: DATA.checkedOn }]),
+  Object.entries(DATA.sources).map(([key, source]) => [key, { checkedOn: DATA.checkedOn, ...source }]),
 ) as Record<SourceKey, Link>;
 export const MODEL_FORM = DATA.modelForm;
 export const AUDIENCES: Audience[] = DATA.audiences;

@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-12",
+  "checkedOn": "2026-12-25",
   "sources": {
     "alphabet": {
       "label": "3GPP TS 23.038, section 6.2.1",
@@ -19,11 +19,15 @@
     },
     "scams": {
       "label": "USDA Food and Nutrition Service, SNAP scam alerts",
-      "url": "https://www.fns.usda.gov/snap/scam-alerts"
+      "url": "https://www.fna.usda.gov/snap/scam-alerts"
     },
     "dotGov": {
       "label": "CISA, eligibility for .gov domains",
       "url": "https://get.gov/domains/eligibility"
+    },
+    "ftcSpam": {
+      "label": "Federal Trade Commission, how to recognize and report spam text messages",
+      "url": "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages"
     }
   }
 }

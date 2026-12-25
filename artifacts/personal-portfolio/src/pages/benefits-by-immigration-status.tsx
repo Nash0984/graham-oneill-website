@@ -99,7 +99,7 @@ const DOCUMENTS = [
     picture: sampleI94,
     size: [657, 383],
     question: 'What is the Class of Admission on the I-94?',
-    hint: 'For example, U1, T1 or CFA/FSM.',
+    hint: 'For example, RE1 for a refugee, AS1 for an asylee, U1, T1 or CFA/FSM.',
   },
 ] as const;
 type Doc = (typeof DOCUMENTS)[number];

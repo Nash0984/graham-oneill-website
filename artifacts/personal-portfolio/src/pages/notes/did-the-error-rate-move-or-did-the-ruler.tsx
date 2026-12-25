@@ -82,10 +82,11 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
       <p>
         Tighter verification has a cost that the payment error rate doesn't capture. When an eligible family is
         denied for missing paperwork, that shows up in a separate measure, the case and procedural error rate.
-        Nationally it was 38.34% in fiscal year 2025 (<Cite href={SOURCES.snapFy2025Caper}>FNS</Cite>). Starting as
-        early as fiscal year 2028, the share of SNAP benefit costs a State pays will depend on its payment error rate
-        alone (<Cite href={SOURCES.pl11921}>P.L. 119-21, sec. 10105</Cite>). That gives States a reason to push errors
-        from one column into the other.
+        Nationally it was 38.34% in fiscal year 2025 (<Cite href={SOURCES.snapFy2025Caper}>FNS</Cite>). Starting in
+        fiscal year 2030, the share of SNAP benefit costs a State pays will depend on its payment error rate alone,
+        using the rate from three years before, so fiscal year 2027 sets the first year's share (<Cite href={SOURCES.pl11921}>P.L. 119-21,
+        sec. 10105</Cite>, as changed by <Cite href={SOURCES.hr11270}>the Farm, Food, and National Security Act of 2026, sec. 4102</Cite>,
+        signed December 23, 2026). That gives States a reason to push errors from one column into the other.
       </p>
 
       <h2 id="how-i-read-the-numbers-now">How I read the numbers now</h2>

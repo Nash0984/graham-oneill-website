@@ -95,7 +95,7 @@ export default function Home() {
           </li>
           <li className="home-tools-card">
             <h3><Link href="/tools/plain-language-public-benefits-glossary">Plain Language Benefits Glossary</Link></h3>
-            <p>Explains 251 benefit and tax terms, checks notices and texts, and builds a zero-PII IRS notice and e-file reject cure packet.</p>
+            <p>Explains 251 benefit and tax terms, checks notices and texts, and builds an IRS notice and e-file reject cure packet with no personal details.</p>
           </li>
         </ul>
         <div className="actions">

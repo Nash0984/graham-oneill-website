@@ -86,7 +86,7 @@ const TOOLS: Tool[] = [
     href: '/tools/plain-language-public-benefits-glossary',
     action: 'Look up a term',
     testId: 'link-tool-plain-language-glossary-run',
-    answers: 'Explains 251 benefit and tax terms with source rules, checks notices and texts for plain language, and builds a zero-PII IRS notice and e-file reject cure packet.',
+    answers: 'Explains 251 benefit and tax terms with source rules, checks notices and texts for plain language, and builds an IRS notice and e-file reject cure packet with no personal details.',
     purpose: 'Helps residents, VITA volunteers and agency writers respond to notices, resolve e-file rejects and write clearer letters without changing the rules.',
     forWhom: 'Residents, navigators and agency writers',
     where: IN_BROWSER,

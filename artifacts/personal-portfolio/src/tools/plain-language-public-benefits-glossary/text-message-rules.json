@@ -1,5 +1,5 @@
 {
-  "about": "The text message check, ported from the audit_sms_message check in Graham's plain language glossary v6.0.0 (December 10, 2026). The scam patterns are v6's lint_spec rules sms_shortlink_phishing_risk, sms_credential_or_pin_request and sms_credential_or_pin_request_es, copied unchanged. Three changes from v6: the action words add reply, visit, go to and apply; the standard text alphabet adds the four letters v6 left out (the letters AE, ae, sharp s and E with acute accent, in 3GPP TS 23.038 section 6.2.1); and the official websites list is carried here, since v6's browser engine names it without defining it.",
+  "about": "The text message check, ported from the audit_sms_message check in Graham's plain language glossary v6.0.0 (December 10, 2026). The scam patterns are v6's lint_spec rules sms_shortlink_phishing_risk, sms_credential_or_pin_request and sms_credential_or_pin_request_es, copied unchanged. Three changes from v6: the action words add reply, visit, go to and apply; the standard text alphabet adds the four letters v6 left out (the letters AE, ae, sharp s and E with acute accent, in 3GPP TS 23.038 section 6.2.1); and the official websites list is carried here, since v6's browser engine names it without defining it. Added December 25, 2026: the account alarm check, from the SNAP scam alerts (texts that say a SNAP EBT card has been locked, or that you were chosen for SNAP) and the FTC's spam text page (a problem with your account or payment, suspicious activity on your account); and the sender check no longer passes on a program name alone, since the scam alerts show scam texts name SNAP too.",
   "messageLimits": {
     "GSM-7": {
       "single": 160,
@@ -104,5 +104,6 @@
         "(?<![A-Za-z\\u00c0-\\u00ff])(?:nunca|jam[a\\u00e1]s|no\\s+(?:env[i\\u00ed]e|comparta|responda|ingrese|pediremos|solicitamos)|estafa|fraude|IP\\s+PIN|CP01A|1040)(?![A-Za-z\\u00c0-\\u00ff])"
       ]
     }
-  }
+  },
+  "accountAlarmCue": "(?<![A-Za-z\\u00c0-\\u00ff])(?:(?:card|account|benefits?)\\s+(?:has\\s+been\\s+|is\\s+|was\\s+|will\\s+be\\s+)?(?:locked|suspended|blocked|frozen|deactivated|closed)|(?:locked|suspended|blocked|frozen|deactivated)\\s+(?:card|account)|problem\\s+with\\s+your\\s+(?:account|payment|card|benefits)|suspicious\\s+activity|you\\s+(?:were|have\\s+been)\\s+(?:chosen|selected)|(?:tarjeta|cuenta)\\s+(?:ha\\s+sido\\s+|est[a\\u00e1]\\s+|fue\\s+)?(?:bloqueada|suspendida|cancelada|desactivada)|actividad\\s+sospechosa|(?:ha|fue)\\s+(?:sido\\s+)?seleccionad[oa])(?![A-Za-z\\u00c0-\\u00ff])"
 }

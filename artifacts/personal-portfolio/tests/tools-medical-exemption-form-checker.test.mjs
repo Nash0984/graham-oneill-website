@@ -31,7 +31,7 @@ const gradeLevel = (text) => {
 };
 
 // Official hosts only: federal law and regulation.
-const OFFICIAL = /^https:\/\/(www\.ecfr\.gov|www\.congress\.gov|www\.govinfo\.gov)\//;
+const OFFICIAL = /^https:\/\/(www\.ecfr\.gov|www\.congress\.gov|www\.govinfo\.gov|www\.medicaid\.gov)\//;
 // The agency forms the checker used to compare. Graham asked that no State be named, so none may come back.
 const OLD_PLACES = /Texas|Rhode Island|Vermont|Pennsylvania|New York|Erie|Wisconsin|North Carolina/;
 const pick = (id, ...answers) => evaluate(CHECKS.find((check) => check.id === id), answers);
@@ -263,7 +263,8 @@ test('the front-facing copy says SNAP and Medicaid, not SNAP alone', () => {
 // Medicaid leaves out of its work rule. The letter gives the statement each rule asks for and invents nothing.
 test('"Do I need a form?" lists the ways to skip a form, each with its source paragraph', () => {
   const ids = NEED_FORM.items.map((item) => item.id);
-  assert.deepEqual(ids, ['snap-benefits', 'snap-obvious', 'records', 'mc-parent', 'mc-veteran', 'mc-indian', 'mc-foster', 'mc-pregnant', 'mc-treatment']);
+  assert.deepEqual(ids, ['snap-benefits', 'snap-obvious', 'records', 'mc-parent', 'mc-veteran', 'mc-indian', 'mc-foster', 'mc-tanf', 'mc-snap-household', 'mc-pregnant', 'mc-treatment', 'mc-inmate']);
+  assert.deepEqual(['mc-tanf', 'mc-snap-household', 'mc-inmate'].map((id) => needCitation(NEED_FORM.items.find((item) => item.id === id).cites[0]).label), ['42 CFR 435.554(c)(6)', '42 CFR 435.554(c)(7)', '42 CFR 435.554(c)(9)'], 'the three Medicaid groups the list once left out');
   NEED_FORM.items.forEach((item) => {
     assert.ok(item.programs.length > 0 && item.programs.every((program) => ['snap', 'medicaid'].includes(program)), item.id);
     assert.ok(item.cites.length > 0 && item.cites.every((cite) => cite.source in SOURCES && /^\(/.test(cite.detail)), item.id);
