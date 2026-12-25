@@ -4,6 +4,12 @@
     {
       "date": "2026-12-25",
       "tool": "Benefits by immigration status",
+      "change": "In California, Afghan and Ukrainian parolees again show full Medi-Cal through June 30, 2027, and the answer turns to some people on July 1, 2027. The SNAP answers cite the October 31, 2025 USDA memo at its current address on usda.gov. The Medicaid note says an Amerasian needs a green card to qualify.",
+      "reason": "Cal. Welf. & Inst. Code 14007.5(c)(1) and (d)(2) pay for full Medi-Cal for these parolees now, and the shared rules had marked them as some people on every date. The memo's old address on fns.usda.gov no longer loads. CMS SHO 26-001 says green card holders admitted as Amerasians have no five-year wait."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "Benefits by immigration status",
       "change": "The answers now come from the shared rules' version of the final IRS refund rule (T.D. 10064, 91 FR 85190), in place of a copy written by hand on this site. For credit refunds, VAWA self-petitioners change from yes to some people, and protection under the Convention Against Torture changes from no to not settled. That protection also changes from no to not settled for TANF, SSI, LIHEAP and housing. Afghan and Iraqi special immigrants change from a five-year wait to yes for Medicaid. In California, Medi-Cal for people with withholding of removal and conditional entrants now shows its June 30, 2027 end date, and for Afghan and Ukrainian parolees what follows depends on the length of the parole. On January 1, 2027, the Marketplace tax credit turns to no for each status that loses it.",
       "reason": "8 U.S.C. 1641(c) sets conditions for abuse survivors, and the final rule keeps them. The qualified alien list names only withholding under section 241(b)(3), and the final rule does not mention the Convention. Public Laws 110-181 and 111-8 give special immigrants the same benefits as refugees. Cal. Welf. & Inst. Code 14007.5(c), as amended September 18, 2026, ends full Medi-Cal for these groups. 26 U.S.C. 36B(e)(2) limits the credit from 2027."
     },

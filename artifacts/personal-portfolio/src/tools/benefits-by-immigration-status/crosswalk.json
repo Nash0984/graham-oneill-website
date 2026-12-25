@@ -218,7 +218,7 @@
       "id": "mcd",
       "name": "Medicaid and CHIP",
       "shortName": "Medicaid",
-      "rule": "Since October 1, 2026, full coverage is limited to green card holders, Cuban and Haitian entrants and COFA citizens. Some means children and pregnant people in states using the CHIPRA 214 option, plus qualified noncitizens on SSI in Washington under a court order. Afghan and Iraqi special immigrants have green cards and, like refugees, no five-year wait.",
+      "rule": "Since October 1, 2026, full coverage is limited to green card holders, Cuban and Haitian entrants and COFA citizens. Some means children and pregnant people in states using the CHIPRA 214 option, plus qualified noncitizens on SSI in Washington under a court order. Afghan and Iraqi special immigrants have green cards and, like refugees, no five-year wait. Amerasians with a green card have no wait either; without one they do not qualify.",
       "sources": [
         {
           "label": "8 U.S.C. 1255a(h)",
