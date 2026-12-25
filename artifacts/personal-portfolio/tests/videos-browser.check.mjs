@@ -133,7 +133,8 @@ for (const width of [390, 1280]) {
         }
       }
       await player.getByRole('button', { name: 'Play', exact: true }).click();
-      await page.waitForFunction(() => document.querySelector('[data-testid="video-qc-review"]').currentTime > 0);
+      // Two seconds in, past the first scene description: a description must not leave the video stopped.
+      await page.waitForFunction(() => document.querySelector('[data-testid="video-qc-review"]').currentTime > 2);
       await player.getByRole('button', { name: 'Pause', exact: true }).click();
       await page.waitForFunction(() => document.querySelector('[data-testid="video-qc-review"]').paused);
       const box = await video.boundingBox();
