@@ -1254,6 +1254,7 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
 
       assert.match(await answer('no'), /U\.S\. citizen, national or qualified alien at filing\s*No/);
       await page.getByTestId('text-screen-refund').filter({ hasText: /^\$0$/ }).waitFor();
+      assert.match(await text('row-child-credit'), /Child Tax Credit over the income tax owed\s*\$2,955/);
       assert.match(await text('row-credits-not-paid'), /Part of these credits the IRS does not pay\s*-\$10,271/);
       assert.match(await text('text-refunded-part'), /does not pay \$10,271 of these credits[\s\S]*T\.D\. 10064[\s\S]*Tax withheld from pay still comes back/);
       await page.getByText('No federal refund is expected.', { exact: true }).waitFor();
@@ -1288,6 +1289,27 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
     }
   });
 }
+
+test('on a joint return one yes pays the refund, and the benefits checks say each spouse is looked at apart', async () => {
+  const { page, errors } = await filledInResults();
+  try {
+    await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=household&change=1`);
+    await page.getByTestId('button-marital-married').check();
+    await page.getByLabel('Spouse\'s age').fill('35');
+    await page.getByLabel('Spouse\'s identification number').selectOption('ssn_work');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByTestId('button-filing-status-married_filing_jointly').check();
+    await page.getByTestId('button-status-yes').check();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('link', { name: 'Change U.S. citizen, national or qualified alien at filing' }).waitFor();
+    await page.getByRole('button', { name: 'See the results' }).click();
+    await page.getByTestId('text-screen-refund').filter({ hasText: /^\$10,271$/ }).waitFor();
+    assert.match(await page.getByTestId('text-one-yes-for-two').innerText(), /one yes covers both spouses for the refund[\s\S]*each person's own status/);
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
 
 test('consents saved before the forms asked for names are not in effect until the taxpayer signs again with them', async () => {
   const { page, errors } = await filledInResults();
