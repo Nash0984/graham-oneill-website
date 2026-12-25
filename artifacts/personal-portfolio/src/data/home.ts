@@ -11,7 +11,7 @@ export const HOW_I_LEAD = [
   },
   {
     title: 'Building coalitions and campaigns',
-    body: `Led a national network of ${claimText('career.practitioner-network')} free tax practitioners, co-drafted a ${claimText('career.vita-petition')} VITA funding ask to Congress and ran Philadelphia's citywide EITC campaign.`,
+    body: `Led a national network of ${claimText('career.practitioner-network')} free tax practitioners, co-drafted a ${claimText('career.vita-petition')} VITA funding ask to Congress, ran Philadelphia's citywide EITC campaign and set up Maryland's Benefits Access Work Group within two months.`,
   },
   {
     title: 'Working across partners',
