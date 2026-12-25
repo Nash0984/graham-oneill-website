@@ -124,7 +124,9 @@ test('the immigration status start page says when the federal answers and the st
     // Dec 25, 2026: the start page keeps one line; the note on Pennsylvania's memos sits under How this tool works.
     assert.doesNotMatch(byline, /Pennsylvania/u);
     await page.locator('#tool-about-title').click();
-    await page.locator('.tool-about').getByText(/State and city rules are as of December 25, 2026\. Pennsylvania's list of its newest operations memos could not be read/u).first().waitFor();
+    const about = page.locator('.tool-about');
+    await about.getByText('State and city rules are as of December 25, 2026').first().waitFor();
+    assert.match(await about.textContent(), /Pennsylvania's list of its newest operations memos could not be read/u);
   } finally {
     await context.close();
   }
